@@ -1,0 +1,1574 @@
+{
+  "pack": "Seasonal_Foraging_Camp_166",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001651",
+      "name": "Forest Berries Seasonal Foraging Camp",
+      "geometry_signature": "Forest Berries Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001651 Forest Berries Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001651_MASTER",
+          "triangles": 572,
+          "vertices": 1160
+        },
+        "R0": {
+          "object": "BLD-001651_R0",
+          "triangles": 572,
+          "vertices": 1160
+        },
+        "R1": {
+          "object": "BLD-001651_R1",
+          "triangles": 224,
+          "vertices": 458
+        },
+        "R2": {
+          "object": "BLD-001651_R2",
+          "triangles": 73,
+          "vertices": 153
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001651_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001651_damaged",
+          "triangles": 230
+        },
+        "ruined": {
+          "object": "BLD-001651_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 572,
+          "vertices": 1160,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -2.5850000381469727
+          ],
+          "max_meters": [
+            4.659999847412109,
+            4.065000057220459,
+            2.5850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca0b23d40a111bdf9561cf886b5befc6b2e554f9f6abdde556eb17fe24a9e034"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 458,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -2.4584810733795166
+          ],
+          "max_meters": [
+            4.659999847412109,
+            4.065000057220459,
+            2.4584810733795166
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e7647066c0266cfabd03e9d672e0c793bd70cf41232aaad4220f6bcb614f6fe"
+        },
+        "R2": {
+          "triangles": 73,
+          "vertices": 153,
+          "materials": 1,
+          "min_meters": [
+            -2.3290045261383057,
+            0.0,
+            -2.520188570022583
+          ],
+          "max_meters": [
+            4.659999847412109,
+            4.065000057220459,
+            2.520188570022583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30baaa433fab27d87f884a85c5eafef3d69037b604014cb4e7f88da1d43a5a6f"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.8140947818756104,
+            0.0,
+            -2.1211841106414795
+          ],
+          "max_meters": [
+            4.659999847412109,
+            1.8949999809265137,
+            2.1211841106414795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97bf3711cfde3478a3a67c0b0e1d748e6e52ae9f1295610909581bc9ef56cc37"
+        },
+        "damaged": {
+          "triangles": 230,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -2.4584810733795166
+          ],
+          "max_meters": [
+            4.659999847412109,
+            4.065000057220459,
+            3.2053394317626953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdf58ffaa7049e0f4dbca577025a97244c7d49ae15c05c49a945d9e734fc74ef"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.072000026702881,
+            0.0,
+            -1.5295000076293945
+          ],
+          "max_meters": [
+            2.2219631671905518,
+            0.829800009727478,
+            1.5295000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa106e1676d974ede29682396ada94e024f1a3460bd6a56077522bbc00f2e4ca"
+        }
+      }
+    },
+    {
+      "id": "BLD-001652",
+      "name": "Grassland Seeds Seasonal Foraging Camp",
+      "geometry_signature": "Grassland Seeds Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001652 Grassland Seeds Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001652_MASTER",
+          "triangles": 704,
+          "vertices": 1424
+        },
+        "R0": {
+          "object": "BLD-001652_R0",
+          "triangles": 704,
+          "vertices": 1424
+        },
+        "R1": {
+          "object": "BLD-001652_R1",
+          "triangles": 272,
+          "vertices": 554
+        },
+        "R2": {
+          "object": "BLD-001652_R2",
+          "triangles": 109,
+          "vertices": 225
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001652_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-001652_damaged",
+          "triangles": 278
+        },
+        "ruined": {
+          "object": "BLD-001652_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 704,
+          "vertices": 1424,
+          "materials": 1,
+          "min_meters": [
+            -4.614999771118164,
+            0.0,
+            -2.5355000495910645
+          ],
+          "max_meters": [
+            2.5355000495910645,
+            4.300000190734863,
+            3.565000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65f5b1141005eeb2bb3a4eb1b72184d68ecbe247cd735268dafa33c503cfa0e2"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 554,
+          "materials": 1,
+          "min_meters": [
+            -4.614999771118164,
+            0.0,
+            -2.4114038944244385
+          ],
+          "max_meters": [
+            2.5355000495910645,
+            4.300000190734863,
+            3.479099988937378
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92ede3354fd2f75706f49d54819828dd422c376761ee7c6e6de8cb188f03ccf6"
+        },
+        "R2": {
+          "triangles": 109,
+          "vertices": 225,
+          "materials": 1,
+          "min_meters": [
+            -4.614999771118164,
+            0.0,
+            -2.4719297885894775
+          ],
+          "max_meters": [
+            2.5355000495910645,
+            4.300000190734863,
+            3.479099988937378
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa60094b5c461575b3d412526ba485143181d7b2324bbe423d38b1386569d283"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -4.614999771118164,
+            0.0,
+            -2.081810474395752
+          ],
+          "max_meters": [
+            2.1856000423431396,
+            2.065999984741211,
+            3.3417000770568848
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41af0656c41c577fe6453312ab9c44b1ea95527f67b6d77321a54586c345581d"
+        },
+        "damaged": {
+          "triangles": 278,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -4.614999771118164,
+            0.0,
+            -2.4114038944244385
+          ],
+          "max_meters": [
+            2.5355000495910645,
+            4.300000190734863,
+            3.479099988937378
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a348e856807a5f7322abb3bee28e8051aef4e08694493878dc267fa096c8fea0"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.035099983215332,
+            0.0,
+            -1.3344999551773071
+          ],
+          "max_meters": [
+            2.0912528038024902,
+            0.8392400145530701,
+            1.3344999551773071
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e866a4d9735c6c6730936a2078478f0d67baa5be0bcb7c84dbf71e63ec8ad907"
+        }
+      }
+    },
+    {
+      "id": "BLD-001653",
+      "name": "Wetland Reeds Seasonal Foraging Camp",
+      "geometry_signature": "Wetland Reeds Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001653 Wetland Reeds Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001653_MASTER",
+          "triangles": 620,
+          "vertices": 1256
+        },
+        "R0": {
+          "object": "BLD-001653_R0",
+          "triangles": 620,
+          "vertices": 1256
+        },
+        "R1": {
+          "object": "BLD-001653_R1",
+          "triangles": 272,
+          "vertices": 554
+        },
+        "R2": {
+          "object": "BLD-001653_R2",
+          "triangles": 85,
+          "vertices": 177
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001653_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-001653_damaged",
+          "triangles": 278
+        },
+        "ruined": {
+          "object": "BLD-001653_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 620,
+          "vertices": 1256,
+          "materials": 1,
+          "min_meters": [
+            -3.2100000381469727,
+            0.0,
+            -2.7170000076293945
+          ],
+          "max_meters": [
+            4.78000020980835,
+            3.8350000381469727,
+            2.7170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "693827cb5b08b2fece07147565fff6e53e9667c40d4209c11425db66aa33f056"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 554,
+          "materials": 1,
+          "min_meters": [
+            -3.2100000381469727,
+            0.0,
+            -2.5840206146240234
+          ],
+          "max_meters": [
+            4.78000020980835,
+            3.8350000381469727,
+            2.5840206146240234
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3b9cc7cec634d4293a6f94bb3bb7f41ba0a9ab2b13010b6b18a3215cae7bc0c"
+        },
+        "R2": {
+          "triangles": 85,
+          "vertices": 177,
+          "materials": 1,
+          "min_meters": [
+            -3.2100000381469727,
+            0.0,
+            -2.648879051208496
+          ],
+          "max_meters": [
+            4.78000020980835,
+            3.8350000381469727,
+            2.648879051208496
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d91700bd49f1eb2ad379ac43000ebaafc3aceafa8f85881bfa43ba36815d0eb"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -3.2100000381469727,
+            0.0,
+            -2.2261807918548584
+          ],
+          "max_meters": [
+            4.78000020980835,
+            2.996999979019165,
+            2.2261807918548584
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "634a5b27cb6780dbb9151f9bd4a50752f90d928fd463f2a3de86c50bb7f8db03"
+        },
+        "damaged": {
+          "triangles": 278,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -3.2100000381469727,
+            0.0,
+            -2.5840206146240234
+          ],
+          "max_meters": [
+            4.78000020980835,
+            3.8350000381469727,
+            3.3253393173217773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9805bb6004993ff0a435c90abd3b437241653553d58c514cbcb15786ffc7766"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.1703999042510986,
+            0.0,
+            -1.6504000425338745
+          ],
+          "max_meters": [
+            2.3582637310028076,
+            0.8486800193786621,
+            1.6504000425338745
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "492b3b6e5362acf7c9296c901a9bc53e3ff04e4b983bde85b0ab62e712653b39"
+        }
+      }
+    },
+    {
+      "id": "BLD-001654",
+      "name": "Desert Succulents Seasonal Foraging Camp",
+      "geometry_signature": "Desert Succulents Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001654 Desert Succulents Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001654_MASTER",
+          "triangles": 572,
+          "vertices": 1160
+        },
+        "R0": {
+          "object": "BLD-001654_R0",
+          "triangles": 572,
+          "vertices": 1160
+        },
+        "R1": {
+          "object": "BLD-001654_R1",
+          "triangles": 224,
+          "vertices": 458
+        },
+        "R2": {
+          "object": "BLD-001654_R2",
+          "triangles": 73,
+          "vertices": 153
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001654_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001654_damaged",
+          "triangles": 230
+        },
+        "ruined": {
+          "object": "BLD-001654_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 572,
+          "vertices": 1160,
+          "materials": 1,
+          "min_meters": [
+            -4.204999923706055,
+            0.0,
+            -2.0845000743865967
+          ],
+          "max_meters": [
+            2.0845000743865967,
+            3.690000057220459,
+            2.0845000743865967
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c684ee86187d10df24c40231b8721850a9b07ed5ebedb6ce619a81a40fe6b2d"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 458,
+          "materials": 1,
+          "min_meters": [
+            -4.204999923706055,
+            0.0,
+            -1.9824773073196411
+          ],
+          "max_meters": [
+            2.0845000743865967,
+            3.690000057220459,
+            1.9824773073196411
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11c2e6cbae18a3eebee58ad77092c535a4bd49384cfae590604d661d7c323bb9"
+        },
+        "R2": {
+          "triangles": 73,
+          "vertices": 153,
+          "materials": 1,
+          "min_meters": [
+            -4.204999923706055,
+            0.0,
+            -2.0322372913360596
+          ],
+          "max_meters": [
+            2.0845000743865967,
+            3.690000057220459,
+            2.0322372913360596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6722daebca0fc81c6f8de99619e7ce72833b98a9c9dc386e5299036bc9641323"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.204999923706055,
+            0.0,
+            -1.7230719327926636
+          ],
+          "max_meters": [
+            1.80840003490448,
+            1.7999999523162842,
+            1.7230719327926636
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "685a8e3a559e211eeaf95f4a5c127f42dda44a7cd6001ce11df4d4d2a8f95efa"
+        },
+        "damaged": {
+          "triangles": 230,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -4.204999923706055,
+            0.0,
+            -1.9824773073196411
+          ],
+          "max_meters": [
+            2.0845000743865967,
+            3.690000057220459,
+            2.7503392696380615
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7122ceb6c99ddaadabf10a4f08ddfe1c0084c0daa9ba47037af935374d72fe8"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.6988999843597412,
+            0.0,
+            -1.8102999925613403
+          ],
+          "max_meters": [
+            2.098306179046631,
+            0.8581200242042542,
+            1.8102999925613403
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cdb1efe6b0a7a20f5ac49510e083c08f7fbbf0825a539bda2ef5f8954b95503"
+        }
+      }
+    },
+    {
+      "id": "BLD-001655",
+      "name": "Mountain Herbs Seasonal Foraging Camp",
+      "geometry_signature": "Mountain Herbs Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001655 Mountain Herbs Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001655_MASTER",
+          "triangles": 704,
+          "vertices": 1424
+        },
+        "R0": {
+          "object": "BLD-001655_R0",
+          "triangles": 704,
+          "vertices": 1424
+        },
+        "R1": {
+          "object": "BLD-001655_R1",
+          "triangles": 272,
+          "vertices": 554
+        },
+        "R2": {
+          "object": "BLD-001655_R2",
+          "triangles": 109,
+          "vertices": 225
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001655_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-001655_damaged",
+          "triangles": 278
+        },
+        "ruined": {
+          "object": "BLD-001655_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 704,
+          "vertices": 1424,
+          "materials": 1,
+          "min_meters": [
+            -2.4584999084472656,
+            0.0,
+            -2.4584999084472656
+          ],
+          "max_meters": [
+            4.545000076293945,
+            3.924999952316284,
+            3.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a71d4e54449f96629ee0d0a901e9962cf2c00370e91957e956cf394424cd436b"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 554,
+          "materials": 1,
+          "min_meters": [
+            -2.4584999084472656,
+            0.0,
+            -2.338172435760498
+          ],
+          "max_meters": [
+            4.545000076293945,
+            3.924999952316284,
+            3.40910005569458
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "818e5f3ef72d596b4fd422ed6c59356fa7a49dce5f6531f5ec0fd11adec064a6"
+        },
+        "R2": {
+          "triangles": 109,
+          "vertices": 225,
+          "materials": 1,
+          "min_meters": [
+            -2.215031862258911,
+            0.0,
+            -2.396860361099243
+          ],
+          "max_meters": [
+            4.545000076293945,
+            3.924999952316284,
+            3.40910005569458
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd058fb17c87598f3a9fce06d53f70aef9a5fad46353f4d885420bb9870ecdf9"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.029995918273926,
+            0.0,
+            -2.0205624103546143
+          ],
+          "max_meters": [
+            4.545000076293945,
+            2.0190000534057617,
+            3.271699905395508
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5d9b9ba6955fe3f29b9faf08482ae426874b4519d6c46d21095d62fd15baecd"
+        },
+        "damaged": {
+          "triangles": 278,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.4584999084472656,
+            0.0,
+            -2.338172435760498
+          ],
+          "max_meters": [
+            4.545000076293945,
+            3.924999952316284,
+            3.40910005569458
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98db12c4d71dd5bd9512aa880a4722b1b904084a0d7178e0a6668e4af0051bd2"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.9776999950408936,
+            0.0,
+            -1.4280999898910522
+          ],
+          "max_meters": [
+            2.099033832550049,
+            0.8675600290298462,
+            1.4280999898910522
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1df5891e2903b825ed023f65b1adb87d0c66af5bbdc568ad25ac9e3bbf0a76d9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001656",
+      "name": "Tropical Fruits Seasonal Foraging Camp",
+      "geometry_signature": "Tropical Fruits Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001656 Tropical Fruits Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001656_MASTER",
+          "triangles": 620,
+          "vertices": 1256
+        },
+        "R0": {
+          "object": "BLD-001656_R0",
+          "triangles": 620,
+          "vertices": 1256
+        },
+        "R1": {
+          "object": "BLD-001656_R1",
+          "triangles": 272,
+          "vertices": 554
+        },
+        "R2": {
+          "object": "BLD-001656_R2",
+          "triangles": 85,
+          "vertices": 177
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001656_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-001656_damaged",
+          "triangles": 278
+        },
+        "ruined": {
+          "object": "BLD-001656_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 620,
+          "vertices": 1256,
+          "materials": 1,
+          "min_meters": [
+            -4.679999828338623,
+            0.0,
+            -2.6070001125335693
+          ],
+          "max_meters": [
+            3.805000066757202,
+            4.159999847412109,
+            2.6070001125335693
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a60c9acebacbd2175b18895e6f0817479496ecd438315e12973437e33f04293"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 554,
+          "materials": 1,
+          "min_meters": [
+            -4.679999828338623,
+            0.0,
+            -2.4794044494628906
+          ],
+          "max_meters": [
+            3.805000066757202,
+            4.159999847412109,
+            2.4794044494628906
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "991ea9ce1039d8b60c14a43cde12fd154cbaa31c74eaf46e94f861be2bce6eb4"
+        },
+        "R2": {
+          "triangles": 85,
+          "vertices": 177,
+          "materials": 1,
+          "min_meters": [
+            -4.679999828338623,
+            0.0,
+            -2.5416371822357178
+          ],
+          "max_meters": [
+            3.109999895095825,
+            4.159999847412109,
+            2.5416371822357178
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3be648b8f631f85ef7dbd4e1c9954d484acdf8fb95580dcbec85e553cbd9ae5"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -4.679999828338623,
+            0.0,
+            -2.138683557510376
+          ],
+          "max_meters": [
+            3.805000066757202,
+            2.950000047683716,
+            2.138683557510376
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83ae85133d10a54d4e327a96037735f8ebbb37edd93ed71b9228a1acd9daa728"
+        },
+        "damaged": {
+          "triangles": 278,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -4.679999828338623,
+            0.0,
+            -2.4794044494628906
+          ],
+          "max_meters": [
+            3.805000066757202,
+            4.159999847412109,
+            3.225339412689209
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38fbb0a0cff45c97846482b5d03263154a18acfcc088df7ac0976c471d8f8fde"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.088399887084961,
+            0.0,
+            -1.6815999746322632
+          ],
+          "max_meters": [
+            2.314857244491577,
+            0.8769999742507935,
+            1.6815999746322632
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b553d5ae9eca5aef08f5218330edb1b6562ec49efb4ac0032c1b2368f0db1115"
+        }
+      }
+    },
+    {
+      "id": "BLD-001657",
+      "name": "Coastal Halophytes Seasonal Foraging Camp",
+      "geometry_signature": "Coastal Halophytes Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001657 Coastal Halophytes Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001657_MASTER",
+          "triangles": 548,
+          "vertices": 1112
+        },
+        "R0": {
+          "object": "BLD-001657_R0",
+          "triangles": 548,
+          "vertices": 1112
+        },
+        "R1": {
+          "object": "BLD-001657_R1",
+          "triangles": 224,
+          "vertices": 458
+        },
+        "R2": {
+          "object": "BLD-001657_R2",
+          "triangles": 73,
+          "vertices": 153
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001657_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001657_damaged",
+          "triangles": 230
+        },
+        "ruined": {
+          "object": "BLD-001657_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 548,
+          "vertices": 1112,
+          "materials": 1,
+          "min_meters": [
+            -4.715000152587891,
+            0.0,
+            -2.6454999446868896
+          ],
+          "max_meters": [
+            2.6454999446868896,
+            4.394999980926514,
+            2.6454999446868896
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b125d34a526d84ab9c27f6e52a237a52a4ad73c0275a75df07f4716a4fce920"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 458,
+          "materials": 1,
+          "min_meters": [
+            -4.715000152587891,
+            0.0,
+            -2.5160200595855713
+          ],
+          "max_meters": [
+            2.6454999446868896,
+            4.394999980926514,
+            2.5160200595855713
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e7b4709e6bc91fd360335efdd3ed2d105314dfb6876816c5fa1afcfbf84f682"
+        },
+        "R2": {
+          "triangles": 73,
+          "vertices": 153,
+          "materials": 1,
+          "min_meters": [
+            -4.715000152587891,
+            0.0,
+            -2.579171895980835
+          ],
+          "max_meters": [
+            2.6454999446868896,
+            4.394999980926514,
+            2.579171895980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "984a7c90ad88bf9016fda4cd169e2c5400722e50dd9e39b3c6af2094d03fe12e"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.715000152587891,
+            0.0,
+            -2.1693077087402344
+          ],
+          "max_meters": [
+            2.277600049972534,
+            2.0850000381469727,
+            2.1693077087402344
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd50d47b036e03308c93a453fdd293498bba88b1b43d0a4d239055fbd5d3d3a2"
+        },
+        "damaged": {
+          "triangles": 230,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -4.715000152587891,
+            0.0,
+            -2.5160200595855713
+          ],
+          "max_meters": [
+            2.6454999446868896,
+            4.394999980926514,
+            3.2603392601013184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f378d5a17cb541ae081a391fc5cd595f424c9fea5d92d41496d4ce2375ce5b85"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.1171000003814697,
+            0.0,
+            -1.5996999740600586
+          ],
+          "max_meters": [
+            2.2922990322113037,
+            0.8864399790763855,
+            1.5996999740600586
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fb0753d312df97fd5f5517cd1016aeee99f62b5f0bcf7cf22655ed95b249091"
+        }
+      }
+    },
+    {
+      "id": "BLD-001658",
+      "name": "Savanna Tubers Seasonal Foraging Camp",
+      "geometry_signature": "Savanna Tubers Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001658 Savanna Tubers Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001658_MASTER",
+          "triangles": 728,
+          "vertices": 1472
+        },
+        "R0": {
+          "object": "BLD-001658_R0",
+          "triangles": 728,
+          "vertices": 1472
+        },
+        "R1": {
+          "object": "BLD-001658_R1",
+          "triangles": 272,
+          "vertices": 554
+        },
+        "R2": {
+          "object": "BLD-001658_R2",
+          "triangles": 109,
+          "vertices": 225
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001658_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-001658_damaged",
+          "triangles": 278
+        },
+        "ruined": {
+          "object": "BLD-001658_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 728,
+          "vertices": 1472,
+          "materials": 1,
+          "min_meters": [
+            -2.799499988555908,
+            0.0,
+            -2.799499988555908
+          ],
+          "max_meters": [
+            4.855000019073486,
+            3.549999952316284,
+            3.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db680b73a06ca0cbeccaa44fdbe204caec3ebfb6f3b7729cc25971b7a0d6ceda"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 554,
+          "materials": 1,
+          "min_meters": [
+            -2.799499988555908,
+            0.0,
+            -2.662482738494873
+          ],
+          "max_meters": [
+            4.855000019073486,
+            3.549999952316284,
+            3.719099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bbcb6385e906426fd234e89a30295d125606125a9c4624abe22ba526ee8c75a5"
+        },
+        "R2": {
+          "triangles": 109,
+          "vertices": 225,
+          "materials": 1,
+          "min_meters": [
+            -2.5222623348236084,
+            0.0,
+            -2.7293107509613037
+          ],
+          "max_meters": [
+            4.855000019073486,
+            3.549999952316284,
+            3.719099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d546986c89d4dcadbc4e55a76171e4675ff0d795105169ee08d7dfe71a11d60"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.300812005996704,
+            0.0,
+            -2.2918038368225098
+          ],
+          "max_meters": [
+            4.855000019073486,
+            1.972000002861023,
+            3.581700086593628
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29016264e0d7d8316794ac836ee184aff620bf411467c3589d667ccefb9f4c1a"
+        },
+        "damaged": {
+          "triangles": 278,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.799499988555908,
+            0.0,
+            -2.662482738494873
+          ],
+          "max_meters": [
+            4.855000019073486,
+            3.549999952316284,
+            3.719099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f379911a43f10325cc0454ed7725b293634a6e66462f7b1a847740198a3d857"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2318999767303467,
+            0.0,
+            -1.6426000595092773
+          ],
+          "max_meters": [
+            2.3991153240203857,
+            0.8958799839019775,
+            1.6426000595092773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "314c006aa261ba8eead859549b1775c4d8b9a25b6fcd6cec7f747d37ed41550d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001659",
+      "name": "Tundra Berries Seasonal Foraging Camp",
+      "geometry_signature": "Tundra Berries Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001659 Tundra Berries Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001659_MASTER",
+          "triangles": 620,
+          "vertices": 1256
+        },
+        "R0": {
+          "object": "BLD-001659_R0",
+          "triangles": 620,
+          "vertices": 1256
+        },
+        "R1": {
+          "object": "BLD-001659_R1",
+          "triangles": 272,
+          "vertices": 554
+        },
+        "R2": {
+          "object": "BLD-001659_R2",
+          "triangles": 85,
+          "vertices": 177
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001659_frame",
+          "triangles": 144
+        },
+        "damaged": {
+          "object": "BLD-001659_damaged",
+          "triangles": 278
+        },
+        "ruined": {
+          "object": "BLD-001659_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 620,
+          "vertices": 1256,
+          "materials": 1,
+          "min_meters": [
+            -2.5999999046325684,
+            0.0,
+            -2.0460000038146973
+          ],
+          "max_meters": [
+            4.170000076293945,
+            3.7850000858306885,
+            2.0460000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6b1147eebc7e72894732364ade2f2c8501c4f2357bc75dcfe1b297576feb104"
+        },
+        "R1": {
+          "triangles": 272,
+          "vertices": 554,
+          "materials": 1,
+          "min_meters": [
+            -2.5999999046325684,
+            0.0,
+            -1.945861577987671
+          ],
+          "max_meters": [
+            4.170000076293945,
+            3.7850000858306885,
+            1.945861577987671
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "67f1a93ed2d35e81d1af5f683c3f4d05137f36b63ae5300f92674c23e48a21d3"
+        },
+        "R2": {
+          "triangles": 85,
+          "vertices": 177,
+          "materials": 1,
+          "min_meters": [
+            -2.5999999046325684,
+            0.0,
+            -1.9947024583816528
+          ],
+          "max_meters": [
+            4.170000076293945,
+            3.7850000858306885,
+            1.9947024583816528
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa4fcda0dba5154811bf62826ff6deec29f8aebb8747e9fb84313b3d9990c889"
+        },
+        "frame": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.5999999046325684,
+            0.0,
+            -1.6924479007720947
+          ],
+          "max_meters": [
+            4.170000076293945,
+            2.9030001163482666,
+            1.6924479007720947
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "93aca321bbf634f6cebb6bdf6fc2a32c741d3144a31123340101ddc893a5adab"
+        },
+        "damaged": {
+          "triangles": 278,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.5999999046325684,
+            0.0,
+            -1.945861577987671
+          ],
+          "max_meters": [
+            4.170000076293945,
+            3.7850000858306885,
+            2.715339422225952
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22827393e4da643dddb0c50e71d5eb18c4315864c7b90c760606a7857c64efa3"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.670199990272522,
+            0.0,
+            -1.7556999921798706
+          ],
+          "max_meters": [
+            2.048267364501953,
+            0.9053199887275696,
+            1.7556999921798706
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9dbd0da8ba3ecbfb222c1408adaae50f9bad2824b413efcee45672779ce979fa"
+        }
+      }
+    },
+    {
+      "id": "BLD-001660",
+      "name": "Riverbank Medicinals Seasonal Foraging Camp",
+      "geometry_signature": "Riverbank Medicinals Seasonal Foraging Camp / Round seasonal hut and collecting racks",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001660 Riverbank Medicinals Seasonal Foraging Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001660_MASTER",
+          "triangles": 548,
+          "vertices": 1112
+        },
+        "R0": {
+          "object": "BLD-001660_R0",
+          "triangles": 548,
+          "vertices": 1112
+        },
+        "R1": {
+          "object": "BLD-001660_R1",
+          "triangles": 224,
+          "vertices": 458
+        },
+        "R2": {
+          "object": "BLD-001660_R2",
+          "triangles": 73,
+          "vertices": 153
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001660_frame",
+          "triangles": 120
+        },
+        "damaged": {
+          "object": "BLD-001660_damaged",
+          "triangles": 230
+        },
+        "ruined": {
+          "object": "BLD-001660_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 548,
+          "vertices": 1112,
+          "materials": 1,
+          "min_meters": [
+            -4.486000061035156,
+            0.0,
+            -2.3935999870300293
+          ],
+          "max_meters": [
+            2.3935999870300293,
+            4.019999980926514,
+            2.3935999870300293
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dfad1a2cfaa5e429ce8df3602e6db47ae715b09cec547e8d6b53c88a513fe16d"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 458,
+          "materials": 1,
+          "min_meters": [
+            -4.486000061035156,
+            0.0,
+            -2.276448965072632
+          ],
+          "max_meters": [
+            2.3935999870300293,
+            4.019999980926514,
+            2.276448965072632
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "442990e716d060e54764534b4819d21d0e83566d7c0558027eafb545b3ee90c0"
+        },
+        "R2": {
+          "triangles": 73,
+          "vertices": 153,
+          "materials": 1,
+          "min_meters": [
+            -4.486000061035156,
+            0.0,
+            -2.333587408065796
+          ],
+          "max_meters": [
+            2.3935999870300293,
+            4.019999980926514,
+            2.333587408065796
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25416ca6eb8c2f7663078d29f93aad9acfa6ce442c151aaffeb47f70e33356df"
+        },
+        "frame": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.486000061035156,
+            0.0,
+            -1.9689390659332275
+          ],
+          "max_meters": [
+            2.066920042037964,
+            1.9900000095367432,
+            1.9689390659332275
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44143c81ecebe1c33448bb1097c7f77fe60f82e04105e8da2fe062449f2a7b4b"
+        },
+        "damaged": {
+          "triangles": 230,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -4.486000061035156,
+            0.0,
+            -2.276448965072632
+          ],
+          "max_meters": [
+            2.3935999870300293,
+            4.019999980926514,
+            3.031339406967163
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d84a018f52211625f691e5fe9e3a917ee78bc302a282ac651bdf2f63f005a7e1"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.929319977760315,
+            0.0,
+            -1.455399990081787
+          ],
+          "max_meters": [
+            2.078153133392334,
+            0.9147599935531616,
+            1.455399990081787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c8605a8f054f2bb6c12082730d334cac5041943f84c02375f44de3072f520b4"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Seasonal_Foraging_Camp_166_map.png",
+    "rects_pixels": {
+      "BLD-001651": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001652": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001653": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001654": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001655": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001656": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001657": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001658": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001659": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001660": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001651",
+      "BLD-001660"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

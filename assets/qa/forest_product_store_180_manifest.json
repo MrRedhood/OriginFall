@@ -1,0 +1,1574 @@
+{
+  "pack": "Forest_Product_Store_180",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001791",
+      "name": "Pine Resin Forest Product Store",
+      "geometry_signature": "Pine Resin Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001791 Pine Resin Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001791_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001791_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001791_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001791_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001791_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001791_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001791_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -4.074999809265137,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            6.5,
+            5.8981852531433105,
+            3.615000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41679445af3a33151e62182d436a628739063f62881e27e832d9a024505f31cb"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -4.074999809265137,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            6.5,
+            5.8981852531433105,
+            3.5272998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c6dc10412cf781ab4c9c52045a60e51c5ff3df0f02cb5659bf4c374452eef1d"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -4.074999809265137,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            6.5,
+            5.8981852531433105,
+            3.5272998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff118a4ea52dc3ae636740418a8bea50b8e5e46b4ced2e01ae82339e7e9e514a"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -4.024363994598389,
+            0.0,
+            -2.2697455883026123
+          ],
+          "max_meters": [
+            6.5,
+            3.876218557357788,
+            3.3701000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c49bf0aedad561bd4851046dfe2e1cb7161f84917e168ce5c4f48a66bd9779f7"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -4.074999809265137,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            6.5,
+            5.8981852531433105,
+            3.5272998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78bddabe5a90110699317da5c006f65a68ff3ae12873210dce9827b55734c144"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.924999952316284,
+            0.0,
+            -2.174999952316284
+          ],
+          "max_meters": [
+            3.924999952316284,
+            1.107100009918213,
+            2.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57eb25f0b10b3e59e2ce4d69f1a592356b8585511670c7f94a611a5a6e9a177d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001792",
+      "name": "Maple Sap Forest Product Store",
+      "geometry_signature": "Maple Sap Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001792 Maple Sap Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001792_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001792_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001792_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001792_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001792_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001792_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001792_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -6.454999923706055,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.059999942779541,
+            6.266983509063721,
+            3.365000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5542585826643f9442a7af60fa91af6b599f8596aa18aaa85d2039c8c726d535"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -6.454999923706055,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.059999942779541,
+            6.260052680969238,
+            3.2772998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5794f9fc7340be9d90da8c2a3b8b044f1cc0abf32701d419f92e86314699a3bc"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -6.454999923706055,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.059999942779541,
+            6.2767438888549805,
+            3.2772998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6753785b9c1f4089c11ab39aa7579017600b0e3f81ae6e7c46f1a6d7e4a3bf5"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -6.454999923706055,
+            0.0,
+            -2.0197455883026123
+          ],
+          "max_meters": [
+            3.9739303588867188,
+            3.9872183799743652,
+            3.1201000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0a74a5b6a724c5a385f28ba97384cf7f4dc23e5a6b14672af510d6e4a04d441"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -6.454999923706055,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.059999942779541,
+            6.165994644165039,
+            3.2772998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9e239da4800f9c13b203219ce75b0432960f58425048cf39f160ffaf07d6c12"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.880000114440918,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            3.880000114440918,
+            1.1165399551391602,
+            1.9249999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57194674722ea57c668f1cf7763ba462cde7faea562c3d48daa439ccc12c7ee5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001793",
+      "name": "Birch Sap Forest Product Store",
+      "geometry_signature": "Birch Sap Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001793 Birch Sap Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001793_MASTER",
+          "triangles": 1324,
+          "vertices": 2650
+        },
+        "R0": {
+          "object": "BLD-001793_R0",
+          "triangles": 868,
+          "vertices": 1738
+        },
+        "R1": {
+          "object": "BLD-001793_R1",
+          "triangles": 296,
+          "vertices": 594
+        },
+        "R2": {
+          "object": "BLD-001793_R2",
+          "triangles": 136,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001793_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-001793_damaged",
+          "triangles": 315
+        },
+        "ruined": {
+          "object": "BLD-001793_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 868,
+          "vertices": 1738,
+          "materials": 1,
+          "min_meters": [
+            -4.784999847412109,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.619999885559082,
+            6.069643020629883,
+            3.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "acb06aa3c5a47d5dba90c679640bcbfd2c79f12168fdabcbf61a8e89003bebea"
+        },
+        "R1": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -4.784999847412109,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.619999885559082,
+            6.064466953277588,
+            3.682300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6bded5bd2fa7678a7019922686a5204dcefbbcf393ce9502bb19a8d29da1657"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -4.784999847412109,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.619999885559082,
+            6.059828758239746,
+            3.682300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e949286d2032fa8740d836e95ca2aea61e9fa37c5fa21a07f1640decf1af1d05"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -4.784999847412109,
+            0.0,
+            -2.424745559692383
+          ],
+          "max_meters": [
+            6.619999885559082,
+            4.666999816894531,
+            3.525099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b36ab9693179382b4889f270c238ec85b194c0777f3d348c76c8e14bf5b8e71"
+        },
+        "damaged": {
+          "triangles": 315,
+          "vertices": 631,
+          "materials": 1,
+          "min_meters": [
+            -4.784999847412109,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.619999885559082,
+            6.059828758239746,
+            3.682300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7576f2483983dd3fd0cbe056e4baf852e727cd5af53a26a91743a5c2101a09d2"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.045000076293945,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            4.045000076293945,
+            1.125980019569397,
+            2.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4dc08b0b504ad6dcd23f909071d184906bd60cacd5fc015db54fc030fbc51fa0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001794",
+      "name": "Cork Bark Forest Product Store",
+      "geometry_signature": "Cork Bark Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001794 Cork Bark Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001794_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001794_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001794_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001794_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001794_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001794_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001794_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -6.045000076293945,
+            0.0,
+            -2.684999942779541
+          ],
+          "max_meters": [
+            3.6449999809265137,
+            5.572346210479736,
+            3.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f1fd68b75b591adec0c81643dffc1018cccee331abe36d204b339de3831b5b28"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -6.045000076293945,
+            0.0,
+            -2.684999942779541
+          ],
+          "max_meters": [
+            3.619999885559082,
+            5.572346210479736,
+            3.8873000144958496
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "195087fe294341d0ab575d9ba809ad7d21ca28060e2080f63d160f9a065ab227"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -6.045000076293945,
+            0.0,
+            -2.684999942779541
+          ],
+          "max_meters": [
+            3.619999885559082,
+            5.572346210479736,
+            3.8873000144958496
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b3240d3c0dd5e7c0ebf0d0d1fc8b9dc569f3f3b564105de8372fe0c421723b6"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -6.045000076293945,
+            0.0,
+            -2.6297457218170166
+          ],
+          "max_meters": [
+            3.5639302730560303,
+            3.8292183876037598,
+            3.73009991645813
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f3458fffb469514b6ae36b0c2fd7a5d2c982078734df84ecbe040e1e5a6a143"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -6.045000076293945,
+            0.0,
+            -2.684999942779541
+          ],
+          "max_meters": [
+            3.619999885559082,
+            5.572346210479736,
+            3.8873000144958496
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4839420c8c4e0c9b2549aab14c90e15fdc66a27837257afcbc75ad85c56ab518"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4700000286102295,
+            0.0,
+            -2.5350000858306885
+          ],
+          "max_meters": [
+            3.4700000286102295,
+            1.1354199647903442,
+            2.5350000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc56c62c6386b56ef4db5eea3f428ae75719d16c845f21c801b38b6bd2db2a0c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001795",
+      "name": "Tannin Bark Forest Product Store",
+      "geometry_signature": "Tannin Bark Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001795 Tannin Bark Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001795_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001795_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001795_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001795_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001795_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001795_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001795_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            6.385000228881836,
+            5.939983367919922,
+            3.484999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "52d5ac747f208c5b184d1235d9f9942967cca8c062024b18c28dcdcad1e1e8c1"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            6.385000228881836,
+            5.9330525398254395,
+            3.3973000049591064
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c54fe889d3e064d81b92d78e5ef60f11aec94dc0608f0ed36d5a87033441917"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            6.385000228881836,
+            5.949743747711182,
+            3.3973000049591064
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd10c4c6ec3aa5a01a2899b3d55f2efa7c28b8930a91c4cd9de2a23029ac5055"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -3.9093642234802246,
+            0.0,
+            -2.1397457122802734
+          ],
+          "max_meters": [
+            6.385000228881836,
+            3.940218448638916,
+            3.2400999069213867
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f0debc659ce0b0e53b57b0bf6fc75397404dee83ebe25460e3c4c523d4d3485"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            6.385000228881836,
+            5.83899450302124,
+            3.3973000049591064
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78e8b64df33946df85a30de06fe0eaa87b89767e0a7cb88b98996041c7afee24"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.809999942779541,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            3.809999942779541,
+            1.144860029220581,
+            2.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a8c10d0a4f96c264805f9b6eb6377e70eecf3b41acfd16e27822e84b8eb0be9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001796",
+      "name": "Wild Mushrooms Forest Product Store",
+      "geometry_signature": "Wild Mushrooms Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001796 Wild Mushrooms Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001796_MASTER",
+          "triangles": 1080,
+          "vertices": 2162
+        },
+        "R0": {
+          "object": "BLD-001796_R0",
+          "triangles": 744,
+          "vertices": 1490
+        },
+        "R1": {
+          "object": "BLD-001796_R1",
+          "triangles": 292,
+          "vertices": 586
+        },
+        "R2": {
+          "object": "BLD-001796_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001796_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-001796_damaged",
+          "triangles": 311
+        },
+        "ruined": {
+          "object": "BLD-001796_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 744,
+          "vertices": 1490,
+          "materials": 1,
+          "min_meters": [
+            -6.519999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            5.380000114440918,
+            6.441344261169434,
+            3.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1a57f7bf537a5d067a5dfec3f8dbf255451228b999d78870c134e217403401e"
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 586,
+          "materials": 1,
+          "min_meters": [
+            -6.519999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            5.380000114440918,
+            6.441344261169434,
+            3.7223000526428223
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fefd0c345d95917e6589712f564fb1c75efb4235fcd82e56db0fa5203dab21c4"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -6.519999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            4.684999942779541,
+            6.441344261169434,
+            3.7223000526428223
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73dbfbc12f9136c26690410bf6bcbf5efa8613ffc1dab728e426561ced39a81d"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -6.519999980926514,
+            0.0,
+            -2.46474552154541
+          ],
+          "max_meters": [
+            5.380000114440918,
+            4.619999885559082,
+            3.5650999546051025
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc26b91dbe0e9e4ecc52146e10f1830331be5d98a5e1587eed99ee0894485d7b"
+        },
+        "damaged": {
+          "triangles": 311,
+          "vertices": 623,
+          "materials": 1,
+          "min_meters": [
+            -6.519999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            5.380000114440918,
+            6.441344261169434,
+            3.7223000526428223
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9023b2d36687d2e1695ef83460e6dfa696115be307a40a023358ef417e01aa2b"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -2.369999885559082
+          ],
+          "max_meters": [
+            3.944999933242798,
+            1.1542999744415283,
+            2.369999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "846315672008d2a4705f545e57993f69045f5fb017b89d924761f2eab72b3ec9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001797",
+      "name": "Forest Nuts Forest Product Store",
+      "geometry_signature": "Forest Nuts Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001797 Forest Nuts Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001797_MASTER",
+          "triangles": 1008,
+          "vertices": 2018
+        },
+        "R0": {
+          "object": "BLD-001797_R0",
+          "triangles": 672,
+          "vertices": 1346
+        },
+        "R1": {
+          "object": "BLD-001797_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001797_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001797_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001797_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001797_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 672,
+          "vertices": 1346,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            4.15500020980835,
+            6.325381755828857,
+            3.7049999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a260ca0593d8ab5e887470833e509e66a86a90cb8853965f27cc3f771634a41b"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            4.130000114440918,
+            6.325381755828857,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31c5b76325bfad8bab93c05e5b9947054018253ac9fabcca9f18657bdce59b91"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            4.130000114440918,
+            6.325381755828857,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca1367ff3d3a76b92c23f63e8452a775e6fc443ab6463b524140e300a8d93230"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.359745740890503
+          ],
+          "max_meters": [
+            4.073930263519287,
+            4.1622185707092285,
+            3.460099935531616
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "341d5f1c41cf7b3753c92deb9c1a4c44e74c639b0b6b24e70f05d706cff09695"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            4.130000114440918,
+            6.325381755828857,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1ff2303ba34e6e954756b2a5fa8977260a64e9ff6548856564c842c16fad1eb"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.9800000190734863,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            3.9800000190734863,
+            1.1637400388717651,
+            2.265000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02caa9e0b4b6ff63a863a6f7a56298be95e824625af2bbec166aa4097841a749"
+        }
+      }
+    },
+    {
+      "id": "BLD-001798",
+      "name": "Tree Gums Forest Product Store",
+      "geometry_signature": "Tree Gums Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001798 Tree Gums Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001798_MASTER",
+          "triangles": 1380,
+          "vertices": 2760
+        },
+        "R0": {
+          "object": "BLD-001798_R0",
+          "triangles": 924,
+          "vertices": 1848
+        },
+        "R1": {
+          "object": "BLD-001798_R1",
+          "triangles": 292,
+          "vertices": 584
+        },
+        "R2": {
+          "object": "BLD-001798_R2",
+          "triangles": 144,
+          "vertices": 288
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001798_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001798_damaged",
+          "triangles": 300
+        },
+        "ruined": {
+          "object": "BLD-001798_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 924,
+          "vertices": 1848,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            6.695000171661377,
+            5.612983703613281,
+            3.759999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d3c88f3805df45398a881757227eee518c8361076af91d8210a2b4e9eb51cfd"
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 584,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            6.695000171661377,
+            5.606052875518799,
+            3.672300100326538
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85b366f53feb5942802fc62eb4acfb470a6e9576455bb608900e4676280a0334"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            6.695000171661377,
+            5.622744083404541,
+            3.672300100326538
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84d01c6f72eaa284233987315ce103acc2e4ca583a1455fb14a4ad6450d44ad5"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -4.219364166259766,
+            0.0,
+            -2.414745569229126
+          ],
+          "max_meters": [
+            6.695000171661377,
+            3.893218517303467,
+            3.5151000022888184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "652cba68cc3574b7e6de9ee73f91c652778c6ea55d6f31e5fe0c40c3475192bb"
+        },
+        "damaged": {
+          "triangles": 300,
+          "vertices": 602,
+          "materials": 1,
+          "min_meters": [
+            -4.300000190734863,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            6.695000171661377,
+            5.511994361877441,
+            3.672300100326538
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd28d655ec0c3ed1ca0ce7633df0a3be4f16a8c73663b81071717c7183b1197d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.119999885559082,
+            0.0,
+            -2.319999933242798
+          ],
+          "max_meters": [
+            4.119999885559082,
+            1.1731799840927124,
+            2.319999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87ae3399ff9b6ec1431fd99c7d9bc5ca6a3e34face7439f9c13bfa318a23cb63"
+        }
+      }
+    },
+    {
+      "id": "BLD-001799",
+      "name": "Medicinal Bark Forest Product Store",
+      "geometry_signature": "Medicinal Bark Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001799 Medicinal Bark Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001799_MASTER",
+          "triangles": 1080,
+          "vertices": 2162
+        },
+        "R0": {
+          "object": "BLD-001799_R0",
+          "triangles": 744,
+          "vertices": 1490
+        },
+        "R1": {
+          "object": "BLD-001799_R1",
+          "triangles": 292,
+          "vertices": 586
+        },
+        "R2": {
+          "object": "BLD-001799_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001799_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-001799_damaged",
+          "triangles": 311
+        },
+        "ruined": {
+          "object": "BLD-001799_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 744,
+          "vertices": 1490,
+          "materials": 1,
+          "min_meters": [
+            -4.175000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.010000228881836,
+            6.114557266235352,
+            3.9049999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ed2a29f67c6c4e540df1a711f129a4456a24559b23c26bc40556b1aae57a169"
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 586,
+          "materials": 1,
+          "min_meters": [
+            -4.175000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.010000228881836,
+            6.114557266235352,
+            3.8173000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56bf6938e4a2041b8f459da0e08eed98f6cea4887303b745eda5dbd749cc5732"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -4.175000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.010000228881836,
+            6.114557266235352,
+            3.8173000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9a670a953c1d4bb2840e732ea91eaf76d09f65c901d2ba66a7ca93847329f18"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -4.175000190734863,
+            0.0,
+            -2.5597455501556396
+          ],
+          "max_meters": [
+            6.010000228881836,
+            4.572999954223633,
+            3.660099983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6f0bc2a3eb12f7cacf4ede3450393f45d9e2a3fdef24ea9a36623a0a28024a3"
+        },
+        "damaged": {
+          "triangles": 311,
+          "vertices": 623,
+          "materials": 1,
+          "min_meters": [
+            -4.175000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            6.010000228881836,
+            6.114557266235352,
+            3.8173000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7109798d19421386bc09f7ee81615e8c3a9d9762bf16420c31320508bd3219ba"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.434999942779541,
+            0.0,
+            -2.4649999141693115
+          ],
+          "max_meters": [
+            3.434999942779541,
+            1.1826200485229492,
+            2.4649999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e0181f977a7c843b69898676b3885b57f37441ce03d3b8cf644fefdc08ad5882"
+        }
+      }
+    },
+    {
+      "id": "BLD-001800",
+      "name": "Forest Honey Forest Product Store",
+      "geometry_signature": "Forest Honey Forest Product Store / Forest warehouse with raised receiving deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001800 Forest Honey Forest Product Store",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001800_MASTER",
+          "triangles": 1008,
+          "vertices": 2018
+        },
+        "R0": {
+          "object": "BLD-001800_R0",
+          "triangles": 672,
+          "vertices": 1346
+        },
+        "R1": {
+          "object": "BLD-001800_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001800_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001800_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001800_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001800_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 672,
+          "vertices": 1346,
+          "materials": 1,
+          "min_meters": [
+            -6.326000213623047,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.9260001182556152,
+            5.995230197906494,
+            3.5199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f97314d8a1d5cf8149ebd4bd9cc3d4360d9aa5cc22546f67471c423a12ccb1d"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -6.326000213623047,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.9010000228881836,
+            5.995230197906494,
+            3.432300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f667d0614f1d632ca4e5f156401de1ec27597a37afdc8d638b85b0c4df56338"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -6.326000213623047,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.9010000228881836,
+            5.986597061157227,
+            3.432300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8767fe53fb565d3061d738690fd9f0f70d710cfcef3224ed606f879ea374dc96"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -6.326000213623047,
+            0.0,
+            -2.174745559692383
+          ],
+          "max_meters": [
+            3.8449301719665527,
+            4.115218639373779,
+            3.275099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1e1cf0e56cfa6d2277eeb79379afb3a0bbc3a8d2483bc4ca277b9afd8c9bfb9"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -6.326000213623047,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.9010000228881836,
+            5.986597061157227,
+            3.432300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f342d5ee4f6c25349124759349409b83402561e15ee06e5e7ab16f57b143e09a"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.750999927520752,
+            0.0,
+            -2.0799999237060547
+          ],
+          "max_meters": [
+            3.750999927520752,
+            1.1920599937438965,
+            2.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a17252622a10d4d466b5632db38dde7f6d7afa8cf14f4a502332deed9fe6305"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Forest_Product_Store_180_map.png",
+    "rects_pixels": {
+      "BLD-001791": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001792": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001793": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001794": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001795": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001796": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001797": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001798": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001799": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001800": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001791",
+      "BLD-001800"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

@@ -1,0 +1,1574 @@
+{
+  "pack": "Tidal_Harvest_Camp_181",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001801",
+      "name": "Edible Seaweed Tidal Harvest Camp",
+      "geometry_signature": "Edible Seaweed Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001801 Edible Seaweed Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001801_MASTER",
+          "triangles": 900,
+          "vertices": 1802
+        },
+        "R0": {
+          "object": "BLD-001801_R0",
+          "triangles": 564,
+          "vertices": 1130
+        },
+        "R1": {
+          "object": "BLD-001801_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001801_R2",
+          "triangles": 84,
+          "vertices": 170
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001801_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001801_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001801_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 564,
+          "vertices": 1130,
+          "materials": 1,
+          "min_meters": [
+            -2.7750000953674316,
+            0.0,
+            -2.049999952316284
+          ],
+          "max_meters": [
+            4.934999942779541,
+            4.609579086303711,
+            2.755000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "602f96e9475de5b1a90c5716df985f70c5f7bf13ac903179268a6d84ab8cb136"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -2.7750000953674316,
+            0.0,
+            -2.049999952316284
+          ],
+          "max_meters": [
+            4.934999942779541,
+            4.599540710449219,
+            2.755000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e74342b345797f0d0bef465521eb0ea2da717c03feee18a3704b9cd99c1ccf5"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 170,
+          "materials": 1,
+          "min_meters": [
+            -2.7750000953674316,
+            0.0,
+            -2.049999952316284
+          ],
+          "max_meters": [
+            4.934999942779541,
+            4.599540710449219,
+            2.755000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7315e78218e09c09fb336bcbaf8b3cdc5758a31771c59566dd97ffc24c686b8c"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -2.7243642807006836,
+            0.0,
+            -1.9947454929351807
+          ],
+          "max_meters": [
+            4.934999942779541,
+            2.8662185668945312,
+            2.002394199371338
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f249ff18b197044b17f84c1a5d71555c93191a91260c6246a8c86d9762ca0cc3"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -2.7750000953674316,
+            0.0,
+            -2.049999952316284
+          ],
+          "max_meters": [
+            4.934999942779541,
+            4.599540710449219,
+            2.7553393840789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18bee3ded731cd70bcdcb0fc6c4ebdcc8e013afc2a56ff0d5399f16ad1bda95a"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.625,
+            0.0,
+            -1.899999976158142
+          ],
+          "max_meters": [
+            2.625,
+            1.042199969291687,
+            1.899999976158142
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f6c2e6977b396d8ef1bed599834374e0b824307cc643939e150189238b5905f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001802",
+      "name": "Kelp Tidal Harvest Camp",
+      "geometry_signature": "Kelp Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001802 Kelp Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001802_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001802_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001802_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001802_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001802_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001802_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001802_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -4.889999866485596,
+            0.0,
+            -1.8300001621246338
+          ],
+          "max_meters": [
+            2.759999990463257,
+            4.976983547210693,
+            2.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b45bc86d9a933bea045b037675775088a2ef9fa8491e460f91bec74f4246e84c"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -4.889999866485596,
+            0.0,
+            -1.8300000429153442
+          ],
+          "max_meters": [
+            2.759999990463257,
+            4.970052719116211,
+            2.8241000175476074
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e85d25eed5e77482a3058893d9cadd34fa0971a1e55a4e1c5e10d0bfc579e67"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -4.889999866485596,
+            0.0,
+            -1.8300000429153442
+          ],
+          "max_meters": [
+            2.759999990463257,
+            4.986743927001953,
+            2.8241000175476074
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cc87b7dc890021d7c567bc2143d8f1d969d5379ab9a65976d07aaa6a0b8d239"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -4.889999866485596,
+            0.0,
+            -1.7447454929351807
+          ],
+          "max_meters": [
+            2.6739301681518555,
+            2.9772183895111084,
+            2.6867001056671143
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b750195e59b60166b9bd69945ccf87e05d1cf58003ba462b068f0aeed71af2a6"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -4.889999866485596,
+            0.0,
+            -1.8300000429153442
+          ],
+          "max_meters": [
+            2.759999990463257,
+            4.875994682312012,
+            2.8241000175476074
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec8d95ad81291a1d09b0951859aa639c2e559becfdfd5b9b21550cc6ae42e31e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.5799999237060547,
+            0.0,
+            -1.649999976158142
+          ],
+          "max_meters": [
+            2.5799999237060547,
+            1.0516400337219238,
+            1.649999976158142
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "342f0088a95bf84a8277126f2f1da59b9cdbb297875dffd0198f80c71442141a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001803",
+      "name": "Mussels Tidal Harvest Camp",
+      "geometry_signature": "Mussels Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001803 Mussels Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001803_MASTER",
+          "triangles": 948,
+          "vertices": 1898
+        },
+        "R0": {
+          "object": "BLD-001803_R0",
+          "triangles": 612,
+          "vertices": 1226
+        },
+        "R1": {
+          "object": "BLD-001803_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001803_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001803_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001803_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001803_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 612,
+          "vertices": 1226,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.054999828338623,
+            4.773290157318115,
+            2.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5bb41cfc80fd4620d4d9b310e5f694f8e1941f62b0086e3628826290e2a5119"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.054999828338623,
+            4.773290157318115,
+            2.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "704075680eafa2c55484c8d6a1502381b4de0cffdbaf8a119d22e2b3de4dcbea"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.054999828338623,
+            4.773290157318115,
+            2.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17d913e3912d5d362ad017bef674729cb7f9ba2f05ddfc97ba0093c96b25372f"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.1497457027435303
+          ],
+          "max_meters": [
+            5.054999828338623,
+            3.6570000648498535,
+            2.1573941707611084
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38087452757b531600b002fc47968a8d7cbb8936dc6f4da460128db349d45498"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.054999828338623,
+            4.773290157318115,
+            2.91033935546875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aea0c1edba1640831172865823c02821b52bddd308f1dba2c9470534d54db2da"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.744999885559082,
+            0.0,
+            -2.055000066757202
+          ],
+          "max_meters": [
+            2.744999885559082,
+            1.061079978942871,
+            2.055000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af0912c9264f24f0eace2df173551cdc05dab01414c2cf8f307769e590873a4c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001804",
+      "name": "Oysters Tidal Harvest Camp",
+      "geometry_signature": "Oysters Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001804 Oysters Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001804_MASTER",
+          "triangles": 900,
+          "vertices": 1802
+        },
+        "R0": {
+          "object": "BLD-001804_R0",
+          "triangles": 564,
+          "vertices": 1130
+        },
+        "R1": {
+          "object": "BLD-001804_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001804_R2",
+          "triangles": 84,
+          "vertices": 170
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001804_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001804_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001804_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 564,
+          "vertices": 1130,
+          "materials": 1,
+          "min_meters": [
+            -4.480000019073486,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            2.3450000286102295,
+            4.281662464141846,
+            3.115000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a11d2c15dec02b16baaccfeb2351628e3c5c0a8219d5d40dd166b38c2cc7cf4"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -4.480000019073486,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            2.319999933242798,
+            4.280397891998291,
+            3.115000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b0ec5059591b74764e22aa53e349a82d4ee790340a5f74f9d3f02534950104a"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 170,
+          "materials": 1,
+          "min_meters": [
+            -4.480000019073486,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            2.319999933242798,
+            4.280397891998291,
+            3.115000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4bbbfb2f763b684ea30010e3c86888ad6aa03ef475d0e024b5bce67bc8206ba9"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -4.480000019073486,
+            0.0,
+            -2.354745626449585
+          ],
+          "max_meters": [
+            2.263930320739746,
+            2.819218397140503,
+            2.362394094467163
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9584435b5db7179827176c26f6a983c356652694939471d57a71ac05c9700a57"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -4.480000019073486,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            2.319999933242798,
+            4.280397891998291,
+            3.1153392791748047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8cbcc59bd251611a2d36379d89b3e89b2b9bb6d8f4e65ee2c4eca1e6952b085"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.1700000762939453,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            2.3151614665985107,
+            1.070520043373108,
+            2.259999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "898bf0a6c837856ca3f87809c264dde18c6ca855c584460100e605b8d9cbb8b9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001805",
+      "name": "Clams Tidal Harvest Camp",
+      "geometry_signature": "Clams Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001805 Clams Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001805_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001805_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001805_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001805_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001805_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001805_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001805_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -2.690000057220459,
+            0.0,
+            -1.9500000476837158
+          ],
+          "max_meters": [
+            4.820000171661377,
+            4.6499834060668945,
+            3.0299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b4511c840e2438708b3d0c8b64ba43fbd3d2a7c638c20f5dfc18c5708d3ca6f"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.690000057220459,
+            0.0,
+            -1.9500000476837158
+          ],
+          "max_meters": [
+            4.820000171661377,
+            4.643052577972412,
+            2.9440999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c137bf10ede56deff2890717608e4e7123dd08fdcbdfa4e961470300ac55cec"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -2.690000057220459,
+            0.0,
+            -1.9500000476837158
+          ],
+          "max_meters": [
+            4.820000171661377,
+            4.659743785858154,
+            2.9440999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3af4d55237b2c31bc1ac9b8878738773ae8bae30d2735ee1553b04d2241c683b"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.6093642711639404,
+            0.0,
+            -1.8647454977035522
+          ],
+          "max_meters": [
+            4.820000171661377,
+            2.930218458175659,
+            2.8066999912261963
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d90ba8bc01417373a1b6a6fdf6e14d2a833d0e93265dfd7ce6eb59ff878b90d3"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -2.690000057220459,
+            0.0,
+            -1.9500000476837158
+          ],
+          "max_meters": [
+            4.820000171661377,
+            4.548994541168213,
+            2.9440999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fefd63b34c356587ea3eb947494ffc53cccaa303b6e2452bc331259682c5feb5"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.509999990463257,
+            0.0,
+            -1.7699999809265137
+          ],
+          "max_meters": [
+            2.509999990463257,
+            1.0799599885940552,
+            1.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7362603b5c757204d512461dab46bff5ed83706333d3217a2833815ec7d343e6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001806",
+      "name": "Crabs Tidal Harvest Camp",
+      "geometry_signature": "Crabs Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001806 Crabs Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001806_MASTER",
+          "triangles": 948,
+          "vertices": 1898
+        },
+        "R0": {
+          "object": "BLD-001806_R0",
+          "triangles": 612,
+          "vertices": 1226
+        },
+        "R1": {
+          "object": "BLD-001806_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001806_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001806_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001806_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001806_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 612,
+          "vertices": 1226,
+          "materials": 1,
+          "min_meters": [
+            -4.954999923706055,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            4.079999923706055,
+            5.154850482940674,
+            2.950000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab2a4a8deb1f5876246c405f98a94cc7a46f3e7e40c467394736c0f0ef79603d"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -4.954999923706055,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            4.079999923706055,
+            5.149332046508789,
+            2.950000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65be599590b4408a78dbc214fcb1fd5fd238124072561f3e934d7e6a4e897126"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -4.954999923706055,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            3.384999990463257,
+            5.149332046508789,
+            2.950000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a16656bc9ac51ec9aec044e103a441f1ff829691c9e2af74aaa97e1d9264c62"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -4.954999923706055,
+            0.0,
+            -2.1897456645965576
+          ],
+          "max_meters": [
+            4.079999923706055,
+            3.609999895095825,
+            2.1973941326141357
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bbbcb94e5ebb9c60d895dba2b8e4a86dc8af5e5c6e456871517840465058f1ca"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -4.954999923706055,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            4.079999923706055,
+            5.149332046508789,
+            2.9503393173217773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2196562f925bf6b10b888e1d6949c40e6e415ea9cc311712022e53b2ca2695d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.6449999809265137,
+            0.0,
+            -2.0950000286102295
+          ],
+          "max_meters": [
+            2.6449999809265137,
+            1.089400053024292,
+            2.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a174c3d304e94c4838d956fe6c9c5fae8ebf7959cca53761627381a3a72d1837"
+        }
+      }
+    },
+    {
+      "id": "BLD-001807",
+      "name": "Sea Salt Tidal Harvest Camp",
+      "geometry_signature": "Sea Salt Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001807 Sea Salt Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001807_MASTER",
+          "triangles": 876,
+          "vertices": 1754
+        },
+        "R0": {
+          "object": "BLD-001807_R0",
+          "triangles": 540,
+          "vertices": 1082
+        },
+        "R1": {
+          "object": "BLD-001807_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001807_R2",
+          "triangles": 84,
+          "vertices": 170
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001807_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001807_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001807_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 540,
+          "vertices": 1082,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            2.8550000190734863,
+            5.028494834899902,
+            2.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9b716aca3ab78011e1832dd7e8bdae1fa730d5976112a8ddf396ecf6b250c82"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            2.8299999237060547,
+            5.0264973640441895,
+            2.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8251b2edeba194525ba7e4177ef45aa0418971627b5fc1a2dd33ee1e863170dc"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 170,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            2.8299999237060547,
+            5.020999908447266,
+            2.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cdfb143f34b33ece09ec3f483e1f070b06bf8320db99f75020639369a01c002"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -2.0847456455230713
+          ],
+          "max_meters": [
+            2.773930311203003,
+            3.1522185802459717,
+            2.0923941135406494
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6edb5c98ae86b07c1bdf4634dae46487915bbcdb8ee420538977c9a45304bcf7"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            2.8299999237060547,
+            5.020999908447266,
+            2.845339298248291
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9414fb36c21ca85006f61830c349fa2e23ab4f5a72b2be4dc8b53f1bcd8f3ddc"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -1.9900000095367432
+          ],
+          "max_meters": [
+            2.680000066757202,
+            1.0988399982452393,
+            1.9900000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d2665da88401fcbe149401708e5a57f4c02bcebdd26d7d6f77526ff41f8b37d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001808",
+      "name": "Driftwood Tidal Harvest Camp",
+      "geometry_signature": "Driftwood Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001808 Driftwood Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001808_MASTER",
+          "triangles": 1136,
+          "vertices": 2272
+        },
+        "R0": {
+          "object": "BLD-001808_R0",
+          "triangles": 800,
+          "vertices": 1600
+        },
+        "R1": {
+          "object": "BLD-001808_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001808_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001808_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001808_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001808_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 800,
+          "vertices": 1600,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            5.130000114440918,
+            4.322983741760254,
+            3.305000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5302c4862eb4eae2adcf219ebba38b6151a7b0e57c8b4100dfaf735ab046abc"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            5.130000114440918,
+            4.3160529136657715,
+            3.219099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eeeb95fae9c56182e17a04321d16b98f9d17158dd8e46a75e2bd949d96cf283d"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            5.130000114440918,
+            4.332744121551514,
+            3.219099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95135475e92f82ab2a3ffaa1c6f3b3f08b1186083e9edeaf34098df27f0d311e"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.9193642139434814,
+            0.0,
+            -2.1397457122802734
+          ],
+          "max_meters": [
+            5.130000114440918,
+            2.88321852684021,
+            3.081700086593628
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "acf89a163d5a9cf3e0cb8a25e97921a7d9490495c9975c2798a3f6316b2a479a"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            5.130000114440918,
+            4.221994400024414,
+            3.219099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8285abadb5f85f3a39e8eec6300c3bda73c90084a6bb76cb38af2787720d3069"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.819999933242798,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            2.819999933242798,
+            1.1082799434661865,
+            2.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1d824b54252f9ddd88798ef88a8feab7313c880f1a97de97b7f1bba7de173ba"
+        }
+      }
+    },
+    {
+      "id": "BLD-001809",
+      "name": "Coastal Reeds Tidal Harvest Camp",
+      "geometry_signature": "Coastal Reeds Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001809 Coastal Reeds Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001809_MASTER",
+          "triangles": 948,
+          "vertices": 1898
+        },
+        "R0": {
+          "object": "BLD-001809_R0",
+          "triangles": 612,
+          "vertices": 1226
+        },
+        "R1": {
+          "object": "BLD-001809_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001809_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001809_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001809_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001809_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 612,
+          "vertices": 1226,
+          "materials": 1,
+          "min_meters": [
+            -2.875,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            4.445000171661377,
+            4.826006889343262,
+            3.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a0b24e082906f53cba9f822b06a8527fa1f0ed43e9613e34aa1d4d6076734d5"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -2.875,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            4.445000171661377,
+            4.826006889343262,
+            3.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5473ae14b37461002ae98e310771fc62271579c2222292942ed74298511adb06"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -2.875,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            4.445000171661377,
+            4.826006889343262,
+            3.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a750ea45853d226a35e98d778d5c6086c6bc2045000a7e314463e37aa0b0a05"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.875,
+            0.0,
+            -2.284745693206787
+          ],
+          "max_meters": [
+            4.445000171661377,
+            3.562999963760376,
+            2.2923941612243652
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce5e039de4a7df6cfe5977858e1db13e0fa7f51c6d9e2e00b455321ac3f8cacb"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -2.875,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            4.445000171661377,
+            4.826006889343262,
+            3.045339345932007
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2cb4f6e1e5e61ad667ad9b02b5b21452aad6f770b4661fe0546852fee2896c9"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.134999990463257,
+            0.0,
+            -2.190000057220459
+          ],
+          "max_meters": [
+            2.265122652053833,
+            1.1177200078964233,
+            2.190000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01f8748351aa6ca3838e779ceb21ea115845964a00e789d68d09e05a71c0bbb4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001810",
+      "name": "Marine Shells Tidal Harvest Camp",
+      "geometry_signature": "Marine Shells Tidal Harvest Camp / Shore shelter and raised landing rack",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001810 Marine Shells Tidal Harvest Camp",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001810_MASTER",
+          "triangles": 876,
+          "vertices": 1754
+        },
+        "R0": {
+          "object": "BLD-001810_R0",
+          "triangles": 540,
+          "vertices": 1082
+        },
+        "R1": {
+          "object": "BLD-001810_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001810_R2",
+          "triangles": 84,
+          "vertices": 170
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001810_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001810_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001810_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 540,
+          "vertices": 1082,
+          "materials": 1,
+          "min_meters": [
+            -4.761000156402588,
+            0.0,
+            -1.9550000429153442
+          ],
+          "max_meters": [
+            2.625999927520752,
+            4.705443859100342,
+            2.6600000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "be443ecbc4e2751ce8464fe584b57f8b80de9bb3a609ae0b1d02a68127897cab"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -4.761000156402588,
+            0.0,
+            -1.9550000429153442
+          ],
+          "max_meters": [
+            2.6010000705718994,
+            4.704287052154541,
+            2.6600000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab998be6be66a0ec720f9ae3ca043c253f91b92820c74c00b84ad82b3e219c98"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 170,
+          "materials": 1,
+          "min_meters": [
+            -4.761000156402588,
+            0.0,
+            -1.9550000429153442
+          ],
+          "max_meters": [
+            2.6010000705718994,
+            4.701282978057861,
+            2.6600000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c04dae341085ca23bcb471db7e0521b59c1c5e71f09e9b46a5ddbebcfaaa076e"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -4.761000156402588,
+            0.0,
+            -1.8997454643249512
+          ],
+          "max_meters": [
+            2.5449302196502686,
+            3.1052184104919434,
+            1.9073940515518188
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e9706c9bb9e44862c9883d442953ead2a32c3813c11fa39c79bb4a6aad93a17"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -4.761000156402588,
+            0.0,
+            -1.9550000429153442
+          ],
+          "max_meters": [
+            2.6010000705718994,
+            4.701282978057861,
+            2.66033935546875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d02384e66539713a20757471bdf5a1a599287cf3d94994c64f50bebde934071"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.4509999752044678,
+            0.0,
+            -1.8049999475479126
+          ],
+          "max_meters": [
+            2.4509999752044678,
+            1.1271599531173706,
+            1.8049999475479126
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0448d3b19ba9d500061b347085d072f132bc3dd8ccb03705ff7c1d2171b4bc87"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Tidal_Harvest_Camp_181_map.png",
+    "rects_pixels": {
+      "BLD-001801": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001802": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001803": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001804": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001805": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001806": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001807": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001808": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001809": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001810": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001801",
+      "BLD-001810"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

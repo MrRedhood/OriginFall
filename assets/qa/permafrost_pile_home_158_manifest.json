@@ -1,0 +1,1574 @@
+{
+  "pack": "Permafrost_Pile_Home_158",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001571",
+      "name": "Coastal Tundra Permafrost Pile Home",
+      "geometry_signature": "Coastal Tundra Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001571 Coastal Tundra Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001571_MASTER",
+          "triangles": 1458,
+          "vertices": 2908
+        },
+        "R0": {
+          "object": "BLD-001571_R0",
+          "triangles": 1122,
+          "vertices": 2236
+        },
+        "R1": {
+          "object": "BLD-001571_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001571_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001571_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001571_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001571_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1122,
+          "vertices": 2236,
+          "materials": 1,
+          "min_meters": [
+            -3.744999885559082,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.744999885559082,
+            6.395983695983887,
+            5.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a1f3fe69b1cbdf3f63f342d46cb18272487e2bcfd15a90e07169f3859f91d241"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.744999885559082,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.744999885559082,
+            6.389052867889404,
+            5.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5bcc71ac98bbc0c277484ad794ffa60fc30c0da2c573de4b2dccfd0ac970cd7"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.744999885559082,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.744999885559082,
+            6.4057440757751465,
+            5.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "102de8933ead853b6a98839a4c9877f9bb49cbf5a651507930aeabdb4cd87f46"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.744999885559082,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.744999885559082,
+            4.236218452453613,
+            3.694999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "850579343d5fbe01968589687fa1f871d0bea72c46ff172ed33a8b3d6e23bd10"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.744999885559082,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.744999885559082,
+            6.294994354248047,
+            5.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "541300457160f3d2e8fbbf7b9e6aeff3fd8bc240ef524278c45b34ee424fe913"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.879699945449829,
+            0.0,
+            -1.997499942779541
+          ],
+          "max_meters": [
+            3.06186842918396,
+            1.6734999418258667,
+            1.997499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f54d3c0a4d8b3948222a1b319284cfb4a460ab79681b0499a860bcf5c625808"
+        }
+      }
+    },
+    {
+      "id": "BLD-001572",
+      "name": "Inland Tundra Permafrost Pile Home",
+      "geometry_signature": "Inland Tundra Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001572 Inland Tundra Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001572_MASTER",
+          "triangles": 1248,
+          "vertices": 2488
+        },
+        "R0": {
+          "object": "BLD-001572_R0",
+          "triangles": 912,
+          "vertices": 1816
+        },
+        "R1": {
+          "object": "BLD-001572_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001572_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001572_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001572_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001572_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 912,
+          "vertices": 1816,
+          "materials": 1,
+          "min_meters": [
+            -4.014999866485596,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            4.014999866485596,
+            6.646983623504639,
+            5.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "607172bd56f3df26413c5e24f3c5ca70604f8246f5c272303bef321dba885620"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -4.014999866485596,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            4.014999866485596,
+            6.640052795410156,
+            5.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa160e73302be6bff8c8c08b72f9bcd75c6dbff0204291814a849e83560713a7"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -4.014999866485596,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            4.014999866485596,
+            6.656744003295898,
+            5.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bef24ae1142a0a955c388a76aaf362dbf8adcefb7b89cc8cd797f57dda74c0a7"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.014999866485596,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            4.014999866485596,
+            4.3472185134887695,
+            3.444999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2045790acba1d39f9b8db8dc19503874c6e929f028aeac39c19303fed3dbb09a"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -4.014999866485596,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            4.014999866485596,
+            6.545994281768799,
+            5.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11b1163e3f1dcbac4485a4378ec22af4cd711a6d4e13fcde3a3557a71a3250f2"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.101099967956543,
+            0.0,
+            -1.8025000095367432
+          ],
+          "max_meters": [
+            3.1201579570770264,
+            1.6829400062561035,
+            1.8025000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07add72d533137828239ee01b16f3214a06aeb914589bf62695a05eecb2c2acd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001573",
+      "name": "Alpine Tundra Permafrost Pile Home",
+      "geometry_signature": "Alpine Tundra Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001573 Alpine Tundra Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001573_MASTER",
+          "triangles": 1434,
+          "vertices": 2860
+        },
+        "R0": {
+          "object": "BLD-001573_R0",
+          "triangles": 1098,
+          "vertices": 2188
+        },
+        "R1": {
+          "object": "BLD-001573_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001573_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001573_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001573_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001573_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1098,
+          "vertices": 2188,
+          "materials": 1,
+          "min_meters": [
+            -4.179999828338623,
+            0.0,
+            -2.7899999618530273
+          ],
+          "max_meters": [
+            4.179999828338623,
+            6.647983551025391,
+            5.534999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4842cc33049aa5b9044bfced57aeb9059dd23192f9763c9b621cb8003f29413d"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -4.179999828338623,
+            0.0,
+            -2.7899999618530273
+          ],
+          "max_meters": [
+            4.179999828338623,
+            6.641052722930908,
+            5.534999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34e33543051067c8e726bfb3ee981ec2b00d10a7539331ac1000c49074fba400"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -4.179999828338623,
+            0.0,
+            -2.7899999618530273
+          ],
+          "max_meters": [
+            4.179999828338623,
+            6.65774393081665,
+            5.534999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "32208213453e23d0c044913d0768b2335a1e22f783f1eace48ce4cf86165c175"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.179999828338623,
+            0.0,
+            -2.7899999618530273
+          ],
+          "max_meters": [
+            4.179999828338623,
+            4.458218574523926,
+            3.8499999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dda5dff64769e67b9b64d9e480fa2b68556982186b71f29bca1060765c7999f2"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -4.179999828338623,
+            0.0,
+            -2.7899999618530273
+          ],
+          "max_meters": [
+            4.179999828338623,
+            6.546994686126709,
+            5.534999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35aa1e4fc26e2f3e3ed340b8aa67ec8cbab473e0597f933745e5cc49ea8b5df2"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.2363998889923096,
+            0.0,
+            -2.1184000968933105
+          ],
+          "max_meters": [
+            3.3871688842773438,
+            1.6923799514770508,
+            2.1184000968933105
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cfbdbea15ab0b546d5612a1071b511cd75fa6d2cb92fdd44ff77127f70eb9e32"
+        }
+      }
+    },
+    {
+      "id": "BLD-001574",
+      "name": "Permafrost Plain Permafrost Pile Home",
+      "geometry_signature": "Permafrost Plain Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001574 Permafrost Plain Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001574_MASTER",
+          "triangles": 1404,
+          "vertices": 2800
+        },
+        "R0": {
+          "object": "BLD-001574_R0",
+          "triangles": 1068,
+          "vertices": 2128
+        },
+        "R1": {
+          "object": "BLD-001574_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001574_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001574_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001574_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001574_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1068,
+          "vertices": 2128,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            3.6050000190734863,
+            6.068983554840088,
+            5.409999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "160ab3183864e859313fd7657416d881feaa0df4a4bee3f7841bf5ced0ad7dff"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            3.6050000190734863,
+            6.0620527267456055,
+            5.409999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e06bb95bca2750ad87440d91e5c620ac48e32d0a195ed06314258da63268d573"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            3.6050000190734863,
+            6.078743934631348,
+            5.409999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6674ce1f7b7ebf96f3c90d278bcaf459c3fffd43fa4c759b93f26a846cab4962"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            3.6050000190734863,
+            4.189218521118164,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7677926ed269332d8f447c8735f46008db2eded71e578da4952742c9ce9280dc"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            3.6050000190734863,
+            5.967994689941406,
+            5.409999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2cb86950f93ec5093e7c3c6d4412d692e1bdc0edd623d37a1fd5496dbf77dc1"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.764899969100952,
+            0.0,
+            -2.020900011062622
+          ],
+          "max_meters": [
+            2.9903135299682617,
+            1.7018200159072876,
+            2.020900011062622
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f48996f641e773e9cdb8ae912d6d3dd8377427f992c208ec8173e8080109f734"
+        }
+      }
+    },
+    {
+      "id": "BLD-001575",
+      "name": "Seasonal Snowfield Permafrost Pile Home",
+      "geometry_signature": "Seasonal Snowfield Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001575 Seasonal Snowfield Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001575_MASTER",
+          "triangles": 1248,
+          "vertices": 2488
+        },
+        "R0": {
+          "object": "BLD-001575_R0",
+          "triangles": 912,
+          "vertices": 1816
+        },
+        "R1": {
+          "object": "BLD-001575_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001575_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001575_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001575_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001575_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 912,
+          "vertices": 1816,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.769983291625977,
+            5.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2204291be2cba96cf13d7b0b8d757e4007d425c0f14d40b19d316b28f379eb1"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.763052463531494,
+            5.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00b95252c6a7ce12947719c748139944a6f495ecd1c02a437f02e33f649624f2"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.779743671417236,
+            5.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71b22cd77c6a5b2dc8c4db9d1fbb1edcc943bdb050b0085a46e253abc4e61c74"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.944999933242798,
+            4.30021858215332,
+            3.565000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3e3911493c147d062a27053b393950848dc4d185faf2b4a54725546bbe0337c"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -3.944999933242798,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.668994426727295,
+            5.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bab68e3bea27366919450f697c48d24a8879ce82107736552e09c14d715c6f7a"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.0436999797821045,
+            0.0,
+            -1.8961000442504883
+          ],
+          "max_meters": [
+            3.127938985824585,
+            1.7112599611282349,
+            1.8961000442504883
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78702829019011861bdfa4d403c3f79c1be159352992f677971ba8e498e79041"
+        }
+      }
+    },
+    {
+      "id": "BLD-001576",
+      "name": "Polar Coast Permafrost Pile Home",
+      "geometry_signature": "Polar Coast Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001576 Polar Coast Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001576_MASTER",
+          "triangles": 1248,
+          "vertices": 2488
+        },
+        "R0": {
+          "object": "BLD-001576_R0",
+          "triangles": 912,
+          "vertices": 1816
+        },
+        "R1": {
+          "object": "BLD-001576_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001576_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001576_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001576_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001576_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 912,
+          "vertices": 1816,
+          "materials": 1,
+          "min_meters": [
+            -4.079999923706055,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            4.079999923706055,
+            6.570983409881592,
+            5.574999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b4051ae400f85557482b314ce82b3b9d7ccaed551fa0a01844b98e7d3eb67cc"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -4.079999923706055,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            4.079999923706055,
+            6.564052581787109,
+            5.574999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "669aa5993f55784c035c1fb8ce76624aa9eb2dee86471b49823aae9d73c95e2c"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -4.079999923706055,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            4.079999923706055,
+            6.580743789672852,
+            5.574999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2987061055ddb0edb85d876941d7429d542a0a1ca15bcb70a295f23e9b1b5672"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.079999923706055,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            4.079999923706055,
+            4.411218643188477,
+            3.890000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b3fe7b4ee4d92df367bb7abcd34eb77ede00d39fb4cf2aaf8a5a1b93c6c328d"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -4.079999923706055,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            4.079999923706055,
+            6.46999454498291,
+            5.574999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "920fb8ea5f9cec9ce7b4c458e97ef17ec12bbfbc4a29c27283fa8f731c67aaa5"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.154400110244751,
+            0.0,
+            -2.149600028991699
+          ],
+          "max_meters": [
+            3.3437623977661133,
+            1.7207000255584717,
+            2.149600028991699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5d4a4ab4e54c7817bfba6a604ba3d8d3ae67cef34672b749c97939de1d92c87"
+        }
+      }
+    },
+    {
+      "id": "BLD-001577",
+      "name": "Glacial Valley Permafrost Pile Home",
+      "geometry_signature": "Glacial Valley Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001577 Glacial Valley Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001577_MASTER",
+          "triangles": 1380,
+          "vertices": 2752
+        },
+        "R0": {
+          "object": "BLD-001577_R0",
+          "triangles": 1044,
+          "vertices": 2080
+        },
+        "R1": {
+          "object": "BLD-001577_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001577_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001577_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001577_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001577_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1044,
+          "vertices": 2080,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            7.271983623504639,
+            5.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e2803ce3a9509419a2542087d2b3b788bc24668260896bc2ef34f8c90e625a2"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            7.265052795410156,
+            5.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37d9891484ffb7bfd764c616532a60e011d4e2d31e70b7f71847a16ed1d1dd19"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            7.281744003295898,
+            5.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d212bdaa37c6fc129eb02e9dd35f5f1bc3816edba8f9d6b0f9db36f1709c520"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            4.522218704223633,
+            3.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "643eb9e7af4028219dfb20d5c14fa51a12a3b66f29e1a7bcc85e2950e2da204b"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            7.170994281768799,
+            5.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "084ef201224f4e304ffa30972d7ad7c191cc9ec7ee964d79182ce3b440c6cfe4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.924799919128418,
+            0.0,
+            -2.067699909210205
+          ],
+          "max_meters": [
+            3.132204055786133,
+            1.730139970779419,
+            2.067699909210205
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd144e14d5cdf64e87ba5a92cfd3b1075315788cf3445953a5706d21071246ae"
+        }
+      }
+    },
+    {
+      "id": "BLD-001578",
+      "name": "Subarctic Forest Edge Permafrost Pile Home",
+      "geometry_signature": "Subarctic Forest Edge Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001578 Subarctic Forest Edge Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001578_MASTER",
+          "triangles": 1272,
+          "vertices": 2536
+        },
+        "R0": {
+          "object": "BLD-001578_R0",
+          "triangles": 936,
+          "vertices": 1864
+        },
+        "R1": {
+          "object": "BLD-001578_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001578_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001578_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001578_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001578_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 936,
+          "vertices": 1864,
+          "materials": 1,
+          "min_meters": [
+            -4.255000114440918,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            4.255000114440918,
+            5.992983341217041,
+            5.195000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "671a6f4b8703de5beee40b47435c02dfb1f1ec9735700c34e445c477c6f8b7a6"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -4.255000114440918,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            4.255000114440918,
+            5.986052513122559,
+            5.195000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e2e56379d1799964c2e96ecf73b8e9e16251bac989a881bf6741177bb186f5d"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -4.255000114440918,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            4.255000114440918,
+            6.002743721008301,
+            5.195000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f8828dd2ec8859c33c1c12a0cb4f58f68f604f4e020cdd83936673b30a90205"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.255000114440918,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            4.255000114440918,
+            4.253218650817871,
+            3.509999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "073e48a0eea9b12b7c7be03a8243c8a1cf861dc90a03fede357322edd984711c"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -4.255000114440918,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            4.255000114440918,
+            5.891994476318359,
+            5.195000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28af3e3b126f1f747b1d63467ef3604a5e7dddd8e9501051c0a5ea752de396d1"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.2978999614715576,
+            0.0,
+            -1.8531999588012695
+          ],
+          "max_meters": [
+            3.2978999614715576,
+            1.7395800352096558,
+            1.8531999588012695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d368d7fbbaa80f297e5722ee06797651560bce81ba9ea4eb471f1fce8eea46d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001579",
+      "name": "Wind Scoured Plateau Permafrost Pile Home",
+      "geometry_signature": "Wind Scoured Plateau Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001579 Wind Scoured Plateau Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001579_MASTER",
+          "triangles": 1434,
+          "vertices": 2860
+        },
+        "R0": {
+          "object": "BLD-001579_R0",
+          "triangles": 1098,
+          "vertices": 2188
+        },
+        "R1": {
+          "object": "BLD-001579_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001579_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001579_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001579_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001579_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1098,
+          "vertices": 2188,
+          "materials": 1,
+          "min_meters": [
+            -3.569999933242798,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.569999933242798,
+            6.693983554840088,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0942e9aea3be9990274219fabbb32d7c605c87946595de33491641da2e38e78c"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.569999933242798,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.569999933242798,
+            6.6870527267456055,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6919da12f231bd60154eb96a5416974c6282889e43def70b812d6cc9b777a74d"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.569999933242798,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.569999933242798,
+            6.703743934631348,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01cf7c46bbc744a4d5a344441fdd4f16db7dfd78f0b9b9658625a31779f08670"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.569999933242798,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.569999933242798,
+            4.364218235015869,
+            3.984999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "068b1781baba7caf2d2080e5f1affb6e6dbf642c013dd15b5cfc58083954b65e"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.569999933242798,
+            0.0,
+            -2.924999952316284
+          ],
+          "max_meters": [
+            3.569999933242798,
+            6.592994689941406,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "660c3e865261a5dfd4b4a00618ec27b38ee80397742c558aa4f12a1c2499a99c"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.7362000942230225,
+            0.0,
+            -2.2237000465393066
+          ],
+          "max_meters": [
+            3.0771725177764893,
+            1.749019980430603,
+            2.2237000465393066
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3fe217b67b559f5f6f55e3aa6f76bf8ed63dac74a1cb57100de94829c0ff49a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001580",
+      "name": "Arctic Island Permafrost Pile Home",
+      "geometry_signature": "Arctic Island Permafrost Pile Home / Raised perimeter deck and access stairs",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001580 Arctic Island Permafrost Pile Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001580_MASTER",
+          "triangles": 1248,
+          "vertices": 2488
+        },
+        "R0": {
+          "object": "BLD-001580_R0",
+          "triangles": 912,
+          "vertices": 1816
+        },
+        "R1": {
+          "object": "BLD-001580_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001580_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001580_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001580_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001580_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 912,
+          "vertices": 1816,
+          "materials": 1,
+          "min_meters": [
+            -3.885999917984009,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.885999917984009,
+            6.494983673095703,
+            5.284999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfcdfa48ce1d46a285eb61e82f56e54d25d26d4fa7da8a23aaf0d51bcc944e08"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -3.885999917984009,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.885999917984009,
+            6.488052845001221,
+            5.284999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ebc5f23fd8cd68a736fc10f4cf0b2e3fbf1e10cef96b949a051e8410ca4ed3c"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.885999917984009,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.885999917984009,
+            6.504744052886963,
+            5.284999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccf6a801de7d6cf83c85e4f5261def43b2ad122a87340ee0d931d01b009e8346"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.885999917984009,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.885999917984009,
+            4.475218296051025,
+            3.5999999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46a06c255bed9a21e431645acc0e6d1c93d124a9d277aa315f7a3d0f2e332639"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -3.885999917984009,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.885999917984009,
+            6.393994331359863,
+            5.284999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6619aa47c81ec24c959a83ce1facb6b6d6e4f6200ed7d9609e4dd04f9aa44143"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.9953200817108154,
+            0.0,
+            -1.9234000444412231
+          ],
+          "max_meters": [
+            3.10705828666687,
+            1.7584600448608398,
+            1.9234000444412231
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31f7058343ce79e991a8544996123ba87fbb3760f98f4bdf6253d5362a262041"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Permafrost_Pile_Home_158_map.png",
+    "rects_pixels": {
+      "BLD-001571": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001572": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001573": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001574": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001575": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001576": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001577": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001578": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001579": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001580": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001571",
+      "BLD-001580"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

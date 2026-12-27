@@ -1,0 +1,1574 @@
+{
+  "pack": "Hand_Tool_Extraction_Station_175",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001741",
+      "name": "Flint Nodules Hand Tool Extraction Station",
+      "geometry_signature": "Flint Nodules Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001741 Flint Nodules Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001741_MASTER",
+          "triangles": 980,
+          "vertices": 1960
+        },
+        "R0": {
+          "object": "BLD-001741_R0",
+          "triangles": 644,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001741_R1",
+          "triangles": 240,
+          "vertices": 480
+        },
+        "R2": {
+          "object": "BLD-001741_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001741_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001741_damaged",
+          "triangles": 248
+        },
+        "ruined": {
+          "object": "BLD-001741_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.305000066757202
+          ],
+          "max_meters": [
+            2.680000066757202,
+            5.105983734130859,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07a80a3f4c1d42d711a9903cbe136e3ee4673ecf449452cd4f01ecec45fe314b"
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.305000066757202
+          ],
+          "max_meters": [
+            2.680000066757202,
+            5.099052906036377,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "819410b0d24ab6d9025d623e9da71cb007d6767873b82f73ed9ab54ec5e2f863"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.305000066757202
+          ],
+          "max_meters": [
+            2.680000066757202,
+            5.115744113922119,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adcd5be3ec6155f67ab6efe48ab392a8931713ba53d66a787b2242b6f29cbde0"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -2.5993642807006836,
+            0.0,
+            -2.219745635986328
+          ],
+          "max_meters": [
+            2.593930244445801,
+            3.0962185859680176,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dce1fcd236b40ba7a4c57943f153c043a101cedc81113a6ddc1de46b3f2b61db"
+        },
+        "damaged": {
+          "triangles": 248,
+          "vertices": 498,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.305000066757202
+          ],
+          "max_meters": [
+            2.680000066757202,
+            5.0049943923950195,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb5c8d6e4b9466e368a4016a093d07ae9fe841fc9dfba5737b176241fbbd9e95"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.5,
+            0.0,
+            -2.125
+          ],
+          "max_meters": [
+            2.5,
+            0.8828999996185303,
+            2.125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d9cbbced735cb3c9cd25537591fae6db185646a9a4d30a0687aefbe66a11395"
+        }
+      }
+    },
+    {
+      "id": "BLD-001742",
+      "name": "Chert Pebbles Hand Tool Extraction Station",
+      "geometry_signature": "Chert Pebbles Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001742 Chert Pebbles Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001742_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001742_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001742_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001742_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001742_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001742_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001742_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -2.6050000190734863,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.630000114440918,
+            5.2391204833984375,
+            3.6649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5be96bad19bbfbe5327483073631124537dbb2746b8c75223fedd00ec6c2d646"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -2.6050000190734863,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.6050000190734863,
+            5.2281904220581055,
+            3.6649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6497dae1f6a5aad5a026f3c7a9e97f8238a920f50832f34b2ed1dce8071fce55"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -2.6050000190734863,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.6050000190734863,
+            5.22599983215332,
+            3.6649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7eb2fd26ac4564427994687af8ff2c6c47327f2674fc204bd30407afdb2f781b"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.5543642044067383,
+            0.0,
+            -1.9697455167770386
+          ],
+          "max_meters": [
+            2.5489301681518555,
+            3.2072184085845947,
+            3.6649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58c1b3e2952c4a34e67ad13c3cc1b4567e70a03853c356a32dee306840e03390"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -2.6050000190734863,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.6050000190734863,
+            5.22599983215332,
+            3.6649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2f48a4f893aae5fa24962b9152d75d18e34f444ab7f43fcb9a5cf91eeafb7a3"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.4549999237060547,
+            0.0,
+            -1.875
+          ],
+          "max_meters": [
+            2.4549999237060547,
+            0.8923400044441223,
+            1.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ddd066a43bcac7eed253875165f4073c4557fe042906a5f5783b49c7ef31f8ba"
+        }
+      }
+    },
+    {
+      "id": "BLD-001743",
+      "name": "Obsidian Fragments Hand Tool Extraction Station",
+      "geometry_signature": "Obsidian Fragments Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001743 Obsidian Fragments Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001743_MASTER",
+          "triangles": 1028,
+          "vertices": 2056
+        },
+        "R0": {
+          "object": "BLD-001743_R0",
+          "triangles": 692,
+          "vertices": 1384
+        },
+        "R1": {
+          "object": "BLD-001743_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001743_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001743_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001743_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001743_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 692,
+          "vertices": 1384,
+          "materials": 1,
+          "min_meters": [
+            -3.359999895095825,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            2.799999952316284,
+            5.277983665466309,
+            4.070000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "389e07f5a646ddfad5efe472dba605395797b427d54383ae997c5abcb004ce70"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -3.359999895095825,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            2.799999952316284,
+            5.271052837371826,
+            4.070000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c5a05d8a6e054120ab198481fbc534232d119e592aced96022891b391954a58"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.359999895095825,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            2.799999952316284,
+            5.287744045257568,
+            4.070000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18c314bb2a4b0bb99198abe18e96b49035f9e4e07bfe02d555c3258c45bd75c0"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -3.359999895095825,
+            0.0,
+            -2.3747456073760986
+          ],
+          "max_meters": [
+            2.713930130004883,
+            3.88700008392334,
+            4.070000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49c54a411aca43d491b9e0fe057ea68b336824e5114c95df9bf293f122ebf6fc"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -3.359999895095825,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            2.799999952316284,
+            5.176994323730469,
+            4.070000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3421560bfa76146cbe1600405644736ecee45503822be5991ac7079ef248613"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.619999885559082,
+            0.0,
+            -2.2799999713897705
+          ],
+          "max_meters": [
+            2.619999885559082,
+            0.9017800092697144,
+            2.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01da43ea7b1c8beebc4d6c49413666248bb39445117d5eed7d44cf14cfa27dd8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001744",
+      "name": "River Gravel Hand Tool Extraction Station",
+      "geometry_signature": "River Gravel Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001744 River Gravel Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001744_MASTER",
+          "triangles": 980,
+          "vertices": 1960
+        },
+        "R0": {
+          "object": "BLD-001744_R0",
+          "triangles": 644,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001744_R1",
+          "triangles": 240,
+          "vertices": 480
+        },
+        "R2": {
+          "object": "BLD-001744_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001744_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001744_damaged",
+          "triangles": 248
+        },
+        "ruined": {
+          "object": "BLD-001744_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -2.2249999046325684,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            2.2249999046325684,
+            4.7789835929870605,
+            4.275000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e38271074e490d0e63b6d190c5c0afd4c21fb0c15d596fb4b2ea697372704e4"
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -2.2249999046325684,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            2.2249999046325684,
+            4.772052764892578,
+            4.275000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a55f76700ea5ec79683e0bdc75d059fcd71719aeb23067037a3c41097cefa6b"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -2.2249999046325684,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            2.2249999046325684,
+            4.78874397277832,
+            4.275000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a33bf4743f3458d3c022f20d7fef364e17469acb4204ecaf4b1e729b50bb0ac7"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -2.144364356994629,
+            0.0,
+            -2.5797455310821533
+          ],
+          "max_meters": [
+            2.138930320739746,
+            3.0492184162139893,
+            4.275000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cf9cc0bfabffd2a17ac99eb31694daede4987d6f3876d06617d300de1683256"
+        },
+        "damaged": {
+          "triangles": 248,
+          "vertices": 498,
+          "materials": 1,
+          "min_meters": [
+            -2.2249999046325684,
+            0.0,
+            -2.6649999618530273
+          ],
+          "max_meters": [
+            2.2249999046325684,
+            4.677994251251221,
+            4.275000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b29a3619844012798f4b9ccb50b695d59d3f770aed8ec257a2ee95b3657aef20"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.0450000762939453,
+            0.0,
+            -2.484999895095825
+          ],
+          "max_meters": [
+            2.333500862121582,
+            0.9112200140953064,
+            2.484999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99a0976c88b0ebb8becd43c079f40be78232a6b710374f71735a7565e80d29d6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001745",
+      "name": "Beach Pebbles Hand Tool Extraction Station",
+      "geometry_signature": "Beach Pebbles Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001745 Beach Pebbles Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001745_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001745_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001745_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001745_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001745_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001745_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001745_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -2.5350000858306885,
+            0.0,
+            -2.1449999809265137
+          ],
+          "max_meters": [
+            2.559999942779541,
+            4.9121785163879395,
+            3.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "798358bfa7ce15b19d9ee1ae5c554ef80802a8a07c54ba17498a0d206ec9fe8e"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -2.5350000858306885,
+            0.0,
+            -2.1449999809265137
+          ],
+          "max_meters": [
+            2.5350000858306885,
+            4.910606384277344,
+            3.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7813d8054936d866c74da823fa66063a9eebaf4a05a4ddf0af792a013c51e79a"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -2.5350000858306885,
+            0.0,
+            -2.1449999809265137
+          ],
+          "max_meters": [
+            2.5350000858306885,
+            4.89900016784668,
+            3.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ae44a4c916ba0eed132558fda30b3912094f78293866d770bcc31a388b8e2e0"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.4843642711639404,
+            0.0,
+            -2.08974552154541
+          ],
+          "max_meters": [
+            2.4789302349090576,
+            3.1602184772491455,
+            3.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6cd1cfe3f0d7b9cf4b00cf014b190378779a0075272eba0733ff960539a0cc1"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -2.5350000858306885,
+            0.0,
+            -2.1449999809265137
+          ],
+          "max_meters": [
+            2.5350000858306885,
+            4.89900016784668,
+            3.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab4e0397c54705a7f6ee464e81ca5d07fe5cfa60fc68590f8d68d0958a328a9a"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.384999990463257,
+            0.0,
+            -1.9950000047683716
+          ],
+          "max_meters": [
+            2.384999990463257,
+            0.9206600189208984,
+            1.9950000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d66ee7e4cc17afbc3b861602f6b17522837ca44917d158b4c2bad6616f594b28"
+        }
+      }
+    },
+    {
+      "id": "BLD-001746",
+      "name": "Clay Soil Hand Tool Extraction Station",
+      "geometry_signature": "Clay Soil Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001746 Clay Soil Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001746_MASTER",
+          "triangles": 1028,
+          "vertices": 2056
+        },
+        "R0": {
+          "object": "BLD-001746_R0",
+          "triangles": 692,
+          "vertices": 1384
+        },
+        "R1": {
+          "object": "BLD-001746_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001746_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001746_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001746_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001746_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 692,
+          "vertices": 1384,
+          "materials": 1,
+          "min_meters": [
+            -2.700000047683716,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            3.9549999237060547,
+            5.6509833335876465,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "928804fef361266ca430c0d116eb6bb9e1557ea0c0680e68b50deb8360cdc345"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.700000047683716,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            3.9549999237060547,
+            5.644052505493164,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a78ad8431011475d10a95d41d093bbabe625461abf6b0c404955d6173e649b5a"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.700000047683716,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            3.259999990463257,
+            5.660743713378906,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3bfca8108a0967687ba9c57bf7c45482cffec54a355ace79e468a41e9a51b44b"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.6193642616271973,
+            0.0,
+            -2.414745569229126
+          ],
+          "max_meters": [
+            3.9549999237060547,
+            3.8399999141693115,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f39e8df05b3f2b2dc5cf66bb6050b9f4585433a27d410e862d119f8c27ed0130"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -2.700000047683716,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            3.9549999237060547,
+            5.549994468688965,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30bea3c79378dc270e6de70215d2817f10ed42850d19f193510be215c4031c1a"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.5199999809265137,
+            0.0,
+            -2.319999933242798
+          ],
+          "max_meters": [
+            2.5500519275665283,
+            0.9301000237464905,
+            2.319999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f04892113f19b784e301245db4ee0d4a698ededbf1dc4964e689a9f78789e3eb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001747",
+      "name": "Kaolin Clay Hand Tool Extraction Station",
+      "geometry_signature": "Kaolin Clay Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001747 Kaolin Clay Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001747_MASTER",
+          "triangles": 956,
+          "vertices": 1912
+        },
+        "R0": {
+          "object": "BLD-001747_R0",
+          "triangles": 620,
+          "vertices": 1240
+        },
+        "R1": {
+          "object": "BLD-001747_R1",
+          "triangles": 240,
+          "vertices": 480
+        },
+        "R2": {
+          "object": "BLD-001747_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001747_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001747_damaged",
+          "triangles": 248
+        },
+        "ruined": {
+          "object": "BLD-001747_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 620,
+          "vertices": 1240,
+          "materials": 1,
+          "min_meters": [
+            -2.734999895095825,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            2.734999895095825,
+            5.531983375549316,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee2e8b8bb82018066382e87a0eb3a698eb8b1d256355d9da1e057b3e51b19825"
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -2.734999895095825,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            2.734999895095825,
+            5.525052547454834,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf73825147fa4da19940e162bd2703ad1aee6fdd9ccc9c919b507fc1335dc991"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -2.734999895095825,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            2.734999895095825,
+            5.541743755340576,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b920d189f73a29efe3e2f185a5209d0825635b8088af0ec3fb1976b3c03d25c8"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -2.6543643474578857,
+            0.0,
+            -2.3097455501556396
+          ],
+          "max_meters": [
+            2.648930311203003,
+            3.382218360900879,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a256df59ebda1d86e7e6f44a428d2b0438ba446b3d552c20055da4894039095"
+        },
+        "damaged": {
+          "triangles": 248,
+          "vertices": 498,
+          "materials": 1,
+          "min_meters": [
+            -2.734999895095825,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            2.734999895095825,
+            5.430994510650635,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d141a8bc9aa21911134931344d3d7c8968bea6bdbe00c6c3564611c8806f6d98"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.555000066757202,
+            0.0,
+            -2.2149999141693115
+          ],
+          "max_meters": [
+            2.555000066757202,
+            0.9395400285720825,
+            2.2149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50aed924dc03641bf82d01b19ce5cb2b302b158c437a37cc3f64a8c1697205ef"
+        }
+      }
+    },
+    {
+      "id": "BLD-001748",
+      "name": "Sand Deposits Hand Tool Extraction Station",
+      "geometry_signature": "Sand Deposits Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001748 Sand Deposits Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001748_MASTER",
+          "triangles": 1056,
+          "vertices": 2114
+        },
+        "R0": {
+          "object": "BLD-001748_R0",
+          "triangles": 720,
+          "vertices": 1442
+        },
+        "R1": {
+          "object": "BLD-001748_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001748_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001748_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001748_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001748_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 720,
+          "vertices": 1442,
+          "materials": 1,
+          "min_meters": [
+            -2.8450000286102295,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            2.869999885559082,
+            4.583958625793457,
+            4.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86ee2d23e487a8fc4f328a11b5d7f334fd08cc4d3815fd7de4a5c2f6eb2cb4ab"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -2.8450000286102295,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            2.8450000286102295,
+            4.583958625793457,
+            4.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef8f7123ffd84ce9dd7e7029923f2abd39c61320e951f7ecd3d1d88f68d2ac51"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -2.8450000286102295,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            2.8450000286102295,
+            4.583958625793457,
+            4.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6194bfbb1e8d05705d65f5ef08d2049fc59767be120debf641923f5a2b2c1a9"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.7943642139434814,
+            0.0,
+            -2.364745616912842
+          ],
+          "max_meters": [
+            2.7889301776885986,
+            3.1132185459136963,
+            4.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aedd3c5a3ec296c681d78204a95760891f686fe0c8273081d5f02e8d154d8f4b"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -2.8450000286102295,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            2.8450000286102295,
+            4.583958625793457,
+            4.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13aa468d58dfcf3c77ba012744919d888771995501eb82af07f17993ffd3def2"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.2699999809265137
+          ],
+          "max_meters": [
+            2.694999933242798,
+            0.9489799737930298,
+            2.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43953683e4acb652fa3dd8fd7c8e4925a13c79c5bd8675b517769d43dcf6fa80"
+        }
+      }
+    },
+    {
+      "id": "BLD-001749",
+      "name": "Limestone Rubble Hand Tool Extraction Station",
+      "geometry_signature": "Limestone Rubble Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001749 Limestone Rubble Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001749_MASTER",
+          "triangles": 1028,
+          "vertices": 2056
+        },
+        "R0": {
+          "object": "BLD-001749_R0",
+          "triangles": 692,
+          "vertices": 1384
+        },
+        "R1": {
+          "object": "BLD-001749_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001749_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001749_frame",
+          "triangles": 288
+        },
+        "damaged": {
+          "object": "BLD-001749_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001749_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 692,
+          "vertices": 1384,
+          "materials": 1,
+          "min_meters": [
+            -2.75,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            2.190000057220459,
+            5.323983669281006,
+            4.204999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13fd5e13f78927fcb34efb5b28960e510dedc26033e9a8c899f05b580e781461"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.75,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            2.190000057220459,
+            5.317052841186523,
+            4.204999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2c2efea155d83663bba87321da41420abf7ac07b0fb8e50a3efc7a418c1d13c"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.75,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            2.190000057220459,
+            5.333744049072266,
+            4.204999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "695b55c49ea89ff37126c1cedfd8871493cade887b88f7849c3f2ec612b17e24"
+        },
+        "frame": {
+          "triangles": 288,
+          "vertices": 564,
+          "materials": 1,
+          "min_meters": [
+            -2.75,
+            0.0,
+            -2.5097455978393555
+          ],
+          "max_meters": [
+            2.1039302349090576,
+            3.7929999828338623,
+            4.204999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5fafa8816eb9c7b8a7eb4339af677cb5d35ed8df20e3e4a59fb0c81f7f3e2a78"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -2.75,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            2.190000057220459,
+            5.222994327545166,
+            4.204999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "759676dbcbab97ab9446cefb18c3db9e328c2343c0df88a078e847af91e58aaf"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.009999990463257,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            2.2834620475769043,
+            0.9584199786186218,
+            2.4149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8087f7b4c3faaf62073476d57c057e8bb346731008617221ea686088c9fe068"
+        }
+      }
+    },
+    {
+      "id": "BLD-001750",
+      "name": "Volcanic Pumice Hand Tool Extraction Station",
+      "geometry_signature": "Volcanic Pumice Hand Tool Extraction Station / Compact tool store with exterior workbench",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001750 Volcanic Pumice Hand Tool Extraction Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001750_MASTER",
+          "triangles": 956,
+          "vertices": 1912
+        },
+        "R0": {
+          "object": "BLD-001750_R0",
+          "triangles": 620,
+          "vertices": 1240
+        },
+        "R1": {
+          "object": "BLD-001750_R1",
+          "triangles": 240,
+          "vertices": 480
+        },
+        "R2": {
+          "object": "BLD-001750_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001750_frame",
+          "triangles": 264
+        },
+        "damaged": {
+          "object": "BLD-001750_damaged",
+          "triangles": 248
+        },
+        "ruined": {
+          "object": "BLD-001750_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 620,
+          "vertices": 1240,
+          "materials": 1,
+          "min_meters": [
+            -2.50600004196167,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.50600004196167,
+            5.204983711242676,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5bdc1ddcabe0dc54fdaa003a27d8b88937555a4dff373e7481f6242769629a0"
+        },
+        "R1": {
+          "triangles": 240,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -2.50600004196167,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.50600004196167,
+            5.198052883148193,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4016b38ede23193a8a21d304c0380374e1b3acb58e025d5fa92c715f47f8e2d"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -2.50600004196167,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.50600004196167,
+            5.2147440910339355,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7344c0a636c8869f2c299967694da9310b3a49c34a09f9eb698e1b3f253f49b4"
+        },
+        "frame": {
+          "triangles": 264,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -2.4253642559051514,
+            0.0,
+            -2.1247456073760986
+          ],
+          "max_meters": [
+            2.4199302196502686,
+            3.3352184295654297,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdecf05f6e78ade3e67506ac1f42146ed760988403e1c7fc9063f97a85e21547"
+        },
+        "damaged": {
+          "triangles": 248,
+          "vertices": 498,
+          "materials": 1,
+          "min_meters": [
+            -2.50600004196167,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.50600004196167,
+            5.103994369506836,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd98ed6f2c845e27f841d9a71727e0272e22e490a3932aff06fff01dbff307c7"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.3259999752044678,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            2.3259999752044678,
+            0.9678599834442139,
+            2.0299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d98e55fb76470eace79f85dc8b3ef100a58e917f16ea28b7c0f93d75636f976"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Hand_Tool_Extraction_Station_175_map.png",
+    "rects_pixels": {
+      "BLD-001741": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001742": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001743": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001744": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001745": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001746": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001747": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001748": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001749": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001750": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001741",
+      "BLD-001750"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

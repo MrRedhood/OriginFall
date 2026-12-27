@@ -1,0 +1,1574 @@
+{
+  "pack": "Basalt_Stone_Home_161",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001601",
+      "name": "Dormant Basalt Field Basalt Stone Home",
+      "geometry_signature": "Dormant Basalt Field Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001601 Dormant Basalt Field Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001601_MASTER",
+          "triangles": 1026,
+          "vertices": 2054
+        },
+        "R0": {
+          "object": "BLD-001601_R0",
+          "triangles": 690,
+          "vertices": 1382
+        },
+        "R1": {
+          "object": "BLD-001601_R1",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-001601_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001601_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001601_damaged",
+          "triangles": 241
+        },
+        "ruined": {
+          "object": "BLD-001601_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 690,
+          "vertices": 1382,
+          "materials": 1,
+          "min_meters": [
+            -3.3399999141693115,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.3399999141693115,
+            5.409043312072754,
+            3.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9320a3017a433e9d94b12f8629d5d3cdda587dbc7192ef2d96ceebef95379855"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -3.3399999141693115,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.3399999141693115,
+            5.4061431884765625,
+            3.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac2fb5b35272a085829f496f108c7fcbdf8604a5c6a7cb0a9bf2f0d2e4b21974"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.3399999141693115,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.3399999141693115,
+            5.4061431884765625,
+            3.8773000240325928
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb37e407038041bdd9aedf9f447935fcc4fc0ddb4eac88f631cf4ae82cece39c"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.3399999141693115,
+            0.0,
+            -2.6197457313537598
+          ],
+          "max_meters": [
+            3.3399999141693115,
+            3.7149999141693115,
+            3.720099925994873
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a1aba23ab9e77c9c6764e77597e4ae95e12db45b9d8223c6379860d2d47e5d4"
+        },
+        "damaged": {
+          "triangles": 241,
+          "vertices": 485,
+          "materials": 1,
+          "min_meters": [
+            -3.3399999141693115,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.3399999141693115,
+            5.4061431884765625,
+            3.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a55f68b687016b158af84e934ff35292084f9951e94794b599238852c71db41"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.5250000953674316
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            0.9832000136375427,
+            2.5250000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa42e4ab26ca29867d51b41edf434996af29d4455e7166c92492fbac2ba70682"
+        }
+      }
+    },
+    {
+      "id": "BLD-001602",
+      "name": "Old Lava Plateau Basalt Stone Home",
+      "geometry_signature": "Old Lava Plateau Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001602 Old Lava Plateau Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001602_MASTER",
+          "triangles": 1034,
+          "vertices": 2072
+        },
+        "R0": {
+          "object": "BLD-001602_R0",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R1": {
+          "object": "BLD-001602_R1",
+          "triangles": 270,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-001602_R2",
+          "triangles": 128,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001602_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001602_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001602_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -6.054999828338623,
+            0.0,
+            -2.424999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.658903121948242,
+            3.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b50b76596b1ff4b993ffc9c6352254844ed11f6d39ec44264536d2e484f3f0ff"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -6.054999828338623,
+            0.0,
+            -2.424999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.658903121948242,
+            3.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86482eefa17e35e679182d37b790ffcdcd7be5ede70359a2791d1102c9a76043"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -6.054999828338623,
+            0.0,
+            -2.424999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.651800155639648,
+            3.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18b6e5004352614ec4ec40673957c61da64d5a962c2004023b6d77f8a09a8c94"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -6.004364490509033,
+            0.0,
+            -2.3697457313537598
+          ],
+          "max_meters": [
+            3.609999895095825,
+            3.8259999752044678,
+            2.5923941135406494
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f01ad2f3dc56b180c5a0095962f25996734a0aa0333eeb7c164d8dc2f7c485f3"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -6.054999828338623,
+            0.0,
+            -2.424999952316284
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.651800155639648,
+            3.1303393840789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e5ccc5d5821e88caba9b3d0ab2f18e7a34dbb19efa26508ee34ac56a3ce6feb"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.3550000190734863,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            3.3550000190734863,
+            0.9926400184631348,
+            2.2750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11140feed18e16a2d019871f6a59e238a73171c4aff32cfda62344a1681d3882"
+        }
+      }
+    },
+    {
+      "id": "BLD-001603",
+      "name": "Volcanic Island Basalt Stone Home",
+      "geometry_signature": "Volcanic Island Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001603 Volcanic Island Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001603_MASTER",
+          "triangles": 1002,
+          "vertices": 2006
+        },
+        "R0": {
+          "object": "BLD-001603_R0",
+          "triangles": 666,
+          "vertices": 1334
+        },
+        "R1": {
+          "object": "BLD-001603_R1",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-001603_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001603_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001603_damaged",
+          "triangles": 241
+        },
+        "ruined": {
+          "object": "BLD-001603_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 666,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            3.7750000953674316,
+            5.491521835327148,
+            4.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e27d3858f798e6c2c1d1129f8d8899897389c3b2f476b73245f53148ff474cb"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            3.7750000953674316,
+            5.490525245666504,
+            4.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15b088a48f36e7fb84b14969c7da03da7491cca3aef65ef7d617e4f24ed9f2ca"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            3.7750000953674316,
+            5.490525245666504,
+            4.032299995422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b57e117266e4f73e510b8bc31f42019aed21a69bc5684475aafdba60b6ed90b6"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.7747457027435303
+          ],
+          "max_meters": [
+            3.7750000953674316,
+            3.937000036239624,
+            3.8750998973846436
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4599623be264cda7c3dc1e708319758db4176621e0145167bcfaca958bf85bad"
+        },
+        "damaged": {
+          "triangles": 241,
+          "vertices": 485,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.8299999237060547
+          ],
+          "max_meters": [
+            3.7750000953674316,
+            5.490525245666504,
+            4.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99c82987cba897b39e2b69c08d9ec14f1b86ad7563c30050451e059bc3c5ab04"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            1.002079963684082,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8733edbaab9b6fe068c62aae555be0b61caa52b4c4f5551529089af9ec219599"
+        }
+      }
+    },
+    {
+      "id": "BLD-001604",
+      "name": "Geothermal Valley Basalt Stone Home",
+      "geometry_signature": "Geothermal Valley Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001604 Geothermal Valley Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001604_MASTER",
+          "triangles": 972,
+          "vertices": 1946
+        },
+        "R0": {
+          "object": "BLD-001604_R0",
+          "triangles": 636,
+          "vertices": 1274
+        },
+        "R1": {
+          "object": "BLD-001604_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001604_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001604_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001604_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001604_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 636,
+          "vertices": 1274,
+          "materials": 1,
+          "min_meters": [
+            -3.200000047683716,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            3.200000047683716,
+            5.082031726837158,
+            3.994999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e14e7c895e833887de98da929ea1f3c686464e569d9edeee10a0db660e5840a"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -3.200000047683716,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            3.200000047683716,
+            5.081480503082275,
+            3.9072999954223633
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa08b02508f7ad9f21bf7a34241511995a764fd4bca2a5d5507ee00c17cf5a01"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.200000047683716,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            3.200000047683716,
+            5.0719451904296875,
+            3.9072999954223633
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffbbd23c8f7ca8341588fbb81cd6fc4beb0ef79d86a3be0c5bcfa1264faa5132"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.200000047683716,
+            0.0,
+            -2.6497457027435303
+          ],
+          "max_meters": [
+            3.200000047683716,
+            3.6679999828338623,
+            3.7500998973846436
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9697aa42296ae178a710b5c3bf7531dcaf44293dfff268135d45195fbccbbd22"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -3.200000047683716,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            3.200000047683716,
+            5.0719451904296875,
+            3.9072999954223633
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bcd383c1d054c912c3161a9b1a1af15626956b8d52f5602b7b2edd119367ebf"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.944999933242798,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            2.944999933242798,
+            1.0115200281143188,
+            2.555000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab317c0fb9d9ce61e79887b57f84f82780be89b986a6e24d0328bdfc2f21d140"
+        }
+      }
+    },
+    {
+      "id": "BLD-001605",
+      "name": "Ashfall Region Basalt Stone Home",
+      "geometry_signature": "Ashfall Region Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001605 Ashfall Region Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001605_MASTER",
+          "triangles": 816,
+          "vertices": 1634
+        },
+        "R0": {
+          "object": "BLD-001605_R0",
+          "triangles": 480,
+          "vertices": 962
+        },
+        "R1": {
+          "object": "BLD-001605_R1",
+          "triangles": 172,
+          "vertices": 346
+        },
+        "R2": {
+          "object": "BLD-001605_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001605_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001605_damaged",
+          "triangles": 191
+        },
+        "ruined": {
+          "object": "BLD-001605_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 480,
+          "vertices": 962,
+          "materials": 1,
+          "min_meters": [
+            -3.5399999618530273,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            5.326866149902344,
+            3.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44e5a00a063d14118cba6c7d95bce0e200b42e5b3ac31d44c89f29345e4d2a32"
+        },
+        "R1": {
+          "triangles": 172,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -3.5399999618530273,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            5.326866149902344,
+            3.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b14650b10cfb9a5019fd1a0c1e412d927675eea52381248f07b14d7ecb38bc90"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.5399999618530273,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            5.325385570526123,
+            3.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b369f36cd8ae480c2b4400aa9604a51c8a90de5becc56f30cc6fbcbf3888ef5"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.5399999618530273,
+            0.0,
+            -2.489745616912842
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            3.7790000438690186,
+            2.49739408493042
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "528388b50ac66a187fe45d067de92ed439cb028e8220a8cd08718cf00962ccd0"
+        },
+        "damaged": {
+          "triangles": 191,
+          "vertices": 383,
+          "materials": 1,
+          "min_meters": [
+            -3.5399999618530273,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            5.325385570526123,
+            3.2503392696380615
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b03a1a67f0d85f239de5345b5894d18df857fc2a587ebb1a575168c4bf56d907"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.2850000858306885,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            3.2850000858306885,
+            1.0209599733352661,
+            2.3949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71d4dedaf856ac47cb0a6e8d43fd9233a8c6e1d021bd6e578d596b309ac896d9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001606",
+      "name": "Pumice Plain Basalt Stone Home",
+      "geometry_signature": "Pumice Plain Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001606 Pumice Plain Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001606_MASTER",
+          "triangles": 1034,
+          "vertices": 2072
+        },
+        "R0": {
+          "object": "BLD-001606_R0",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R1": {
+          "object": "BLD-001606_R1",
+          "triangles": 270,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-001606_R2",
+          "triangles": 128,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001606_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001606_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001606_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -6.119999885559082,
+            0.0,
+            -2.869999885559082
+          ],
+          "max_meters": [
+            3.674999952316284,
+            5.584356784820557,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f75a5e806ffa2c79d9de353d7be558baf7d08656bb5c80d2d55fe896cb375b57"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -6.119999885559082,
+            0.0,
+            -2.869999885559082
+          ],
+          "max_meters": [
+            3.674999952316284,
+            5.583066940307617,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "791b711714e6c22fa6d163f747c15443997501cfa79b83fc1f72621f1ac86713"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -6.119999885559082,
+            0.0,
+            -2.869999885559082
+          ],
+          "max_meters": [
+            3.674999952316284,
+            5.583066940307617,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ceb9fb67707facc4a97a6600c583efbc8888a4db4b0d26c4e288f157d5ede569"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -6.069364070892334,
+            0.0,
+            -2.8147456645965576
+          ],
+          "max_meters": [
+            3.674999952316284,
+            3.890000104904175,
+            2.948394298553467
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b80254890b84de4745a2d0669ebf94842c756091512d8ecad4028d262a6cdd8a"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -6.119999885559082,
+            0.0,
+            -2.869999885559082
+          ],
+          "max_meters": [
+            3.674999952316284,
+            5.583066940307617,
+            3.5753393173217773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d95b0c65ccae14671983dfa5a9aef4db2a01c71c8f1024d47014d651ee76e7b0"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4200000762939453,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            3.4200000762939453,
+            1.030400037765503,
+            2.7200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce8b3bb0c79ae106ee7673dd413abad3abea2e466dfd8d82356678254468bdc9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001607",
+      "name": "Volcanic Highlands Basalt Stone Home",
+      "geometry_signature": "Volcanic Highlands Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001607 Volcanic Highlands Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001607_MASTER",
+          "triangles": 948,
+          "vertices": 1898
+        },
+        "R0": {
+          "object": "BLD-001607_R0",
+          "triangles": 612,
+          "vertices": 1226
+        },
+        "R1": {
+          "object": "BLD-001607_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001607_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001607_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001607_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001607_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 612,
+          "vertices": 1226,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            6.112700462341309,
+            4.054999828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7b1fb50daef257913432e3e95a1da96166e802dd39872f7e69407e1977c8123"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            6.112700462341309,
+            3.9672999382019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35ee50f693ded0abb6a7421f6d7d0becbadc821f94a3e33545cbad82b0cedfcd"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            6.112700462341309,
+            3.9672999382019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b9fc6aae65a8e25a4cfd97ef1b1e6dd6245d81a007ecddff0e5e3965c6b6c59"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.7097456455230713
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            4.000999927520752,
+            3.8101000785827637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d08074647f81692c70d917ea9711337fff72a6c3ca2b786812decfdc24e4d004"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            6.112700462341309,
+            3.9672999382019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f34f179d055784165abc2ffb0d151f5d84554663a2da4dcc433675821391f20"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.140000104904175,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.140000104904175,
+            1.0398399829864502,
+            2.615000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34d0265e24ac34dba8104a6cb1bb6a8c23445e964ccc635823f6b0e23a9ecdcf"
+        }
+      }
+    },
+    {
+      "id": "BLD-001608",
+      "name": "Tuff Plateau Basalt Stone Home",
+      "geometry_signature": "Tuff Plateau Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001608 Tuff Plateau Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001608_MASTER",
+          "triangles": 840,
+          "vertices": 1682
+        },
+        "R0": {
+          "object": "BLD-001608_R0",
+          "triangles": 504,
+          "vertices": 1010
+        },
+        "R1": {
+          "object": "BLD-001608_R1",
+          "triangles": 172,
+          "vertices": 346
+        },
+        "R2": {
+          "object": "BLD-001608_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001608_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001608_damaged",
+          "triangles": 191
+        },
+        "ruined": {
+          "object": "BLD-001608_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 504,
+          "vertices": 1010,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.006613254547119,
+            3.194999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab8c4bc14a7398f4b8f509ab719feac41dd97458225b0c9b0243a8396c277add"
+        },
+        "R1": {
+          "triangles": 172,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.006613254547119,
+            3.194999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "04abd899814d7300c2780316ee4ac37e2e2504fe368a5a93f2331de22cc417ce"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.000956058502197,
+            3.194999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1868807bf9756cd4a82d3fb8c3187dd3c8302c3afb8783895c9faf228f5588e"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -2.4347455501556396
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            3.7320001125335693,
+            2.4423940181732178
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80f5c2fe343574d504c94e73f861eab1ee5d6e830d3264f8add46bf2d23c2127"
+        },
+        "damaged": {
+          "triangles": 191,
+          "vertices": 383,
+          "materials": 1,
+          "min_meters": [
+            -3.8499999046325684,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.000956058502197,
+            3.1953394412994385
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f97acaebbe0ae0be8e52b0f9853da7cef08995050f688076d2364828d62b91a"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.5950000286102295,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            3.5950000286102295,
+            1.049280047416687,
+            2.3399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16fb3f61871e268062f41724a5b9398e22f3d76ec195cdfb017a2e7bef48b7a6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001609",
+      "name": "Caldera Rim Safe Zone Basalt Stone Home",
+      "geometry_signature": "Caldera Rim Safe Zone Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001609 Caldera Rim Safe Zone Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001609_MASTER",
+          "triangles": 1002,
+          "vertices": 2006
+        },
+        "R0": {
+          "object": "BLD-001609_R0",
+          "triangles": 666,
+          "vertices": 1334
+        },
+        "R1": {
+          "object": "BLD-001609_R1",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-001609_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001609_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001609_damaged",
+          "triangles": 241
+        },
+        "ruined": {
+          "object": "BLD-001609_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 666,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -3.1649999618530273,
+            0.0,
+            -2.9649999141693115
+          ],
+          "max_meters": [
+            3.1649999618530273,
+            5.254974842071533,
+            4.264999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c71b608075b5badd69c4b0d8f2bdf1fb7e47ae48a1a7cd977706075d975ce00"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -3.1649999618530273,
+            0.0,
+            -2.9649999141693115
+          ],
+          "max_meters": [
+            3.1649999618530273,
+            5.2528228759765625,
+            4.264999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4493499276a6ef9365877d551bf12bae2afe6d6a208347d1ff41a8fa9ee2aa18"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.1649999618530273,
+            0.0,
+            -2.9649999141693115
+          ],
+          "max_meters": [
+            3.1649999618530273,
+            5.2469258308410645,
+            4.167300224304199
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d52aea8bf10ce2edb7769f6381a75bc1bc956e5ba312cb73b50d029381d4551"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.1649999618530273,
+            0.0,
+            -2.909745693206787
+          ],
+          "max_meters": [
+            3.1649999618530273,
+            3.8429999351501465,
+            4.0100998878479
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0625565c053fa57ff66d05ca830a0b1073f59045d4a53add35537318bd93bccd"
+        },
+        "damaged": {
+          "triangles": 241,
+          "vertices": 485,
+          "materials": 1,
+          "min_meters": [
+            -3.1649999618530273,
+            0.0,
+            -2.9649999141693115
+          ],
+          "max_meters": [
+            3.1649999618530273,
+            5.2469258308410645,
+            4.264999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ada7daada12dc4eab604de882513e59c676a623df670c60186fed0763be43df"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9100000858306885,
+            0.0,
+            -2.815000057220459
+          ],
+          "max_meters": [
+            2.989398717880249,
+            1.0587199926376343,
+            2.815000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e83d1889aa6d021b2a110204e886fedbcd44060f352909b7eba438f97c5fbf4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001610",
+      "name": "Volcanic Coastal Shelf Basalt Stone Home",
+      "geometry_signature": "Volcanic Coastal Shelf Basalt Stone Home / Dark masonry buttresses and pale trim",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001610 Volcanic Coastal Shelf Basalt Stone Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001610_MASTER",
+          "triangles": 1034,
+          "vertices": 2072
+        },
+        "R0": {
+          "object": "BLD-001610_R0",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R1": {
+          "object": "BLD-001610_R1",
+          "triangles": 270,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-001610_R2",
+          "triangles": 128,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001610_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001610_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001610_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -5.926000118255615,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.4809999465942383,
+            5.786266803741455,
+            3.2850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af06cbb427a87fd1bd8f9cdb04513f20162dc637d9c60e5a3f3636ce3b0746eb"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -5.926000118255615,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.4809999465942383,
+            5.77965784072876,
+            3.2850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0eb634fc7a50d067315ca8249624f5068d546a863af78fe7b66732b30d90c62"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -5.926000118255615,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.4809999465942383,
+            5.77965784072876,
+            3.2850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15578cffc394faf679e66f0cc581e45cfa399ee350eea0f6f04074852c2320c6"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.875364303588867,
+            0.0,
+            -2.5247457027435303
+          ],
+          "max_meters": [
+            3.4809999465942383,
+            3.9539999961853027,
+            2.7163941860198975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f938eec5bf33895adcd5b0f8b670271e3acd182bf262b674c8f8653c044a5d24"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -5.926000118255615,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.4809999465942383,
+            5.77965784072876,
+            3.28533935546875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c72881e23bd6864a6e648482d7dc87fa0b993aff857c94ebe4cc5025ad16de15"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.2260000705718994,
+            0.0,
+            -2.430000066757202
+          ],
+          "max_meters": [
+            3.2260000705718994,
+            1.068160057067871,
+            2.430000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad07564820218ef8e2c288bf63ff56e0d51c4c6deddd7ba9dcced8e7f4843f66"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Basalt_Stone_Home_161_map.png",
+    "rects_pixels": {
+      "BLD-001601": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001602": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001603": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001604": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001605": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001606": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001607": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001608": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001609": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001610": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001601",
+      "BLD-001610"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

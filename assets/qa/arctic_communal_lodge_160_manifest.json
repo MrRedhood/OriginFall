@@ -1,0 +1,1574 @@
+{
+  "pack": "Arctic_Communal_Lodge_160",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001591",
+      "name": "Coastal Tundra Arctic Communal Lodge",
+      "geometry_signature": "Coastal Tundra Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001591 Coastal Tundra Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001591_MASTER",
+          "triangles": 1576,
+          "vertices": 3152
+        },
+        "R0": {
+          "object": "BLD-001591_R0",
+          "triangles": 1060,
+          "vertices": 2120
+        },
+        "R1": {
+          "object": "BLD-001591_R1",
+          "triangles": 380,
+          "vertices": 760
+        },
+        "R2": {
+          "object": "BLD-001591_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001591_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001591_damaged",
+          "triangles": 368
+        },
+        "ruined": {
+          "object": "BLD-001591_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1060,
+          "vertices": 2120,
+          "materials": 1,
+          "min_meters": [
+            -5.914999961853027,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            8.295000076293945,
+            7.420000076293945,
+            4.224999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c5efb5688069fd1db91f15e04f4cf0caf606425aeb897029a6b752b46ce76aa"
+        },
+        "R1": {
+          "triangles": 380,
+          "vertices": 760,
+          "materials": 1,
+          "min_meters": [
+            -5.914999961853027,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            8.295000076293945,
+            7.420000076293945,
+            4.224999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43554ac11f5bed3ffd92a649b9cf096308d1cf4167c0d8566a02a55c5e1ec866"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -5.914999961853027,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            8.295000076293945,
+            7.304999828338623,
+            4.127299785614014
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "615da7fe315e6f0b0ada119203d66ad8a10606e4c7e905228303458747a86e55"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -5.834364414215088,
+            0.0,
+            -2.8697457313537598
+          ],
+          "max_meters": [
+            8.208930015563965,
+            3.9162185192108154,
+            3.970099925994873
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "343dfd683309220eb917b665b2e70479f59bd9f1eec45293cd2b90cfa0c72fb6"
+        },
+        "damaged": {
+          "triangles": 368,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -5.914999961853027,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            8.295000076293945,
+            7.420000076293945,
+            4.224999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5c13fd604f0b2fd1f446a2bfaad1ca65efe370c4334e23da85a665f9aceae80"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -5.735000133514404,
+            0.0,
+            -2.7750000953674316
+          ],
+          "max_meters": [
+            5.735000133514404,
+            1.0716999769210815,
+            2.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdfc6d1f265b36ec7f7de3fafd10200c3918035658400bf8d1946fa66ae4706f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001592",
+      "name": "Inland Tundra Arctic Communal Lodge",
+      "geometry_signature": "Inland Tundra Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001592 Inland Tundra Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001592_MASTER",
+          "triangles": 1520,
+          "vertices": 3042
+        },
+        "R0": {
+          "object": "BLD-001592_R0",
+          "triangles": 1004,
+          "vertices": 2010
+        },
+        "R1": {
+          "object": "BLD-001592_R1",
+          "triangles": 348,
+          "vertices": 698
+        },
+        "R2": {
+          "object": "BLD-001592_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001592_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001592_damaged",
+          "triangles": 347
+        },
+        "ruined": {
+          "object": "BLD-001592_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1004,
+          "vertices": 2010,
+          "materials": 1,
+          "min_meters": [
+            -8.704999923706055,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            6.184999942779541,
+            7.671000003814697,
+            3.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "173ffc1fc4b4dc1071014ca4e710b34fa0e5c8455fea0dc3da029696c502eb9b"
+        },
+        "R1": {
+          "triangles": 348,
+          "vertices": 698,
+          "materials": 1,
+          "min_meters": [
+            -8.704999923706055,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            6.184999942779541,
+            7.671000003814697,
+            3.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d3dd3b67da35e155428f2d3d2f3690ce6738f2be520796c1265c0edf3ed9d67"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -8.704999923706055,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            6.184999942779541,
+            7.556000232696533,
+            3.8773000240325928
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ce93974529c73416b022d3c91bb42211b81b00f96e77bc16ab5d9cf54d7244a"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.654364585876465,
+            0.0,
+            -2.6197457313537598
+          ],
+          "max_meters": [
+            6.098930358886719,
+            4.027218818664551,
+            3.720099925994873
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f618c9d798b2d52db86607c3512caefe3dc835a80a0ee2269858bac92ba077dd"
+        },
+        "damaged": {
+          "triangles": 347,
+          "vertices": 699,
+          "materials": 1,
+          "min_meters": [
+            -8.704999923706055,
+            0.0,
+            -2.7049999237060547
+          ],
+          "max_meters": [
+            6.184999942779541,
+            7.671000003814697,
+            3.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "766f612c8b66aee492a89d543c4f2318545563095526a00430c5dfc348e95d3c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -6.005000114440918,
+            0.0,
+            -2.5250000953674316
+          ],
+          "max_meters": [
+            6.005000114440918,
+            1.0811400413513184,
+            2.5250000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b2a1d540aa0af4e54e734779e1d8b4a5b7bbc7ea593fc628bcd371faab1032b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001593",
+      "name": "Alpine Tundra Arctic Communal Lodge",
+      "geometry_signature": "Alpine Tundra Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001593 Alpine Tundra Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001593_MASTER",
+          "triangles": 1552,
+          "vertices": 3104
+        },
+        "R0": {
+          "object": "BLD-001593_R0",
+          "triangles": 1036,
+          "vertices": 2072
+        },
+        "R1": {
+          "object": "BLD-001593_R1",
+          "triangles": 380,
+          "vertices": 760
+        },
+        "R2": {
+          "object": "BLD-001593_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001593_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001593_damaged",
+          "triangles": 368
+        },
+        "ruined": {
+          "object": "BLD-001593_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1036,
+          "vertices": 2072,
+          "materials": 1,
+          "min_meters": [
+            -6.349999904632568,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            9.069999694824219,
+            7.671999931335449,
+            4.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "344f2393b05d67766f34f5017e27bd20764986893257c0097802c69ce627425b"
+        },
+        "R1": {
+          "triangles": 380,
+          "vertices": 760,
+          "materials": 1,
+          "min_meters": [
+            -6.349999904632568,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            9.069999694824219,
+            7.671999931335449,
+            4.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf9a74ca9c44bf33ab02ca197282da83edd70f680bcef308cb3e423cca6fc8f2"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -6.349999904632568,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            9.069999694824219,
+            7.557000160217285,
+            4.282299995422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5984d36a4996e184b83ade79838337cf9374a609f2ded82ac0ca4ebadf037fc"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.269364356994629,
+            0.0,
+            -3.0247457027435303
+          ],
+          "max_meters": [
+            8.983930587768555,
+            4.138218402862549,
+            4.125100135803223
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fefb503386f853d447bdfe290d42dd8a01df7f12cc7260c28d4e13dd1d44417c"
+        },
+        "damaged": {
+          "triangles": 368,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -6.349999904632568,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            9.069999694824219,
+            7.671999931335449,
+            4.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adedea265f3c7ccb09aa3487e2054979a8daf6fe38cd4f674542098f7ad17942"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -6.170000076293945,
+            0.0,
+            -2.930000066757202
+          ],
+          "max_meters": [
+            6.170000076293945,
+            1.0905799865722656,
+            2.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "697ad6b1635da2e35ff1c3ba92453812001aebbbf8fea18174cc714183b84ba1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001594",
+      "name": "Permafrost Plain Arctic Communal Lodge",
+      "geometry_signature": "Permafrost Plain Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001594 Permafrost Plain Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001594_MASTER",
+          "triangles": 1490,
+          "vertices": 2982
+        },
+        "R0": {
+          "object": "BLD-001594_R0",
+          "triangles": 974,
+          "vertices": 1950
+        },
+        "R1": {
+          "object": "BLD-001594_R1",
+          "triangles": 318,
+          "vertices": 638
+        },
+        "R2": {
+          "object": "BLD-001594_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001594_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001594_damaged",
+          "triangles": 333
+        },
+        "ruined": {
+          "object": "BLD-001594_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 974,
+          "vertices": 1950,
+          "materials": 1,
+          "min_meters": [
+            -8.635000228881836,
+            0.0,
+            -2.984999895095825
+          ],
+          "max_meters": [
+            5.775000095367432,
+            7.0929999351501465,
+            4.244999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ecbea18876eb1b393bf256230e393d90fa6789538bba9a2c726b78fc3050750"
+        },
+        "R1": {
+          "triangles": 318,
+          "vertices": 638,
+          "materials": 1,
+          "min_meters": [
+            -8.635000228881836,
+            0.0,
+            -2.984999895095825
+          ],
+          "max_meters": [
+            5.775000095367432,
+            7.0929999351501465,
+            4.157299995422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6039266a108dc0b39bdefd60878c5f9a0cbe345a087efefbf76135ff47faf28"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -8.635000228881836,
+            0.0,
+            -2.984999895095825
+          ],
+          "max_meters": [
+            5.775000095367432,
+            6.978000164031982,
+            4.157299995422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48bdab92b193f4e3026941d84a595428678f8e7b7b02e4f5ba8fc536f7fd0a76"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.58436393737793,
+            0.0,
+            -2.8997457027435303
+          ],
+          "max_meters": [
+            5.688930034637451,
+            3.869218587875366,
+            4.000100135803223
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65fcf98d4b220f888d2dc1a9efc46946bc8fd3420734a861252933281ae20936"
+        },
+        "damaged": {
+          "triangles": 333,
+          "vertices": 669,
+          "materials": 1,
+          "min_meters": [
+            -8.635000228881836,
+            0.0,
+            -2.984999895095825
+          ],
+          "max_meters": [
+            5.775000095367432,
+            7.0929999351501465,
+            4.157299995422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d1c764280cba5a0e33d818d819e37cbcc10a6d8199c70de6a31ff41961091a4"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -5.59499979019165,
+            0.0,
+            -2.805000066757202
+          ],
+          "max_meters": [
+            5.59499979019165,
+            1.1000200510025024,
+            2.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60d078f154fb6db87528d090cb43b24b4a576b82dc7ab74424265c071693479b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001595",
+      "name": "Seasonal Snowfield Arctic Communal Lodge",
+      "geometry_signature": "Seasonal Snowfield Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001595 Seasonal Snowfield Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001595_MASTER",
+          "triangles": 1552,
+          "vertices": 3104
+        },
+        "R0": {
+          "object": "BLD-001595_R0",
+          "triangles": 1036,
+          "vertices": 2072
+        },
+        "R1": {
+          "object": "BLD-001595_R1",
+          "triangles": 380,
+          "vertices": 760
+        },
+        "R2": {
+          "object": "BLD-001595_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001595_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001595_damaged",
+          "triangles": 368
+        },
+        "ruined": {
+          "object": "BLD-001595_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1036,
+          "vertices": 2072,
+          "materials": 1,
+          "min_meters": [
+            -6.114999771118164,
+            0.0,
+            -2.825000047683716
+          ],
+          "max_meters": [
+            8.494999885559082,
+            7.794000148773193,
+            4.09499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aba41ef985b7fa8758ecae9697eeab00508f86e1810a3dcf043807a35487ce0f"
+        },
+        "R1": {
+          "triangles": 380,
+          "vertices": 760,
+          "materials": 1,
+          "min_meters": [
+            -6.114999771118164,
+            0.0,
+            -2.825000047683716
+          ],
+          "max_meters": [
+            8.494999885559082,
+            7.794000148773193,
+            4.09499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0ac093b5341890bfd0c0f0f9fb229556c80f9e0d31aa00bda243a4f316d0185"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -6.114999771118164,
+            0.0,
+            -2.825000047683716
+          ],
+          "max_meters": [
+            8.494999885559082,
+            7.678999900817871,
+            3.997299909591675
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d4455a2cbd2b93f206686d162202dbe816814926fddf7182b6096ca13bd4f4d"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.034364223480225,
+            0.0,
+            -2.739745616912842
+          ],
+          "max_meters": [
+            8.408929824829102,
+            3.9802184104919434,
+            3.840100049972534
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6bce0ba7757724e19876b602b4268cef15f7d3b35171a193039006a5d0acc15"
+        },
+        "damaged": {
+          "triangles": 368,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -6.114999771118164,
+            0.0,
+            -2.825000047683716
+          ],
+          "max_meters": [
+            8.494999885559082,
+            7.794000148773193,
+            4.09499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "207ff021fc837f9aeb37aa307793bdb51f1a2b7c17f3f39a2b37e3cae078108c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -5.934999942779541,
+            0.0,
+            -2.6449999809265137
+          ],
+          "max_meters": [
+            5.934999942779541,
+            1.1094599962234497,
+            2.6449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61dc9f4c2a3eed83f82f8767622e0526f186e7406eae546544a88f11df9673f8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001596",
+      "name": "Polar Coast Arctic Communal Lodge",
+      "geometry_signature": "Polar Coast Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001596 Polar Coast Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001596_MASTER",
+          "triangles": 1520,
+          "vertices": 3042
+        },
+        "R0": {
+          "object": "BLD-001596_R0",
+          "triangles": 1004,
+          "vertices": 2010
+        },
+        "R1": {
+          "object": "BLD-001596_R1",
+          "triangles": 348,
+          "vertices": 698
+        },
+        "R2": {
+          "object": "BLD-001596_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001596_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001596_damaged",
+          "triangles": 347
+        },
+        "ruined": {
+          "object": "BLD-001596_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1004,
+          "vertices": 2010,
+          "materials": 1,
+          "min_meters": [
+            -8.769999504089355,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            6.25,
+            7.59499979019165,
+            4.420000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7789c2dd0ba2d1bd612fcf7b14eedc028536d824183a3ff7bf07df966575a790"
+        },
+        "R1": {
+          "triangles": 348,
+          "vertices": 698,
+          "materials": 1,
+          "min_meters": [
+            -8.769999504089355,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            6.25,
+            7.59499979019165,
+            4.420000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c390613b4a1c0af9158de27b8654a2e6a37268e0764a37b7198454e86b9b6739"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -8.769999504089355,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            6.25,
+            7.480000019073486,
+            4.322299957275391
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb054281036bf886e692a92d2ff64b7d7bd48254a22959a4bd7b491ece786096"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.719364166259766,
+            0.0,
+            -3.0647456645965576
+          ],
+          "max_meters": [
+            6.163930416107178,
+            4.0912184715271,
+            4.16510009765625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbb84809f66b5783fc53f665baa05f59ca96052892688d3675b7761208eb2b07"
+        },
+        "damaged": {
+          "triangles": 347,
+          "vertices": 699,
+          "materials": 1,
+          "min_meters": [
+            -8.769999504089355,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            6.25,
+            7.59499979019165,
+            4.420000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "854618d4d641e89dd8e1641d334386e3140bc2ec41de9441af929d7e55c9d30e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -6.070000171661377,
+            0.0,
+            -2.9700000286102295
+          ],
+          "max_meters": [
+            6.070000171661377,
+            1.118899941444397,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4bb5c53c0beb9a658123645a7e0fd08df7905d93d5eea485c83772f33141fc1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001597",
+      "name": "Glacial Valley Arctic Communal Lodge",
+      "geometry_signature": "Glacial Valley Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001597 Glacial Valley Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001597_MASTER",
+          "triangles": 1498,
+          "vertices": 2996
+        },
+        "R0": {
+          "object": "BLD-001597_R0",
+          "triangles": 982,
+          "vertices": 1964
+        },
+        "R1": {
+          "object": "BLD-001597_R1",
+          "triangles": 350,
+          "vertices": 700
+        },
+        "R2": {
+          "object": "BLD-001597_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001597_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001597_damaged",
+          "triangles": 354
+        },
+        "ruined": {
+          "object": "BLD-001597_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1964,
+          "materials": 1,
+          "min_meters": [
+            -8.6899995803833,
+            0.0,
+            -3.0450000762939453
+          ],
+          "max_meters": [
+            5.96999979019165,
+            8.295999526977539,
+            4.304999828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efb8d89055e3ef5c8e2e16dd788e8ff2fec2f345f3eea4e4f13e45b868af676b"
+        },
+        "R1": {
+          "triangles": 350,
+          "vertices": 700,
+          "materials": 1,
+          "min_meters": [
+            -8.6899995803833,
+            0.0,
+            -3.0450000762939453
+          ],
+          "max_meters": [
+            5.96999979019165,
+            8.295999526977539,
+            4.217299938201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e1d9cfd4004e54257251400a4227dc25c8d5db3ad4e97229704afddf430845c"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -8.6899995803833,
+            0.0,
+            -3.0450000762939453
+          ],
+          "max_meters": [
+            5.96999979019165,
+            8.180999755859375,
+            4.217299938201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca1ea01be418f3344184401b2345808ce8273bee936072ff4f2c8cef57c9be2e"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.60936450958252,
+            0.0,
+            -2.9597456455230713
+          ],
+          "max_meters": [
+            5.883930206298828,
+            4.202218532562256,
+            4.060100078582764
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42dd8b54c1885bfc8f6877e63419b228565d89d3c912879f064aec0c9fedd6b8"
+        },
+        "damaged": {
+          "triangles": 354,
+          "vertices": 712,
+          "materials": 1,
+          "min_meters": [
+            -8.6899995803833,
+            0.0,
+            -3.0450000762939453
+          ],
+          "max_meters": [
+            5.96999979019165,
+            8.295999526977539,
+            4.217299938201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4e1df5e42171ae6ca1d78ae808b46128baaa18dffeeb956f9e815d68823f792"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -5.789999961853027,
+            0.0,
+            -2.865000009536743
+          ],
+          "max_meters": [
+            5.789999961853027,
+            1.1283400058746338,
+            2.865000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "928438598ea370f45da98c31a72c3b57239af399582cc5a468bd7dccab9a0ee2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001598",
+      "name": "Subarctic Forest Edge Arctic Communal Lodge",
+      "geometry_signature": "Subarctic Forest Edge Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001598 Subarctic Forest Edge Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001598_MASTER",
+          "triangles": 1544,
+          "vertices": 3090
+        },
+        "R0": {
+          "object": "BLD-001598_R0",
+          "triangles": 1028,
+          "vertices": 2058
+        },
+        "R1": {
+          "object": "BLD-001598_R1",
+          "triangles": 348,
+          "vertices": 698
+        },
+        "R2": {
+          "object": "BLD-001598_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001598_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001598_damaged",
+          "triangles": 347
+        },
+        "ruined": {
+          "object": "BLD-001598_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1028,
+          "vertices": 2058,
+          "materials": 1,
+          "min_meters": [
+            -6.425000190734863,
+            0.0,
+            -2.7699999809265137
+          ],
+          "max_meters": [
+            9.28499984741211,
+            7.017000198364258,
+            4.039999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49fe8a4f130a3e37a387e698d23dec173c60b0e62c920e938452231f487ff635"
+        },
+        "R1": {
+          "triangles": 348,
+          "vertices": 698,
+          "materials": 1,
+          "min_meters": [
+            -6.425000190734863,
+            0.0,
+            -2.7699999809265137
+          ],
+          "max_meters": [
+            9.28499984741211,
+            7.017000198364258,
+            4.039999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7109c7506fc550d9de923e700c322df692648da02f4d572ea6e026b11c03affb"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -6.425000190734863,
+            0.0,
+            -2.7699999809265137
+          ],
+          "max_meters": [
+            9.28499984741211,
+            6.9019999504089355,
+            3.9423000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbb6dbffdc57ea9c802fac49fc9de145b890a7c0cc512a99c75fe8c35665d5e6"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.344364166259766,
+            0.0,
+            -2.6847455501556396
+          ],
+          "max_meters": [
+            9.228930473327637,
+            3.933218479156494,
+            3.785099983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "045981e0ab371b3891c9f87d92f6a58095738529dc65a746931f68307fdd316a"
+        },
+        "damaged": {
+          "triangles": 347,
+          "vertices": 699,
+          "materials": 1,
+          "min_meters": [
+            -6.425000190734863,
+            0.0,
+            -2.7699999809265137
+          ],
+          "max_meters": [
+            9.28499984741211,
+            7.017000198364258,
+            4.039999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4bd73b0649107b8854e86d43867128b09a690357c37b995dfd9fd97d01b724d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -6.244999885559082,
+            0.0,
+            -2.5899999141693115
+          ],
+          "max_meters": [
+            6.244999885559082,
+            1.137779951095581,
+            2.5899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b826355fad7af75ea5ef3762ae4ad917778617675e3d4a43477c1d915fb985d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001599",
+      "name": "Wind Scoured Plateau Arctic Communal Lodge",
+      "geometry_signature": "Wind Scoured Plateau Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001599 Wind Scoured Plateau Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001599_MASTER",
+          "triangles": 1552,
+          "vertices": 3104
+        },
+        "R0": {
+          "object": "BLD-001599_R0",
+          "triangles": 1036,
+          "vertices": 2072
+        },
+        "R1": {
+          "object": "BLD-001599_R1",
+          "triangles": 380,
+          "vertices": 760
+        },
+        "R2": {
+          "object": "BLD-001599_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001599_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001599_damaged",
+          "triangles": 368
+        },
+        "ruined": {
+          "object": "BLD-001599_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1036,
+          "vertices": 2072,
+          "materials": 1,
+          "min_meters": [
+            -5.739999771118164,
+            0.0,
+            -3.244999885559082
+          ],
+          "max_meters": [
+            8.119999885559082,
+            7.7179999351501465,
+            4.514999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed27e88e25cd8f48ce3346f16358388b95a1343c38c62bad7474deaaa56f7b3f"
+        },
+        "R1": {
+          "triangles": 380,
+          "vertices": 760,
+          "materials": 1,
+          "min_meters": [
+            -5.739999771118164,
+            0.0,
+            -3.244999885559082
+          ],
+          "max_meters": [
+            8.119999885559082,
+            7.7179999351501465,
+            4.514999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11b52a9247d3345edabbb2242f465f58bcdc4f3e0268b864cc017e41143f0843"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -5.739999771118164,
+            0.0,
+            -3.244999885559082
+          ],
+          "max_meters": [
+            8.119999885559082,
+            7.603000164031982,
+            4.417300224304199
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b97e4a62e1b633b72c4e7636bb35da34c9b8b5cfa15661f48085512b612a83f9"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -5.659364223480225,
+            0.0,
+            -3.159745693206787
+          ],
+          "max_meters": [
+            8.033929824829102,
+            4.04421854019165,
+            4.2600998878479
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d516712d6dfc45a82ac68f341ae176a30a4aa3b31802e9b03f50e100c7ce3b1d"
+        },
+        "damaged": {
+          "triangles": 368,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -5.739999771118164,
+            0.0,
+            -3.244999885559082
+          ],
+          "max_meters": [
+            8.119999885559082,
+            7.7179999351501465,
+            4.514999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9c9ab2bd3e13b331cd713d77a1f61c6e421175c75e3179593b8496597d96515"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -5.559999942779541,
+            0.0,
+            -3.065000057220459
+          ],
+          "max_meters": [
+            5.559999942779541,
+            1.1472200155258179,
+            3.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "000cd9c9f39e0a211b59ee2c252e3cb5c1c9d26caf7af77cb7017f01cfcc2683"
+        }
+      }
+    },
+    {
+      "id": "BLD-001600",
+      "name": "Arctic Island Arctic Communal Lodge",
+      "geometry_signature": "Arctic Island Arctic Communal Lodge / Long communal hall with enclosed vestibule",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001600 Arctic Island Arctic Communal Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001600_MASTER",
+          "triangles": 1520,
+          "vertices": 3042
+        },
+        "R0": {
+          "object": "BLD-001600_R0",
+          "triangles": 1004,
+          "vertices": 2010
+        },
+        "R1": {
+          "object": "BLD-001600_R1",
+          "triangles": 348,
+          "vertices": 698
+        },
+        "R2": {
+          "object": "BLD-001600_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001600_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001600_damaged",
+          "triangles": 347
+        },
+        "ruined": {
+          "object": "BLD-001600_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1004,
+          "vertices": 2010,
+          "materials": 1,
+          "min_meters": [
+            -8.576000213623047,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            6.056000232696533,
+            7.519000053405762,
+            4.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27488b26b773dfe4e7637a252b90c8497a48c2b0f9ff728a1763c75c4a8b84ec"
+        },
+        "R1": {
+          "triangles": 348,
+          "vertices": 698,
+          "materials": 1,
+          "min_meters": [
+            -8.576000213623047,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            6.056000232696533,
+            7.519000053405762,
+            4.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b6721a45d75dbd2276d6397cd618822a7a3c03578eb4d6059ae3a6ac6731272"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -8.576000213623047,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            6.056000232696533,
+            7.4039998054504395,
+            4.032299995422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "79952d63a7246c6719b81443f9b691f67c94a803c862078701415c1f4222dc27"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -8.52536392211914,
+            0.0,
+            -2.7747457027435303
+          ],
+          "max_meters": [
+            5.969930171966553,
+            4.155218601226807,
+            3.8750998973846436
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffa596fa10336c809b79d5bf1444138fe4a3a1afa8cc5e7b7b89d72ff5bd9835"
+        },
+        "damaged": {
+          "triangles": 347,
+          "vertices": 699,
+          "materials": 1,
+          "min_meters": [
+            -8.576000213623047,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            6.056000232696533,
+            7.519000053405762,
+            4.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c935bfbac67e0ec86ffa595622ef63f6591b47f0bc1bd92097b67c7a9b42ce3"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -5.875999927520752,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            5.875999927520752,
+            1.1566599607467651,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b82824ca7ef35ca2f61e6586385b5c2b671839cf5aee36c262eba47761d5c80"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Arctic_Communal_Lodge_160_map.png",
+    "rects_pixels": {
+      "BLD-001591": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001592": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001593": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001594": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001595": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001596": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001597": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001598": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001599": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001600": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001591",
+      "BLD-001600"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

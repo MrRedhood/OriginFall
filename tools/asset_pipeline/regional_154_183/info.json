@@ -1,0 +1,482 @@
+{
+  "154": [
+    "Wind-Sheltered_Homestead_154",
+    [
+      "Temperate Prairie Wind-Sheltered Homestead",
+      "Eurasian Steppe Wind-Sheltered Homestead",
+      "Savanna Wind-Sheltered Homestead",
+      "Flooded Grassland Wind-Sheltered Homestead",
+      "Dry Grassland Wind-Sheltered Homestead",
+      "Loess Plain Wind-Sheltered Homestead",
+      "Alluvial Plain Wind-Sheltered Homestead",
+      "High Grassland Wind-Sheltered Homestead",
+      "Cold Steppe Wind-Sheltered Homestead",
+      "Monsoon Plain Wind-Sheltered Homestead"
+    ],
+    "Windbreak court with a low side wall"
+  ],
+  "155": [
+    "Prairie_Village_House_155",
+    [
+      "Temperate Prairie Prairie Village House",
+      "Eurasian Steppe Prairie Village House",
+      "Savanna Prairie Village House",
+      "Flooded Grassland Prairie Village House",
+      "Dry Grassland Prairie Village House",
+      "Loess Plain Prairie Village House",
+      "Alluvial Plain Prairie Village House",
+      "High Grassland Prairie Village House",
+      "Cold Steppe Prairie Village House",
+      "Monsoon Plain Prairie Village House"
+    ],
+    "Painted village porch with a projecting canopy"
+  ],
+  "156": [
+    "Turf_Insulated_House_156",
+    [
+      "Coastal Tundra Turf Insulated House",
+      "Inland Tundra Turf Insulated House",
+      "Alpine Tundra Turf Insulated House",
+      "Permafrost Plain Turf Insulated House",
+      "Seasonal Snowfield Turf Insulated House",
+      "Polar Coast Turf Insulated House",
+      "Glacial Valley Turf Insulated House",
+      "Subarctic Forest Edge Turf Insulated House",
+      "Wind Scoured Plateau Turf Insulated House",
+      "Arctic Island Turf Insulated House"
+    ],
+    "Stepped turf eaves and thick wall returns"
+  ],
+  "157": [
+    "Snow_Emergency_Shelter_157",
+    [
+      "Coastal Tundra Snow Emergency Shelter",
+      "Inland Tundra Snow Emergency Shelter",
+      "Alpine Tundra Snow Emergency Shelter",
+      "Permafrost Plain Snow Emergency Shelter",
+      "Seasonal Snowfield Snow Emergency Shelter",
+      "Polar Coast Snow Emergency Shelter",
+      "Glacial Valley Snow Emergency Shelter",
+      "Subarctic Forest Edge Snow Emergency Shelter",
+      "Wind Scoured Plateau Snow Emergency Shelter",
+      "Arctic Island Snow Emergency Shelter"
+    ],
+    "Segmented snow dome and entrance tunnel"
+  ],
+  "158": [
+    "Permafrost_Pile_Home_158",
+    [
+      "Coastal Tundra Permafrost Pile Home",
+      "Inland Tundra Permafrost Pile Home",
+      "Alpine Tundra Permafrost Pile Home",
+      "Permafrost Plain Permafrost Pile Home",
+      "Seasonal Snowfield Permafrost Pile Home",
+      "Polar Coast Permafrost Pile Home",
+      "Glacial Valley Permafrost Pile Home",
+      "Subarctic Forest Edge Permafrost Pile Home",
+      "Wind Scoured Plateau Permafrost Pile Home",
+      "Arctic Island Permafrost Pile Home"
+    ],
+    "Raised perimeter deck and access stairs"
+  ],
+  "159": [
+    "Polar_Field_Cabin_159",
+    [
+      "Coastal Tundra Polar Field Cabin",
+      "Inland Tundra Polar Field Cabin",
+      "Alpine Tundra Polar Field Cabin",
+      "Permafrost Plain Polar Field Cabin",
+      "Seasonal Snowfield Polar Field Cabin",
+      "Polar Coast Polar Field Cabin",
+      "Glacial Valley Polar Field Cabin",
+      "Subarctic Forest Edge Polar Field Cabin",
+      "Wind Scoured Plateau Polar Field Cabin",
+      "Arctic Island Polar Field Cabin"
+    ],
+    "Compact panel cabin with a marker mast"
+  ],
+  "160": [
+    "Arctic_Communal_Lodge_160",
+    [
+      "Coastal Tundra Arctic Communal Lodge",
+      "Inland Tundra Arctic Communal Lodge",
+      "Alpine Tundra Arctic Communal Lodge",
+      "Permafrost Plain Arctic Communal Lodge",
+      "Seasonal Snowfield Arctic Communal Lodge",
+      "Polar Coast Arctic Communal Lodge",
+      "Glacial Valley Arctic Communal Lodge",
+      "Subarctic Forest Edge Arctic Communal Lodge",
+      "Wind Scoured Plateau Arctic Communal Lodge",
+      "Arctic Island Arctic Communal Lodge"
+    ],
+    "Long communal hall with enclosed vestibule"
+  ],
+  "161": [
+    "Basalt_Stone_Home_161",
+    [
+      "Dormant Basalt Field Basalt Stone Home",
+      "Old Lava Plateau Basalt Stone Home",
+      "Volcanic Island Basalt Stone Home",
+      "Geothermal Valley Basalt Stone Home",
+      "Ashfall Region Basalt Stone Home",
+      "Pumice Plain Basalt Stone Home",
+      "Volcanic Highlands Basalt Stone Home",
+      "Tuff Plateau Basalt Stone Home",
+      "Caldera Rim Safe Zone Basalt Stone Home",
+      "Volcanic Coastal Shelf Basalt Stone Home"
+    ],
+    "Dark masonry buttresses and pale trim"
+  ],
+  "162": [
+    "Ash-Resistant_Cottage_162",
+    [
+      "Dormant Basalt Field Ash-Resistant Cottage",
+      "Old Lava Plateau Ash-Resistant Cottage",
+      "Volcanic Island Ash-Resistant Cottage",
+      "Geothermal Valley Ash-Resistant Cottage",
+      "Ashfall Region Ash-Resistant Cottage",
+      "Pumice Plain Ash-Resistant Cottage",
+      "Volcanic Highlands Ash-Resistant Cottage",
+      "Tuff Plateau Ash-Resistant Cottage",
+      "Caldera Rim Safe Zone Ash-Resistant Cottage",
+      "Volcanic Coastal Shelf Ash-Resistant Cottage"
+    ],
+    "Steep metal roof and chimney"
+  ],
+  "163": [
+    "Geothermal_Village_House_163",
+    [
+      "Dormant Basalt Field Geothermal Village House",
+      "Old Lava Plateau Geothermal Village House",
+      "Volcanic Island Geothermal Village House",
+      "Geothermal Valley Geothermal Village House",
+      "Ashfall Region Geothermal Village House",
+      "Pumice Plain Geothermal Village House",
+      "Volcanic Highlands Geothermal Village House",
+      "Tuff Plateau Geothermal Village House",
+      "Caldera Rim Safe Zone Geothermal Village House",
+      "Volcanic Coastal Shelf Geothermal Village House"
+    ],
+    "Twin vent stacks and stepped porch"
+  ],
+  "164": [
+    "Lava-Field_Edge_Shelter_164",
+    [
+      "Dormant Basalt Field Lava-Field Edge Shelter",
+      "Old Lava Plateau Lava-Field Edge Shelter",
+      "Volcanic Island Lava-Field Edge Shelter",
+      "Geothermal Valley Lava-Field Edge Shelter",
+      "Ashfall Region Lava-Field Edge Shelter",
+      "Pumice Plain Lava-Field Edge Shelter",
+      "Volcanic Highlands Lava-Field Edge Shelter",
+      "Tuff Plateau Lava-Field Edge Shelter",
+      "Caldera Rim Safe Zone Lava-Field Edge Shelter",
+      "Volcanic Coastal Shelf Lava-Field Edge Shelter"
+    ],
+    "Heavy entrance screen and pier base"
+  ],
+  "165": [
+    "Volcanic_Terrace_Home_165",
+    [
+      "Dormant Basalt Field Volcanic Terrace Home",
+      "Old Lava Plateau Volcanic Terrace Home",
+      "Volcanic Island Volcanic Terrace Home",
+      "Geothermal Valley Volcanic Terrace Home",
+      "Ashfall Region Volcanic Terrace Home",
+      "Pumice Plain Volcanic Terrace Home",
+      "Volcanic Highlands Volcanic Terrace Home",
+      "Tuff Plateau Volcanic Terrace Home",
+      "Caldera Rim Safe Zone Volcanic Terrace Home",
+      "Volcanic Coastal Shelf Volcanic Terrace Home"
+    ],
+    "Offset upper terrace over a masonry hall"
+  ],
+  "166": [
+    "Seasonal_Foraging_Camp_166",
+    [
+      "Forest Berries Seasonal Foraging Camp",
+      "Grassland Seeds Seasonal Foraging Camp",
+      "Wetland Reeds Seasonal Foraging Camp",
+      "Desert Succulents Seasonal Foraging Camp",
+      "Mountain Herbs Seasonal Foraging Camp",
+      "Tropical Fruits Seasonal Foraging Camp",
+      "Coastal Halophytes Seasonal Foraging Camp",
+      "Savanna Tubers Seasonal Foraging Camp",
+      "Tundra Berries Seasonal Foraging Camp",
+      "Riverbank Medicinals Seasonal Foraging Camp"
+    ],
+    "Round seasonal hut and collecting racks"
+  ],
+  "167": [
+    "Plant_Sorting_Shelter_167",
+    [
+      "Forest Berries Plant Sorting Shelter",
+      "Grassland Seeds Plant Sorting Shelter",
+      "Wetland Reeds Plant Sorting Shelter",
+      "Desert Succulents Plant Sorting Shelter",
+      "Mountain Herbs Plant Sorting Shelter",
+      "Tropical Fruits Plant Sorting Shelter",
+      "Coastal Halophytes Plant Sorting Shelter",
+      "Savanna Tubers Plant Sorting Shelter",
+      "Tundra Berries Plant Sorting Shelter",
+      "Riverbank Medicinals Plant Sorting Shelter"
+    ],
+    "Open sorting canopy with divided benches"
+  ],
+  "168": [
+    "Seed_Collection_Station_168",
+    [
+      "Forest Berries Seed Collection Station",
+      "Grassland Seeds Seed Collection Station",
+      "Wetland Reeds Seed Collection Station",
+      "Desert Succulents Seed Collection Station",
+      "Mountain Herbs Seed Collection Station",
+      "Tropical Fruits Seed Collection Station",
+      "Coastal Halophytes Seed Collection Station",
+      "Savanna Tubers Seed Collection Station",
+      "Tundra Berries Seed Collection Station",
+      "Riverbank Medicinals Seed Collection Station"
+    ],
+    "Seed store with partitioned bins"
+  ],
+  "169": [
+    "Wild_Fiber_Harvest_Yard_169",
+    [
+      "Forest Berries Wild Fiber Harvest Yard",
+      "Grassland Seeds Wild Fiber Harvest Yard",
+      "Wetland Reeds Wild Fiber Harvest Yard",
+      "Desert Succulents Wild Fiber Harvest Yard",
+      "Mountain Herbs Wild Fiber Harvest Yard",
+      "Tropical Fruits Wild Fiber Harvest Yard",
+      "Coastal Halophytes Wild Fiber Harvest Yard",
+      "Savanna Tubers Wild Fiber Harvest Yard",
+      "Tundra Berries Wild Fiber Harvest Yard",
+      "Riverbank Medicinals Wild Fiber Harvest Yard"
+    ],
+    "Fiber yard with tall timber frames"
+  ],
+  "170": [
+    "Botanical_Resource_Depot_170",
+    [
+      "Forest Berries Botanical Resource Depot",
+      "Grassland Seeds Botanical Resource Depot",
+      "Wetland Reeds Botanical Resource Depot",
+      "Desert Succulents Botanical Resource Depot",
+      "Mountain Herbs Botanical Resource Depot",
+      "Tropical Fruits Botanical Resource Depot",
+      "Coastal Halophytes Botanical Resource Depot",
+      "Savanna Tubers Botanical Resource Depot",
+      "Tundra Berries Botanical Resource Depot",
+      "Riverbank Medicinals Botanical Resource Depot"
+    ],
+    "Double-height depot and loading platform"
+  ],
+  "171": [
+    "Surface_Collection_Camp_171",
+    [
+      "Flint Nodules Surface Collection Camp",
+      "Chert Pebbles Surface Collection Camp",
+      "Obsidian Fragments Surface Collection Camp",
+      "River Gravel Surface Collection Camp",
+      "Beach Pebbles Surface Collection Camp",
+      "Clay Soil Surface Collection Camp",
+      "Kaolin Clay Surface Collection Camp",
+      "Sand Deposits Surface Collection Camp",
+      "Limestone Rubble Surface Collection Camp",
+      "Volcanic Pumice Surface Collection Camp"
+    ],
+    "Canvas camp with stone sample trays"
+  ],
+  "172": [
+    "Material_Grading_Yard_172",
+    [
+      "Flint Nodules Material Grading Yard",
+      "Chert Pebbles Material Grading Yard",
+      "Obsidian Fragments Material Grading Yard",
+      "River Gravel Material Grading Yard",
+      "Beach Pebbles Material Grading Yard",
+      "Clay Soil Material Grading Yard",
+      "Kaolin Clay Material Grading Yard",
+      "Sand Deposits Material Grading Yard",
+      "Limestone Rubble Material Grading Yard",
+      "Volcanic Pumice Material Grading Yard"
+    ],
+    "Covered grading yard with masonry dividers"
+  ],
+  "173": [
+    "Field_Washing_Station_173",
+    [
+      "Flint Nodules Field Washing Station",
+      "Chert Pebbles Field Washing Station",
+      "Obsidian Fragments Field Washing Station",
+      "River Gravel Field Washing Station",
+      "Beach Pebbles Field Washing Station",
+      "Clay Soil Field Washing Station",
+      "Kaolin Clay Field Washing Station",
+      "Sand Deposits Field Washing Station",
+      "Limestone Rubble Field Washing Station",
+      "Volcanic Pumice Field Washing Station"
+    ],
+    "Shallow washing courts and shaded store"
+  ],
+  "174": [
+    "Drying_And_Stockpile_Shelter_174",
+    [
+      "Flint Nodules Drying & Stockpile Shelter",
+      "Chert Pebbles Drying & Stockpile Shelter",
+      "Obsidian Fragments Drying & Stockpile Shelter",
+      "River Gravel Drying & Stockpile Shelter",
+      "Beach Pebbles Drying & Stockpile Shelter",
+      "Clay Soil Drying & Stockpile Shelter",
+      "Kaolin Clay Drying & Stockpile Shelter",
+      "Sand Deposits Drying & Stockpile Shelter",
+      "Limestone Rubble Drying & Stockpile Shelter",
+      "Volcanic Pumice Drying & Stockpile Shelter"
+    ],
+    "Drying rails alongside a stockpile canopy"
+  ],
+  "175": [
+    "Hand_Tool_Extraction_Station_175",
+    [
+      "Flint Nodules Hand Tool Extraction Station",
+      "Chert Pebbles Hand Tool Extraction Station",
+      "Obsidian Fragments Hand Tool Extraction Station",
+      "River Gravel Hand Tool Extraction Station",
+      "Beach Pebbles Hand Tool Extraction Station",
+      "Clay Soil Hand Tool Extraction Station",
+      "Kaolin Clay Hand Tool Extraction Station",
+      "Sand Deposits Hand Tool Extraction Station",
+      "Limestone Rubble Hand Tool Extraction Station",
+      "Volcanic Pumice Hand Tool Extraction Station"
+    ],
+    "Compact tool store with exterior workbench"
+  ],
+  "176": [
+    "Forest_Harvest_Shelter_176",
+    [
+      "Pine Resin Forest Harvest Shelter",
+      "Maple Sap Forest Harvest Shelter",
+      "Birch Sap Forest Harvest Shelter",
+      "Cork Bark Forest Harvest Shelter",
+      "Tannin Bark Forest Harvest Shelter",
+      "Wild Mushrooms Forest Harvest Shelter",
+      "Forest Nuts Forest Harvest Shelter",
+      "Tree Gums Forest Harvest Shelter",
+      "Medicinal Bark Forest Harvest Shelter",
+      "Forest Honey Forest Harvest Shelter"
+    ],
+    "Forest shelter with deep covered porch"
+  ],
+  "177": [
+    "Sap_Collection_Yard_177",
+    [
+      "Pine Resin Sap Collection Yard",
+      "Maple Sap Sap Collection Yard",
+      "Birch Sap Sap Collection Yard",
+      "Cork Bark Sap Collection Yard",
+      "Tannin Bark Sap Collection Yard",
+      "Wild Mushrooms Sap Collection Yard",
+      "Forest Nuts Sap Collection Yard",
+      "Tree Gums Sap Collection Yard",
+      "Medicinal Bark Sap Collection Yard",
+      "Forest Honey Sap Collection Yard"
+    ],
+    "Collection yard with vats and plank stands"
+  ],
+  "178": [
+    "Bark_Preparation_Shed_178",
+    [
+      "Pine Resin Bark Preparation Shed",
+      "Maple Sap Bark Preparation Shed",
+      "Birch Sap Bark Preparation Shed",
+      "Cork Bark Bark Preparation Shed",
+      "Tannin Bark Bark Preparation Shed",
+      "Wild Mushrooms Bark Preparation Shed",
+      "Forest Nuts Bark Preparation Shed",
+      "Tree Gums Bark Preparation Shed",
+      "Medicinal Bark Bark Preparation Shed",
+      "Forest Honey Bark Preparation Shed"
+    ],
+    "Bark shed with long sheltered table"
+  ],
+  "179": [
+    "Wild_Product_Drying_Hut_179",
+    [
+      "Pine Resin Wild Product Drying Hut",
+      "Maple Sap Wild Product Drying Hut",
+      "Birch Sap Wild Product Drying Hut",
+      "Cork Bark Wild Product Drying Hut",
+      "Tannin Bark Wild Product Drying Hut",
+      "Wild Mushrooms Wild Product Drying Hut",
+      "Forest Nuts Wild Product Drying Hut",
+      "Tree Gums Wild Product Drying Hut",
+      "Medicinal Bark Wild Product Drying Hut",
+      "Forest Honey Wild Product Drying Hut"
+    ],
+    "Eave drying poles on a timber hut"
+  ],
+  "180": [
+    "Forest_Product_Store_180",
+    [
+      "Pine Resin Forest Product Store",
+      "Maple Sap Forest Product Store",
+      "Birch Sap Forest Product Store",
+      "Cork Bark Forest Product Store",
+      "Tannin Bark Forest Product Store",
+      "Wild Mushrooms Forest Product Store",
+      "Forest Nuts Forest Product Store",
+      "Tree Gums Forest Product Store",
+      "Medicinal Bark Forest Product Store",
+      "Forest Honey Forest Product Store"
+    ],
+    "Forest warehouse with raised receiving deck"
+  ],
+  "181": [
+    "Tidal_Harvest_Camp_181",
+    [
+      "Edible Seaweed Tidal Harvest Camp",
+      "Kelp Tidal Harvest Camp",
+      "Mussels Tidal Harvest Camp",
+      "Oysters Tidal Harvest Camp",
+      "Clams Tidal Harvest Camp",
+      "Crabs Tidal Harvest Camp",
+      "Sea Salt Tidal Harvest Camp",
+      "Driftwood Tidal Harvest Camp",
+      "Coastal Reeds Tidal Harvest Camp",
+      "Marine Shells Tidal Harvest Camp"
+    ],
+    "Shore shelter and raised landing rack"
+  ],
+  "182": [
+    "Shore_Sorting_Station_182",
+    [
+      "Edible Seaweed Shore Sorting Station",
+      "Kelp Shore Sorting Station",
+      "Mussels Shore Sorting Station",
+      "Oysters Shore Sorting Station",
+      "Clams Shore Sorting Station",
+      "Crabs Shore Sorting Station",
+      "Sea Salt Shore Sorting Station",
+      "Driftwood Shore Sorting Station",
+      "Coastal Reeds Shore Sorting Station",
+      "Marine Shells Shore Sorting Station"
+    ],
+    "Tidal sorting shed with tray tables"
+  ],
+  "183": [
+    "Intertidal_Storage_Shed_183",
+    [
+      "Edible Seaweed Intertidal Storage Shed",
+      "Kelp Intertidal Storage Shed",
+      "Mussels Intertidal Storage Shed",
+      "Oysters Intertidal Storage Shed",
+      "Clams Intertidal Storage Shed",
+      "Crabs Intertidal Storage Shed",
+      "Sea Salt Intertidal Storage Shed",
+      "Driftwood Intertidal Storage Shed",
+      "Coastal Reeds Intertidal Storage Shed",
+      "Marine Shells Intertidal Storage Shed"
+    ],
+    "Elevated storage enclosure with rail deck"
+  ]
+}

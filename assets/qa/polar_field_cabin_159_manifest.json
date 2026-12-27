@@ -1,0 +1,1574 @@
+{
+  "pack": "Polar_Field_Cabin_159",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001581",
+      "name": "Coastal Tundra Polar Field Cabin",
+      "geometry_signature": "Coastal Tundra Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001581 Coastal Tundra Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001581_MASTER",
+          "triangles": 1082,
+          "vertices": 2164
+        },
+        "R0": {
+          "object": "BLD-001581_R0",
+          "triangles": 746,
+          "vertices": 1492
+        },
+        "R1": {
+          "object": "BLD-001581_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001581_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001581_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001581_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001581_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1492,
+          "materials": 1,
+          "min_meters": [
+            -2.6649999618530273,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.275000095367432,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f9f8eb021d631697877e9b5ddb5228c0c0a7fbb16f410b775eb4c232b74e5e3"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.6649999618530273,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.275000095367432,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc94dabc7196171867f7dfb58548d0bfcf810165c95202d07c9df30ac76996f4"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.6649999618530273,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            3.3350000381469727,
+            6.275000095367432,
+            3.3273000717163086
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "841680649d0cad597eb1e63dbcd33aaae08d8c374b654eea2b34d527a3a61488"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.584364175796509,
+            0.0,
+            -2.0697455406188965
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.275000095367432,
+            3.170099973678589
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9a096176439a5e28a4041304c52643efd989d13e48b420e40b76beb1c8aad32"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -2.6649999618530273,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.275000095367432,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b771e6a758a9178fe2effa1f7ed4e35f4e1f8563164eaef960dbd958cec3eec"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.484999895095825,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            2.484999895095825,
+            1.2073999643325806,
+            1.975000023841858
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba9f656950a5ca68fe27588f9b3a6e030be946284e6d1085cd43565068ccdd03"
+        }
+      }
+    },
+    {
+      "id": "BLD-001582",
+      "name": "Inland Tundra Polar Field Cabin",
+      "geometry_signature": "Inland Tundra Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001582 Inland Tundra Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001582_MASTER",
+          "triangles": 1276,
+          "vertices": 2554
+        },
+        "R0": {
+          "object": "BLD-001582_R0",
+          "triangles": 880,
+          "vertices": 1762
+        },
+        "R1": {
+          "object": "BLD-001582_R1",
+          "triangles": 344,
+          "vertices": 690
+        },
+        "R2": {
+          "object": "BLD-001582_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001582_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001582_damaged",
+          "triangles": 343
+        },
+        "ruined": {
+          "object": "BLD-001582_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1762,
+          "materials": 1,
+          "min_meters": [
+            -5.454999923706055,
+            0.0,
+            -1.9049999713897705
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.526000022888184,
+            3.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e973c19a11728af592d7102e95748f19b23e4e62c73005cab6ab666df8e3027"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -5.454999923706055,
+            0.0,
+            -1.9049999713897705
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.526000022888184,
+            3.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8449ece1f9b04edae940981de382e07366c3d968407ca5caba7dc8a03de26c2"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -5.454999923706055,
+            0.0,
+            -1.9049999713897705
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.526000022888184,
+            3.0773000717163086
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20fd96c86f27802e3dd7a90a3f09a1c969744f75350e3aaa48c09d49dde99f5d"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.404364109039307,
+            0.0,
+            -1.8197455406188965
+          ],
+          "max_meters": [
+            2.8489303588867188,
+            6.526000022888184,
+            2.920099973678589
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "534afe5ec0e27b39ea4eee41c57b71da0cfd4da299efc44ebc0293f1ffad6b3b"
+        },
+        "damaged": {
+          "triangles": 343,
+          "vertices": 691,
+          "materials": 1,
+          "min_meters": [
+            -5.454999923706055,
+            0.0,
+            -1.9049999713897705
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.526000022888184,
+            3.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f8a3529b00c9c813d46a587d3c24de7734428c00d52d21fe3ad713bceca4a71"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.755000114440918,
+            0.0,
+            -1.725000023841858
+          ],
+          "max_meters": [
+            2.755000114440918,
+            1.2168400287628174,
+            1.725000023841858
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "964c9ecc93fb0e9c054043f8002e8250d5154ae23dda6136c572746799f83127"
+        }
+      }
+    },
+    {
+      "id": "BLD-001583",
+      "name": "Alpine Tundra Polar Field Cabin",
+      "geometry_signature": "Alpine Tundra Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001583 Alpine Tundra Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001583_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001583_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001583_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001583_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001583_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001583_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001583_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            4.639999866485596,
+            6.5269999504089355,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12fb3c0c7dd7703f07a9796f5505ed9ba14a4dc94f872df22b1ba8d8770f3c6b"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            4.639999866485596,
+            6.5269999504089355,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f8e05d903b51342b2f638031ac2f0ab7a9d8f7dbd0d0b2efa7154d0541a0ec4"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            3.7699999809265137,
+            6.5269999504089355,
+            3.482300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbc60ca355dcb4c66debdd32928ea2ad60c0e4f3593f2f2054949fe63d29f6c8"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.019364356994629,
+            0.0,
+            -2.224745750427246
+          ],
+          "max_meters": [
+            4.639999866485596,
+            6.5269999504089355,
+            3.3250999450683594
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e0172f561bb9b250fc8915345c621317eb3d7f9cbd6481658100bfac2356195c"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            4.639999866485596,
+            6.5269999504089355,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65ef7c10267e2e4b8de23bd16f0119ecddf7c1dff19f858528d5f91a4b71a654"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9200000762939453,
+            0.0,
+            -2.130000114440918
+          ],
+          "max_meters": [
+            2.9200000762939453,
+            1.2262799739837646,
+            2.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2de25a89a25dfb9a7ed545b9f6d4e3257efa40420bf84a2b47e089cdf2152d6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001584",
+      "name": "Permafrost Plain Polar Field Cabin",
+      "geometry_signature": "Permafrost Plain Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001584 Permafrost Plain Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001584_MASTER",
+          "triangles": 1028,
+          "vertices": 2056
+        },
+        "R0": {
+          "object": "BLD-001584_R0",
+          "triangles": 692,
+          "vertices": 1384
+        },
+        "R1": {
+          "object": "BLD-001584_R1",
+          "triangles": 216,
+          "vertices": 432
+        },
+        "R2": {
+          "object": "BLD-001584_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001584_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001584_damaged",
+          "triangles": 224
+        },
+        "ruined": {
+          "object": "BLD-001584_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 692,
+          "vertices": 1384,
+          "materials": 1,
+          "min_meters": [
+            -3.194999933242798,
+            0.0,
+            -2.184999942779541
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            5.947999954223633,
+            3.444999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b01f1d9d840695144b1bc8eb9811a87283501190c2522e63e499bea175a7602f"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.194999933242798,
+            0.0,
+            -2.184999942779541
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            5.947999954223633,
+            3.357300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50513863c703bec8fe7b454a0fdc3ef4aeb8f8456f7203ea197945f741bde599"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.194999933242798,
+            0.0,
+            -2.184999942779541
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            5.947999954223633,
+            3.357300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d1d716a84081861e4c92603f859858273fef2aef243861c4a89278f634ed0fd"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.194999933242798,
+            0.0,
+            -2.099745750427246
+          ],
+          "max_meters": [
+            2.4389302730560303,
+            5.947999954223633,
+            3.2000999450683594
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a42a44c71d6bd08595e6965eed8e8d42941b6804f3ec7fbd96a11bb59a4b8bcf"
+        },
+        "damaged": {
+          "triangles": 224,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -3.194999933242798,
+            0.0,
+            -2.184999942779541
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            5.947999954223633,
+            3.357300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "941b747e721c9de2ad99e86e679edfce03d2f4a5f98964367039836a53155ed0"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.3450000286102295,
+            0.0,
+            -2.005000114440918
+          ],
+          "max_meters": [
+            2.3450000286102295,
+            1.2357200384140015,
+            2.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2301f05196807d940eb35e1c7f57b97c8fb282c40706854f2efdc1a7fe6a45e9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001585",
+      "name": "Seasonal Snowfield Polar Field Cabin",
+      "geometry_signature": "Seasonal Snowfield Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001585 Seasonal Snowfield Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001585_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001585_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001585_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001585_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001585_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001585_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001585_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            4.40500020980835,
+            6.64900016784668,
+            3.2950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b3e7425612ca9cf25bccf199e5cd3bc3cf1f4ba343b937e1a14fe9315b487d6"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            4.40500020980835,
+            6.64900016784668,
+            3.2950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ac8a88a326ce8856fbfd66d5ec26782f121f8e5382b8ca8dfa7b747463577cc"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            3.5350000858306885,
+            6.64900016784668,
+            3.1972999572753906
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "570c0455f43bfc8f2963ed296a1d73fb925fc48d6c52f94828bdd2d0a3bc41c6"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.7843642234802246,
+            0.0,
+            -1.939745545387268
+          ],
+          "max_meters": [
+            4.40500020980835,
+            6.64900016784668,
+            3.04010009765625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26f0699611b87f9e8f6afe6be0b16d7dcd9c28850d7a4e7568cfaf22ba99daae"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            4.40500020980835,
+            6.64900016784668,
+            3.2950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a84cc5e60622e487300c1f45ff0bc1ec400ce12a51850775fd9517ba227514a"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.684999942779541,
+            0.0,
+            -1.8450000286102295
+          ],
+          "max_meters": [
+            2.684999942779541,
+            1.2451599836349487,
+            1.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a580858bca3f1e75c6776cae7595e252dc54c3f5a9dc6a517906fc781d3db993"
+        }
+      }
+    },
+    {
+      "id": "BLD-001586",
+      "name": "Polar Coast Polar Field Cabin",
+      "geometry_signature": "Polar Coast Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001586 Polar Coast Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001586_MASTER",
+          "triangles": 1276,
+          "vertices": 2554
+        },
+        "R0": {
+          "object": "BLD-001586_R0",
+          "triangles": 880,
+          "vertices": 1762
+        },
+        "R1": {
+          "object": "BLD-001586_R1",
+          "triangles": 344,
+          "vertices": 690
+        },
+        "R2": {
+          "object": "BLD-001586_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001586_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001586_damaged",
+          "triangles": 343
+        },
+        "ruined": {
+          "object": "BLD-001586_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1762,
+          "materials": 1,
+          "min_meters": [
+            -5.519999980926514,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            3.0,
+            6.449999809265137,
+            3.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4fee76f2a5e304a7ac27dfc9eb55d6a543673dd48bec143d06ecb1c5a269662"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -5.519999980926514,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            3.0,
+            6.449999809265137,
+            3.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "840674abd11b263857e69a3e9b3ae0e6005ef633f60529bf4a87c224cf62fc47"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -5.519999980926514,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            3.0,
+            6.449999809265137,
+            3.5223000049591064
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "72e01b5e2e489f930cce7e71677827a0795597f8011ebbfad26f52d23e0001a4"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.469364166259766,
+            0.0,
+            -2.2647457122802734
+          ],
+          "max_meters": [
+            2.9139301776885986,
+            6.449999809265137,
+            3.3650999069213867
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80d25f15dd2d5887ae8e5c782b7ab7f20e32d4fd5261181868952e94a696b2fb"
+        },
+        "damaged": {
+          "triangles": 343,
+          "vertices": 691,
+          "materials": 1,
+          "min_meters": [
+            -5.519999980926514,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            3.0,
+            6.449999809265137,
+            3.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cba3237097d77bf432cc03c342e5883dfd53b0b63bdbe4cc32cacad674e692d5"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.819999933242798,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            2.819999933242798,
+            1.2546000480651855,
+            2.1700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "341d8134e4573f793986e561390814f0b844ed6add7186e2094aafec8ea5fcc1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001587",
+      "name": "Glacial Valley Polar Field Cabin",
+      "geometry_signature": "Glacial Valley Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001587 Glacial Valley Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001587_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001587_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001587_R1",
+          "triangles": 216,
+          "vertices": 432
+        },
+        "R2": {
+          "object": "BLD-001587_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001587_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001587_damaged",
+          "triangles": 224
+        },
+        "ruined": {
+          "object": "BLD-001587_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -3.390000104904175,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            2.7200000286102295,
+            7.151000022888184,
+            3.505000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e730363de4c32fe8e3ef9e5028d47b0357e140c472a03be1e07a72aa2977314"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.390000104904175,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            2.7200000286102295,
+            7.151000022888184,
+            3.41729998588562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3a364a89fbe0726b6502d49cfebd92b1c2e2c0073d1428fcdf5695682ce8deb"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.390000104904175,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            2.7200000286102295,
+            7.151000022888184,
+            3.41729998588562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9ecb96f71dc0386a4bc234b3be55d49224cf58450b2a8e72bef1ede22bcc18e"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.390000104904175,
+            0.0,
+            -2.159745693206787
+          ],
+          "max_meters": [
+            2.633930206298828,
+            7.151000022888184,
+            3.2600998878479004
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef5e186f8e68b13bc358be144eff3437d138850a2b5a4f806c258b0da52933b2"
+        },
+        "damaged": {
+          "triangles": 224,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -3.390000104904175,
+            0.0,
+            -2.244999885559082
+          ],
+          "max_meters": [
+            2.7200000286102295,
+            7.151000022888184,
+            3.41729998588562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd14551b612eb3542789c07feb5f335eefc73ec42e64d09813a23882cc623ce3"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.5399999618530273,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            2.5399999618530273,
+            1.2640399932861328,
+            2.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80c687a706f36832dc249b88d1f7be6e52afd3012d52951f7cd006fb8ee60d7c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001588",
+      "name": "Subarctic Forest Edge Polar Field Cabin",
+      "geometry_signature": "Subarctic Forest Edge Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001588 Subarctic Forest Edge Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001588_MASTER",
+          "triangles": 1082,
+          "vertices": 2164
+        },
+        "R0": {
+          "object": "BLD-001588_R0",
+          "triangles": 746,
+          "vertices": 1492
+        },
+        "R1": {
+          "object": "BLD-001588_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001588_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001588_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001588_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001588_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1492,
+          "materials": 1,
+          "min_meters": [
+            -3.174999952316284,
+            0.0,
+            -1.9700000286102295
+          ],
+          "max_meters": [
+            4.715000152587891,
+            5.872000217437744,
+            3.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecf3893a3f5aa18094d085b22455ffcfca6ced4309c29c7b53645908fb981e36"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.174999952316284,
+            0.0,
+            -1.9700000286102295
+          ],
+          "max_meters": [
+            4.715000152587891,
+            5.872000217437744,
+            3.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6e5a2b48f45af69f8f9680306ff3cc9f66e5ded826bd47b58c4d9395f9a16d8"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.174999952316284,
+            0.0,
+            -1.9700000286102295
+          ],
+          "max_meters": [
+            3.8450000286102295,
+            5.872000217437744,
+            3.1422998905181885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6835a24bac7f815ba1a441881ebaea788804956102f958d928b065a5d22d4b97"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.0943641662597656,
+            0.0,
+            -1.884745478630066
+          ],
+          "max_meters": [
+            4.715000152587891,
+            5.872000217437744,
+            2.985100030899048
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24dead9e924c83943ceeacca5025a31878036bf012086dd813f67d24fe239c99"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.174999952316284,
+            0.0,
+            -1.9700000286102295
+          ],
+          "max_meters": [
+            4.715000152587891,
+            5.872000217437744,
+            3.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd75495463f628cdc177ab37b68325ac51f7a82c753809c10d325a14c1e0c587"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.994999885559082,
+            0.0,
+            -1.7899999618530273
+          ],
+          "max_meters": [
+            2.994999885559082,
+            1.2734800577163696,
+            1.7899999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9abb7f15ba33931aa2b814c44f325b06c94662ed90f2ab4dbf0979af2d3ddf5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001589",
+      "name": "Wind Scoured Plateau Polar Field Cabin",
+      "geometry_signature": "Wind Scoured Plateau Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001589 Wind Scoured Plateau Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001589_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001589_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001589_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001589_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001589_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001589_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001589_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -2.490000009536743,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.572999954223633,
+            3.7149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64772150c32d42d9983400d4c52db06ae0a8c52bc3b31b713a28b26b157cd19b"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.490000009536743,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.572999954223633,
+            3.7149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "005f1a8ad1b20ef4a791d41b576c8a996fe2981101aef2a8bcadaa2f01db6630"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.490000009536743,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            3.1600000858306885,
+            6.572999954223633,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ee9eb2ef5451cd27b053e5c979f04f227b7863ccc3cabab0dce119180dc579a"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.4093642234802246,
+            0.0,
+            -2.359745740890503
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.572999954223633,
+            3.460099935531616
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b531dde12bf382d2e013bdeebd50c3cf3eb871937ddfd75faf0742f4f1294f9"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -2.490000009536743,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.572999954223633,
+            3.7149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3cffd139d3812688726bce7a660720ee841952f8359243a6c1d021c9937a8a0"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.309999942779541,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            2.401235818862915,
+            1.282920002937317,
+            2.265000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e8fca3edbe7bf2de71b0b081f7f773fb91ee2cf1fd309308fe2b62c07a84011"
+        }
+      }
+    },
+    {
+      "id": "BLD-001590",
+      "name": "Arctic Island Polar Field Cabin",
+      "geometry_signature": "Arctic Island Polar Field Cabin / Compact panel cabin with a marker mast",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001590 Arctic Island Polar Field Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001590_MASTER",
+          "triangles": 1276,
+          "vertices": 2554
+        },
+        "R0": {
+          "object": "BLD-001590_R0",
+          "triangles": 880,
+          "vertices": 1762
+        },
+        "R1": {
+          "object": "BLD-001590_R1",
+          "triangles": 344,
+          "vertices": 690
+        },
+        "R2": {
+          "object": "BLD-001590_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001590_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001590_damaged",
+          "triangles": 343
+        },
+        "ruined": {
+          "object": "BLD-001590_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1762,
+          "materials": 1,
+          "min_meters": [
+            -5.325999736785889,
+            0.0,
+            -2.059999942779541
+          ],
+          "max_meters": [
+            2.805999994277954,
+            6.374000072479248,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a93776d7cd2f0159628eee108f044db9f386b884904993717ab90097e2332028"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -5.325999736785889,
+            0.0,
+            -2.059999942779541
+          ],
+          "max_meters": [
+            2.805999994277954,
+            6.374000072479248,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f9195ec3e00211cb5988aa48265cc098390bcae2539764d9c6b29560f0a73a9"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -5.325999736785889,
+            0.0,
+            -2.059999942779541
+          ],
+          "max_meters": [
+            2.805999994277954,
+            6.374000072479248,
+            3.232300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c21e6d9446d1ce05837c6177192a4840cc6f94a99167fb50e6dcbdfc53ac8ec8"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.275364398956299,
+            0.0,
+            -1.974745512008667
+          ],
+          "max_meters": [
+            2.7199301719665527,
+            6.374000072479248,
+            3.0750999450683594
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fda744a191e8e45f6ea2f519760167a12f567ff2b10e3886047d40e29dd2e33"
+        },
+        "damaged": {
+          "triangles": 343,
+          "vertices": 691,
+          "materials": 1,
+          "min_meters": [
+            -5.325999736785889,
+            0.0,
+            -2.059999942779541
+          ],
+          "max_meters": [
+            2.805999994277954,
+            6.374000072479248,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87d5b73b8401413b63d76d3fa1c1a10f6f0ad4b5394fe41e53fca6d88c38e52c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.625999927520752,
+            0.0,
+            -1.8799999952316284
+          ],
+          "max_meters": [
+            2.625999927520752,
+            1.2923599481582642,
+            1.8799999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41357372a499d58cfcfa9088bf0ace2947b1667a37bc1da475f9f0ca412621c3"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Polar_Field_Cabin_159_map.png",
+    "rects_pixels": {
+      "BLD-001581": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001582": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001583": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001584": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001585": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001586": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001587": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001588": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001589": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001590": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001581",
+      "BLD-001590"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

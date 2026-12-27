@@ -1,0 +1,1574 @@
+{
+  "pack": "Snow_Emergency_Shelter_157",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001561",
+      "name": "Coastal Tundra Snow Emergency Shelter",
+      "geometry_signature": "Coastal Tundra Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001561 Coastal Tundra Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001561_MASTER",
+          "triangles": 524,
+          "vertices": 1064
+        },
+        "R0": {
+          "object": "BLD-001561_R0",
+          "triangles": 524,
+          "vertices": 1064
+        },
+        "R1": {
+          "object": "BLD-001561_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001561_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001561_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001561_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001561_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 524,
+          "vertices": 1064,
+          "materials": 1,
+          "min_meters": [
+            -2.7335000038146973,
+            0.0,
+            -2.7335000038146973
+          ],
+          "max_meters": [
+            2.7335000038146973,
+            4.414999961853027,
+            3.9000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d44b10e56df822455a1d2bdf7cb7a9a843e61cc04452b63ec618aef03052ed7b"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -2.7335000038146973,
+            0.0,
+            -2.599713087081909
+          ],
+          "max_meters": [
+            2.7335000038146973,
+            4.414999961853027,
+            3.9000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "074b03614ea714561bc1fff942d00b4786779786cd8972e46293581fcd3d4243"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.4627983570098877,
+            0.0,
+            -2.6649653911590576
+          ],
+          "max_meters": [
+            2.7335000038146973,
+            4.414999961853027,
+            3.7200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "669a4d1b72f37222aa1c50d7c478f9d4e36ddc2a4034890ca372343287b2df70"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -1.9145746231079102,
+            0.0,
+            -2.2393054962158203
+          ],
+          "max_meters": [
+            2.3512001037597656,
+            1.6950000524520874,
+            3.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d77817251f8776d0a6fcc6345a6f7302a6dff8a2d2bc5fed4e0bce17a43e9df"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.7335000038146973,
+            0.0,
+            -2.599713087081909
+          ],
+          "max_meters": [
+            2.7335000038146973,
+            4.414999961853027,
+            3.9000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51cbe9253ce66c04257cdab17291cbc0ac81eb9a1f771a8de9d66aea3bd820be"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.1826999187469482,
+            0.0,
+            -1.9585000276565552
+          ],
+          "max_meters": [
+            2.5311262607574463,
+            0.8180000185966492,
+            1.9585000276565552
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c11e71dc9abd6f80adb3aaf2c134ccdd9005467329fae2a1af5624a91a2b5e66"
+        }
+      }
+    },
+    {
+      "id": "BLD-001562",
+      "name": "Inland Tundra Snow Emergency Shelter",
+      "geometry_signature": "Inland Tundra Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001562 Inland Tundra Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001562_MASTER",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R0": {
+          "object": "BLD-001562_R0",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R1": {
+          "object": "BLD-001562_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001562_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001562_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001562_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001562_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -3.0304999351501465,
+            0.0,
+            -3.0304999351501465
+          ],
+          "max_meters": [
+            3.0304999351501465,
+            4.650000095367432,
+            4.170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b593dee0a89ba5b351e26be1c87d74e28367cd71c1634999c817cf53792fee79"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -3.0304999351501465,
+            0.0,
+            -2.8821768760681152
+          ],
+          "max_meters": [
+            3.0304999351501465,
+            4.650000095367432,
+            4.170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4207c5f9ca363abca88eed44e2d7bb5a6a8eeffd595cf47429b285944bbaf145"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.730386257171631,
+            0.0,
+            -2.954519033432007
+          ],
+          "max_meters": [
+            3.0304999351501465,
+            4.650000095367432,
+            3.990000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1995b50c48790cbebdbea6b1d6458d003429558826af94000466f123cc5dab74"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -2.115534543991089,
+            0.0,
+            -2.4755477905273438
+          ],
+          "max_meters": [
+            2.599600076675415,
+            1.7899999618530273,
+            3.9549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24beed9bc1e403104c22bdfd5b383fd4275eebe1433c0ad0aee9273f48268297"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -3.0304999351501465,
+            0.0,
+            -2.8821768760681152
+          ],
+          "max_meters": [
+            3.0304999351501465,
+            4.650000095367432,
+            4.170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95ea6340df7cc3adac67ff1b3db84bdf66a037b33e46c5ce986301ec9c437ec2"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.404099941253662,
+            0.0,
+            -1.7634999752044678
+          ],
+          "max_meters": [
+            2.5894157886505127,
+            0.8274400234222412,
+            1.7634999752044678
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a501ba3c998ef275818aec675e6704aaa7da3cf5fdac6027b78cc64583536d41"
+        }
+      }
+    },
+    {
+      "id": "BLD-001563",
+      "name": "Alpine Tundra Snow Emergency Shelter",
+      "geometry_signature": "Alpine Tundra Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001563 Alpine Tundra Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001563_MASTER",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R0": {
+          "object": "BLD-001563_R0",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R1": {
+          "object": "BLD-001563_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001563_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001563_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001563_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001563_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -3.2119998931884766,
+            0.0,
+            -3.2119998931884766
+          ],
+          "max_meters": [
+            3.2119998931884766,
+            4.184999942779541,
+            4.335000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f00f3d6d819ed3f1f6a0dac9882ec5b9713c486c1479167c99c421e7cc0c53d5"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -3.2119998931884766,
+            0.0,
+            -3.0547935962677
+          ],
+          "max_meters": [
+            3.2119998931884766,
+            4.184999942779541,
+            4.335000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4b0c6f2163eeeadfed1569fbd57c2f86af2bb4a274a8822dd614548a7f0d352"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.8939120769500732,
+            0.0,
+            -3.1314685344696045
+          ],
+          "max_meters": [
+            3.2119998931884766,
+            4.184999942779541,
+            4.15500020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3fd141383dbba1d466136b656f19895d6394c4309b071c227555655afbd73fd2"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -2.2383432388305664,
+            0.0,
+            -2.61991810798645
+          ],
+          "max_meters": [
+            2.7513999938964844,
+            1.8849999904632568,
+            4.119999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4f23f7e037d09b9f51a51c2f3cb3674e5a45e173cbda6e5b3b743afd4e7bab7"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -3.2119998931884766,
+            0.0,
+            -3.0547935962677
+          ],
+          "max_meters": [
+            3.2119998931884766,
+            4.184999942779541,
+            4.335000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63b62791f5679bb6b341a6b222baff957902385875979c13bed098f6e3495be0"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.539400100708008,
+            0.0,
+            -2.079400062561035
+          ],
+          "max_meters": [
+            2.85642671585083,
+            0.8368800282478333,
+            2.079400062561035
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c67916062c111c9271652c5a8b18856e08572fb865ddfee8ba8902ebecdb3c2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001564",
+      "name": "Permafrost Plain Snow Emergency Shelter",
+      "geometry_signature": "Permafrost Plain Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001564 Permafrost Plain Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001564_MASTER",
+          "triangles": 524,
+          "vertices": 1064
+        },
+        "R0": {
+          "object": "BLD-001564_R0",
+          "triangles": 524,
+          "vertices": 1064
+        },
+        "R1": {
+          "object": "BLD-001564_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001564_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001564_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001564_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001564_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 524,
+          "vertices": 1064,
+          "materials": 1,
+          "min_meters": [
+            -2.5794999599456787,
+            0.0,
+            -2.5794999599456787
+          ],
+          "max_meters": [
+            2.5794999599456787,
+            4.039999961853027,
+            3.759999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f04a8f1c1da5bbb69d78692665e71b59e0ec1c5dce54b2a6cdcffe94c6ff31c"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -2.5794999599456787,
+            0.0,
+            -2.4532501697540283
+          ],
+          "max_meters": [
+            2.5794999599456787,
+            4.039999961853027,
+            3.759999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb910bd81a9ba059cb45a6b43b11feba229dc664fabb57bfb070b2c929836125"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.324049234390259,
+            0.0,
+            -2.514826536178589
+          ],
+          "max_meters": [
+            2.5794999599456787,
+            4.039999961853027,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0364e1a8ec412d617283eb866e55dcaf19a7f51b0d8ca9697e6d10f8145b94fe"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -1.810373306274414,
+            0.0,
+            -2.116809368133545
+          ],
+          "max_meters": [
+            2.222399950027466,
+            1.600000023841858,
+            3.5450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c622e1d9f15cf3272b5374d42392658bc7f0b56660ce703bd557f2fd63462dd"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.5794999599456787,
+            0.0,
+            -2.4532501697540283
+          ],
+          "max_meters": [
+            2.5794999599456787,
+            4.039999961853027,
+            3.759999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1414206748f411e51fa500cd4b7ae0e638aeef755f1a375391a696c77caffede"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.0678999423980713,
+            0.0,
+            -1.9818999767303467
+          ],
+          "max_meters": [
+            2.459571599960327,
+            0.8463199734687805,
+            1.9818999767303467
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a038e219497c4de624ca5dbbe5bb9f41e675396deeb6348ba8e9cfabb45cee9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001565",
+      "name": "Seasonal Snowfield Snow Emergency Shelter",
+      "geometry_signature": "Seasonal Snowfield Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001565 Seasonal Snowfield Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001565_MASTER",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R0": {
+          "object": "BLD-001565_R0",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R1": {
+          "object": "BLD-001565_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001565_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001565_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001565_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001565_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -2.9535000324249268,
+            0.0,
+            -2.9535000324249268
+          ],
+          "max_meters": [
+            2.9535000324249268,
+            4.275000095367432,
+            4.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd4b7e5d06ce3111d8f831502081bdab9f0f1f377e0ae8dedbb7d28faf5c57b9"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -2.9535000324249268,
+            0.0,
+            -2.808945417404175
+          ],
+          "max_meters": [
+            2.9535000324249268,
+            4.275000095367432,
+            4.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e0ff179ea810554156815d56dbcb0a687e6c056341fd2ecf45224d4fc23a232"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.6610114574432373,
+            0.0,
+            -2.8794496059417725
+          ],
+          "max_meters": [
+            2.9535000324249268,
+            4.275000095367432,
+            3.9200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e0b54ef878300e5da56071cb6de61095aebfa7b131c3a8a8d165e805aeb5593"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -2.063433885574341,
+            0.0,
+            -2.414299726486206
+          ],
+          "max_meters": [
+            2.5352001190185547,
+            1.6950000524520874,
+            3.884999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f4d4f4a2c6fc0bf2763a4444cc3ad011a32a9857af6c797d933df5b8192db72"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.9535000324249268,
+            0.0,
+            -2.808945417404175
+          ],
+          "max_meters": [
+            2.9535000324249268,
+            4.275000095367432,
+            4.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20956c8e741474c62071e38a1b964458b362ff04648f5fd780f3a9f54d870eef"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.3466999530792236,
+            0.0,
+            -1.857100009918213
+          ],
+          "max_meters": [
+            2.5971968173980713,
+            0.8557599782943726,
+            1.857100009918213
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef88d9ada95655dca0460ff02520892b5a97c464f149cc1368f1b81764f1dd58"
+        }
+      }
+    },
+    {
+      "id": "BLD-001566",
+      "name": "Polar Coast Snow Emergency Shelter",
+      "geometry_signature": "Polar Coast Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001566 Polar Coast Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001566_MASTER",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R0": {
+          "object": "BLD-001566_R0",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R1": {
+          "object": "BLD-001566_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001566_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001566_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001566_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001566_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -3.1019999980926514,
+            0.0,
+            -3.1019999980926514
+          ],
+          "max_meters": [
+            3.1019999980926514,
+            4.510000228881836,
+            4.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85613ea2de96b0433585f6295fbf75798ef124aa81f4b2276ad3e7067aae8f08"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -3.1019999980926514,
+            0.0,
+            -2.9501774311065674
+          ],
+          "max_meters": [
+            3.1019999980926514,
+            4.510000228881836,
+            4.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a381195b1f23bca9d346e1add3b19c22edfeabc0bdcc2c6b01c78876e0508463"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.7948055267333984,
+            0.0,
+            -3.024226427078247
+          ],
+          "max_meters": [
+            3.1019999980926514,
+            4.510000228881836,
+            4.054999828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c0ec5ed2168956dd0f5c6c6bb7e1ee8ae33e2f10fe450427558b8e8eed211ed"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -2.1639137268066406,
+            0.0,
+            -2.532421112060547
+          ],
+          "max_meters": [
+            2.65939998626709,
+            1.7899999618530273,
+            4.019999980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6cf9a27f7a0344510b90da9f417c938ea5285deca86039144764b947d0a8560"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -3.1019999980926514,
+            0.0,
+            -2.9501774311065674
+          ],
+          "max_meters": [
+            3.1019999980926514,
+            4.510000228881836,
+            4.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d95d8c2bc41e9990510a9e22af8e8bb4f59cf7473250caff50c06f2c88f52d09"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.45740008354187,
+            0.0,
+            -2.110599994659424
+          ],
+          "max_meters": [
+            2.8130204677581787,
+            0.8651999831199646,
+            2.110599994659424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e3b11c76b6cd8f1441a5813ed2149b114e36b27e36bc2dd8b774a9e41e310ab"
+        }
+      }
+    },
+    {
+      "id": "BLD-001567",
+      "name": "Glacial Valley Snow Emergency Shelter",
+      "geometry_signature": "Glacial Valley Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001567 Glacial Valley Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001567_MASTER",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R0": {
+          "object": "BLD-001567_R0",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R1": {
+          "object": "BLD-001567_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001567_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001567_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001567_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001567_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -2.7939999103546143,
+            0.0,
+            -2.7939999103546143
+          ],
+          "max_meters": [
+            2.7939999103546143,
+            4.744999885559082,
+            3.9549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1da8208c4f24c0245aa27eb4dd34d10313861d2096bf1efa14bb4f040c5b0315"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -2.7939999103546143,
+            0.0,
+            -2.6572518348693848
+          ],
+          "max_meters": [
+            2.7939999103546143,
+            4.744999885559082,
+            3.9549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a12cfa2304f8ca335a89dd323c1b762e27cb42a7e28cf0fed605daddbd65aeab"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.5173070430755615,
+            0.0,
+            -2.7239484786987305
+          ],
+          "max_meters": [
+            2.7939999103546143,
+            4.744999885559082,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f51cb410ce1413fdd2c3d6e05e191f0aa7b7a05a14d9473040c994872a8ff30"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -1.9555108547210693,
+            0.0,
+            -2.287428855895996
+          ],
+          "max_meters": [
+            2.4017999172210693,
+            1.8849999904632568,
+            3.740000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a23bd62fa9ddc0c9329339c1206aaaa1cdaf9d089a1fb96673a64ee511caf92"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.7939999103546143,
+            0.0,
+            -2.6572518348693848
+          ],
+          "max_meters": [
+            2.7939999103546143,
+            4.744999885559082,
+            3.9549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2597f50d6f5f2e7ae7c76b71b67696c21283894482c8258b25240be2e152108"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.227799892425537,
+            0.0,
+            -2.028700113296509
+          ],
+          "max_meters": [
+            2.6014621257781982,
+            0.8746399879455566,
+            2.028700113296509
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "59fe447e9b5a3debce2eafd7809b7a52d2f1a625c86b2884dbfd4a2fcfcb3e6b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001568",
+      "name": "Subarctic Forest Edge Snow Emergency Shelter",
+      "geometry_signature": "Subarctic Forest Edge Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001568 Subarctic Forest Edge Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001568_MASTER",
+          "triangles": 524,
+          "vertices": 1064
+        },
+        "R0": {
+          "object": "BLD-001568_R0",
+          "triangles": 524,
+          "vertices": 1064
+        },
+        "R1": {
+          "object": "BLD-001568_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001568_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001568_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001568_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001568_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 524,
+          "vertices": 1064,
+          "materials": 1,
+          "min_meters": [
+            -3.2945001125335693,
+            0.0,
+            -3.2945001125335693
+          ],
+          "max_meters": [
+            3.2945001125335693,
+            3.9000000953674316,
+            4.409999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b31d96239babd2ed0c75a697eaaf4f4267a14790fff647188134e9b84cc7226"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -3.2945001125335693,
+            0.0,
+            -3.13325572013855
+          ],
+          "max_meters": [
+            3.2945001125335693,
+            3.9000000953674316,
+            4.409999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d675aeb259cf22cc53e3d8f06010116a8f4520f2d274f3e5c7c21527d52cafe8"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.9682419300079346,
+            0.0,
+            -3.211899995803833
+          ],
+          "max_meters": [
+            3.2945001125335693,
+            3.9000000953674316,
+            4.230000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c1430d009a177e95b764c15575d6a33e691b20a08883757e04a7b0f8a74ad6cd"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -2.2941653728485107,
+            0.0,
+            -2.6855411529541016
+          ],
+          "max_meters": [
+            2.8203999996185303,
+            1.600000023841858,
+            4.195000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57494a6e875e28441688fcac644233c7e3238865a1e74cc30bec6e42ef7b43a5"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -3.2945001125335693,
+            0.0,
+            -3.13325572013855
+          ],
+          "max_meters": [
+            3.2945001125335693,
+            3.9000000953674316,
+            4.409999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb9fadc8c63f85952052468bfaadbdcd5aa71911798a77880c77b64b8c0c5f14"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.6008999347686768,
+            0.0,
+            -1.8142000436782837
+          ],
+          "max_meters": [
+            2.760380506515503,
+            0.8840799927711487,
+            1.8142000436782837
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e2b38eb82441e2f7a59525f627a5bfe8686caf6bdda1db3d93755270007bc84"
+        }
+      }
+    },
+    {
+      "id": "BLD-001569",
+      "name": "Wind Scoured Plateau Snow Emergency Shelter",
+      "geometry_signature": "Wind Scoured Plateau Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001569 Wind Scoured Plateau Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001569_MASTER",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R0": {
+          "object": "BLD-001569_R0",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R1": {
+          "object": "BLD-001569_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001569_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001569_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001569_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001569_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -2.5409998893737793,
+            0.0,
+            -2.5409998893737793
+          ],
+          "max_meters": [
+            2.5409998893737793,
+            4.135000228881836,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc67cf0f725317d7f43ff01fc5a8b81b38fc736e36b9c5aaf0da36863580baa2"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -2.5409998893737793,
+            0.0,
+            -2.4166345596313477
+          ],
+          "max_meters": [
+            2.5409998893737793,
+            4.135000228881836,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21d13900599f4a5b9c045b07acdbd9d6447a3072d0014d0d90d83822a5ac7c19"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.2893619537353516,
+            0.0,
+            -2.4772918224334717
+          ],
+          "max_meters": [
+            2.5409998893737793,
+            4.135000228881836,
+            3.5450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37afb701f1aa34c5239490967e226e5919b62e39df086bd65e59e3aa0862412e"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -1.7843228578567505,
+            0.0,
+            -2.0861852169036865
+          ],
+          "max_meters": [
+            2.190200090408325,
+            1.6950000524520874,
+            3.509999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9dcbc9deab7b1ebcb8a6c6c71cc8792844392b0b1195b1e640f00911b38cb3b4"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.5409998893737793,
+            0.0,
+            -2.4166345596313477
+          ],
+          "max_meters": [
+            2.5409998893737793,
+            4.135000228881836,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7324b616aec9a1627a4237ee3dc17dc00172e5cfe8bb3b06d1ac97d2e6a0573"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.0392000675201416,
+            0.0,
+            -2.1847000122070312
+          ],
+          "max_meters": [
+            2.5464303493499756,
+            0.8935199975967407,
+            2.1847000122070312
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4358ede0e9810d85f19663b9e8b7ec3b1f4305e0fdd3e56bf765b4dc75a5898c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001570",
+      "name": "Arctic Island Snow Emergency Shelter",
+      "geometry_signature": "Arctic Island Snow Emergency Shelter / Segmented snow dome and entrance tunnel",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001570 Arctic Island Snow Emergency Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001570_MASTER",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R0": {
+          "object": "BLD-001570_R0",
+          "triangles": 500,
+          "vertices": 1016
+        },
+        "R1": {
+          "object": "BLD-001570_R1",
+          "triangles": 200,
+          "vertices": 410
+        },
+        "R2": {
+          "object": "BLD-001570_R2",
+          "triangles": 61,
+          "vertices": 129
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001570_frame",
+          "triangles": 72
+        },
+        "damaged": {
+          "object": "BLD-001570_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001570_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 500,
+          "vertices": 1016,
+          "materials": 1,
+          "min_meters": [
+            -2.8886001110076904,
+            0.0,
+            -2.8886001110076904
+          ],
+          "max_meters": [
+            2.8886001110076904,
+            4.369999885559082,
+            4.040999889373779
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff9470d0c009c6cd8fb8c0f110310748317090c06ea67e72cf23ccbb7b45a1d7"
+        },
+        "R1": {
+          "triangles": 200,
+          "vertices": 410,
+          "materials": 1,
+          "min_meters": [
+            -2.8886001110076904,
+            0.0,
+            -2.7472219467163086
+          ],
+          "max_meters": [
+            2.8886001110076904,
+            4.369999885559082,
+            4.040999889373779
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0eaa49b1d48a5dd29fae11fdd28e98779dceba0481d4760dabaaa1b677e51c5b"
+        },
+        "R2": {
+          "triangles": 61,
+          "vertices": 129,
+          "materials": 1,
+          "min_meters": [
+            -2.602538585662842,
+            0.0,
+            -2.816176652908325
+          ],
+          "max_meters": [
+            2.8886001110076904,
+            4.369999885559082,
+            3.8610000610351562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41386fbdddcdcc5c249724098a26aec5e220453c7f84f1d36cff4e944f1a5a40"
+        },
+        "frame": {
+          "triangles": 72,
+          "vertices": 144,
+          "materials": 1,
+          "min_meters": [
+            -2.0195202827453613,
+            0.0,
+            -2.3626763820648193
+          ],
+          "max_meters": [
+            2.4809200763702393,
+            1.7899999618530273,
+            3.8259999752044678
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0745f615500c6d7ac90fee3b2ed15e6faa0953b93d8de1c1a54321981856bcad"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.8886001110076904,
+            0.0,
+            -2.7472219467163086
+          ],
+          "max_meters": [
+            2.8886001110076904,
+            4.369999885559082,
+            4.040999889373779
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "246dfa55d7a1824ad2a54777be461e87ebd97d5f8d37fc75d1a11f397101d61a"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2983200550079346,
+            0.0,
+            -1.8844000101089478
+          ],
+          "max_meters": [
+            2.5763163566589355,
+            0.9029600024223328,
+            1.8844000101089478
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "404a601b64296e787e0584abb8cae4217f00120395f139f191fa54eb560ca4e8"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Snow_Emergency_Shelter_157_map.png",
+    "rects_pixels": {
+      "BLD-001561": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001562": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001563": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001564": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001565": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001566": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001567": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001568": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001569": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001570": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001561",
+      "BLD-001570"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

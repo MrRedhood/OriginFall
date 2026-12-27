@@ -1,0 +1,1574 @@
+{
+  "pack": "Lava-Field_Edge_Shelter_164",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001631",
+      "name": "Dormant Basalt Field Lava-Field Edge Shelter",
+      "geometry_signature": "Dormant Basalt Field Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001631 Dormant Basalt Field Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001631_MASTER",
+          "triangles": 1002,
+          "vertices": 2006
+        },
+        "R0": {
+          "object": "BLD-001631_R0",
+          "triangles": 666,
+          "vertices": 1334
+        },
+        "R1": {
+          "object": "BLD-001631_R1",
+          "triangles": 214,
+          "vertices": 430
+        },
+        "R2": {
+          "object": "BLD-001631_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001631_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001631_damaged",
+          "triangles": 217
+        },
+        "ruined": {
+          "object": "BLD-001631_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 666,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -2.884999990463257,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.9100000858306885,
+            5.049365043640137,
+            3.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "021d9374e11f953746a9993e40602ab39b597f5ea02e640efd5be28830d9bde3"
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 430,
+          "materials": 1,
+          "min_meters": [
+            -2.884999990463257,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.884999990463257,
+            5.0481791496276855,
+            3.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d3f189e60d5c92925f081eb85a838a44d18eab91a36999f0f475ce7d8c22c37"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -2.884999990463257,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.884999990463257,
+            5.0481791496276855,
+            3.5272998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0487d1fada665b55f35a00c776e8ab6314e5790e801c6e8d48136f1b5435df6"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.8499999046325684,
+            0.0,
+            -2.2697455883026123
+          ],
+          "max_meters": [
+            2.8499999046325684,
+            3.506218433380127,
+            3.3701000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9deb3f741721d1918cb611aaf2028e618c86062da7364b8f764b70b83d114e6"
+        },
+        "damaged": {
+          "triangles": 217,
+          "vertices": 437,
+          "materials": 1,
+          "min_meters": [
+            -2.884999990463257,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.884999990463257,
+            5.0481791496276855,
+            3.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d04e334b7d7c3191a1a71408673adb831a56247191920f762e4344ebd5b091c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.734999895095825,
+            0.0,
+            -2.174999952316284
+          ],
+          "max_meters": [
+            2.734999895095825,
+            1.1247999668121338,
+            2.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c48af2647ba5bf555bbf9e3670f8ebcf52dff1a6f60e48448c6f82c3d6529847"
+        }
+      }
+    },
+    {
+      "id": "BLD-001632",
+      "name": "Old Lava Plateau Lava-Field Edge Shelter",
+      "geometry_signature": "Old Lava Plateau Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001632 Old Lava Plateau Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001632_MASTER",
+          "triangles": 1196,
+          "vertices": 2396
+        },
+        "R0": {
+          "object": "BLD-001632_R0",
+          "triangles": 800,
+          "vertices": 1604
+        },
+        "R1": {
+          "object": "BLD-001632_R1",
+          "triangles": 312,
+          "vertices": 628
+        },
+        "R2": {
+          "object": "BLD-001632_R2",
+          "triangles": 140,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001632_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001632_damaged",
+          "triangles": 322
+        },
+        "ruined": {
+          "object": "BLD-001632_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 800,
+          "vertices": 1604,
+          "materials": 1,
+          "min_meters": [
+            -5.704999923706055,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            3.180000066757202,
+            5.299901962280273,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20ad6554438eb146088fe059cb9224b41ea4850eb519924a1f2a6bd0b520647e"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -5.704999923706055,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            3.1549999713897705,
+            5.299901962280273,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "646c8443e39c1df310f3a3eef78e6c2ade374fdf3b5c086389661955bc5d1dc7"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -5.704999923706055,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            3.1549999713897705,
+            5.299901962280273,
+            3.2772998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e6b7bf72cab98cac835de71526b482c6a246e765439322b3d1bd2ad9bbf4d4c"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.654364109039307,
+            0.0,
+            -2.0197455883026123
+          ],
+          "max_meters": [
+            3.119999885559082,
+            3.617218494415283,
+            3.1201000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e2e637d5cfc5f9e3913d958cd27e6bc034d4d5c6a45043dfaf304a5c99fd57b"
+        },
+        "damaged": {
+          "triangles": 322,
+          "vertices": 648,
+          "materials": 1,
+          "min_meters": [
+            -5.704999923706055,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            3.1549999713897705,
+            5.299901962280273,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5c91690c8c70449d0cfec863a75231d5d9dc725bec728a95fc117ee0cedb11e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.005000114440918,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            3.005000114440918,
+            1.1342400312423706,
+            1.9249999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2d5b73ffc3f98849f096c0ca116ae9bb8f41febf414f4c3eee0a9fc60cf4cd3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001633",
+      "name": "Volcanic Island Lava-Field Edge Shelter",
+      "geometry_signature": "Volcanic Island Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001633 Volcanic Island Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001633_MASTER",
+          "triangles": 978,
+          "vertices": 1958
+        },
+        "R0": {
+          "object": "BLD-001633_R0",
+          "triangles": 642,
+          "vertices": 1286
+        },
+        "R1": {
+          "object": "BLD-001633_R1",
+          "triangles": 214,
+          "vertices": 430
+        },
+        "R2": {
+          "object": "BLD-001633_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001633_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001633_damaged",
+          "triangles": 217
+        },
+        "ruined": {
+          "object": "BLD-001633_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 642,
+          "vertices": 1286,
+          "materials": 1,
+          "min_meters": [
+            -3.319999933242798,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.3450000286102295,
+            5.129684925079346,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6dbe25822b770673032e74a0944452fbb330976ad4d0683efa3925122d241158"
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 430,
+          "materials": 1,
+          "min_meters": [
+            -3.319999933242798,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.319999933242798,
+            5.129684925079346,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "660733a6e58a645f2d1f2b72af05c1ffeb9acc3d2101e878647f08f94d59ec43"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.319999933242798,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.319999933242798,
+            5.129593849182129,
+            3.682300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b51f45b84a72536b894a2b143997668a3532f6ec6cd15836b6d47120da08134d"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.2850000858306885,
+            0.0,
+            -2.424745559692383
+          ],
+          "max_meters": [
+            3.2850000858306885,
+            3.7282185554504395,
+            3.525099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5aa3e4c21a5c6fe469d0c4c2b1b3851880db308f2aadc69db30ef53923d5da4"
+        },
+        "damaged": {
+          "triangles": 217,
+          "vertices": 437,
+          "materials": 1,
+          "min_meters": [
+            -3.319999933242798,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.319999933242798,
+            5.129593849182129,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "542020dda538426232f2393e1e330d0ae76bd439192b36ab69920618f9cf62f5"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.1700000762939453,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.1700000762939453,
+            1.1436799764633179,
+            2.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "464940ff2883eabead995929c0a08ba72b5f1c266856073090bfb805cb57b334"
+        }
+      }
+    },
+    {
+      "id": "BLD-001634",
+      "name": "Geothermal Valley Lava-Field Edge Shelter",
+      "geometry_signature": "Geothermal Valley Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001634 Geothermal Valley Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001634_MASTER",
+          "triangles": 948,
+          "vertices": 1898
+        },
+        "R0": {
+          "object": "BLD-001634_R0",
+          "triangles": 612,
+          "vertices": 1226
+        },
+        "R1": {
+          "object": "BLD-001634_R1",
+          "triangles": 184,
+          "vertices": 370
+        },
+        "R2": {
+          "object": "BLD-001634_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001634_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001634_damaged",
+          "triangles": 203
+        },
+        "ruined": {
+          "object": "BLD-001634_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 612,
+          "vertices": 1226,
+          "materials": 1,
+          "min_meters": [
+            -2.744999885559082,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            2.7699999809265137,
+            4.722018718719482,
+            3.6449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "872aebe8f7196030f1dc095c6afce8b6bc13e5c4716b194b2747ce0e5ffb31cc"
+        },
+        "R1": {
+          "triangles": 184,
+          "vertices": 370,
+          "materials": 1,
+          "min_meters": [
+            -2.744999885559082,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            2.744999885559082,
+            4.716963291168213,
+            3.557300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "75c26e9e292216e9d01a7d495cd2486917ad584755d587e63c12ff45e0eec952"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -2.744999885559082,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            2.744999885559082,
+            4.716963291168213,
+            3.557300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "10e1df26d5ba817f28fd4a20795b62f0d49f314a57b97b7635fdebd26e2a6213"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.299745559692383
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            3.4592185020446777,
+            3.400099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51ca45fd4d3e79c8c2b5c754a13303fe4caf2da36d9e44d4595d43cbcd447bcb"
+        },
+        "damaged": {
+          "triangles": 203,
+          "vertices": 407,
+          "materials": 1,
+          "min_meters": [
+            -2.744999885559082,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            2.744999885559082,
+            4.716963291168213,
+            3.557300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68c262681c4452d81b219903635b42b2d713443e4890180af1cd1951023b8041"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.5950000286102295,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            2.5950000286102295,
+            1.1531200408935547,
+            2.2049999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d0336e0c4cf18100034347b74e753baf215e5e750d9ab1884c7277f7b0d0337"
+        }
+      }
+    },
+    {
+      "id": "BLD-001635",
+      "name": "Ashfall Region Lava-Field Edge Shelter",
+      "geometry_signature": "Ashfall Region Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001635 Ashfall Region Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001635_MASTER",
+          "triangles": 978,
+          "vertices": 1958
+        },
+        "R0": {
+          "object": "BLD-001635_R0",
+          "triangles": 642,
+          "vertices": 1286
+        },
+        "R1": {
+          "object": "BLD-001635_R1",
+          "triangles": 214,
+          "vertices": 430
+        },
+        "R2": {
+          "object": "BLD-001635_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001635_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001635_damaged",
+          "triangles": 217
+        },
+        "ruined": {
+          "object": "BLD-001635_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 642,
+          "vertices": 1286,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            3.109999895095825,
+            4.97207498550415,
+            3.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f677dc9c8f0c1ae79c202de9abace4f23360aaa390c7f737d71b3f19a23e9159"
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 430,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            4.97207498550415,
+            3.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d39d208f7b3878facad5ea22e2065aef53ab74671c3cade8e94c948b5d598b92"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            4.97207498550415,
+            3.3973000049591064
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd03427ffc89c60b957d8a5e2286c307d831fe7dfcb1546a9184c7eaf8866b99"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.1397457122802734
+          ],
+          "max_meters": [
+            3.049999952316284,
+            3.570218563079834,
+            3.2400999069213867
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60ae54ffe7349d828884fea974c5f1272ae03b469eab13ae0f32eff599ec88cc"
+        },
+        "damaged": {
+          "triangles": 217,
+          "vertices": 437,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            4.97207498550415,
+            3.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "464250f05a2928125f0b540cae7be36ed5951dbb947dc483401e09bfa4d492dd"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.934999942779541,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            2.934999942779541,
+            1.162559986114502,
+            2.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "896a38e77a494d712053545854a4020fbd426433b6eee02c8dcaabc870e9372a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001636",
+      "name": "Pumice Plain Lava-Field Edge Shelter",
+      "geometry_signature": "Pumice Plain Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001636 Pumice Plain Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001636_MASTER",
+          "triangles": 1196,
+          "vertices": 2396
+        },
+        "R0": {
+          "object": "BLD-001636_R0",
+          "triangles": 800,
+          "vertices": 1604
+        },
+        "R1": {
+          "object": "BLD-001636_R1",
+          "triangles": 312,
+          "vertices": 628
+        },
+        "R2": {
+          "object": "BLD-001636_R2",
+          "triangles": 140,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001636_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001636_damaged",
+          "triangles": 322
+        },
+        "ruined": {
+          "object": "BLD-001636_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 800,
+          "vertices": 1604,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            3.244999885559082,
+            5.2230048179626465,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc597cf4f0469a330298658d1dc499757c19d0a0c9618dbc2758b9d157ba2135"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            5.2230048179626465,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "700c54a9ab7749259753f0fa590bcea1370db540d4ca8d0ed731f7eebe54f686"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            5.220407009124756,
+            3.7223000526428223
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcaf3b337668ec42aa19aa1e4437be8eb1ce6dce036be9e27be7be5dd8ef1866"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.719364166259766,
+            0.0,
+            -2.46474552154541
+          ],
+          "max_meters": [
+            3.184999942779541,
+            3.681218385696411,
+            3.5650999546051025
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1036515f2266c3dba083f6d83d2e3f105d5319d0325a3e5aff7f8fccfdfa259f"
+        },
+        "damaged": {
+          "triangles": 322,
+          "vertices": 648,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            5.220407009124756,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55d41645d8d39623fc3ea3b2be9fa5a4a94b19bc69c9e41203b268a0ff9f241e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.069999933242798,
+            0.0,
+            -2.369999885559082
+          ],
+          "max_meters": [
+            3.069999933242798,
+            1.1720000505447388,
+            2.369999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c9d0805a02f6d41b1259013c37c1abbd6809cb9285e0cd741cf73b2d432a6a5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001637",
+      "name": "Volcanic Highlands Lava-Field Edge Shelter",
+      "geometry_signature": "Volcanic Highlands Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001637 Volcanic Highlands Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001637_MASTER",
+          "triangles": 924,
+          "vertices": 1850
+        },
+        "R0": {
+          "object": "BLD-001637_R0",
+          "triangles": 588,
+          "vertices": 1178
+        },
+        "R1": {
+          "object": "BLD-001637_R1",
+          "triangles": 184,
+          "vertices": 370
+        },
+        "R2": {
+          "object": "BLD-001637_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001637_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001637_damaged",
+          "triangles": 203
+        },
+        "ruined": {
+          "object": "BLD-001637_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 1178,
+          "materials": 1,
+          "min_meters": [
+            -2.940000057220459,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            2.9649999141693115,
+            5.755336761474609,
+            3.7049999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7dcd85445f76d757e85a8b3f4703013e5b4c6685a162984bb2909ea64e370f6b"
+        },
+        "R1": {
+          "triangles": 184,
+          "vertices": 370,
+          "materials": 1,
+          "min_meters": [
+            -2.940000057220459,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            2.940000057220459,
+            5.755102634429932,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0a95a979432228f127e5362c3eb6f5d71cd8965791d5d83b6292884ca05d003"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -2.940000057220459,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            2.940000057220459,
+            5.750157833099365,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8f92b52c0d7e56f98aa57b748bde3bc63c2af486449f7a100834c0a41cb0d6b"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.9049999713897705,
+            0.0,
+            -2.359745740890503
+          ],
+          "max_meters": [
+            2.9049999713897705,
+            3.7922184467315674,
+            3.460099935531616
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a720a45ab34cb1d28ad8f3dfe3cc861c580068dd704f724ec5b90b08db8f0c7"
+        },
+        "damaged": {
+          "triangles": 203,
+          "vertices": 407,
+          "materials": 1,
+          "min_meters": [
+            -2.940000057220459,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            2.940000057220459,
+            5.750157833099365,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca577e5b3dea29871442762b6e12bec46eca1d3e03a269900c2590e17b8e5b2e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.7899999618530273,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            2.7899999618530273,
+            1.181439995765686,
+            2.265000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47c725102e8fd2fbf42882e76375eeb933772adf404074b8b9f8812f8815a874"
+        }
+      }
+    },
+    {
+      "id": "BLD-001638",
+      "name": "Tuff Plateau Lava-Field Edge Shelter",
+      "geometry_signature": "Tuff Plateau Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001638 Tuff Plateau Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001638_MASTER",
+          "triangles": 1002,
+          "vertices": 2006
+        },
+        "R0": {
+          "object": "BLD-001638_R0",
+          "triangles": 666,
+          "vertices": 1334
+        },
+        "R1": {
+          "object": "BLD-001638_R1",
+          "triangles": 214,
+          "vertices": 430
+        },
+        "R2": {
+          "object": "BLD-001638_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001638_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001638_damaged",
+          "triangles": 217
+        },
+        "ruined": {
+          "object": "BLD-001638_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 666,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            3.4200000762939453,
+            4.646485328674316,
+            3.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf46c116e0b9c61e39aa7a602d041aef1809602ede10d1a06f2f341328b00a68"
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 430,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            4.646485328674316,
+            3.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd536c9d5cc2b3e5108eb2985ac11c4d078f877b5e5671c7ae5df7d9e0e058f8"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            4.644236087799072,
+            3.3422999382019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1601cfe46232555f2a0a87203e22caa051581da659b70595fcd8f19b3a634a57"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.359999895095825,
+            0.0,
+            -2.0847456455230713
+          ],
+          "max_meters": [
+            3.359999895095825,
+            3.5232183933258057,
+            3.1851000785827637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4205c48a1c77210d3f27133adc6789c7813fd25f76d842b8da45b9cbe5bc59c9"
+        },
+        "damaged": {
+          "triangles": 217,
+          "vertices": 437,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            3.3949999809265137,
+            4.644236087799072,
+            3.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8aa1d4ec705568a3a73d5feba8eb9fd5f8f126d8a3a57bbcab93f1dc94f57bb7"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.244999885559082,
+            0.0,
+            -1.9900000095367432
+          ],
+          "max_meters": [
+            3.244999885559082,
+            1.1908799409866333,
+            1.9900000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c7aacba12c808cd4b3aa91e36711631ab0d99bbfee366657e4000072e5c8dee"
+        }
+      }
+    },
+    {
+      "id": "BLD-001639",
+      "name": "Caldera Rim Safe Zone Lava-Field Edge Shelter",
+      "geometry_signature": "Caldera Rim Safe Zone Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001639 Caldera Rim Safe Zone Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001639_MASTER",
+          "triangles": 978,
+          "vertices": 1958
+        },
+        "R0": {
+          "object": "BLD-001639_R0",
+          "triangles": 642,
+          "vertices": 1286
+        },
+        "R1": {
+          "object": "BLD-001639_R1",
+          "triangles": 214,
+          "vertices": 430
+        },
+        "R2": {
+          "object": "BLD-001639_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001639_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001639_damaged",
+          "triangles": 217
+        },
+        "ruined": {
+          "object": "BLD-001639_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 642,
+          "vertices": 1286,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            2.734999895095825,
+            4.896153926849365,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c17acc605117e8d6a575cec97f124cebc867f8151a636e5113a8ea5d86d46c35"
+        },
+        "R1": {
+          "triangles": 214,
+          "vertices": 430,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            4.896153926849365,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7bef1998a83dbf2afc01e33a6486eeb4ea4d5f9fac9c9defcc28ba67ce5fbdb8"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            4.885568618774414,
+            3.8173000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a32c072d4e999b4df574f68ff470e6b0f71e1a7a5b00cd910ff15ed20e68bc36"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -2.674999952316284,
+            0.0,
+            -2.5597455501556396
+          ],
+          "max_meters": [
+            2.674999952316284,
+            3.634218454360962,
+            3.660099983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abd622d9b3f9db3e3e7b6d2bd398b0665c313ebec6c1cd8b2867edfaa243cf18"
+        },
+        "damaged": {
+          "triangles": 217,
+          "vertices": 437,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            4.885568618774414,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81317d36385f89bc985244a33a34497a90962150d9608e48b3e73482bfc62506"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.559999942779541,
+            0.0,
+            -2.4649999141693115
+          ],
+          "max_meters": [
+            2.634204149246216,
+            1.2003200054168701,
+            2.4649999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6dd919b7ff3b964ea5deac0f404c867316d9fc67dc90db47bde67aac250a3a18"
+        }
+      }
+    },
+    {
+      "id": "BLD-001640",
+      "name": "Volcanic Coastal Shelf Lava-Field Edge Shelter",
+      "geometry_signature": "Volcanic Coastal Shelf Lava-Field Edge Shelter / Heavy entrance screen and pier base",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001640 Volcanic Coastal Shelf Lava-Field Edge Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001640_MASTER",
+          "triangles": 1196,
+          "vertices": 2396
+        },
+        "R0": {
+          "object": "BLD-001640_R0",
+          "triangles": 800,
+          "vertices": 1604
+        },
+        "R1": {
+          "object": "BLD-001640_R1",
+          "triangles": 312,
+          "vertices": 628
+        },
+        "R2": {
+          "object": "BLD-001640_R2",
+          "triangles": 140,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001640_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001640_damaged",
+          "triangles": 322
+        },
+        "ruined": {
+          "object": "BLD-001640_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 800,
+          "vertices": 1604,
+          "materials": 1,
+          "min_meters": [
+            -5.575999736785889,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.0510001182556152,
+            5.425744533538818,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef958ceb16319c99710002c65869639aa9d3899dd606248766abf9de2217f34c"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 628,
+          "materials": 1,
+          "min_meters": [
+            -5.575999736785889,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.0260000228881836,
+            5.425744533538818,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e0b46ccee5e1b9d61f6788ec798e0419a0e2e7778da1fc5137d051565282b67"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -5.575999736785889,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.0260000228881836,
+            5.425744533538818,
+            3.432300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "299337bf0450e0395c55f3561cdb6c141912981f550a16507905178f9849d98e"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.525364398956299,
+            0.0,
+            -2.174745559692383
+          ],
+          "max_meters": [
+            2.990999937057495,
+            3.745218515396118,
+            3.275099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2bb144116fd65fe501bab0f744ab74c7b415dca4ef61c3773b756afb71ca9254"
+        },
+        "damaged": {
+          "triangles": 322,
+          "vertices": 648,
+          "materials": 1,
+          "min_meters": [
+            -5.575999736785889,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.0260000228881836,
+            5.425744533538818,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e359133302c31e846536d400e2343478c667e5a8693fe6240cb40c0f559a353"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.875999927520752,
+            0.0,
+            -2.0799999237060547
+          ],
+          "max_meters": [
+            2.875999927520752,
+            1.2097599506378174,
+            2.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cea808c6976f8ae49ea28139e49575a7b6dc6d1a7104f1401862bc8760732138"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Lava-Field_Edge_Shelter_164_map.png",
+    "rects_pixels": {
+      "BLD-001631": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001632": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001633": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001634": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001635": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001636": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001637": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001638": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001639": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001640": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001631",
+      "BLD-001640"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

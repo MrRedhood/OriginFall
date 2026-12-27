@@ -1,0 +1,1574 @@
+{
+  "pack": "Ash-Resistant_Cottage_162",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001611",
+      "name": "Dormant Basalt Field Ash-Resistant Cottage",
+      "geometry_signature": "Dormant Basalt Field Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001611 Dormant Basalt Field Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001611_MASTER",
+          "triangles": 1082,
+          "vertices": 2164
+        },
+        "R0": {
+          "object": "BLD-001611_R0",
+          "triangles": 746,
+          "vertices": 1492
+        },
+        "R1": {
+          "object": "BLD-001611_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001611_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001611_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001611_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001611_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1492,
+          "materials": 1,
+          "min_meters": [
+            -3.4649999141693115,
+            0.0,
+            -2.4049999713897705
+          ],
+          "max_meters": [
+            3.4649999141693115,
+            6.539999961853027,
+            3.674999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9aaafb31146d744c2fdd88bcd3f2fd421e3054ec241fc8b73d089b4bd859490c"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.4649999141693115,
+            0.0,
+            -2.4049999713897705
+          ],
+          "max_meters": [
+            3.4649999141693115,
+            6.539999961853027,
+            3.674999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcbd5526345832117b2eeda369eec006f8e838dd4bc3fb170e187cef5925a7e3"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.4649999141693115,
+            0.0,
+            -2.4049999713897705
+          ],
+          "max_meters": [
+            3.4649999141693115,
+            6.425000190734863,
+            3.5773000717163086
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9f4c4d0e8ef5f66534affdac0744964c5f61a93096a7f96768d7540a7a91ced"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.384364366531372,
+            0.0,
+            -2.3197455406188965
+          ],
+          "max_meters": [
+            3.3789303302764893,
+            3.136218547821045,
+            3.420099973678589
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1457f23dcbfd5d418f688439c32f5c8d0c0d5f079a7ae935790b3694375e2023"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.4649999141693115,
+            0.0,
+            -2.4049999713897705
+          ],
+          "max_meters": [
+            3.4649999141693115,
+            6.539999961853027,
+            3.674999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13906a4115daf56a222ad5615fd92acf62a6fd30f344dd74fbc25b0727cfd521"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.2850000858306885,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            3.2850000858306885,
+            0.965499997138977,
+            2.2249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9e365c2e81943ded80b37f073837cb067ab13138a0f531cb7091758ec0a0dd9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001612",
+      "name": "Old Lava Plateau Ash-Resistant Cottage",
+      "geometry_signature": "Old Lava Plateau Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001612 Old Lava Plateau Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001612_MASTER",
+          "triangles": 1276,
+          "vertices": 2554
+        },
+        "R0": {
+          "object": "BLD-001612_R0",
+          "triangles": 880,
+          "vertices": 1762
+        },
+        "R1": {
+          "object": "BLD-001612_R1",
+          "triangles": 344,
+          "vertices": 690
+        },
+        "R2": {
+          "object": "BLD-001612_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001612_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001612_damaged",
+          "triangles": 343
+        },
+        "ruined": {
+          "object": "BLD-001612_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1762,
+          "materials": 1,
+          "min_meters": [
+            -6.255000114440918,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            3.734999895095825,
+            6.790999889373779,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6719840e0b261fc69be88d0152df07941a18fbbd0b51874e66ce8948ab14e7f2"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -6.255000114440918,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            3.734999895095825,
+            6.790999889373779,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "715cd6a3816c7cc477d1c525d7347d8bf7118340c97b860de8c2cb8f46ee7f3a"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -6.255000114440918,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            3.734999895095825,
+            6.676000118255615,
+            3.3273000717163086
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd3fee8c0dbab8aee2cdf017655d435b48d1889f37de2707e269367347237d0b"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.20436429977417,
+            0.0,
+            -2.0697455406188965
+          ],
+          "max_meters": [
+            3.648930311203003,
+            3.247218370437622,
+            3.170099973678589
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55dd2b584606a4a96eeffdc887b917dca7d2867aff57e4c213247a435011cde9"
+        },
+        "damaged": {
+          "triangles": 343,
+          "vertices": 691,
+          "materials": 1,
+          "min_meters": [
+            -6.255000114440918,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            3.734999895095825,
+            6.790999889373779,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbb4e1344c55f3aec981712acf9d6a359697774868aa5f6331770b4ba5cf51d3"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            3.555000066757202,
+            0.9749400019645691,
+            1.975000023841858
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cf00a7eb74f34bceb84d607e30e0fe77f3386b4fe5d1c22dcc166a21749beaa"
+        }
+      }
+    },
+    {
+      "id": "BLD-001613",
+      "name": "Volcanic Island Ash-Resistant Cottage",
+      "geometry_signature": "Volcanic Island Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001613 Volcanic Island Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001613_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001613_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001613_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001613_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001613_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001613_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001613_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            3.9000000953674316,
+            6.622000217437744,
+            3.8299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a1bf7a518967d8cfc50052e88c43508ddb7c7841b81767bb5dd97d83923edb1"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            3.9000000953674316,
+            6.622000217437744,
+            3.8299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a592b7dd83d6dabcd8b7c520e7e428ee5c963f61af43ad751ba3334d6d4ae67c"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            3.9000000953674316,
+            6.506999969482422,
+            3.732300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e0a16ebd01b64a5550a532569ba29fd2d8f9c1966348f6a4830597e77911c319"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.819364309310913,
+            0.0,
+            -2.474745750427246
+          ],
+          "max_meters": [
+            3.8139302730560303,
+            3.3582184314727783,
+            3.5750999450683594
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55c3a175e99dfa586ec7ca86d111ad4d38bd8927bc0147fbabe07ab94a523dc0"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            3.9000000953674316,
+            6.622000217437744,
+            3.8299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6bdcfed8faf52da376a29443b2da791269228efbf6114592931f0e4912fe0049"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.7200000286102295,
+            0.0,
+            -2.380000114440918
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            0.9843800067901611,
+            2.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9f9189c23b886f9250c6d3d10c5cf02b36311b0f480598e633ca1a0b3a2e471"
+        }
+      }
+    },
+    {
+      "id": "BLD-001614",
+      "name": "Geothermal Valley Ash-Resistant Cottage",
+      "geometry_signature": "Geothermal Valley Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001614 Geothermal Valley Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001614_MASTER",
+          "triangles": 1028,
+          "vertices": 2056
+        },
+        "R0": {
+          "object": "BLD-001614_R0",
+          "triangles": 692,
+          "vertices": 1384
+        },
+        "R1": {
+          "object": "BLD-001614_R1",
+          "triangles": 216,
+          "vertices": 432
+        },
+        "R2": {
+          "object": "BLD-001614_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001614_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001614_damaged",
+          "triangles": 224
+        },
+        "ruined": {
+          "object": "BLD-001614_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 692,
+          "vertices": 1384,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            3.325000047683716,
+            6.2129998207092285,
+            3.694999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3e7cf4bef6d3a9c5044df9126acfa6937ef1dc6fd4f6ea0db5d7d5a486eebb4"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            3.325000047683716,
+            6.2129998207092285,
+            3.607300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09a46891645686071a6c1dff52671d822bc2e2fc1903c182b6102b9b59db019d"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            3.325000047683716,
+            6.0980000495910645,
+            3.607300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb175100af3075f1778a8a7183fa9dee84f7aaa9f2a7f2c5868c725cce574eb5"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.2443642616271973,
+            0.0,
+            -2.349745750427246
+          ],
+          "max_meters": [
+            3.2389302253723145,
+            3.0892183780670166,
+            3.4500999450683594
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9185cbcadf3e13249f266f9f7b50e153ba79399de6091a99cb11ffdaaa2b943f"
+        },
+        "damaged": {
+          "triangles": 224,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            3.325000047683716,
+            6.2129998207092285,
+            3.607300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5542d9438618572bcf9b17b0f1f760b1b4554cbaa98a2fa91d477fd87cb2519d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.1449999809265137,
+            0.0,
+            -2.255000114440918
+          ],
+          "max_meters": [
+            3.1449999809265137,
+            0.9938200116157532,
+            2.255000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "319e366e53643b9debd6b92de5504426a6959e5f3d768343c28a960f01a6c324"
+        }
+      }
+    },
+    {
+      "id": "BLD-001615",
+      "name": "Ashfall Region Ash-Resistant Cottage",
+      "geometry_signature": "Ashfall Region Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001615 Ashfall Region Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001615_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001615_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001615_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001615_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001615_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001615_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001615_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -3.6649999618530273,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            3.6649999618530273,
+            6.464000225067139,
+            3.5450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbe156599fa2776b2d0289501c6620408cf8d2eaa66b53180b3a1399d3df6975"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.6649999618530273,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            3.6649999618530273,
+            6.464000225067139,
+            3.5450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c3e97cba1b4b4a1d3d561a92140730d855df06b046fb841e0a26524c2dc9c53"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.6649999618530273,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            3.6649999618530273,
+            6.348999977111816,
+            3.4472999572753906
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "489001bb6e638cb18f6eed75d742645841b2e8c0c727225c35e1c1fd8e0fa573"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.584364175796509,
+            0.0,
+            -2.1897456645965576
+          ],
+          "max_meters": [
+            3.578930139541626,
+            3.200218439102173,
+            3.29010009765625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b9e51933b6832d4d00959cc9811ce162e9011b1e2ca2757851e1f7ccb249802"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.6649999618530273,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            3.6649999618530273,
+            6.464000225067139,
+            3.5450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e454e4aabee3a98d56e16c706d7071b079098485893173ab2ef99ee16960d89d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.0950000286102295
+          ],
+          "max_meters": [
+            3.484999895095825,
+            1.0032600164413452,
+            2.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0830323fc1966ec4106b5d41b3ba4387ee5af56fb744d4e0de1ece1db05c832d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001616",
+      "name": "Pumice Plain Ash-Resistant Cottage",
+      "geometry_signature": "Pumice Plain Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001616 Pumice Plain Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001616_MASTER",
+          "triangles": 1276,
+          "vertices": 2554
+        },
+        "R0": {
+          "object": "BLD-001616_R0",
+          "triangles": 880,
+          "vertices": 1762
+        },
+        "R1": {
+          "object": "BLD-001616_R1",
+          "triangles": 344,
+          "vertices": 690
+        },
+        "R2": {
+          "object": "BLD-001616_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001616_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001616_damaged",
+          "triangles": 343
+        },
+        "ruined": {
+          "object": "BLD-001616_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1762,
+          "materials": 1,
+          "min_meters": [
+            -6.320000171661377,
+            0.0,
+            -2.5999999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            6.715000152587891,
+            3.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da201fada2ecd44fe91e46e839b814422166a3d1c0def61465fd192821712bb8"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -6.320000171661377,
+            0.0,
+            -2.5999999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            6.715000152587891,
+            3.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70e08b9d8ff5066470372c462c933d43f31a21d0f62445102f709bf17ed977bd"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -6.320000171661377,
+            0.0,
+            -2.5999999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            6.599999904632568,
+            3.7723000049591064
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee337afa5bc9add5cddd8cca6aedc9845b8cf821285a8f12da2fa143faa07794"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.269364356994629,
+            0.0,
+            -2.5147457122802734
+          ],
+          "max_meters": [
+            3.713930130004883,
+            3.311218500137329,
+            3.6150999069213867
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb08baa31527d04d738e0fc8c5fcfb988cfeff867a55ee9beb7e9f53afb9b233"
+        },
+        "damaged": {
+          "triangles": 343,
+          "vertices": 691,
+          "materials": 1,
+          "min_meters": [
+            -6.320000171661377,
+            0.0,
+            -2.5999999046325684
+          ],
+          "max_meters": [
+            3.799999952316284,
+            6.715000152587891,
+            3.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb3c7a4b74e63f90122ae91a1cf24f007ddad117b5cbc193ecafecd9fcae31bb"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.619999885559082,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            3.619999885559082,
+            1.0126999616622925,
+            2.4200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8acb0821a93356842e8e9b3cdff2ff14310ea22b9cd59c0a825a71e5ea8b7197"
+        }
+      }
+    },
+    {
+      "id": "BLD-001617",
+      "name": "Volcanic Highlands Ash-Resistant Cottage",
+      "geometry_signature": "Volcanic Highlands Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001617 Volcanic Highlands Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001617_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001617_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001617_R1",
+          "triangles": 216,
+          "vertices": 432
+        },
+        "R2": {
+          "object": "BLD-001617_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001617_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001617_damaged",
+          "triangles": 224
+        },
+        "ruined": {
+          "object": "BLD-001617_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            7.245999813079834,
+            3.755000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "22a4e411585fed71c9eaa65a98391db9c5a52917139f0a3e8ec021ec68073b80"
+        },
+        "R1": {
+          "triangles": 216,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            7.245999813079834,
+            3.66729998588562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab51efa8546eefd159db14b3084449acef5db6ba8d42c5585d97c428240f5f31"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            7.13100004196167,
+            3.66729998588562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b64b2eec037dec171457388696e90d843fa3355bfd313baab3a6af0558947b0"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.439364194869995,
+            0.0,
+            -2.409745693206787
+          ],
+          "max_meters": [
+            3.4339301586151123,
+            3.4222185611724854,
+            3.5100998878479004
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44ef166cd0e53b2bc5641ce5cedad65bc91e5647df91f5249d7507eb60c2e2b3"
+        },
+        "damaged": {
+          "triangles": 224,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            7.245999813079834,
+            3.66729998588562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ffde2073f3c738a8c871275a96109445609d9093eab8dd98f4e9b42bace2611"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.3399999141693115,
+            0.0,
+            -2.315000057220459
+          ],
+          "max_meters": [
+            3.3399999141693115,
+            1.0221400260925293,
+            2.315000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2870357ef38210b6fd7db4e99766ad1851cc093fdf60a9a084423566916e832b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001618",
+      "name": "Tuff Plateau Ash-Resistant Cottage",
+      "geometry_signature": "Tuff Plateau Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001618 Tuff Plateau Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001618_MASTER",
+          "triangles": 1082,
+          "vertices": 2164
+        },
+        "R0": {
+          "object": "BLD-001618_R0",
+          "triangles": 746,
+          "vertices": 1492
+        },
+        "R1": {
+          "object": "BLD-001618_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001618_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001618_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001618_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001618_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1492,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.13700008392334,
+            3.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47b3d40d3d8f4e1bda8cafae672d6c343115e19a2bf83fcddefffefaeb72e25c"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.13700008392334,
+            3.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b353a26819a8bb81d38be625d227c6c22d65570f18dd020f29ed29051da07048"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.021999835968018,
+            3.3922998905181885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e7a7b82794899ae510f99c3b88c999050dc3a0c4b21b115c655023fcb02931a"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.894364356994629,
+            0.0,
+            -2.1347455978393555
+          ],
+          "max_meters": [
+            3.888930320739746,
+            3.1532185077667236,
+            3.235100030899048
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12b77ecbac4a40ace3d926673f1f7d9dca356fff353db6085aa3ad14b5cd7c1b"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.13700008392334,
+            3.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a00be1c91b1492b81eee16723815061cda28efe944e1cf51cb461d75eb9a7275"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.7950000762939453,
+            0.0,
+            -2.0399999618530273
+          ],
+          "max_meters": [
+            3.7950000762939453,
+            1.0315799713134766,
+            2.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8bfa5d0867aaf27b3a8f492f0052646fdb12f4bfeea9d10995a5ef7a65834257"
+        }
+      }
+    },
+    {
+      "id": "BLD-001619",
+      "name": "Caldera Rim Safe Zone Ash-Resistant Cottage",
+      "geometry_signature": "Caldera Rim Safe Zone Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001619 Caldera Rim Safe Zone Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001619_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001619_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001619_R1",
+          "triangles": 246,
+          "vertices": 492
+        },
+        "R2": {
+          "object": "BLD-001619_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001619_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001619_damaged",
+          "triangles": 238
+        },
+        "ruined": {
+          "object": "BLD-001619_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -3.2899999618530273,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            6.388000011444092,
+            3.9649999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eaf4b11a9d1c0f9dba9d6fa4b8e7369126e28c4a45aa3f6af1f63559054a06b4"
+        },
+        "R1": {
+          "triangles": 246,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -3.2899999618530273,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            6.388000011444092,
+            3.9649999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da021c8f7fccfd49c47299ced1331f2683d199a730f59a9d59a418b47c2875a6"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.2899999618530273,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            6.2729997634887695,
+            3.867300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0d30098ee31efd0d01ba765bb3964944660587691218380e6008273ae8175f9"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.209364175796509,
+            0.0,
+            -2.609745740890503
+          ],
+          "max_meters": [
+            3.203930139541626,
+            3.26421856880188,
+            3.710099935531616
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9484dfd7088ac533f422b3268c4ff848099cc81376a939ec191b69c1b0b5831c"
+        },
+        "damaged": {
+          "triangles": 238,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.2899999618530273,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            6.388000011444092,
+            3.9649999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8225bdc2b8bd47e7e8e37ebed794e02d43b57a97d93fe3bf73027d1fdeb01dfa"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.109999895095825,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            3.109999895095825,
+            1.0410200357437134,
+            2.515000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f083c24d9562f785b3cce411fc10c67173ec9a3e479254779fbaef6345dc0349"
+        }
+      }
+    },
+    {
+      "id": "BLD-001620",
+      "name": "Volcanic Coastal Shelf Ash-Resistant Cottage",
+      "geometry_signature": "Volcanic Coastal Shelf Ash-Resistant Cottage / Steep metal roof and chimney",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001620 Volcanic Coastal Shelf Ash-Resistant Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001620_MASTER",
+          "triangles": 1276,
+          "vertices": 2554
+        },
+        "R0": {
+          "object": "BLD-001620_R0",
+          "triangles": 880,
+          "vertices": 1762
+        },
+        "R1": {
+          "object": "BLD-001620_R1",
+          "triangles": 344,
+          "vertices": 690
+        },
+        "R2": {
+          "object": "BLD-001620_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001620_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001620_damaged",
+          "triangles": 343
+        },
+        "ruined": {
+          "object": "BLD-001620_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 880,
+          "vertices": 1762,
+          "materials": 1,
+          "min_meters": [
+            -6.125999927520752,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            3.6059999465942383,
+            6.919000148773193,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "826407d532d80fcd8697f1059f1afc6b19b20a406e54524a176233792f16b032"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -6.125999927520752,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            3.6059999465942383,
+            6.919000148773193,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48683ae62b136bc9e97e5458318c1d0e3da1858c0ddfe70cf02b8c6a5a184de2"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -6.125999927520752,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            3.6059999465942383,
+            6.803999900817871,
+            3.482300043106079
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cfecd255976ce2c4b0341c5abf20bd5142d4af7e5361b5095e96bcde0eab8247"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.075364112854004,
+            0.0,
+            -2.224745750427246
+          ],
+          "max_meters": [
+            3.519930362701416,
+            3.375218391418457,
+            3.3250999450683594
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ae74b4474eabb8c8adc9f18d27ac61aa279f70bd6a9c44ebde303e1a9b75d47"
+        },
+        "damaged": {
+          "triangles": 343,
+          "vertices": 691,
+          "materials": 1,
+          "min_meters": [
+            -6.125999927520752,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            3.6059999465942383,
+            6.919000148773193,
+            3.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7515a55a7ced064fa89552fd586cf49e99c0efcf022f71e844d0eb5970963fa"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4260001182556152,
+            0.0,
+            -2.130000114440918
+          ],
+          "max_meters": [
+            3.4260001182556152,
+            1.0504599809646606,
+            2.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e428d81e2b877df40b00dd2c23010db7e56ecc2d232ddacbbd339a155a2bc321"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Ash-Resistant_Cottage_162_map.png",
+    "rects_pixels": {
+      "BLD-001611": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001612": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001613": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001614": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001615": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001616": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001617": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001618": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001619": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001620": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001611",
+      "BLD-001620"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

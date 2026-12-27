@@ -1,0 +1,1574 @@
+{
+  "pack": "Material_Grading_Yard_172",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001711",
+      "name": "Flint Nodules Material Grading Yard",
+      "geometry_signature": "Flint Nodules Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001711 Flint Nodules Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001711_MASTER",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R0": {
+          "object": "BLD-001711_R0",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R1": {
+          "object": "BLD-001711_R1",
+          "triangles": 274,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-001711_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001711_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001711_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001711_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 434,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            4.760000228881836,
+            4.299805641174316,
+            2.7300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f6f5f5679941c85850e4f5f3ee88213e04b1df7f66db55ac35b7a988a6445c8"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            4.760000228881836,
+            4.29965877532959,
+            2.7300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccd7361db1f828eeede1ac44b1fac842ff7cfb8644e5850591aa554c9a33514f"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            4.739999771118164,
+            4.295807838439941,
+            2.7300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26f7bb2a1451d3b647a1f0679391ff70a43c965def4f8056774b98f8a25ae818"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -2.494999885559082,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            4.760000228881836,
+            2.515000104904175,
+            2.117500066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f91ac6f340be5e8ae87db2fd24ea5ec8e068abd2282ed694ed4ae0d85803e265"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -2.680000066757202,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            4.760000228881836,
+            4.295807838439941,
+            2.730339288711548
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4310dd76509c7e51856d6959cc1d1bb10e21a36a1493ba3cac2b9144c0374f15"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.434999942779541,
+            0.0,
+            -1.875
+          ],
+          "max_meters": [
+            2.434999942779541,
+            0.829800009727478,
+            1.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17c5fe167d9797f47f476d6bc11c26ce0212ba3f210a0f0a97fe95892365ec46"
+        }
+      }
+    },
+    {
+      "id": "BLD-001712",
+      "name": "Chert Pebbles Material Grading Yard",
+      "geometry_signature": "Chert Pebbles Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001712 Chert Pebbles Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001712_MASTER",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R0": {
+          "object": "BLD-001712_R0",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R1": {
+          "object": "BLD-001712_R1",
+          "triangles": 286,
+          "vertices": 574
+        },
+        "R2": {
+          "object": "BLD-001712_R2",
+          "triangles": 162,
+          "vertices": 326
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001712_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001712_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001712_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 422,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -5.03000020980835,
+            0.0,
+            -1.8700000047683716
+          ],
+          "max_meters": [
+            2.950000047683716,
+            4.550648212432861,
+            2.884999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65e42b8b2be7400b2f6e2ad35d267423b241a7c0a5cd3a8b6a87d747582e3c79"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 574,
+          "materials": 1,
+          "min_meters": [
+            -5.03000020980835,
+            0.0,
+            -1.8700000047683716
+          ],
+          "max_meters": [
+            2.950000047683716,
+            4.549330234527588,
+            2.799099922180176
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71d34ea731920a976d42edb14da373b5890bc3e739cfab104a59c2247aed1127"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 326,
+          "materials": 1,
+          "min_meters": [
+            -5.010000228881836,
+            0.0,
+            -1.8700000047683716
+          ],
+          "max_meters": [
+            2.950000047683716,
+            4.535999774932861,
+            2.799099922180176
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bbdef4157cc69261bf74e9f094a835158217cfd4bcea417d0fa243ebc9638003"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -5.03000020980835,
+            0.0,
+            -1.6950000524520874
+          ],
+          "max_meters": [
+            2.765000104904175,
+            2.625999927520752,
+            2.6617000102996826
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21c09816d4a09f6a4864f3d38505085e3347fe7026042a70eb7c472c28051b7a"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -5.03000020980835,
+            0.0,
+            -1.8700000047683716
+          ],
+          "max_meters": [
+            2.950000047683716,
+            4.535999774932861,
+            2.799099922180176
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85c01d7718dc75c17deed02707236212ef8542ad16a5ee0e388901843bdec051"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.7049999237060547,
+            0.0,
+            -1.625
+          ],
+          "max_meters": [
+            2.7049999237060547,
+            0.8392400145530701,
+            1.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18c889e9c768bd86733f7218aeee233bf301f2cd21c0024772128a929d28184e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001713",
+      "name": "Obsidian Fragments Material Grading Yard",
+      "geometry_signature": "Obsidian Fragments Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001713 Obsidian Fragments Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001713_MASTER",
+          "triangles": 314,
+          "vertices": 630
+        },
+        "R0": {
+          "object": "BLD-001713_R0",
+          "triangles": 314,
+          "vertices": 630
+        },
+        "R1": {
+          "object": "BLD-001713_R1",
+          "triangles": 274,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-001713_R2",
+          "triangles": 138,
+          "vertices": 278
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001713_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001713_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001713_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 314,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.195000171661377,
+            4.4688801765441895,
+            2.884999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db716aa22fe960a7953d86d68f3356fb08a3f91bead626169889f1380d2f9f03"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.195000171661377,
+            4.465916633605957,
+            2.884999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00bb5f7714fc704bdb5e9d1785aa4aaa2851721999ecd65d90da36a062b56399"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 278,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.175000190734863,
+            4.465916633605957,
+            2.884999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "835e83455595eb22806c804922e31c0fc7559a4ed632355c4ed8fb800724a0ff"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            5.195000171661377,
+            3.3970000743865967,
+            2.2507998943328857
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfab55a9e10cb391a0a0e8671427985c1c54a5a4427b5753291dee99562e1135"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.195000171661377,
+            4.465916633605957,
+            2.8853392601013184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd1d4bf9ba801acc7540abb2ae836a664801565e47ae7d4d8af2fb3ca4969769"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.869999885559082,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            2.869999885559082,
+            0.8486800193786621,
+            2.0299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "255f32eff335cb58ebd5a4d69420e17b9468fb0f0b1c55b546c324f432b1c16e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001714",
+      "name": "River Gravel Material Grading Yard",
+      "geometry_signature": "River Gravel Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001714 River Gravel Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001714_MASTER",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R0": {
+          "object": "BLD-001714_R0",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R1": {
+          "object": "BLD-001714_R1",
+          "triangles": 274,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-001714_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001714_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001714_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001714_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 434,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -4.619999885559082,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            2.5399999618530273,
+            3.9695723056793213,
+            3.0899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e18e4e28e2210922fde3ef5674a43d5edd1669c6a2aea6931394f5afa043d5b0"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -4.619999885559082,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            2.5399999618530273,
+            3.9695725440979004,
+            3.0899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44466cbc10781b3c29fa2d8dd5e445f48b7b0b0862deb4f3734f63c334dd2ec5"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -4.599999904632568,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            2.5399999618530273,
+            3.9695725440979004,
+            3.0899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "171c789ccd3ec10af3149dae844fbecc50e5e59bc25178ce0a755a6c895e4681"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -4.619999885559082,
+            0.0,
+            -2.305000066757202
+          ],
+          "max_meters": [
+            2.3550000190734863,
+            2.4679999351501465,
+            2.4270999431610107
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb5bbf8c09baefa654055c2e99559162d1004651c174490171973bd2c3227b1e"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -4.619999885559082,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            2.5399999618530273,
+            3.9695725440979004,
+            3.090339422225952
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5829e8530eaef46e06f7f72b8241199624d737a3daa2b5bd6b8eaec8a459aad"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.2950000762939453,
+            0.0,
+            -2.234999895095825
+          ],
+          "max_meters": [
+            2.3797905445098877,
+            0.8581200242042542,
+            2.234999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f84e15e48a385b5639a00623fc0a87bf20477053644400b8084b39de964c4035"
+        }
+      }
+    },
+    {
+      "id": "BLD-001715",
+      "name": "Beach Pebbles Material Grading Yard",
+      "geometry_signature": "Beach Pebbles Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001715 Beach Pebbles Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001715_MASTER",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R0": {
+          "object": "BLD-001715_R0",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R1": {
+          "object": "BLD-001715_R1",
+          "triangles": 286,
+          "vertices": 574
+        },
+        "R2": {
+          "object": "BLD-001715_R2",
+          "triangles": 162,
+          "vertices": 326
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001715_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001715_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001715_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 422,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -2.880000114440918,
+            0.0,
+            -1.9900000095367432
+          ],
+          "max_meters": [
+            4.960000038146973,
+            4.223277568817139,
+            3.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "be1e7f6dcb78fbba8b3162939c6bea49a6654865fca0b51dee38886b6862dfc9"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 574,
+          "materials": 1,
+          "min_meters": [
+            -2.880000114440918,
+            0.0,
+            -1.9900000095367432
+          ],
+          "max_meters": [
+            4.960000038146973,
+            4.223277568817139,
+            2.919100046157837
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d38cbd47dd447e44b4edd8c8315e6d3b4559422c496f3db8688f614d8145ba73"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 326,
+          "materials": 1,
+          "min_meters": [
+            -2.880000114440918,
+            0.0,
+            -1.9900000095367432
+          ],
+          "max_meters": [
+            4.940000057220459,
+            4.223277568817139,
+            2.919100046157837
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35229ca605e8422c3a0a604552086dcaf6f6c54a9ffdc815b1aa2377d3ec51e0"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -1.815000057220459
+          ],
+          "max_meters": [
+            4.960000038146973,
+            2.5789999961853027,
+            2.7816998958587646
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b076486210301aaaa5fbd04464b41925081c8ded3f073df218df7c9f0c9cb54"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -2.880000114440918,
+            0.0,
+            -1.9900000095367432
+          ],
+          "max_meters": [
+            4.960000038146973,
+            4.223277568817139,
+            2.919100046157837
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e8c568c283d5be6876ee91d0d081b0e12145cb46a37b0755f940bc65694fa07"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.634999990463257,
+            0.0,
+            -1.7450000047683716
+          ],
+          "max_meters": [
+            2.634999990463257,
+            0.8675600290298462,
+            1.7450000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33a0d1eb09a707a9264ce7a004881e46175ef94de12433e9213fa204dad43372"
+        }
+      }
+    },
+    {
+      "id": "BLD-001716",
+      "name": "Clay Soil Material Grading Yard",
+      "geometry_signature": "Clay Soil Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001716 Clay Soil Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001716_MASTER",
+          "triangles": 314,
+          "vertices": 630
+        },
+        "R0": {
+          "object": "BLD-001716_R0",
+          "triangles": 314,
+          "vertices": 630
+        },
+        "R1": {
+          "object": "BLD-001716_R1",
+          "triangles": 274,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-001716_R2",
+          "triangles": 138,
+          "vertices": 278
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001716_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001716_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001716_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 314,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -5.09499979019165,
+            0.0,
+            -2.315000057220459
+          ],
+          "max_meters": [
+            4.204999923706055,
+            4.842896938323975,
+            2.924999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0d99680c503a22b96ddff737adb7a2feccf04b315c2014bc4b70ced8ddcef45"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -5.09499979019165,
+            0.0,
+            -2.315000057220459
+          ],
+          "max_meters": [
+            4.204999923706055,
+            4.842896938323975,
+            2.924999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3c3a9e37fe6054d1be9fea6ead554d5e59e58246750b6ef060c66a076c1a452"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 278,
+          "materials": 1,
+          "min_meters": [
+            -5.074999809265137,
+            0.0,
+            -2.315000057220459
+          ],
+          "max_meters": [
+            3.509999990463257,
+            4.842896938323975,
+            2.924999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "363201467dd6f321887e92eb370f6ed06814f6d14db4075aea5748da5f11e860"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -5.09499979019165,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            4.204999923706055,
+            3.3499999046325684,
+            2.2852001190185547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4380d2bae292db5d6127314e3a65335e547cca603798c049e967778b54f7ec24"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -5.09499979019165,
+            0.0,
+            -2.315000057220459
+          ],
+          "max_meters": [
+            4.204999923706055,
+            4.842896938323975,
+            2.925339460372925
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28757f66ee8b26b14292b29372e877b28ea31890bf1b43cc1289ee82a5ffbb68"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.7699999809265137,
+            0.0,
+            -2.069999933242798
+          ],
+          "max_meters": [
+            2.7699999809265137,
+            0.8769999742507935,
+            2.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8329b71e70c2f568e5aa2d3571c532594d808a77fa22c7298772620c103cfdb7"
+        }
+      }
+    },
+    {
+      "id": "BLD-001717",
+      "name": "Kaolin Clay Material Grading Yard",
+      "geometry_signature": "Kaolin Clay Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001717 Kaolin Clay Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001717_MASTER",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R0": {
+          "object": "BLD-001717_R0",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R1": {
+          "object": "BLD-001717_R1",
+          "triangles": 274,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-001717_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001717_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001717_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001717_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 434,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -4.815000057220459,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.734999895095825,
+            4.722261428833008,
+            2.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efb97574ac2dee7c7c6163306bc6a2af5ad49f18b8a2c4bf12f77b0ffb93dec0"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -4.815000057220459,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.734999895095825,
+            4.721214771270752,
+            2.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16248a3b6450ab1b21fe1d0a3a3cc1627f39a006ccfd0062fa39601a0f359f7c"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -4.795000076293945,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.734999895095825,
+            4.721214771270752,
+            2.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53cee15251cbf64985969646ca4c1885dca8d8a27a1be565339d2229b8a105df"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -4.815000057220459,
+            0.0,
+            -2.0350000858306885
+          ],
+          "max_meters": [
+            2.549999952316284,
+            2.8010001182556152,
+            2.1949000358581543
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "424a64ee1bce174d07401b64c92c20794e5a2a1065e46d1bb295724d1cf658e7"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -4.815000057220459,
+            0.0,
+            -2.2100000381469727
+          ],
+          "max_meters": [
+            2.734999895095825,
+            4.721214771270752,
+            2.8203394412994385
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42328f7b348cfa8861362d512d88254c3076817fb8db286c7832e8c2be1f8055"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.490000009536743,
+            0.0,
+            -1.965000033378601
+          ],
+          "max_meters": [
+            2.490000009536743,
+            0.8864399790763855,
+            1.965000033378601
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4939b78871f78289842b77db571a8b1777a440809e35a4ca7f39c039fee834d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001718",
+      "name": "Sand Deposits Material Grading Yard",
+      "geometry_signature": "Sand Deposits Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001718 Sand Deposits Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001718_MASTER",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R0": {
+          "object": "BLD-001718_R0",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R1": {
+          "object": "BLD-001718_R1",
+          "triangles": 286,
+          "vertices": 574
+        },
+        "R2": {
+          "object": "BLD-001718_R2",
+          "triangles": 162,
+          "vertices": 326
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001718_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001718_damaged",
+          "triangles": 293
+        },
+        "ruined": {
+          "object": "BLD-001718_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 422,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.269999980926514,
+            3.8959145545959473,
+            3.2799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "722b50841e43d3c30af1fe80163703195dbc86510d478f7392aba0bd4c74b6c7"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 574,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.269999980926514,
+            3.8959145545959473,
+            3.1940999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4593d3802e0363d887a6febce94a7d62b4678c77f7e1b8ac67e90add695ad3e1"
+        },
+        "R2": {
+          "triangles": 162,
+          "vertices": 326,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.25,
+            3.8871138095855713,
+            3.1940999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2668533094976a03804acd2ae741a0d07380996ebf40abddd15133d99b6f5053"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -3.005000114440918,
+            0.0,
+            -2.0899999141693115
+          ],
+          "max_meters": [
+            5.269999980926514,
+            2.5320000648498535,
+            3.0566999912261963
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c88a26427abc4c8c9ca158f1c453d3c0e65f25d28cb82c11aef8ef4259222ba1"
+        },
+        "damaged": {
+          "triangles": 293,
+          "vertices": 587,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.269999980926514,
+            3.8871138095855713,
+            3.1940999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d2c14526295e24c0ee565e3f71463bc214a652bec0c98a99e46377f39e615fb"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.944999933242798,
+            0.0,
+            -2.0199999809265137
+          ],
+          "max_meters": [
+            2.944999933242798,
+            0.8958799839019775,
+            2.0199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6b38c5be60aa712b044a5ef0c89305f5729f44a667048539052724a41e8720d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001719",
+      "name": "Limestone Rubble Material Grading Yard",
+      "geometry_signature": "Limestone Rubble Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001719 Limestone Rubble Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001719_MASTER",
+          "triangles": 314,
+          "vertices": 630
+        },
+        "R0": {
+          "object": "BLD-001719_R0",
+          "triangles": 314,
+          "vertices": 630
+        },
+        "R1": {
+          "object": "BLD-001719_R1",
+          "triangles": 274,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-001719_R2",
+          "triangles": 138,
+          "vertices": 278
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001719_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001719_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001719_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 314,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            4.585000038146973,
+            4.517796039581299,
+            3.0199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4babdd8ee5a2725157dedf3a0cc248a0ae4ce1043ed907852288f35e1775e057"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            4.585000038146973,
+            4.517796039581299,
+            3.0199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6970646359652ff6fcca465fadbed8a5f87aa681e7a7bdeea831cfda77b7c44e"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 278,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            4.565000057220459,
+            4.517796039581299,
+            3.0199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f34944d88706660b048f7a30f2208f277a5695cd76a412b797c40e8b56534b2d"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.234999895095825
+          ],
+          "max_meters": [
+            4.585000038146973,
+            3.302999973297119,
+            2.3668999671936035
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce245ee7061354cfa798e11ad872b09a0c19380c23d10775a03475945fbd2abc"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            4.585000038146973,
+            4.517796039581299,
+            3.020339250564575
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e90987693c0c8b9953de3910c2b2d648726b2a3e0691cc0d60676b2e81b40f11"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.259999990463257,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            2.329751491546631,
+            0.9053199887275696,
+            2.1649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51ecbe0f19a640a665426150cc7f189f0f4e5ddcfa4c97dc17c249a3ce1432a2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001720",
+      "name": "Volcanic Pumice Material Grading Yard",
+      "geometry_signature": "Volcanic Pumice Material Grading Yard / Covered grading yard with masonry dividers",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001720 Volcanic Pumice Material Grading Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001720_MASTER",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R0": {
+          "object": "BLD-001720_R0",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R1": {
+          "object": "BLD-001720_R1",
+          "triangles": 274,
+          "vertices": 550
+        },
+        "R2": {
+          "object": "BLD-001720_R2",
+          "triangles": 150,
+          "vertices": 302
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001720_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001720_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001720_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 434,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -4.901000022888184,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.821000099182129,
+            4.397378444671631,
+            2.634999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab78d2c9bddbdda0eb1c1dd1b470a27a17298a81b7838b23ed163bf2ccae5d9d"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 550,
+          "materials": 1,
+          "min_meters": [
+            -4.901000022888184,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.821000099182129,
+            4.397378444671631,
+            2.634999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "702df5071aee1f6148b0c64cfd7fe00567c66d2e3ccdf79c262261a056da86f8"
+        },
+        "R2": {
+          "triangles": 150,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -4.88100004196167,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.821000099182129,
+            4.393974304199219,
+            2.634999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a319382156fa0480e2da45ed479e831487cc3e4e3fdceabdd1856c6a53609052"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 408,
+          "materials": 1,
+          "min_meters": [
+            -4.901000022888184,
+            0.0,
+            -1.850000023841858
+          ],
+          "max_meters": [
+            2.635999917984009,
+            2.753999948501587,
+            2.035799980163574
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39a7474055091eecc1204deea55a18bf1bdd96853632c760d9cc2cd3657f6dad"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 563,
+          "materials": 1,
+          "min_meters": [
+            -4.901000022888184,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.821000099182129,
+            4.393974304199219,
+            2.6353392601013184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e8b7284e703bad48a4801c4cf39ad26bfc55a9d01a830ddf065196fc7b96596"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.5759999752044678,
+            0.0,
+            -1.7799999713897705
+          ],
+          "max_meters": [
+            2.5759999752044678,
+            0.9147599935531616,
+            1.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e623e9f82eed059ed54d1ad7076dfe6c7bb4b53280aecc437e252c06bd064046"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Material_Grading_Yard_172_map.png",
+    "rects_pixels": {
+      "BLD-001711": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001712": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001713": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001714": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001715": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001716": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001717": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001718": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001719": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001720": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001711",
+      "BLD-001720"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

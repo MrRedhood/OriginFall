@@ -1,0 +1,1574 @@
+{
+  "pack": "Prairie_Village_House_155",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001541",
+      "name": "Temperate Prairie Prairie Village House",
+      "geometry_signature": "Temperate Prairie Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001541 Temperate Prairie Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001541_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001541_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001541_R1",
+          "triangles": 222,
+          "vertices": 444
+        },
+        "R2": {
+          "object": "BLD-001541_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001541_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001541_damaged",
+          "triangles": 214
+        },
+        "ruined": {
+          "object": "BLD-001541_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -3.365000009536743,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            3.365000009536743,
+            5.375983715057373,
+            3.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d847b085c67acc9b0d12eebf3f6dce812834d7b4151e31ab6c5c74d4c30c716f"
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.365000009536743,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            3.365000009536743,
+            5.369052886962891,
+            3.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01e6c3cfe6651ec5d93e85fc7222ecf5a0873230db90ba2000a59ffc130c45c0"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -3.365000009536743,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            3.365000009536743,
+            5.385744094848633,
+            3.5272998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a84512a569a1fd0ec26b43a59d38ab3cd1b6c82c8742789136818ff818364b6"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.2843642234802246,
+            0.0,
+            -2.2697455883026123
+          ],
+          "max_meters": [
+            3.278930187225342,
+            3.2162184715270996,
+            3.3701000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5597aa0c8780979d92d8578fff5abc16fa4ba95d977ef23074d4400b1177cfd"
+        },
+        "damaged": {
+          "triangles": 214,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.365000009536743,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            3.365000009536743,
+            5.274994373321533,
+            3.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "808183e2b8ca1fbfaa1201b6c23d6a6f985a28c922227eebbb6c44c83f948058"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.174999952316284
+          ],
+          "max_meters": [
+            3.184999942779541,
+            0.8946999907493591,
+            2.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd3e67ad5d0eebc9a058b059453f34981dab42daa8b4a97fe1249fd707aaf311"
+        }
+      }
+    },
+    {
+      "id": "BLD-001542",
+      "name": "Eurasian Steppe Prairie Village House",
+      "geometry_signature": "Eurasian Steppe Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001542 Eurasian Steppe Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001542_MASTER",
+          "triangles": 1252,
+          "vertices": 2506
+        },
+        "R0": {
+          "object": "BLD-001542_R0",
+          "triangles": 856,
+          "vertices": 1714
+        },
+        "R1": {
+          "object": "BLD-001542_R1",
+          "triangles": 320,
+          "vertices": 642
+        },
+        "R2": {
+          "object": "BLD-001542_R2",
+          "triangles": 136,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001542_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001542_damaged",
+          "triangles": 319
+        },
+        "ruined": {
+          "object": "BLD-001542_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 856,
+          "vertices": 1714,
+          "materials": 1,
+          "min_meters": [
+            -6.154999732971191,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.626983642578125,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48337691b27d34702971c6ba52e5b9a3ef367fdb8d941998c91d7ae6edb26ac0"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -6.154999732971191,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.620052814483643,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4fb0ed3402b6655ec4df73b1cb06f9be4be82824de8a0e5e6d6006aee6923803"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -6.154999732971191,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.636744022369385,
+            3.2772998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84d5f8bb75724c5613b86493038d6b74cd8d61c959127b939fa62ab044d7795e"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.104364395141602,
+            0.0,
+            -2.0197455883026123
+          ],
+          "max_meters": [
+            3.5489301681518555,
+            3.327218532562256,
+            3.1201000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e55a80d4b39aef31e4f75362b1a6fda52366b3e62417bb6e11d67a9a0d9c4f7"
+        },
+        "damaged": {
+          "triangles": 319,
+          "vertices": 643,
+          "materials": 1,
+          "min_meters": [
+            -6.154999732971191,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.525994300842285,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5346cbd9b189396217c6933759fa17587dfb6414d36ebf95c0ca96d6fb5ff043"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4549999237060547,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            3.4549999237060547,
+            0.9041399955749512,
+            1.9249999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c121b2e8f51a19c435f6029650d55fd7d1dcc0391cb92f0f43fa57b7233ea16c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001543",
+      "name": "Savanna Prairie Village House",
+      "geometry_signature": "Savanna Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001543 Savanna Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001543_MASTER",
+          "triangles": 1034,
+          "vertices": 2068
+        },
+        "R0": {
+          "object": "BLD-001543_R0",
+          "triangles": 698,
+          "vertices": 1396
+        },
+        "R1": {
+          "object": "BLD-001543_R1",
+          "triangles": 222,
+          "vertices": 444
+        },
+        "R2": {
+          "object": "BLD-001543_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001543_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001543_damaged",
+          "triangles": 214
+        },
+        "ruined": {
+          "object": "BLD-001543_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 698,
+          "vertices": 1396,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.510000228881836
+          ],
+          "max_meters": [
+            3.799999952316284,
+            5.17798376083374,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6864fb256c579f325abf9041424806cc47575e815b6defc3bd7b099bf02237ba"
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            3.799999952316284,
+            5.171052932739258,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c047c19379f0700ad80c483d3fdaec10bcb5be81bac3cf55c4e6688737b3224"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            3.799999952316284,
+            5.187744140625,
+            3.682300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14b9e24280a50aab966b6411c9de0a4e20cbacb387a7cc25421db6249b347eef"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.7193641662597656,
+            0.0,
+            -2.424745559692383
+          ],
+          "max_meters": [
+            3.713930130004883,
+            3.438218355178833,
+            3.525099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "94b690bde2e940671108e13d22ef3c81e57b88a7c15ad68fdd5f24498a36c000"
+        },
+        "damaged": {
+          "triangles": 214,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.799999952316284,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            3.799999952316284,
+            5.0769944190979,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5ac6b92a69e575efeca6d62498cef6584a73f50887086e4930b93ac9fa814a0"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.619999885559082,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.619999885559082,
+            0.9135800004005432,
+            2.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "300bd9197e0219134b4fef755987e4c209ea5b2eed0667734d7261249965a212"
+        }
+      }
+    },
+    {
+      "id": "BLD-001544",
+      "name": "Flooded Grassland Prairie Village House",
+      "geometry_signature": "Flooded Grassland Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001544 Flooded Grassland Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001544_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001544_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001544_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001544_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001544_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001544_damaged",
+          "triangles": 200
+        },
+        "ruined": {
+          "object": "BLD-001544_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            3.2249999046325684,
+            5.048983573913574,
+            3.6449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7ec3fc4f851a7eddcddb419c1dbafa30053f04059a8a6686478be3c0190aff9"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            3.2249999046325684,
+            5.042052745819092,
+            3.557300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6086f221e86a89a7781589e756994dcf7fdea3835731629672157acafe0da78a"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            3.2249999046325684,
+            5.058743953704834,
+            3.557300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca8c4e0e4dd7c003a782b2d5f1e6f2f23123a289dd5ee076ab505dc67961c51e"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.144364356994629,
+            0.0,
+            -2.299745559692383
+          ],
+          "max_meters": [
+            3.138930320739746,
+            3.1692185401916504,
+            3.400099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24cf27471237f84e329ba69735672765a9b51e6891ed638bf5503ca58d95b2f4"
+        },
+        "damaged": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            3.2249999046325684,
+            4.947994709014893,
+            3.557300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6562a52c21a0ba62205f53970f096c0cf99647d0ea02f894cbc22d0b666b9f30"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.0450000762939453,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            3.0450000762939453,
+            0.9230200052261353,
+            2.2049999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "262ce3f8ac943b782fecf8d859ce18d724727bdfa41b451d4286276e0aeeec6f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001545",
+      "name": "Dry Grassland Prairie Village House",
+      "geometry_signature": "Dry Grassland Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001545 Dry Grassland Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001545_MASTER",
+          "triangles": 1034,
+          "vertices": 2068
+        },
+        "R0": {
+          "object": "BLD-001545_R0",
+          "triangles": 698,
+          "vertices": 1396
+        },
+        "R1": {
+          "object": "BLD-001545_R1",
+          "triangles": 222,
+          "vertices": 444
+        },
+        "R2": {
+          "object": "BLD-001545_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001545_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001545_damaged",
+          "triangles": 214
+        },
+        "ruined": {
+          "object": "BLD-001545_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 698,
+          "vertices": 1396,
+          "materials": 1,
+          "min_meters": [
+            -3.565000057220459,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            3.565000057220459,
+            5.299983501434326,
+            3.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea48fc1546e5ac8f5e75feb4232101e6e71728992945a1b44c9378c8c025a07d"
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.565000057220459,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            3.565000057220459,
+            5.293052673339844,
+            3.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff878bc0589d9d7e275a82745e7bb941fc2de0df0ce5c8e6659b445179998af8"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -3.565000057220459,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            3.565000057220459,
+            5.309743881225586,
+            3.3973000049591064
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9be5845d8020ef1a96b20eb56f1825bb16d9227063a7fcffb624698109a1f6cf"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.4843642711639404,
+            0.0,
+            -2.1397457122802734
+          ],
+          "max_meters": [
+            3.4789302349090576,
+            3.2802183628082275,
+            3.2400999069213867
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "59ab735558b7ea4ac4da32a075d4bf077315f95d23d852bab47c233b16a6e1f3"
+        },
+        "damaged": {
+          "triangles": 214,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.565000057220459,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            3.565000057220459,
+            5.1989946365356445,
+            3.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5aeaab76852ab88ca4ba444ae0c3bb5afc791c0698ed1a0994550ed8ddd12e4"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            3.384999990463257,
+            0.9324600100517273,
+            2.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a177a77ccd0908912f86b7692a73a89095d613273cd42f062f099887d52fcba"
+        }
+      }
+    },
+    {
+      "id": "BLD-001546",
+      "name": "Loess Plain Prairie Village House",
+      "geometry_signature": "Loess Plain Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001546 Loess Plain Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001546_MASTER",
+          "triangles": 1252,
+          "vertices": 2506
+        },
+        "R0": {
+          "object": "BLD-001546_R0",
+          "triangles": 856,
+          "vertices": 1714
+        },
+        "R1": {
+          "object": "BLD-001546_R1",
+          "triangles": 320,
+          "vertices": 642
+        },
+        "R2": {
+          "object": "BLD-001546_R2",
+          "triangles": 136,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001546_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001546_damaged",
+          "triangles": 319
+        },
+        "ruined": {
+          "object": "BLD-001546_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 856,
+          "vertices": 1714,
+          "materials": 1,
+          "min_meters": [
+            -6.21999979019165,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.700000047683716,
+            5.550983428955078,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a87450df238a9cd90ab9813d5173da561e4fcca118239c469c5581c7d9a3a71"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -6.21999979019165,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.700000047683716,
+            5.544052600860596,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7518f825d2669ebb65cb0ba4e68c6d5c48c10412afae81ac4f328d19a9ad75e"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -6.21999979019165,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.700000047683716,
+            5.560743808746338,
+            3.7223000526428223
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4aa6e9557921416c0a98acc40bb497f71b57cc2156f97ac1f494ea860aea83a9"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.1693644523620605,
+            0.0,
+            -2.46474552154541
+          ],
+          "max_meters": [
+            3.6139302253723145,
+            3.391218423843384,
+            3.5650999546051025
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a7431cb2d06762256eb963d1c61f33fb2b314aaec7f59ec53c060709dd76b7a"
+        },
+        "damaged": {
+          "triangles": 319,
+          "vertices": 643,
+          "materials": 1,
+          "min_meters": [
+            -6.21999979019165,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.700000047683716,
+            5.4499945640563965,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd3aaa30bbb7cdfac16cce2c943241a62d9d0682e06733093740a0efaaed1b2d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.369999885559082
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            0.9419000148773193,
+            2.369999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9735cc5d93293e873d053f8689afbb4e8a0cb9d1450d144f1f86b49bb2435cd1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001547",
+      "name": "Alluvial Plain Prairie Village House",
+      "geometry_signature": "Alluvial Plain Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001547 Alluvial Plain Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001547_MASTER",
+          "triangles": 980,
+          "vertices": 1960
+        },
+        "R0": {
+          "object": "BLD-001547_R0",
+          "triangles": 644,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001547_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001547_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001547_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001547_damaged",
+          "triangles": 200
+        },
+        "ruined": {
+          "object": "BLD-001547_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -3.4200000762939453,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            3.4200000762939453,
+            5.80198335647583,
+            3.7049999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3202018f6476ee8a0565b53c9b9bd2fa9bc56754123edd8443465cb63792436"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -3.4200000762939453,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            3.4200000762939453,
+            5.795052528381348,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4529cd4ddc12cef92a79193a532d2bb0944bd365ad7c65d0d82c733787c59805"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -3.4200000762939453,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            3.4200000762939453,
+            5.81174373626709,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81099e47552802d0549799950e20524266d4f4318c884deb88de9f39a66927cd"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.3393642902374268,
+            0.0,
+            -2.359745740890503
+          ],
+          "max_meters": [
+            3.333930253982544,
+            3.50221848487854,
+            3.460099935531616
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "557ff27d523c4c3f0f776480cb7fdb21796a780eab80e918a3e0345c521fcb29"
+        },
+        "damaged": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -3.4200000762939453,
+            0.0,
+            -2.444999933242798
+          ],
+          "max_meters": [
+            3.4200000762939453,
+            5.700994491577148,
+            3.617300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d64fa3f2ffe4435f020237d63dfa0765c6c3f32f90b85bb25a71e8194cdee442"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.240000009536743,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            3.240000009536743,
+            0.9513400197029114,
+            2.265000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d64ab9e32e279c7ae94504dc00017036ff2658d7e855675a9681372e6dc05bd1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001548",
+      "name": "High Grassland Prairie Village House",
+      "geometry_signature": "High Grassland Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001548 High Grassland Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001548_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001548_R0",
+          "triangles": 722,
+          "vertices": 1444
+        },
+        "R1": {
+          "object": "BLD-001548_R1",
+          "triangles": 222,
+          "vertices": 444
+        },
+        "R2": {
+          "object": "BLD-001548_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001548_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001548_damaged",
+          "triangles": 214
+        },
+        "ruined": {
+          "object": "BLD-001548_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 722,
+          "vertices": 1444,
+          "materials": 1,
+          "min_meters": [
+            -3.875,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            3.875,
+            4.972983360290527,
+            3.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "13b4858073b2a8ec406c6325c8b0fe9b2dab97ee4a62d01713c8e5c2841e4611"
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.875,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            3.875,
+            4.966052532196045,
+            3.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f43df6926237bc05dd9a8ce6f094a9969af0c35d8cbb30188f006375b9651b45"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -3.875,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            3.875,
+            4.982743740081787,
+            3.3422999382019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c790e2f91a7aa56c4c91e5a445c3e54c1bd1ee7a4390e9105be3cf5f71bd3d07"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.7943642139434814,
+            0.0,
+            -2.0847456455230713
+          ],
+          "max_meters": [
+            3.7889301776885986,
+            3.2332184314727783,
+            3.1851000785827637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7fdb86efcd32eda6378c28bdc4b85dd712a68c01f75c7449487f00d2a4571d06"
+        },
+        "damaged": {
+          "triangles": 214,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.875,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            3.875,
+            4.871994495391846,
+            3.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56de68faf67ca0eff28ab92f33d1ef37ea4ff78eba6e4437071cdfd0922e61e2"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.694999933242798,
+            0.0,
+            -1.9900000095367432
+          ],
+          "max_meters": [
+            3.694999933242798,
+            0.9607800245285034,
+            1.9900000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c98e03102f2248d986862b5f00574e0a37e38edff1c43a4722c5da50f204702e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001549",
+      "name": "Cold Steppe Prairie Village House",
+      "geometry_signature": "Cold Steppe Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001549 Cold Steppe Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001549_MASTER",
+          "triangles": 1034,
+          "vertices": 2068
+        },
+        "R0": {
+          "object": "BLD-001549_R0",
+          "triangles": 698,
+          "vertices": 1396
+        },
+        "R1": {
+          "object": "BLD-001549_R1",
+          "triangles": 222,
+          "vertices": 444
+        },
+        "R2": {
+          "object": "BLD-001549_R2",
+          "triangles": 104,
+          "vertices": 208
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001549_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001549_damaged",
+          "triangles": 214
+        },
+        "ruined": {
+          "object": "BLD-001549_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 698,
+          "vertices": 1396,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.6449999809265137
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.223983287811279,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a8267496b8e29ea93af8e243fc29dc6969f56b77fdf5678e1aa82065f96b3cd"
+        },
+        "R1": {
+          "triangles": 222,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.6449999809265137
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.217052459716797,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d22a44976874b531bb88f55e9bc0ba2fa88e452c897ae2e0cae3990c5b184c7"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 208,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.6449999809265137
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.233743667602539,
+            3.8173000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "778e4906f2bd2c77a2f487f68959eed6894d2283a2bb5c234188ac981ef46e14"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.1093642711639404,
+            0.0,
+            -2.5597455501556396
+          ],
+          "max_meters": [
+            3.1039302349090576,
+            3.3442184925079346,
+            3.660099983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ff00f221b659b0e67ff7fd8c26a81646a1ee07750d8121c80ddc85eb1f3bd3d"
+        },
+        "damaged": {
+          "triangles": 214,
+          "vertices": 432,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.6449999809265137
+          ],
+          "max_meters": [
+            3.190000057220459,
+            5.122994422912598,
+            3.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3b3586a4f6af3fa367dddd624ef73f03b221fe14791b5a7ce4b7178213a2af4"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.009999990463257,
+            0.0,
+            -2.4649999141693115
+          ],
+          "max_meters": [
+            3.009999990463257,
+            0.9702200293540955,
+            2.4649999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aad9e449057378e03bdfacff596ef59a3d06e39c7345553a8e683c75d699f410"
+        }
+      }
+    },
+    {
+      "id": "BLD-001550",
+      "name": "Monsoon Plain Prairie Village House",
+      "geometry_signature": "Monsoon Plain Prairie Village House / Painted village porch with a projecting canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001550 Monsoon Plain Prairie Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001550_MASTER",
+          "triangles": 1252,
+          "vertices": 2506
+        },
+        "R0": {
+          "object": "BLD-001550_R0",
+          "triangles": 856,
+          "vertices": 1714
+        },
+        "R1": {
+          "object": "BLD-001550_R1",
+          "triangles": 320,
+          "vertices": 642
+        },
+        "R2": {
+          "object": "BLD-001550_R2",
+          "triangles": 136,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001550_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001550_damaged",
+          "triangles": 319
+        },
+        "ruined": {
+          "object": "BLD-001550_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 856,
+          "vertices": 1714,
+          "materials": 1,
+          "min_meters": [
+            -6.026000022888184,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            3.50600004196167,
+            5.4749836921691895,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d31a77d0707ae05b4c580d4b3cb11022dd6f6675d632a13e64b6d4cbd7d6638b"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -6.026000022888184,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            3.50600004196167,
+            5.468052864074707,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce8286e1d7ef25fdc437c7a64f67e14824eee87e5bf7fdaf6f6d815d42ca70e6"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -6.026000022888184,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            3.50600004196167,
+            5.484744071960449,
+            3.432300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02f5c7f260000812c1dd05440d5b8dc776b9afede8be991c1a191730610ff25e"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -5.9753642082214355,
+            0.0,
+            -2.174745559692383
+          ],
+          "max_meters": [
+            3.4199302196502686,
+            3.455218553543091,
+            3.275099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "418de46f30a5bf3be3912efaa46ad93599426de613952ebf8d93177664485a2d"
+        },
+        "damaged": {
+          "triangles": 319,
+          "vertices": 643,
+          "materials": 1,
+          "min_meters": [
+            -6.026000022888184,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            3.50600004196167,
+            5.37399435043335,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8447a220a578f2458922553bab1e920b4e89aa82e122096d6cee59e589e018e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.3259999752044678,
+            0.0,
+            -2.0799999237060547
+          ],
+          "max_meters": [
+            3.3259999752044678,
+            0.9796599745750427,
+            2.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f63635ec62204fea28d50c6a27ddbf9c26e48b5e6ffe62b3ee2f6bc0a07d500"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Prairie_Village_House_155_map.png",
+    "rects_pixels": {
+      "BLD-001541": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001542": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001543": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001544": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001545": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001546": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001547": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001548": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001549": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001550": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001541",
+      "BLD-001550"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

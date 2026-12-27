@@ -1,0 +1,1574 @@
+{
+  "pack": "Wild_Fiber_Harvest_Yard_169",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001681",
+      "name": "Forest Berries Wild Fiber Harvest Yard",
+      "geometry_signature": "Forest Berries Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001681 Forest Berries Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001681_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001681_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001681_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001681_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001681_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001681_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001681_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.085000038146973,
+            4.2786431312561035,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96a35d4ce48b810d4842920109687089f06f3bc133766eb397e0e49b00d55950"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.085000038146973,
+            4.2786431312561035,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb06534275d7dcf86ac86f959706619528b82e063b436b688939a1456ab764a6"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.085000038146973,
+            4.2786431312561035,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a107c0578f4681490aeb153e8a0c13c1f2c64fc0dd7de30460f0e0fac85f806d"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.949364185333252,
+            0.0,
+            -1.9197455644607544
+          ],
+          "max_meters": [
+            5.085000038146973,
+            2.7362184524536133,
+            2.07450008392334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "132563d0a60388117607b6c7d4b8b1a75ece0bc3446f6110495168de57188fe2"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.085000038146973,
+            4.2786431312561035,
+            2.6803393363952637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b234634b92a62488e8300aff26df21a71af00d44b2de78cccc2a185d290f5b5"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.8499999046325684,
+            0.0,
+            -1.8250000476837158
+          ],
+          "max_meters": [
+            2.8499999046325684,
+            0.8475000262260437,
+            1.8250000476837158
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d17860788e248c7322efeb44e702bbf1261ac23b47b105cf9e08e1cc5900f542"
+        }
+      }
+    },
+    {
+      "id": "BLD-001682",
+      "name": "Grassland Seeds Wild Fiber Harvest Yard",
+      "geometry_signature": "Grassland Seeds Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001682 Grassland Seeds Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001682_MASTER",
+          "triangles": 1220,
+          "vertices": 2440
+        },
+        "R0": {
+          "object": "BLD-001682_R0",
+          "triangles": 884,
+          "vertices": 1768
+        },
+        "R1": {
+          "object": "BLD-001682_R1",
+          "triangles": 312,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-001682_R2",
+          "triangles": 176,
+          "vertices": 352
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001682_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001682_damaged",
+          "triangles": 320
+        },
+        "ruined": {
+          "object": "BLD-001682_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 884,
+          "vertices": 1768,
+          "materials": 1,
+          "min_meters": [
+            -5.039999961853027,
+            0.0,
+            -1.755000114440918
+          ],
+          "max_meters": [
+            2.984999895095825,
+            4.646983623504639,
+            2.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec785b7767619bf4774fcf0453a49301723cc5e8d2790e8ce0ec048b66527667"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -5.039999961853027,
+            0.0,
+            -1.755000114440918
+          ],
+          "max_meters": [
+            2.984999895095825,
+            4.640052795410156,
+            2.7490999698638916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9dd4aaa1be9e1b6af4f1f9b948a60f57f41c04a5af5f812b69697592aec98665"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -5.039999961853027,
+            0.0,
+            -1.7549999952316284
+          ],
+          "max_meters": [
+            2.984999895095825,
+            4.656744003295898,
+            2.7490999698638916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "563cd14b07e1407c3bfe314a2353a49f582dee047e0a49f8e386f54dc8794a96"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -5.039999961853027,
+            0.0,
+            -1.6697455644607544
+          ],
+          "max_meters": [
+            2.898930311203003,
+            2.8472185134887695,
+            2.6117000579833984
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0b9ac4154f7947311e3ea724aa99bf610f74bb6f6f713cff6c0128899cda7e8"
+        },
+        "damaged": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -5.039999961853027,
+            0.0,
+            -1.755000114440918
+          ],
+          "max_meters": [
+            2.984999895095825,
+            4.545994281768799,
+            2.7490999698638916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c8bb13d2cce1914da287fe861cf4c2eedba5930b165f5cec510c548282e6bfc"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.805000066757202,
+            0.0,
+            -1.5750000476837158
+          ],
+          "max_meters": [
+            2.805000066757202,
+            0.856939971446991,
+            1.5750000476837158
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3170737d692069bd65d3644c9994aea1bd6e3708e5b5058285716dcb4a437781"
+        }
+      }
+    },
+    {
+      "id": "BLD-001683",
+      "name": "Wetland Reeds Wild Fiber Harvest Yard",
+      "geometry_signature": "Wetland Reeds Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001683 Wetland Reeds Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001683_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001683_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001683_R1",
+          "triangles": 268,
+          "vertices": 538
+        },
+        "R2": {
+          "object": "BLD-001683_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001683_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001683_damaged",
+          "triangles": 287
+        },
+        "ruined": {
+          "object": "BLD-001683_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -3.7100000381469727,
+            0.0,
+            -2.130000114440918
+          ],
+          "max_meters": [
+            5.204999923706055,
+            4.449863910675049,
+            2.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ded1e4c240247f2e23ed5a213078fc2765ccfeb37cfacd734b625e29d9fce190"
+        },
+        "R1": {
+          "triangles": 268,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -3.7100000381469727,
+            0.0,
+            -2.130000114440918
+          ],
+          "max_meters": [
+            5.204999923706055,
+            4.449863910675049,
+            2.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc9fb143375e446078cc37cc9b5de8b1e0d05d3e91c2a6305fffe96de54224ab"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.7100000381469727,
+            0.0,
+            -2.130000114440918
+          ],
+          "max_meters": [
+            5.204999923706055,
+            4.444995403289795,
+            2.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbc85f64bc093f2b6080c93d8d7c0766b115df58306ffe67d1e9b408d4dfbfec"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.7100000381469727,
+            0.0,
+            -2.0747456550598145
+          ],
+          "max_meters": [
+            5.204999923706055,
+            3.5269999504089355,
+            2.2077999114990234
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf235c13d27a5f4221a4923cdb5c27e711243f315e832b04dd3c4496cad66ea7"
+        },
+        "damaged": {
+          "triangles": 287,
+          "vertices": 575,
+          "materials": 1,
+          "min_meters": [
+            -3.7100000381469727,
+            0.0,
+            -2.130000114440918
+          ],
+          "max_meters": [
+            5.204999923706055,
+            4.444995403289795,
+            2.835339307785034
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b85daad2c5c04ce6a171c7120cc8eea0215e528d29f7e8bdef5978a0253d673"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9700000286102295,
+            0.0,
+            -1.9800000190734863
+          ],
+          "max_meters": [
+            2.9700000286102295,
+            0.866379976272583,
+            1.9800000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e54e53716448f4fd3d39b0733837ac7c3ac2179a4006bc8f28a067c4ecf1ce4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001684",
+      "name": "Desert Succulents Wild Fiber Harvest Yard",
+      "geometry_signature": "Desert Succulents Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001684 Desert Succulents Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001684_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001684_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001684_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001684_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001684_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001684_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001684_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -4.630000114440918,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.569999933242798,
+            3.952890157699585,
+            3.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7139adf83ae4573398d4c038e8947d889e13a20379661dadcfe63307a5535313"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -4.630000114440918,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.5450000762939453,
+            3.952890157699585,
+            3.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "451515e29ef5db863d3a9e0b3fba498e36e4badab2d6e936c26240caf899b7f1"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -4.630000114440918,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.5450000762939453,
+            3.9472668170928955,
+            3.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "382fc1202f0cc1ab62c5553a7cb710639260eda460027aa202e50130f2d1e116"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.630000114440918,
+            0.0,
+            -2.279745578765869
+          ],
+          "max_meters": [
+            2.4889302253723145,
+            2.689218521118164,
+            2.3840999603271484
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9974d3068b4e4c06c51f49b0d6ad70406e798d09ea50d3967b9f0f5debccdbe9"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -4.630000114440918,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.5450000762939453,
+            3.9472668170928955,
+            3.040339231491089
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2635351b51433baef4b892454edf4dee60a222f7441c376160e80d96db84af13"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.3949999809265137,
+            0.0,
+            -2.184999942779541
+          ],
+          "max_meters": [
+            2.419048309326172,
+            0.875819981098175,
+            2.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8dc276c9a49db201246afd60f876f8bf01e497cd3ef295915d04a405c04adbc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001685",
+      "name": "Mountain Herbs Wild Fiber Harvest Yard",
+      "geometry_signature": "Mountain Herbs Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001685 Mountain Herbs Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001685_MASTER",
+          "triangles": 1220,
+          "vertices": 2440
+        },
+        "R0": {
+          "object": "BLD-001685_R0",
+          "triangles": 884,
+          "vertices": 1768
+        },
+        "R1": {
+          "object": "BLD-001685_R1",
+          "triangles": 312,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-001685_R2",
+          "triangles": 176,
+          "vertices": 352
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001685_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001685_damaged",
+          "triangles": 320
+        },
+        "ruined": {
+          "object": "BLD-001685_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 884,
+          "vertices": 1768,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -1.875
+          ],
+          "max_meters": [
+            4.96999979019165,
+            4.31998348236084,
+            2.9549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ff7466579a9ca924c1b3c8196db97647adaca560b8588059f60e3b2d6e9dfb9"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -1.875
+          ],
+          "max_meters": [
+            4.96999979019165,
+            4.313052654266357,
+            2.8691000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "040f230867ae30c4546a0902fe678904ad188ba7a16107ab9b6d330a7017a9bc"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -1.875
+          ],
+          "max_meters": [
+            4.96999979019165,
+            4.3297438621521,
+            2.8691000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed7dddffa849eb43cc6cdd71959f5d07d3f58b98b64b67d5b8126e0b9e96685d"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -2.834364175796509,
+            0.0,
+            -1.789745569229126
+          ],
+          "max_meters": [
+            4.96999979019165,
+            2.8002185821533203,
+            2.7316999435424805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61df46cc4ebca2180e2acfd5b24c6e0e69fbfab8cda5ae9d33fdbcbfa6e258d5"
+        },
+        "damaged": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -1.875
+          ],
+          "max_meters": [
+            4.96999979019165,
+            4.218994617462158,
+            2.8691000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ba63716569315c59d5546c623d77990cb3fc006b632465e2ad83c58ae861521"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.734999895095825,
+            0.0,
+            -1.6950000524520874
+          ],
+          "max_meters": [
+            2.734999895095825,
+            0.8852599859237671,
+            1.6950000524520874
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4a4eb4322bff96b4f45ba4104b2d99e06e94c498971e393d8392af6fc149c41"
+        }
+      }
+    },
+    {
+      "id": "BLD-001686",
+      "name": "Tropical Fruits Wild Fiber Harvest Yard",
+      "geometry_signature": "Tropical Fruits Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001686 Tropical Fruits Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001686_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001686_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001686_R1",
+          "triangles": 268,
+          "vertices": 538
+        },
+        "R2": {
+          "object": "BLD-001686_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001686_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001686_damaged",
+          "triangles": 287
+        },
+        "ruined": {
+          "object": "BLD-001686_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -5.105000019073486,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            4.304999828338623,
+            4.824979782104492,
+            2.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89e63fae28d33b5416f62391176c4b43cf713a017bd653a74282f96333ed64e5"
+        },
+        "R1": {
+          "triangles": 268,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -5.105000019073486,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            4.304999828338623,
+            4.824979782104492,
+            2.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "939a83aa07f2a6d69c337b06d6c4f22df24f838fd0728d33acb0822868775900"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -5.105000019073486,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            3.609999895095825,
+            4.824979782104492,
+            2.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b57adf76fbfb53229188f5f362bccd6fef369a6a47a312d4f871181b7aae76f1"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -5.105000019073486,
+            0.0,
+            -2.114745616912842
+          ],
+          "max_meters": [
+            4.304999828338623,
+            3.4800000190734863,
+            2.2421998977661133
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c5b5d48db8829af871f0fbb54a398044dabf90011795451aca2b7f88665dca2"
+        },
+        "damaged": {
+          "triangles": 287,
+          "vertices": 575,
+          "materials": 1,
+          "min_meters": [
+            -5.105000019073486,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            4.304999828338623,
+            4.824979782104492,
+            2.8753392696380615
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f36d005f720e405861db8a729ce32674ad1cd9f416a48c1e64a6748a5d86e60"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.869999885559082,
+            0.0,
+            -2.0199999809265137
+          ],
+          "max_meters": [
+            2.869999885559082,
+            0.8946999907493591,
+            2.0199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a001f38c932e467a7f4daa26074c69d75915e504fd3cd68e4e5bb2a15454d9b2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001687",
+      "name": "Coastal Halophytes Wild Fiber Harvest Yard",
+      "geometry_signature": "Coastal Halophytes Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001687 Coastal Halophytes Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001687_MASTER",
+          "triangles": 1008,
+          "vertices": 2018
+        },
+        "R0": {
+          "object": "BLD-001687_R0",
+          "triangles": 672,
+          "vertices": 1346
+        },
+        "R1": {
+          "object": "BLD-001687_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001687_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001687_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001687_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001687_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 672,
+          "vertices": 1346,
+          "materials": 1,
+          "min_meters": [
+            -5.139999866485596,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            3.0799999237060547,
+            4.705185890197754,
+            2.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb717a4fbc9850fac5c639297fbd110517c362459cbb5e41603f40ef4c4696dc"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -5.139999866485596,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            3.055000066757202,
+            4.703899383544922,
+            2.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "696accebb22950cb681fd167e7872af0cc83596f769a7e2ef39a607af8cb3a57"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -5.139999866485596,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            3.055000066757202,
+            4.699884414672852,
+            2.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8fbd3c292e1f5f97d63089af492ebb5971495c21c79813ee0be5374b668c271c"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -5.139999866485596,
+            0.0,
+            -2.0097455978393555
+          ],
+          "max_meters": [
+            2.9989302158355713,
+            3.0222184658050537,
+            2.151900053024292
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e36c3781fb7dfae0d1f5ab55fef9c6c1cfe9680a16af840d91b88da672dff699"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -5.139999866485596,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            3.055000066757202,
+            4.699884414672852,
+            2.770339250564575
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1ae8e7ae998eae5a9271bf958f75dcfca684844abf56e24dcc62ab75c8c3a48"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9049999713897705,
+            0.0,
+            -1.9149999618530273
+          ],
+          "max_meters": [
+            2.9049999713897705,
+            0.9041399955749512,
+            1.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a358a0b70996ae86a7d98171575e702df11b070479d2e8aa16d94448c68ead17"
+        }
+      }
+    },
+    {
+      "id": "BLD-001688",
+      "name": "Savanna Tubers Wild Fiber Harvest Yard",
+      "geometry_signature": "Savanna Tubers Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001688 Savanna Tubers Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001688_MASTER",
+          "triangles": 1244,
+          "vertices": 2488
+        },
+        "R0": {
+          "object": "BLD-001688_R0",
+          "triangles": 908,
+          "vertices": 1816
+        },
+        "R1": {
+          "object": "BLD-001688_R1",
+          "triangles": 312,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-001688_R2",
+          "triangles": 176,
+          "vertices": 352
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001688_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001688_damaged",
+          "triangles": 320
+        },
+        "ruined": {
+          "object": "BLD-001688_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 908,
+          "vertices": 1816,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.1500000953674316
+          ],
+          "max_meters": [
+            5.28000020980835,
+            3.992983818054199,
+            3.2300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "421ce5c0f5e1f9ec2d05fc68203573048bba86e299c90266ec73aa80d44f8a4e"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.1500000953674316
+          ],
+          "max_meters": [
+            5.28000020980835,
+            3.9860525131225586,
+            3.1440999507904053
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40bf382f83bcf1eda7f1d52d098ba0aae6599ee46b0e64645ea6d247bf1d385d"
+        },
+        "R2": {
+          "triangles": 176,
+          "vertices": 352,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.1500000953674316
+          ],
+          "max_meters": [
+            5.28000020980835,
+            4.002743721008301,
+            3.1440999507904053
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0d33c99020aad7a08a3fa84cb8e17051fd5d8eb14f21eca91bb71db97eed47c"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.144364356994629,
+            0.0,
+            -2.0647456645965576
+          ],
+          "max_meters": [
+            5.28000020980835,
+            2.753218412399292,
+            3.006700038909912
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "750d9b13328ba6e653422d61a4b55bda9fbe5822990fd1f4302c2caab26fec83"
+        },
+        "damaged": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -3.2249999046325684,
+            0.0,
+            -2.1500000953674316
+          ],
+          "max_meters": [
+            5.28000020980835,
+            3.8919944763183594,
+            3.1440999507904053
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34ea9e98208cccde6b1d433c2e6d64277e9d719f69d63cfceb317c8f76f35ee9"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.0450000762939453,
+            0.0,
+            -1.9700000286102295
+          ],
+          "max_meters": [
+            3.0450000762939453,
+            0.9135800004005432,
+            1.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9eea4cf6e0f56254fa6fc7c3ab2be57dc1cf8d9247b702ffe6c735646713a19c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001689",
+      "name": "Tundra Berries Wild Fiber Harvest Yard",
+      "geometry_signature": "Tundra Berries Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001689 Tundra Berries Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001689_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001689_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001689_R1",
+          "triangles": 268,
+          "vertices": 538
+        },
+        "R2": {
+          "object": "BLD-001689_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001689_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001689_damaged",
+          "triangles": 287
+        },
+        "ruined": {
+          "object": "BLD-001689_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            4.59499979019165,
+            4.494968891143799,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8143c73d5fc36277ae800762e90612daf86e8f9a91151d5035a90648256dfc11"
+        },
+        "R1": {
+          "triangles": 268,
+          "vertices": 538,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            4.59499979019165,
+            4.490344047546387,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dfb2c807d4c59b308a39a601216ae5671d4ca37b54b52ad8f4b5ab5960d42e41"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            4.59499979019165,
+            4.490344047546387,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "119b61f8a266e0ac49d7fa7797e9c6acc057f2d8933f69e0226134c30bf4d62c"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.2097456455230713
+          ],
+          "max_meters": [
+            4.59499979019165,
+            3.433000087738037,
+            2.323899984359741
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4492b3e126e13b20a3b7cea000a95d0298178514d1796f44bf8c663193d873d9"
+        },
+        "damaged": {
+          "triangles": 287,
+          "vertices": 575,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            4.59499979019165,
+            4.490344047546387,
+            2.970339298248291
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1165afa3b5ad53050bee29c4a173a9086550a3f430bda0eea5929e687849939"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.359999895095825,
+            0.0,
+            -2.115000009536743
+          ],
+          "max_meters": [
+            2.369009494781494,
+            0.9230200052261353,
+            2.115000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8b692e1eadaf6d5203f81d0e01553addb031f779fb378db38d41145fd6187d0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001690",
+      "name": "Riverbank Medicinals Wild Fiber Harvest Yard",
+      "geometry_signature": "Riverbank Medicinals Wild Fiber Harvest Yard / Fiber yard with tall timber frames",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001690 Riverbank Medicinals Wild Fiber Harvest Yard",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001690_MASTER",
+          "triangles": 1008,
+          "vertices": 2018
+        },
+        "R0": {
+          "object": "BLD-001690_R0",
+          "triangles": 672,
+          "vertices": 1346
+        },
+        "R1": {
+          "object": "BLD-001690_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001690_R2",
+          "triangles": 120,
+          "vertices": 242
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001690_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001690_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001690_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 672,
+          "vertices": 1346,
+          "materials": 1,
+          "min_meters": [
+            -4.910999774932861,
+            0.0,
+            -1.8799999952316284
+          ],
+          "max_meters": [
+            2.8510000705718994,
+            4.378551006317139,
+            2.5850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcef1f3901bfdb9251cd5ec853a00497e9b01b76bfc85437278e577113fbfc57"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -4.910999774932861,
+            0.0,
+            -1.8799999952316284
+          ],
+          "max_meters": [
+            2.8259999752044678,
+            4.368575572967529,
+            2.5850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "211640a4d660c17523f06363b0ac7077eaf8396e930b5f2de5455a725b111146"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 242,
+          "materials": 1,
+          "min_meters": [
+            -4.910999774932861,
+            0.0,
+            -1.8799999952316284
+          ],
+          "max_meters": [
+            2.8259999752044678,
+            4.368575572967529,
+            2.5850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b7dbb83ba04d55bff1ca090708eee0c48fd0de9a276a47a52a0cd5a774c1c56"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.910999774932861,
+            0.0,
+            -1.824745535850525
+          ],
+          "max_meters": [
+            2.769930362701416,
+            2.9752185344696045,
+            1.992799997329712
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "116cf91dcf92bc461d3c041116c2f32431780a8e6bdafc5ed596fede18b17eab"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -4.910999774932861,
+            0.0,
+            -1.8799999952316284
+          ],
+          "max_meters": [
+            2.8259999752044678,
+            4.368575572967529,
+            2.585339307785034
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c577c67e5bc1cda841c1035bfb8ab9f75c6cca3dc3d4501c9a459e2ee45bb8f"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.6760001182556152,
+            0.0,
+            -1.7300000190734863
+          ],
+          "max_meters": [
+            2.6760001182556152,
+            0.9324600100517273,
+            1.7300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4700a8d4f41fced9ed415373658c996de3f5466e5eef503eb4149ed6a7bff10"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Wild_Fiber_Harvest_Yard_169_map.png",
+    "rects_pixels": {
+      "BLD-001681": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001682": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001683": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001684": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001685": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001686": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001687": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001688": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001689": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001690": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001681",
+      "BLD-001690"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

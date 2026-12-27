@@ -1,0 +1,1574 @@
+{
+  "pack": "Geothermal_Village_House_163",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001621",
+      "name": "Dormant Basalt Field Geothermal Village House",
+      "geometry_signature": "Dormant Basalt Field Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001621 Dormant Basalt Field Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001621_MASTER",
+          "triangles": 1026,
+          "vertices": 2054
+        },
+        "R0": {
+          "object": "BLD-001621_R0",
+          "triangles": 690,
+          "vertices": 1382
+        },
+        "R1": {
+          "object": "BLD-001621_R1",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-001621_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001621_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001621_damaged",
+          "triangles": 241
+        },
+        "ruined": {
+          "object": "BLD-001621_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 690,
+          "vertices": 1382,
+          "materials": 1,
+          "min_meters": [
+            -3.734999895095825,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.759999990463257,
+            5.630000114440918,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "289b5580096f67d1ef41f823f55fc7d7ef946c8824fc637a52d31ef54a0ed833"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -3.734999895095825,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.734999895095825,
+            5.630000114440918,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a973d15c8b8456c10807260ee40f85d98c7273e0fa31e3945ca4a1590be801be"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.734999895095825,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.734999895095825,
+            5.514999866485596,
+            3.677299976348877
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8fabdc097c8a11ca395ebdd0ccf86ef9d1a044603bed4569f3c9f7a7b741449b"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.6843643188476562,
+            0.0,
+            -2.419745683670044
+          ],
+          "max_meters": [
+            3.6789302825927734,
+            3.2262184619903564,
+            3.5201001167297363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "745aa645ba96cd1fb244432741259587d100fee78418ef2e27a2d43d9d7b0705"
+        },
+        "damaged": {
+          "triangles": 241,
+          "vertices": 485,
+          "materials": 1,
+          "min_meters": [
+            -3.734999895095825,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.734999895095825,
+            5.630000114440918,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9dd7b2a95a15632211b293902f35f08d37ab2c91c040ba7ce2d75ebd6e37ae0"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.5850000381469727,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            0.900600016117096,
+            2.325000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d043bddae533cef600d3e6797ec68e8d41cdb07b241c51517a4ac68ea886b259"
+        }
+      }
+    },
+    {
+      "id": "BLD-001622",
+      "name": "Old Lava Plateau Geothermal Village House",
+      "geometry_signature": "Old Lava Plateau Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001622 Old Lava Plateau Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001622_MASTER",
+          "triangles": 1034,
+          "vertices": 2072
+        },
+        "R0": {
+          "object": "BLD-001622_R0",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R1": {
+          "object": "BLD-001622_R1",
+          "triangles": 270,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-001622_R2",
+          "triangles": 104,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001622_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001622_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001622_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            4.03000020980835,
+            5.88100004196167,
+            2.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70029e61b4560617e872bef5b29497812bd9c7e8a1e0a2dd8e0bcb5c8ea380ea"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            4.005000114440918,
+            5.88100004196167,
+            2.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ac8340d070b2a047a28f24b872a1ba1163c4faf202309178efcc90a8160b668"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            4.005000114440918,
+            5.765999794006348,
+            2.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d715835b69d8766ad645a8dcfcb6fd5b0b98dc720ff905f3daf3d00effa086f6"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -6.504364490509033,
+            0.0,
+            -2.169745683670044
+          ],
+          "max_meters": [
+            3.948930263519287,
+            3.3372185230255127,
+            2.432394027709961
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f72b122293f2c82e229e9c8cd19c4caa786a8cfbe9d9c89cf7f15a5f60d7555"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -6.554999828338623,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            4.005000114440918,
+            5.88100004196167,
+            2.9303393363952637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7cc6d73f72c394184b568c7eb85aad72af1526b0bee73b5390d1ba4073af2c21"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.8550000190734863,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            3.8550000190734863,
+            0.910040020942688,
+            2.075000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b87dfa970fe4aed62f0a00b79a3fa00eb353a5d2754fdb589e01e1400283917e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001623",
+      "name": "Volcanic Island Geothermal Village House",
+      "geometry_signature": "Volcanic Island Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001623 Volcanic Island Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001623_MASTER",
+          "triangles": 1246,
+          "vertices": 2494
+        },
+        "R0": {
+          "object": "BLD-001623_R0",
+          "triangles": 790,
+          "vertices": 1582
+        },
+        "R1": {
+          "object": "BLD-001623_R1",
+          "triangles": 242,
+          "vertices": 486
+        },
+        "R2": {
+          "object": "BLD-001623_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001623_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001623_damaged",
+          "triangles": 245
+        },
+        "ruined": {
+          "object": "BLD-001623_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 790,
+          "vertices": 1582,
+          "materials": 1,
+          "min_meters": [
+            -4.170000076293945,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            4.195000171661377,
+            5.711999893188477,
+            3.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecb494b9f36f089cc7345c45dced7325a403b2931a205417ab21d8d3b9077c3a"
+        },
+        "R1": {
+          "triangles": 242,
+          "vertices": 486,
+          "materials": 1,
+          "min_meters": [
+            -4.170000076293945,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            4.170000076293945,
+            5.711999893188477,
+            3.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb41a324519aa4719fdf35d07c9039bcc8bc7a7eccd098ebef2e0e1191e4d6c0"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -4.170000076293945,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            4.170000076293945,
+            5.5970001220703125,
+            3.8322999477386475
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11116f11752804c5db16adb83c63d45fc5562bb67adf2568ce73dce2cadddd82"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -4.119364261627197,
+            0.0,
+            -2.5747456550598145
+          ],
+          "max_meters": [
+            4.1139302253723145,
+            3.448218584060669,
+            3.675100088119507
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1078e3d1faef904297477e82eed4dd896c700f9ff034a6abdafb2fe8d581d02"
+        },
+        "damaged": {
+          "triangles": 245,
+          "vertices": 493,
+          "materials": 1,
+          "min_meters": [
+            -4.170000076293945,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            4.170000076293945,
+            5.711999893188477,
+            3.930000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a6baebe4e873cde83def4343c65f90cac73ca87b1f92b18c0036b0d425c906d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.019999980926514,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            4.019999980926514,
+            0.91948002576828,
+            2.4800000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da9bf467f2ef9cd6a6fd2d8d4b0d143499251ee875ba1d147c7f14667bdd8aaa"
+        }
+      }
+    },
+    {
+      "id": "BLD-001624",
+      "name": "Geothermal Valley Geothermal Village House",
+      "geometry_signature": "Geothermal Valley Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001624 Geothermal Valley Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001624_MASTER",
+          "triangles": 972,
+          "vertices": 1946
+        },
+        "R0": {
+          "object": "BLD-001624_R0",
+          "triangles": 636,
+          "vertices": 1274
+        },
+        "R1": {
+          "object": "BLD-001624_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001624_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001624_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001624_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001624_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 636,
+          "vertices": 1274,
+          "materials": 1,
+          "min_meters": [
+            -3.5950000286102295,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.619999885559082,
+            5.302999973297119,
+            3.7950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb46969a6b683d611fa862fa665cbdf6a7bb04e4d862eddffa80c2e4f34b0aed"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -3.5950000286102295,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.5950000286102295,
+            5.302999973297119,
+            3.7072999477386475
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9e930d3898494a421283623370d6b320cf5fbc1a893ed08bc2e5de6b58cc2c1"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.5950000286102295,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.5950000286102295,
+            5.188000202178955,
+            3.7072999477386475
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "82bae9b3a302f9b99582448dc2306ed1906046aa22720158312544acc3991a0a"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.5443642139434814,
+            0.0,
+            -2.4497456550598145
+          ],
+          "max_meters": [
+            3.5389301776885986,
+            3.1792185306549072,
+            3.550100088119507
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "262ca52f6befb5f4b2b796aabf9ad345c1a9bcd72369f9b6cd8f396d520530bc"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -3.5950000286102295,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.5950000286102295,
+            5.302999973297119,
+            3.7072999477386475
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aedcad0ed302256c2664b92ffd8b63e01c10c8a8b2d356a3085834e9eefb0175"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.444999933242798,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            3.444999933242798,
+            0.9289199709892273,
+            2.3550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6f699995df0b042777b27292ec78f5c2fa823ec20cf41af45fd86eba6745395"
+        }
+      }
+    },
+    {
+      "id": "BLD-001625",
+      "name": "Ashfall Region Geothermal Village House",
+      "geometry_signature": "Ashfall Region Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001625 Ashfall Region Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001625_MASTER",
+          "triangles": 816,
+          "vertices": 1634
+        },
+        "R0": {
+          "object": "BLD-001625_R0",
+          "triangles": 480,
+          "vertices": 962
+        },
+        "R1": {
+          "object": "BLD-001625_R1",
+          "triangles": 172,
+          "vertices": 346
+        },
+        "R2": {
+          "object": "BLD-001625_R2",
+          "triangles": 72,
+          "vertices": 146
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001625_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001625_damaged",
+          "triangles": 191
+        },
+        "ruined": {
+          "object": "BLD-001625_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 480,
+          "vertices": 962,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            3.9600000381469727,
+            5.553999900817871,
+            3.049999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f5ab32568701a77842ea73cf69f59ad7f2a6e1b27616da12ec4f3097aefcc17"
+        },
+        "R1": {
+          "triangles": 172,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            3.934999942779541,
+            5.553999900817871,
+            3.049999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "84ccf54e996b9ed3dc2bd685e75e02560ee6afc1bfe65abd80baeb729e7349cb"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 146,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            3.934999942779541,
+            5.439000129699707,
+            3.049999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9313d86220f00c224ec83b3bb20b17d109af4b7d48d12659065fe9ae0c9690d"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.884364366531372,
+            0.0,
+            -2.289745569229126
+          ],
+          "max_meters": [
+            3.8789303302764893,
+            3.2902183532714844,
+            2.297394037246704
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa6fd8d102958ad8ee373c334e1d3a35baacf567217b6f6657e44cd6997918cd"
+        },
+        "damaged": {
+          "triangles": 191,
+          "vertices": 383,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            3.934999942779541,
+            5.553999900817871,
+            3.050339460372925
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b15ebc5f2aa3459d0a38930905e31159bf691e07005c2a2dc2d0ecee31314801"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.7850000858306885,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            3.7850000858306885,
+            0.9383599758148193,
+            2.194999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "054656f2353ee00a294dc93a7b298e49a6d4b57b350fb529f30af40e1209bacc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001626",
+      "name": "Pumice Plain Geothermal Village House",
+      "geometry_signature": "Pumice Plain Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001626 Pumice Plain Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001626_MASTER",
+          "triangles": 1034,
+          "vertices": 2072
+        },
+        "R0": {
+          "object": "BLD-001626_R0",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R1": {
+          "object": "BLD-001626_R1",
+          "triangles": 270,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-001626_R2",
+          "triangles": 104,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001626_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001626_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001626_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -6.619999885559082,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.09499979019165,
+            5.804999828338623,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1a3b6359cf7996edf3ef24349fae588ca69c689ad39dafe2977d33df546081ea"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -6.619999885559082,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.070000171661377,
+            5.804999828338623,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b8f1d219f0aa90b308333df4b9eebe68b64440d22090969a50e58b294c7cb1d"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -6.619999885559082,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.070000171661377,
+            5.690000057220459,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91138905bf03e429c31ab4e439a15e400d0ee2b0d7100eb5e0e594ee8db881e4"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -6.569364070892334,
+            0.0,
+            -2.614745616912842
+          ],
+          "max_meters": [
+            4.013930320739746,
+            3.4012184143066406,
+            2.7883942127227783
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e00ca61b1e8ef2bf9e85b14f0f46e7d79b136c7ba4c868328460c0d2c5a67054"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -6.619999885559082,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.070000171661377,
+            5.804999828338623,
+            3.3753392696380615
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a16ee19f4f59ab8191ef575b394ce79aeac4a643418b3beaac517ea949e8bea9"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.9200000762939453,
+            0.0,
+            -2.5199999809265137
+          ],
+          "max_meters": [
+            3.9200000762939453,
+            0.9477999806404114,
+            2.5199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0a3bec2190bc8afb6f9c2ff4c9bb2699d88326d3afa4327d08811f0f454b156"
+        }
+      }
+    },
+    {
+      "id": "BLD-001627",
+      "name": "Volcanic Highlands Geothermal Village House",
+      "geometry_signature": "Volcanic Highlands Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001627 Volcanic Highlands Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001627_MASTER",
+          "triangles": 948,
+          "vertices": 1898
+        },
+        "R0": {
+          "object": "BLD-001627_R0",
+          "triangles": 612,
+          "vertices": 1226
+        },
+        "R1": {
+          "object": "BLD-001627_R1",
+          "triangles": 208,
+          "vertices": 418
+        },
+        "R2": {
+          "object": "BLD-001627_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001627_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001627_damaged",
+          "triangles": 227
+        },
+        "ruined": {
+          "object": "BLD-001627_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 612,
+          "vertices": 1226,
+          "materials": 1,
+          "min_meters": [
+            -3.7899999618530273,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.815000057220459,
+            6.335999965667725,
+            3.8550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f44b1cf86ad8b582c43c9f7dfe8e17b70138985065b9c8e910fbd5f600317cfc"
+        },
+        "R1": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -3.7899999618530273,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.7899999618530273,
+            6.335999965667725,
+            3.7672998905181885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c5d4cb6a02616a7a6a02f6784b408f660cc442163afc1b85247f0b8af3c9b89d"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.7899999618530273,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.7899999618530273,
+            6.2210001945495605,
+            3.7672998905181885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad84df1925bbf071dcb98dbfdfe3b6de24b46532510e4bd45d3050c5b59fd008"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.7393643856048584,
+            0.0,
+            -2.5097455978393555
+          ],
+          "max_meters": [
+            3.7339303493499756,
+            3.512218475341797,
+            3.610100030899048
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d7466cae3df58217976d9fbdc44eb67e0131b74f5dfcb9bf0ec33144460b13b"
+        },
+        "damaged": {
+          "triangles": 227,
+          "vertices": 455,
+          "materials": 1,
+          "min_meters": [
+            -3.7899999618530273,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.7899999618530273,
+            6.335999965667725,
+            3.7672998905181885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34e1d517d625b32566650cc27adc28ea7d664df90788fbf704463f9f4c1135c9"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.640000104904175,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            3.640000104904175,
+            0.9572399854660034,
+            2.4149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5b6daff841a477326959d30cd1ffc7bb075c9516f3360c39d0c3494dba337ba"
+        }
+      }
+    },
+    {
+      "id": "BLD-001628",
+      "name": "Tuff Plateau Geothermal Village House",
+      "geometry_signature": "Tuff Plateau Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001628 Tuff Plateau Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001628_MASTER",
+          "triangles": 1084,
+          "vertices": 2170
+        },
+        "R0": {
+          "object": "BLD-001628_R0",
+          "triangles": 628,
+          "vertices": 1258
+        },
+        "R1": {
+          "object": "BLD-001628_R1",
+          "triangles": 176,
+          "vertices": 354
+        },
+        "R2": {
+          "object": "BLD-001628_R2",
+          "triangles": 76,
+          "vertices": 154
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001628_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001628_damaged",
+          "triangles": 195
+        },
+        "ruined": {
+          "object": "BLD-001628_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 628,
+          "vertices": 1258,
+          "materials": 1,
+          "min_meters": [
+            -4.244999885559082,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            4.269999980926514,
+            5.2270002365112305,
+            2.994999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d347a11d14efc3e6362b1db29dc2dd47bb33867c9cf360a5d72affbf2651fe4d"
+        },
+        "R1": {
+          "triangles": 176,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -4.244999885559082,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            4.244999885559082,
+            5.2270002365112305,
+            2.994999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee3fb02b680d35a26a0850cac485172cc412e1eda61361f6ab5077768388c17e"
+        },
+        "R2": {
+          "triangles": 76,
+          "vertices": 154,
+          "materials": 1,
+          "min_meters": [
+            -4.244999885559082,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            4.244999885559082,
+            5.111999988555908,
+            2.994999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da82f9ae6c12abe3c0fd8605b977499117ce4bbfec586de34c3382ee7d4d5c42"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -4.194364070892334,
+            0.0,
+            -2.234745740890503
+          ],
+          "max_meters": [
+            4.188930034637451,
+            3.243218421936035,
+            2.242394208908081
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65357e4430a6b2ccd988abddd8dbaf930890f45c7e8b9e7a017b6803c6e61317"
+        },
+        "damaged": {
+          "triangles": 195,
+          "vertices": 391,
+          "materials": 1,
+          "min_meters": [
+            -4.244999885559082,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            4.244999885559082,
+            5.2270002365112305,
+            2.9953393936157227
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "264690816aadcc63652b614f34accdb4fa437986c9d84d99162fba698be0195c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -4.09499979019165,
+            0.0,
+            -2.140000104904175
+          ],
+          "max_meters": [
+            4.09499979019165,
+            0.9666799902915955,
+            2.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "117c1e08b097615b670afbce46c4bdebf5282fa8694c555bfd73db7a8bddd0a3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001629",
+      "name": "Caldera Rim Safe Zone Geothermal Village House",
+      "geometry_signature": "Caldera Rim Safe Zone Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001629 Caldera Rim Safe Zone Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001629_MASTER",
+          "triangles": 1002,
+          "vertices": 2006
+        },
+        "R0": {
+          "object": "BLD-001629_R0",
+          "triangles": 666,
+          "vertices": 1334
+        },
+        "R1": {
+          "object": "BLD-001629_R1",
+          "triangles": 238,
+          "vertices": 478
+        },
+        "R2": {
+          "object": "BLD-001629_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001629_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001629_damaged",
+          "triangles": 241
+        },
+        "ruined": {
+          "object": "BLD-001629_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 666,
+          "vertices": 1334,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            5.478000164031982,
+            4.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66037118b922532ac3bbfa172ceabe5cd20bde8501f5041b02e44fe146569ebe"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 478,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.559999942779541,
+            5.478000164031982,
+            4.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f997b9121acb49911eaba4dadca3414cc33e1c66821a30c7d7a4eeb289389f62"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.559999942779541,
+            5.36299991607666,
+            3.9672999382019043
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "011b5e0f23eafc23912871c67f15e1246bbe91016f4af12dc48ec2e030654511"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.509364366531372,
+            0.0,
+            -2.7097456455230713
+          ],
+          "max_meters": [
+            3.5039303302764893,
+            3.3542184829711914,
+            3.8101000785827637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "adc7554a9e40012b00f3e7af598315fc5ef8ddf0479985c333dd21dfe8ba5c27"
+        },
+        "damaged": {
+          "triangles": 241,
+          "vertices": 485,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            3.559999942779541,
+            5.478000164031982,
+            4.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7eaed8cb6eb1b5f9139659f2f76c3fab45b791c84b86f7cdb285e42cd6eb8d3"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4100000858306885,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.4100000858306885,
+            0.9761199951171875,
+            2.615000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4536838d0efb54150769c1ba729f482340b4310ac68dd6cf18ea21807b4098c4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001630",
+      "name": "Volcanic Coastal Shelf Geothermal Village House",
+      "geometry_signature": "Volcanic Coastal Shelf Geothermal Village House / Twin vent stacks and stepped porch",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001630 Volcanic Coastal Shelf Geothermal Village House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001630_MASTER",
+          "triangles": 1034,
+          "vertices": 2072
+        },
+        "R0": {
+          "object": "BLD-001630_R0",
+          "triangles": 638,
+          "vertices": 1280
+        },
+        "R1": {
+          "object": "BLD-001630_R1",
+          "triangles": 270,
+          "vertices": 544
+        },
+        "R2": {
+          "object": "BLD-001630_R2",
+          "triangles": 104,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001630_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001630_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001630_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1280,
+          "materials": 1,
+          "min_meters": [
+            -6.426000118255615,
+            0.0,
+            -2.380000114440918
+          ],
+          "max_meters": [
+            3.9010000228881836,
+            6.008999824523926,
+            3.0850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3bfa29e5bdb4ba98e293293ffe9c9b820fa6e61a7e3d5d441e5cb5cf4e469fd"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 544,
+          "materials": 1,
+          "min_meters": [
+            -6.426000118255615,
+            0.0,
+            -2.380000114440918
+          ],
+          "max_meters": [
+            3.875999927520752,
+            6.008999824523926,
+            3.0850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7c1cd2a74e8f50c4db14e3ed5ccf36872f2f25901890a26ab13cb7bf7d14c87"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -6.426000118255615,
+            0.0,
+            -2.380000114440918
+          ],
+          "max_meters": [
+            3.875999927520752,
+            5.894000053405762,
+            3.0850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17da74f180cf25eaacd2e275b6ed699d4ebd5a024bd27cdd1331dd24b6182cc8"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -6.375364303588867,
+            0.0,
+            -2.3247456550598145
+          ],
+          "max_meters": [
+            3.8199303150177,
+            3.4652185440063477,
+            2.556394100189209
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f278b00f7e9f8e7ab1d75763c7c8b1397f5db794938a6b24936c13aa03bada34"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -6.426000118255615,
+            0.0,
+            -2.380000114440918
+          ],
+          "max_meters": [
+            3.875999927520752,
+            6.008999824523926,
+            3.085339307785034
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f96b354b12b969aad0a28ae1bd848f9fdaed786438652a7cdcd76cc01007bb2c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.7260000705718994,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.7260000705718994,
+            0.9855599999427795,
+            2.2300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12d9729f3b85ee22afb0e7906fafc4d70aaed654db2694be3a86254e380dc949"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Geothermal_Village_House_163_map.png",
+    "rects_pixels": {
+      "BLD-001621": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001622": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001623": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001624": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001625": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001626": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001627": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001628": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001629": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001630": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001621",
+      "BLD-001630"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

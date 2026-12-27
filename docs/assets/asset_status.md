@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1530.** 9180 named runtime meshes, plus 1530 transparent map icons (all 1530 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1830.** 10980 named runtime meshes, plus 1830 transparent map icons (all 1830 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 35. Combined primary asset count: 2183.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 35. Combined primary asset count: 2483.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2890,6 +2890,516 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Steppe_Longhouses_153.blend) · [Runtime GLB](../../assets/runtime/buildings/Steppe_Longhouses_153.glb) · [Actual intact sheet](../../assets/qa/steppe_longhouses_153_contact.jpg) · [Condition sheet](../../assets/qa/steppe_longhouses_153_states.jpg) · [Distance LOD sheet](../../assets/qa/steppe_longhouses_153_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Steppe_Longhouses_153_map.png) · [QA manifest](../../assets/qa/steppe_longhouses_153_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Long low ridge and annex. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
 
+## ✅ Created primary exterior shells (Batch 154: Wind-Sheltered Homestead)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001531 | Temperate Prairie Wind-Sheltered Homestead | 790 | 218 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001532 | Eurasian Steppe Wind-Sheltered Homestead | 924 | 316 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001533 | Savanna Wind-Sheltered Homestead | 766 | 218 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001534 | Flooded Grassland Wind-Sheltered Homestead | 612 | 184 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001535 | Dry Grassland Wind-Sheltered Homestead | 766 | 218 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001536 | Loess Plain Wind-Sheltered Homestead | 924 | 316 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001537 | Alluvial Plain Wind-Sheltered Homestead | 712 | 188 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001538 | High Grassland Wind-Sheltered Homestead | 790 | 218 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001539 | Cold Steppe Wind-Sheltered Homestead | 642 | 214 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001540 | Monsoon Plain Wind-Sheltered Homestead | 924 | 316 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Wind-Sheltered_Homestead_154.blend) · [Runtime GLB](../../assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb) · [Actual intact sheet](../../assets/qa/wind-sheltered_homestead_154_contact.jpg) · [Condition sheet](../../assets/qa/wind-sheltered_homestead_154_states.jpg) · [Distance LOD sheet](../../assets/qa/wind-sheltered_homestead_154_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Wind-Sheltered_Homestead_154_map.png) · [QA manifest](../../assets/qa/wind-sheltered_homestead_154_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Windbreak court with a low side wall. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 155: Prairie Village House)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001541 | Temperate Prairie Prairie Village House | 722 | 222 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001542 | Eurasian Steppe Prairie Village House | 856 | 320 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001543 | Savanna Prairie Village House | 698 | 222 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001544 | Flooded Grassland Prairie Village House | 668 | 192 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001545 | Dry Grassland Prairie Village House | 698 | 222 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001546 | Loess Plain Prairie Village House | 856 | 320 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001547 | Alluvial Plain Prairie Village House | 644 | 192 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001548 | High Grassland Prairie Village House | 722 | 222 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001549 | Cold Steppe Prairie Village House | 698 | 222 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001550 | Monsoon Plain Prairie Village House | 856 | 320 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Prairie_Village_House_155.blend) · [Runtime GLB](../../assets/runtime/buildings/Prairie_Village_House_155.glb) · [Actual intact sheet](../../assets/qa/prairie_village_house_155_contact.jpg) · [Condition sheet](../../assets/qa/prairie_village_house_155_states.jpg) · [Distance LOD sheet](../../assets/qa/prairie_village_house_155_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Prairie_Village_House_155_map.png) · [QA manifest](../../assets/qa/prairie_village_house_155_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Painted village porch with a projecting canopy. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 156: Turf Insulated House)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001551 | Coastal Tundra Turf Insulated House | 794 | 294 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001552 | Inland Tundra Turf Insulated House | 742 | 326 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001553 | Alpine Tundra Turf Insulated House | 770 | 294 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001554 | Permafrost Plain Turf Insulated House | 740 | 264 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001555 | Seasonal Snowfield Turf Insulated House | 584 | 228 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001556 | Polar Coast Turf Insulated House | 742 | 326 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001557 | Glacial Valley Turf Insulated House | 716 | 264 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001558 | Subarctic Forest Edge Turf Insulated House | 608 | 228 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001559 | Wind Scoured Plateau Turf Insulated House | 770 | 294 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001560 | Arctic Island Turf Insulated House | 742 | 326 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Turf_Insulated_House_156.blend) · [Runtime GLB](../../assets/runtime/buildings/Turf_Insulated_House_156.glb) · [Actual intact sheet](../../assets/qa/turf_insulated_house_156_contact.jpg) · [Condition sheet](../../assets/qa/turf_insulated_house_156_states.jpg) · [Distance LOD sheet](../../assets/qa/turf_insulated_house_156_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Turf_Insulated_House_156_map.png) · [QA manifest](../../assets/qa/turf_insulated_house_156_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Stepped turf eaves and thick wall returns. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 157: Snow Emergency Shelter)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001561 | Coastal Tundra Snow Emergency Shelter | 524 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001562 | Inland Tundra Snow Emergency Shelter | 500 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001563 | Alpine Tundra Snow Emergency Shelter | 500 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001564 | Permafrost Plain Snow Emergency Shelter | 524 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001565 | Seasonal Snowfield Snow Emergency Shelter | 500 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001566 | Polar Coast Snow Emergency Shelter | 500 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001567 | Glacial Valley Snow Emergency Shelter | 500 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001568 | Subarctic Forest Edge Snow Emergency Shelter | 524 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001569 | Wind Scoured Plateau Snow Emergency Shelter | 500 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001570 | Arctic Island Snow Emergency Shelter | 500 | 200 | 61 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Snow_Emergency_Shelter_157.blend) · [Runtime GLB](../../assets/runtime/buildings/Snow_Emergency_Shelter_157.glb) · [Actual intact sheet](../../assets/qa/snow_emergency_shelter_157_contact.jpg) · [Condition sheet](../../assets/qa/snow_emergency_shelter_157_states.jpg) · [Distance LOD sheet](../../assets/qa/snow_emergency_shelter_157_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Snow_Emergency_Shelter_157_map.png) · [QA manifest](../../assets/qa/snow_emergency_shelter_157_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Segmented snow dome and entrance tunnel. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 158: Permafrost Pile Home)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001571 | Coastal Tundra Permafrost Pile Home | 1122 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001572 | Inland Tundra Permafrost Pile Home | 912 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001573 | Alpine Tundra Permafrost Pile Home | 1098 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001574 | Permafrost Plain Permafrost Pile Home | 1068 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001575 | Seasonal Snowfield Permafrost Pile Home | 912 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001576 | Polar Coast Permafrost Pile Home | 912 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001577 | Glacial Valley Permafrost Pile Home | 1044 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001578 | Subarctic Forest Edge Permafrost Pile Home | 936 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001579 | Wind Scoured Plateau Permafrost Pile Home | 1098 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001580 | Arctic Island Permafrost Pile Home | 912 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Permafrost_Pile_Home_158.blend) · [Runtime GLB](../../assets/runtime/buildings/Permafrost_Pile_Home_158.glb) · [Actual intact sheet](../../assets/qa/permafrost_pile_home_158_contact.jpg) · [Condition sheet](../../assets/qa/permafrost_pile_home_158_states.jpg) · [Distance LOD sheet](../../assets/qa/permafrost_pile_home_158_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Permafrost_Pile_Home_158_map.png) · [QA manifest](../../assets/qa/permafrost_pile_home_158_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Raised perimeter deck and access stairs. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 159: Polar Field Cabin)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001581 | Coastal Tundra Polar Field Cabin | 746 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001582 | Inland Tundra Polar Field Cabin | 880 | 344 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001583 | Alpine Tundra Polar Field Cabin | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001584 | Permafrost Plain Polar Field Cabin | 692 | 216 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001585 | Seasonal Snowfield Polar Field Cabin | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001586 | Polar Coast Polar Field Cabin | 880 | 344 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001587 | Glacial Valley Polar Field Cabin | 668 | 216 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001588 | Subarctic Forest Edge Polar Field Cabin | 746 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001589 | Wind Scoured Plateau Polar Field Cabin | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001590 | Arctic Island Polar Field Cabin | 880 | 344 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Polar_Field_Cabin_159.blend) · [Runtime GLB](../../assets/runtime/buildings/Polar_Field_Cabin_159.glb) · [Actual intact sheet](../../assets/qa/polar_field_cabin_159_contact.jpg) · [Condition sheet](../../assets/qa/polar_field_cabin_159_states.jpg) · [Distance LOD sheet](../../assets/qa/polar_field_cabin_159_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Polar_Field_Cabin_159_map.png) · [QA manifest](../../assets/qa/polar_field_cabin_159_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Compact panel cabin with a marker mast. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 160: Arctic Communal Lodge)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001591 | Coastal Tundra Arctic Communal Lodge | 1060 | 380 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001592 | Inland Tundra Arctic Communal Lodge | 1004 | 348 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001593 | Alpine Tundra Arctic Communal Lodge | 1036 | 380 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001594 | Permafrost Plain Arctic Communal Lodge | 974 | 318 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001595 | Seasonal Snowfield Arctic Communal Lodge | 1036 | 380 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001596 | Polar Coast Arctic Communal Lodge | 1004 | 348 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001597 | Glacial Valley Arctic Communal Lodge | 982 | 350 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001598 | Subarctic Forest Edge Arctic Communal Lodge | 1028 | 348 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001599 | Wind Scoured Plateau Arctic Communal Lodge | 1036 | 380 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001600 | Arctic Island Arctic Communal Lodge | 1004 | 348 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Arctic_Communal_Lodge_160.blend) · [Runtime GLB](../../assets/runtime/buildings/Arctic_Communal_Lodge_160.glb) · [Actual intact sheet](../../assets/qa/arctic_communal_lodge_160_contact.jpg) · [Condition sheet](../../assets/qa/arctic_communal_lodge_160_states.jpg) · [Distance LOD sheet](../../assets/qa/arctic_communal_lodge_160_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Arctic_Communal_Lodge_160_map.png) · [QA manifest](../../assets/qa/arctic_communal_lodge_160_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Long communal hall with enclosed vestibule. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 161: Basalt Stone Home)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001601 | Dormant Basalt Field Basalt Stone Home | 690 | 238 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001602 | Old Lava Plateau Basalt Stone Home | 638 | 270 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001603 | Volcanic Island Basalt Stone Home | 666 | 238 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001604 | Geothermal Valley Basalt Stone Home | 636 | 208 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001605 | Ashfall Region Basalt Stone Home | 480 | 172 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001606 | Pumice Plain Basalt Stone Home | 638 | 270 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001607 | Volcanic Highlands Basalt Stone Home | 612 | 208 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001608 | Tuff Plateau Basalt Stone Home | 504 | 172 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001609 | Caldera Rim Safe Zone Basalt Stone Home | 666 | 238 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001610 | Volcanic Coastal Shelf Basalt Stone Home | 638 | 270 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Basalt_Stone_Home_161.blend) · [Runtime GLB](../../assets/runtime/buildings/Basalt_Stone_Home_161.glb) · [Actual intact sheet](../../assets/qa/basalt_stone_home_161_contact.jpg) · [Condition sheet](../../assets/qa/basalt_stone_home_161_states.jpg) · [Distance LOD sheet](../../assets/qa/basalt_stone_home_161_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Basalt_Stone_Home_161_map.png) · [QA manifest](../../assets/qa/basalt_stone_home_161_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Dark masonry buttresses and pale trim. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 162: Ash-Resistant Cottage)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001611 | Dormant Basalt Field Ash-Resistant Cottage | 746 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001612 | Old Lava Plateau Ash-Resistant Cottage | 880 | 344 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001613 | Volcanic Island Ash-Resistant Cottage | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001614 | Geothermal Valley Ash-Resistant Cottage | 692 | 216 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001615 | Ashfall Region Ash-Resistant Cottage | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001616 | Pumice Plain Ash-Resistant Cottage | 880 | 344 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001617 | Volcanic Highlands Ash-Resistant Cottage | 668 | 216 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001618 | Tuff Plateau Ash-Resistant Cottage | 746 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001619 | Caldera Rim Safe Zone Ash-Resistant Cottage | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001620 | Volcanic Coastal Shelf Ash-Resistant Cottage | 880 | 344 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Ash-Resistant_Cottage_162.blend) · [Runtime GLB](../../assets/runtime/buildings/Ash-Resistant_Cottage_162.glb) · [Actual intact sheet](../../assets/qa/ash-resistant_cottage_162_contact.jpg) · [Condition sheet](../../assets/qa/ash-resistant_cottage_162_states.jpg) · [Distance LOD sheet](../../assets/qa/ash-resistant_cottage_162_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Ash-Resistant_Cottage_162_map.png) · [QA manifest](../../assets/qa/ash-resistant_cottage_162_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Steep metal roof and chimney. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 163: Geothermal Village House)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001621 | Dormant Basalt Field Geothermal Village House | 690 | 238 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001622 | Old Lava Plateau Geothermal Village House | 638 | 270 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001623 | Volcanic Island Geothermal Village House | 790 | 242 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001624 | Geothermal Valley Geothermal Village House | 636 | 208 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001625 | Ashfall Region Geothermal Village House | 480 | 172 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001626 | Pumice Plain Geothermal Village House | 638 | 270 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001627 | Volcanic Highlands Geothermal Village House | 612 | 208 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001628 | Tuff Plateau Geothermal Village House | 628 | 176 | 76 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001629 | Caldera Rim Safe Zone Geothermal Village House | 666 | 238 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001630 | Volcanic Coastal Shelf Geothermal Village House | 638 | 270 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Geothermal_Village_House_163.blend) · [Runtime GLB](../../assets/runtime/buildings/Geothermal_Village_House_163.glb) · [Actual intact sheet](../../assets/qa/geothermal_village_house_163_contact.jpg) · [Condition sheet](../../assets/qa/geothermal_village_house_163_states.jpg) · [Distance LOD sheet](../../assets/qa/geothermal_village_house_163_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Geothermal_Village_House_163_map.png) · [QA manifest](../../assets/qa/geothermal_village_house_163_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Twin vent stacks and stepped porch. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 164: Lava-Field Edge Shelter)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001631 | Dormant Basalt Field Lava-Field Edge Shelter | 666 | 214 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001632 | Old Lava Plateau Lava-Field Edge Shelter | 800 | 312 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001633 | Volcanic Island Lava-Field Edge Shelter | 642 | 214 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001634 | Geothermal Valley Lava-Field Edge Shelter | 612 | 184 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001635 | Ashfall Region Lava-Field Edge Shelter | 642 | 214 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001636 | Pumice Plain Lava-Field Edge Shelter | 800 | 312 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001637 | Volcanic Highlands Lava-Field Edge Shelter | 588 | 184 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001638 | Tuff Plateau Lava-Field Edge Shelter | 666 | 214 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001639 | Caldera Rim Safe Zone Lava-Field Edge Shelter | 642 | 214 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001640 | Volcanic Coastal Shelf Lava-Field Edge Shelter | 800 | 312 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Lava-Field_Edge_Shelter_164.blend) · [Runtime GLB](../../assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb) · [Actual intact sheet](../../assets/qa/lava-field_edge_shelter_164_contact.jpg) · [Condition sheet](../../assets/qa/lava-field_edge_shelter_164_states.jpg) · [Distance LOD sheet](../../assets/qa/lava-field_edge_shelter_164_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Lava-Field_Edge_Shelter_164_map.png) · [QA manifest](../../assets/qa/lava-field_edge_shelter_164_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Heavy entrance screen and pier base. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 165: Volcanic Terrace Home)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001641 | Dormant Basalt Field Volcanic Terrace Home | 850 | 346 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001642 | Old Lava Plateau Volcanic Terrace Home | 794 | 314 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001643 | Volcanic Island Volcanic Terrace Home | 950 | 350 | 134 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001644 | Geothermal Valley Volcanic Terrace Home | 764 | 284 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001645 | Ashfall Region Volcanic Terrace Home | 826 | 346 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001646 | Pumice Plain Volcanic Terrace Home | 918 | 318 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001647 | Volcanic Highlands Volcanic Terrace Home | 772 | 316 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001648 | Tuff Plateau Volcanic Terrace Home | 942 | 318 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001649 | Caldera Rim Safe Zone Volcanic Terrace Home | 826 | 346 | 130 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001650 | Volcanic Coastal Shelf Volcanic Terrace Home | 794 | 314 | 110 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Volcanic_Terrace_Home_165.blend) · [Runtime GLB](../../assets/runtime/buildings/Volcanic_Terrace_Home_165.glb) · [Actual intact sheet](../../assets/qa/volcanic_terrace_home_165_contact.jpg) · [Condition sheet](../../assets/qa/volcanic_terrace_home_165_states.jpg) · [Distance LOD sheet](../../assets/qa/volcanic_terrace_home_165_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Volcanic_Terrace_Home_165_map.png) · [QA manifest](../../assets/qa/volcanic_terrace_home_165_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Offset upper terrace over a masonry hall. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 166: Seasonal Foraging Camp)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001651 | Forest Berries Seasonal Foraging Camp | 572 | 224 | 73 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001652 | Grassland Seeds Seasonal Foraging Camp | 704 | 272 | 109 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001653 | Wetland Reeds Seasonal Foraging Camp | 620 | 272 | 85 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001654 | Desert Succulents Seasonal Foraging Camp | 572 | 224 | 73 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001655 | Mountain Herbs Seasonal Foraging Camp | 704 | 272 | 109 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001656 | Tropical Fruits Seasonal Foraging Camp | 620 | 272 | 85 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001657 | Coastal Halophytes Seasonal Foraging Camp | 548 | 224 | 73 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001658 | Savanna Tubers Seasonal Foraging Camp | 728 | 272 | 109 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001659 | Tundra Berries Seasonal Foraging Camp | 620 | 272 | 85 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001660 | Riverbank Medicinals Seasonal Foraging Camp | 548 | 224 | 73 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Seasonal_Foraging_Camp_166.blend) · [Runtime GLB](../../assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb) · [Actual intact sheet](../../assets/qa/seasonal_foraging_camp_166_contact.jpg) · [Condition sheet](../../assets/qa/seasonal_foraging_camp_166_states.jpg) · [Distance LOD sheet](../../assets/qa/seasonal_foraging_camp_166_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Seasonal_Foraging_Camp_166_map.png) · [QA manifest](../../assets/qa/seasonal_foraging_camp_166_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Round seasonal hut and collecting racks. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 167: Plant Sorting Shelter)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001661 | Forest Berries Plant Sorting Shelter | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001662 | Grassland Seeds Plant Sorting Shelter | 422 | 286 | 186 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001663 | Wetland Reeds Plant Sorting Shelter | 338 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001664 | Desert Succulents Plant Sorting Shelter | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001665 | Mountain Herbs Plant Sorting Shelter | 422 | 286 | 186 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001666 | Tropical Fruits Plant Sorting Shelter | 338 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001667 | Coastal Halophytes Plant Sorting Shelter | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001668 | Savanna Tubers Plant Sorting Shelter | 422 | 286 | 186 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001669 | Tundra Berries Plant Sorting Shelter | 338 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001670 | Riverbank Medicinals Plant Sorting Shelter | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Plant_Sorting_Shelter_167.blend) · [Runtime GLB](../../assets/runtime/buildings/Plant_Sorting_Shelter_167.glb) · [Actual intact sheet](../../assets/qa/plant_sorting_shelter_167_contact.jpg) · [Condition sheet](../../assets/qa/plant_sorting_shelter_167_states.jpg) · [Distance LOD sheet](../../assets/qa/plant_sorting_shelter_167_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Plant_Sorting_Shelter_167_map.png) · [QA manifest](../../assets/qa/plant_sorting_shelter_167_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Open sorting canopy with divided benches. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 168: Seed Collection Station)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001671 | Forest Berries Seed Collection Station | 668 | 252 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001672 | Grassland Seeds Seed Collection Station | 696 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001673 | Wetland Reeds Seed Collection Station | 668 | 276 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001674 | Desert Succulents Seed Collection Station | 668 | 252 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001675 | Mountain Herbs Seed Collection Station | 696 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001676 | Tropical Fruits Seed Collection Station | 668 | 276 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001677 | Coastal Halophytes Seed Collection Station | 644 | 252 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001678 | Savanna Tubers Seed Collection Station | 720 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001679 | Tundra Berries Seed Collection Station | 668 | 276 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001680 | Riverbank Medicinals Seed Collection Station | 644 | 252 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Seed_Collection_Station_168.blend) · [Runtime GLB](../../assets/runtime/buildings/Seed_Collection_Station_168.glb) · [Actual intact sheet](../../assets/qa/seed_collection_station_168_contact.jpg) · [Condition sheet](../../assets/qa/seed_collection_station_168_states.jpg) · [Distance LOD sheet](../../assets/qa/seed_collection_station_168_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Seed_Collection_Station_168_map.png) · [QA manifest](../../assets/qa/seed_collection_station_168_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Seed store with partitioned bins. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 169: Wild Fiber Harvest Yard)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001681 | Forest Berries Wild Fiber Harvest Yard | 696 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001682 | Grassland Seeds Wild Fiber Harvest Yard | 884 | 312 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001683 | Wetland Reeds Wild Fiber Harvest Yard | 696 | 268 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001684 | Desert Succulents Wild Fiber Harvest Yard | 696 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001685 | Mountain Herbs Wild Fiber Harvest Yard | 884 | 312 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001686 | Tropical Fruits Wild Fiber Harvest Yard | 696 | 268 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001687 | Coastal Halophytes Wild Fiber Harvest Yard | 672 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001688 | Savanna Tubers Wild Fiber Harvest Yard | 908 | 312 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001689 | Tundra Berries Wild Fiber Harvest Yard | 696 | 268 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001690 | Riverbank Medicinals Wild Fiber Harvest Yard | 672 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Wild_Fiber_Harvest_Yard_169.blend) · [Runtime GLB](../../assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb) · [Actual intact sheet](../../assets/qa/wild_fiber_harvest_yard_169_contact.jpg) · [Condition sheet](../../assets/qa/wild_fiber_harvest_yard_169_states.jpg) · [Distance LOD sheet](../../assets/qa/wild_fiber_harvest_yard_169_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Wild_Fiber_Harvest_Yard_169_map.png) · [QA manifest](../../assets/qa/wild_fiber_harvest_yard_169_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Fiber yard with tall timber frames. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 170: Botanical Resource Depot)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001691 | Forest Berries Botanical Resource Depot | 900 | 280 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001692 | Grassland Seeds Botanical Resource Depot | 820 | 260 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001693 | Wetland Reeds Botanical Resource Depot | 948 | 328 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001694 | Desert Succulents Botanical Resource Depot | 776 | 276 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001695 | Mountain Herbs Botanical Resource Depot | 696 | 256 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001696 | Tropical Fruits Botanical Resource Depot | 948 | 328 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001697 | Coastal Halophytes Botanical Resource Depot | 876 | 280 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001698 | Savanna Tubers Botanical Resource Depot | 844 | 260 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001699 | Tundra Berries Botanical Resource Depot | 824 | 324 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001700 | Riverbank Medicinals Botanical Resource Depot | 752 | 276 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Botanical_Resource_Depot_170.blend) · [Runtime GLB](../../assets/runtime/buildings/Botanical_Resource_Depot_170.glb) · [Actual intact sheet](../../assets/qa/botanical_resource_depot_170_contact.jpg) · [Condition sheet](../../assets/qa/botanical_resource_depot_170_states.jpg) · [Distance LOD sheet](../../assets/qa/botanical_resource_depot_170_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Botanical_Resource_Depot_170_map.png) · [QA manifest](../../assets/qa/botanical_resource_depot_170_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Double-height depot and loading platform. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 171: Surface Collection Camp)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001701 | Flint Nodules Surface Collection Camp | 564 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001702 | Chert Pebbles Surface Collection Camp | 776 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001703 | Obsidian Fragments Surface Collection Camp | 612 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001704 | River Gravel Surface Collection Camp | 564 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001705 | Beach Pebbles Surface Collection Camp | 776 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001706 | Clay Soil Surface Collection Camp | 612 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001707 | Kaolin Clay Surface Collection Camp | 540 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001708 | Sand Deposits Surface Collection Camp | 800 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001709 | Limestone Rubble Surface Collection Camp | 612 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001710 | Volcanic Pumice Surface Collection Camp | 540 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Surface_Collection_Camp_171.blend) · [Runtime GLB](../../assets/runtime/buildings/Surface_Collection_Camp_171.glb) · [Actual intact sheet](../../assets/qa/surface_collection_camp_171_contact.jpg) · [Condition sheet](../../assets/qa/surface_collection_camp_171_states.jpg) · [Distance LOD sheet](../../assets/qa/surface_collection_camp_171_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Surface_Collection_Camp_171_map.png) · [QA manifest](../../assets/qa/surface_collection_camp_171_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Canvas camp with stone sample trays. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 172: Material Grading Yard)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001711 | Flint Nodules Material Grading Yard | 434 | 274 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001712 | Chert Pebbles Material Grading Yard | 422 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001713 | Obsidian Fragments Material Grading Yard | 314 | 274 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001714 | River Gravel Material Grading Yard | 434 | 274 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001715 | Beach Pebbles Material Grading Yard | 422 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001716 | Clay Soil Material Grading Yard | 314 | 274 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001717 | Kaolin Clay Material Grading Yard | 434 | 274 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001718 | Sand Deposits Material Grading Yard | 422 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001719 | Limestone Rubble Material Grading Yard | 314 | 274 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001720 | Volcanic Pumice Material Grading Yard | 434 | 274 | 150 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Material_Grading_Yard_172.blend) · [Runtime GLB](../../assets/runtime/buildings/Material_Grading_Yard_172.glb) · [Actual intact sheet](../../assets/qa/material_grading_yard_172_contact.jpg) · [Condition sheet](../../assets/qa/material_grading_yard_172_states.jpg) · [Distance LOD sheet](../../assets/qa/material_grading_yard_172_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Material_Grading_Yard_172_map.png) · [QA manifest](../../assets/qa/material_grading_yard_172_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Covered grading yard with masonry dividers. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 173: Field Washing Station)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001721 | Flint Nodules Field Washing Station | 588 | 220 | 60 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001722 | Chert Pebbles Field Washing Station | 776 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001723 | Obsidian Fragments Field Washing Station | 588 | 244 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001724 | River Gravel Field Washing Station | 588 | 220 | 60 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001725 | Beach Pebbles Field Washing Station | 776 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001726 | Clay Soil Field Washing Station | 588 | 244 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001727 | Kaolin Clay Field Washing Station | 564 | 220 | 60 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001728 | Sand Deposits Field Washing Station | 800 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001729 | Limestone Rubble Field Washing Station | 588 | 244 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001730 | Volcanic Pumice Field Washing Station | 564 | 220 | 60 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Field_Washing_Station_173.blend) · [Runtime GLB](../../assets/runtime/buildings/Field_Washing_Station_173.glb) · [Actual intact sheet](../../assets/qa/field_washing_station_173_contact.jpg) · [Condition sheet](../../assets/qa/field_washing_station_173_states.jpg) · [Distance LOD sheet](../../assets/qa/field_washing_station_173_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Field_Washing_Station_173_map.png) · [QA manifest](../../assets/qa/field_washing_station_173_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Shallow washing courts and shaded store. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 174: Drying And Stockpile Shelter)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001731 | Flint Nodules Drying & Stockpile Shelter | 542 | 298 | 210 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001732 | Chert Pebbles Drying & Stockpile Shelter | 530 | 310 | 222 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001733 | Obsidian Fragments Drying & Stockpile Shelter | 422 | 298 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001734 | River Gravel Drying & Stockpile Shelter | 542 | 298 | 210 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001735 | Beach Pebbles Drying & Stockpile Shelter | 530 | 310 | 222 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001736 | Clay Soil Drying & Stockpile Shelter | 422 | 298 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001737 | Kaolin Clay Drying & Stockpile Shelter | 542 | 298 | 210 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001738 | Sand Deposits Drying & Stockpile Shelter | 530 | 310 | 222 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001739 | Limestone Rubble Drying & Stockpile Shelter | 422 | 298 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001740 | Volcanic Pumice Drying & Stockpile Shelter | 542 | 298 | 210 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Drying_And_Stockpile_Shelter_174.blend) · [Runtime GLB](../../assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb) · [Actual intact sheet](../../assets/qa/drying_and_stockpile_shelter_174_contact.jpg) · [Condition sheet](../../assets/qa/drying_and_stockpile_shelter_174_states.jpg) · [Distance LOD sheet](../../assets/qa/drying_and_stockpile_shelter_174_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Drying_And_Stockpile_Shelter_174_map.png) · [QA manifest](../../assets/qa/drying_and_stockpile_shelter_174_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Drying rails alongside a stockpile canopy. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 175: Hand Tool Extraction Station)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001741 | Flint Nodules Hand Tool Extraction Station | 644 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001742 | Chert Pebbles Hand Tool Extraction Station | 696 | 256 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001743 | Obsidian Fragments Hand Tool Extraction Station | 692 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001744 | River Gravel Hand Tool Extraction Station | 644 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001745 | Beach Pebbles Hand Tool Extraction Station | 696 | 256 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001746 | Clay Soil Hand Tool Extraction Station | 692 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001747 | Kaolin Clay Hand Tool Extraction Station | 620 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001748 | Sand Deposits Hand Tool Extraction Station | 720 | 256 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001749 | Limestone Rubble Hand Tool Extraction Station | 692 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001750 | Volcanic Pumice Hand Tool Extraction Station | 620 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Hand_Tool_Extraction_Station_175.blend) · [Runtime GLB](../../assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb) · [Actual intact sheet](../../assets/qa/hand_tool_extraction_station_175_contact.jpg) · [Condition sheet](../../assets/qa/hand_tool_extraction_station_175_states.jpg) · [Distance LOD sheet](../../assets/qa/hand_tool_extraction_station_175_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Hand_Tool_Extraction_Station_175_map.png) · [QA manifest](../../assets/qa/hand_tool_extraction_station_175_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Compact tool store with exterior workbench. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 176: Forest Harvest Shelter)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001751 | Pine Resin Forest Harvest Shelter | 722 | 222 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001752 | Maple Sap Forest Harvest Shelter | 776 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001753 | Birch Sap Forest Harvest Shelter | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001754 | Cork Bark Forest Harvest Shelter | 668 | 192 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001755 | Tannin Bark Forest Harvest Shelter | 618 | 190 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001756 | Wild Mushrooms Forest Harvest Shelter | 880 | 344 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001757 | Forest Nuts Forest Harvest Shelter | 644 | 192 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001758 | Tree Gums Forest Harvest Shelter | 642 | 190 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001759 | Medicinal Bark Forest Harvest Shelter | 722 | 246 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001760 | Forest Honey Forest Harvest Shelter | 856 | 320 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Forest_Harvest_Shelter_176.blend) · [Runtime GLB](../../assets/runtime/buildings/Forest_Harvest_Shelter_176.glb) · [Actual intact sheet](../../assets/qa/forest_harvest_shelter_176_contact.jpg) · [Condition sheet](../../assets/qa/forest_harvest_shelter_176_states.jpg) · [Distance LOD sheet](../../assets/qa/forest_harvest_shelter_176_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Forest_Harvest_Shelter_176_map.png) · [QA manifest](../../assets/qa/forest_harvest_shelter_176_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Forest shelter with deep covered porch. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 177: Sap Collection Yard)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001761 | Pine Resin Sap Collection Yard | 522 | 190 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001762 | Maple Sap Sap Collection Yard | 710 | 258 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001763 | Birch Sap Sap Collection Yard | 522 | 214 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001764 | Cork Bark Sap Collection Yard | 522 | 190 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001765 | Tannin Bark Sap Collection Yard | 710 | 258 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001766 | Wild Mushrooms Sap Collection Yard | 522 | 214 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001767 | Forest Nuts Sap Collection Yard | 498 | 190 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001768 | Tree Gums Sap Collection Yard | 734 | 258 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001769 | Medicinal Bark Sap Collection Yard | 522 | 214 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001770 | Forest Honey Sap Collection Yard | 498 | 190 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Sap_Collection_Yard_177.blend) · [Runtime GLB](../../assets/runtime/buildings/Sap_Collection_Yard_177.glb) · [Actual intact sheet](../../assets/qa/sap_collection_yard_177_contact.jpg) · [Condition sheet](../../assets/qa/sap_collection_yard_177_states.jpg) · [Distance LOD sheet](../../assets/qa/sap_collection_yard_177_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Sap_Collection_Yard_177_map.png) · [QA manifest](../../assets/qa/sap_collection_yard_177_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Collection yard with vats and plank stands. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 178: Bark Preparation Shed)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001771 | Pine Resin Bark Preparation Shed | 644 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001772 | Maple Sap Bark Preparation Shed | 696 | 256 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001773 | Birch Sap Bark Preparation Shed | 692 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001774 | Cork Bark Bark Preparation Shed | 644 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001775 | Tannin Bark Bark Preparation Shed | 696 | 256 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001776 | Wild Mushrooms Bark Preparation Shed | 692 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001777 | Forest Nuts Bark Preparation Shed | 620 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001778 | Tree Gums Bark Preparation Shed | 720 | 256 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001779 | Medicinal Bark Bark Preparation Shed | 692 | 288 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001780 | Forest Honey Bark Preparation Shed | 620 | 240 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Bark_Preparation_Shed_178.blend) · [Runtime GLB](../../assets/runtime/buildings/Bark_Preparation_Shed_178.glb) · [Actual intact sheet](../../assets/qa/bark_preparation_shed_178_contact.jpg) · [Condition sheet](../../assets/qa/bark_preparation_shed_178_states.jpg) · [Distance LOD sheet](../../assets/qa/bark_preparation_shed_178_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Bark_Preparation_Shed_178_map.png) · [QA manifest](../../assets/qa/bark_preparation_shed_178_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Bark shed with long sheltered table. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 179: Wild Product Drying Hut)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001781 | Pine Resin Wild Product Drying Hut | 776 | 276 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001782 | Maple Sap Wild Product Drying Hut | 804 | 280 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001783 | Birch Sap Wild Product Drying Hut | 776 | 300 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001784 | Cork Bark Wild Product Drying Hut | 776 | 276 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001785 | Tannin Bark Wild Product Drying Hut | 804 | 280 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001786 | Wild Mushrooms Wild Product Drying Hut | 776 | 300 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001787 | Forest Nuts Wild Product Drying Hut | 752 | 276 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001788 | Tree Gums Wild Product Drying Hut | 828 | 280 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001789 | Medicinal Bark Wild Product Drying Hut | 776 | 300 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001790 | Forest Honey Wild Product Drying Hut | 752 | 276 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Wild_Product_Drying_Hut_179.blend) · [Runtime GLB](../../assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb) · [Actual intact sheet](../../assets/qa/wild_product_drying_hut_179_contact.jpg) · [Condition sheet](../../assets/qa/wild_product_drying_hut_179_states.jpg) · [Distance LOD sheet](../../assets/qa/wild_product_drying_hut_179_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Wild_Product_Drying_Hut_179_map.png) · [QA manifest](../../assets/qa/wild_product_drying_hut_179_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Eave drying poles on a timber hut. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 180: Forest Product Store)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001791 | Pine Resin Forest Product Store | 696 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001792 | Maple Sap Forest Product Store | 776 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001793 | Birch Sap Forest Product Store | 868 | 296 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001794 | Cork Bark Forest Product Store | 696 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001795 | Tannin Bark Forest Product Store | 776 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001796 | Wild Mushrooms Forest Product Store | 744 | 292 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001797 | Forest Nuts Forest Product Store | 672 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001798 | Tree Gums Forest Product Store | 924 | 292 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001799 | Medicinal Bark Forest Product Store | 744 | 292 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001800 | Forest Honey Forest Product Store | 672 | 244 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Forest_Product_Store_180.blend) · [Runtime GLB](../../assets/runtime/buildings/Forest_Product_Store_180.glb) · [Actual intact sheet](../../assets/qa/forest_product_store_180_contact.jpg) · [Condition sheet](../../assets/qa/forest_product_store_180_states.jpg) · [Distance LOD sheet](../../assets/qa/forest_product_store_180_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Forest_Product_Store_180_map.png) · [QA manifest](../../assets/qa/forest_product_store_180_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Forest warehouse with raised receiving deck. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 181: Tidal Harvest Camp)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001801 | Edible Seaweed Tidal Harvest Camp | 564 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001802 | Kelp Tidal Harvest Camp | 776 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001803 | Mussels Tidal Harvest Camp | 612 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001804 | Oysters Tidal Harvest Camp | 564 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001805 | Clams Tidal Harvest Camp | 776 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001806 | Crabs Tidal Harvest Camp | 612 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001807 | Sea Salt Tidal Harvest Camp | 540 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001808 | Driftwood Tidal Harvest Camp | 800 | 288 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001809 | Coastal Reeds Tidal Harvest Camp | 612 | 256 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001810 | Marine Shells Tidal Harvest Camp | 540 | 208 | 84 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Tidal_Harvest_Camp_181.blend) · [Runtime GLB](../../assets/runtime/buildings/Tidal_Harvest_Camp_181.glb) · [Actual intact sheet](../../assets/qa/tidal_harvest_camp_181_contact.jpg) · [Condition sheet](../../assets/qa/tidal_harvest_camp_181_states.jpg) · [Distance LOD sheet](../../assets/qa/tidal_harvest_camp_181_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Tidal_Harvest_Camp_181_map.png) · [QA manifest](../../assets/qa/tidal_harvest_camp_181_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Shore shelter and raised landing rack. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 182: Shore Sorting Station)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001811 | Edible Seaweed Shore Sorting Station | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001812 | Kelp Shore Sorting Station | 422 | 286 | 186 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001813 | Mussels Shore Sorting Station | 338 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001814 | Oysters Shore Sorting Station | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001815 | Clams Shore Sorting Station | 422 | 286 | 186 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001816 | Crabs Shore Sorting Station | 338 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001817 | Sea Salt Shore Sorting Station | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001818 | Driftwood Shore Sorting Station | 422 | 286 | 186 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001819 | Coastal Reeds Shore Sorting Station | 338 | 286 | 162 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001820 | Marine Shells Shore Sorting Station | 410 | 262 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Shore_Sorting_Station_182.blend) · [Runtime GLB](../../assets/runtime/buildings/Shore_Sorting_Station_182.glb) · [Actual intact sheet](../../assets/qa/shore_sorting_station_182_contact.jpg) · [Condition sheet](../../assets/qa/shore_sorting_station_182_states.jpg) · [Distance LOD sheet](../../assets/qa/shore_sorting_station_182_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Shore_Sorting_Station_182_map.png) · [QA manifest](../../assets/qa/shore_sorting_station_182_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Tidal sorting shed with tray tables. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 183: Intertidal Storage Shed)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001821 | Edible Seaweed Intertidal Storage Shed | 1122 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001822 | Kelp Intertidal Storage Shed | 832 | 304 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001823 | Mussels Intertidal Storage Shed | 1122 | 426 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001824 | Oysters Intertidal Storage Shed | 1068 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001825 | Clams Intertidal Storage Shed | 832 | 304 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001826 | Crabs Intertidal Storage Shed | 936 | 360 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001827 | Sea Salt Intertidal Storage Shed | 1044 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001828 | Driftwood Intertidal Storage Shed | 856 | 304 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001829 | Coastal Reeds Intertidal Storage Shed | 1122 | 426 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001830 | Marine Shells Intertidal Storage Shed | 912 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Intertidal_Storage_Shed_183.blend) · [Runtime GLB](../../assets/runtime/buildings/Intertidal_Storage_Shed_183.glb) · [Actual intact sheet](../../assets/qa/intertidal_storage_shed_183_contact.jpg) · [Condition sheet](../../assets/qa/intertidal_storage_shed_183_states.jpg) · [Distance LOD sheet](../../assets/qa/intertidal_storage_shed_183_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Intertidal_Storage_Shed_183_map.png) · [QA manifest](../../assets/qa/intertidal_storage_shed_183_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Elevated storage enclosure with rail deck. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001531 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001831 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

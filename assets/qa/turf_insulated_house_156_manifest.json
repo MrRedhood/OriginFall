@@ -1,0 +1,1574 @@
+{
+  "pack": "Turf_Insulated_House_156",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001551",
+      "name": "Coastal Tundra Turf Insulated House",
+      "geometry_signature": "Coastal Tundra Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001551 Coastal Tundra Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001551_MASTER",
+          "triangles": 1130,
+          "vertices": 2260
+        },
+        "R0": {
+          "object": "BLD-001551_R0",
+          "triangles": 794,
+          "vertices": 1588
+        },
+        "R1": {
+          "object": "BLD-001551_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001551_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001551_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001551_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001551_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 794,
+          "vertices": 1588,
+          "materials": 1,
+          "min_meters": [
+            -3.825000047683716,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            3.825000047683716,
+            5.110000133514404,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "77519c1993b81af169422cede85449d86f811e65524d489bc867d8623ad84054"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.825000047683716,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            3.825000047683716,
+            5.110000133514404,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50a2a38d81c389fd4d9dcf0863ead90e5448368f98ab4927f3ad4ad6758b516f"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.825000047683716,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            3.825000047683716,
+            4.994999885559082,
+            3.7772998809814453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4d3830f907a756fb710ccb2a9d2bf04895222c66dc1ba8c757e625a7aba0c93"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.825000047683716,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.825000047683716,
+            2.9062185287475586,
+            3.6201000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "79a4922bb12f3024935fadc0fa367d92cb4a9f39c09de3816dc2effb74bc5f33"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -3.825000047683716,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            3.825000047683716,
+            5.110000133514404,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed5a1ed47da0c9f1c20af8b8271425d0c9412f85a1fcfa2405cd6d4d66d3ac97"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.134999990463257,
+            0.0,
+            -2.424999952316284
+          ],
+          "max_meters": [
+            3.134999990463257,
+            1.0068000555038452,
+            2.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6261de9a8e46d097ba4acf36b7eb4d5556fe441b3fe65c581dc3de18f21ba3d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001552",
+      "name": "Inland Tundra Turf Insulated House",
+      "geometry_signature": "Inland Tundra Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001552 Inland Tundra Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001552_MASTER",
+          "triangles": 1138,
+          "vertices": 2278
+        },
+        "R0": {
+          "object": "BLD-001552_R0",
+          "triangles": 742,
+          "vertices": 1486
+        },
+        "R1": {
+          "object": "BLD-001552_R1",
+          "triangles": 326,
+          "vertices": 654
+        },
+        "R2": {
+          "object": "BLD-001552_R2",
+          "triangles": 160,
+          "vertices": 322
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001552_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001552_damaged",
+          "triangles": 341
+        },
+        "ruined": {
+          "object": "BLD-001552_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 742,
+          "vertices": 1486,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            4.09499979019165,
+            5.361000061035156,
+            3.0299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b8b2eb3b2e9f5d98f9c4a9ded921cbee80d416ca6bda4c21f6cdcb89deb1a53"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 654,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            4.09499979019165,
+            5.361000061035156,
+            3.0299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6ec6950b57cd2529dba887847cc089b845c086b3e72941b5773d81eab94926c"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 322,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            4.09499979019165,
+            5.245999813079834,
+            3.0299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b50d1c660c14f0840ab485b155dd01a91542d97fc661549d270d2ab78c2acfec"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -6.054364204406738,
+            0.0,
+            -2.315000057220459
+          ],
+          "max_meters": [
+            4.09499979019165,
+            3.017218589782715,
+            2.5123941898345947
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ca4043065c0b6ca91ff62fe1c6a5d4615e4ac0c5c65d8bfdd4c67351cc3cbac"
+        },
+        "damaged": {
+          "triangles": 341,
+          "vertices": 685,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            4.09499979019165,
+            5.361000061035156,
+            3.030339241027832
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a134486d591b787e489db8acce7bdcf8fd641c5c2dbedc493ec927412b85f896"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4049999713897705,
+            0.0,
+            -2.174999952316284
+          ],
+          "max_meters": [
+            3.4049999713897705,
+            1.0162400007247925,
+            2.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f53ac8591affe570c29c72cbf49d30fd2d735eecdd38b4830ce71ad719f955fc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001553",
+      "name": "Alpine Tundra Turf Insulated House",
+      "geometry_signature": "Alpine Tundra Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001553 Alpine Tundra Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001553_MASTER",
+          "triangles": 1106,
+          "vertices": 2212
+        },
+        "R0": {
+          "object": "BLD-001553_R0",
+          "triangles": 770,
+          "vertices": 1540
+        },
+        "R1": {
+          "object": "BLD-001553_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001553_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001553_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001553_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001553_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 770,
+          "vertices": 1540,
+          "materials": 1,
+          "min_meters": [
+            -4.260000228881836,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            4.260000228881836,
+            5.361999988555908,
+            4.03000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8c1af0ce58accd8cda88901995e4ddd03ee427ca440c30579151ebdd6d455b8"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.260000228881836,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            4.260000228881836,
+            5.361999988555908,
+            4.03000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7972953437ebef5369a3a73f0077a1c559ed365ea56d0595dec0c03431d81411"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -4.260000228881836,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            4.260000228881836,
+            5.247000217437744,
+            3.932300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c04286f6cd3b5c56293540239d373bcc047100aae865c81669d406d49e97d8b"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -4.260000228881836,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            4.260000228881836,
+            3.128218412399292,
+            3.775099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b10b839ef22d39839ab099e1fe13256cb212064237205e70e71bb45fbe8ce845"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -4.260000228881836,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            4.260000228881836,
+            5.361999988555908,
+            4.03000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e946e7624e20aa6563544dd1651c581ddf2aaee3993ddefa0363f3e1d469c71f"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.569999933242798,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.569999933242798,
+            1.0256799459457397,
+            2.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cd44f795d81a26cc88e02c4c8bfc07abeb45113253b6fb8d4921259a9a4f581"
+        }
+      }
+    },
+    {
+      "id": "BLD-001554",
+      "name": "Permafrost Plain Turf Insulated House",
+      "geometry_signature": "Permafrost Plain Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001554 Permafrost Plain Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001554_MASTER",
+          "triangles": 1076,
+          "vertices": 2152
+        },
+        "R0": {
+          "object": "BLD-001554_R0",
+          "triangles": 740,
+          "vertices": 1480
+        },
+        "R1": {
+          "object": "BLD-001554_R1",
+          "triangles": 264,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-001554_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001554_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001554_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001554_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 740,
+          "vertices": 1480,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.684999942779541,
+            4.7829999923706055,
+            3.8949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c276814df25d90bf0ed8a74f2e6eaf78e86439d648b29fa1ce3150a462af2f86"
+        },
+        "R1": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.684999942779541,
+            4.7829999923706055,
+            3.807300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a1d857a08747cd24f3fb17cb47e50d501834703735dbef276f5bfcec443d6aa"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.684999942779541,
+            4.668000221252441,
+            3.807300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46a1643772b08923bc6f7704b4356ce7eafb1b372e5350d5887b10d5366e1f87"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            3.684999942779541,
+            2.8592183589935303,
+            3.650099992752075
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83cf3aa3e99bc325ba6a4b63d31243fd4d314e1d68b93887833579cdd72c71f3"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            3.684999942779541,
+            4.7829999923706055,
+            3.807300090789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9400a69deecbbea5c635126af7506e3d2b1a97c6c759892488b1474438e391c4"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.994999885559082,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            2.994999885559082,
+            1.0351200103759766,
+            2.4549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58bff5f831333a6c3d87dcc4ce42eaee497c28dc524a07c9c4641c757f9ec67e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001555",
+      "name": "Seasonal Snowfield Turf Insulated House",
+      "geometry_signature": "Seasonal Snowfield Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001555 Seasonal Snowfield Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001555_MASTER",
+          "triangles": 920,
+          "vertices": 1840
+        },
+        "R0": {
+          "object": "BLD-001555_R0",
+          "triangles": 584,
+          "vertices": 1168
+        },
+        "R1": {
+          "object": "BLD-001555_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001555_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001555_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001555_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001555_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 584,
+          "vertices": 1168,
+          "materials": 1,
+          "min_meters": [
+            -4.025000095367432,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            4.025000095367432,
+            5.484000205993652,
+            3.1500000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f43718fe16715ff2f2292336b7d6380c7ae779baf9921a562da72f7d8287b743"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -4.025000095367432,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            4.025000095367432,
+            5.484000205993652,
+            3.1500000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb02d6adb51e2f907319383e345d69e7b434042c7d6db9aa45e6ed338ace58d6"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -4.025000095367432,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            4.025000095367432,
+            5.36899995803833,
+            3.1500000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ddc11dbe5e7f5148e1ec037d269d35acdb62fa752047471038cebd324704cdec"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -4.025000095367432,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            4.025000095367432,
+            2.9702184200286865,
+            2.434999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d79d44f8d5a9a3673ae356da5a730dcaee1a41de73743158d007a0635ea01728"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -4.025000095367432,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            4.025000095367432,
+            5.484000205993652,
+            3.150339365005493
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebe653d92d374551cdbd44affd41ab6eee1a0cf84a4b707fef5331e9c3858a8b"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.3350000381469727,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            3.3350000381469727,
+            1.0445599555969238,
+            2.2950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e6ef0ae9184aec0fe397867f097c1b0f7c19e77d59f0625dbc8bb5ad31c7f05"
+        }
+      }
+    },
+    {
+      "id": "BLD-001556",
+      "name": "Polar Coast Turf Insulated House",
+      "geometry_signature": "Polar Coast Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001556 Polar Coast Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001556_MASTER",
+          "triangles": 1138,
+          "vertices": 2278
+        },
+        "R0": {
+          "object": "BLD-001556_R0",
+          "triangles": 742,
+          "vertices": 1486
+        },
+        "R1": {
+          "object": "BLD-001556_R1",
+          "triangles": 326,
+          "vertices": 654
+        },
+        "R2": {
+          "object": "BLD-001556_R2",
+          "triangles": 160,
+          "vertices": 322
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001556_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001556_damaged",
+          "triangles": 341
+        },
+        "ruined": {
+          "object": "BLD-001556_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 742,
+          "vertices": 1486,
+          "materials": 1,
+          "min_meters": [
+            -6.170000076293945,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            4.159999847412109,
+            5.284999847412109,
+            3.4749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f8b7abaf9270f7035978dec3da3fb1024bf6d3d11072223dcf4a127d11720b5"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 654,
+          "materials": 1,
+          "min_meters": [
+            -6.170000076293945,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            4.159999847412109,
+            5.284999847412109,
+            3.4749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a74089b12bce328467e924eac5eed3fa441634ba915ab3e5e61ca00a962b4ca1"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 322,
+          "materials": 1,
+          "min_meters": [
+            -6.170000076293945,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            4.159999847412109,
+            5.170000076293945,
+            3.4749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc9ccfa0521be55a5d3aceafd6a70fa3bbbeb612a05e5418ffec71d25608e465"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -6.119364261627197,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            4.159999847412109,
+            3.0812184810638428,
+            2.868394136428833
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "011e466cdd594c6e943aeaa314cd49dd0752a1e606de4aa78e66c6c6992b550a"
+        },
+        "damaged": {
+          "triangles": 341,
+          "vertices": 685,
+          "materials": 1,
+          "min_meters": [
+            -6.170000076293945,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            4.159999847412109,
+            5.284999847412109,
+            3.475339412689209
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5df62ac69568715d282fb6c3f7d87db3c119eec4198d4640a1f60ddb06c14308"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4700000286102295,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            3.4700000286102295,
+            1.0540000200271606,
+            2.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5915e60e9d9b84c279bb3e1c3e6cff43c2364ab245d7111b8f02725fc8c164da"
+        }
+      }
+    },
+    {
+      "id": "BLD-001557",
+      "name": "Glacial Valley Turf Insulated House",
+      "geometry_signature": "Glacial Valley Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001557 Glacial Valley Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001557_MASTER",
+          "triangles": 1052,
+          "vertices": 2104
+        },
+        "R0": {
+          "object": "BLD-001557_R0",
+          "triangles": 716,
+          "vertices": 1432
+        },
+        "R1": {
+          "object": "BLD-001557_R1",
+          "triangles": 264,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-001557_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001557_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001557_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001557_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 716,
+          "vertices": 1432,
+          "materials": 1,
+          "min_meters": [
+            -3.880000114440918,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.880000114440918,
+            5.986000061035156,
+            3.9549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "489dafe777fe2bb78b7cdb700cbc02a819703cc27a56b2c07c6e8ff7c289ebbf"
+        },
+        "R1": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -3.880000114440918,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.880000114440918,
+            5.986000061035156,
+            3.867300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "106c3b2e13dd7f321b5bd143cff2962a3f7c33e61fdf336b0a600ca722b12ce7"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.880000114440918,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.880000114440918,
+            5.870999813079834,
+            3.867300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bce8bddd0ece9435e763ab3b8a1dd8eb7fd4d6e6c2e1b2b599ddc0df1288a28f"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.880000114440918,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.880000114440918,
+            3.192218542098999,
+            3.710099935531616
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71aea153f4657a958460ccf134ad2fe562f441f58e6a5dd1bc80b8e4abfae67d"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -3.880000114440918,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.880000114440918,
+            5.986000061035156,
+            3.867300033569336
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b98c3dd3d3a72214c1a32bf5f39d2b4e045c30c0507fd2b129afb364e9b744f"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            3.190000057220459,
+            1.063439965248108,
+            2.515000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec6a34a77061fa437db9913afa7644d47d23b57d7351aba5768dba3bbf7034b0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001558",
+      "name": "Subarctic Forest Edge Turf Insulated House",
+      "geometry_signature": "Subarctic Forest Edge Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001558 Subarctic Forest Edge Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001558_MASTER",
+          "triangles": 944,
+          "vertices": 1888
+        },
+        "R0": {
+          "object": "BLD-001558_R0",
+          "triangles": 608,
+          "vertices": 1216
+        },
+        "R1": {
+          "object": "BLD-001558_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001558_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001558_frame",
+          "triangles": 252
+        },
+        "damaged": {
+          "object": "BLD-001558_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001558_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 608,
+          "vertices": 1216,
+          "materials": 1,
+          "min_meters": [
+            -4.335000038146973,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            4.335000038146973,
+            4.706999778747559,
+            3.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b851ef62351bd6dc1398c3ad744a88e8ebb3c5aec9eb80ea8fd4c4256e54cf4e"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -4.335000038146973,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            4.335000038146973,
+            4.706999778747559,
+            3.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18c9ebab8eda098d36d0a7aaf033ca71e41726815846d8dd3126ed953ed1ab6d"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -4.335000038146973,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            4.335000038146973,
+            4.5920000076293945,
+            3.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed37b2df2faae389915d1ba9ca7eec09e64bd3496eb905712d600c2c0d1b8b5f"
+        },
+        "frame": {
+          "triangles": 252,
+          "vertices": 492,
+          "materials": 1,
+          "min_meters": [
+            -4.335000038146973,
+            0.0,
+            -2.380000114440918
+          ],
+          "max_meters": [
+            4.335000038146973,
+            2.9232184886932373,
+            2.380000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6a3f37beb332579c3b253c74feeb1fa8f19bdf6fcfe8a5d3455dd1c51774706"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -4.335000038146973,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            4.335000038146973,
+            4.706999778747559,
+            3.095339298248291
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "202152d8f6ef6ff280c646b2505e22c042e1aa9938b2b63e8b645bc569161f05"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.6449999809265137,
+            0.0,
+            -2.240000009536743
+          ],
+          "max_meters": [
+            3.6449999809265137,
+            1.0728800296783447,
+            2.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "828e9e94b41999dc93951ca66ffd6a2dcf7f7346bb090cec3a624ecc1a505bf0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001559",
+      "name": "Wind Scoured Plateau Turf Insulated House",
+      "geometry_signature": "Wind Scoured Plateau Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001559 Wind Scoured Plateau Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001559_MASTER",
+          "triangles": 1106,
+          "vertices": 2212
+        },
+        "R0": {
+          "object": "BLD-001559_R0",
+          "triangles": 770,
+          "vertices": 1540
+        },
+        "R1": {
+          "object": "BLD-001559_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001559_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001559_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001559_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001559_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 770,
+          "vertices": 1540,
+          "materials": 1,
+          "min_meters": [
+            -3.6500000953674316,
+            0.0,
+            -2.8949999809265137
+          ],
+          "max_meters": [
+            3.6500000953674316,
+            5.4079999923706055,
+            4.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc15d1ebad0e71b707d9dcb88ba52defaf03f532b084e2623e275544f12674fb"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.6500000953674316,
+            0.0,
+            -2.8949999809265137
+          ],
+          "max_meters": [
+            3.6500000953674316,
+            5.4079999923706055,
+            4.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9eb2d2812985efda54ef5a52dd3f2bf0f2aa0890a691667037dca964362a227"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.6500000953674316,
+            0.0,
+            -2.8949999809265137
+          ],
+          "max_meters": [
+            3.6500000953674316,
+            5.293000221252441,
+            4.067299842834473
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b80259e9af0db706a5cffe7efe0638c9961eb7f9c4e4a8d16c21665e912274b"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -3.6500000953674316,
+            0.0,
+            -2.8550000190734863
+          ],
+          "max_meters": [
+            3.6500000953674316,
+            3.0342185497283936,
+            3.910099983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96f3000e133c8fb552621a586554eaa841e7575b65674ce160bd36d93af2bd5b"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -3.6500000953674316,
+            0.0,
+            -2.8949999809265137
+          ],
+          "max_meters": [
+            3.6500000953674316,
+            5.4079999923706055,
+            4.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c25d6ef1107b882acfc2333e8236a1da219eb4d74098a4f0d50b5563bd38b0e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9600000381469727,
+            0.0,
+            -2.7149999141693115
+          ],
+          "max_meters": [
+            2.977914571762085,
+            1.082319974899292,
+            2.7149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff2989b5ac611c503f5d382252ab92ae19ee699d2adec6dae75f6442e6da5cd9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001560",
+      "name": "Arctic Island Turf Insulated House",
+      "geometry_signature": "Arctic Island Turf Insulated House / Stepped turf eaves and thick wall returns",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001560 Arctic Island Turf Insulated House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001560_MASTER",
+          "triangles": 1138,
+          "vertices": 2278
+        },
+        "R0": {
+          "object": "BLD-001560_R0",
+          "triangles": 742,
+          "vertices": 1486
+        },
+        "R1": {
+          "object": "BLD-001560_R1",
+          "triangles": 326,
+          "vertices": 654
+        },
+        "R2": {
+          "object": "BLD-001560_R2",
+          "triangles": 160,
+          "vertices": 322
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001560_frame",
+          "triangles": 456
+        },
+        "damaged": {
+          "object": "BLD-001560_damaged",
+          "triangles": 341
+        },
+        "ruined": {
+          "object": "BLD-001560_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 742,
+          "vertices": 1486,
+          "materials": 1,
+          "min_meters": [
+            -5.97599983215332,
+            0.0,
+            -2.510000228881836
+          ],
+          "max_meters": [
+            3.9660000801086426,
+            5.209000110626221,
+            3.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edf2bee67b4102c44071c22d4892b8e1d99d090164aae3dae320f6e092df8929"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 654,
+          "materials": 1,
+          "min_meters": [
+            -5.97599983215332,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            3.9660000801086426,
+            5.209000110626221,
+            3.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf3bfee3ff64527f848e0b94d60925b7898645be12b7af58b227eb9615d92408"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 322,
+          "materials": 1,
+          "min_meters": [
+            -5.97599983215332,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            3.9660000801086426,
+            5.093999862670898,
+            3.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "786d2989db4333d40e27c4f08a0797fcafb32c9632a5ac77f20720226c99537c"
+        },
+        "frame": {
+          "triangles": 456,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -5.9253644943237305,
+            0.0,
+            -2.4700000286102295
+          ],
+          "max_meters": [
+            3.9660000801086426,
+            3.1452183723449707,
+            2.6363940238952637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "115f4e196623592a0082108677659b22e2d41fd6da75e7504ff3279a7941038c"
+        },
+        "damaged": {
+          "triangles": 341,
+          "vertices": 685,
+          "materials": 1,
+          "min_meters": [
+            -5.97599983215332,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            3.9660000801086426,
+            5.209000110626221,
+            3.1853394508361816
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3035d965647c8d674b52c6841ca80043163b1c473a2258af00ba1a6284bbd36"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.2760000228881836,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.2760000228881836,
+            1.0917600393295288,
+            2.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01bb4949196224ade9aa0c65861387a41ca3402bf5b939c9cca0a7e8a8a4c9a3"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Turf_Insulated_House_156_map.png",
+    "rects_pixels": {
+      "BLD-001551": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001552": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001553": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001554": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001555": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001556": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001557": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001558": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001559": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001560": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001551",
+      "BLD-001560"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

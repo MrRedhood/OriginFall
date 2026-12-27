@@ -1,0 +1,1574 @@
+{
+  "pack": "Seed_Collection_Station_168",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001671",
+      "name": "Forest Berries Seed Collection Station",
+      "geometry_signature": "Forest Berries Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001671 Forest Berries Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001671_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001671_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001671_R1",
+          "triangles": 252,
+          "vertices": 504
+        },
+        "R2": {
+          "object": "BLD-001671_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001671_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001671_damaged",
+          "triangles": 260
+        },
+        "ruined": {
+          "object": "BLD-001671_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -2.7300000190734863,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.875,
+            4.865983486175537,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "634a71ef2f01e3a39293281308b45dcf60a1414fecbf59b394a4ca5d0630c7ca"
+        },
+        "R1": {
+          "triangles": 252,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -2.7300000190734863,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.875,
+            4.859052658081055,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a90f5fcc867aebf7d22eb3ecac4049cdd9870187299ff38d547843230180818"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -2.7300000190734863,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.855000019073486,
+            4.875743865966797,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8b3db71e62c31c85347efc33f8d0257ce037a81365720dc328ddbe9ed7fbd5a"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -2.6493642330169678,
+            0.0,
+            -2.0197455883026123
+          ],
+          "max_meters": [
+            4.875,
+            2.9562184810638428,
+            2.1605000495910645
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b241c35d1a3622a5eab6a153a5e4a1447e683678e991b1c639679ef75a52f50"
+        },
+        "damaged": {
+          "triangles": 260,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -2.7300000190734863,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            4.875,
+            4.7649946212768555,
+            2.780339241027832
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed31a0c8bd4682ca30284468b9bd68809ead62dde3e9a95cad11b7618ffe4c0f"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.549999952316284,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            2.549999952316284,
+            0.9182999730110168,
+            1.9249999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0193e80cec0760e6e097dad6208bd12c5dcc19ed5bb97f4617d75d00fe287bf8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001672",
+      "name": "Grassland Seeds Seed Collection Station",
+      "geometry_signature": "Grassland Seeds Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001672 Grassland Seeds Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001672_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001672_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001672_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001672_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001672_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001672_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001672_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -4.829999923706055,
+            0.0,
+            -1.8250000476837158
+          ],
+          "max_meters": [
+            2.680000066757202,
+            4.994716644287109,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98524a3e4422077b765882b8cece9af5fe9a7e578ec148332a4fa68362a435e3"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -4.829999923706055,
+            0.0,
+            -1.8250000476837158
+          ],
+          "max_meters": [
+            2.6549999713897705,
+            4.994716644287109,
+            2.849100112915039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bec6dbbe7c0e81c38fbb9b92b4223a87c24ab514845d1ca9ff450de6361dd885"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -4.809999942779541,
+            0.0,
+            -1.8250000476837158
+          ],
+          "max_meters": [
+            2.6549999713897705,
+            4.994716644287109,
+            2.849100112915039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48fa367bc5df85ffa3529798cc4fb1a1d285550a45bc69eceaa84ad43400e5b3"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.829999923706055,
+            0.0,
+            -1.7697454690933228
+          ],
+          "max_meters": [
+            2.5989303588867188,
+            3.067218542098999,
+            2.711699962615967
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e071bb132279caeb3c171cc435dc92bb1ec4c888c33bc9e9d2f82a86e0269a6"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -4.829999923706055,
+            0.0,
+            -1.8250000476837158
+          ],
+          "max_meters": [
+            2.6549999713897705,
+            4.994716644287109,
+            2.849100112915039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "273f680ac9cd84dd79265679b957412b9cf99ec7778f9a86687195986f4d10e4"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.505000114440918,
+            0.0,
+            -1.6749999523162842
+          ],
+          "max_meters": [
+            2.505000114440918,
+            0.9277399778366089,
+            1.6749999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e2c6616a32007dd49b5bac23d1cd856db5d7e37d3ea54cba114129c010aba86"
+        }
+      }
+    },
+    {
+      "id": "BLD-001673",
+      "name": "Wetland Reeds Seed Collection Station",
+      "geometry_signature": "Wetland Reeds Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001673 Wetland Reeds Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001673_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001673_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001673_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001673_R2",
+          "triangles": 92,
+          "vertices": 184
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001673_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001673_damaged",
+          "triangles": 284
+        },
+        "ruined": {
+          "object": "BLD-001673_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -3.4100000858306885,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            4.994999885559082,
+            5.037983417510986,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "363699d0a5a4ad7c223981ae1a1e3691a0575be1f3e8e7b00f5d4de8521d1cec"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -3.4100000858306885,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            4.994999885559082,
+            5.031052589416504,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b9f64cba2c79ca38711646556bee6c713523d995a29b9dfb4c39301fa1af28f9"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 184,
+          "materials": 1,
+          "min_meters": [
+            -3.4100000858306885,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            4.974999904632568,
+            5.047743797302246,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a14944fea55aee38e4b3f70129dbebff2f01b3852f04da9d9a47c729f442b3c6"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.4100000858306885,
+            0.0,
+            -2.174745559692383
+          ],
+          "max_meters": [
+            4.994999885559082,
+            3.746999979019165,
+            2.293800115585327
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ab5d6b42c334baa506c07a08539eb41d71b021560438132101ff89d8455d556"
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -3.4100000858306885,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            4.994999885559082,
+            4.936994552612305,
+            2.9353394508361816
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "59f722e97e0643f5a383caa6308e41559ec81bd8ff29a5f1bc51e9f275a3a9d7"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.6700000762939453,
+            0.0,
+            -2.0799999237060547
+          ],
+          "max_meters": [
+            2.6700000762939453,
+            0.9371799826622009,
+            2.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96c257e022542ee8c0c4b02b762aae9aaa69389c5fc1c0eb1346301daa56c9d2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001674",
+      "name": "Desert Succulents Seed Collection Station",
+      "geometry_signature": "Desert Succulents Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001674 Desert Succulents Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001674_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001674_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001674_R1",
+          "triangles": 252,
+          "vertices": 504
+        },
+        "R2": {
+          "object": "BLD-001674_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001674_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001674_damaged",
+          "triangles": 260
+        },
+        "ruined": {
+          "object": "BLD-001674_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -4.420000076293945,
+            0.0,
+            -2.4649999141693115
+          ],
+          "max_meters": [
+            2.2750000953674316,
+            4.538983345031738,
+            3.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6975d54a155aebb91bb4ef591e7451a6e80f47e04c3472bba51c414cae43282"
+        },
+        "R1": {
+          "triangles": 252,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -4.420000076293945,
+            0.0,
+            -2.4649999141693115
+          ],
+          "max_meters": [
+            2.2750000953674316,
+            4.532052516937256,
+            3.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edcbb41e34021bdf12ea6779e982e570b6320036b14bef3b3daf2b32de128210"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -4.400000095367432,
+            0.0,
+            -2.4649999141693115
+          ],
+          "max_meters": [
+            2.2750000953674316,
+            4.548743724822998,
+            3.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "394d59ea3a6c354e79508e0ba7cd5214406016f22f99651bf86e32400bece7d0"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.420000076293945,
+            0.0,
+            -2.3797457218170166
+          ],
+          "max_meters": [
+            2.1889302730560303,
+            2.9092185497283936,
+            2.470099925994873
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48694a3bcebd68a00cd997756ae1cb70af3580479cdc5426964a37436ea39a82"
+        },
+        "damaged": {
+          "triangles": 260,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -4.420000076293945,
+            0.0,
+            -2.4649999141693115
+          ],
+          "max_meters": [
+            2.2750000953674316,
+            4.437994480133057,
+            3.1403393745422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53c45ed2f7c0c7edd5aa4a09dc8c9d34200d8b227c28a831b2fff1aded19499e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.0950000286102295,
+            0.0,
+            -2.2850000858306885
+          ],
+          "max_meters": [
+            2.2805325984954834,
+            0.946619987487793,
+            2.2850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38a954fc5a223ae3e0f0af35ab4303e8bf3cdbc43efa6de81c26e10d9e65c760"
+        }
+      }
+    },
+    {
+      "id": "BLD-001675",
+      "name": "Mountain Herbs Seed Collection Station",
+      "geometry_signature": "Mountain Herbs Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001675 Mountain Herbs Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001675_MASTER",
+          "triangles": 1032,
+          "vertices": 2066
+        },
+        "R0": {
+          "object": "BLD-001675_R0",
+          "triangles": 696,
+          "vertices": 1394
+        },
+        "R1": {
+          "object": "BLD-001675_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001675_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001675_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001675_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001675_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1394,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            4.760000228881836,
+            4.672721862792969,
+            3.055000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd9dd2b656e0f8b8f213c3ed7be4e465a23b1b2d72486685da1b404d91fb4cff"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            4.760000228881836,
+            4.668890476226807,
+            2.969099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7db15737bbed28fc5100fe938256a1b18987606ca7e756adda486912d16cb41f"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            4.739999771118164,
+            4.664694309234619,
+            2.969099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0de2b8e8625bd7f34f5ac1120888052c7523d62f93e8480f7273a8584ef77c6"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.5343642234802246,
+            0.0,
+            -1.8897454738616943
+          ],
+          "max_meters": [
+            4.760000228881836,
+            3.0202183723449707,
+            2.831700086593628
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0320dffa5fed6a3e96cc4e6180fe487f14c2039ed94b4732b99485d812f0462b"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            4.760000228881836,
+            4.664694309234619,
+            2.969099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "696a911c3e1a8b01b8ea6b63b0ab9124cbdf62e104caedeb9d672e1532d53028"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.434999942779541,
+            0.0,
+            -1.7949999570846558
+          ],
+          "max_meters": [
+            2.434999942779541,
+            0.956059992313385,
+            1.7949999570846558
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5fe36f3d897b9d51ff292b478e4457935eac2e40251cf717801f549e4ec3f4c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001676",
+      "name": "Tropical Fruits Seed Collection Station",
+      "geometry_signature": "Tropical Fruits Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001676 Tropical Fruits Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001676_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001676_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001676_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001676_R2",
+          "triangles": 92,
+          "vertices": 184
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001676_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001676_damaged",
+          "triangles": 284
+        },
+        "ruined": {
+          "object": "BLD-001676_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -4.894999980926514,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            4.005000114440918,
+            5.410983562469482,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cbe71e7bdb020d988ba0f1ccb117bd2887ad8f9725cb87f23ddce43ff19295e"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.894999980926514,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            4.005000114440918,
+            5.404052734375,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e637b1c404e209d73ca25400fc89788b27d25945521e7cfecf7cc3511f08dbb"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 184,
+          "materials": 1,
+          "min_meters": [
+            -4.875,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            3.309999942779541,
+            5.420743942260742,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56dd8053538a540abd0239b570360db8364906c3141c595f1d6016e93ade9265"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.894999980926514,
+            0.0,
+            -2.21474552154541
+          ],
+          "max_meters": [
+            4.005000114440918,
+            3.700000047683716,
+            2.328200101852417
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "140514c1cc1de04aa136e0cb0f84634a1ef6fc0cf1075a3e410c850d4374c24e"
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -4.894999980926514,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            4.005000114440918,
+            5.309994697570801,
+            2.975339412689209
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41c8fd9d92371cdb17fa3ce669f957fd0abe15a6419a6c6f3c7daacfcfefb3e0"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.569999933242798,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            2.569999933242798,
+            0.965499997138977,
+            2.119999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb165071a068d775a703e658283195f35731887519dd2577d853e066295ee1ad"
+        }
+      }
+    },
+    {
+      "id": "BLD-001677",
+      "name": "Coastal Halophytes Seed Collection Station",
+      "geometry_signature": "Coastal Halophytes Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001677 Coastal Halophytes Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001677_MASTER",
+          "triangles": 980,
+          "vertices": 1960
+        },
+        "R0": {
+          "object": "BLD-001677_R0",
+          "triangles": 644,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001677_R1",
+          "triangles": 252,
+          "vertices": 504
+        },
+        "R2": {
+          "object": "BLD-001677_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001677_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001677_damaged",
+          "triangles": 260
+        },
+        "ruined": {
+          "object": "BLD-001677_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -4.929999828338623,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            5.291983604431152,
+            2.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e2c194e82eeb02c155c75e23d9ff055d6afff1d6631858a54682d055809322b"
+        },
+        "R1": {
+          "triangles": 252,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -4.929999828338623,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            5.28505277633667,
+            2.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d9f94549f90b59fd125fddb37336fb73d32888709022372d9ba0a6991b84021"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -4.909999847412109,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            5.301743984222412,
+            2.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce6efac6ff17597011f0495862448287540a8c02448634d46cb154925ca8a70b"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.929999828338623,
+            0.0,
+            -2.109745740890503
+          ],
+          "max_meters": [
+            2.698930263519287,
+            3.242218494415283,
+            2.2379000186920166
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c09f9976c04d62c8e11868a9a87c5d3c952f3be189aefd19df063836405824ab"
+        },
+        "damaged": {
+          "triangles": 260,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -4.929999828338623,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            5.1909942626953125,
+            2.8703393936157227
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b14d9844f72ef8855bb1e22532a1f30581f356a556a1c7413ce46fb53f7f21f"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.6050000190734863,
+            0.0,
+            -2.015000104904175
+          ],
+          "max_meters": [
+            2.6050000190734863,
+            0.9749400019645691,
+            2.015000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "653459ecd7751d90bd98148e73f64a3cca705b3ded107f5cd0f3d6418ef5609a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001678",
+      "name": "Savanna Tubers Seed Collection Station",
+      "geometry_signature": "Savanna Tubers Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001678 Savanna Tubers Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001678_MASTER",
+          "triangles": 1056,
+          "vertices": 2114
+        },
+        "R0": {
+          "object": "BLD-001678_R0",
+          "triangles": 720,
+          "vertices": 1442
+        },
+        "R1": {
+          "object": "BLD-001678_R1",
+          "triangles": 256,
+          "vertices": 514
+        },
+        "R2": {
+          "object": "BLD-001678_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001678_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001678_damaged",
+          "triangles": 275
+        },
+        "ruined": {
+          "object": "BLD-001678_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 720,
+          "vertices": 1442,
+          "materials": 1,
+          "min_meters": [
+            -2.8949999809265137,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            5.070000171661377,
+            4.346362590789795,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29d40795ba91f4848955378354683cb35fe78f7f007da4483c91c57e80153d26"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 514,
+          "materials": 1,
+          "min_meters": [
+            -2.8949999809265137,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            5.070000171661377,
+            4.3380560874938965,
+            3.2441000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25d4b1ee2e98a8cb86cc9ed4b0243a46d2f0aa7e71f2062d4d3091f7c87eb77b"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -2.8949999809265137,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            5.050000190734863,
+            4.334925651550293,
+            3.2441000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f50a85f8b13095dea37c2e0ed0b4e7555d817f232dde19ac2d12811ad34101c"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.8443641662597656,
+            0.0,
+            -2.164745569229126
+          ],
+          "max_meters": [
+            5.070000171661377,
+            2.9732184410095215,
+            3.1066999435424805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba365b6f2a9cb6123aa067cdc11b3cea080a9e8bed78805a63253802f4046fb2"
+        },
+        "damaged": {
+          "triangles": 275,
+          "vertices": 551,
+          "materials": 1,
+          "min_meters": [
+            -2.8949999809265137,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            5.070000171661377,
+            4.334925651550293,
+            3.2441000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4586bc2aa6964df6fb849f6221b521e27f01ac140d17feaa908bc5e33c26fa62"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.744999885559082,
+            0.0,
+            -2.069999933242798
+          ],
+          "max_meters": [
+            2.744999885559082,
+            0.9843800067901611,
+            2.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8897ba291ed2eaf2b40648c28c34040444b95c67e8e7e916c97e67251f204d75"
+        }
+      }
+    },
+    {
+      "id": "BLD-001679",
+      "name": "Tundra Berries Seed Collection Station",
+      "geometry_signature": "Tundra Berries Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001679 Tundra Berries Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001679_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001679_R0",
+          "triangles": 668,
+          "vertices": 1336
+        },
+        "R1": {
+          "object": "BLD-001679_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001679_R2",
+          "triangles": 92,
+          "vertices": 184
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001679_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001679_damaged",
+          "triangles": 284
+        },
+        "ruined": {
+          "object": "BLD-001679_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 668,
+          "vertices": 1336,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            4.385000228881836,
+            5.083983421325684,
+            3.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ff1e04579303b31264a19fe9e6bff23c6410d1ef9703adcfb41ad6c13c556bd"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            4.385000228881836,
+            5.077052593231201,
+            3.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb43a7ad8e20f62060355ad8897a0ca206db613f440036055e3daf8f866001d6"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 184,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            4.364999771118164,
+            5.093743801116943,
+            3.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c32340021a5d79c91b1147a92d3cc63668a5134044925f1fb72ce0f63aafa501"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.3097455501556396
+          ],
+          "max_meters": [
+            4.385000228881836,
+            3.6530001163482666,
+            2.409899950027466
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc87142e6652e1ab61b06c9866788f5fbf213fc6270367f04904c02e884d7912"
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            4.385000228881836,
+            4.982994556427002,
+            3.0703394412994385
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a941b5ea123fc6bc56a6ac77af81a6b1b820dd41b3a5400fed258f9e13b622cf"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.059999942779541,
+            0.0,
+            -2.2149999141693115
+          ],
+          "max_meters": [
+            2.2304935455322266,
+            0.9938200116157532,
+            2.2149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ab9b6cf914cc1334628911fe024dfa4d197a6e29516b13fab3785f31bc0c3bf"
+        }
+      }
+    },
+    {
+      "id": "BLD-001680",
+      "name": "Riverbank Medicinals Seed Collection Station",
+      "geometry_signature": "Riverbank Medicinals Seed Collection Station / Seed store with partitioned bins",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001680 Riverbank Medicinals Seed Collection Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001680_MASTER",
+          "triangles": 980,
+          "vertices": 1960
+        },
+        "R0": {
+          "object": "BLD-001680_R0",
+          "triangles": 644,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001680_R1",
+          "triangles": 252,
+          "vertices": 504
+        },
+        "R2": {
+          "object": "BLD-001680_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001680_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001680_damaged",
+          "triangles": 260
+        },
+        "ruined": {
+          "object": "BLD-001680_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -4.701000213623047,
+            0.0,
+            -2.009999990463257
+          ],
+          "max_meters": [
+            2.555999994277954,
+            4.9649834632873535,
+            2.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91e8735c5fd77ec89ef2d3f5c05c3dc68c207f15aa247800f2db986f089d3247"
+        },
+        "R1": {
+          "triangles": 252,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -4.701000213623047,
+            0.0,
+            -2.009999990463257
+          ],
+          "max_meters": [
+            2.555999994277954,
+            4.958052635192871,
+            2.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7561d39fb916e966c66e0f23ec192ecf31c6febcbb8524919b54ac7809c3d6c3"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -4.681000232696533,
+            0.0,
+            -2.009999990463257
+          ],
+          "max_meters": [
+            2.555999994277954,
+            4.974743843078613,
+            2.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "865446a94ddd2017745b763fdff6366775a3ad9ab9a220d7a6066eb7b4d3b312"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.701000213623047,
+            0.0,
+            -1.9247455596923828
+          ],
+          "max_meters": [
+            2.4699301719665527,
+            3.195218563079834,
+            2.0787999629974365
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98a17e1f5b56b3bdececfcf2e742fd063d55074a708c7e5df9683d9834f5d91c"
+        },
+        "damaged": {
+          "triangles": 260,
+          "vertices": 522,
+          "materials": 1,
+          "min_meters": [
+            -4.701000213623047,
+            0.0,
+            -2.009999990463257
+          ],
+          "max_meters": [
+            2.555999994277954,
+            4.863994598388672,
+            2.6853394508361816
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a369d02523fc5f103bc45887f52b7bfa94d731658099e4859e2d65d64b6a840"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.375999927520752,
+            0.0,
+            -1.8300000429153442
+          ],
+          "max_meters": [
+            2.375999927520752,
+            1.0032600164413452,
+            1.8300000429153442
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9f6b3f02b14ed23be1e1a6aebdc71eb999be05b17db693ac39f14f3c6fd618c"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Seed_Collection_Station_168_map.png",
+    "rects_pixels": {
+      "BLD-001671": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001672": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001673": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001674": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001675": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001676": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001677": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001678": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001679": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001680": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001671",
+      "BLD-001680"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

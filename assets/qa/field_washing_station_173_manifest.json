@@ -1,0 +1,1574 @@
+{
+  "pack": "Field_Washing_Station_173",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001721",
+      "name": "Flint Nodules Field Washing Station",
+      "geometry_signature": "Flint Nodules Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001721 Flint Nodules Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001721_MASTER",
+          "triangles": 924,
+          "vertices": 1850
+        },
+        "R0": {
+          "object": "BLD-001721_R0",
+          "triangles": 588,
+          "vertices": 1178
+        },
+        "R1": {
+          "object": "BLD-001721_R1",
+          "triangles": 220,
+          "vertices": 442
+        },
+        "R2": {
+          "object": "BLD-001721_R2",
+          "triangles": 60,
+          "vertices": 122
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001721_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001721_damaged",
+          "triangles": 239
+        },
+        "ruined": {
+          "object": "BLD-001721_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 1178,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            5.224999904632568,
+            4.3149333000183105,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d22404f91c8402b6d73ed8225f0b1a0516dd87f188decfeabc74fe34f554072c"
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            5.224999904632568,
+            4.3149333000183105,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b214979f6ad369d940d21f6488c0f197391255cb3cca3cbc8748e6430399390"
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 122,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            5.204999923706055,
+            4.3062920570373535,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "60fec83f64c1bbc785c92203885126ebeb32dad9839b5d743bb52acefcc1642a"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -2.9993643760681152,
+            0.0,
+            -2.0197455883026123
+          ],
+          "max_meters": [
+            5.224999904632568,
+            2.7962183952331543,
+            2.1605000495910645
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccf806daf734f3c013ce6cf1b7a0601e5a0b104627b01c67cda29bad718eca54"
+        },
+        "damaged": {
+          "triangles": 239,
+          "vertices": 479,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.075000047683716
+          ],
+          "max_meters": [
+            5.224999904632568,
+            4.3062920570373535,
+            2.780339241027832
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9ddde0fbf843583babc190103f9683f4a2854b95902de94b26f30cc829c3143"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9000000953674316,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            2.9000000953674316,
+            0.8828999996185303,
+            1.9249999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24a9ea58100fcb4aeb6ecf05c9d43f7064076edd8b0c4fa78073d897bdd7f1ca"
+        }
+      }
+    },
+    {
+      "id": "BLD-001722",
+      "name": "Chert Pebbles Field Washing Station",
+      "geometry_signature": "Chert Pebbles Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001722 Chert Pebbles Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001722_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001722_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001722_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001722_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001722_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001722_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001722_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -5.179999828338623,
+            0.0,
+            -1.8550000190734863
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            4.686983585357666,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9002fd90bfb50374565b8827df5370cc5548df4a3e0e67a979ece1d69d4e94ae"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -5.179999828338623,
+            0.0,
+            -1.8550000190734863
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            4.680052757263184,
+            2.849100112915039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8e84288eeff9765390d776995bb384a51034a0b914511e823364553057e187fd"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -5.159999847412109,
+            0.0,
+            -1.8550000190734863
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            4.696743965148926,
+            2.849100112915039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3e7dd7da8b5097a01f09d393dcdad4473e874b5b099866cb2d62747c346f63e"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -5.179999828338623,
+            0.0,
+            -1.7697454690933228
+          ],
+          "max_meters": [
+            2.948930263519287,
+            2.9072184562683105,
+            2.711699962615967
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "336bebf2931bf1d725aec19364f361022b9297f057c7e2dac8c467d110df802c"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -5.179999828338623,
+            0.0,
+            -1.8550000190734863
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            4.585994720458984,
+            2.849100112915039
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c307cfa7b21c2b4c02591653e10602b00d81b711b896289b902923d1786e577"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.8550000190734863,
+            0.0,
+            -1.6749999523162842
+          ],
+          "max_meters": [
+            2.8550000190734863,
+            0.8923400044441223,
+            1.6749999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd765b5098aa03f04c1f4a88e538b4f6cdfdd29c0af2914745b9f8248586533c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001723",
+      "name": "Obsidian Fragments Field Washing Station",
+      "geometry_signature": "Obsidian Fragments Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001723 Obsidian Fragments Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001723_MASTER",
+          "triangles": 924,
+          "vertices": 1850
+        },
+        "R0": {
+          "object": "BLD-001723_R0",
+          "triangles": 588,
+          "vertices": 1178
+        },
+        "R1": {
+          "object": "BLD-001723_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001723_R2",
+          "triangles": 72,
+          "vertices": 146
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001723_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001723_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001723_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 1178,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.34499979019165,
+            4.491826057434082,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5622a23e2ff930f1683796667830efece589678e7cccdcb54ec81942a4559763"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.34499979019165,
+            4.491826057434082,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "095048438bb96c89ce9f404fac6352cd4209075f9bc09dddada84d03d564e36a"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 146,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.324999809265137,
+            4.488468170166016,
+            2.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b74c8a29534f5b48a979a28038832493ebc6cc09487283b829d434a494bf40ab"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.174745559692383
+          ],
+          "max_meters": [
+            5.34499979019165,
+            3.5869998931884766,
+            2.293800115585327
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "689c617a83135dac493c98632b7b5eb70b4fe2f3bf174fbe65b40cf902269e38"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            5.34499979019165,
+            4.488468170166016,
+            2.9353394508361816
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "77bbeb7e4820d7fd308577bfc119efe2133b358c8f48463765b26fb41385fee4"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.0199999809265137,
+            0.0,
+            -2.0799999237060547
+          ],
+          "max_meters": [
+            3.0199999809265137,
+            0.9017800092697144,
+            2.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f7189dbe229eb2504fb28abb3e4d24403aebcea51a9a824fe5b5d329a14d993"
+        }
+      }
+    },
+    {
+      "id": "BLD-001724",
+      "name": "River Gravel Field Washing Station",
+      "geometry_signature": "River Gravel Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001724 River Gravel Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001724_MASTER",
+          "triangles": 924,
+          "vertices": 1850
+        },
+        "R0": {
+          "object": "BLD-001724_R0",
+          "triangles": 588,
+          "vertices": 1178
+        },
+        "R1": {
+          "object": "BLD-001724_R1",
+          "triangles": 220,
+          "vertices": 442
+        },
+        "R2": {
+          "object": "BLD-001724_R2",
+          "triangles": 60,
+          "vertices": 122
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001724_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001724_damaged",
+          "triangles": 239
+        },
+        "ruined": {
+          "object": "BLD-001724_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 1178,
+          "materials": 1,
+          "min_meters": [
+            -4.769999980926514,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.619999885559082,
+            3.99287748336792,
+            3.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5e5531512e40417434b0c4dfc5b3d48ba52914aa362a02737e7482ce6e02225"
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -4.769999980926514,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.5950000286102295,
+            3.99287748336792,
+            3.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e593b550e4032e1623e5f1400dff0396c03fea39edb3397459c753270db19285"
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 122,
+          "materials": 1,
+          "min_meters": [
+            -4.75,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.5950000286102295,
+            3.99287748336792,
+            3.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d40a3072bfab3434466e481cf0c3aada6fc4bccc215476c4253ce762cbfcdb9e"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.769999980926514,
+            0.0,
+            -2.3797457218170166
+          ],
+          "max_meters": [
+            2.5389301776885986,
+            2.749218463897705,
+            2.470099925994873
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a38b32e37bfa4c77a596e87e0ed6eac9d27ff2c6578272469513a7abe7f59cd6"
+        },
+        "damaged": {
+          "triangles": 239,
+          "vertices": 479,
+          "materials": 1,
+          "min_meters": [
+            -4.769999980926514,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.5950000286102295,
+            3.99287748336792,
+            3.1403393745422363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68375af9130c0fd43c5b0ce83f3c3d572d3737c5a2b26e5eb43a8416bb79844c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.444999933242798,
+            0.0,
+            -2.2850000858306885
+          ],
+          "max_meters": [
+            2.490532636642456,
+            0.9112200140953064,
+            2.2850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a0e691c07f824e0ec008ae7c411518fdd20beb1678838dc54ffaa8be067c707"
+        }
+      }
+    },
+    {
+      "id": "BLD-001725",
+      "name": "Beach Pebbles Field Washing Station",
+      "geometry_signature": "Beach Pebbles Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001725 Beach Pebbles Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001725_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001725_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001725_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001725_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001725_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001725_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001725_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -2.9649999141693115,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.110000133514404,
+            4.359983444213867,
+            3.055000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "74ef748b814c958d6d5cca8c7375782224edd7f4512e1d007e3e7f0d05365134"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.9649999141693115,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.110000133514404,
+            4.353052616119385,
+            2.969099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b9d3dcc51d88281adb8bdefc3e22a790a04b1129b7fde6fadc2d10adb4f7623"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.9649999141693115,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.090000152587891,
+            4.369743824005127,
+            2.969099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3d1040e1a385f0e7eb19a7b6caee9602722741f6a324d9823ba92ead9024be6"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.884364366531372,
+            0.0,
+            -1.8897454738616943
+          ],
+          "max_meters": [
+            5.110000133514404,
+            2.8602185249328613,
+            2.831700086593628
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "590cec34063835f5f0e358db87a948c0f2bba00502d18688bf0861b7ecd353bd"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -2.9649999141693115,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            5.110000133514404,
+            4.2589945793151855,
+            2.969099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d128d7294fb0039aef4740388177f96d1d09abb367f7beca9677bdf73243d6dc"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.7850000858306885,
+            0.0,
+            -1.7949999570846558
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            0.9206600189208984,
+            1.7949999570846558
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2342aab72b1150086613c487e08c461e1bf10cadc83d0115020d33b3e91e86ac"
+        }
+      }
+    },
+    {
+      "id": "BLD-001726",
+      "name": "Clay Soil Field Washing Station",
+      "geometry_signature": "Clay Soil Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001726 Clay Soil Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001726_MASTER",
+          "triangles": 924,
+          "vertices": 1850
+        },
+        "R0": {
+          "object": "BLD-001726_R0",
+          "triangles": 588,
+          "vertices": 1178
+        },
+        "R1": {
+          "object": "BLD-001726_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001726_R2",
+          "triangles": 72,
+          "vertices": 146
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001726_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001726_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001726_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 1178,
+          "materials": 1,
+          "min_meters": [
+            -5.244999885559082,
+            0.0,
+            -2.2699999809265137
+          ],
+          "max_meters": [
+            4.355000019073486,
+            4.8647541999816895,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68194dc71ab4d2a4acca627318802749690c41d5d8961dd652121fdf69ac8002"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -5.244999885559082,
+            0.0,
+            -2.2699999809265137
+          ],
+          "max_meters": [
+            4.355000019073486,
+            4.8647541999816895,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6d8d5df57dac294325f69d2e1711117fb3b5031103b32a34e2ae62ac318cdbf"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 146,
+          "materials": 1,
+          "min_meters": [
+            -5.224999904632568,
+            0.0,
+            -2.2699999809265137
+          ],
+          "max_meters": [
+            3.6600000858306885,
+            4.8647541999816895,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2c5b745b4cc2ee63d9032eca2596cb3528173478e74ba3b47b6c46f06a27f54"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -5.244999885559082,
+            0.0,
+            -2.21474552154541
+          ],
+          "max_meters": [
+            4.355000019073486,
+            3.5399999618530273,
+            2.328200101852417
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "806c6fd234ffc891bcee7178f2fa55ce3f489f511ab234538c92149e755aac07"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -5.244999885559082,
+            0.0,
+            -2.2699999809265137
+          ],
+          "max_meters": [
+            4.355000019073486,
+            4.8647541999816895,
+            2.975339412689209
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c58b10e3fe236cb53c90c338d217af753323ad14adc9a2a89e742195e6054fd7"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9200000762939453,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            2.9200000762939453,
+            0.9301000237464905,
+            2.119999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8dfaa6bdf1829d7ae2ef9c80703ab8d68d6f46a2b9792c25b33e557fb1afbb47"
+        }
+      }
+    },
+    {
+      "id": "BLD-001727",
+      "name": "Kaolin Clay Field Washing Station",
+      "geometry_signature": "Kaolin Clay Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001727 Kaolin Clay Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001727_MASTER",
+          "triangles": 900,
+          "vertices": 1802
+        },
+        "R0": {
+          "object": "BLD-001727_R0",
+          "triangles": 564,
+          "vertices": 1130
+        },
+        "R1": {
+          "object": "BLD-001727_R1",
+          "triangles": 220,
+          "vertices": 442
+        },
+        "R2": {
+          "object": "BLD-001727_R2",
+          "triangles": 60,
+          "vertices": 122
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001727_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001727_damaged",
+          "triangles": 239
+        },
+        "ruined": {
+          "object": "BLD-001727_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 564,
+          "vertices": 1130,
+          "materials": 1,
+          "min_meters": [
+            -5.28000020980835,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.130000114440918,
+            4.745287895202637,
+            2.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "108945639f56e31581ffd2c85be09e7ee751e550955c0d17b8b4f66cdb4b78b1"
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -5.28000020980835,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            4.743690013885498,
+            2.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "616d4da45655b2378ba1fabe32c87460fa979f9230cde02f5b5fcb2365846b3e"
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 122,
+          "materials": 1,
+          "min_meters": [
+            -5.260000228881836,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            4.743690013885498,
+            2.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf0505e43a91002b8bf7c06ace321445c79518ce9a69e01127f319ef5fc35bd9"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -5.28000020980835,
+            0.0,
+            -2.109745740890503
+          ],
+          "max_meters": [
+            3.0489301681518555,
+            3.0822184085845947,
+            2.2379000186920166
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42b20e9944606081912b4767b699c2f2dc8ba72e83429b526bade328354bc6df"
+        },
+        "damaged": {
+          "triangles": 239,
+          "vertices": 479,
+          "materials": 1,
+          "min_meters": [
+            -5.28000020980835,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            4.743690013885498,
+            2.8703393936157227
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9dc9ebec6e18264f8808feef8a151e4d1b87a48edb9b55fbe0ab348c250b02d2"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9549999237060547,
+            0.0,
+            -2.015000104904175
+          ],
+          "max_meters": [
+            2.9549999237060547,
+            0.9395400285720825,
+            2.015000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da58cf1f526f6ce9997117df1261243bb7442e7dca686b7659611367d278d5b6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001728",
+      "name": "Sand Deposits Field Washing Station",
+      "geometry_signature": "Sand Deposits Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001728 Sand Deposits Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001728_MASTER",
+          "triangles": 1136,
+          "vertices": 2272
+        },
+        "R0": {
+          "object": "BLD-001728_R0",
+          "triangles": 800,
+          "vertices": 1600
+        },
+        "R1": {
+          "object": "BLD-001728_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001728_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001728_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001728_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001728_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 800,
+          "vertices": 1600,
+          "materials": 1,
+          "min_meters": [
+            -3.2750000953674316,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            5.420000076293945,
+            4.032983779907227,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15c3f536b33222e964698e12bbb16822bff5e4a3be7da54e39dc0c0a2f0b16c9"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -3.2750000953674316,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            5.420000076293945,
+            4.026052474975586,
+            3.2441000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "780659467c7ab1f901f26e00386b2b0a9f27bc042a5c57d7f1c66b04e1fdf606"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.2750000953674316,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            5.400000095367432,
+            4.042743682861328,
+            3.2441000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2aa26b6e82cfc921c11457fd139810077eb5a721678330f86526567670510cb6"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.194364309310913,
+            0.0,
+            -2.164745569229126
+          ],
+          "max_meters": [
+            5.420000076293945,
+            2.813218355178833,
+            3.1066999435424805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fe2d37bbf3532e80f16f3a46633861d2f4986c9c4e85a882ee53b01d06c685c"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -3.2750000953674316,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            5.420000076293945,
+            3.9319944381713867,
+            3.2441000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3675a056cd50d68abd25bd7b52d8b6e6dd181a78cfced6bab26d53e7116e0e3c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.0950000286102295,
+            0.0,
+            -2.069999933242798
+          ],
+          "max_meters": [
+            3.0950000286102295,
+            0.9489799737930298,
+            2.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f8d38ebd534bc1bb226fea18ca8fc42f92406ae04619afa3ad27c5efffe395b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001729",
+      "name": "Limestone Rubble Field Washing Station",
+      "geometry_signature": "Limestone Rubble Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001729 Limestone Rubble Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001729_MASTER",
+          "triangles": 924,
+          "vertices": 1850
+        },
+        "R0": {
+          "object": "BLD-001729_R0",
+          "triangles": 588,
+          "vertices": 1178
+        },
+        "R1": {
+          "object": "BLD-001729_R1",
+          "triangles": 244,
+          "vertices": 490
+        },
+        "R2": {
+          "object": "BLD-001729_R2",
+          "triangles": 72,
+          "vertices": 146
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001729_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001729_damaged",
+          "triangles": 263
+        },
+        "ruined": {
+          "object": "BLD-001729_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 588,
+          "vertices": 1178,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            4.735000133514404,
+            4.537001132965088,
+            3.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "86af9e43e2707dd2f3535a821fe275c19ee6b4143b2089d88a0a161be5f85771"
+        },
+        "R1": {
+          "triangles": 244,
+          "vertices": 490,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            4.735000133514404,
+            4.537001132965088,
+            3.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca21c2593c6f10745519985da4401e983fe3cd521665aa3e43b0d983e28fca75"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 146,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            4.715000152587891,
+            4.533576011657715,
+            3.069999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d968abdbcb37824f712e4640d77ddba91478b6c4d320b22d05cd78eb10564fed"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.3097455501556396
+          ],
+          "max_meters": [
+            4.735000133514404,
+            3.493000030517578,
+            2.409899950027466
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7387677fc27a22ea3244641cc55e3c45165f342eeb4a87625942c5aa87c828fc"
+        },
+        "damaged": {
+          "triangles": 263,
+          "vertices": 527,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            4.735000133514404,
+            4.533576011657715,
+            3.0703394412994385
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ec66da057bb52cac1f9c07ec09760d50a7b441a5aa2607f4a61b198d5f89cb3"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.4100000858306885,
+            0.0,
+            -2.2149999141693115
+          ],
+          "max_meters": [
+            2.440493583679199,
+            0.9584199786186218,
+            2.2149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49b8cfaef3ec50bcd08d0ee8bff9cba710ad3783b74cab40d0f4aa44e5e0f4aa"
+        }
+      }
+    },
+    {
+      "id": "BLD-001730",
+      "name": "Volcanic Pumice Field Washing Station",
+      "geometry_signature": "Volcanic Pumice Field Washing Station / Shallow washing courts and shaded store",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001730 Volcanic Pumice Field Washing Station",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001730_MASTER",
+          "triangles": 900,
+          "vertices": 1802
+        },
+        "R0": {
+          "object": "BLD-001730_R0",
+          "triangles": 564,
+          "vertices": 1130
+        },
+        "R1": {
+          "object": "BLD-001730_R1",
+          "triangles": 220,
+          "vertices": 442
+        },
+        "R2": {
+          "object": "BLD-001730_R2",
+          "triangles": 60,
+          "vertices": 122
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001730_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001730_damaged",
+          "triangles": 239
+        },
+        "ruined": {
+          "object": "BLD-001730_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 564,
+          "vertices": 1130,
+          "materials": 1,
+          "min_meters": [
+            -5.051000118255615,
+            0.0,
+            -1.9800000190734863
+          ],
+          "max_meters": [
+            2.9010000228881836,
+            4.418973445892334,
+            2.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ca0326f6e763231e93475a5d574e0960e7ed96484478eacea10a39161e1b091"
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -5.051000118255615,
+            0.0,
+            -1.9800000190734863
+          ],
+          "max_meters": [
+            2.875999927520752,
+            4.411509037017822,
+            2.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7200ba94dd4bfa488804eee6acec4a4f7e7351ead844a9e9a9b312a02f03cab3"
+        },
+        "R2": {
+          "triangles": 60,
+          "vertices": 122,
+          "materials": 1,
+          "min_meters": [
+            -5.031000137329102,
+            0.0,
+            -1.9800000190734863
+          ],
+          "max_meters": [
+            2.875999927520752,
+            4.411509037017822,
+            2.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34cdc32a0e40ba0dc94e87ab189b6994339a10b13e09f1f8f420e7aec0cf63d1"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -5.051000118255615,
+            0.0,
+            -1.9247455596923828
+          ],
+          "max_meters": [
+            2.8199303150177,
+            3.0352184772491455,
+            2.0787999629974365
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d27734e341d864893d57057f5fb47de1cb327621979067e196ceff7dee451be"
+        },
+        "damaged": {
+          "triangles": 239,
+          "vertices": 479,
+          "materials": 1,
+          "min_meters": [
+            -5.051000118255615,
+            0.0,
+            -1.9800000190734863
+          ],
+          "max_meters": [
+            2.875999927520752,
+            4.411509037017822,
+            2.6853394508361816
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bff98f208787e768128d36e87d8e06f29f87d4b8254be445b5d8af4452e6e733"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.7260000705718994,
+            0.0,
+            -1.8300000429153442
+          ],
+          "max_meters": [
+            2.7260000705718994,
+            0.9678599834442139,
+            1.8300000429153442
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0e79a31a20add5ef06810dce5416b4c79d964dfeb7a4d1d99fcdb8242c13b48"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Field_Washing_Station_173_map.png",
+    "rects_pixels": {
+      "BLD-001721": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001722": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001723": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001724": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001725": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001726": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001727": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001728": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001729": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001730": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001721",
+      "BLD-001730"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

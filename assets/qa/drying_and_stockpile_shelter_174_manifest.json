@@ -1,0 +1,1574 @@
+{
+  "pack": "Drying_And_Stockpile_Shelter_174",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001731",
+      "name": "Flint Nodules Drying & Stockpile Shelter",
+      "geometry_signature": "Flint Nodules Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001731 Flint Nodules Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001731_MASTER",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R0": {
+          "object": "BLD-001731_R0",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R1": {
+          "object": "BLD-001731_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001731_R2",
+          "triangles": 210,
+          "vertices": 422
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001731_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001731_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001731_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 542,
+          "vertices": 1086,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            5.570000171661377,
+            4.9598388671875,
+            2.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c320906ae87855f966630af24dffa4702e71aa73367fb066da01d285ce82429"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            5.570000171661377,
+            4.9598388671875,
+            2.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e93f7991a1923a94808b41bea25bff86e356dfbeb13765c1117be4a359a727b"
+        },
+        "R2": {
+          "triangles": 210,
+          "vertices": 422,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            5.570000171661377,
+            4.953442573547363,
+            2.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5240e0e2f94d432e024111ad83d4f8cc1684dba7abeb2c5db5463728c76f355e"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.3949999809265137,
+            0.0,
+            -2.0199999809265137
+          ],
+          "max_meters": [
+            5.570000171661377,
+            3.1449999809265137,
+            2.181999921798706
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b7fa1cd19b438278cc5b692042c4405e5ff2769beb9482bd99f05b1bff066a4"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            5.570000171661377,
+            4.953442573547363,
+            2.8053393363952637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc70376059dbedf5652ba9d67edeece2ce4c08d5372013e30abbe8244c20c83e"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.3350000381469727,
+            0.0,
+            -1.9500000476837158
+          ],
+          "max_meters": [
+            3.3350000381469727,
+            0.906499981880188,
+            1.9500000476837158
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d981c4647954b24122fd8c59b737e2e55900601b05bb1d2f1215d370f03a39a8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001732",
+      "name": "Chert Pebbles Drying & Stockpile Shelter",
+      "geometry_signature": "Chert Pebbles Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001732 Chert Pebbles Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001732_MASTER",
+          "triangles": 530,
+          "vertices": 1062
+        },
+        "R0": {
+          "object": "BLD-001732_R0",
+          "triangles": 530,
+          "vertices": 1062
+        },
+        "R1": {
+          "object": "BLD-001732_R1",
+          "triangles": 310,
+          "vertices": 622
+        },
+        "R2": {
+          "object": "BLD-001732_R2",
+          "triangles": 222,
+          "vertices": 446
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001732_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001732_damaged",
+          "triangles": 317
+        },
+        "ruined": {
+          "object": "BLD-001732_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 530,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -5.840000152587891,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.210710525512695,
+            2.9600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ff645113ce034e61dfff3c65137b3a2cf72e4127c30dd6d478cc61ea4bec739"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -5.840000152587891,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.210710525512695,
+            2.8740999698638916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cedb5b1ac7ae49358d696db6bcfac2db898871a73bc306f3d7516a3416f6caef"
+        },
+        "R2": {
+          "triangles": 222,
+          "vertices": 446,
+          "materials": 1,
+          "min_meters": [
+            -5.840000152587891,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.206876277923584,
+            2.8740999698638916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c95a617955ad437ea228c296b3bde2c34af22b853f238ace1518a227419221f9"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -5.840000152587891,
+            0.0,
+            -1.7699999809265137
+          ],
+          "max_meters": [
+            3.6649999618530273,
+            3.25600004196167,
+            2.7367000579833984
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c22e884312d20622eec7bb6912c642827aea27b5261fe34b05a3bc177fa259b3"
+        },
+        "damaged": {
+          "triangles": 317,
+          "vertices": 635,
+          "materials": 1,
+          "min_meters": [
+            -5.840000152587891,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            3.8499999046325684,
+            5.206876277923584,
+            2.8740999698638916
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54068095e88fc74af9a0d1c9ac8983f9bb584f2d8eb13990b95ea1f6564882da"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -1.7000000476837158
+          ],
+          "max_meters": [
+            3.6050000190734863,
+            0.91593998670578,
+            1.7000000476837158
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54a0d30a93c527be7ba5225dae182a3046c229995c47f29dc8e651e467d2b728"
+        }
+      }
+    },
+    {
+      "id": "BLD-001733",
+      "name": "Obsidian Fragments Drying & Stockpile Shelter",
+      "geometry_signature": "Obsidian Fragments Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001733 Obsidian Fragments Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001733_MASTER",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R0": {
+          "object": "BLD-001733_R0",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R1": {
+          "object": "BLD-001733_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001733_R2",
+          "triangles": 198,
+          "vertices": 398
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001733_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001733_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001733_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 422,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -4.510000228881836,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            6.005000114440918,
+            5.130804061889648,
+            2.9600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78d28793fa7b67899404cc0d3600f280708e5014b0264f1e1b6f4b2b6ef51d9d"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -4.510000228881836,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            6.005000114440918,
+            5.130804061889648,
+            2.9600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a30d9f7722f350afaee10d35e67531ef9bfd2e6c93c445b32c960de2f21d65b"
+        },
+        "R2": {
+          "triangles": 198,
+          "vertices": 398,
+          "materials": 1,
+          "min_meters": [
+            -4.510000228881836,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            6.005000114440918,
+            5.12834358215332,
+            2.9600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64445da284aa799af4ddc2647282f0e021d9cf83514193410aaef9736a7f25d8"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -4.510000228881836,
+            0.0,
+            -2.174999952316284
+          ],
+          "max_meters": [
+            6.005000114440918,
+            4.0269999504089355,
+            2.3152999877929688
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dab884673ad1f8e1463ef83dbfb1b3c53fe582ef5a24a1b22e189a8838753f2c"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -4.510000228881836,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            6.005000114440918,
+            5.12834358215332,
+            2.960339307785034
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "537bb6df91b31a97b474f6dfb2cf9a7bc2b794568c099bdb1be9eaf552416df4"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.7699999809265137,
+            0.0,
+            -2.1050000190734863
+          ],
+          "max_meters": [
+            3.7699999809265137,
+            0.9253799915313721,
+            2.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9928679391661c775fdbc9aac80ff420eeea41022ef695fef2f59f5b7c7731b0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001734",
+      "name": "River Gravel Drying & Stockpile Shelter",
+      "geometry_signature": "River Gravel Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001734 River Gravel Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001734_MASTER",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R0": {
+          "object": "BLD-001734_R0",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R1": {
+          "object": "BLD-001734_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001734_R2",
+          "triangles": 210,
+          "vertices": 422
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001734_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001734_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001734_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 542,
+          "vertices": 1086,
+          "materials": 1,
+          "min_meters": [
+            -5.429999828338623,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.440000057220459,
+            4.627808570861816,
+            3.1649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c89a38f9d8401385a37588e0a2041136bf81eebf6983e07909cddb348b10cb8"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -5.429999828338623,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.440000057220459,
+            4.627808570861816,
+            3.1649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac72ff9a91aeec590102cd5dacfd2216c78050bc44b14fdcfe54cf1eba6e45cf"
+        },
+        "R2": {
+          "triangles": 210,
+          "vertices": 422,
+          "materials": 1,
+          "min_meters": [
+            -5.429999828338623,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.440000057220459,
+            4.627808570861816,
+            3.1649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b6962f59de1263f5b2e8e87b2188138940e15c0f137c1ddc55e9dfb9a4c6dee"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -5.429999828338623,
+            0.0,
+            -2.380000114440918
+          ],
+          "max_meters": [
+            3.255000114440918,
+            3.0980000495910645,
+            2.4916000366210938
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2267c7affd72fe1279674c98088e69f58c9cbec5547eb0a38182153a6761c056"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -5.429999828338623,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.440000057220459,
+            4.627808570861816,
+            3.165339231491089
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76ab6211f713eef3807f58b0cf621f41dc738ad7733b6f93d67a7e81bb001191"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.194999933242798,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            3.194999933242798,
+            0.9348199963569641,
+            2.309999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5893d636735fcb8f543790b95cd6297a9f92004b9cfdf2479bd7a08cd82c8b01"
+        }
+      }
+    },
+    {
+      "id": "BLD-001735",
+      "name": "Beach Pebbles Drying & Stockpile Shelter",
+      "geometry_signature": "Beach Pebbles Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001735 Beach Pebbles Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001735_MASTER",
+          "triangles": 530,
+          "vertices": 1062
+        },
+        "R0": {
+          "object": "BLD-001735_R0",
+          "triangles": 530,
+          "vertices": 1062
+        },
+        "R1": {
+          "object": "BLD-001735_R1",
+          "triangles": 310,
+          "vertices": 622
+        },
+        "R2": {
+          "object": "BLD-001735_R2",
+          "triangles": 222,
+          "vertices": 446
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001735_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001735_damaged",
+          "triangles": 317
+        },
+        "ruined": {
+          "object": "BLD-001735_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 530,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            5.769999980926514,
+            4.878985404968262,
+            3.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6fbf44e69c002157ecee5ad0922bbcb21dfc4ebe32a0ab8d04ff1676aad8021"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            5.769999980926514,
+            4.877135276794434,
+            2.9941000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5758e11e9f7d2ee78e8c21a48843e28899449c573823ef67ce8e3de8ecdb7dd8"
+        },
+        "R2": {
+          "triangles": 222,
+          "vertices": 446,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            5.769999980926514,
+            4.877135276794434,
+            2.9941000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f28ffc302ee7e214900a08e99e77a9d9acf885268723486e76c117701781e74"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.5950000286102295,
+            0.0,
+            -1.8899999856948853
+          ],
+          "max_meters": [
+            5.769999980926514,
+            3.2090001106262207,
+            2.8566999435424805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6d60334a53f1165ef709ac558c314bcd2d30bc44a5f0cc20881594dfb3cc6b1"
+        },
+        "damaged": {
+          "triangles": 317,
+          "vertices": 635,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.065000057220459
+          ],
+          "max_meters": [
+            5.769999980926514,
+            4.877135276794434,
+            2.9941000938415527
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d32734a1c434de93ea4ac2d11d5645fe9936fe646f5cde867d8b8a5f6e837072"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.5350000858306885,
+            0.0,
+            -1.8200000524520874
+          ],
+          "max_meters": [
+            3.5350000858306885,
+            0.9442600011825562,
+            1.8200000524520874
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28f19fdda42383df37a12766b2b24a867a8be444143805ae4026e5360d546b33"
+        }
+      }
+    },
+    {
+      "id": "BLD-001736",
+      "name": "Clay Soil Drying & Stockpile Shelter",
+      "geometry_signature": "Clay Soil Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001736 Clay Soil Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001736_MASTER",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R0": {
+          "object": "BLD-001736_R0",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R1": {
+          "object": "BLD-001736_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001736_R2",
+          "triangles": 198,
+          "vertices": 398
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001736_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001736_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001736_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 422,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -5.90500020980835,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.105000019073486,
+            5.503849029541016,
+            3.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7992cbf18541baa348763e186849c1475ef272ee76aa4d4f1a2de8a200649215"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -5.90500020980835,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.105000019073486,
+            5.502810001373291,
+            3.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecf9874c0e50a4b6814e37346f46e249b5d56c94fd30712d1bed65001ab274ca"
+        },
+        "R2": {
+          "triangles": 198,
+          "vertices": 398,
+          "materials": 1,
+          "min_meters": [
+            -5.90500020980835,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            4.409999847412109,
+            5.500256538391113,
+            3.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4bd5184a2096aea004018a038163322149cd481ebed63c6bf44d79d70c1474ed"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -5.90500020980835,
+            0.0,
+            -2.2149999141693115
+          ],
+          "max_meters": [
+            5.105000019073486,
+            3.9800000190734863,
+            2.3496999740600586
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6db7a36e3588402c241775080f8f44aa67dd93c372057a945138c47c6aaf4585"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -5.90500020980835,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.105000019073486,
+            5.500256538391113,
+            3.0003392696380615
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9ef39e2bbbeaa25d71b58be805c7adad9fc803a1ab86d26493b7f30b203eb3e7"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.6700000762939453,
+            0.0,
+            -2.1449999809265137
+          ],
+          "max_meters": [
+            3.6700000762939453,
+            0.9537000060081482,
+            2.1449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dac3eaed0f6d115528fd706ca9c42bed2ef81f02f604d19d17e6215911219bd9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001737",
+      "name": "Kaolin Clay Drying & Stockpile Shelter",
+      "geometry_signature": "Kaolin Clay Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001737 Kaolin Clay Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001737_MASTER",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R0": {
+          "object": "BLD-001737_R0",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R1": {
+          "object": "BLD-001737_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001737_R2",
+          "triangles": 210,
+          "vertices": 422
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001737_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001737_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001737_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 542,
+          "vertices": 1086,
+          "materials": 1,
+          "min_meters": [
+            -5.625,
+            0.0,
+            -2.2850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.381208896636963,
+            2.8949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80b15799e6fde6c2b51040367f26759bea7cdb4ee25342835251f4381a156687"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -5.625,
+            0.0,
+            -2.2850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.380328178405762,
+            2.8949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3069c35de3001174eebb85997d436c0421e2ede71c2830c055009d7a25453184"
+        },
+        "R2": {
+          "triangles": 210,
+          "vertices": 422,
+          "materials": 1,
+          "min_meters": [
+            -5.625,
+            0.0,
+            -2.2850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.3775105476379395,
+            2.8949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b01fb27d1560b00302135ee2d45a3705f38c66e6c69e959ba2f20b70f112f65a"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -5.625,
+            0.0,
+            -2.109999895095825
+          ],
+          "max_meters": [
+            3.450000047683716,
+            3.430999994277954,
+            2.259399890899658
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d56af2adf2d26623d827e775af893236f65941567479b7e9bb0eff79617f9a5"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -5.625,
+            0.0,
+            -2.2850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.3775105476379395,
+            2.895339250564575
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd953548eb435d047b2cbb243b4c55718b713b3991977ad1d08df82d6ef7ab6b"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.390000104904175,
+            0.0,
+            -2.0399999618530273
+          ],
+          "max_meters": [
+            3.390000104904175,
+            0.9631400108337402,
+            2.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "510999ce87b7aec8886385660ad8f23958ce5a4e8c260792127a96b371e11370"
+        }
+      }
+    },
+    {
+      "id": "BLD-001738",
+      "name": "Sand Deposits Drying & Stockpile Shelter",
+      "geometry_signature": "Sand Deposits Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001738 Sand Deposits Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001738_MASTER",
+          "triangles": 530,
+          "vertices": 1062
+        },
+        "R0": {
+          "object": "BLD-001738_R0",
+          "triangles": 530,
+          "vertices": 1062
+        },
+        "R1": {
+          "object": "BLD-001738_R1",
+          "triangles": 310,
+          "vertices": 622
+        },
+        "R2": {
+          "object": "BLD-001738_R2",
+          "triangles": 222,
+          "vertices": 446
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001738_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001738_damaged",
+          "triangles": 317
+        },
+        "ruined": {
+          "object": "BLD-001738_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 530,
+          "vertices": 1062,
+          "materials": 1,
+          "min_meters": [
+            -4.090000152587891,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            6.079999923706055,
+            4.553005695343018,
+            3.3550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f2e5aabfea11a9cc4f6925c12ef3162415fefaa9d9f7048e945c694ca897d0a"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -4.090000152587891,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            6.079999923706055,
+            4.553005695343018,
+            3.2690999507904053
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de43378fea1d885516ff062e6fd2f23cfaa52849f61fe042294080bbf7d3040e"
+        },
+        "R2": {
+          "triangles": 222,
+          "vertices": 446,
+          "materials": 1,
+          "min_meters": [
+            -4.090000152587891,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            6.079999923706055,
+            4.553005695343018,
+            3.2690999507904053
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4bd593b4208275db764e80ad9819e4dbf2a8fe9adcd71326f3437000aff672b4"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.9049999713897705,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            6.079999923706055,
+            3.1619999408721924,
+            3.131700038909912
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d90f3e0537702159c886beb6c146d0e24663baaa7cceddcbc408e17b456c697c"
+        },
+        "damaged": {
+          "triangles": 317,
+          "vertices": 635,
+          "materials": 1,
+          "min_meters": [
+            -4.090000152587891,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            6.079999923706055,
+            4.553005695343018,
+            3.2690999507904053
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3eadc478f8ec089e893d3ff9e1a0683eee046c3e024859204463842c4105225"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.8450000286102295,
+            0.0,
+            -2.0950000286102295
+          ],
+          "max_meters": [
+            3.8450000286102295,
+            0.9725800156593323,
+            2.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dca84cfa454544fd08edbf2f33478de75e6f88f01ec24c6caedc5ac4e904ba24"
+        }
+      }
+    },
+    {
+      "id": "BLD-001739",
+      "name": "Limestone Rubble Drying & Stockpile Shelter",
+      "geometry_signature": "Limestone Rubble Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001739 Limestone Rubble Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001739_MASTER",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R0": {
+          "object": "BLD-001739_R0",
+          "triangles": 422,
+          "vertices": 846
+        },
+        "R1": {
+          "object": "BLD-001739_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001739_R2",
+          "triangles": 198,
+          "vertices": 398
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001739_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001739_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001739_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 422,
+          "vertices": 846,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.484999895095825
+          ],
+          "max_meters": [
+            5.394999980926514,
+            5.174152374267578,
+            3.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "836cee7c3f6e4872b374ee971634a52518e3f807957f08db173debd6b10eda82"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.484999895095825
+          ],
+          "max_meters": [
+            5.394999980926514,
+            5.172289848327637,
+            3.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7b7a15b39dea5b8682c6691dc0553abda634f110ae64a308643fb35c307d5dd"
+        },
+        "R2": {
+          "triangles": 198,
+          "vertices": 398,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.484999895095825
+          ],
+          "max_meters": [
+            5.394999980926514,
+            5.163000106811523,
+            3.0950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "087ba514e31959e8306ec09267f3b55ffe506aea415993d30ba79425cebe4d50"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.309999942779541
+          ],
+          "max_meters": [
+            5.394999980926514,
+            3.933000087738037,
+            2.4314000606536865
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf5ea78eec00139df4e39d812fbad48b5c9911a44bd1d2dae54a89618307705b"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -3.9000000953674316,
+            0.0,
+            -2.484999895095825
+          ],
+          "max_meters": [
+            5.394999980926514,
+            5.163000106811523,
+            3.095339298248291
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "545679fcfb34486f4bff09969319578bdd966eee306300a6610a170eea3e6056"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.1600000858306885,
+            0.0,
+            -2.240000009536743
+          ],
+          "max_meters": [
+            3.1600000858306885,
+            0.9820200204849243,
+            2.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "220cd64409860788d361cb61588627e78756db4a8dfe931f970dd4b41b3ad1d5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001740",
+      "name": "Volcanic Pumice Drying & Stockpile Shelter",
+      "geometry_signature": "Volcanic Pumice Drying & Stockpile Shelter / Drying rails alongside a stockpile canopy",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001740 Volcanic Pumice Drying & Stockpile Shelter",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001740_MASTER",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R0": {
+          "object": "BLD-001740_R0",
+          "triangles": 542,
+          "vertices": 1086
+        },
+        "R1": {
+          "object": "BLD-001740_R1",
+          "triangles": 298,
+          "vertices": 598
+        },
+        "R2": {
+          "object": "BLD-001740_R2",
+          "triangles": 210,
+          "vertices": 422
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001740_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001740_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001740_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 542,
+          "vertices": 1086,
+          "materials": 1,
+          "min_meters": [
+            -5.710999965667725,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.7209999561309814,
+            5.057955741882324,
+            2.7100000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31208953aab06480015e5241145109ec1744da60ec98645c14f4a021ed7919b9"
+        },
+        "R1": {
+          "triangles": 298,
+          "vertices": 598,
+          "materials": 1,
+          "min_meters": [
+            -5.710999965667725,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.7209999561309814,
+            5.054237365722656,
+            2.7100000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef6c104878abf5fe7f4160b4bae7f5a99f42471cb1e062a9aef8a62b23f50562"
+        },
+        "R2": {
+          "triangles": 210,
+          "vertices": 422,
+          "materials": 1,
+          "min_meters": [
+            -5.710999965667725,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.7209999561309814,
+            5.049424648284912,
+            2.7100000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "154892c471f50985f4f5af9fbdc9428d254c19e0fccf6617d7f5450257d732d6"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -5.710999965667725,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            3.5360000133514404,
+            3.384000062942505,
+            2.1003000736236572
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d97b87d6f1451bba6fecfc560dc92974fbede60a9ad5c848a9dd6991e8673c80"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 611,
+          "materials": 1,
+          "min_meters": [
+            -5.710999965667725,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            3.7209999561309814,
+            5.049424648284912,
+            2.710339307785034
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad49851f73eeb07bea9bbdd2e7fc2f725dd1234ecf3d28f5159c5995bc6c7959"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -3.4760000705718994,
+            0.0,
+            -1.8550000190734863
+          ],
+          "max_meters": [
+            3.4760000705718994,
+            0.9914600253105164,
+            1.8550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bef667e505f7f455502dd60651c5b51f5a86d780f955b815606bb7a25544f969"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Drying_And_Stockpile_Shelter_174_map.png",
+    "rects_pixels": {
+      "BLD-001731": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001732": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001733": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001734": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001735": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001736": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001737": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001738": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001739": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001740": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001731",
+      "BLD-001740"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

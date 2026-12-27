@@ -1,0 +1,1574 @@
+{
+  "pack": "Intertidal_Storage_Shed_183",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001821",
+      "name": "Edible Seaweed Intertidal Storage Shed",
+      "geometry_signature": "Edible Seaweed Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001821 Edible Seaweed Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001821_MASTER",
+          "triangles": 1458,
+          "vertices": 2908
+        },
+        "R0": {
+          "object": "BLD-001821_R0",
+          "triangles": 1122,
+          "vertices": 2236
+        },
+        "R1": {
+          "object": "BLD-001821_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001821_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001821_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001821_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001821_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1122,
+          "vertices": 2236,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.5850000381469727
+          ],
+          "max_meters": [
+            3.934999942779541,
+            6.4059834480285645,
+            5.329999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfd6898fd474b473a296e8d4d980d11b4b0379de2798976d1fe7d5ec7a2b5123"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.5850000381469727
+          ],
+          "max_meters": [
+            3.934999942779541,
+            6.399052619934082,
+            5.329999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a66c9513953f49d31ff5955aa9c66240928b6305a791830422baed430d2b89a"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.5850000381469727
+          ],
+          "max_meters": [
+            3.934999942779541,
+            6.415743827819824,
+            5.329999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c808b348477632373236acbc1bbc7eefdef09dd963b5b8d11146fe88978468b9"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.5850000381469727
+          ],
+          "max_meters": [
+            3.934999942779541,
+            4.266218662261963,
+            3.6449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5dba1fe7dcfd38d5901b44bc87caaaa4612d1ca3554e2f72ddca6b2093da6870"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.5850000381469727
+          ],
+          "max_meters": [
+            3.934999942779541,
+            6.304994583129883,
+            5.329999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d29e0d983aab3b2b4728c85f0086bd1d512fca5ebc84c50f455f4f7e2e0affe0"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.0355000495910645,
+            0.0,
+            -1.9585000276565552
+          ],
+          "max_meters": [
+            3.1551263332366943,
+            1.51419997215271,
+            1.9585000276565552
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "932cc2ceefd34459909481b44842a3002283239062c328f0537b395c41ef2472"
+        }
+      }
+    },
+    {
+      "id": "BLD-001822",
+      "name": "Kelp Intertidal Storage Shed",
+      "geometry_signature": "Kelp Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001822 Kelp Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001822_MASTER",
+          "triangles": 1168,
+          "vertices": 2330
+        },
+        "R0": {
+          "object": "BLD-001822_R0",
+          "triangles": 832,
+          "vertices": 1658
+        },
+        "R1": {
+          "object": "BLD-001822_R1",
+          "triangles": 304,
+          "vertices": 610
+        },
+        "R2": {
+          "object": "BLD-001822_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001822_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001822_damaged",
+          "triangles": 323
+        },
+        "ruined": {
+          "object": "BLD-001822_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 832,
+          "vertices": 1658,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            3.890000104904175,
+            6.540407180786133,
+            5.079999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88bdfbaa36609b6f9565c82b23618d0d8d731a3365a43edc9da68a4c8f9bd912"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            3.890000104904175,
+            6.540407180786133,
+            5.079999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "327950a776b04c056d68739acded8cdaae3877fcae058479435fbef6141c45e8"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            3.890000104904175,
+            6.5385236740112305,
+            5.079999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95d01a45ce1b7e0657ab4e9435498b17d4b1a8e2b17ef796b3cd3cea3975918b"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            3.890000104904175,
+            4.377218246459961,
+            3.3949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "993fb415c4365a2364ecdf9c68e8109d73fc97b8013ea0ab946ece41e2d1d7de"
+        },
+        "damaged": {
+          "triangles": 323,
+          "vertices": 647,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            3.890000104904175,
+            6.5385236740112305,
+            5.079999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "766b0b2b754e60ce34d7dd18cf467e6aa036831881d74ec915fcfa3dcf736fb6"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.9986000061035156,
+            0.0,
+            -1.7634999752044678
+          ],
+          "max_meters": [
+            3.0244157314300537,
+            1.5236400365829468,
+            1.7634999752044678
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "663804eb908171db35208a236ac45ff9ad1f84a1a6883ae7618aca51a87b232b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001823",
+      "name": "Mussels Intertidal Storage Shed",
+      "geometry_signature": "Mussels Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001823 Mussels Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001823_MASTER",
+          "triangles": 1458,
+          "vertices": 2908
+        },
+        "R0": {
+          "object": "BLD-001823_R0",
+          "triangles": 1122,
+          "vertices": 2236
+        },
+        "R1": {
+          "object": "BLD-001823_R1",
+          "triangles": 426,
+          "vertices": 852
+        },
+        "R2": {
+          "object": "BLD-001823_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001823_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001823_damaged",
+          "triangles": 418
+        },
+        "ruined": {
+          "object": "BLD-001823_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1122,
+          "vertices": 2236,
+          "materials": 1,
+          "min_meters": [
+            -4.385000228881836,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            4.054999828338623,
+            6.577983379364014,
+            5.485000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8950bee53dbd78309d96273a8564b07a5fe8f1ac62dd448095b62ba1c8d340d"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -4.385000228881836,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            4.054999828338623,
+            6.571052551269531,
+            5.485000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d76b44864a09da9c1bbbc80c6e4bf18432b42eb59bae8a515c50c5eecb6e5012"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -4.385000228881836,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            4.054999828338623,
+            6.587743759155273,
+            5.485000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69c59fd9b2cbc4dc31bb3e2f0b55d04cc41c70133aaa70b7a0b745c9380a546c"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -4.385000228881836,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            4.054999828338623,
+            5.057000160217285,
+            3.799999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a4472237799dbb83d0447529f038db7c0627bd45f109e7ce59e1b52bba85abd7"
+        },
+        "damaged": {
+          "triangles": 418,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.385000228881836,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            4.054999828338623,
+            6.476994514465332,
+            5.485000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "074fb1b61d32432fd8d620e96c761977725bc26b29e902a7031dd1555f1e0af7"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.1338999271392822,
+            0.0,
+            -2.079400062561035
+          ],
+          "max_meters": [
+            3.291426658630371,
+            1.533079981803894,
+            2.079400062561035
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d527e13790210b206de52448688d74952107eec2f9c79eb291e638437ffbf717"
+        }
+      }
+    },
+    {
+      "id": "BLD-001824",
+      "name": "Oysters Intertidal Storage Shed",
+      "geometry_signature": "Oysters Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001824 Oysters Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001824_MASTER",
+          "triangles": 1404,
+          "vertices": 2800
+        },
+        "R0": {
+          "object": "BLD-001824_R0",
+          "triangles": 1068,
+          "vertices": 2128
+        },
+        "R1": {
+          "object": "BLD-001824_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001824_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001824_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001824_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001824_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1068,
+          "vertices": 2128,
+          "materials": 1,
+          "min_meters": [
+            -3.4800000190734863,
+            0.0,
+            -2.944999933242798
+          ],
+          "max_meters": [
+            3.4800000190734863,
+            6.078983306884766,
+            5.690000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "630c6ddad740bfcb2e36dc27e391d56ab93f184a584536403567ca7c829fefbf"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.4800000190734863,
+            0.0,
+            -2.944999933242798
+          ],
+          "max_meters": [
+            3.4800000190734863,
+            6.072052478790283,
+            5.690000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "595c3efc0a4f08ef7fa24a15a7ef134d1039afcf2ca32397dbe6fcaf37cacce3"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.4800000190734863,
+            0.0,
+            -2.944999933242798
+          ],
+          "max_meters": [
+            3.4800000190734863,
+            6.088743686676025,
+            5.690000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdbfb5387b81d7dfef9fc2fd8698e3f0d6c1f6f3585ec9c6a5610cb05205440f"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.4800000190734863,
+            0.0,
+            -2.944999933242798
+          ],
+          "max_meters": [
+            3.4800000190734863,
+            4.2192182540893555,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1fcb0441218b4b63e0f9cd2887d6ecb3d2cb6e7aab86b52f6c865ad69dd9f654"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -3.4800000190734863,
+            0.0,
+            -2.944999933242798
+          ],
+          "max_meters": [
+            3.4800000190734863,
+            5.977994441986084,
+            5.690000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ba8c757942230ee531fa5a71fdceed24cbad6c2141a08458157dbd24b72b18b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.662400007247925,
+            0.0,
+            -2.239300012588501
+          ],
+          "max_meters": [
+            3.0314693450927734,
+            1.5425200462341309,
+            2.239300012588501
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0146477f7aa97d4121486bc89f7943297798ba550c358b8152566ab4b6bc3e7e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001825",
+      "name": "Clams Intertidal Storage Shed",
+      "geometry_signature": "Clams Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001825 Clams Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001825_MASTER",
+          "triangles": 1168,
+          "vertices": 2330
+        },
+        "R0": {
+          "object": "BLD-001825_R0",
+          "triangles": 832,
+          "vertices": 1658
+        },
+        "R1": {
+          "object": "BLD-001825_R1",
+          "triangles": 304,
+          "vertices": 610
+        },
+        "R2": {
+          "object": "BLD-001825_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001825_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001825_damaged",
+          "triangles": 323
+        },
+        "ruined": {
+          "object": "BLD-001825_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 832,
+          "vertices": 1658,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            3.819999933242798,
+            6.212782382965088,
+            5.199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e4ada5c230b8f79e35ea12b84aa4ba3ed05acf1a9e8540244d41a00617111d5"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            3.819999933242798,
+            6.209797382354736,
+            5.199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffaa4eeee790c73b0073b32cf378f0ffa22e890d4ec0db2ab3f35df46483f1f0"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            3.819999933242798,
+            6.207644462585449,
+            5.199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f77d5ad825c0a6a6e8221f22dbba13e7e9511c0211af33ed3c6ee804e479f20"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            3.819999933242798,
+            4.330218315124512,
+            3.515000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28e258b31ffa84013c0bb0f74195adfd8517c8e57b00fa0490be180b4576f283"
+        },
+        "damaged": {
+          "triangles": 323,
+          "vertices": 647,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            3.819999933242798,
+            6.207644462585449,
+            5.199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fa899cd3474dff40164f1fbd188ae8687e2f56397872b5d631f93ca8d293dfd"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.941200017929077,
+            0.0,
+            -1.857100009918213
+          ],
+          "max_meters": [
+            3.0321967601776123,
+            1.5519599914550781,
+            1.857100009918213
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eca26a8195946b84415359d9f4975b9664dd64afd4d0d7dc8b4a359a19583c2e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001826",
+      "name": "Crabs Intertidal Storage Shed",
+      "geometry_signature": "Crabs Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001826 Crabs Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001826_MASTER",
+          "triangles": 1272,
+          "vertices": 2536
+        },
+        "R0": {
+          "object": "BLD-001826_R0",
+          "triangles": 936,
+          "vertices": 1864
+        },
+        "R1": {
+          "object": "BLD-001826_R1",
+          "triangles": 360,
+          "vertices": 720
+        },
+        "R2": {
+          "object": "BLD-001826_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001826_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001826_damaged",
+          "triangles": 368
+        },
+        "ruined": {
+          "object": "BLD-001826_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 936,
+          "vertices": 1864,
+          "materials": 1,
+          "min_meters": [
+            -3.9549999237060547,
+            0.0,
+            -2.7799999713897705
+          ],
+          "max_meters": [
+            4.980000019073486,
+            6.95098352432251,
+            5.525000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a223e58faa7418cf8f0dc477dc71b12a09c538478752ab68f2af0d811cc7ef17"
+        },
+        "R1": {
+          "triangles": 360,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -3.9549999237060547,
+            0.0,
+            -2.7799999713897705
+          ],
+          "max_meters": [
+            4.980000019073486,
+            6.944052696228027,
+            5.525000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7cdfd4d8621a4cf9c9e780ee1df36ffd897860c5820f7dc47b00a9895f1157c1"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -3.9549999237060547,
+            0.0,
+            -2.7799999713897705
+          ],
+          "max_meters": [
+            4.284999847412109,
+            6.9607439041137695,
+            5.525000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c74e786a0b29088fd3b6d95a050184d490ead0636891c17d61e17d87bbf8221"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.9549999237060547,
+            0.0,
+            -2.7799999713897705
+          ],
+          "max_meters": [
+            4.980000019073486,
+            5.010000228881836,
+            3.8399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1185c59cf39de096c56590befaaa6dc255f07d9c8e6833a7632d20377e166f7"
+        },
+        "damaged": {
+          "triangles": 368,
+          "vertices": 738,
+          "materials": 1,
+          "min_meters": [
+            -3.9549999237060547,
+            0.0,
+            -2.7799999713897705
+          ],
+          "max_meters": [
+            4.980000019073486,
+            6.849994659423828,
+            5.525000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f59878c11ec68d483f69f3995792a968dd4f87ca15494e2a9f6c5701ef063a9a"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.0518999099731445,
+            0.0,
+            -2.110599994659424
+          ],
+          "max_meters": [
+            3.2480204105377197,
+            1.561400055885315,
+            2.110599994659424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88f114d48e2637f770895c9f3bd910ecb39a106836b3bc0169d78ac7a6ce8ae1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001827",
+      "name": "Sea Salt Intertidal Storage Shed",
+      "geometry_signature": "Sea Salt Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001827 Sea Salt Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001827_MASTER",
+          "triangles": 1380,
+          "vertices": 2752
+        },
+        "R0": {
+          "object": "BLD-001827_R0",
+          "triangles": 1044,
+          "vertices": 2080
+        },
+        "R1": {
+          "object": "BLD-001827_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001827_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001827_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001827_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001827_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1044,
+          "vertices": 2080,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.990000009536743,
+            6.83198356628418,
+            5.420000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "37b74898d99c7bc4c93fd973b9fd8723ed3214f0387e1627ca13cf508acbe3b9"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.990000009536743,
+            6.825052738189697,
+            5.420000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36a215cb86ac8319bf96f49a1d25d3b7b2dbf5489183d0ec579319eed83b9e01"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.990000009536743,
+            6.8417439460754395,
+            5.420000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8008f57a9fc51348cabfbb611c2d8173e2cea357290d6fc8a6422c2acb1cac9f"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.990000009536743,
+            4.552218437194824,
+            3.734999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb335b7485de76c3215c72d88eab0edb5a85f33fd7155c3f50c0a758317b1030"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.674999952316284
+          ],
+          "max_meters": [
+            3.990000009536743,
+            6.730994701385498,
+            5.420000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6de8aff876e04fe23b158fb53a26e68976eb8ba53c3fee1e142d33678c0e94e2"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.0806000232696533,
+            0.0,
+            -2.028700113296509
+          ],
+          "max_meters": [
+            3.225461959838867,
+            1.5708400011062622,
+            2.028700113296509
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6481a562d674a5e499fdab035131d7e51e940fd0ea4fa89eb18dffe12fd145b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001828",
+      "name": "Driftwood Intertidal Storage Shed",
+      "geometry_signature": "Driftwood Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001828 Driftwood Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001828_MASTER",
+          "triangles": 1192,
+          "vertices": 2378
+        },
+        "R0": {
+          "object": "BLD-001828_R0",
+          "triangles": 856,
+          "vertices": 1706
+        },
+        "R1": {
+          "object": "BLD-001828_R1",
+          "triangles": 304,
+          "vertices": 610
+        },
+        "R2": {
+          "object": "BLD-001828_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001828_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001828_damaged",
+          "triangles": 323
+        },
+        "ruined": {
+          "object": "BLD-001828_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 856,
+          "vertices": 1706,
+          "materials": 1,
+          "min_meters": [
+            -4.130000114440918,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            4.130000114440918,
+            5.886580467224121,
+            5.474999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "acfe88d26ff80fb82c79f05f3c9ad8fd200884f8c721236630bb36bb771a0497"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -4.130000114440918,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            4.130000114440918,
+            5.886580467224121,
+            5.474999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fa63aeebaab30e0f92101786ae9e55277c126e27a6b6f5cb818fc59ce4e5c28"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -4.130000114440918,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            4.130000114440918,
+            5.886580467224121,
+            5.474999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3fa343426d188e7d2d1f1f774aa09ac1b3f85ccba23a4f5255040f7e7cf0d1f"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -4.130000114440918,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            4.130000114440918,
+            4.2832183837890625,
+            3.7899999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83588c49885293d3e7ef7a4d6f0d7d9e4983353f732aa60e609ed6716b65544c"
+        },
+        "damaged": {
+          "triangles": 323,
+          "vertices": 647,
+          "materials": 1,
+          "min_meters": [
+            -4.130000114440918,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            4.130000114440918,
+            5.886580467224121,
+            5.474999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a22a820854b7e5460e3254aa4e9ae7ab9446ff3e3220723155eedb188dc89f4f"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.1953999996185303,
+            0.0,
+            -2.0715999603271484
+          ],
+          "max_meters": [
+            3.332278251647949,
+            1.5802799463272095,
+            2.0715999603271484
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9b75d0a77e5cb686c52ebcac58e9560b12e1a4eed46b1c2cfe077c9eb773198"
+        }
+      }
+    },
+    {
+      "id": "BLD-001829",
+      "name": "Coastal Reeds Intertidal Storage Shed",
+      "geometry_signature": "Coastal Reeds Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001829 Coastal Reeds Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001829_MASTER",
+          "triangles": 1458,
+          "vertices": 2908
+        },
+        "R0": {
+          "object": "BLD-001829_R0",
+          "triangles": 1122,
+          "vertices": 2236
+        },
+        "R1": {
+          "object": "BLD-001829_R1",
+          "triangles": 426,
+          "vertices": 852
+        },
+        "R2": {
+          "object": "BLD-001829_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001829_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001829_damaged",
+          "triangles": 418
+        },
+        "ruined": {
+          "object": "BLD-001829_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1122,
+          "vertices": 2236,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.875
+          ],
+          "max_meters": [
+            3.444999933242798,
+            6.623983383178711,
+            5.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3706012879ae33777fc93f7c6f640616a128072a5fa6a7b9f607e4bd2be78736"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.875
+          ],
+          "max_meters": [
+            3.444999933242798,
+            6.6170525550842285,
+            5.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "248c3ca0d5a8e55a5f6714b03b7af0e563b62e135d9e85b2508a415dc3e62ea9"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.875
+          ],
+          "max_meters": [
+            3.444999933242798,
+            6.633743762969971,
+            5.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7668b34f67673d89b75f28757c3d1ce1e6c44b9bd256dbf36bbab922fb9cf62c"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.875
+          ],
+          "max_meters": [
+            3.444999933242798,
+            4.9629998207092285,
+            3.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51150c4db009887e38ffe75f60cf0625067dc61dd79c79d147f8bcef078a0978"
+        },
+        "damaged": {
+          "triangles": 418,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.875
+          ],
+          "max_meters": [
+            3.444999933242798,
+            6.522994518280029,
+            5.619999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc89d4c741cd278ce3da38a46ce3d0d6d44234f1c6748f9604afd91804f92795"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.633699893951416,
+            0.0,
+            -2.1847000122070312
+          ],
+          "max_meters": [
+            2.9814302921295166,
+            1.5897200107574463,
+            2.1847000122070312
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "720cc4d90a6e827bbe2dc418f5f7f8c3adb1243f820ecd77b1b64b2134c94d84"
+        }
+      }
+    },
+    {
+      "id": "BLD-001830",
+      "name": "Marine Shells Intertidal Storage Shed",
+      "geometry_signature": "Marine Shells Intertidal Storage Shed / Elevated storage enclosure with rail deck",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001830 Marine Shells Intertidal Storage Shed",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001830_MASTER",
+          "triangles": 1248,
+          "vertices": 2488
+        },
+        "R0": {
+          "object": "BLD-001830_R0",
+          "triangles": 912,
+          "vertices": 1816
+        },
+        "R1": {
+          "object": "BLD-001830_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001830_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001830_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001830_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001830_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 912,
+          "vertices": 1816,
+          "materials": 1,
+          "min_meters": [
+            -3.760999917984009,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.760999917984009,
+            6.504983425140381,
+            5.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f154635dc124e79a5c14aab15bb42bc253d674d906f6c8964f8ba42bd2eccaaa"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -3.760999917984009,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.760999917984009,
+            6.498052597045898,
+            5.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0864088f034d8410506f820671e4bbcb50fdf0db1ffcead39d3cc5f81dd968ba"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.760999917984009,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.760999917984009,
+            6.514743804931641,
+            5.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e07a4d2934bb8e40a11232b502a33739db7ab4d6dd604032af052a1f85c8e05d"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.760999917984009,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.760999917984009,
+            4.505218505859375,
+            3.549999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f65f224c5c249ad3ffedc48500b0752da3c22e57cd4656abc7d542e7200907c"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -3.760999917984009,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.760999917984009,
+            6.403994560241699,
+            5.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b32f33e061d1190e234283012990bc3da488b1e345f36b11bfd906bf6b766e4b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.892819881439209,
+            0.0,
+            -1.8844000101089478
+          ],
+          "max_meters": [
+            3.0113162994384766,
+            1.5991599559783936,
+            1.8844000101089478
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0f6340462f1ab49f098fd0ba98c5f8c147405bce7a0c7113567f5f4deda2059"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Intertidal_Storage_Shed_183_map.png",
+    "rects_pixels": {
+      "BLD-001821": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001822": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001823": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001824": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001825": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001826": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001827": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001828": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001829": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001830": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001821",
+      "BLD-001830"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

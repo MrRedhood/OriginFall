@@ -1,0 +1,1574 @@
+{
+  "pack": "Wild_Product_Drying_Hut_179",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001781",
+      "name": "Pine Resin Wild Product Drying Hut",
+      "geometry_signature": "Pine Resin Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001781 Pine Resin Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001781_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001781_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001781_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001781_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001781_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001781_damaged",
+          "triangles": 284
+        },
+        "ruined": {
+          "object": "BLD-001781_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -2.9800000190734863,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.034999847412109,
+            5.205983638763428,
+            2.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d6fea2b7a7ad1912f34a94ced9b5d7664e4ffffe8393d08b859009ec448e8da5"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -2.9800000190734863,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.034999847412109,
+            5.199052810668945,
+            2.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96cf320c2c1bc9cffb7a84d5eface8f8147ad14a6377a176e331ce8bed4d9298"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -2.9800000190734863,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.034999847412109,
+            5.2157440185546875,
+            2.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed034d01100ee511d287c26c8c3c00f39fc89bd1eb316dbba29d546e0df7d6a8"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.8993642330169678,
+            0.0,
+            -2.1197457313537598
+          ],
+          "max_meters": [
+            5.034999847412109,
+            2.946218490600586,
+            2.246500015258789
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5eb72ec91d759efdf8410ad1836a8750094225870cfc7d9b6d875847f0a9bc60"
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -2.9800000190734863,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            5.034999847412109,
+            5.104994297027588,
+            2.8803393840789795
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c6f7d1303c30c8e5315ac712756d312216c9558c0fcdab93f6adc4eefd5695d"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.0250000953674316
+          ],
+          "max_meters": [
+            2.799999952316284,
+            0.9124000072479248,
+            2.0250000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a2d50a4708ad027c6a5074d3fb5b836759b633a4eba5363e1985abe456ad8e1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001782",
+      "name": "Maple Sap Wild Product Drying Hut",
+      "geometry_signature": "Maple Sap Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001782 Maple Sap Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001782_MASTER",
+          "triangles": 1140,
+          "vertices": 2282
+        },
+        "R0": {
+          "object": "BLD-001782_R0",
+          "triangles": 804,
+          "vertices": 1610
+        },
+        "R1": {
+          "object": "BLD-001782_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001782_R2",
+          "triangles": 156,
+          "vertices": 314
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001782_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001782_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001782_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 804,
+          "vertices": 1610,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            2.930000066757202,
+            5.3400726318359375,
+            3.0350000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17f66364ebcd3efabb2aba8f473ea96290dce3b30f103c8cc4060d4a742f4de0"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            2.9049999713897705,
+            5.3400726318359375,
+            2.9491000175476074
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4191abebf6f2af1d1665d465c913c809dac2e8af90c60d73fd1c9e8bdbf39fa"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 314,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            2.9049999713897705,
+            5.33585262298584,
+            2.9491000175476074
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87e14227751426952b72a5800c9fe69e9e4fde85d63c940359f88d0fe201996e"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -1.8697454929351807
+          ],
+          "max_meters": [
+            2.8489303588867188,
+            3.057218551635742,
+            2.8117001056671143
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41258acacb9c5143a4595a3e3a215ea6db22392194ffbf6b98b59bb81ef637ed"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -4.989999771118164,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            2.9049999713897705,
+            5.33585262298584,
+            2.9491000175476074
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5a97af88f123cf9eb0c15276fdc620652308756b329e3a3a51a5956354f5f52"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.755000114440918,
+            0.0,
+            -1.774999976158142
+          ],
+          "max_meters": [
+            2.755000114440918,
+            0.9218400120735168,
+            1.774999976158142
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97296484143c8a50a1fecdb3f2b5f15b952df41792d62e6eb0cbbde7d9156d04"
+        }
+      }
+    },
+    {
+      "id": "BLD-001783",
+      "name": "Birch Sap Wild Product Drying Hut",
+      "geometry_signature": "Birch Sap Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001783 Birch Sap Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001783_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001783_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001783_R1",
+          "triangles": 300,
+          "vertices": 600
+        },
+        "R2": {
+          "object": "BLD-001783_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001783_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001783_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001783_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            5.15500020980835,
+            5.377983570098877,
+            3.0350000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3fe6ba9153b80e9a2dd82577afab7736a313f70a0521f536089c43cd49578d2c"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            5.15500020980835,
+            5.3710527420043945,
+            3.0350000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b555e9bc4b4a1114493281bb83eb81e6c8c1a757c29f1b53860a41a74a369cd2"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            5.15500020980835,
+            5.387743949890137,
+            3.0350000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4de8eaff1c80542304f0e6289486349341b3674e0388cb57595141d01707121e"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.2747457027435303
+          ],
+          "max_meters": [
+            5.15500020980835,
+            3.736999988555908,
+            2.3798000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57a6584ee18ee0bbf4d891d3b4cf88e8437c735e9d85d648a95003fe618201b0"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 618,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            5.15500020980835,
+            5.276994705200195,
+            3.03533935546875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9732eec38b692d46d05cc10e1c3e7e44ba5274b48e11f4c8951489f2e8d662b7"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.9200000762939453,
+            0.0,
+            -2.180000066757202
+          ],
+          "max_meters": [
+            2.9200000762939453,
+            0.9312800168991089,
+            2.180000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51337b80ebcc230ad35d28e9b3e34659026819394cbf1c88c5879d87cc5639af"
+        }
+      }
+    },
+    {
+      "id": "BLD-001784",
+      "name": "Cork Bark Wild Product Drying Hut",
+      "geometry_signature": "Cork Bark Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001784 Cork Bark Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001784_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001784_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001784_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001784_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001784_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001784_damaged",
+          "triangles": 284
+        },
+        "ruined": {
+          "object": "BLD-001784_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -4.579999923706055,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            4.878983497619629,
+            3.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "429c4fbf7bf2cb58f210808b5b9b61aacc42be7e72aca4dca411c56277c9331d"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.579999923706055,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            4.8720526695251465,
+            3.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fcfc449c5226d53b13349b43d07c015c6901d1149fddcc9c937dddbaf55f145"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -4.579999923706055,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            4.888743877410889,
+            3.240000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dfb947c7a056644726221481e5cd2dc0aece36719a1b5351d829f68c254e1730"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.579999923706055,
+            0.0,
+            -2.479745626449585
+          ],
+          "max_meters": [
+            2.4389302730560303,
+            2.8992185592651367,
+            2.5560998916625977
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "deb14806e1b03431bbee8a0015f2e202bf6b74dc807c1677fe1ee48d1d3a45d2"
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -4.579999923706055,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            2.5250000953674316,
+            4.777994632720947,
+            3.2403392791748047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20416757a16e6b2d8c3c3b22608d02982df3ac0901a9e8cbd6fe2a624326d6b8"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.3450000286102295,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            2.4720168113708496,
+            0.9407200217247009,
+            2.384999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7093fc3023ff4d09cedc181a6ed4c499f2570dc91795332abf3266d0a6d332b0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001785",
+      "name": "Tannin Bark Wild Product Drying Hut",
+      "geometry_signature": "Tannin Bark Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001785 Tannin Bark Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001785_MASTER",
+          "triangles": 1140,
+          "vertices": 2282
+        },
+        "R0": {
+          "object": "BLD-001785_R0",
+          "triangles": 804,
+          "vertices": 1610
+        },
+        "R1": {
+          "object": "BLD-001785_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001785_R2",
+          "triangles": 156,
+          "vertices": 314
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001785_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001785_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001785_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 804,
+          "vertices": 1610,
+          "materials": 1,
+          "min_meters": [
+            -2.8350000381469727,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            4.920000076293945,
+            5.010969161987305,
+            3.1549999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "013a95242bda00c758c5e5302c8119a2b8b06932f3e31876ce5a26bfe6409b5b"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -2.8350000381469727,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            4.920000076293945,
+            5.006344318389893,
+            3.0690999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cea984ad5ca949dec99edc9f3c29afdfbe62d58b99c8feabc4cb871181e59c53"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 314,
+          "materials": 1,
+          "min_meters": [
+            -2.8350000381469727,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            4.920000076293945,
+            5.006344318389893,
+            3.0690999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3cbc2a66b9451ffcf353f3faf0a9c5ffd54f35cd16c1b12f6cce68aaaea82b7f"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -2.7843642234802246,
+            0.0,
+            -1.9897454977035522
+          ],
+          "max_meters": [
+            4.920000076293945,
+            3.010218381881714,
+            2.9316999912261963
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7139f81da9637b5b504e8a399fb7d7ba26588e146668f8f3b77c8cc1decd8619"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -2.8350000381469727,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            4.920000076293945,
+            5.006344318389893,
+            3.0690999031066895
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "956786caf872bf94bbec8f3b502f7fa809da9539b580e82574d602c0af72da3c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.684999942779541,
+            0.0,
+            -1.8949999809265137
+          ],
+          "max_meters": [
+            2.684999942779541,
+            0.950160026550293,
+            1.8949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "267ade5530bdabe6d93bed229db9332cf69512c8a8ecbc9b738678caa60b36a3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001786",
+      "name": "Wild Mushrooms Wild Product Drying Hut",
+      "geometry_signature": "Wild Mushrooms Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001786 Wild Mushrooms Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001786_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001786_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001786_R1",
+          "triangles": 300,
+          "vertices": 600
+        },
+        "R2": {
+          "object": "BLD-001786_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001786_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001786_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001786_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -5.054999828338623,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            4.255000114440918,
+            5.750983715057373,
+            3.075000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0074972c8d5bd9874dd621e5aeab6ddeb95c7cda479d2307d0c7d58e4facc27"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -5.054999828338623,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            4.255000114440918,
+            5.744052886962891,
+            3.075000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9d872a0d5f6fba81bd97da5cc7f09719a27715bba6fdd30340a8dd6c956e415"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -5.054999828338623,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            3.559999942779541,
+            5.760744094848633,
+            3.075000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50139b6a37f9cd622736c1d89e85a325195cd9e42197ccd5f9c38a049a47d582"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -5.054999828338623,
+            0.0,
+            -2.3147456645965576
+          ],
+          "max_meters": [
+            4.255000114440918,
+            3.690000057220459,
+            2.4142000675201416
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f1d36dab00f76c2799c098aa8d448f6e84593e64d5f5b4ec5a5f82485b4f9d0"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 618,
+          "materials": 1,
+          "min_meters": [
+            -5.054999828338623,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            4.255000114440918,
+            5.649994373321533,
+            3.0753393173217773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea54cb860f4e4bed3b446276954c42ed351c9c4db51b949db1858e3c45b280ec"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.819999933242798,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            2.819999933242798,
+            0.9595999717712402,
+            2.2200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a91095ee472cb5e3d1b5a1dc05f3de4576adae8cccacc25c2a514dda93125c96"
+        }
+      }
+    },
+    {
+      "id": "BLD-001787",
+      "name": "Forest Nuts Wild Product Drying Hut",
+      "geometry_signature": "Forest Nuts Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001787 Forest Nuts Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001787_MASTER",
+          "triangles": 1088,
+          "vertices": 2176
+        },
+        "R0": {
+          "object": "BLD-001787_R0",
+          "triangles": 752,
+          "vertices": 1504
+        },
+        "R1": {
+          "object": "BLD-001787_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001787_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001787_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001787_damaged",
+          "triangles": 284
+        },
+        "ruined": {
+          "object": "BLD-001787_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 752,
+          "vertices": 1504,
+          "materials": 1,
+          "min_meters": [
+            -5.090000152587891,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            5.631983757019043,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9b659b50ae01ba7da1c32a7c4152e93b5e4800bb31e966ae461a411ffa68672"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -5.090000152587891,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            5.6250529289245605,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01f065f349830eb6deaa334593d715020ac8a8a1021c5d7143f496b0e04dccae"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -5.090000152587891,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            5.641744136810303,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c4a524964ace2dea4befb0c1a91c8a8b0fa2879e79654aceab744ca806486db"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -5.090000152587891,
+            0.0,
+            -2.2097456455230713
+          ],
+          "max_meters": [
+            2.948930263519287,
+            3.2322185039520264,
+            2.323899984359741
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a5c9590ec33fe4488700bf41c02112838c3c9393229814154cfd88ec212666f"
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -5.090000152587891,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            5.530994415283203,
+            2.970339298248291
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cffd36e16f949000c1d0e29f6c5e657bec71156f1bc3842f40dbd63ca5e6255c"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.8550000190734863,
+            0.0,
+            -2.115000009536743
+          ],
+          "max_meters": [
+            2.8550000190734863,
+            0.9690399765968323,
+            2.115000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bbb0777073ec6ff28de3f018017ae87c5fb0d5e9e62a4601c3d0b762c6cbd3ed"
+        }
+      }
+    },
+    {
+      "id": "BLD-001788",
+      "name": "Tree Gums Wild Product Drying Hut",
+      "geometry_signature": "Tree Gums Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001788 Tree Gums Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001788_MASTER",
+          "triangles": 1164,
+          "vertices": 2330
+        },
+        "R0": {
+          "object": "BLD-001788_R0",
+          "triangles": 828,
+          "vertices": 1658
+        },
+        "R1": {
+          "object": "BLD-001788_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001788_R2",
+          "triangles": 156,
+          "vertices": 314
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001788_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001788_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001788_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 828,
+          "vertices": 1658,
+          "materials": 1,
+          "min_meters": [
+            -3.1449999809265137,
+            0.0,
+            -2.319999933242798
+          ],
+          "max_meters": [
+            5.230000019073486,
+            4.685787200927734,
+            3.430000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3bc5263dce2f465e92612601e8948a90c25a3b87775319d852837ed3cea45ee5"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.1449999809265137,
+            0.0,
+            -2.319999933242798
+          ],
+          "max_meters": [
+            5.230000019073486,
+            4.684838771820068,
+            3.344099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d32ec947efea4e61199f220ddda2b08fbffe19bfb0154361445705f11d67d9b9"
+        },
+        "R2": {
+          "triangles": 156,
+          "vertices": 314,
+          "materials": 1,
+          "min_meters": [
+            -3.1449999809265137,
+            0.0,
+            -2.319999933242798
+          ],
+          "max_meters": [
+            5.230000019073486,
+            4.684838771820068,
+            3.344099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c12a1a05c6cb44b6c0119d8c63a844e8c64dbee314d775285d0fa6dbe2cd115d"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.0943641662597656,
+            0.0,
+            -2.2647457122802734
+          ],
+          "max_meters": [
+            5.230000019073486,
+            2.9632184505462646,
+            3.206700086593628
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0dbe490119d81d7c3c3e22db8d77ce3b1bcbc3cec58cc318abd825dddaec291"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.1449999809265137,
+            0.0,
+            -2.319999933242798
+          ],
+          "max_meters": [
+            5.230000019073486,
+            4.684838771820068,
+            3.344099998474121
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "57dbd91d4d0793d69ca13e1c22bb8c2010c810aadbf1c1130736339764e4b4f3"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.994999885559082,
+            0.0,
+            -2.1700000762939453
+          ],
+          "max_meters": [
+            2.994999885559082,
+            0.9784799814224243,
+            2.1700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7721cf92b53a5c0b29fca0ffb70dc6157d2f265102b631c0c9f415c9fbccb16"
+        }
+      }
+    },
+    {
+      "id": "BLD-001789",
+      "name": "Medicinal Bark Wild Product Drying Hut",
+      "geometry_signature": "Medicinal Bark Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001789 Medicinal Bark Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001789_MASTER",
+          "triangles": 1112,
+          "vertices": 2224
+        },
+        "R0": {
+          "object": "BLD-001789_R0",
+          "triangles": 776,
+          "vertices": 1552
+        },
+        "R1": {
+          "object": "BLD-001789_R1",
+          "triangles": 300,
+          "vertices": 600
+        },
+        "R2": {
+          "object": "BLD-001789_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001789_frame",
+          "triangles": 348
+        },
+        "damaged": {
+          "object": "BLD-001789_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001789_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 776,
+          "vertices": 1552,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            4.545000076293945,
+            5.423983573913574,
+            3.1700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "811c30c75208ad6eeefd4787fd6716f7d49ddff953e82176d91de2504dcaf03c"
+        },
+        "R1": {
+          "triangles": 300,
+          "vertices": 600,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            4.545000076293945,
+            5.417052745819092,
+            3.1700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3606e6b4f07fcb7f719cbe260c77e9aa15f83ed8651c7309400f81a2b709ca9"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            4.545000076293945,
+            5.433743953704834,
+            3.1700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d059dc15c9bde56ba1919d706de9f2a682f09dc3a25caae6aa8183d51ee73d56"
+        },
+        "frame": {
+          "triangles": 348,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.409745693206787
+          ],
+          "max_meters": [
+            4.545000076293945,
+            3.6429998874664307,
+            2.4958999156951904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f33fa3e04fb401ddd4b4b13185d4550b16eb947bc1a2af9d135bab262441ecf"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 618,
+          "materials": 1,
+          "min_meters": [
+            -3.049999952316284,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            4.545000076293945,
+            5.322994709014893,
+            3.170339345932007
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d0e8b6237172c0aec9f865d34d5f5c9bb3216b027ff83a33267147e98262598"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.309999942779541,
+            0.0,
+            -2.315000057220459
+          ],
+          "max_meters": [
+            2.4219777584075928,
+            0.9879199862480164,
+            2.315000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "177a74e8c48db0bbfcabaace95ef72d816c218b67b7a8b605b51dad828834e01"
+        }
+      }
+    },
+    {
+      "id": "BLD-001790",
+      "name": "Forest Honey Wild Product Drying Hut",
+      "geometry_signature": "Forest Honey Wild Product Drying Hut / Eave drying poles on a timber hut",
+      "material": "shared settlement exterior natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001790 Forest Honey Wild Product Drying Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001790_MASTER",
+          "triangles": 1088,
+          "vertices": 2176
+        },
+        "R0": {
+          "object": "BLD-001790_R0",
+          "triangles": 752,
+          "vertices": 1504
+        },
+        "R1": {
+          "object": "BLD-001790_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001790_R2",
+          "triangles": 140,
+          "vertices": 280
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001790_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001790_damaged",
+          "triangles": 284
+        },
+        "ruined": {
+          "object": "BLD-001790_ruined",
+          "triangles": 132
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 752,
+          "vertices": 1504,
+          "materials": 1,
+          "min_meters": [
+            -4.861000061035156,
+            0.0,
+            -2.109999895095825
+          ],
+          "max_meters": [
+            2.805999994277954,
+            5.304983615875244,
+            2.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d9814dc8f72c070b17bb4b6bb36a7bd500c10fd84a92ea1cc70f7e1a4430b19"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -4.861000061035156,
+            0.0,
+            -2.109999895095825
+          ],
+          "max_meters": [
+            2.805999994277954,
+            5.298052787780762,
+            2.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc691e11576e60ccd25a181c03714b7e597ac6fc66ab78ef810feff821dbd8f4"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 280,
+          "materials": 1,
+          "min_meters": [
+            -4.861000061035156,
+            0.0,
+            -2.109999895095825
+          ],
+          "max_meters": [
+            2.805999994277954,
+            5.314743995666504,
+            2.7850000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14b6dd0826383a1b55961cfba6e1451a162ff6e7f6de4a5b253a1ac715f98c34"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.861000061035156,
+            0.0,
+            -2.024745464324951
+          ],
+          "max_meters": [
+            2.7199301719665527,
+            3.185218572616577,
+            2.164799928665161
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df35f07be52d685bd93c26365e391c76a7cc039f4a1ac536af235c4b74c38faf"
+        },
+        "damaged": {
+          "triangles": 284,
+          "vertices": 570,
+          "materials": 1,
+          "min_meters": [
+            -4.861000061035156,
+            0.0,
+            -2.109999895095825
+          ],
+          "max_meters": [
+            2.805999994277954,
+            5.203994274139404,
+            2.78533935546875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8c1451fff1ead5a021f4a08b47b56f6e3565d45dac1a3b06299126802888956"
+        },
+        "ruined": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.625999927520752,
+            0.0,
+            -1.9299999475479126
+          ],
+          "max_meters": [
+            2.625999927520752,
+            0.9973599910736084,
+            1.9299999475479126
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e50dcf73a0315ec696f1d14e508e7333b08e64964f9eef46819f9db9e942b1a"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Wild_Product_Drying_Hut_179_map.png",
+    "rects_pixels": {
+      "BLD-001781": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001782": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001783": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001784": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001785": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001786": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001787": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001788": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001789": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001790": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "71f695e671e6b4ec98542b910d53bdec238a9a1a",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001781",
+      "BLD-001790"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}
