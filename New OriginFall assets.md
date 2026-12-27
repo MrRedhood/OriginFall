@@ -992,11 +992,11 @@ Removed from active curated creation queue after confirming completed functional
 **Updated active named queue: 233 entries** = 91 curated + 82 minerals/commerce/animals/medicine/manufacturing + 28 draft-animal transportation + 32 resilience/trade/ecology/maintenance. Existing horse/cattle barns do **not** prove animal meshes exist; a sedan's passenger 'greenhouse' does **not** satisfy a crop greenhouse; a metal mine is not automatically a coal mine. Keep those candidates pending direct geometry checks.
 
 
-## Food civilization expansion — 500 world dishes and complete farm-to-shop dependencies
+## Food civilization expansion — 300 world dishes and complete farm-to-shop dependencies
 
-**Planning status:** 500 **individually named food definitions**, representing 20 regional groupings of 25 dishes each, plus **180 supporting creation-review concepts** for crops/seeds, fields, mills/factories, machinery, livestock/barns and food retail. **These are not 500 mandatory unique 3D meshes**: each food needs a recipe/inventory definition and suitable icon or shared dish mesh; only distinctive visible food models should become separate Blender primaries. The same ingredient/field/machine/shop can serve many recipes. No asset is marked completed by this planning addition.
+**Planning status:** 300 **individually named food definitions**, retaining all 125 Indian foods and 175 foods from other regions, plus **180 supporting creation-review concepts** for crops/seeds, fields, mills/factories, machinery, livestock/barns and food retail. **These are not 500 mandatory unique 3D meshes**: each food needs a recipe/inventory definition and suitable icon or shared dish mesh; only distinctive visible food models should become separate Blender primaries. The same ingredient/field/machine/shop can serve many recipes. No asset is marked completed by this planning addition.
 
-### 500 named foods — regional recipe and inventory catalog
+### 300 named foods — regional recipe and inventory catalog
 
 | # | Region / cuisine | Dish / food definition | Production and game-system requirements |
 |---:|---|---|---|
@@ -1125,381 +1125,181 @@ Removed from active curated creation queue after confirming completed functional
 | 123 | Central & Northeast India | Northeastern momos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 124 | Central & Northeast India | Northeastern thukpa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 125 | Central & Northeast India | Sel roti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 126 | Japan | Sushi nigiri | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 127 | Japan | Sushi maki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 128 | Japan | Sashimi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 129 | Japan | Ramen shoyu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 130 | Japan | Ramen miso | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 131 | Japan | Udon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 132 | Japan | Soba | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 133 | Japan | Tempura | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 134 | Japan | Tonkatsu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 135 | Japan | Katsudon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 136 | Japan | Oyakodon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 137 | Japan | Gyudon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 138 | Japan | Onigiri | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 139 | Japan | Takoyaki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 140 | Japan | Okonomiyaki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 141 | Japan | Yakitori | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 142 | Japan | Miso soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 143 | Japan | Chawanmushi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 144 | Japan | Karaage | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 145 | Japan | Japanese curry rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 146 | Japan | Omurice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 147 | Japan | Natto rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 148 | Japan | Mochi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 149 | Japan | Dorayaki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 150 | Japan | Taiyaki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 151 | China | Mapo tofu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 152 | China | Kung pao chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 153 | China | Peking duck | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 154 | China | Char siu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 155 | China | Dim sum siu mai | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 156 | China | Har gow | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 157 | China | Xiaolongbao | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 158 | China | Jiaozi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 159 | China | Wonton soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 160 | China | Dan dan noodles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 161 | China | Zhajiangmian | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 162 | China | Sichuan hot pot | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 163 | China | Hot and sour soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 164 | China | Egg fried rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 165 | China | Chow mein | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 166 | China | Congee | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 167 | China | Scallion pancakes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 168 | China | Baozi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 169 | China | Twice cooked pork | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 170 | China | Sweet and sour pork | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 171 | China | Steamed ginger scallion fish | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 172 | China | Ma la xiang guo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 173 | China | Mooncake | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 174 | China | Tangyuan | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 175 | China | Red bean bun | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 176 | Korea | Bibimbap | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 177 | Korea | Kimchi jjigae | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 178 | Korea | Doenjang jjigae | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 179 | Korea | Bulgogi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 180 | Korea | Galbi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 181 | Korea | Japchae | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 182 | Korea | Tteokbokki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 183 | Korea | Gimbap | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 184 | Korea | Samgyeopsal | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 185 | Korea | Sundubu jjigae | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 186 | Korea | Samgyetang | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 187 | Korea | Naengmyeon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 188 | Korea | Korean jajangmyeon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 189 | Korea | Pajeon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 190 | Korea | Haemul pajeon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 191 | Korea | Mandu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 192 | Korea | Dakgalbi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 193 | Korea | Kimchi fried rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 194 | Korea | Bossam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 195 | Korea | Seolleongtang | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 196 | Korea | Hotteok | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 197 | Korea | Bungeoppang | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 198 | Korea | Patbingsu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 199 | Korea | Gyeran mari | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 200 | Korea | Gyeran jjim | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 201 | Thailand | Pad thai | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 202 | Thailand | Pad see ew | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 203 | Thailand | Pad kee mao | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 204 | Thailand | Tom yum | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 205 | Thailand | Tom kha gai | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 206 | Thailand | Thai green curry | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 207 | Thailand | Thai red curry | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 208 | Thailand | Massaman curry | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 209 | Thailand | Panang curry | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 210 | Thailand | Khao pad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 211 | Thailand | Khao man gai | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 212 | Thailand | Khao soi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 213 | Thailand | Som tam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 214 | Thailand | Larb | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 215 | Thailand | Moo ping | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 216 | Thailand | Thai satay | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 217 | Thailand | Pad kra pao | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 218 | Thailand | Kai jeow | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 219 | Thailand | Pla rad prik | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 220 | Thailand | Yum woon sen | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 221 | Thailand | Khanom krok | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 222 | Thailand | Mango sticky rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 223 | Thailand | Tub tim grob | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 224 | Thailand | Khanom chan | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 225 | Thailand | Boat noodles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 226 | Vietnam | Pho bo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 227 | Vietnam | Pho ga | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 228 | Vietnam | Banh mi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 229 | Vietnam | Bun cha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 230 | Vietnam | Bun bo Hue | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 231 | Vietnam | Goi cuon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 232 | Vietnam | Cha gio | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 233 | Vietnam | Banh xeo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 234 | Vietnam | Com tam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 235 | Vietnam | Banh cuon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 236 | Vietnam | Hu tieu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 237 | Vietnam | Mi Quang | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 238 | Vietnam | Cao lau | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 239 | Vietnam | Bun rieu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 240 | Vietnam | Bun thit nuong | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 241 | Vietnam | Banh khot | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 242 | Vietnam | Canh chua | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 243 | Vietnam | Ca kho to | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 244 | Vietnam | Bo kho | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 245 | Vietnam | Xoi gac | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 246 | Vietnam | Vietnamese banh bao | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 247 | Vietnam | Che ba mau | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 248 | Vietnam | Vietnamese banh flan | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 249 | Vietnam | Banh da lon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 250 | Vietnam | Banh chung | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 251 | Indonesia & Malaysia | Nasi goreng | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 252 | Indonesia & Malaysia | Mie goreng | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 253 | Indonesia & Malaysia | Satay ayam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 254 | Indonesia & Malaysia | Rendang | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 255 | Indonesia & Malaysia | Gado gado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 256 | Indonesia & Malaysia | Soto ayam | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 257 | Indonesia & Malaysia | Bakso | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 258 | Indonesia & Malaysia | Nasi uduk | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 259 | Indonesia & Malaysia | Nasi padang | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 260 | Indonesia & Malaysia | Ayam penyet | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 261 | Indonesia & Malaysia | Pempek | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 262 | Indonesia & Malaysia | Martabak manis | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 263 | Indonesia & Malaysia | Martabak telur | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 264 | Indonesia & Malaysia | Tempeh goreng | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 265 | Indonesia & Malaysia | Nasi lemak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 266 | Indonesia & Malaysia | Laksa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 267 | Indonesia & Malaysia | Char kway teow | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 268 | Indonesia & Malaysia | Malaysian Hainanese chicken rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 269 | Indonesia & Malaysia | Roti canai | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 270 | Indonesia & Malaysia | Mee rebus | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 271 | Indonesia & Malaysia | Nasi kerabu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 272 | Indonesia & Malaysia | Asam pedas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 273 | Indonesia & Malaysia | Otak otak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 274 | Indonesia & Malaysia | Cendol | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 275 | Indonesia & Malaysia | Kuih lapis | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 276 | Middle East | Hummus | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 277 | Middle East | Falafel | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 278 | Middle East | Chicken shawarma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 279 | Middle East | Lamb shawarma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 280 | Middle East | Tabbouleh | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 281 | Middle East | Fattoush | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 282 | Middle East | Baba ghanoush | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 283 | Middle East | Kibbeh | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 284 | Middle East | Manakish zaatar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 285 | Middle East | Labneh | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 286 | Middle East | Muhammara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 287 | Middle East | Mujaddara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 288 | Middle East | Shakshuka | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 289 | Middle East | Ful medames | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 290 | Middle East | Koshari | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 291 | Middle East | Kofta kebab | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 292 | Middle East | Kebab koobideh | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 293 | Middle East | Ghormeh sabzi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 294 | Middle East | Fesenjan | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 295 | Middle East | Tahdig | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 296 | Middle East | Dolma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 297 | Middle East | Baklava | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 298 | Middle East | Kunafa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 299 | Middle East | Maamoul | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 300 | Middle East | Basbousa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 301 | Turkey & Greece | Doner kebab | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 302 | Turkey & Greece | Iskender kebab | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 303 | Turkey & Greece | Lahmacun | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 304 | Turkey & Greece | Pide | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 305 | Turkey & Greece | Turkish manti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 306 | Turkey & Greece | Menemen | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 307 | Turkey & Greece | Imam bayildi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 308 | Turkey & Greece | Borek | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 309 | Turkey & Greece | Gozleme | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 310 | Turkey & Greece | Mercimek corbasi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 311 | Turkey & Greece | Simit | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 312 | Turkey & Greece | Lokum | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 313 | Turkey & Greece | Sutlac | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 314 | Turkey & Greece | Revani | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 315 | Turkey & Greece | Moussaka | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 316 | Turkey & Greece | Souvlaki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 317 | Turkey & Greece | Gyros | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 318 | Turkey & Greece | Spanakopita | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 319 | Turkey & Greece | Tiropita | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 320 | Turkey & Greece | Greek salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 321 | Turkey & Greece | Greek dolmades | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 322 | Turkey & Greece | Pastitsio | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 323 | Turkey & Greece | Tzatziki | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 324 | Turkey & Greece | Fasolada | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 325 | Turkey & Greece | Loukoumades | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 326 | Italy | Pizza margherita | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 327 | Italy | Pizza marinara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 328 | Italy | Pizza quattro formaggi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 329 | Italy | Pizza diavola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 330 | Italy | Spaghetti carbonara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 331 | Italy | Spaghetti bolognese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 332 | Italy | Lasagna | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 333 | Italy | Pasta arrabbiata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 334 | Italy | Pasta pesto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 335 | Italy | Pasta alla norma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 336 | Italy | Risotto alla milanese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 337 | Italy | Risotto ai funghi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 338 | Italy | Gnocchi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 339 | Italy | Spinach ricotta ravioli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 340 | Italy | Tortellini in brodo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 341 | Italy | Focaccia | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 342 | Italy | Bruschetta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 343 | Italy | Caprese salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 344 | Italy | Minestrone | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 345 | Italy | Osso buco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 346 | Italy | Arancini | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 347 | Italy | Parmigiana di melanzane | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 348 | Italy | Tiramisu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 349 | Italy | Panna cotta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 350 | Italy | Gelato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 351 | France | Baguette | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 352 | France | Croissant | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 353 | France | Pain au chocolat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 354 | France | Quiche lorraine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 355 | France | Ratatouille | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 356 | France | Bouillabaisse | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 357 | France | Coq au vin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 358 | France | Boeuf bourguignon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 359 | France | Cassoulet | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 360 | France | French onion soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 361 | France | Nicoise salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 362 | France | Steak frites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 363 | France | Croque monsieur | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 364 | France | Croque madame | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 365 | France | Crepes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 366 | France | Galette bretonne | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 367 | France | Souffle | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 368 | France | Gratin dauphinois | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 369 | France | Confit de canard | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 370 | France | Tarte tatin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 371 | France | Macaron | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 372 | France | Eclair | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 373 | France | Madeleine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 374 | France | Creme brulee | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 375 | France | Profiteroles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 376 | Spain & Portugal | Paella valenciana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 377 | Spain & Portugal | Seafood paella | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 378 | Spain & Portugal | Tortilla espanola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 379 | Spain & Portugal | Patatas bravas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 380 | Spain & Portugal | Gazpacho | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 381 | Spain & Portugal | Salmorejo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 382 | Spain & Portugal | Croquetas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 383 | Spain & Portugal | Churros con chocolate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 384 | Spain & Portugal | Pan con tomate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 385 | Spain & Portugal | Pulpo a la gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 386 | Spain & Portugal | Fabada asturiana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 387 | Spain & Portugal | Pisto manchego | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 388 | Spain & Portugal | Gambas al ajillo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 389 | Spain & Portugal | Bacalao al pil pil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 390 | Spain & Portugal | Empanada gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 391 | Spain & Portugal | Arroz negro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 392 | Spain & Portugal | Bacalao a bras | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 393 | Spain & Portugal | Caldo verde | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 394 | Spain & Portugal | Francesinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 395 | Spain & Portugal | Pastel de nata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 396 | Spain & Portugal | Arroz de pato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 397 | Spain & Portugal | Cataplana de marisco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 398 | Spain & Portugal | Bifana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 399 | Spain & Portugal | Piri piri chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 400 | Spain & Portugal | Queijadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 401 | Britain & Northern Europe | Fish and chips | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 402 | Britain & Northern Europe | Shepherds pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 403 | Britain & Northern Europe | Cottage pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 404 | Britain & Northern Europe | Full English breakfast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 405 | Britain & Northern Europe | Bangers and mash | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 406 | Britain & Northern Europe | Yorkshire pudding | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 407 | Britain & Northern Europe | Beef Wellington | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 408 | Britain & Northern Europe | Cornish pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 409 | Britain & Northern Europe | Scotch egg | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 410 | Britain & Northern Europe | Toad in the hole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 411 | Britain & Northern Europe | Sunday roast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 412 | Britain & Northern Europe | British chicken tikka masala | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 413 | Britain & Northern Europe | Welsh rarebit | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 414 | Britain & Northern Europe | Irish stew | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 415 | Britain & Northern Europe | Colcannon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 416 | Britain & Northern Europe | Irish soda bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 417 | Britain & Northern Europe | Haggis | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 418 | Britain & Northern Europe | Cullen skink | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 419 | Britain & Northern Europe | Smorrebrod | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 420 | Britain & Northern Europe | Swedish meatballs | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 421 | Britain & Northern Europe | Gravlax | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 422 | Britain & Northern Europe | Karelian pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 423 | Britain & Northern Europe | Nordic rye bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 424 | Britain & Northern Europe | Nordic cinnamon bun | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 425 | Britain & Northern Europe | Apple crumble | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 426 | United States & Canada | Cheeseburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 427 | United States & Canada | Hamburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 428 | United States & Canada | Hot dog | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 429 | United States & Canada | Barbecue brisket | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 430 | United States & Canada | Pulled pork sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 431 | United States & Canada | Buffalo wings | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 432 | United States & Canada | Mac and cheese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 433 | United States & Canada | Clam chowder | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 434 | United States & Canada | New England lobster roll | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 435 | United States & Canada | Cajun jambalaya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 436 | United States & Canada | Gumbo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 437 | United States & Canada | Shrimp and grits | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 438 | United States & Canada | Cornbread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 439 | United States & Canada | Biscuits and gravy | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 440 | United States & Canada | Chicken fried steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 441 | United States & Canada | Maple syrup pancakes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 442 | United States & Canada | Waffles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 443 | United States & Canada | American apple pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 444 | United States & Canada | Pecan pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 445 | United States & Canada | Pumpkin pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 446 | United States & Canada | Poutine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 447 | United States & Canada | Montreal smoked meat sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 448 | United States & Canada | Butter tart | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 449 | United States & Canada | Nanaimo bar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 450 | United States & Canada | Tourtiere | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 451 | Mexico & Central America | Tacos al pastor | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 452 | Mexico & Central America | Tacos de carnitas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 453 | Mexico & Central America | Tacos de barbacoa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 454 | Mexico & Central America | Tacos de pescado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 455 | Mexico & Central America | Quesadilla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 456 | Mexico & Central America | Enchiladas verdes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 457 | Mexico & Central America | Enchiladas rojas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 458 | Mexico & Central America | Chilaquiles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 459 | Mexico & Central America | Tamales | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 460 | Mexico & Central America | Pozole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 461 | Mexico & Central America | Menudo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 462 | Mexico & Central America | Mole poblano | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 463 | Mexico & Central America | Chiles rellenos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 464 | Mexico & Central America | Elote | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 465 | Mexico & Central America | Esquites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 466 | Mexico & Central America | Tostadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 467 | Mexico & Central America | Sopes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 468 | Mexico & Central America | Gorditas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 469 | Mexico & Central America | Huaraches | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 470 | Mexico & Central America | Cochinita pibil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 471 | Mexico & Central America | Birria | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 472 | Mexico & Central America | Arroz rojo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 473 | Mexico & Central America | Frijoles refritos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 474 | Mexico & Central America | Pupusas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 475 | Mexico & Central America | Gallo pinto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 476 | South America & Africa | Feijoada | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 477 | South America & Africa | Pao de queijo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 478 | South America & Africa | Moqueca | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 479 | South America & Africa | Coxinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 480 | South America & Africa | Acaraje | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 481 | South America & Africa | Brigadeiro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 482 | South America & Africa | Argentine asado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 483 | South America & Africa | Argentine empanadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 484 | South America & Africa | Chimichurri steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 485 | South America & Africa | Locro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 486 | South America & Africa | Peruvian ceviche | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 487 | South America & Africa | Lomo saltado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 488 | South America & Africa | Aji de gallina | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 489 | South America & Africa | Arepas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 490 | South America & Africa | Bandeja paisa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 491 | South America & Africa | Jollof rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 492 | South America & Africa | Egusi soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 493 | South America & Africa | Fufu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 494 | South America & Africa | Suya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 495 | South America & Africa | Injera | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 496 | South America & Africa | Doro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 497 | South America & Africa | Shiro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 498 | South America & Africa | Chicken tagine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 499 | South America & Africa | Moroccan couscous | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 500 | South America & Africa | Bobotie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 126 | Italy | Pizza margherita | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 127 | Italy | Pizza marinara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 128 | Italy | Pizza quattro formaggi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 129 | Italy | Pizza diavola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 130 | Italy | Spaghetti carbonara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 131 | Italy | Spaghetti bolognese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 132 | Italy | Lasagna | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 133 | Italy | Pasta arrabbiata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 134 | Italy | Pasta pesto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 135 | Italy | Pasta alla norma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 136 | Italy | Risotto alla milanese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 137 | Italy | Risotto ai funghi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 138 | Italy | Gnocchi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 139 | Italy | Spinach ricotta ravioli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 140 | Italy | Tortellini in brodo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 141 | Italy | Focaccia | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 142 | Italy | Bruschetta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 143 | Italy | Caprese salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 144 | Italy | Minestrone | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 145 | Italy | Osso buco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 146 | Italy | Arancini | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 147 | Italy | Parmigiana di melanzane | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 148 | Italy | Tiramisu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 149 | Italy | Panna cotta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 150 | Italy | Gelato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 151 | France | Baguette | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 152 | France | Croissant | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 153 | France | Pain au chocolat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 154 | France | Quiche lorraine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 155 | France | Ratatouille | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 156 | France | Bouillabaisse | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 157 | France | Coq au vin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 158 | France | Boeuf bourguignon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 159 | France | Cassoulet | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 160 | France | French onion soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 161 | France | Nicoise salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 162 | France | Steak frites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 163 | France | Croque monsieur | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 164 | France | Croque madame | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 165 | France | Crepes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 166 | France | Galette bretonne | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 167 | France | Souffle | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 168 | France | Gratin dauphinois | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 169 | France | Confit de canard | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 170 | France | Tarte tatin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 171 | France | Macaron | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 172 | France | Eclair | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 173 | France | Madeleine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 174 | France | Creme brulee | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 175 | France | Profiteroles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 176 | Spain & Portugal | Paella valenciana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 177 | Spain & Portugal | Seafood paella | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 178 | Spain & Portugal | Tortilla espanola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 179 | Spain & Portugal | Patatas bravas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 180 | Spain & Portugal | Gazpacho | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 181 | Spain & Portugal | Salmorejo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 182 | Spain & Portugal | Croquetas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 183 | Spain & Portugal | Churros con chocolate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 184 | Spain & Portugal | Pan con tomate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 185 | Spain & Portugal | Pulpo a la gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 186 | Spain & Portugal | Fabada asturiana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 187 | Spain & Portugal | Pisto manchego | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 188 | Spain & Portugal | Gambas al ajillo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 189 | Spain & Portugal | Bacalao al pil pil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 190 | Spain & Portugal | Empanada gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 191 | Spain & Portugal | Arroz negro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 192 | Spain & Portugal | Bacalao a bras | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 193 | Spain & Portugal | Caldo verde | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 194 | Spain & Portugal | Francesinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 195 | Spain & Portugal | Pastel de nata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 196 | Spain & Portugal | Arroz de pato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 197 | Spain & Portugal | Cataplana de marisco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 198 | Spain & Portugal | Bifana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 199 | Spain & Portugal | Piri piri chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 200 | Spain & Portugal | Queijadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 201 | Britain & Northern Europe | Fish and chips | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 202 | Britain & Northern Europe | Shepherds pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 203 | Britain & Northern Europe | Cottage pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 204 | Britain & Northern Europe | Full English breakfast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 205 | Britain & Northern Europe | Bangers and mash | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 206 | Britain & Northern Europe | Yorkshire pudding | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 207 | Britain & Northern Europe | Beef Wellington | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 208 | Britain & Northern Europe | Cornish pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 209 | Britain & Northern Europe | Scotch egg | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 210 | Britain & Northern Europe | Toad in the hole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 211 | Britain & Northern Europe | Sunday roast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 212 | Britain & Northern Europe | British chicken tikka masala | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 213 | Britain & Northern Europe | Welsh rarebit | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 214 | Britain & Northern Europe | Irish stew | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 215 | Britain & Northern Europe | Colcannon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 216 | Britain & Northern Europe | Irish soda bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 217 | Britain & Northern Europe | Haggis | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 218 | Britain & Northern Europe | Cullen skink | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 219 | Britain & Northern Europe | Smorrebrod | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 220 | Britain & Northern Europe | Swedish meatballs | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 221 | Britain & Northern Europe | Gravlax | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 222 | Britain & Northern Europe | Karelian pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 223 | Britain & Northern Europe | Nordic rye bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 224 | Britain & Northern Europe | Nordic cinnamon bun | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 225 | Britain & Northern Europe | Apple crumble | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 226 | United States & Canada | Cheeseburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 227 | United States & Canada | Hamburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 228 | United States & Canada | Hot dog | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 229 | United States & Canada | Barbecue brisket | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 230 | United States & Canada | Pulled pork sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 231 | United States & Canada | Buffalo wings | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 232 | United States & Canada | Mac and cheese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 233 | United States & Canada | Clam chowder | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 234 | United States & Canada | New England lobster roll | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 235 | United States & Canada | Cajun jambalaya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 236 | United States & Canada | Gumbo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 237 | United States & Canada | Shrimp and grits | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 238 | United States & Canada | Cornbread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 239 | United States & Canada | Biscuits and gravy | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 240 | United States & Canada | Chicken fried steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 241 | United States & Canada | Maple syrup pancakes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 242 | United States & Canada | Waffles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 243 | United States & Canada | American apple pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 244 | United States & Canada | Pecan pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 245 | United States & Canada | Pumpkin pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 246 | United States & Canada | Poutine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 247 | United States & Canada | Montreal smoked meat sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 248 | United States & Canada | Butter tart | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 249 | United States & Canada | Nanaimo bar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 250 | United States & Canada | Tourtiere | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 251 | Mexico & Central America | Tacos al pastor | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 252 | Mexico & Central America | Tacos de carnitas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 253 | Mexico & Central America | Tacos de barbacoa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 254 | Mexico & Central America | Tacos de pescado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 255 | Mexico & Central America | Quesadilla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 256 | Mexico & Central America | Enchiladas verdes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 257 | Mexico & Central America | Enchiladas rojas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 258 | Mexico & Central America | Chilaquiles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 259 | Mexico & Central America | Tamales | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 260 | Mexico & Central America | Pozole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 261 | Mexico & Central America | Menudo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 262 | Mexico & Central America | Mole poblano | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 263 | Mexico & Central America | Chiles rellenos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 264 | Mexico & Central America | Elote | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 265 | Mexico & Central America | Esquites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 266 | Mexico & Central America | Tostadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 267 | Mexico & Central America | Sopes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 268 | Mexico & Central America | Gorditas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 269 | Mexico & Central America | Huaraches | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 270 | Mexico & Central America | Cochinita pibil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 271 | Mexico & Central America | Birria | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 272 | Mexico & Central America | Arroz rojo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 273 | Mexico & Central America | Frijoles refritos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 274 | Mexico & Central America | Pupusas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 275 | Mexico & Central America | Gallo pinto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 276 | South America & Africa | Feijoada | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 277 | South America & Africa | Pao de queijo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 278 | South America & Africa | Moqueca | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 279 | South America & Africa | Coxinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 280 | South America & Africa | Acaraje | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 281 | South America & Africa | Brigadeiro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 282 | South America & Africa | Argentine asado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 283 | South America & Africa | Argentine empanadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 284 | South America & Africa | Chimichurri steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 285 | South America & Africa | Locro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 286 | South America & Africa | Peruvian ceviche | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 287 | South America & Africa | Lomo saltado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 288 | South America & Africa | Aji de gallina | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 289 | South America & Africa | Arepas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 290 | South America & Africa | Bandeja paisa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 291 | South America & Africa | Jollof rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 292 | South America & Africa | Egusi soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 293 | South America & Africa | Fufu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 294 | South America & Africa | Suya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 295 | South America & Africa | Injera | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 296 | South America & Africa | Doro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 297 | South America & Africa | Shiro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 298 | South America & Africa | Chicken tagine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 299 | South America & Africa | Moroccan couscous | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
+| 300 | South America & Africa | Bobotie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 
 ### Supporting creation-review queue — crops, seeds, farms, factories, machinery, barns and shops
 
@@ -1694,7 +1494,7 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 ### Mandatory data and 3D acceptance
 
-1. Each of 500 dishes receives stable food ID only after canonical recipe deduplication; record ingredient quantities, substitutes, allergen classes, nutritional gameplay effects, cooking steps, fuel/energy, equipment, spoilage, serving unit and appropriate cultural attribution. Some dishes are regional variants, not distinct meshes.
+1. Each of 300 dishes receives stable food ID only after canonical recipe deduplication; record ingredient quantities, substitutes, allergen classes, nutritional gameplay effects, cooking steps, fuel/energy, equipment, spoilage, serving unit and appropriate cultural attribution. Some dishes are regional variants, not distinct meshes.
 2. All ingredients must resolve to existing or new resource/crop/animal IDs. Seed stock, planted crop, harvested produce and cooked dish are different inventory entities, but may share 3D visuals or use icons.
 3. Cross-check all 180 support candidates against the **2,483 checked completed primary visuals** in `completed assets.md`, original 1,170 category allocations and existing 233 active creation-review entries. Reuse already-completed sugar mills, granaries, barns, shops, carts, machinery and fields when equivalent. Do not inflate creation totals.
 4. Animal visual ≠ barn. Livestock species require independent rigged models and husbandry simulation; housing, milking equipment, feed stores and processing facilities are separate where gameplay requires them.
@@ -1706,9 +1506,9 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 - Original approved category allocation: **1,170 slots** (not 1,170 individually named meshes).
 - Earlier named active creation-review concepts: **233**.
-- Newly named foods: **500** recipe/inventory definitions.
+- Newly named foods: **300** recipe/inventory definitions.
 - Newly named support concepts: **180** (subject to reuse and deduplication).
-- Total active named planning entries, mixing asset concepts and recipe definitions: **913**. This is **not** a verified count of unique Blender assets to create.
+- Total active named planning entries, mixing asset concepts and recipe definitions: **713**. This is **not** a verified count of unique Blender assets to create.
 
 
 ## OriginFall original-fiction ecology, metals and engineering — gameplay-linked creation review
@@ -1851,8 +1651,15 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 ### Planning counts after this addition
 
-- Previously active named planning entries: **913** (233 other asset concepts + 500 foods + 180 food support concepts).
+- Previously active named planning entries: **713** (233 other asset concepts + 300 foods + 180 food support concepts).
 - New original-fiction creation-review concepts: **100**.
-- **Current named planning entries: 1013.** These mix recipes, material definitions and potential 3D asset concepts, and may overlap.
-- Original approved category allocation: **1,170 slots**, separately tracked; **combined slots plus entries: 2183**. This is **not a unique missing Blender model count**.
+- **Current named planning entries: 813.** These mix recipes, material definitions and potential 3D asset concepts, and may overlap.
+- Original approved category allocation: **1,170 slots**, separately tracked; **combined slots plus entries: 1983**. This is **not a unique missing Blender model count**.
 - Checked completed primary visuals at review: **2,483**; no completion status changed.
+
+
+### Food catalog reduction audit — 27 December 2026
+
+Removed **200 non-Indian food definitions** from the active food catalog at user request; retained **all 125 Indian foods** and **175 other-world foods**, for exactly **300 food definitions**. The first 200 non-Indian entries in the prior 500-item regional ordering were removed; the remaining food rows were renumbered 1–300. No Indian dishes, supporting crops, seeds, shops, machinery or farms were deleted. The removed recipes were planning entries, not completed 3D models.
+
+**Updated totals:** 233 earlier active concepts + 300 foods + 180 food-support concepts + 100 fictional concepts = **813 named planning entries**, plus 1,170 original approved category allocation slots = **1,983 combined slots and entries** (not a deduplicated missing-model count).
