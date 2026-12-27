@@ -1,0 +1,454 @@
+{
+  "asset_count": 19,
+  "assets": [
+    {
+      "id": "PRS-000083",
+      "name": "Fertile chicken egg",
+      "queue_row": "| 25 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Fertile chicken egg | Incubation input |",
+      "number": 25,
+      "lod_triangles": {
+        "MASTER": 1584,
+        "R0": 588,
+        "R1": 240,
+        "R2": 126
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000084",
+      "name": "Goose egg",
+      "queue_row": "| 28 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Goose egg | Cooking and preservation |",
+      "number": 28,
+      "lod_triangles": {
+        "MASTER": 1056,
+        "R0": 392,
+        "R1": 160,
+        "R2": 84
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000085",
+      "name": "Turkey egg",
+      "queue_row": "| 29 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Turkey egg | Breeding and food |",
+      "number": 29,
+      "lod_triangles": {
+        "MASTER": 1644,
+        "R0": 618,
+        "R1": 252,
+        "R2": 126
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000086",
+      "name": "Quail egg",
+      "queue_row": "| 30 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Quail egg | Small egg food and market |",
+      "number": 30,
+      "lod_triangles": {
+        "MASTER": 3372,
+        "R0": 1284,
+        "R1": 528,
+        "R2": 252
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000087",
+      "name": "Ostrich egg",
+      "queue_row": "| 31 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Ostrich egg | Large specialty food and craft shell |",
+      "number": 31,
+      "lod_triangles": {
+        "MASTER": 528,
+        "R0": 196,
+        "R1": 80,
+        "R2": 42
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000088",
+      "name": "Hatching egg tray",
+      "queue_row": "| 32 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Hatching egg tray | Transport and incubator feed |",
+      "number": 32,
+      "lod_triangles": {
+        "MASTER": 3288,
+        "R0": 1296,
+        "R1": 600,
+        "R2": 372
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000089",
+      "name": "Day-old chick crate",
+      "queue_row": "| 33 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Day-old chick crate | Safe hatchery transport |",
+      "number": 33,
+      "lod_triangles": {
+        "MASTER": 228,
+        "R0": 180,
+        "R1": 132,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000090",
+      "name": "Chicken feed grain mix",
+      "queue_row": "| 34 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Chicken feed grain mix | Poultry nutrition |",
+      "number": 34,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000091",
+      "name": "Turkey starter feed",
+      "queue_row": "| 35 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Turkey starter feed | Turkey juvenile nutrition |",
+      "number": 35,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000092",
+      "name": "Waterfowl feed pellet",
+      "queue_row": "| 36 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Waterfowl feed pellet | Duck and goose nutrition |",
+      "number": 36,
+      "lod_triangles": {
+        "MASTER": 2888,
+        "R0": 928,
+        "R1": 300,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000093",
+      "name": "Calcium oyster-shell grit",
+      "queue_row": "| 37 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Calcium oyster-shell grit | Eggshell health |",
+      "number": 37,
+      "lod_triangles": {
+        "MASTER": 7880,
+        "R0": 1328,
+        "R1": 420,
+        "R2": 132
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000094",
+      "name": "Poultry bedding straw",
+      "queue_row": "| 38 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Poultry bedding straw | Hygiene and compost |",
+      "number": 38,
+      "lod_triangles": {
+        "MASTER": 1568,
+        "R0": 596,
+        "R1": 228,
+        "R2": 80
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000095",
+      "name": "Chicken meat carcass product",
+      "queue_row": "| 39 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Chicken meat carcass product | Butcher and kitchen ingredient |",
+      "number": 39,
+      "lod_triangles": {
+        "MASTER": 2304,
+        "R0": 768,
+        "R1": 288,
+        "R2": 160
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000096",
+      "name": "Turkey meat product",
+      "queue_row": "| 40 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Turkey meat product | Butcher and kitchen ingredient |",
+      "number": 40,
+      "lod_triangles": {
+        "MASTER": 2304,
+        "R0": 768,
+        "R1": 288,
+        "R2": 160
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000097",
+      "name": "Duck meat product",
+      "queue_row": "| 41 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Duck meat product | Butcher and kitchen ingredient |",
+      "number": 41,
+      "lod_triangles": {
+        "MASTER": 2304,
+        "R0": 768,
+        "R1": 288,
+        "R2": 160
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000098",
+      "name": "Poultry feather bundle",
+      "queue_row": "| 43 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Poultry feather bundle | Insulation and craft input |",
+      "number": 43,
+      "lod_triangles": {
+        "MASTER": 1680,
+        "R0": 648,
+        "R1": 260,
+        "R2": 60
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000099",
+      "name": "Down feather bundle",
+      "queue_row": "| 44 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Down feather bundle | Warm clothing and bedding |",
+      "number": 44,
+      "lod_triangles": {
+        "MASTER": 1680,
+        "R0": 648,
+        "R1": 260,
+        "R2": 60
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000100",
+      "name": "Poultry manure compost stock",
+      "queue_row": "| 45 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Poultry manure compost stock | Soil fertility with safe treatment |",
+      "number": 45,
+      "lod_triangles": {
+        "MASTER": 8744,
+        "R0": 1616,
+        "R1": 516,
+        "R2": 172
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    },
+    {
+      "id": "PRS-000101",
+      "name": "Egg carton pack",
+      "queue_row": "| 46 | \u2b1c Check existing and earlier queue \u2192 create only if missing | Poultry inputs, products and materials | Egg carton pack | Retail and transport packaging |",
+      "number": 46,
+      "lod_triangles": {
+        "MASTER": 3300,
+        "R0": 1308,
+        "R1": 612,
+        "R2": 384
+      },
+      "material_count": 1,
+      "placement": "representative poultry resource/packaging stock; quantity, welfare, food safety and processing simulation deferred"
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000083_R0": 588,
+    "PRS-000083_R1": 240,
+    "PRS-000083_R2": 126,
+    "PRS-000084_R0": 392,
+    "PRS-000084_R1": 160,
+    "PRS-000084_R2": 84,
+    "PRS-000085_R0": 618,
+    "PRS-000085_R1": 252,
+    "PRS-000085_R2": 126,
+    "PRS-000086_R0": 1284,
+    "PRS-000086_R1": 528,
+    "PRS-000086_R2": 252,
+    "PRS-000087_R0": 196,
+    "PRS-000087_R1": 80,
+    "PRS-000087_R2": 42,
+    "PRS-000088_R0": 1296,
+    "PRS-000088_R1": 600,
+    "PRS-000088_R2": 372,
+    "PRS-000089_R0": 180,
+    "PRS-000089_R1": 132,
+    "PRS-000089_R2": 120,
+    "PRS-000090_R0": 1328,
+    "PRS-000090_R1": 420,
+    "PRS-000090_R2": 132,
+    "PRS-000091_R0": 1328,
+    "PRS-000091_R1": 420,
+    "PRS-000091_R2": 132,
+    "PRS-000092_R0": 928,
+    "PRS-000092_R1": 300,
+    "PRS-000092_R2": 132,
+    "PRS-000093_R0": 1328,
+    "PRS-000093_R1": 420,
+    "PRS-000093_R2": 132,
+    "PRS-000094_R0": 596,
+    "PRS-000094_R1": 228,
+    "PRS-000094_R2": 80,
+    "PRS-000095_R0": 768,
+    "PRS-000095_R1": 288,
+    "PRS-000095_R2": 160,
+    "PRS-000096_R0": 768,
+    "PRS-000096_R1": 288,
+    "PRS-000096_R2": 160,
+    "PRS-000097_R0": 768,
+    "PRS-000097_R1": 288,
+    "PRS-000097_R2": 160,
+    "PRS-000098_R0": 648,
+    "PRS-000098_R1": 260,
+    "PRS-000098_R2": 60,
+    "PRS-000099_R0": 648,
+    "PRS-000099_R1": 260,
+    "PRS-000099_R2": 60,
+    "PRS-000100_R0": 1616,
+    "PRS-000100_R1": 516,
+    "PRS-000100_R2": 172,
+    "PRS-000101_R0": 1308,
+    "PRS-000101_R1": 612,
+    "PRS-000101_R2": 384
+  },
+  "source_meshes": 76,
+  "visual_review": "all 19 R0 resources inspected; revised realistic resting egg orientation and subtle dark speckles, differentiated down vane edge and compost straw residue",
+  "geometry_report": "geometry.json; nondegeneracy squared-cross threshold 1e-16 m^4 for small actual stock geometry",
+  "icons_atlas": {
+    "PRS-000083": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000084": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000085": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000086": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000087": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000088": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000089": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "PRS-000090": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "PRS-000091": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "PRS-000092": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "PRS-000093": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "PRS-000094": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "PRS-000095": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "PRS-000096": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "PRS-000097": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "PRS-000098": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "PRS-000099": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "PRS-000100": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "PRS-000101": [
+      384,
+      384,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured",
+  "limitations": "Resource visuals and ordinary non-graphic dressed food ingredients only; food safety, actual livestock welfare, live cargo, quantities, recipes and simulation deferred."
+}

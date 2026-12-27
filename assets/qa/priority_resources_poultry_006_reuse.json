@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Table chicken egg",
+    "queue_row": "| 26 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Table chicken egg | Household and shop food |",
+    "id": "PRS-000083",
+    "proof": "Shared visually equivalent resource morphology at gameplay scale. Retain independent species/food, fertility, nutrition, supply metadata and possible material/scale variant without adding new primary."
+  },
+  {
+    "name": "Duck egg",
+    "queue_row": "| 27 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Duck egg | Cooking and preservation |",
+    "id": "PRS-000083",
+    "proof": "Shared visually equivalent resource morphology at gameplay scale. Retain independent species/food, fertility, nutrition, supply metadata and possible material/scale variant without adding new primary."
+  },
+  {
+    "name": "Goose meat product",
+    "queue_row": "| 42 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Goose meat product | Butcher and kitchen ingredient |",
+    "id": "PRS-000097",
+    "proof": "Shared visually equivalent resource morphology at gameplay scale. Retain independent species/food, fertility, nutrition, supply metadata and possible material/scale variant without adding new primary."
+  }
+]

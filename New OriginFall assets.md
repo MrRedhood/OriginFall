@@ -1147,28 +1147,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed item | Usage |
 |---:|---|---|---|---|
-| 25 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Fertile chicken egg | Incubation input |
-| 26 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Table chicken egg | Household and shop food |
-| 27 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Duck egg | Cooking and preservation |
-| 28 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Goose egg | Cooking and preservation |
-| 29 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey egg | Breeding and food |
-| 30 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Quail egg | Small egg food and market |
-| 31 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Ostrich egg | Large specialty food and craft shell |
-| 32 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Hatching egg tray | Transport and incubator feed |
-| 33 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Day-old chick crate | Safe hatchery transport |
-| 34 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Chicken feed grain mix | Poultry nutrition |
-| 35 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey starter feed | Turkey juvenile nutrition |
-| 36 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Waterfowl feed pellet | Duck and goose nutrition |
-| 37 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Calcium oyster-shell grit | Eggshell health |
-| 38 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry bedding straw | Hygiene and compost |
-| 39 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Chicken meat carcass product | Butcher and kitchen ingredient |
-| 40 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey meat product | Butcher and kitchen ingredient |
-| 41 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Duck meat product | Butcher and kitchen ingredient |
-| 42 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Goose meat product | Butcher and kitchen ingredient |
-| 43 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry feather bundle | Insulation and craft input |
-| 44 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Down feather bundle | Warm clothing and bedding |
-| 45 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry manure compost stock | Soil fertility with safe treatment |
-| 46 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Egg carton pack | Retail and transport packaging |
 | 55 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Waterfowl pond filtration module | Duck and goose water quality |
 | 61 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry water trough and nipple line | Safe drinking water |
 | 62 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |
@@ -2262,3 +2240,33 @@ Latest checked primary count: **3198**. These checked rows are no longer in the 
 | ✅ Reuse | Livestock auction and inspection yard | PBL-000107 | same livestock inspection and market pens exterior; gameplay auction distinct. |
 
 Latest checked primary count: **3239**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority poultry products and materials 006
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Fertile chicken egg | PRS-000083 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Goose egg | PRS-000084 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Turkey egg | PRS-000085 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Quail egg | PRS-000086 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Ostrich egg | PRS-000087 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Hatching egg tray | PRS-000088 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Day-old chick crate | PRS-000089 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Chicken feed grain mix | PRS-000090 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Turkey starter feed | PRS-000091 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Waterfowl feed pellet | PRS-000092 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Calcium oyster-shell grit | PRS-000093 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Poultry bedding straw | PRS-000094 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Chicken meat carcass product | PRS-000095 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Turkey meat product | PRS-000096 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Duck meat product | PRS-000097 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Poultry feather bundle | PRS-000098 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Down feather bundle | PRS-000099 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Poultry manure compost stock | PRS-000100 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | Egg carton pack | PRS-000101 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ Reuse | Table chicken egg | PRS-000083 | Shared visually equivalent resource morphology at gameplay scale. Retain independent species/food, fertility, nutrition, supply metadata and possible material/scale variant without adding new primary. |
+| ✅ Reuse | Duck egg | PRS-000083 | Shared visually equivalent resource morphology at gameplay scale. Retain independent species/food, fertility, nutrition, supply metadata and possible material/scale variant without adding new primary. |
+| ✅ Reuse | Goose meat product | PRS-000097 | Shared visually equivalent resource morphology at gameplay scale. Retain independent species/food, fertility, nutrition, supply metadata and possible material/scale variant without adding new primary. |
+
+Latest checked primary count: **3258**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

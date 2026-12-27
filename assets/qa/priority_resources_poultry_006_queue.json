@@ -1,0 +1,116 @@
+[
+  {
+    "id": "PRS-000083",
+    "name": "Fertile chicken egg",
+    "queue_row": "| 25 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Fertile chicken egg | Incubation input |",
+    "number": 25
+  },
+  {
+    "id": "PRS-000084",
+    "name": "Goose egg",
+    "queue_row": "| 28 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Goose egg | Cooking and preservation |",
+    "number": 28
+  },
+  {
+    "id": "PRS-000085",
+    "name": "Turkey egg",
+    "queue_row": "| 29 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey egg | Breeding and food |",
+    "number": 29
+  },
+  {
+    "id": "PRS-000086",
+    "name": "Quail egg",
+    "queue_row": "| 30 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Quail egg | Small egg food and market |",
+    "number": 30
+  },
+  {
+    "id": "PRS-000087",
+    "name": "Ostrich egg",
+    "queue_row": "| 31 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Ostrich egg | Large specialty food and craft shell |",
+    "number": 31
+  },
+  {
+    "id": "PRS-000088",
+    "name": "Hatching egg tray",
+    "queue_row": "| 32 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Hatching egg tray | Transport and incubator feed |",
+    "number": 32
+  },
+  {
+    "id": "PRS-000089",
+    "name": "Day-old chick crate",
+    "queue_row": "| 33 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Day-old chick crate | Safe hatchery transport |",
+    "number": 33
+  },
+  {
+    "id": "PRS-000090",
+    "name": "Chicken feed grain mix",
+    "queue_row": "| 34 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Chicken feed grain mix | Poultry nutrition |",
+    "number": 34
+  },
+  {
+    "id": "PRS-000091",
+    "name": "Turkey starter feed",
+    "queue_row": "| 35 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey starter feed | Turkey juvenile nutrition |",
+    "number": 35
+  },
+  {
+    "id": "PRS-000092",
+    "name": "Waterfowl feed pellet",
+    "queue_row": "| 36 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Waterfowl feed pellet | Duck and goose nutrition |",
+    "number": 36
+  },
+  {
+    "id": "PRS-000093",
+    "name": "Calcium oyster-shell grit",
+    "queue_row": "| 37 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Calcium oyster-shell grit | Eggshell health |",
+    "number": 37
+  },
+  {
+    "id": "PRS-000094",
+    "name": "Poultry bedding straw",
+    "queue_row": "| 38 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry bedding straw | Hygiene and compost |",
+    "number": 38
+  },
+  {
+    "id": "PRS-000095",
+    "name": "Chicken meat carcass product",
+    "queue_row": "| 39 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Chicken meat carcass product | Butcher and kitchen ingredient |",
+    "number": 39
+  },
+  {
+    "id": "PRS-000096",
+    "name": "Turkey meat product",
+    "queue_row": "| 40 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Turkey meat product | Butcher and kitchen ingredient |",
+    "number": 40
+  },
+  {
+    "id": "PRS-000097",
+    "name": "Duck meat product",
+    "queue_row": "| 41 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Duck meat product | Butcher and kitchen ingredient |",
+    "number": 41
+  },
+  {
+    "id": "PRS-000098",
+    "name": "Poultry feather bundle",
+    "queue_row": "| 43 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry feather bundle | Insulation and craft input |",
+    "number": 43
+  },
+  {
+    "id": "PRS-000099",
+    "name": "Down feather bundle",
+    "queue_row": "| 44 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Down feather bundle | Warm clothing and bedding |",
+    "number": 44
+  },
+  {
+    "id": "PRS-000100",
+    "name": "Poultry manure compost stock",
+    "queue_row": "| 45 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry manure compost stock | Soil fertility with safe treatment |",
+    "number": 45
+  },
+  {
+    "id": "PRS-000101",
+    "name": "Egg carton pack",
+    "queue_row": "| 46 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Egg carton pack | Retail and transport packaging |",
+    "number": 46
+  }
+]

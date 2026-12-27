@@ -32,7 +32,8 @@
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
 | Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
-| **TOTAL** | **3239** | **Unique primary IDs; LODs/aliases excluded** |
+| Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| **TOTAL** | **3258** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3480,3 +3481,28 @@
 | ✅ | PBL-000130 | Olive grove module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
 | ✅ | PBL-000131 | Grape vineyard module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
 | ✅ | PBL-000132 | Sugar beet field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+
+
+### Priority poultry products and materials 006 — 19 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000083 | Fertile chicken egg | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000084 | Goose egg | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000085 | Turkey egg | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000086 | Quail egg | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000087 | Ostrich egg | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000088 | Hatching egg tray | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000089 | Day-old chick crate | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000090 | Chicken feed grain mix | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000091 | Turkey starter feed | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000092 | Waterfowl feed pellet | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000093 | Calcium oyster-shell grit | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000094 | Poultry bedding straw | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000095 | Chicken meat carcass product | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000096 | Turkey meat product | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000097 | Duck meat product | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000098 | Poultry feather bundle | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000099 | Down feather bundle | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000100 | Poultry manure compost stock | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
+| ✅ | PRS-000101 | Egg carton pack | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
