@@ -1,0 +1,1572 @@
+{
+  "pack": "Island Longhouses 123",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001221",
+      "name": "Tropical Palm Island Longhouse",
+      "geometry_signature": "Palm stilt hall with thatch canopy",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001221 Tropical Palm Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001221_MASTER",
+          "triangles": 686,
+          "vertices": 1364
+        },
+        "R0": {
+          "object": "BLD-001221_R0",
+          "triangles": 686,
+          "vertices": 1364
+        },
+        "R1": {
+          "object": "BLD-001221_R1",
+          "triangles": 310,
+          "vertices": 616
+        },
+        "R2": {
+          "object": "BLD-001221_R2",
+          "triangles": 86,
+          "vertices": 174
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001221_frame",
+          "triangles": 346
+        },
+        "damaged": {
+          "object": "BLD-001221_damaged",
+          "triangles": 317
+        },
+        "ruined": {
+          "object": "BLD-001221_ruined",
+          "triangles": 154
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 686,
+          "vertices": 1364,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.009999999776482582,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.464044570922852,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "62ca9237251d7f4952d3839bd31d57d4ee59b9428a81eeebf59273c0a55c138c"
+        },
+        "R1": {
+          "triangles": 310,
+          "vertices": 616,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.009999999776482582,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.464044570922852,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "93cf935855efcae3640b278211e5f982d168375ca3ac293f2793e2b15f72bca0"
+        },
+        "R2": {
+          "triangles": 86,
+          "vertices": 174,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.462178707122803,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ab93cc2627c9c96bda67b59ccbbce7a9a2c001e24d991b782a27be7469db88a"
+        },
+        "frame": {
+          "triangles": 346,
+          "vertices": 674,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            3.5412185192108154,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96950de92ec3cb68e45aa193a3b07a12648f621143c56bf7437a1aa67ffa3a3b"
+        },
+        "damaged": {
+          "triangles": 317,
+          "vertices": 629,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            -0.009999999776482582,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            5.462178707122803,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fcfc0643dd6b0580eda8835beebc1ed9bda5db1cbab57eade037463b73d0a286"
+        },
+        "ruined": {
+          "triangles": 154,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -8.5,
+            0.0,
+            -7.5
+          ],
+          "max_meters": [
+            8.5,
+            3.303386688232422,
+            7.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5411e13b2b185c09c45d9f75ef3924d59b54ce97fa372e4e7e36fa93b91658f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001222",
+      "name": "Temperate Timber Island Longhouse",
+      "geometry_signature": "Timber ridge and offset cross vestibule",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001222 Temperate Timber Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001222_MASTER",
+          "triangles": 768,
+          "vertices": 1528
+        },
+        "R0": {
+          "object": "BLD-001222_R0",
+          "triangles": 768,
+          "vertices": 1528
+        },
+        "R1": {
+          "object": "BLD-001222_R1",
+          "triangles": 344,
+          "vertices": 684
+        },
+        "R2": {
+          "object": "BLD-001222_R2",
+          "triangles": 130,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001222_frame",
+          "triangles": 440
+        },
+        "damaged": {
+          "object": "BLD-001222_damaged",
+          "triangles": 360
+        },
+        "ruined": {
+          "object": "BLD-001222_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 768,
+          "vertices": 1528,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.67098331451416,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06576a0ea0f73d25957e1390421fcd890c126f542d68f6c9da0443a07c4b001c"
+        },
+        "R1": {
+          "triangles": 344,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.664052486419678,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ee37ea32c1ab3fbf6a80bf41eca1053bb811a1fff8f5b9afccfceb75af15e29"
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.68074369430542,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a80d2dd165f2e3ea80c86618a43e522ef951a0a4e0d0a72c027b3c8f4eb5732"
+        },
+        "frame": {
+          "triangles": 440,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.381218433380127,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c021c06a89ad0d36e30e55e979ca124f1d328d81ef853f9a1bae44d758465ae"
+        },
+        "damaged": {
+          "triangles": 360,
+          "vertices": 720,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            5.5699944496154785,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e97baf9ea2a51c84242f1097590ff28531b6506114c38d8c708d9601a54176fc"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.5449179410934448,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "260b3eb7e564b66f1102b7eb80c68875c6cf79b94d7dbe19c723e1d42a8f511f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001223",
+      "name": "Coral-Lime Masonry Island Longhouse",
+      "geometry_signature": "Lime gallery and tiled hip",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001223 Coral-Lime Masonry Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001223_MASTER",
+          "triangles": 454,
+          "vertices": 902
+        },
+        "R0": {
+          "object": "BLD-001223_R0",
+          "triangles": 454,
+          "vertices": 902
+        },
+        "R1": {
+          "object": "BLD-001223_R1",
+          "triangles": 292,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-001223_R2",
+          "triangles": 90,
+          "vertices": 182
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001223_frame",
+          "triangles": 332
+        },
+        "damaged": {
+          "object": "BLD-001223_damaged",
+          "triangles": 311
+        },
+        "ruined": {
+          "object": "BLD-001223_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 454,
+          "vertices": 902,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.302800178527832,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66aa48fb37725d4bd5fd2d9a399a874cdfdc7fd8ef79509e0245b43e68f0b24a"
+        },
+        "R1": {
+          "triangles": 292,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.301085472106934,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5d3b136af5ecc1bad28dd59ccb139951831c7c1580a5f2438650049843c8453"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 182,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.301085472106934,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0249debcc9a12be5a93871addd57792c775b9c9f3860c6211e1d4ae08ae4ac1"
+        },
+        "frame": {
+          "triangles": 332,
+          "vertices": 648,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.4812185764312744,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f4e3d37653361094622137205576c31ff32259faedd96a1886facf0828571b5"
+        },
+        "damaged": {
+          "triangles": 311,
+          "vertices": 619,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.301085472106934,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "be27c60c7e92611d26ef7fafcb1712eb439ea3615567701acacf145851cf1206"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.545566976070404,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fcbdaef4fa84e8e2907e2be8afa13705507c061763a2e1f9a1844ec3a485aa0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001224",
+      "name": "Volcanic Basalt Island Longhouse",
+      "geometry_signature": "Dark stone hall with paired stacks",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001224 Volcanic Basalt Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001224_MASTER",
+          "triangles": 490,
+          "vertices": 964
+        },
+        "R0": {
+          "object": "BLD-001224_R0",
+          "triangles": 490,
+          "vertices": 964
+        },
+        "R1": {
+          "object": "BLD-001224_R1",
+          "triangles": 248,
+          "vertices": 488
+        },
+        "R2": {
+          "object": "BLD-001224_R2",
+          "triangles": 102,
+          "vertices": 204
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001224_frame",
+          "triangles": 268
+        },
+        "damaged": {
+          "object": "BLD-001224_damaged",
+          "triangles": 256
+        },
+        "ruined": {
+          "object": "BLD-001224_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 490,
+          "vertices": 964,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.369999885559082,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0fbc684a107ec8705f302f65f42a42fb7cdbdde68ad78c673b37a68421b9d331"
+        },
+        "R1": {
+          "triangles": 248,
+          "vertices": 488,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.369999885559082,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "019dd3049ab22674fac8695d77036a3b8efd21a471b6651c9a072ec472e3ba9f"
+        },
+        "R2": {
+          "triangles": 102,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.369999885559082,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d69b574121d462131e11f63923e1cd2ddb04593cc9a51afe01537460873b5109"
+        },
+        "frame": {
+          "triangles": 268,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            3.0812184810638428,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcac7d2d50ff2590c80d3f3743ad5993722648659b137daf430b19fde92e6031"
+        },
+        "damaged": {
+          "triangles": 256,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            5.369999885559082,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a99b076b9dd26129ca9e769a91f81d067da5916dc9374d59b2b83fa1aa637697"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            9.5,
+            0.6375014185905457,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9df33a3c718bc798b5e5a59598abad961751c9198605d9c4f38eeae211b9a798"
+        }
+      }
+    },
+    {
+      "id": "BLD-001225",
+      "name": "Mangrove Pile Island Longhouse",
+      "geometry_signature": "Paired reed pile halls with turned wing",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001225 Mangrove Pile Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001225_MASTER",
+          "triangles": 914,
+          "vertices": 1820
+        },
+        "R0": {
+          "object": "BLD-001225_R0",
+          "triangles": 914,
+          "vertices": 1820
+        },
+        "R1": {
+          "object": "BLD-001225_R1",
+          "triangles": 466,
+          "vertices": 928
+        },
+        "R2": {
+          "object": "BLD-001225_R2",
+          "triangles": 166,
+          "vertices": 334
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001225_frame",
+          "triangles": 538
+        },
+        "damaged": {
+          "object": "BLD-001225_damaged",
+          "triangles": 469
+        },
+        "ruined": {
+          "object": "BLD-001225_ruined",
+          "triangles": 154
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 914,
+          "vertices": 1820,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.016499999910593033,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.730983734130859,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f55ef53ecef905a881977d7040dcd21dbc575fc92fb541b31eeac7a9a1adc6e1"
+        },
+        "R1": {
+          "triangles": 466,
+          "vertices": 928,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.016499999910593033,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.724052906036377,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "82693d705ff6f6ba6787c086f81b17eea3f2aa27ed6070b683c0f05068c8ee4c"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 334,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.740744113922119,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3ff728d0ceb6a9c5c30de2bd58db3d67e8eef3f8fd88aa2adf703d3bda7798b"
+        },
+        "frame": {
+          "triangles": 538,
+          "vertices": 1046,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            3.9912185668945312,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "482a476b0f3edc8a66bd7fe15716ed0e039576e4cc976d6628f906ba5327f941"
+        },
+        "damaged": {
+          "triangles": 469,
+          "vertices": 935,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            -0.016499999910593033,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            5.6299943923950195,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8a0a5f6878c3a66ee0ef1303465351f2043361fcd5ddcf34d8477178c73570e5"
+        },
+        "ruined": {
+          "triangles": 154,
+          "vertices": 302,
+          "materials": 1,
+          "min_meters": [
+            -9.5,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            9.5,
+            2.804417371749878,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2dbc0f4cd1aeb74b78c7d71f2f524f533348189e5debe389091b1a4e641f653"
+        }
+      }
+    },
+    {
+      "id": "BLD-001226",
+      "name": "Windward Island Island Longhouse",
+      "geometry_signature": "Low windward ridge and end lodge",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001226 Windward Island Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001226_MASTER",
+          "triangles": 624,
+          "vertices": 1236
+        },
+        "R0": {
+          "object": "BLD-001226_R0",
+          "triangles": 624,
+          "vertices": 1236
+        },
+        "R1": {
+          "object": "BLD-001226_R1",
+          "triangles": 372,
+          "vertices": 740
+        },
+        "R2": {
+          "object": "BLD-001226_R2",
+          "triangles": 90,
+          "vertices": 184
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001226_frame",
+          "triangles": 520
+        },
+        "damaged": {
+          "object": "BLD-001226_damaged",
+          "triangles": 410
+        },
+        "ruined": {
+          "object": "BLD-001226_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 624,
+          "vertices": 1236,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.90238618850708,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18cb0d7839701a229cdcc442eae274a7e95d539798e9f085dca9c05a9a14d7d9"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 740,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.900217294692993,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d11846a98a35d954f7d1855d356264457b1bd84c0ef21e4c343908d0f4e5c613"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 184,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.8967819213867188,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8764b96d84106f384be6b5bb0f6c1da6fb402cc35018cc29d67e0a93fd90e843"
+        },
+        "frame": {
+          "triangles": 520,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            2.881218433380127,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "995414e31b1c96fae4b98dd42bdd5901941ae8d56512042afd89a4da9fce98d2"
+        },
+        "damaged": {
+          "triangles": 410,
+          "vertices": 814,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            3.8967819213867188,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92635a0cdcd4d3232530748ae9e988b535dba09fc8c06ac66ae08de201382ee1"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.6469922065734863,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55a0b5add57c0915f9ae6bca04992581907f901ebfd769a2e5b77a44d1422402"
+        }
+      }
+    },
+    {
+      "id": "BLD-001227",
+      "name": "Cyclone-Resistant Island Longhouse",
+      "geometry_signature": "Broad tin hip with centered portico",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001227 Cyclone-Resistant Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001227_MASTER",
+          "triangles": 450,
+          "vertices": 896
+        },
+        "R0": {
+          "object": "BLD-001227_R0",
+          "triangles": 450,
+          "vertices": 896
+        },
+        "R1": {
+          "object": "BLD-001227_R1",
+          "triangles": 230,
+          "vertices": 460
+        },
+        "R2": {
+          "object": "BLD-001227_R2",
+          "triangles": 84,
+          "vertices": 172
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001227_frame",
+          "triangles": 284
+        },
+        "damaged": {
+          "object": "BLD-001227_damaged",
+          "triangles": 244
+        },
+        "ruined": {
+          "object": "BLD-001227_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 450,
+          "vertices": 896,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.1518754959106445,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2f83176673af22aae5ee71bfaf6c75b5c78eb63433e54479f88154d53028b81"
+        },
+        "R1": {
+          "triangles": 230,
+          "vertices": 460,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.151025772094727,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61f40b82c240f74c50e27e8bc0ccac2786d7e424b5b8bd70e6ac3c089c96c9b3"
+        },
+        "R2": {
+          "triangles": 84,
+          "vertices": 172,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.140528202056885,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bafc0d8d51f38eecc86459991a2183d22a4b064722d73b9b1405180d987a77e7"
+        },
+        "frame": {
+          "triangles": 284,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            2.881218433380127,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b45bbb9c6d1c711e35b597de514f7104f5594d55c57f0dd894080bcf708f2cb"
+        },
+        "damaged": {
+          "triangles": 244,
+          "vertices": 486,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            4.140528202056885,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95349426d1e533e52d42fcad53ddc8807c7130829567d4e545e05a33836c1ac3"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.5443326830863953,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1412f4f6c3974fb5ce83af150988dc9e2c26e3fe870572d69e969c4175e0f41f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001228",
+      "name": "Tidal Lagoon Island Longhouse",
+      "geometry_signature": "Raised lagoon hall with paired landings",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001228 Tidal Lagoon Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001228_MASTER",
+          "triangles": 696,
+          "vertices": 1386
+        },
+        "R0": {
+          "object": "BLD-001228_R0",
+          "triangles": 696,
+          "vertices": 1386
+        },
+        "R1": {
+          "object": "BLD-001228_R1",
+          "triangles": 296,
+          "vertices": 590
+        },
+        "R2": {
+          "object": "BLD-001228_R2",
+          "triangles": 158,
+          "vertices": 318
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001228_frame",
+          "triangles": 272
+        },
+        "damaged": {
+          "object": "BLD-001228_damaged",
+          "triangles": 303
+        },
+        "ruined": {
+          "object": "BLD-001228_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 696,
+          "vertices": 1386,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.013000000268220901,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.763721942901611,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c93fec83d1e57ec7013ad688d5426add8df8faa6ac09ddb345705b7c9b7a47e2"
+        },
+        "R1": {
+          "triangles": 296,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.013000000268220901,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.763721942901611,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f35a406915e799041e14f70744f3cd861ddbd1ce962451171f2e171f09aa54c9"
+        },
+        "R2": {
+          "triangles": 158,
+          "vertices": 318,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.763721942901611,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "53716c371fa42b53320ad4fecc1dfbc0c9674b245263c57308a8d3806122ed03"
+        },
+        "frame": {
+          "triangles": 272,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            3.4912185668945312,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cfd0227dc6dfa82ed923a862b3611463770717b76be89ae4a30aee1ba0ca2be"
+        },
+        "damaged": {
+          "triangles": 303,
+          "vertices": 603,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            -0.013000000268220901,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            4.763721942901611,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "efac0124851652b5183cf834d6c121428ab1afe960ef3d74efbe780832a64168"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -9.0
+          ],
+          "max_meters": [
+            10.0,
+            0.5429761409759521,
+            9.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "270997e8bc184af50f000020413e872e7f513cc1c9b4392c8f5cb455728caccb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001229",
+      "name": "Cold Maritime Island Longhouse",
+      "geometry_signature": "Steep roof with central stone cross gable",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001229 Cold Maritime Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001229_MASTER",
+          "triangles": 778,
+          "vertices": 1540
+        },
+        "R0": {
+          "object": "BLD-001229_R0",
+          "triangles": 778,
+          "vertices": 1540
+        },
+        "R1": {
+          "object": "BLD-001229_R1",
+          "triangles": 376,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001229_R2",
+          "triangles": 130,
+          "vertices": 260
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001229_frame",
+          "triangles": 472
+        },
+        "damaged": {
+          "object": "BLD-001229_damaged",
+          "triangles": 392
+        },
+        "ruined": {
+          "object": "BLD-001229_ruined",
+          "triangles": 160
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 778,
+          "vertices": 1540,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.270983695983887,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6ea7f45504f54d2fc7630b5b7550192467323994495cdc70cb0b4fa45ba8c17"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.264052867889404,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2b3cf58663893ff9bf185673cea98ef7bcbf3a39b67fd92167fa43e0a666771"
+        },
+        "R2": {
+          "triangles": 130,
+          "vertices": 260,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.2807440757751465,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ec4cb29aed4405707e1b9887e3276162c5848713492303cb5adb32f1955bb03"
+        },
+        "frame": {
+          "triangles": 472,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            3.681218385696411,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "abed8dc81d947445ed3f19d5db3c151b358be3c4862e50acb03a14238645b6e3"
+        },
+        "damaged": {
+          "triangles": 392,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            6.169994354248047,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2570bb1c8c357d333a62f5d3fac6892edf451813a67b3a6ef91176c0f1ede77e"
+        },
+        "ruined": {
+          "triangles": 160,
+          "vertices": 312,
+          "materials": 1,
+          "min_meters": [
+            -9.0,
+            0.0,
+            -8.0
+          ],
+          "max_meters": [
+            9.0,
+            0.6380399465560913,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b1b79524dcb45006c377fc7eef4b40b9296c2583e512773ba1d3dece863387c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001230",
+      "name": "Salt-Resistant Modern Island Longhouse",
+      "geometry_signature": "Flat stepped end tower and sunshade",
+      "material": "shared island longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001230 Salt-Resistant Modern Island Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001230_MASTER",
+          "triangles": 620,
+          "vertices": 1232
+        },
+        "R0": {
+          "object": "BLD-001230_R0",
+          "triangles": 620,
+          "vertices": 1232
+        },
+        "R1": {
+          "object": "BLD-001230_R1",
+          "triangles": 416,
+          "vertices": 828
+        },
+        "R2": {
+          "object": "BLD-001230_R2",
+          "triangles": 102,
+          "vertices": 204
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001230_frame",
+          "triangles": 488
+        },
+        "damaged": {
+          "object": "BLD-001230_damaged",
+          "triangles": 464
+        },
+        "ruined": {
+          "object": "BLD-001230_ruined",
+          "triangles": 128
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 620,
+          "vertices": 1232,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.914999961853027,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b27ae212da2e825c805e41cd121caecb77a62108c67bdbb151d7c39255ed0b55"
+        },
+        "R1": {
+          "triangles": 416,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.914999961853027,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ada655d1a4e1ac21ac805024a677e3d82b8af423dee967ab2a38d0c34d566045"
+        },
+        "R2": {
+          "triangles": 102,
+          "vertices": 204,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.769999980926514,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43530463c9b77da17c3adab8f96e512611891cb9ffcd9f06757a339974407c5b"
+        },
+        "frame": {
+          "triangles": 488,
+          "vertices": 948,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.68121862411499,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edb17638f7e1254fdb2983f8329d9fd52da8a769cc2b8e6e5af2a09bbc6f1a81"
+        },
+        "damaged": {
+          "triangles": 464,
+          "vertices": 924,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            4.914999961853027,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48e3f2507d458176845be48dbf8f4a1a504fd298240c81db31db67d55c63e643"
+        },
+        "ruined": {
+          "triangles": 128,
+          "vertices": 252,
+          "materials": 1,
+          "min_meters": [
+            -10.0,
+            0.0,
+            -8.5
+          ],
+          "max_meters": [
+            10.0,
+            0.5480657815933228,
+            8.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12f8d2252cd0bbaabc5a36d23d71cc3422293d588e458c62c591d1e6f2f3138e"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "edb239e5ed7b9a8829e61f14fa5f9905ddfe4ac3",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001221\u2013001230",
+    "design_scope": "Exterior art only; biome-specific island longhouses, static contextual shoreline, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Island_Longhouses_123_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001221": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001222": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001223": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001224": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001225": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001226": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001227": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001228": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001229": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001230": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}
