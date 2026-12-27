@@ -931,3 +931,51 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 5. **Mobile art:** rigged animals and harness attachment sockets, simple cart wheel motion, low-cost LODs, shared atlases, collision and Android testing. Reuse completed exterior carts; no unsupported interior art.
 6. **Tracker:** mark `✅` in `completed assets.md` only for new validated unique Blender+GLB primaries. The already-checked vehicles above must not be counted again. New animal visuals should be recorded with their real canonical FAU/DOM mapping, never invented FAU IDs.
 7. **Additional sourcing:** inspect legacy resource, road, freight, public service and husbandry catalogs for useful transport support before modeling. Do not add fillers, redundant cosmetics or unneeded variants.
+
+
+## Further useful creation-review assets — resilience, trade, ecology and maintenance
+
+**Reviewed against:** `completed assets.md` (2,483 checked primary visual IDs), `docs/production/environment_and_world_creation.md`, `docs/transport/mobility/originfall_mobility_final_integration_blueprint_5490_facility_variants.md`, `docs/resource_catalog.md`, `docs/health/originfall_health_veterinary_crop_protection_integration_007.md` and the existing asset creation queue. **32 more candidate concepts** are added. These have no obvious exact checked primary by name, but an existing building, module or procedural system may satisfy them; verify geometry and source IDs before creation.
+
+| # | Status | Category | Proposed asset | Era | Gameplay value |
+|---:|---|---|---|---|---|
+| 1 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Civic election and public assembly plaza | Classical onward | Supports public gatherings, political participation and civic events |
+| 2 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Disaster evacuation assembly point | Agricultural onward | Provides destination and capacity for flood, fire and earthquake evacuations |
+| 3 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Emergency food and water distribution depot | Agricultural onward | Distributes stored essentials during drought, siege and disasters |
+| 4 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Flood early-warning siren and gauge post | Industrial onward | Warns downstream settlements when water thresholds are exceeded |
+| 5 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Wildfire lookout and firebreak access gate | Agricultural onward | Detects fire and connects crews to forest firebreaks |
+| 6 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Earthquake-resistant emergency shelter exterior | Modern onward | Provides temporary shelter after structural damage |
+| 7 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Community public notice board | Agricultural onward | Communicates trade, laws, job openings and local events |
+| 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
+| 9 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Open-air produce market stall module | Agricultural onward | Enables direct sale of farm output with distinct seller inventories |
+| 10 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Livestock auction and inspection yard | Agricultural onward | Trades animals with welfare and health checks |
+| 11 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Weighbridge and cargo inspection gate | Industrial onward | Verifies freight mass for taxes, capacity and safe routing |
+| 12 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Bonded customs warehouse exterior | Early modern onward | Stores imported goods pending duties and inspections |
+| 13 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Fishing harbor ice house | Industrial onward | Preserves catch between unloading and sale |
+| 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
+| 15 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Rural postal and courier sorting office | Early modern onward | Routes messages, packages and administrative notices |
+| 16 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Construction equipment rental yard | Industrial onward | Lets builders share expensive tools and machines |
+| 17 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Wildlife migration corridor crossing | Modern onward | Preserves animal movement across transport routes |
+| 18 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Forest ranger patrol outpost | Industrial onward | Supports fire prevention, habitat protection and anti-poaching patrols |
+| 19 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Soil erosion monitoring plot | Modern onward | Measures land degradation after farming and logging |
+| 20 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Seed bank exterior facility | Modern onward | Preserves crop biodiversity and supports recovery after losses |
+| 21 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Pollinator nesting habitat module | Agricultural onward | Supports wild pollinators without inventing unlimited bee stocks |
+| 22 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Coastal mangrove restoration nursery | Modern onward | Restores coastal habitat and mitigates storm damage |
+| 23 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Fish ladder and river passage module | Industrial onward | Allows migrating fish to bypass water-control barriers |
+| 24 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Water-quality sampling station | Modern onward | Monitors contamination affecting people, farms and aquatic ecology |
+| 25 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Municipal road maintenance yard | Industrial onward | Stores materials and dispatches road repair crews |
+| 26 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Water pipe repair trench and valve access module | Industrial onward | Allows isolation and repair of damaged distribution lines |
+| 27 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Electric utility line repair truck | Modern onward | Restores power networks after storms and faults |
+| 28 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Telecom maintenance van | Digital onward | Repairs communication infrastructure and outages |
+| 29 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Public charging and device repair kiosk | Digital onward | Supports portable electronics and citizen access |
+| 30 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Industrial calibration and metrology laboratory exterior | Industrial onward | Improves reliability of machinery, measurement and quality control |
+| 31 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Automated warehouse robot charging depot | Digital onward | Supports automated freight handling with energy and repair demand |
+| 32 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Advanced disaster-resistant microgrid shelter | Advanced onward | Maintains essential services during major grid failures |
+
+### Counts and no-duplication rules
+
+- This document has **1,170 approved target slots** in six original categories, not 1,170 individually enumerated asset names. Do not add the approved allocation to candidate-row totals as if each slot were a separately listed model.
+- The document currently contains **101 + 82 + 28 + 32 = 243 individually enumerated creation-review concept rows** from four curated batches. Some concepts overlap across batches or with existing assets; this is a raw planning-entry count, **not 243 verified missing unique models**.
+- The earlier 101-row audit classified 8 directly reusable and 11 partially reusable, leaving 82 unconfirmed. The other queues also contain shared-module and duplicate possibilities; deduplicate before setting final creation counts.
+- `completed assets.md` still contains **2,483 checked primary visual assets** at the time of this audit; no new artwork is created or completed by this planning update.
+- Prioritize high-value missing dependency links, especially transport, medicine, minerals, shops, animal meshes, emergency services, water, energy and maintenance. No ornamental filler.
