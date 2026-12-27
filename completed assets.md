@@ -17,7 +17,7 @@
 | Household | 30 | [household_status.md](docs/assets/household_status.md) |
 | Infrastructure | 44 | [infrastructure_status.md](docs/assets/infrastructure_status.md) |
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
-| Vehicles | 90 | [vehicle_status.md](docs/assets/vehicle_status.md) |
+| Vehicles | 110 | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 | Transport equipment | 26 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 15 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3432** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3452** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3799,3 +3799,29 @@
 | Status | Primary ID | Asset | Source |
 |---|---|---|---|
 | ✅ | PRS-000117 | Gravemica cavern extraction chamber — exterior entrance | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
+
+
+### Legacy priority civilian air and rail 001 — 20 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | VEH-000095 | Metro subway train | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000096 | High-speed electric train | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000098 | Maglev express | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000099 | Hot-air balloon | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000100 | Hydrogen airship | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000101 | Early biplane | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000102 | Single-engine bush plane | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000103 | Passenger turboprop aircraft | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000104 | Jet passenger airliner | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000105 | Heavy cargo airplane | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000106 | Civilian helicopter | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000110 | Electric vertical-lift air taxi | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000192 | Rail maintenance trolley | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000193 | Double-deck commuter train | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000194 | Intermodal freight train | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000195 | Automated airport people mover | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000197 | Training glider | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000198 | Firefighting water bomber | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000199 | Air ambulance plane | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |
+| ✅ | VEH-000222 | Modular mountain cable pod | [Legacy priority civilian air and rail 001](docs/assets/legacy_priority_air_rail_001.md) |

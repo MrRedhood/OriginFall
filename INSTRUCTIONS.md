@@ -982,3 +982,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority Gravemica cave exterior replacement: [docs/assets/priority_gravemica_cave_exterior.md](docs/assets/priority_gravemica_cave_exterior.md) (new priority queue, 1 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority civilian air and rail 001: [docs/assets/legacy_priority_air_rail_001.md](docs/assets/legacy_priority_air_rail_001.md) (new priority queue, 20 verified primaries). Use named IDs independently and load only the required LOD.
