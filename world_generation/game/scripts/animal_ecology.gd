@@ -1018,8 +1018,8 @@ func _decode_precision(data:Dictionary,records:Dictionary)->Variant:
 
 func snapshot(include_precision:bool=true)->Dictionary:
 	var result={"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
-	if world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_SUPPLEMENTAL:
-		result["version"]=SUPPLEMENTAL_SCHEMA;result["flora_revision"]=WorldFlora.FLORA_SUPPLEMENTAL;result["flora_contract"]=WorldFlora.flora_contract(WorldFlora.FLORA_SUPPLEMENTAL)
+	if world.has_method("flora_revision") and world.flora_revision()!=WorldFlora.FLORA_LEGACY:
+		result["version"]=SUPPLEMENTAL_SCHEMA;result["flora_revision"]=world.flora_revision();result["flora_contract"]=WorldFlora.flora_contract(world.flora_revision())
 	if care_totals.nursing_events>0 or care_totals.play_events>0:result["care_version"]=1;result["care_totals"]=care_totals.duplicate(true)
 	var cold:Dictionary=archive.snapshot()
 	if not cold.is_empty():result["archive"]=cold
@@ -1201,7 +1201,7 @@ func _validate_care(data:Dictionary,cold,archived_care:Dictionary,max_day:int)->
 func restore(data:Dictionary)->bool:
 	var flora:=WorldFlora.saved_flora_revision(data,int(world.world_seed))
 	var current_flora:int=world.flora_revision() if world.has_method("flora_revision") else WorldFlora.FLORA_LEGACY
-	if flora<0 or flora!=current_flora or data.get("version",0)!=(SUPPLEMENTAL_SCHEMA if flora==WorldFlora.FLORA_SUPPLEMENTAL else SCHEMA):return false
+	if flora<0 or flora!=current_flora or data.get("version",0)!=(SUPPLEMENTAL_SCHEMA if flora!=WorldFlora.FLORA_LEGACY else SCHEMA):return false
 	if int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
 	if not data.get("entities") is Dictionary or not data.get("patches") is Dictionary or data.entities.size()>MAX_ENTITIES or data.patches.size()>MAX_PATCHES:return false
 	if not data.get("pending") is Array or not data.get("plant_locations") is Dictionary or data.plant_locations.size()>MAX_PATCHES*MAX_TOTAL_PLANT_SOURCES:return false

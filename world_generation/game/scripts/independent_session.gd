@@ -226,8 +226,8 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 func snapshot(ecology)->Dictionary:
 	if not ensure_gathering(ecology):return {}
 	var data:Dictionary={"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
-	if world.flora_revision()==WorldFlora.FLORA_SUPPLEMENTAL:
-		data["schema"]=SUPPLEMENTAL_SCHEMA;data["flora_revision"]=WorldFlora.FLORA_SUPPLEMENTAL;data["flora_contract"]=WorldFlora.flora_contract(WorldFlora.FLORA_SUPPLEMENTAL)
+	if world.flora_revision()!=WorldFlora.FLORA_LEGACY:
+		data["schema"]=SUPPLEMENTAL_SCHEMA;data["flora_revision"]=world.flora_revision();data["flora_contract"]=WorldFlora.flora_contract(world.flora_revision())
 	return data
 
 func _clear_recovery()->void:
@@ -301,7 +301,7 @@ static func _read_verified_payload(path:String)->Dictionary:
 static func _payload_flora_revision(data:Dictionary,seed:int)->int:
 	if data.get("world_seed")!=str(seed) or data.get("preview_mode")!="independent_manual_workshop":return -1
 	var flora:=WorldFlora.saved_flora_revision(data,seed)
-	if flora==WorldFlora.FLORA_SUPPLEMENTAL:
+	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND]:
 		return flora if data.get("schema")==SUPPLEMENTAL_SCHEMA else -1
 	if flora==WorldFlora.FLORA_LEGACY and (data.get("schema")==LEGACY_SCHEMA or data.get("schema")==SCHEMA):return flora
 	return -1

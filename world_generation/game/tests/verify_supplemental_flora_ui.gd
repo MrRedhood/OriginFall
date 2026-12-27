@@ -8,7 +8,7 @@ func run()->void:
 	ck(await boundary(scene),"Actual generated revision1 world ready")
 	if scene.workshop==null or not scene.workshop.ready:scene.queue_free();quit(1);return
 	scene.living.game_speed=0
-	ck(scene.world.flora_revision()==1 and scene.workshop.production.inventory_snapshot().is_empty(),"Actual new world revision, no fixture stock")
+	ck(scene.world.flora_revision()==preload("res://planet_world.gd").FLORA_CURRENT and scene.workshop.production.inventory_snapshot().is_empty(),"Actual new world revision, no fixture stock")
 	scene._jump(-0.79519478035817,-2.62951306029604);scene.zoom=70.0;scene._update_camera()
 	await process_frame
 	ck(await boundary(scene),"Actual eligible temperate habitat focus")
@@ -46,7 +46,7 @@ func run()->void:
 	var panel=scene.profile_panel
 	var id:String={"PLT-000002":"wild_pear","PLT-000004":"blackberry","PLT-000005":"raspberry","PLT-000008":"wild_strawberry","PLT-000041":"dandelion_leaf"}[item.asset]
 	var name:String=scene.workshop.production.resource(id).name
-	ck(panel.visible and panel.current.instance_id==item.id and panel.body.text.contains("revision 1") and panel.body.text.contains("Historical and reference worlds"),"Actual profile explains conditional habitat availability")
+	ck(panel.visible and panel.current.instance_id==item.id and panel.body.text.contains("revisions 1 and 2") and panel.body.text.contains("Historical revision 0 and reference worlds"),"Actual profile explains conditional habitat availability")
 	var button:=button_for(panel,"Collect "+name)
 	ck(button!=null,"Actual canonical mature fruit/green action")
 	if button==null:scene.queue_free();quit(1);return

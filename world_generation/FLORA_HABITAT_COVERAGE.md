@@ -167,3 +167,11 @@ membership separately. The remaining catalog-wide habitat expansion,
 including papyrus/hazel rod and freshwater aquatic plants, requires further
 reviewed versioned rules and source-owner integration rather than mutation
 of this pinned revision.
+
+## Woodland revision 2 follow-up
+
+See WOODLAND_FLORA_REVISION2.md for the additional four exact wild timber
+candidates. The earlier figures describe the published revision-1 scope.
+Historical revision0 and published revision1 are immutable; new generated
+nonreference worlds use explicit revision2 with the same one-shot
+supplemental density bound. Revision2 possible terrestrial IDs: 62.

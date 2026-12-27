@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WOODLAND_REV2_BENCH {"environment":"Linux Godot headless generation, concurrent host workload; not actual Android FPS","iterations_each":108,"new_wood_rows":231,"rev1_contract":"d0916f62162b8569b3926e49deb82ee3ecf298a7995ca25dc5b3f578d7f8232f","rev1_count":2451,"rev1_max_chunk":35,"rev1_p50_ms":6.524,"rev1_p95_ms":7.602,"rev2_contract":"931dfb888c6d7466ed6c114751201e2b57aac51d9ecaa82c779964054543fc4a","rev2_count":2571,"rev2_max_chunk":35,"rev2_p50_ms":6.531,"rev2_p95_ms":7.802,"seed":1234567}

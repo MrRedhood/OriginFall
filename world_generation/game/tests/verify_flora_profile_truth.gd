@@ -20,23 +20,24 @@ func run()->void:
 	var env:Array=j("res://data/environment_profiles.json")
 	var models:Dictionary=j("res://data/plant_ecology_profiles.json")
 	var gather:Dictionary=j("res://data/gather_bindings.json").profiles
-	var legacy:Dictionary={};var supplemental:Dictionary={};var pool:Dictionary={}
+	var legacy:Dictionary={};var supplemental:Dictionary={};var woodland:Dictionary={};var pool:Dictionary={}
 	for row in env:
 		for n in row.flora:pool[int(n)]=true
 	for rule in Habitat.FLORA_RULES:
 		for n in rule[0]:
 			if pool.has(int(n)):legacy[int(n)]=true
 	for rule in Habitat.SUPPLEMENTAL_FLORA_RULES:supplemental[int(rule[0])]=true
+	for rule in Habitat.SUPPLEMENTAL_FLORA_RULES_REV2:woodland[int(rule[0])]=true
 	var totals:Dictionary={};var accessible_plants:=0;var active_actions:=0;var locked_actions:=0
 	for group in ["PLT","CRP"]:
 		var raw:Dictionary=j("res://game/data/asset_profiles/"+group+".json").records
 		for aid in raw:
 			var p:Dictionary=profiles.inspect(aid);var s:Dictionary=models[aid];var n:=int(aid.substr(4))
-			var generation:="crop_catalog" if group=="CRP" else ("supplemental_revision_1" if supplemental.has(n) else ("terrestrial_legacy" if legacy.has(n) else ("marine_candidate_only" if n in [256,288] else "catalog_only")))
+			var generation:="crop_catalog" if group=="CRP" else ("supplemental_revision_1" if supplemental.has(n) else ("supplemental_revision_2" if woodland.has(n) else ("terrestrial_legacy" if legacy.has(n) else ("marine_candidate_only" if n in [256,288] else "catalog_only"))))
 			totals[generation]=int(totals.get(generation,0))+1
 			ck(p.name==raw[aid].name and p.plant_access.generation==generation,"Exact asset and generation classification "+aid)
 			ck(p.plant=={"growth_days":s.growth_ticks,"germination_days":s.germination_days,"lifespan_days":s.lifespan_days,"edible":s.edible_capacity,"wood":s.wood_capacity,"nectar":s.nectar_capacity},"Biological timing/capacity unchanged "+aid)
-			var natural:bool=generation in ["terrestrial_legacy","supplemental_revision_1"]
+			var natural:bool=generation in ["terrestrial_legacy","supplemental_revision_1","supplemental_revision_2"]
 			var current:Array=[];var later:Array=[]
 			if natural:
 				for lane in gather.get(aid,{}).get("lanes",{}):
@@ -56,7 +57,8 @@ func run()->void:
 			ck(panel_text.contains("Biological capacity (not player inventory)") and p.observed.is_empty() and p.acquire.contains("No player planting command"),"Static profile never claims owned stock or planting "+aid)
 			if not p.linked_resources.is_empty():ck(panel_text.contains("Catalog-linked resources (not availability or inventory)"),"Catalog links do not imply access "+aid)
 			if not natural:ck(p.acquire.contains("No playable source") and current.is_empty(),"Unspawnable plant has no action claim "+aid)
-			if generation=="supplemental_revision_1":ck(p.find.contains("revision 1") and p.find.contains("Historical and reference worlds"),"Exact conditional revision "+aid)
+			if generation=="supplemental_revision_1":ck(p.find.contains("revisions 1 and 2") and p.find.contains("Historical revision 0 and reference worlds"),"Exact conditional revision "+aid)
+			if generation=="supplemental_revision_2":ck(p.find.contains("revision 2") and p.find.contains("published revision 1"),"Exact conditional rev2 only "+aid)
 			if not later.is_empty():ck(p.acquire.contains("locked in current workshop"),"Later-era action explicit "+aid)
 			if natural and current.is_empty():ck(p.acquire.contains("No enabled Stone Age"),"Visible but not collectible "+aid)
 			ck(not p.description.is_empty() and p.use.contains("Catalog potential") and p.find.length()>15 and p.status.length()>15,"Readable source-backed reference "+aid)
@@ -65,8 +67,8 @@ func run()->void:
 			var live_text:=ProfilePanel.profile_text(live)
 			ck(live.observed==observed and live_text.contains("Remaining edible units (observed biology, not inventory)\n3") and profiles.inspect(aid).observed.is_empty(),"Observed scalar provenance preserved, not static capacity substituted "+aid)
 			ck(profiles.cache_count()<=3,"Bounded three-shard lazy profile cache "+aid)
-	ck(totals=={"terrestrial_legacy":50,"supplemental_revision_1":8,"marine_candidate_only":2,"catalog_only":211,"crop_catalog":22},"All exact 271 PLT +22 CRP coverage")
-	ck(accessible_plants==25 and active_actions==31 and locked_actions==2,"Actual mapped action counts")
+	ck(totals=={"terrestrial_legacy":50,"supplemental_revision_1":8,"marine_candidate_only":2,"supplemental_revision_2":4,"catalog_only":207,"crop_catalog":22},"All exact 271 PLT +22 CRP coverage")
+	ck(accessible_plants==29 and active_actions==35 and locked_actions==2,"Actual mapped action counts")
 	var oak:Dictionary=profiles.inspect("PLT-000026")
 	ck(oak.acquire.contains("Fell for Oak log") and not oak.acquire.contains("Collect Acorn"),"Acorn-named oak art does not promise unmapped acorn stock")
 	ck(profiles.inspect("PLT-000163").acquire.contains("60 in-game days") and profiles.inspect("PLT-000163").acquire.contains("healthy growth at the scheduled check") and profiles.inspect("PLT-000171").acquire.contains("share one finite"),"Finite bamboo and reed owner specifics retained")

@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REV2_SOURCE PLANT:1234567:45429334:21792889 PLT-000150 ash_log 240
+REV2_SOURCE PLANT:1234567:44190214:21330888 PLT-000151 elm_log 240
+REV2_SOURCE PLANT:1234567:43242795:19989449 PLT-000154 poplar_log 240
+REV2_SOURCE PLANT:1234567:34937845:121102983 PLT-000158 cedar_log 240
+WOODLAND_REV2_QA checks=4224 failures=0 compared_primary=654 supplemental=211 contract=931dfb888c6d7466ed6c114751201e2b57aac51d9ecaa82c779964054543fc4a prior=42346b222bc4ca9ab0afefe156467416fbfbda5c2edf43009808196817487623 inventory={ "alluvial_clay": 20, "ash_log": 230, "cedar_log": 230, "elm_log": 230, "green_firewood": 32, "oak_branch": 2, "oak_log": 230, "poplar_log": 230, "river_gravel": 10, "river_pebble": 19 }

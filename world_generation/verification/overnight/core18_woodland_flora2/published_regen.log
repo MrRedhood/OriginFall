@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REV1_SOURCE PLANT:1234567:43242795:19989449 PLT-000041 dandelion_leaf 10
+REV1_ROWS [-0.79519478035817, -2.62951306029604] 196 5900c918f7546c0221032f168e94dcc9b9b0cc8a4682a1edf2a4fb2c65ac17db
+REV1_ROWS [-0.77820188370256, -2.60438036614609] 166 858c646db976e3710d039aa6819dc6edffd61eb7f795deb2c85776bbc8e4f9dd
+REV1_ROWS [-0.79519475828884, -2.62951324327289] 190 622bac0ecead288936308ace0568a964a297f9600a87f2ff5d2170a65af85955
+PUBLISHED_REV1_FIXTURE checks=21 failures=0 source=PLANT:1234567:43242794:19989455 yard=BUILD-00000001 job=BUILDJOB-00000001 day=6 stock={ "dandelion_leaf": 10, "oak_branch": 2, "oak_log": 220, "river_pebble": 19, "alluvial_clay": 20, "river_gravel": 10 } path=<isolated-fixture>/published_flora1_fixture.json hash=42346b222bc4ca9ab0afefe156467416fbfbda5c2edf43009808196817487623

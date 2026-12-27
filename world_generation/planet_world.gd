@@ -17,14 +17,16 @@ var world_seed:=SEED
 const HabitatRules=preload("res://habitats.gd")
 var habitat=HabitatRules.new()
 const FLORA_LEGACY:=0
-const FLORA_SUPPLEMENTAL:=1
+const FLORA_SUPPLEMENTAL:=1 # immutable published revision
+const FLORA_WOODLAND:=2
+const FLORA_CURRENT:=FLORA_WOODLAND
 const SUPPLEMENTAL_GEOGRAPHY_SCHEMA:=2
 var _flora_revision:=FLORA_LEGACY
 
 func flora_revision()->int:return _flora_revision
 
 static func flora_contract(revision:int)->String:
-	return HabitatRules.supplemental_contract() if revision==FLORA_SUPPLEMENTAL else ""
+	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND] else ""
 
 ## Missing metadata denotes the historical revision 0. New revision metadata
 ## must be exact; unknown versions/contracts are never silently accepted.
@@ -32,8 +34,9 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	if not data.has("flora_revision") and not data.has("flora_contract"):return FLORA_LEGACY
 	var value=data.get("flora_revision")
 	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return -1
-	if value!=FLORA_SUPPLEMENTAL or seed==SEED or data.get("flora_contract")!=flora_contract(FLORA_SUPPLEMENTAL):return -1
-	return FLORA_SUPPLEMENTAL
+	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND:return -1
+	if seed==SEED or data.get("flora_contract")!=flora_contract(int(value)):return -1
+	return int(value)
 
 var generator_revision:=1
 const EnvironmentLayer=preload("res://planet_environment.gd")
@@ -61,7 +64,7 @@ func load_atlas() -> bool:
 	return atlas.size() == WIDTH * HEIGHT * RECORD and features.build(self,world_seed) and environment.build(self,world_seed)
 
 func new_world(seed:int,flora_version:int=FLORA_LEGACY,restore_revision_resolver:Callable=Callable())->bool:
-	if flora_version not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL] or (flora_version==FLORA_SUPPLEMENTAL and (seed==SEED or environment_revision<=0)):return false
+	if flora_version not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND] or (flora_version!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):return false
 	world_seed=seed;reference_mode=false;_flora_revision=flora_version
 	for attempt in range(4):
 		var candidate_seed:=seed+attempt*7919
@@ -72,7 +75,7 @@ func new_world(seed:int,flora_version:int=FLORA_LEGACY,restore_revision_resolver
 			# different saved world cannot select our plant revision.
 			if restore_revision_resolver.is_valid():
 				var selected=restore_revision_resolver.call(seed,atlas_hash(),environment_hash())
-				if typeof(selected)!=TYPE_INT or selected not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL] or (selected==FLORA_SUPPLEMENTAL and (seed==SEED or environment_revision<=0)):atlas.clear();return false
+				if typeof(selected)!=TYPE_INT or selected not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND] or (selected!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):atlas.clear();return false
 				_flora_revision=selected
 			return true
 	atlas.clear()
@@ -295,9 +298,9 @@ func natural_plant_number(row:int,col:int,f:Dictionary,lat:float)->int:
 	if not pool.is_empty() and plant_noise(row,col,0,33)<=density:
 		var pick:=int(plant_noise(row,col,0,34)*pool.size())
 		return int(pool[pick])
-	if _flora_revision!=FLORA_SUPPLEMENTAL or reference_mode or environment_revision<=0:return 0
+	if _flora_revision==FLORA_LEGACY or reference_mode or environment_revision<=0:return 0
 	if plant_noise(row,col,0,HabitatRules.SUPPLEMENTAL_DENSITY_SALT)>HabitatRules.SUPPLEMENTAL_DENSITY:return 0
-	var alternate:Array[int]=habitat.supplemental_flora_eligible(f,lat)
+	var alternate:Array[int]=habitat.supplemental_flora_eligible(f,lat,_flora_revision)
 	if alternate.is_empty():return 0
 	var pick:=mini(alternate.size()-1,int(plant_noise(row,col,0,HabitatRules.SUPPLEMENTAL_PICK_SALT)*alternate.size()))
 	return -alternate[pick]
@@ -441,7 +444,7 @@ func save_geography(path:String,_reference:bool=false)->Error:
 	var file:=FileAccess.open(path,FileAccess.WRITE)
 	if file==null:return FileAccess.get_open_error()
 	var descriptor:Dictionary={"version":generator_revision,"environment_revision":environment_revision,"seed":str(world_seed),"reference":reference_mode,"atlas_sha256":atlas_hash(),"environment_sha256":environment_hash() if environment_revision>0 else ""}
-	if _flora_revision==FLORA_SUPPLEMENTAL:
+	if _flora_revision!=FLORA_LEGACY:
 		descriptor["version"]=SUPPLEMENTAL_GEOGRAPHY_SCHEMA;descriptor["generator_revision"]=generator_revision;descriptor["flora_revision"]=_flora_revision;descriptor["flora_contract"]=flora_contract(_flora_revision)
 	file.store_string(JSON.stringify(descriptor))
 	return file.get_error()
@@ -455,7 +458,7 @@ func load_geography(path:String)->bool:
 	var seed:int=int(p.seed)
 	var flora:=saved_flora_revision(p,seed)
 	if flora<0:return false
-	if flora==FLORA_SUPPLEMENTAL:
+	if flora!=FLORA_LEGACY:
 		if p.get("version")!=SUPPLEMENTAL_GEOGRAPHY_SCHEMA or p.get("generator_revision")!=generator_revision or p.get("reference",false) or env_version==0:return false
 	elif p.get("version")!=generator_revision or p.has("generator_revision"):return false
 	var candidate=load("res://planet_world.gd").new()

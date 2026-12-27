@@ -1,0 +1,1098 @@
+{
+  "scope": "Optimistic static graph closure only; no actual gameplay availability, all permitted habitats may not coexist, quantities, exact sites, weather, prerequisites, access, time, skills, logistics and finite stock not proven",
+  "seed_scope": "new revision1 including eight supplemental candidates; no proof any seed contains every source",
+  "era": "Stone Age",
+  "current_techs": [
+    "fiber.prepare",
+    "fiber.rope",
+    "food.hearth",
+    "stone.aggregate",
+    "stone.cut",
+    "stone_tools",
+    "wood.basic",
+    "wood.drying"
+  ],
+  "input_sha256": {
+    "data/production_catalog.json": "75566e7d4061767d5a18ff68d987c4046d02088a81980f208b32ece54c9f8007",
+    "game/data/building_definitions.json": "cfa8f09f2966073b5bd5c16a934b7750ef0bf7bf05a6d4733c48cd3d793242d3",
+    "game/data/asset_profiles/PLT.json": "0d7dfd71b987899da7381db33856daa0cca99d098fd2036e7c2ac1bbd5741cc0",
+    "game/scripts/independent_session.gd": "7e2caf22f83b4cd13cb5270da7e9254204e89a1fc8cdd96bcca61d23e229f8bc",
+    "game/scripts/loose_sources.gd": "aac15b79ff699feaff51f2b1f69ddb7f2c536591654e6fae30e097a4ebb6b624",
+    "game/scripts/local_water_service.gd": "ce851b6f8f2775018db4da0405ff26fd18f65e9f435e7e7c6d4cb55e430ca738"
+  },
+  "source_routes": [
+    {
+      "model": "PLT-000001",
+      "kind": "edible",
+      "resource_id": "wild_apple",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000002",
+      "kind": "edible",
+      "resource_id": "wild_pear",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000003",
+      "kind": "edible",
+      "resource_id": "crabapple",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000004",
+      "kind": "edible",
+      "resource_id": "blackberry",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000005",
+      "kind": "edible",
+      "resource_id": "raspberry",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000008",
+      "kind": "edible",
+      "resource_id": "wild_strawberry",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000011",
+      "kind": "edible",
+      "resource_id": "rose_hip",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000017",
+      "kind": "edible",
+      "resource_id": "baobab_fruit",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000018",
+      "kind": "edible",
+      "resource_id": "marula_fruit",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000020",
+      "kind": "edible",
+      "resource_id": "wild_mango",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000021",
+      "kind": "edible",
+      "resource_id": "breadfruit",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000021",
+      "kind": "wood",
+      "resource_id": "breadfruit_tree_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000026",
+      "kind": "wood",
+      "resource_id": "oak_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000026",
+      "kind": "loose",
+      "resource_id": "oak_branch",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000026",
+      "kind": "loose",
+      "resource_id": "oak_leaf",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000027",
+      "kind": "edible",
+      "resource_id": "hazelnut",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000028",
+      "kind": "wood",
+      "resource_id": "beech_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000035",
+      "kind": "edible",
+      "resource_id": "coconut",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000041",
+      "kind": "edible",
+      "resource_id": "dandelion_leaf",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000055",
+      "kind": "loose",
+      "resource_id": "willow_branch",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000055",
+      "kind": "loose",
+      "resource_id": "willow_twig",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000147",
+      "kind": "wood",
+      "resource_id": "birch_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000149",
+      "kind": "wood",
+      "resource_id": "maple_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000155",
+      "kind": "wood",
+      "resource_id": "pine_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000156",
+      "kind": "wood",
+      "resource_id": "spruce_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000157",
+      "kind": "wood",
+      "resource_id": "fir_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000159",
+      "kind": "wood",
+      "resource_id": "larch_log",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000163",
+      "kind": "loose",
+      "resource_id": "bamboo_culm",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000171",
+      "kind": "loose",
+      "resource_id": "common_reed_fiber",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000171",
+      "kind": "loose",
+      "resource_id": "common_reed_culm",
+      "era": "Stone Age"
+    },
+    {
+      "model": "PLT-000171",
+      "kind": "loose",
+      "resource_id": "common_reed",
+      "era": "Stone Age"
+    }
+  ],
+  "base_potential_resource_ids": [
+    "alluvial_clay",
+    "bamboo_culm",
+    "baobab_fruit",
+    "basalt",
+    "beech_log",
+    "birch_log",
+    "blackberry",
+    "breadfruit",
+    "breadfruit_tree_log",
+    "cobble",
+    "coconut",
+    "common_reed",
+    "common_reed_culm",
+    "common_reed_fiber",
+    "crabapple",
+    "dandelion_leaf",
+    "fir_log",
+    "hazelnut",
+    "lake_freshwater",
+    "larch_log",
+    "limestone",
+    "maple_log",
+    "marula_fruit",
+    "oak_branch",
+    "oak_leaf",
+    "oak_log",
+    "pine_log",
+    "raspberry",
+    "river_freshwater",
+    "river_gravel",
+    "river_pebble",
+    "river_sand",
+    "rose_hip",
+    "spruce_log",
+    "wild_apple",
+    "wild_mango",
+    "wild_pear",
+    "wild_strawberry",
+    "willow_branch",
+    "willow_twig"
+  ],
+  "conditional_rainwater_id": "rainwater",
+  "iterations": [
+    {
+      "round": 1,
+      "new_stations": [
+        "BLD-000001",
+        "BLD-000002",
+        "BLD-000021",
+        "BLD-000031",
+        "BLD-000133"
+      ],
+      "new_recipes": [
+        "reed_fiber_from_culm",
+        "reed_fiber_from_whole_reed",
+        "reed_thatch_from_reed",
+        "reed_thatch_handbundle",
+        "split_bamboo_culm",
+        "split_beech_log",
+        "split_birch_log",
+        "split_breadfruit_tree_log",
+        "split_fir_log",
+        "split_larch_log",
+        "split_maple_log",
+        "split_oak_branch",
+        "split_oak_log",
+        "split_pine_log",
+        "split_spruce_log",
+        "split_willow_branch",
+        "split_willow_twig",
+        "willow_twigs_sort"
+      ],
+      "new_potential_resources": [
+        "common_reed_thatch",
+        "green_firewood"
+      ]
+    },
+    {
+      "round": 2,
+      "new_stations": [
+        "BLD-000004",
+        "BLD-000025",
+        "BLD-000032",
+        "BLD-000116",
+        "BLD-000118",
+        "BLD-000132"
+      ],
+      "new_recipes": [
+        "dry_firewood"
+      ],
+      "new_potential_resources": [
+        "dry_firewood",
+        "rainwater"
+      ]
+    }
+  ],
+  "potential_stock_ids": [
+    "alluvial_clay",
+    "bamboo_culm",
+    "baobab_fruit",
+    "basalt",
+    "beech_log",
+    "birch_log",
+    "blackberry",
+    "breadfruit",
+    "breadfruit_tree_log",
+    "cobble",
+    "coconut",
+    "common_reed",
+    "common_reed_culm",
+    "common_reed_fiber",
+    "common_reed_thatch",
+    "crabapple",
+    "dandelion_leaf",
+    "dry_firewood",
+    "fir_log",
+    "green_firewood",
+    "hazelnut",
+    "lake_freshwater",
+    "larch_log",
+    "limestone",
+    "maple_log",
+    "marula_fruit",
+    "oak_branch",
+    "oak_leaf",
+    "oak_log",
+    "pine_log",
+    "rainwater",
+    "raspberry",
+    "river_freshwater",
+    "river_gravel",
+    "river_pebble",
+    "river_sand",
+    "rose_hip",
+    "spruce_log",
+    "wild_apple",
+    "wild_mango",
+    "wild_pear",
+    "wild_strawberry",
+    "willow_branch",
+    "willow_twig"
+  ],
+  "stone_age_building_count": 12,
+  "potential_stations_or_buildings": [
+    "BLD-000001",
+    "BLD-000002",
+    "BLD-000004",
+    "BLD-000021",
+    "BLD-000025",
+    "BLD-000031",
+    "BLD-000032",
+    "BLD-000116",
+    "BLD-000118",
+    "BLD-000132",
+    "BLD-000133"
+  ],
+  "stone_age_recipe_count": 84,
+  "optimistic_recipe_ids": [
+    "dry_firewood",
+    "reed_fiber_from_culm",
+    "reed_fiber_from_whole_reed",
+    "reed_thatch_from_reed",
+    "reed_thatch_handbundle",
+    "split_bamboo_culm",
+    "split_beech_log",
+    "split_birch_log",
+    "split_breadfruit_tree_log",
+    "split_fir_log",
+    "split_larch_log",
+    "split_maple_log",
+    "split_oak_branch",
+    "split_oak_log",
+    "split_pine_log",
+    "split_spruce_log",
+    "split_willow_branch",
+    "split_willow_twig",
+    "willow_twigs_sort"
+  ],
+  "not_in_current_optimistic_closure": [
+    {
+      "id": "split_ash_log",
+      "station": "BLD-000133",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "ash_log"
+      ]
+    },
+    {
+      "id": "split_elm_log",
+      "station": "BLD-000133",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "elm_log"
+      ]
+    },
+    {
+      "id": "split_cedar_log",
+      "station": "BLD-000133",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "cedar_log"
+      ]
+    },
+    {
+      "id": "split_poplar_log",
+      "station": "BLD-000133",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "poplar_log"
+      ]
+    },
+    {
+      "id": "split_hazel_rod",
+      "station": "BLD-000133",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "hazel_rod"
+      ]
+    },
+    {
+      "id": "coir_from_husk",
+      "station": "BLD-000118",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "coconut_husk"
+      ]
+    },
+    {
+      "id": "andesite_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "andesite"
+      ]
+    },
+    {
+      "id": "chert_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "chert"
+      ]
+    },
+    {
+      "id": "conglomerate_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "conglomerate"
+      ]
+    },
+    {
+      "id": "diorite_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "diorite"
+      ]
+    },
+    {
+      "id": "dolostone_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "dolomite_rock"
+      ]
+    },
+    {
+      "id": "flintstone_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "flint"
+      ]
+    },
+    {
+      "id": "gabbro_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "gabbro"
+      ]
+    },
+    {
+      "id": "gneiss_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "gneiss"
+      ]
+    },
+    {
+      "id": "laterite_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "laterite"
+      ]
+    },
+    {
+      "id": "pumice_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "pumice"
+      ]
+    },
+    {
+      "id": "quartzite_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "quartzite"
+      ]
+    },
+    {
+      "id": "rhyolite_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "rhyolite"
+      ]
+    },
+    {
+      "id": "schist_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "schist"
+      ]
+    },
+    {
+      "id": "scoria_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "scoria"
+      ]
+    },
+    {
+      "id": "serpentinite_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "serpentinite"
+      ]
+    },
+    {
+      "id": "soapstone_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "soapstone"
+      ]
+    },
+    {
+      "id": "tuff_rough_block",
+      "station": "BLD-000195",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "tuff"
+      ]
+    },
+    {
+      "id": "dry_shiitake",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "shiitake_fresh_biomass"
+      ]
+    },
+    {
+      "id": "dry_oyster_mushroom",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "oyster_mushroom_fresh_biomass"
+      ]
+    },
+    {
+      "id": "dry_king_oyster_mushroom",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "king_oyster_mushroom_fresh_biomass"
+      ]
+    },
+    {
+      "id": "dry_porcini",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "porcini_fresh_biomass"
+      ]
+    },
+    {
+      "id": "dry_chanterelle",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "chanterelle_fresh_biomass"
+      ]
+    },
+    {
+      "id": "dry_wakame_blade",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "wakame_blade"
+      ]
+    },
+    {
+      "id": "dry_nori_laver_blade",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "nori_laver_blade"
+      ]
+    },
+    {
+      "id": "dry_dulse_frond",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "dulse_frond"
+      ]
+    },
+    {
+      "id": "dry_sea_lettuce_frond",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "sea_lettuce_frond"
+      ]
+    },
+    {
+      "id": "dry_chamomile_flower",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "chamomile_flower"
+      ]
+    },
+    {
+      "id": "dry_peppermint_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "peppermint_leaf"
+      ]
+    },
+    {
+      "id": "dry_spearmint_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "spearmint_leaf"
+      ]
+    },
+    {
+      "id": "dry_lemon_balm_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "lemon_balm_leaf"
+      ]
+    },
+    {
+      "id": "dry_rosemary_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "rosemary_leaf"
+      ]
+    },
+    {
+      "id": "dry_thyme_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "thyme_leaf"
+      ]
+    },
+    {
+      "id": "dry_sage_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "sage_leaf"
+      ]
+    },
+    {
+      "id": "dry_basil_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "basil_leaf"
+      ]
+    },
+    {
+      "id": "dry_holy_basil_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "holy_basil_leaf"
+      ]
+    },
+    {
+      "id": "dry_meal_sugar_kelp_frond",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "sugar_kelp_frond"
+      ]
+    },
+    {
+      "id": "dry_meal_giant_kelp_frond",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "giant_kelp_frond"
+      ]
+    },
+    {
+      "id": "dry_meal_irish_moss_thallus",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "irish_moss_thallus"
+      ]
+    },
+    {
+      "id": "dry_meal_eucheuma_thallus",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "eucheuma_thallus"
+      ]
+    },
+    {
+      "id": "dry_meal_gracilaria_thallus",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "gracilaria_thallus"
+      ]
+    },
+    {
+      "id": "dry_meal_gelidium_thallus",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "gelidium_thallus"
+      ]
+    },
+    {
+      "id": "dry_meal_sargassum_frond",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "sargassum_frond"
+      ]
+    },
+    {
+      "id": "dry_meal_bladderwrack_frond",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "bladderwrack_frond"
+      ]
+    },
+    {
+      "id": "dry_meal_azolla_fern_biomass",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "azolla_fern_biomass"
+      ]
+    },
+    {
+      "id": "dry_meal_spirulina_biomass",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "spirulina_biomass"
+      ]
+    },
+    {
+      "id": "dry_meal_chlorella_biomass",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "chlorella_biomass"
+      ]
+    },
+    {
+      "id": "water_chestnut_starch_stock",
+      "station": "BLD-000120",
+      "reasons": [
+        "technology_locked",
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "water_chestnut_corm"
+      ]
+    },
+    {
+      "id": "dry_oregano_leaf",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "oregano_leaf"
+      ]
+    },
+    {
+      "id": "dry_lavender_flower",
+      "station": "BLD-000116",
+      "reasons": [
+        "technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "lavender_flower"
+      ]
+    },
+    {
+      "id": "fiber_papyrus_stalk",
+      "station": "BLD-000118",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "papyrus_stalk"
+      ]
+    },
+    {
+      "id": "fiber_water_hyacinth_biomass",
+      "station": "BLD-000118",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "water_hyacinth_biomass"
+      ]
+    },
+    {
+      "id": "fiber_seagrass_posidonia_washed_detritus",
+      "station": "BLD-000118",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "seagrass_posidonia_washed_detritus"
+      ]
+    },
+    {
+      "id": "fiber_vetiver_root",
+      "station": "BLD-000118",
+      "reasons": [
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "vetiver_root"
+      ]
+    },
+    {
+      "id": "silk_domestic_silkworm_cocoon",
+      "station": "BLD-000405",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "domestic_silkworm_cocoon"
+      ]
+    },
+    {
+      "id": "silk_tussar_silkworm_cocoon",
+      "station": "BLD-000405",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "tussar_silkworm_cocoon"
+      ]
+    },
+    {
+      "id": "silk_eri_silkworm_cocoon",
+      "station": "BLD-000405",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "eri_silkworm_cocoon"
+      ]
+    },
+    {
+      "id": "silk_muga_silkworm_cocoon",
+      "station": "BLD-000405",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "muga_silkworm_cocoon"
+      ]
+    },
+    {
+      "id": "silk_atlas_moth_cocoon",
+      "station": "BLD-000405",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "atlas_moth_cocoon"
+      ]
+    },
+    {
+      "id": "silk_emperor_gum_moth_cocoon",
+      "station": "BLD-000405",
+      "reasons": [
+        "station_unavailable_or_technology_locked",
+        "missing_input_source_path"
+      ],
+      "missing_input_ids": [
+        "emperor_gum_moth_cocoon"
+      ]
+    }
+  ]
+}

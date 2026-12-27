@@ -991,7 +991,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 		# selected against these verified hashes.
 		var path:="user://originfall_world_%s.json"%seed
 		loaded=prepared.new_world(seed,World.FLORA_LEGACY,_resolve_saved_flora.bind(path))
-	else:loaded=prepared.new_world(seed,World.FLORA_SUPPLEMENTAL)
+	else:loaded=prepared.new_world(seed,World.FLORA_CURRENT)
 	return prepared if loaded else null
 
 func _resolve_saved_flora(seed:int,atlas_hash:String,environment_hash:String,path:String)->int:
@@ -999,7 +999,7 @@ func _resolve_saved_flora(seed:int,atlas_hash:String,environment_hash:String,pat
 
 func _generate(seed:int):
 	var generated:=World.new()
-	if generated.new_world(seed,World.FLORA_SUPPLEMENTAL):return generated
+	if generated.new_world(seed,World.FLORA_CURRENT):return generated
 	return null
 func _exit_tree()->void:
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()

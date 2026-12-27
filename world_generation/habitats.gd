@@ -142,13 +142,27 @@ const SUPPLEMENTAL_DENSITY:=.12
 const SUPPLEMENTAL_DENSITY_SALT:=433
 const SUPPLEMENTAL_PICK_SALT:=434
 
-static func supplemental_contract()->String:
+## Published revision 2 adds four exact wild timber species. Keep revision-1
+## table ordering, density and fingerprint untouched for historical worlds.
+## These are conservative game envelopes for documented woodland archetypes.
+const SUPPLEMENTAL_FLORA_RULES_REV2=[
+	[150,[6,23],4.0,24.0,.36,.80,1700.0,-22.0], # Ash; ash_log
+	[151,[6,23,39],3.0,25.0,.34,.82,1600.0,-25.0], # Elm; elm_log
+	[154,[6,23,39],0.0,24.0,.42,.85,1700.0,-29.0], # Poplar; poplar_log
+	[158,[7],-3.0,19.0,.30,.72,2600.0,-30.0] # Cedar; cedar_log
+]
+
+static func supplemental_contract(revision:int=1)->String:
+	if revision==2:
+		return JSON.stringify({"revision":2,"algorithm":"legacy_empty_16m_grid_v1","parent_contract":supplemental_contract(1),"added_rules":SUPPLEMENTAL_FLORA_RULES_REV2,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
+	if revision!=1:return ""
 	# Stored in revision-1 saves/geography. Future changes need a new pinned
 	# revision, rather than silently changing these historic source identities.
 	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 
-func supplemental_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+func supplemental_flora_eligible(sample:Dictionary,latitude:float,revision:int=1)->Array[int]:
 	var allowed:Array[int]=[]
+	if revision not in [1,2]:return allowed
 	if sample.get("water","")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity","")!="none":return allowed
 	var cl:Dictionary=sample.get("climate",{})
 	var annual:float=float(cl.get("annual_temperature_c",INF))
@@ -160,4 +174,9 @@ func supplemental_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
 		if int(sample.get("landform_id",-1)) not in rule[1]:continue
 		if annual<rule[2] or annual>rule[3] or wet<rule[4] or wet>rule[5] or altitude>rule[6] or winter<rule[7]:continue
 		allowed.append(int(rule[0]))
+	if revision==2:
+		for rule in SUPPLEMENTAL_FLORA_RULES_REV2:
+			if int(sample.get("landform_id",-1)) not in rule[1]:continue
+			if annual<rule[2] or annual>rule[3] or wet<rule[4] or wet>rule[5] or altitude>rule[6] or winter<rule[7]:continue
+			allowed.append(int(rule[0]))
 	return allowed

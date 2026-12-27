@@ -31,8 +31,12 @@ primary=habitats.split('const FLORA_RULES=',1)[1].split('func flora_eligible',1)
 rule_ids={int(n) for row in re.findall(r'\[\[([\d,]+)\]',primary) for n in row.split(',')}
 supplement=habitats.split('const SUPPLEMENTAL_FLORA_RULES=',1)[1].split('const SUPPLEMENTAL_DENSITY',1)[0]
 supp={int(n):[int(x) for x in provinces.split(',')] for n,provinces in re.findall(r'\[(\d+),\[([\d,]+)\]',supplement)}
+woodland=habitats.split("const SUPPLEMENTAL_FLORA_RULES_REV2=",1)[1].split("static func supplemental_contract",1)[0]
+supp2={int(n):[int(x) for x in provinces.split(',')] for n,provinces in re.findall(r'\[(\d+),\[([\d,]+)\]',woodland)}
+assert not set(supp2)&set(supp)
 pools={i:[p['name'] for p in env if i in p['flora']] for i in {n for p in env for n in p['flora']}}
 province_names={p['id']:p['name'] for p in env}
+assert not set(supp2)&set(pools)
 # Historical fallback pools must be a subset of the current primary candidates.
 world=(root/'planet_world.gd').read_text()
 fallback=world.split('const POOLS := {',1)[1].split('}',1)[0]
@@ -49,7 +53,7 @@ for group in ['PLT','CRP']:
     for aid, row in doc['records'].items():
         num=int(aid[4:]); spec=plants[aid]; is_crop=group=='CRP'
         assert assets[aid]['name']==row['name'] and row['plant']=={'growth_days':spec['growth_ticks'],'germination_days':spec['germination_days'],'lifespan_days':spec['lifespan_days'],'edible':spec['edible_capacity'],'wood':spec['wood_capacity'],'nectar':spec['nectar_capacity']}
-        gen=('crop_catalog' if is_crop else 'supplemental_revision_1' if num in supp else 'terrestrial_legacy' if num in pools and num in rule_ids else 'marine_candidate_only' if num in marine else 'catalog_only')
+        gen=('crop_catalog' if is_crop else 'supplemental_revision_1' if num in supp else 'supplemental_revision_2' if num in supp2 else 'terrestrial_legacy' if num in pools and num in rule_ids else 'marine_candidate_only' if num in marine else 'catalog_only')
         counts[gen]=counts.get(gen,0)+1
         source_ids=set(gather.get(aid,{}).get('lanes',{}).values())|set(loose.get(aid,[]))
         catalog_res=resources.get(row.get('resource_id',''),{})
@@ -74,8 +78,10 @@ for group in ['PLT','CRP']:
         row['use']=uses+' This is not a stock grant.'
         if gen=='terrestrial_legacy':
             row['find']="Candidate habitats: "+', '.join(pools[num])+". Natural placement depends on seed, climate, altitude, moisture and terrain; not guaranteed at every site. Existing legacy/reference and new generated worlds retain their primary flora."
+        elif gen=='supplemental_revision_2':
+            row['find']="Candidate habitats: "+', '.join(province_names[x] for x in supp2[num])+". Supplemental flora revision 2 in new generated worlds only. Historical and reference worlds, including published revision 1, keep their original flora. Seed, climate, elevation and nonsaline moisture rules apply."
         elif gen=='supplemental_revision_1':
-            row['find']="Candidate habitats: "+', '.join(province_names[x] for x in supp[num])+". Supplemental flora revision 1 in new generated worlds only. Historical and reference worlds keep their original flora. Seed, climate, elevation and nonsaline moisture rules apply."
+            row['find']="Candidate habitats: "+', '.join(province_names[x] for x in supp[num])+". Supplemental flora revisions 1 and 2 in eligible generated worlds only. Historical revision 0 and reference worlds keep their original flora. Seed, climate, elevation and nonsaline moisture rules apply."
         elif gen=='marine_candidate_only':
             row['find']="Catalog aquatic candidate: "+', '.join(pools[num])+". Ocean depth lookup exists (0.2–30 m), but no actual underwater plant materialization or player gathering is connected."
         elif is_crop:
@@ -84,7 +90,7 @@ for group in ['PLT','CRP']:
             habitat=catalog_res.get('source') or field(block,'Where found / viable environment').split('. Requires')[0].rstrip('.')
             row['find']="Catalog habitat: "+habitat+". No current terrestrial or aquatic spawn route for this asset."
         mapped=gather.get(aid,{}).get('lanes',{})
-        natural=gen in ['terrestrial_legacy','supplemental_revision_1']
+        natural=gen in ['terrestrial_legacy','supplemental_revision_1','supplemental_revision_2']
         current=[]; gated=[]
         for lane,rid in mapped.items():
             assert lane in ['edible','wood','seed'] and rid in resources
@@ -112,7 +118,8 @@ for group in ['PLT','CRP']:
         row['acquire']=reason
         row['status']={
             'terrestrial_legacy':'Natural terrestrial candidate; verified generation route, not guaranteed occurrence.',
-            'supplemental_revision_1':'Natural supplemental candidate; revision 1 new generated worlds only.',
+            'supplemental_revision_1':'Natural supplemental candidate; generated revision 1 or 2 worlds only.',
+            'supplemental_revision_2':'Natural supplemental woodland candidate; revision 2 new generated worlds only.',
             'marine_candidate_only':'Marine candidate lookup only; no materialized plant or collection route.',
             'crop_catalog':'Cultivated crop catalog and internal growth profile only; no player planting or natural spawn.',
             'catalog_only':'Asset and internal growth profile only; no current spawn or collection route.'

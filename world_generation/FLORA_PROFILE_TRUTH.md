@@ -99,3 +99,11 @@ owner. The complete asset profile suite passed 8,259 checks across all
 4,082 primary/age variant profiles. The actual headless test may fall back
 to a streamed candidate if ray picking is not available.
 No Android FPS or game-wide flora availability claim is implied.
+
+## Woodland revision 2 follow-up
+
+See WOODLAND_FLORA_REVISION2.md for the additional four exact wild timber
+candidates. The earlier figures describe the published revision-1 scope.
+Historical revision0 and published revision1 are immutable; new generated
+nonreference worlds use explicit revision2 with the same one-shot
+supplemental density bound. Revision2 possible terrestrial IDs: 62.

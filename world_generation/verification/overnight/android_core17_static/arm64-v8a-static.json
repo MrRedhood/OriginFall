@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "ok": true,
+  "apk": "OriginFall-37bf5a59-arm64-v8a.apk",
+  "sha256": "0764e0d4e7c6beab620d5156955ae2cdd55989db0b502367d24e926094eb6b3f",
+  "bytes": 317964858,
+  "unpacked_bytes": 378167402,
+  "zip_file_count": 1723,
+  "native_abi": "arm64-v8a",
+  "native_libraries": [
+    "lib/arm64-v8a/libc++_shared.so",
+    "lib/arm64-v8a/libgodot_android.so"
+  ],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "gles_required": "3.0",
+  "application_id": "com.originfall.preview",
+  "launcher_activity": "com.godot.game.GodotAppLauncher",
+  "raw_runtime_files": 85,
+  "checked_asset_pack_paths": 178,
+  "verified_icon_atlas_paths": 17,
+  "signature_verification": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=OriginFall Preview, O=Development, C=US\nSigner #1 certificate SHA-256 digest: ad1a6f4481cd6aeaabc4fe9646330fe547099e0af977b30ba38c329c8b25c90d\nSigner #1 certificate SHA-1 digest: 68dd6cab247b708324da0263c743cfdaa740fc6b\nSigner #1 certificate MD5 digest: 0b6e19257686a1e6ba4acc221d47dd7b\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: e4941e0feaa50abb747fa6fa0fd19c46fe92cde404a1388cddb413d064ea3bce\nSigner #1 public key SHA-1 digest: 94fb111d6f9ed54ce834c9e73dce11bc3bf318a7\nSigner #1 public key MD5 digest: baf032cefeb3c452b258c09ee82ea9fe\n",
+  "zipalign_verification": "",
+  "permissions": "package: com.originfall.preview\n",
+  "verified_etc2_textures": 512,
+  "source_commit": "37bf5a592cf914a3d2abae39150907ef3e07cfeb",
+  "runtime_execution": "not verified by static APK inspection"
+}

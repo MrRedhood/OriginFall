@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "phase": "verified_actual_etc2_files",
+  "texture_count": 512,
+  "raw_rgba8_equivalent_with_mips": 1337631764,
+  "estimated_etc2_upper_bound_with_mips": 334426112,
+  "actual_etc2_ctex_bytes": 211630232,
+  "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+  "unchanged_source_glb_sha256": true,
+  "ui_icons_untouched": true,
+  "original_full_report_sha256": "b9927cea6ac0edfcd3cfde01c1190ffa526dd89ad46b58bd0502ee4080712aaf"
+}

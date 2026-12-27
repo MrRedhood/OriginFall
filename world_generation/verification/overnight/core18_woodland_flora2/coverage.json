@@ -1,0 +1,3584 @@
+{
+  "audit_scope": "Static approved candidate eligibility; not measured actual occurrence or player stock availability. Loose plant partial-harvest mappings are separate.",
+  "input_sha256": {
+    "data/natural_asset_bindings.json": "35d2e2e5a4d5cb1768d9f7fa571ed7b40ad607a647b666b726877eb093d7c227",
+    "data/environment_profiles.json": "239d528f8f8d3d8d2403692e0146caaabadec75eddab54f3027e876d05cfc9bf",
+    "habitats.gd": "4502c26d31504645de844b57e891804d1ecad35e1c3889926bad64d8a8ab61ce",
+    "data/plant_ecology_profiles.json": "63829754e1b42c761fc3b88b2b4c60c2688f2967be7747006b1cb919d75d1950",
+    "data/gather_bindings.json": "24faed53819e091a8e455b16e58a0967b9ae79fc80723e360064a392054b8191",
+    "data/production_catalog.json": "75566e7d4061767d5a18ff68d987c4046d02088a81980f208b32ece54c9f8007",
+    "planet_world.gd": "3c5c41185f3d1c44c2b7458e8f3b890e0efc089af63fddfd1588c98cd3e3caac"
+  },
+  "natural_asset_bindings": 313,
+  "plt_visual_entries": 271,
+  "crp_cultivated_bindings": 22,
+  "other_nonplant_asset_bindings": 20,
+  "environment_pool_ids": 52,
+  "terrestrial_rule_ids": 50,
+  "coverage_counts": {
+    "terrestrial_pool_and_rule": 50,
+    "missing_pool": 219,
+    "marine_candidate_only": 2
+  },
+  "supplemental_revision_1_additions": 8,
+  "revision_1_possible_terrestrial_ids": 58,
+  "revision_2_additions": 4,
+  "revision_2_possible_terrestrial_ids": 62,
+  "plt_without_any_terrestrial_or_marine_or_supplemental_candidate": 207,
+  "terrestrial_candidates_with_mapped_lanes": 16,
+  "stone_age_mapped_plt": 58,
+  "stone_age_mapped_with_terrestrial_candidate": 14,
+  "stone_age_mapped_without_terrestrial_candidate": 44,
+  "cultivated_ids": [
+    "CRP-000149",
+    "CRP-000150",
+    "CRP-000151",
+    "CRP-000152",
+    "CRP-000153",
+    "CRP-000154",
+    "CRP-000156",
+    "CRP-000164",
+    "CRP-000169",
+    "CRP-000173",
+    "CRP-000175",
+    "CRP-000176",
+    "CRP-000178",
+    "CRP-000179",
+    "CRP-000180",
+    "CRP-000181",
+    "CRP-000182",
+    "CRP-000183",
+    "CRP-000184",
+    "CRP-000185",
+    "CRP-000188",
+    "CRP-000191"
+  ],
+  "entries": [
+    {
+      "asset_id": "PLT-000001",
+      "name": "Wild apple",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 6,
+          "name": "Temperate woodland"
+        }
+      ],
+      "mapped_lanes": {
+        "edible": "wild_apple"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000002",
+      "name": "Wild pear",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "wild_pear"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000003",
+      "name": "Crabapple",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "crabapple"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000004",
+      "name": "Blackberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "blackberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000005",
+      "name": "Raspberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "raspberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000006",
+      "name": "Blueberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "blueberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000007",
+      "name": "Elderberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000008",
+      "name": "Wild strawberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "wild_strawberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000009",
+      "name": "Sloe",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000010",
+      "name": "Hawthorn berry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000011",
+      "name": "Rose hip",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "rose_hip"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000012",
+      "name": "Bilberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "bilberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000013",
+      "name": "Lingonberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "lingonberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000014",
+      "name": "Cloudberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "cloudberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000015",
+      "name": "Mulberry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "mulberry"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000016",
+      "name": "Wild fig",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "wild_fig"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000017",
+      "name": "Baobab fruit",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 4,
+          "name": "Savanna woodland"
+        }
+      ],
+      "mapped_lanes": {
+        "edible": "baobab_fruit"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000018",
+      "name": "Marula fruit",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 4,
+          "name": "Savanna woodland"
+        }
+      ],
+      "mapped_lanes": {
+        "edible": "marula_fruit"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000019",
+      "name": "Tamarind pod",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "tamarind_pod"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000020",
+      "name": "Wild mango",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 5,
+          "name": "Rainforest valleys"
+        }
+      ],
+      "mapped_lanes": {
+        "edible": "wild_mango"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000021",
+      "name": "Breadfruit",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 5,
+          "name": "Rainforest valleys"
+        }
+      ],
+      "mapped_lanes": {
+        "edible": "breadfruit",
+        "wood": "breadfruit_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000022",
+      "name": "Jackfruit",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "jackfruit",
+        "wood": "jackfruit_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000023",
+      "name": "Guava",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "guava"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000024",
+      "name": "Passion fruit",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "passion_fruit"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000025",
+      "name": "Prickly pear fruit",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 8,
+          "name": "Sand dune sea"
+        },
+        {
+          "id": 9,
+          "name": "Rock desert and mesas"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000026",
+      "name": "Acorn",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 6,
+          "name": "Temperate woodland"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "oak_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000027",
+      "name": "Hazelnut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "hazelnut"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000028",
+      "name": "Beechnut",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 6,
+          "name": "Temperate woodland"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "beech_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000029",
+      "name": "Chestnut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "chestnut",
+        "wood": "chestnut_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000030",
+      "name": "Walnut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "walnut"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000031",
+      "name": "Pine nut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "pine_nut",
+        "wood": "stone_pine_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000032",
+      "name": "Hickory nut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "hickory_nut"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000033",
+      "name": "Pecan",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "pecan"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000035",
+      "name": "Coconut",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 5,
+          "name": "Rainforest valleys"
+        },
+        {
+          "id": 11,
+          "name": "Desert oasis"
+        },
+        {
+          "id": 26,
+          "name": "Sandy beaches"
+        }
+      ],
+      "mapped_lanes": {
+        "edible": "coconut"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000036",
+      "name": "Brazil nut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "brazil_nut"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000037",
+      "name": "Cashew nut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000038",
+      "name": "Macadamia nut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "macadamia_nut"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000039",
+      "name": "Shea nut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000040",
+      "name": "Kola nut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000041",
+      "name": "Dandelion leaf",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": true,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "dandelion_leaf"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000042",
+      "name": "Nettle leaf",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000043",
+      "name": "Wild garlic",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000044",
+      "name": "Wild onion",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000045",
+      "name": "Cattail rhizome",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 21,
+          "name": "River floodplain"
+        },
+        {
+          "id": 22,
+          "name": "River delta"
+        },
+        {
+          "id": 24,
+          "name": "Freshwater marsh"
+        },
+        {
+          "id": 36,
+          "name": "Lake shores"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000046",
+      "name": "Burdock root",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000047",
+      "name": "Chicory root",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000048",
+      "name": "Watercress",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "watercress"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000049",
+      "name": "Sorrel leaf",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000050",
+      "name": "Purslane",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "purslane"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000051",
+      "name": "Lambsquarters",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000052",
+      "name": "Fiddlehead fern",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 5,
+          "name": "Rainforest valleys"
+        },
+        {
+          "id": 6,
+          "name": "Temperate woodland"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000053",
+      "name": "Yarrow",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000054",
+      "name": "Chamomile",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000055",
+      "name": "Willow bark",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 6,
+          "name": "Temperate woodland"
+        },
+        {
+          "id": 21,
+          "name": "River floodplain"
+        },
+        {
+          "id": 22,
+          "name": "River delta"
+        },
+        {
+          "id": 23,
+          "name": "Alluvial river valleys"
+        },
+        {
+          "id": 24,
+          "name": "Freshwater marsh"
+        },
+        {
+          "id": 36,
+          "name": "Lake shores"
+        },
+        {
+          "id": 39,
+          "name": "Meandering river terraces"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000056",
+      "name": "Peppermint leaf",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000057",
+      "name": "Sage leaf",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000058",
+      "name": "Thyme",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000059",
+      "name": "Lavender",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000060",
+      "name": "Rosemary",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000061",
+      "name": "Plantain leaf",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000062",
+      "name": "Calendula flower",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000063",
+      "name": "Valerian root",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000064",
+      "name": "Echinacea",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000065",
+      "name": "Aloe leaf",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 8,
+          "name": "Sand dune sea"
+        },
+        {
+          "id": 9,
+          "name": "Rock desert and mesas"
+        },
+        {
+          "id": 16,
+          "name": "Basalt lava fields"
+        },
+        {
+          "id": 18,
+          "name": "Geothermal springs"
+        },
+        {
+          "id": 20,
+          "name": "Canyon badlands"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000066",
+      "name": "Juniper berry",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 3,
+          "name": "Rocky steppe"
+        },
+        {
+          "id": 7,
+          "name": "Boreal taiga"
+        },
+        {
+          "id": 9,
+          "name": "Rock desert and mesas"
+        },
+        {
+          "id": 12,
+          "name": "Alpine ridges"
+        },
+        {
+          "id": 19,
+          "name": "Limestone karst"
+        },
+        {
+          "id": 20,
+          "name": "Canyon badlands"
+        },
+        {
+          "id": 27,
+          "name": "Rocky sea cliffs"
+        },
+        {
+          "id": 38,
+          "name": "High plateaus"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000067",
+      "name": "Mugwort",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000068",
+      "name": "Einkorn wheat",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "einkorn_wheat",
+        "seed": "einkorn_wheat"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000069",
+      "name": "Emmer wheat",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "emmer_wheat",
+        "seed": "emmer_wheat"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000070",
+      "name": "Bread wheat",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "bread_wheat",
+        "seed": "bread_wheat"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000071",
+      "name": "Durum wheat",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "durum_wheat",
+        "seed": "durum_wheat"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000072",
+      "name": "Barley",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "barley",
+        "seed": "barley"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000073",
+      "name": "Rye",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "rye",
+        "seed": "rye"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000074",
+      "name": "Oats",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "oats",
+        "seed": "oats"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000075",
+      "name": "Rice",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "rice",
+        "seed": "rice"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000076",
+      "name": "Millet",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "millet",
+        "seed": "millet"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000077",
+      "name": "Sorghum",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "sorghum",
+        "seed": "sorghum"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000078",
+      "name": "Maize",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "maize",
+        "seed": "maize"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000079",
+      "name": "Quinoa",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "quinoa",
+        "seed": "quinoa"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000080",
+      "name": "Buckwheat",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "buckwheat",
+        "seed": "buckwheat"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000081",
+      "name": "Teff",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "teff",
+        "seed": "teff"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000082",
+      "name": "Amaranth grain",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "amaranth_grain",
+        "seed": "amaranth_grain"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000083",
+      "name": "Lentil",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "lentil",
+        "seed": "lentil"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000084",
+      "name": "Chickpea",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "chickpea",
+        "seed": "chickpea"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000085",
+      "name": "Pea",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "pea",
+        "seed": "pea"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000086",
+      "name": "Fava bean",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "fava_bean",
+        "seed": "fava_bean"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000087",
+      "name": "Soybean",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "soybean",
+        "seed": "soybean"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000088",
+      "name": "Kidney bean",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "kidney_bean",
+        "seed": "kidney_bean"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000089",
+      "name": "Black bean",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "black_bean",
+        "seed": "black_bean"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000090",
+      "name": "Mung bean",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "mung_bean",
+        "seed": "mung_bean"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000091",
+      "name": "Cowpea",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "cowpea",
+        "seed": "cowpea"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000092",
+      "name": "Pigeon pea",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "pigeon_pea",
+        "seed": "pigeon_pea"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000093",
+      "name": "Peanut",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "peanut",
+        "seed": "peanut"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000094",
+      "name": "Potato",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000095",
+      "name": "Sweet potato",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000096",
+      "name": "Cassava",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000097",
+      "name": "Yam",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000098",
+      "name": "Carrot",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000099",
+      "name": "Turnip",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000100",
+      "name": "Beetroot",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000101",
+      "name": "Parsnip",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000102",
+      "name": "Radish",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000103",
+      "name": "Onion",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000104",
+      "name": "Garlic",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000105",
+      "name": "Leek",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000106",
+      "name": "Cabbage",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "cabbage"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000107",
+      "name": "Kale",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "kale"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000108",
+      "name": "Lettuce",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "lettuce"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000109",
+      "name": "Cucumber",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000110",
+      "name": "Pumpkin",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000111",
+      "name": "Squash",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000112",
+      "name": "Tomato",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000113",
+      "name": "Eggplant",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000114",
+      "name": "Okra",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000115",
+      "name": "Spinach",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "spinach"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000116",
+      "name": "Apple tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "cultivated_apple",
+        "wood": "apple_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000117",
+      "name": "Pear tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "cultivated_pear",
+        "wood": "pear_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000118",
+      "name": "Peach",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "peach",
+        "wood": "peach_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000119",
+      "name": "Plum",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "plum"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000120",
+      "name": "Apricot",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "apricot",
+        "wood": "apricot_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000121",
+      "name": "Cherry",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "cherry"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000122",
+      "name": "Olive tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "olive",
+        "wood": "olive_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000123",
+      "name": "Date palm",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 11,
+          "name": "Desert oasis"
+        }
+      ],
+      "mapped_lanes": {
+        "edible": "date"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000124",
+      "name": "Banana plant",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "banana"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000125",
+      "name": "Orange",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "orange"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000126",
+      "name": "Lemon",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "lemon"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000127",
+      "name": "Lime",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "lime"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000128",
+      "name": "Grapevine",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "grape"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000129",
+      "name": "Pomegranate",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "pomegranate"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000130",
+      "name": "Mango",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "mango",
+        "wood": "mango_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000131",
+      "name": "Pineapple",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "pineapple"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000132",
+      "name": "Cacao tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000133",
+      "name": "Coffee shrub",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000134",
+      "name": "Tea shrub",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "edible": "tea_leaf"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000135",
+      "name": "Sugarcane",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000136",
+      "name": "Sugar beet",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000137",
+      "name": "Flax",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000138",
+      "name": "Hemp",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000139",
+      "name": "Cotton",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000140",
+      "name": "Jute",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000141",
+      "name": "Sisal",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000142",
+      "name": "Ramie",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000143",
+      "name": "Kenaf",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000144",
+      "name": "Abaca",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000147",
+      "name": "Birch",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 6,
+          "name": "Temperate woodland"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "birch_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000149",
+      "name": "Maple",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 6,
+          "name": "Temperate woodland"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "maple_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000150",
+      "name": "Ash",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": true,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "ash_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000151",
+      "name": "Elm",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": true,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "elm_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000154",
+      "name": "Poplar",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": true,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "poplar_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000155",
+      "name": "Pine",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 7,
+          "name": "Boreal taiga"
+        },
+        {
+          "id": 37,
+          "name": "Fjords and glacial coasts"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "pine_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000156",
+      "name": "Spruce",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 7,
+          "name": "Boreal taiga"
+        },
+        {
+          "id": 37,
+          "name": "Fjords and glacial coasts"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "spruce_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000157",
+      "name": "Fir",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 7,
+          "name": "Boreal taiga"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "fir_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000158",
+      "name": "Cedar",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": true,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "cedar_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000159",
+      "name": "Larch",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 7,
+          "name": "Boreal taiga"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "larch_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000161",
+      "name": "Teak",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "teak_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000162",
+      "name": "Mahogany",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "mahogany_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000163",
+      "name": "Bamboo",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 5,
+          "name": "Rainforest valleys"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000165",
+      "name": "Rubber tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "rubber_tree_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000166",
+      "name": "Cork oak",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000168",
+      "name": "Rattan palm",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000169",
+      "name": "Ebony",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "ebony_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000170",
+      "name": "Sandalwood",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "sandalwood_heartwood"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000171",
+      "name": "Common reed",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 21,
+          "name": "River floodplain"
+        },
+        {
+          "id": 22,
+          "name": "River delta"
+        },
+        {
+          "id": 23,
+          "name": "Alluvial river valleys"
+        },
+        {
+          "id": 24,
+          "name": "Freshwater marsh"
+        },
+        {
+          "id": 25,
+          "name": "Peat bog"
+        },
+        {
+          "id": 26,
+          "name": "Sandy beaches"
+        },
+        {
+          "id": 28,
+          "name": "Tidal mudflats"
+        },
+        {
+          "id": 36,
+          "name": "Lake shores"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000173",
+      "name": "Papyrus",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000174",
+      "name": "Bulrush",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000175",
+      "name": "Sedge",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 11,
+          "name": "Desert oasis"
+        },
+        {
+          "id": 21,
+          "name": "River floodplain"
+        },
+        {
+          "id": 22,
+          "name": "River delta"
+        },
+        {
+          "id": 23,
+          "name": "Alluvial river valleys"
+        },
+        {
+          "id": 24,
+          "name": "Freshwater marsh"
+        },
+        {
+          "id": 25,
+          "name": "Peat bog"
+        },
+        {
+          "id": 28,
+          "name": "Tidal mudflats"
+        },
+        {
+          "id": 29,
+          "name": "Mangrove estuary"
+        },
+        {
+          "id": 36,
+          "name": "Lake shores"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000176",
+      "name": "Water lily",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000177",
+      "name": "Lotus",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000178",
+      "name": "Kelp",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000179",
+      "name": "Nori seaweed",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000180",
+      "name": "Dulse seaweed",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000181",
+      "name": "Sea lettuce",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000182",
+      "name": "Sargassum",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000183",
+      "name": "Water chestnut corms",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000185",
+      "name": "Duckweed biomass",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000186",
+      "name": "Azolla biomass",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000187",
+      "name": "Marsh mallow roots",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000188",
+      "name": "Marsh marigold seeds",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000189",
+      "name": "Pickerelweed seeds",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000190",
+      "name": "Acacia",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 4,
+          "name": "Savanna woodland"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000192",
+      "name": "Eucalyptus",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000193",
+      "name": "Sequoia",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "sequoia_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000194",
+      "name": "Redwood",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {
+        "wood": "coast_redwood_log"
+      },
+      "mapped_stone_age_lane": true
+    },
+    {
+      "asset_id": "PLT-000195",
+      "name": "Mangrove red",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 29,
+          "name": "Mangrove estuary"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000196",
+      "name": "Mangrove black",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 29,
+          "name": "Mangrove estuary"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000197",
+      "name": "Alder",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000198",
+      "name": "Aspen",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000199",
+      "name": "Sycamore",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000200",
+      "name": "Ginkgo",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000201",
+      "name": "Jacaranda",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000202",
+      "name": "Neem",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000203",
+      "name": "Moringa",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000206",
+      "name": "Avocado tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000208",
+      "name": "Papaya plant",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000209",
+      "name": "Dragon fruit cactus",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000211",
+      "name": "Saguaro cactus",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 8,
+          "name": "Sand dune sea"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000212",
+      "name": "Agave",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000214",
+      "name": "Creosote bush",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000215",
+      "name": "Sagebrush",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000216",
+      "name": "Heather",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 3,
+          "name": "Rocky steppe"
+        },
+        {
+          "id": 19,
+          "name": "Limestone karst"
+        },
+        {
+          "id": 20,
+          "name": "Canyon badlands"
+        },
+        {
+          "id": 27,
+          "name": "Rocky sea cliffs"
+        },
+        {
+          "id": 38,
+          "name": "High plateaus"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000217",
+      "name": "Gorse",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000218",
+      "name": "Sea buckthorn",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000221",
+      "name": "Vanilla orchid",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000222",
+      "name": "Black pepper vine",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000223",
+      "name": "Cinnamon tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000224",
+      "name": "Clove tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000225",
+      "name": "Nutmeg tree",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000226",
+      "name": "Cardamom",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000227",
+      "name": "Ginger",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000228",
+      "name": "Turmeric",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000229",
+      "name": "Saffron crocus",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000230",
+      "name": "Basil",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000232",
+      "name": "Oregano",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000233",
+      "name": "Coriander",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000234",
+      "name": "Parsley",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000235",
+      "name": "Dill",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000236",
+      "name": "Chili pepper",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000237",
+      "name": "Bell pepper",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000238",
+      "name": "Broccoli",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000239",
+      "name": "Cauliflower",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000240",
+      "name": "Brussels sprouts",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000241",
+      "name": "Asparagus",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000242",
+      "name": "Artichoke",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000243",
+      "name": "Celery",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000244",
+      "name": "Rhubarb",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000245",
+      "name": "Triticale",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000246",
+      "name": "Fonio",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000247",
+      "name": "Alfalfa",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000248",
+      "name": "Clover red",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000249",
+      "name": "Clover white",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000250",
+      "name": "Timothy grass",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 2,
+          "name": "Tallgrass prairie"
+        },
+        {
+          "id": 3,
+          "name": "Rocky steppe"
+        },
+        {
+          "id": 23,
+          "name": "Alluvial river valleys"
+        },
+        {
+          "id": 38,
+          "name": "High plateaus"
+        },
+        {
+          "id": 39,
+          "name": "Meandering river terraces"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000251",
+      "name": "Ryegrass",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 2,
+          "name": "Tallgrass prairie"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000252",
+      "name": "Switchgrass",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 2,
+          "name": "Tallgrass prairie"
+        },
+        {
+          "id": 4,
+          "name": "Savanna woodland"
+        },
+        {
+          "id": 39,
+          "name": "Meandering river terraces"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000253",
+      "name": "Miscanthus",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000254",
+      "name": "Jatropha",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000256",
+      "name": "Eelgrass",
+      "coverage": "marine_candidate_only",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 31,
+          "name": "Continental shelf"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000257",
+      "name": "Kelp giant",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000258",
+      "name": "Spirulina culture",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000259",
+      "name": "Hornwort",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000260",
+      "name": "Water hyacinth",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000262",
+      "name": "Taro",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000263",
+      "name": "Wild rice",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000264",
+      "name": "Pitcher plant",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000265",
+      "name": "Venus flytrap",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000266",
+      "name": "Sundew",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000267",
+      "name": "Orchid epiphyte",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000268",
+      "name": "Bromeliad",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000269",
+      "name": "Air plant",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000270",
+      "name": "Moss cushion",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 12,
+          "name": "Alpine ridges"
+        },
+        {
+          "id": 13,
+          "name": "Glacial trough valleys"
+        },
+        {
+          "id": 15,
+          "name": "Patterned tundra"
+        },
+        {
+          "id": 16,
+          "name": "Basalt lava fields"
+        },
+        {
+          "id": 18,
+          "name": "Geothermal springs"
+        },
+        {
+          "id": 19,
+          "name": "Limestone karst"
+        },
+        {
+          "id": 25,
+          "name": "Peat bog"
+        },
+        {
+          "id": 37,
+          "name": "Fjords and glacial coasts"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000271",
+      "name": "Sphagnum moss",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 24,
+          "name": "Freshwater marsh"
+        },
+        {
+          "id": 25,
+          "name": "Peat bog"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000272",
+      "name": "Liverwort",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000273",
+      "name": "Fern bracken",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000274",
+      "name": "Tree fern",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 5,
+          "name": "Rainforest valleys"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000275",
+      "name": "Horsetail",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000276",
+      "name": "Clubmoss",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000277",
+      "name": "Arctic willow",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 13,
+          "name": "Glacial trough valleys"
+        },
+        {
+          "id": 15,
+          "name": "Patterned tundra"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000278",
+      "name": "Dwarf birch",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 13,
+          "name": "Glacial trough valleys"
+        },
+        {
+          "id": 15,
+          "name": "Patterned tundra"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000279",
+      "name": "Arctic poppy",
+      "coverage": "missing_pool",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000280",
+      "name": "Snow grass",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 12,
+          "name": "Alpine ridges"
+        },
+        {
+          "id": 15,
+          "name": "Patterned tundra"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000281",
+      "name": "Edelweiss",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 12,
+          "name": "Alpine ridges"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000282",
+      "name": "Moonleaf shrub",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 44,
+          "name": "Glowfern mistwoods"
+        },
+        {
+          "id": 46,
+          "name": "Frostsilk tundra"
+        },
+        {
+          "id": 49,
+          "name": "Moonleaf duskwood"
+        },
+        {
+          "id": 53,
+          "name": "Gravemica karst"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000283",
+      "name": "Ironroot tree",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 42,
+          "name": "Ironroot forest"
+        },
+        {
+          "id": 44,
+          "name": "Glowfern mistwoods"
+        },
+        {
+          "id": 45,
+          "name": "Stormbark highlands"
+        },
+        {
+          "id": 52,
+          "name": "Amberfruit glades"
+        }
+      ],
+      "mapped_lanes": {
+        "wood": "ironroot_timber"
+      },
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000284",
+      "name": "Mistcap reed",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 48,
+          "name": "Mistcap reed marsh"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000285",
+      "name": "Starglass cactus",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 43,
+          "name": "Starglass dunes"
+        },
+        {
+          "id": 47,
+          "name": "Ashflower volcanic plains"
+        },
+        {
+          "id": 54,
+          "name": "Luminous crystal barrens"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000286",
+      "name": "Glowfern",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 44,
+          "name": "Glowfern mistwoods"
+        },
+        {
+          "id": 48,
+          "name": "Mistcap reed marsh"
+        },
+        {
+          "id": 49,
+          "name": "Moonleaf duskwood"
+        },
+        {
+          "id": 54,
+          "name": "Luminous crystal barrens"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000287",
+      "name": "Stormbark cedar",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 42,
+          "name": "Ironroot forest"
+        },
+        {
+          "id": 44,
+          "name": "Glowfern mistwoods"
+        },
+        {
+          "id": 45,
+          "name": "Stormbark highlands"
+        },
+        {
+          "id": 51,
+          "name": "Skyvine escarpments"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000288",
+      "name": "Deepwater ribbonweed",
+      "coverage": "marine_candidate_only",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 50,
+          "name": "Ribbonweed shallows"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000289",
+      "name": "Amberfruit vine",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 42,
+          "name": "Ironroot forest"
+        },
+        {
+          "id": 52,
+          "name": "Amberfruit glades"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000290",
+      "name": "Ashflower bush",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 47,
+          "name": "Ashflower volcanic plains"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000291",
+      "name": "Frostsilk grass",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 46,
+          "name": "Frostsilk tundra"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000292",
+      "name": "Skyvine",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 45,
+          "name": "Stormbark highlands"
+        },
+        {
+          "id": 51,
+          "name": "Skyvine escarpments"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    },
+    {
+      "asset_id": "PLT-000293",
+      "name": "Duskberry shrub",
+      "coverage": "terrestrial_pool_and_rule",
+      "supplemental_revision_1": false,
+      "supplemental_revision_2_only": false,
+      "provinces": [
+        {
+          "id": 44,
+          "name": "Glowfern mistwoods"
+        },
+        {
+          "id": 49,
+          "name": "Moonleaf duskwood"
+        },
+        {
+          "id": 53,
+          "name": "Gravemica karst"
+        }
+      ],
+      "mapped_lanes": {},
+      "mapped_stone_age_lane": false
+    }
+  ]
+}

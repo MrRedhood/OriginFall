@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "command": [
+    "Godot 4.8 stable Linux",
+    "<isolated exact stage>",
+    "actual preview"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 6.344918394999695,
+  "cpu_user_seconds": 5.407698,
+  "cpu_system_seconds": 0.312063,
+  "peak_child_rss_kib": 303712,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu_count": 9,
+  "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result"
+}

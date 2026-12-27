@@ -1,0 +1,46 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 1189849 Realtime: 1189849
+
+** MEMINFO in pid 2624 [com.originfall.preview] **
+                   Pss  Private  Private  SwapPss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap    82588    82472        0        0   220672   110052   110619
+  Dalvik Heap     1976     1904        0        0     3667     2200     1467
+ Dalvik Other      754      752        0        0                           
+        Stack      380      380        0        0                           
+       Ashmem       14        4        0        0                           
+    Other dev        4        0        4        0                           
+     .so mmap    42480     1984    39136        0                           
+    .apk mmap      274        0        0        0                           
+    .dex mmap     2924        4     2920        0                           
+    .oat mmap     2458        0      640        0                           
+    .art mmap     1380      620        0        0                           
+   Other mmap       29        4        8        0                           
+      Unknown     2754     2736        0        0                           
+        TOTAL   138015    90860    42708        0   224339   112252   112086
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:     2524
+         Native Heap:    82472
+                Code:    44684
+               Stack:      380
+            Graphics:        0
+       Private Other:     3508
+              System:     4447
+ 
+               TOTAL:   138015       TOTAL SWAP PSS:        0
+ 
+ Objects
+               Views:        8         ViewRootImpl:        1
+         AppContexts:        4           Activities:        1
+              Assets:        2        AssetManagers:        2
+       Local Binders:       11        Proxy Binders:       17
+       Parcel memory:        4         Parcel count:       16
+    Death Recipients:        0      OpenSSL Sockets:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0

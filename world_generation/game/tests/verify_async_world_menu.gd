@@ -71,7 +71,7 @@ func _run()->void:
 		if menu.world==null or menu.world.worker!=null or menu.world.workshop==null:quit(1);return
 		var w=menu.world
 		ck(w.world.reference_mode==(seed==World.SEED),label+" correct reference mode")
-		var expected_flora:int=World.FLORA_LEGACY if seed==World.SEED else World.FLORA_SUPPLEMENTAL
+		var expected_flora:int=World.FLORA_LEGACY if seed==World.SEED else World.FLORA_CURRENT
 		ck(w.world.flora_revision()==expected_flora,label+" actual new-world selected explicit flora revision before life")
 		ck(w.world.world_seed==seed and w.living.ecology.world==w.world,label+" selected world and ecology own same actual seed")
 		ck(w.workshop.production.inventory_snapshot().is_empty(),label+" no free reference or fixture stock")
