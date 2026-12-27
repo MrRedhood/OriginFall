@@ -1,0 +1,439 @@
+[
+  {
+    "id": "PFD-000201",
+    "name": "Fish and chips",
+    "region": "Britain & Northern Europe",
+    "queue_row": 201,
+    "source_row": "| 201 | Britain & Northern Europe | Fish and chips | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1036,
+      "R1": 278,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000202",
+    "name": "Shepherds pie",
+    "region": "Britain & Northern Europe",
+    "queue_row": 202,
+    "source_row": "| 202 | Britain & Northern Europe | Shepherds pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 580,
+      "R1": 198,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000204",
+    "name": "Full English breakfast",
+    "region": "Britain & Northern Europe",
+    "queue_row": 204,
+    "source_row": "| 204 | Britain & Northern Europe | Full English breakfast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1094,
+      "R1": 260,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000205",
+    "name": "Bangers and mash",
+    "region": "Britain & Northern Europe",
+    "queue_row": 205,
+    "source_row": "| 205 | Britain & Northern Europe | Bangers and mash | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1188,
+      "R1": 222,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000206",
+    "name": "Yorkshire pudding",
+    "region": "Britain & Northern Europe",
+    "queue_row": 206,
+    "source_row": "| 206 | Britain & Northern Europe | Yorkshire pudding | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 900,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000207",
+    "name": "Beef Wellington",
+    "region": "Britain & Northern Europe",
+    "queue_row": 207,
+    "source_row": "| 207 | Britain & Northern Europe | Beef Wellington | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 364,
+      "R1": 184,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000208",
+    "name": "Cornish pasty",
+    "region": "Britain & Northern Europe",
+    "queue_row": 208,
+    "source_row": "| 208 | Britain & Northern Europe | Cornish pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 692,
+      "R1": 368,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000209",
+    "name": "Scotch egg",
+    "region": "Britain & Northern Europe",
+    "queue_row": 209,
+    "source_row": "| 209 | Britain & Northern Europe | Scotch egg | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 864,
+      "R1": 428,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000210",
+    "name": "Toad in the hole",
+    "region": "Britain & Northern Europe",
+    "queue_row": 210,
+    "source_row": "| 210 | Britain & Northern Europe | Toad in the hole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1036,
+      "R1": 130,
+      "R2": 84
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000211",
+    "name": "Sunday roast",
+    "region": "Britain & Northern Europe",
+    "queue_row": 211,
+    "source_row": "| 211 | Britain & Northern Europe | Sunday roast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1328,
+      "R1": 414,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000213",
+    "name": "Welsh rarebit",
+    "region": "Britain & Northern Europe",
+    "queue_row": 213,
+    "source_row": "| 213 | Britain & Northern Europe | Welsh rarebit | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 364,
+      "R1": 184,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000214",
+    "name": "Irish stew",
+    "region": "Britain & Northern Europe",
+    "queue_row": 214,
+    "source_row": "| 214 | Britain & Northern Europe | Irish stew | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1116,
+      "R1": 372,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000215",
+    "name": "Colcannon",
+    "region": "Britain & Northern Europe",
+    "queue_row": 215,
+    "source_row": "| 215 | Britain & Northern Europe | Colcannon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 912,
+      "R1": 262,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000216",
+    "name": "Irish soda bread",
+    "region": "Britain & Northern Europe",
+    "queue_row": 216,
+    "source_row": "| 216 | Britain & Northern Europe | Irish soda bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 436,
+      "R1": 208,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000217",
+    "name": "Haggis",
+    "region": "Britain & Northern Europe",
+    "queue_row": 217,
+    "source_row": "| 217 | Britain & Northern Europe | Haggis | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 876,
+      "R1": 238,
+      "R2": 128
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000218",
+    "name": "Cullen skink",
+    "region": "Britain & Northern Europe",
+    "queue_row": 218,
+    "source_row": "| 218 | Britain & Northern Europe | Cullen skink | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1216,
+      "R1": 410,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000219",
+    "name": "Smorrebrod",
+    "region": "Britain & Northern Europe",
+    "queue_row": 219,
+    "source_row": "| 219 | Britain & Northern Europe | Smorrebrod | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 940,
+      "R1": 260,
+      "R2": 112
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000220",
+    "name": "Swedish meatballs",
+    "region": "Britain & Northern Europe",
+    "queue_row": 220,
+    "source_row": "| 220 | Britain & Northern Europe | Swedish meatballs | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1836,
+      "R1": 324,
+      "R2": 216
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000221",
+    "name": "Gravlax",
+    "region": "Britain & Northern Europe",
+    "queue_row": 221,
+    "source_row": "| 221 | Britain & Northern Europe | Gravlax | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 680,
+      "R1": 252,
+      "R2": 116
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000222",
+    "name": "Karelian pasty",
+    "region": "Britain & Northern Europe",
+    "queue_row": 222,
+    "source_row": "| 222 | Britain & Northern Europe | Karelian pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1332,
+      "R1": 488,
+      "R2": 210
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000223",
+    "name": "Nordic rye bread",
+    "region": "Britain & Northern Europe",
+    "queue_row": 223,
+    "source_row": "| 223 | Britain & Northern Europe | Nordic rye bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 308,
+      "R1": 128,
+      "R2": 72
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000224",
+    "name": "Nordic cinnamon bun",
+    "region": "Britain & Northern Europe",
+    "queue_row": 224,
+    "source_row": "| 224 | Britain & Northern Europe | Nordic cinnamon bun | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 996,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  },
+  {
+    "id": "PFD-000225",
+    "name": "Apple crumble",
+    "region": "Britain & Northern Europe",
+    "queue_row": 225,
+    "source_row": "| 225 | Britain & Northern Europe | Apple crumble | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 868,
+      "R1": 324,
+      "R2": 84
+    },
+    "asset_pack": "Priority_Foods_201_225"
+  }
+]

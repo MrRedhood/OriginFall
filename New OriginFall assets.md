@@ -912,106 +912,6 @@ Removed from active curated creation queue after confirming completed functional
 
 | # | Region / cuisine | Dish / food definition | Production and game-system requirements |
 |---:|---|---|---|
-| 201 | Britain & Northern Europe | Fish and chips | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 202 | Britain & Northern Europe | Shepherds pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 203 | Britain & Northern Europe | Cottage pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 204 | Britain & Northern Europe | Full English breakfast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 205 | Britain & Northern Europe | Bangers and mash | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 206 | Britain & Northern Europe | Yorkshire pudding | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 207 | Britain & Northern Europe | Beef Wellington | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 208 | Britain & Northern Europe | Cornish pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 209 | Britain & Northern Europe | Scotch egg | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 210 | Britain & Northern Europe | Toad in the hole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 211 | Britain & Northern Europe | Sunday roast | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 212 | Britain & Northern Europe | British chicken tikka masala | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 213 | Britain & Northern Europe | Welsh rarebit | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 214 | Britain & Northern Europe | Irish stew | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 215 | Britain & Northern Europe | Colcannon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 216 | Britain & Northern Europe | Irish soda bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 217 | Britain & Northern Europe | Haggis | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 218 | Britain & Northern Europe | Cullen skink | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 219 | Britain & Northern Europe | Smorrebrod | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 220 | Britain & Northern Europe | Swedish meatballs | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 221 | Britain & Northern Europe | Gravlax | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 222 | Britain & Northern Europe | Karelian pasty | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 223 | Britain & Northern Europe | Nordic rye bread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 224 | Britain & Northern Europe | Nordic cinnamon bun | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 225 | Britain & Northern Europe | Apple crumble | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 226 | United States & Canada | Cheeseburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 227 | United States & Canada | Hamburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 228 | United States & Canada | Hot dog | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 229 | United States & Canada | Barbecue brisket | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 230 | United States & Canada | Pulled pork sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 231 | United States & Canada | Buffalo wings | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 232 | United States & Canada | Mac and cheese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 233 | United States & Canada | Clam chowder | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 234 | United States & Canada | New England lobster roll | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 235 | United States & Canada | Cajun jambalaya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 236 | United States & Canada | Gumbo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 237 | United States & Canada | Shrimp and grits | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 238 | United States & Canada | Cornbread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 239 | United States & Canada | Biscuits and gravy | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 240 | United States & Canada | Chicken fried steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 241 | United States & Canada | Maple syrup pancakes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 242 | United States & Canada | Waffles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 243 | United States & Canada | American apple pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 244 | United States & Canada | Pecan pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 245 | United States & Canada | Pumpkin pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 246 | United States & Canada | Poutine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 247 | United States & Canada | Montreal smoked meat sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 248 | United States & Canada | Butter tart | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 249 | United States & Canada | Nanaimo bar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 250 | United States & Canada | Tourtiere | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 251 | Mexico & Central America | Tacos al pastor | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 252 | Mexico & Central America | Tacos de carnitas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 253 | Mexico & Central America | Tacos de barbacoa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 254 | Mexico & Central America | Tacos de pescado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 255 | Mexico & Central America | Quesadilla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 256 | Mexico & Central America | Enchiladas verdes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 257 | Mexico & Central America | Enchiladas rojas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 258 | Mexico & Central America | Chilaquiles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 259 | Mexico & Central America | Tamales | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 260 | Mexico & Central America | Pozole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 261 | Mexico & Central America | Menudo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 262 | Mexico & Central America | Mole poblano | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 263 | Mexico & Central America | Chiles rellenos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 264 | Mexico & Central America | Elote | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 265 | Mexico & Central America | Esquites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 266 | Mexico & Central America | Tostadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 267 | Mexico & Central America | Sopes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 268 | Mexico & Central America | Gorditas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 269 | Mexico & Central America | Huaraches | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 270 | Mexico & Central America | Cochinita pibil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 271 | Mexico & Central America | Birria | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 272 | Mexico & Central America | Arroz rojo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 273 | Mexico & Central America | Frijoles refritos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 274 | Mexico & Central America | Pupusas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 275 | Mexico & Central America | Gallo pinto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 276 | South America & Africa | Feijoada | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 277 | South America & Africa | Pao de queijo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 278 | South America & Africa | Moqueca | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 279 | South America & Africa | Coxinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 280 | South America & Africa | Acaraje | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 281 | South America & Africa | Brigadeiro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 282 | South America & Africa | Argentine asado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 283 | South America & Africa | Argentine empanadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 284 | South America & Africa | Chimichurri steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 285 | South America & Africa | Locro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 286 | South America & Africa | Peruvian ceviche | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 287 | South America & Africa | Lomo saltado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 288 | South America & Africa | Aji de gallina | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 289 | South America & Africa | Arepas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 290 | South America & Africa | Bandeja paisa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 291 | South America & Africa | Jollof rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 292 | South America & Africa | Egusi soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 293 | South America & Africa | Fufu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 294 | South America & Africa | Suya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 295 | South America & Africa | Injera | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 296 | South America & Africa | Doro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 297 | South America & Africa | Shiro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 298 | South America & Africa | Chicken tagine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 299 | South America & Africa | Moroccan couscous | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 300 | South America & Africa | Bobotie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 
 ### Supporting creation-review queue — crops, seeds, farms, factories, machinery, barns and shops
 
@@ -2246,3 +2146,111 @@ Latest checked primary count: **3001**. These checked rows are no longer in the 
 | ✅ | Queijadas | PFD-000200 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
 
 Latest checked primary count: **3101**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority food dishes 201–300
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Fish and chips | PFD-000201 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Shepherds pie | PFD-000202 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Full English breakfast | PFD-000204 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Bangers and mash | PFD-000205 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Yorkshire pudding | PFD-000206 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Beef Wellington | PFD-000207 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Cornish pasty | PFD-000208 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Scotch egg | PFD-000209 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Toad in the hole | PFD-000210 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Sunday roast | PFD-000211 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Welsh rarebit | PFD-000213 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Irish stew | PFD-000214 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Colcannon | PFD-000215 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Irish soda bread | PFD-000216 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Haggis | PFD-000217 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Cullen skink | PFD-000218 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Smorrebrod | PFD-000219 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Swedish meatballs | PFD-000220 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Gravlax | PFD-000221 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Karelian pasty | PFD-000222 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Nordic rye bread | PFD-000223 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Nordic cinnamon bun | PFD-000224 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Apple crumble | PFD-000225 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Cheeseburger | PFD-000226 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Hamburger | PFD-000227 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Hot dog | PFD-000228 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Barbecue brisket | PFD-000229 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Pulled pork sandwich | PFD-000230 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Buffalo wings | PFD-000231 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Mac and cheese | PFD-000232 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Clam chowder | PFD-000233 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | New England lobster roll | PFD-000234 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Cajun jambalaya | PFD-000235 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Gumbo | PFD-000236 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Shrimp and grits | PFD-000237 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Cornbread | PFD-000238 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Biscuits and gravy | PFD-000239 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Chicken fried steak | PFD-000240 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Maple syrup pancakes | PFD-000241 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Waffles | PFD-000242 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | American apple pie | PFD-000243 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Pecan pie | PFD-000244 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Pumpkin pie | PFD-000245 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Poutine | PFD-000246 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Montreal smoked meat sandwich | PFD-000247 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Butter tart | PFD-000248 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Nanaimo bar | PFD-000249 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Tourtiere | PFD-000250 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Tacos al pastor | PFD-000251 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Tacos de carnitas | PFD-000252 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Tacos de barbacoa | PFD-000253 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Tacos de pescado | PFD-000254 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Quesadilla | PFD-000255 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Enchiladas verdes | PFD-000256 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Chilaquiles | PFD-000258 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Tamales | PFD-000259 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Pozole | PFD-000260 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Menudo | PFD-000261 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Mole poblano | PFD-000262 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Chiles rellenos | PFD-000263 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Elote | PFD-000264 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Esquites | PFD-000265 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Tostadas | PFD-000266 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Sopes | PFD-000267 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Gorditas | PFD-000268 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Huaraches | PFD-000269 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Cochinita pibil | PFD-000270 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Birria | PFD-000271 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Arroz rojo | PFD-000272 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Frijoles refritos | PFD-000273 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Pupusas | PFD-000274 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Gallo pinto | PFD-000275 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Feijoada | PFD-000276 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Pao de queijo | PFD-000277 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Moqueca | PFD-000278 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Coxinha | PFD-000279 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Acaraje | PFD-000280 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Brigadeiro | PFD-000281 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Argentine asado | PFD-000282 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Argentine empanadas | PFD-000283 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Chimichurri steak | PFD-000284 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Locro | PFD-000285 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Peruvian ceviche | PFD-000286 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Lomo saltado | PFD-000287 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Aji de gallina | PFD-000288 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Arepas | PFD-000289 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Bandeja paisa | PFD-000290 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Jollof rice | PFD-000291 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Egusi soup | PFD-000292 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Fufu | PFD-000293 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Suya | PFD-000294 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Injera | PFD-000295 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Doro wat | PFD-000296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Shiro wat | PFD-000297 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Chicken tagine | PFD-000298 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Moroccan couscous | PFD-000299 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ | Bobotie | PFD-000300 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+| ✅ Reuse | Cottage pie | PFD-000202 | Same mashed potato crust serving; beef/lamb recipe difference invisible. |
+| ✅ Reuse | British chicken tikka masala | PFD-000004 | Same visible chicken in orange/red sauce; separate recipe. |
+| ✅ Reuse | Enchiladas rojas | PFD-000256 | Same rolled tortilla geometry, sauce color variant; separate recipe. |
+
+Latest checked primary count: **3198**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

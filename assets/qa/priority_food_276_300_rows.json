@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000276",
+    "name": "Feijoada",
+    "region": "South America & Africa",
+    "queue_row": 276,
+    "source_row": "| 276 | South America & Africa | Feijoada | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1204,
+      "R1": 328,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000277",
+    "name": "Pao de queijo",
+    "region": "South America & Africa",
+    "queue_row": 277,
+    "source_row": "| 277 | South America & Africa | Pao de queijo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1512,
+      "R1": 122,
+      "R2": 88
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000278",
+    "name": "Moqueca",
+    "region": "South America & Africa",
+    "queue_row": 278,
+    "source_row": "| 278 | South America & Africa | Moqueca | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1500,
+      "R1": 372,
+      "R2": 176
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000279",
+    "name": "Coxinha",
+    "region": "South America & Africa",
+    "queue_row": 279,
+    "source_row": "| 279 | South America & Africa | Coxinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 684,
+      "R1": 360,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000280",
+    "name": "Acaraje",
+    "region": "South America & Africa",
+    "queue_row": 280,
+    "source_row": "| 280 | South America & Africa | Acaraje | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1044,
+      "R1": 372,
+      "R2": 210
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000281",
+    "name": "Brigadeiro",
+    "region": "South America & Africa",
+    "queue_row": 281,
+    "source_row": "| 281 | South America & Africa | Brigadeiro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 2492,
+      "R1": 492,
+      "R2": 128
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000282",
+    "name": "Argentine asado",
+    "region": "South America & Africa",
+    "queue_row": 282,
+    "source_row": "| 282 | South America & Africa | Argentine asado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1170,
+      "R1": 132,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000283",
+    "name": "Argentine empanadas",
+    "region": "South America & Africa",
+    "queue_row": 283,
+    "source_row": "| 283 | South America & Africa | Argentine empanadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 912,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000284",
+    "name": "Chimichurri steak",
+    "region": "South America & Africa",
+    "queue_row": 284,
+    "source_row": "| 284 | South America & Africa | Chimichurri steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 720,
+      "R1": 150,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000285",
+    "name": "Locro",
+    "region": "South America & Africa",
+    "queue_row": 285,
+    "source_row": "| 285 | South America & Africa | Locro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1324,
+      "R1": 412,
+      "R2": 176
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000286",
+    "name": "Peruvian ceviche",
+    "region": "South America & Africa",
+    "queue_row": 286,
+    "source_row": "| 286 | South America & Africa | Peruvian ceviche | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1258,
+      "R1": 390,
+      "R2": 92
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000287",
+    "name": "Lomo saltado",
+    "region": "South America & Africa",
+    "queue_row": 287,
+    "source_row": "| 287 | South America & Africa | Lomo saltado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1816,
+      "R1": 492,
+      "R2": 172
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000288",
+    "name": "Aji de gallina",
+    "region": "South America & Africa",
+    "queue_row": 288,
+    "source_row": "| 288 | South America & Africa | Aji de gallina | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1656,
+      "R1": 472,
+      "R2": 204
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000289",
+    "name": "Arepas",
+    "region": "South America & Africa",
+    "queue_row": 289,
+    "source_row": "| 289 | South America & Africa | Arepas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 860,
+      "R1": 328,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000290",
+    "name": "Bandeja paisa",
+    "region": "South America & Africa",
+    "queue_row": 290,
+    "source_row": "| 290 | South America & Africa | Bandeja paisa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1842,
+      "R1": 420,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000291",
+    "name": "Jollof rice",
+    "region": "South America & Africa",
+    "queue_row": 291,
+    "source_row": "| 291 | South America & Africa | Jollof rice | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1708,
+      "R1": 466,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000292",
+    "name": "Egusi soup",
+    "region": "South America & Africa",
+    "queue_row": 292,
+    "source_row": "| 292 | South America & Africa | Egusi soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1100,
+      "R1": 328,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000293",
+    "name": "Fufu",
+    "region": "South America & Africa",
+    "queue_row": 293,
+    "source_row": "| 293 | South America & Africa | Fufu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 396,
+      "R1": 168,
+      "R2": 112
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000294",
+    "name": "Suya",
+    "region": "South America & Africa",
+    "queue_row": 294,
+    "source_row": "| 294 | South America & Africa | Suya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 864,
+      "R1": 474,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000295",
+    "name": "Injera",
+    "region": "South America & Africa",
+    "queue_row": 295,
+    "source_row": "| 295 | South America & Africa | Injera | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1020,
+      "R1": 296,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000296",
+    "name": "Doro wat",
+    "region": "South America & Africa",
+    "queue_row": 296,
+    "source_row": "| 296 | South America & Africa | Doro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 804,
+      "R1": 222,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000297",
+    "name": "Shiro wat",
+    "region": "South America & Africa",
+    "queue_row": 297,
+    "source_row": "| 297 | South America & Africa | Shiro wat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 912,
+      "R1": 262,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000298",
+    "name": "Chicken tagine",
+    "region": "South America & Africa",
+    "queue_row": 298,
+    "source_row": "| 298 | South America & Africa | Chicken tagine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 916,
+      "R1": 328,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000299",
+    "name": "Moroccan couscous",
+    "region": "South America & Africa",
+    "queue_row": 299,
+    "source_row": "| 299 | South America & Africa | Moroccan couscous | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1940,
+      "R1": 492,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  },
+  {
+    "id": "PFD-000300",
+    "name": "Bobotie",
+    "region": "South America & Africa",
+    "queue_row": 300,
+    "source_row": "| 300 | South America & Africa | Bobotie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 548,
+      "R1": 158,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_276_300"
+  }
+]

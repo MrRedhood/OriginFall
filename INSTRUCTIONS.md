@@ -916,3 +916,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority food dishes 101–200: [docs/assets/priority_food_status_101_200.md](docs/assets/priority_food_status_101_200.md) (new priority queue, 100 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority food dishes 201–300: [docs/assets/priority_food_status_201_300.md](docs/assets/priority_food_status_201_300.md) (new priority queue, 97 verified primaries). Use named IDs independently and load only the required LOD.

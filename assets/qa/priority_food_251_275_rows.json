@@ -1,0 +1,458 @@
+[
+  {
+    "id": "PFD-000251",
+    "name": "Tacos al pastor",
+    "region": "Mexico & Central America",
+    "queue_row": 251,
+    "source_row": "| 251 | Mexico & Central America | Tacos al pastor | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1660,
+      "R1": 492,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000252",
+    "name": "Tacos de carnitas",
+    "region": "Mexico & Central America",
+    "queue_row": 252,
+    "source_row": "| 252 | Mexico & Central America | Tacos de carnitas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1380,
+      "R1": 404,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000253",
+    "name": "Tacos de barbacoa",
+    "region": "Mexico & Central America",
+    "queue_row": 253,
+    "source_row": "| 253 | Mexico & Central America | Tacos de barbacoa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1284,
+      "R1": 260,
+      "R2": 112
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000254",
+    "name": "Tacos de pescado",
+    "region": "Mexico & Central America",
+    "queue_row": 254,
+    "source_row": "| 254 | Mexico & Central America | Tacos de pescado | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1660,
+      "R1": 492,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000255",
+    "name": "Quesadilla",
+    "region": "Mexico & Central America",
+    "queue_row": 255,
+    "source_row": "| 255 | Mexico & Central America | Quesadilla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 332,
+      "R1": 152,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000256",
+    "name": "Enchiladas verdes",
+    "region": "Mexico & Central America",
+    "queue_row": 256,
+    "source_row": "| 256 | Mexico & Central America | Enchiladas verdes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1240,
+      "R1": 314,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000258",
+    "name": "Chilaquiles",
+    "region": "Mexico & Central America",
+    "queue_row": 258,
+    "source_row": "| 258 | Mexico & Central America | Chilaquiles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 836,
+      "R1": 226,
+      "R2": 100
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000259",
+    "name": "Tamales",
+    "region": "Mexico & Central America",
+    "queue_row": 259,
+    "source_row": "| 259 | Mexico & Central America | Tamales | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 748,
+      "R1": 352,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000260",
+    "name": "Pozole",
+    "region": "Mexico & Central America",
+    "queue_row": 260,
+    "source_row": "| 260 | Mexico & Central America | Pozole | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1464,
+      "R1": 378,
+      "R2": 172
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000261",
+    "name": "Menudo",
+    "region": "Mexico & Central America",
+    "queue_row": 261,
+    "source_row": "| 261 | Mexico & Central America | Menudo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1320,
+      "R1": 410,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000262",
+    "name": "Mole poblano",
+    "region": "Mexico & Central America",
+    "queue_row": 262,
+    "source_row": "| 262 | Mexico & Central America | Mole poblano | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1236,
+      "R1": 162,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000263",
+    "name": "Chiles rellenos",
+    "region": "Mexico & Central America",
+    "queue_row": 263,
+    "source_row": "| 263 | Mexico & Central America | Chiles rellenos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1500,
+      "R1": 142,
+      "R2": 88
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000264",
+    "name": "Elote",
+    "region": "Mexico & Central America",
+    "queue_row": 264,
+    "source_row": "| 264 | Mexico & Central America | Elote | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1284,
+      "R1": 266,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000265",
+    "name": "Esquites",
+    "region": "Mexico & Central America",
+    "queue_row": 265,
+    "source_row": "| 265 | Mexico & Central America | Esquites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1416,
+      "R1": 332,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000266",
+    "name": "Tostadas",
+    "region": "Mexico & Central America",
+    "queue_row": 266,
+    "source_row": "| 266 | Mexico & Central America | Tostadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1036,
+      "R1": 270,
+      "R2": 124
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000267",
+    "name": "Sopes",
+    "region": "Mexico & Central America",
+    "queue_row": 267,
+    "source_row": "| 267 | Mexico & Central America | Sopes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1108,
+      "R1": 318,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000268",
+    "name": "Gorditas",
+    "region": "Mexico & Central America",
+    "queue_row": 268,
+    "source_row": "| 268 | Mexico & Central America | Gorditas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 860,
+      "R1": 328,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000269",
+    "name": "Huaraches",
+    "region": "Mexico & Central America",
+    "queue_row": 269,
+    "source_row": "| 269 | Mexico & Central America | Huaraches | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1036,
+      "R1": 270,
+      "R2": 124
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000270",
+    "name": "Cochinita pibil",
+    "region": "Mexico & Central America",
+    "queue_row": 270,
+    "source_row": "| 270 | Mexico & Central America | Cochinita pibil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1348,
+      "R1": 428,
+      "R2": 92
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000271",
+    "name": "Birria",
+    "region": "Mexico & Central America",
+    "queue_row": 271,
+    "source_row": "| 271 | Mexico & Central America | Birria | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1276,
+      "R1": 464,
+      "R2": 172
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000272",
+    "name": "Arroz rojo",
+    "region": "Mexico & Central America",
+    "queue_row": 272,
+    "source_row": "| 272 | Mexico & Central America | Arroz rojo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1588,
+      "R1": 392,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000273",
+    "name": "Frijoles refritos",
+    "region": "Mexico & Central America",
+    "queue_row": 273,
+    "source_row": "| 273 | Mexico & Central America | Frijoles refritos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 640,
+      "R1": 256,
+      "R2": 108
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000274",
+    "name": "Pupusas",
+    "region": "Mexico & Central America",
+    "queue_row": 274,
+    "source_row": "| 274 | Mexico & Central America | Pupusas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 468,
+      "R1": 216,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  },
+  {
+    "id": "PFD-000275",
+    "name": "Gallo pinto",
+    "region": "Mexico & Central America",
+    "queue_row": 275,
+    "source_row": "| 275 | Mexico & Central America | Gallo pinto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1792,
+      "R1": 404,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_251_275"
+  }
+]

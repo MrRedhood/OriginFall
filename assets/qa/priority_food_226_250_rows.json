@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000226",
+    "name": "Cheeseburger",
+    "region": "United States & Canada",
+    "queue_row": 226,
+    "source_row": "| 226 | United States & Canada | Cheeseburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 928,
+      "R1": 380,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000227",
+    "name": "Hamburger",
+    "region": "United States & Canada",
+    "queue_row": 227,
+    "source_row": "| 227 | United States & Canada | Hamburger | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 900,
+      "R1": 352,
+      "R2": 216
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000228",
+    "name": "Hot dog",
+    "region": "United States & Canada",
+    "queue_row": 228,
+    "source_row": "| 228 | United States & Canada | Hot dog | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 840,
+      "R1": 176,
+      "R2": 148
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000229",
+    "name": "Barbecue brisket",
+    "region": "United States & Canada",
+    "queue_row": 229,
+    "source_row": "| 229 | United States & Canada | Barbecue brisket | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 532,
+      "R1": 352,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000230",
+    "name": "Pulled pork sandwich",
+    "region": "United States & Canada",
+    "queue_row": 230,
+    "source_row": "| 230 | United States & Canada | Pulled pork sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1456,
+      "R1": 344,
+      "R2": 136
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000231",
+    "name": "Buffalo wings",
+    "region": "United States & Canada",
+    "queue_row": 231,
+    "source_row": "| 231 | United States & Canada | Buffalo wings | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1620,
+      "R1": 172,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000232",
+    "name": "Mac and cheese",
+    "region": "United States & Canada",
+    "queue_row": 232,
+    "source_row": "| 232 | United States & Canada | Mac and cheese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 2322,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000233",
+    "name": "Clam chowder",
+    "region": "United States & Canada",
+    "queue_row": 233,
+    "source_row": "| 233 | United States & Canada | Clam chowder | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1024,
+      "R1": 316,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000234",
+    "name": "New England lobster roll",
+    "region": "United States & Canada",
+    "queue_row": 234,
+    "source_row": "| 234 | United States & Canada | New England lobster roll | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1064,
+      "R1": 278,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000235",
+    "name": "Cajun jambalaya",
+    "region": "United States & Canada",
+    "queue_row": 235,
+    "source_row": "| 235 | United States & Canada | Cajun jambalaya | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1816,
+      "R1": 440,
+      "R2": 176
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000236",
+    "name": "Gumbo",
+    "region": "United States & Canada",
+    "queue_row": 236,
+    "source_row": "| 236 | United States & Canada | Gumbo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 988,
+      "R1": 298,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000237",
+    "name": "Shrimp and grits",
+    "region": "United States & Canada",
+    "queue_row": 237,
+    "source_row": "| 237 | United States & Canada | Shrimp and grits | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 936,
+      "R1": 356,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000238",
+    "name": "Cornbread",
+    "region": "United States & Canada",
+    "queue_row": 238,
+    "source_row": "| 238 | United States & Canada | Cornbread | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 308,
+      "R1": 128,
+      "R2": 72
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000239",
+    "name": "Biscuits and gravy",
+    "region": "United States & Canada",
+    "queue_row": 239,
+    "source_row": "| 239 | United States & Canada | Biscuits and gravy | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1020,
+      "R1": 410,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000240",
+    "name": "Chicken fried steak",
+    "region": "United States & Canada",
+    "queue_row": 240,
+    "source_row": "| 240 | United States & Canada | Chicken fried steak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 648,
+      "R1": 178,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000241",
+    "name": "Maple syrup pancakes",
+    "region": "United States & Canada",
+    "queue_row": 241,
+    "source_row": "| 241 | United States & Canada | Maple syrup pancakes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 784,
+      "R1": 292,
+      "R2": 188
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000242",
+    "name": "Waffles",
+    "region": "United States & Canada",
+    "queue_row": 242,
+    "source_row": "| 242 | United States & Canada | Waffles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 428,
+      "R1": 248,
+      "R2": 192
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000243",
+    "name": "American apple pie",
+    "region": "United States & Canada",
+    "queue_row": 243,
+    "source_row": "| 243 | United States & Canada | American apple pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 588,
+      "R1": 336,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000244",
+    "name": "Pecan pie",
+    "region": "United States & Canada",
+    "queue_row": 244,
+    "source_row": "| 244 | United States & Canada | Pecan pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 948,
+      "R1": 286,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000245",
+    "name": "Pumpkin pie",
+    "region": "United States & Canada",
+    "queue_row": 245,
+    "source_row": "| 245 | United States & Canada | Pumpkin pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 522,
+      "R1": 226,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000246",
+    "name": "Poutine",
+    "region": "United States & Canada",
+    "queue_row": 246,
+    "source_row": "| 246 | United States & Canada | Poutine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1560,
+      "R1": 494,
+      "R2": 104
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000247",
+    "name": "Montreal smoked meat sandwich",
+    "region": "United States & Canada",
+    "queue_row": 247,
+    "source_row": "| 247 | United States & Canada | Montreal smoked meat sandwich | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 448,
+      "R1": 212,
+      "R2": 108
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000248",
+    "name": "Butter tart",
+    "region": "United States & Canada",
+    "queue_row": 248,
+    "source_row": "| 248 | United States & Canada | Butter tart | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1008,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000249",
+    "name": "Nanaimo bar",
+    "region": "United States & Canada",
+    "queue_row": 249,
+    "source_row": "| 249 | United States & Canada | Nanaimo bar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 420,
+      "R1": 240,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  },
+  {
+    "id": "PFD-000250",
+    "name": "Tourtiere",
+    "region": "United States & Canada",
+    "queue_row": 250,
+    "source_row": "| 250 | United States & Canada | Tourtiere | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 468,
+      "R1": 216,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_226_250"
+  }
+]
