@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000151",
+    "name": "Baguette",
+    "region": "France",
+    "queue_row": 151,
+    "source_row": "| 151 | France | Baguette | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 792,
+      "R1": 274,
+      "R2": 184
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000152",
+    "name": "Croissant",
+    "region": "France",
+    "queue_row": 152,
+    "source_row": "| 152 | France | Croissant | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1028,
+      "R1": 408,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000153",
+    "name": "Pain au chocolat",
+    "region": "France",
+    "queue_row": 153,
+    "source_row": "| 153 | France | Pain au chocolat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 472,
+      "R1": 204,
+      "R2": 112
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000154",
+    "name": "Quiche lorraine",
+    "region": "France",
+    "queue_row": 154,
+    "source_row": "| 154 | France | Quiche lorraine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1028,
+      "R1": 412,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000155",
+    "name": "Ratatouille",
+    "region": "France",
+    "queue_row": 155,
+    "source_row": "| 155 | France | Ratatouille | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 2520,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000156",
+    "name": "Bouillabaisse",
+    "region": "France",
+    "queue_row": 156,
+    "source_row": "| 156 | France | Bouillabaisse | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1530,
+      "R1": 328,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000157",
+    "name": "Coq au vin",
+    "region": "France",
+    "queue_row": 157,
+    "source_row": "| 157 | France | Coq au vin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1032,
+      "R1": 298,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000158",
+    "name": "Boeuf bourguignon",
+    "region": "France",
+    "queue_row": 158,
+    "source_row": "| 158 | France | Boeuf bourguignon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1080,
+      "R1": 380,
+      "R2": 172
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000159",
+    "name": "Cassoulet",
+    "region": "France",
+    "queue_row": 159,
+    "source_row": "| 159 | France | Cassoulet | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1196,
+      "R1": 310,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000160",
+    "name": "French onion soup",
+    "region": "France",
+    "queue_row": 160,
+    "source_row": "| 160 | France | French onion soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 612,
+      "R1": 312,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000161",
+    "name": "Nicoise salad",
+    "region": "France",
+    "queue_row": 161,
+    "source_row": "| 161 | France | Nicoise salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1440,
+      "R1": 332,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000162",
+    "name": "Steak frites",
+    "region": "France",
+    "queue_row": 162,
+    "source_row": "| 162 | France | Steak frites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1152,
+      "R1": 270,
+      "R2": 88
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000163",
+    "name": "Croque monsieur",
+    "region": "France",
+    "queue_row": 163,
+    "source_row": "| 163 | France | Croque monsieur | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 364,
+      "R1": 184,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000164",
+    "name": "Croque madame",
+    "region": "France",
+    "queue_row": 164,
+    "source_row": "| 164 | France | Croque madame | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 526,
+      "R1": 266,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000165",
+    "name": "Crepes",
+    "region": "France",
+    "queue_row": 165,
+    "source_row": "| 165 | France | Crepes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 856,
+      "R1": 256,
+      "R2": 140
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000166",
+    "name": "Galette bretonne",
+    "region": "France",
+    "queue_row": 166,
+    "source_row": "| 166 | France | Galette bretonne | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 434,
+      "R1": 186,
+      "R2": 112
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000167",
+    "name": "Souffle",
+    "region": "France",
+    "queue_row": 167,
+    "source_row": "| 167 | France | Souffle | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 396,
+      "R1": 264,
+      "R2": 176
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000168",
+    "name": "Gratin dauphinois",
+    "region": "France",
+    "queue_row": 168,
+    "source_row": "| 168 | France | Gratin dauphinois | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 548,
+      "R1": 168,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000169",
+    "name": "Confit de canard",
+    "region": "France",
+    "queue_row": 169,
+    "source_row": "| 169 | France | Confit de canard | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 954,
+      "R1": 196,
+      "R2": 84
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000170",
+    "name": "Tarte tatin",
+    "region": "France",
+    "queue_row": 170,
+    "source_row": "| 170 | France | Tarte tatin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 792,
+      "R1": 224,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000171",
+    "name": "Macaron",
+    "region": "France",
+    "queue_row": 171,
+    "source_row": "| 171 | France | Macaron | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1116,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000172",
+    "name": "Eclair",
+    "region": "France",
+    "queue_row": 172,
+    "source_row": "| 172 | France | Eclair | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1260,
+      "R1": 112,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000173",
+    "name": "Madeleine",
+    "region": "France",
+    "queue_row": 173,
+    "source_row": "| 173 | France | Madeleine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 576,
+      "R1": 288,
+      "R2": 192
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000174",
+    "name": "Creme brulee",
+    "region": "France",
+    "queue_row": 174,
+    "source_row": "| 174 | France | Creme brulee | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 288,
+      "R1": 192,
+      "R2": 128
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  },
+  {
+    "id": "PFD-000175",
+    "name": "Profiteroles",
+    "region": "France",
+    "queue_row": 175,
+    "source_row": "| 175 | France | Profiteroles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1764,
+      "R1": 132,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_151_175"
+  }
+]

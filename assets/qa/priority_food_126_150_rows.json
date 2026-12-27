@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000126",
+    "name": "Pizza margherita",
+    "region": "Italy",
+    "queue_row": 126,
+    "source_row": "| 126 | Italy | Pizza margherita | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 804,
+      "R1": 266,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000127",
+    "name": "Pizza marinara",
+    "region": "Italy",
+    "queue_row": 127,
+    "source_row": "| 127 | Italy | Pizza marinara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 948,
+      "R1": 348,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000128",
+    "name": "Pizza quattro formaggi",
+    "region": "Italy",
+    "queue_row": 128,
+    "source_row": "| 128 | Italy | Pizza quattro formaggi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 972,
+      "R1": 276,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000129",
+    "name": "Pizza diavola",
+    "region": "Italy",
+    "queue_row": 129,
+    "source_row": "| 129 | Italy | Pizza diavola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 924,
+      "R1": 350,
+      "R2": 196
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000130",
+    "name": "Spaghetti carbonara",
+    "region": "Italy",
+    "queue_row": 130,
+    "source_row": "| 130 | Italy | Spaghetti carbonara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1460,
+      "R1": 416,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000131",
+    "name": "Spaghetti bolognese",
+    "region": "Italy",
+    "queue_row": 131,
+    "source_row": "| 131 | Italy | Spaghetti bolognese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1460,
+      "R1": 416,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000132",
+    "name": "Lasagna",
+    "region": "Italy",
+    "queue_row": 132,
+    "source_row": "| 132 | Italy | Lasagna | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 700,
+      "R1": 352,
+      "R2": 132
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000133",
+    "name": "Pasta arrabbiata",
+    "region": "Italy",
+    "queue_row": 133,
+    "source_row": "| 133 | Italy | Pasta arrabbiata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 884,
+      "R1": 336,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000134",
+    "name": "Pasta pesto",
+    "region": "Italy",
+    "queue_row": 134,
+    "source_row": "| 134 | Italy | Pasta pesto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 884,
+      "R1": 336,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000135",
+    "name": "Pasta alla norma",
+    "region": "Italy",
+    "queue_row": 135,
+    "source_row": "| 135 | Italy | Pasta alla norma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1108,
+      "R1": 420,
+      "R2": 180
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000136",
+    "name": "Risotto alla milanese",
+    "region": "Italy",
+    "queue_row": 136,
+    "source_row": "| 136 | Italy | Risotto alla milanese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1356,
+      "R1": 318,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000137",
+    "name": "Risotto ai funghi",
+    "region": "Italy",
+    "queue_row": 137,
+    "source_row": "| 137 | Italy | Risotto ai funghi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1488,
+      "R1": 382,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000138",
+    "name": "Gnocchi",
+    "region": "Italy",
+    "queue_row": 138,
+    "source_row": "| 138 | Italy | Gnocchi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1064,
+      "R1": 298,
+      "R2": 124
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000139",
+    "name": "Spinach ricotta ravioli",
+    "region": "Italy",
+    "queue_row": 139,
+    "source_row": "| 139 | Italy | Spinach ricotta ravioli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 924,
+      "R1": 304,
+      "R2": 116
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000140",
+    "name": "Tortellini in brodo",
+    "region": "Italy",
+    "queue_row": 140,
+    "source_row": "| 140 | Italy | Tortellini in brodo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1782,
+      "R1": 432,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000141",
+    "name": "Focaccia",
+    "region": "Italy",
+    "queue_row": 141,
+    "source_row": "| 141 | Italy | Focaccia | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1100,
+      "R1": 248,
+      "R2": 136
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000142",
+    "name": "Bruschetta",
+    "region": "Italy",
+    "queue_row": 142,
+    "source_row": "| 142 | Italy | Bruschetta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1156,
+      "R1": 404,
+      "R2": 184
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000143",
+    "name": "Caprese salad",
+    "region": "Italy",
+    "queue_row": 143,
+    "source_row": "| 143 | Italy | Caprese salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1872,
+      "R1": 486,
+      "R2": 206
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000144",
+    "name": "Minestrone",
+    "region": "Italy",
+    "queue_row": 144,
+    "source_row": "| 144 | Italy | Minestrone | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1480,
+      "R1": 448,
+      "R2": 180
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000145",
+    "name": "Osso buco",
+    "region": "Italy",
+    "queue_row": 145,
+    "source_row": "| 145 | Italy | Osso buco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 612,
+      "R1": 236,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000146",
+    "name": "Arancini",
+    "region": "Italy",
+    "queue_row": 146,
+    "source_row": "| 146 | Italy | Arancini | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1008,
+      "R1": 102,
+      "R2": 72
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000147",
+    "name": "Parmigiana di melanzane",
+    "region": "Italy",
+    "queue_row": 147,
+    "source_row": "| 147 | Italy | Parmigiana di melanzane | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 536,
+      "R1": 232,
+      "R2": 116
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000148",
+    "name": "Tiramisu",
+    "region": "Italy",
+    "queue_row": 148,
+    "source_row": "| 148 | Italy | Tiramisu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 448,
+      "R1": 268,
+      "R2": 132
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000149",
+    "name": "Panna cotta",
+    "region": "Italy",
+    "queue_row": 149,
+    "source_row": "| 149 | Italy | Panna cotta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 522,
+      "R1": 226,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  },
+  {
+    "id": "PFD-000150",
+    "name": "Gelato",
+    "region": "Italy",
+    "queue_row": 150,
+    "source_row": "| 150 | Italy | Gelato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1188,
+      "R1": 222,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_126_150"
+  }
+]

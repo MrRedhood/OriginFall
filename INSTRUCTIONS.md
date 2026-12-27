@@ -913,3 +913,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority machinery supplement 007: [docs/assets/priority_machinery_status_007.md](docs/assets/priority_machinery_status_007.md) (new priority queue, 3 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority food dishes 101–200: [docs/assets/priority_food_status_101_200.md](docs/assets/priority_food_status_101_200.md) (new priority queue, 100 verified primaries). Use named IDs independently and load only the required LOD.

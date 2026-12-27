@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000176",
+    "name": "Paella valenciana",
+    "region": "Spain & Portugal",
+    "queue_row": 176,
+    "source_row": "| 176 | Spain & Portugal | Paella valenciana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1532,
+      "R1": 404,
+      "R2": 184
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000177",
+    "name": "Seafood paella",
+    "region": "Spain & Portugal",
+    "queue_row": 177,
+    "source_row": "| 177 | Spain & Portugal | Seafood paella | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1726,
+      "R1": 492,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000178",
+    "name": "Tortilla espanola",
+    "region": "Spain & Portugal",
+    "queue_row": 178,
+    "source_row": "| 178 | Spain & Portugal | Tortilla espanola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 804,
+      "R1": 328,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000179",
+    "name": "Patatas bravas",
+    "region": "Spain & Portugal",
+    "queue_row": 179,
+    "source_row": "| 179 | Spain & Portugal | Patatas bravas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1036,
+      "R1": 290,
+      "R2": 88
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000180",
+    "name": "Gazpacho",
+    "region": "Spain & Portugal",
+    "queue_row": 180,
+    "source_row": "| 180 | Spain & Portugal | Gazpacho | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 796,
+      "R1": 332,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000181",
+    "name": "Salmorejo",
+    "region": "Spain & Portugal",
+    "queue_row": 181,
+    "source_row": "| 181 | Spain & Portugal | Salmorejo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 768,
+      "R1": 304,
+      "R2": 152
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000182",
+    "name": "Croquetas",
+    "region": "Spain & Portugal",
+    "queue_row": 182,
+    "source_row": "| 182 | Spain & Portugal | Croquetas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1260,
+      "R1": 112,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000183",
+    "name": "Churros con chocolate",
+    "region": "Spain & Portugal",
+    "queue_row": 183,
+    "source_row": "| 183 | Spain & Portugal | Churros con chocolate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1116,
+      "R1": 438,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000184",
+    "name": "Pan con tomate",
+    "region": "Spain & Portugal",
+    "queue_row": 184,
+    "source_row": "| 184 | Spain & Portugal | Pan con tomate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 612,
+      "R1": 312,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000185",
+    "name": "Pulpo a la gallega",
+    "region": "Spain & Portugal",
+    "queue_row": 185,
+    "source_row": "| 185 | Spain & Portugal | Pulpo a la gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 2298,
+      "R1": 440,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000186",
+    "name": "Fabada asturiana",
+    "region": "Spain & Portugal",
+    "queue_row": 186,
+    "source_row": "| 186 | Spain & Portugal | Fabada asturiana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1200,
+      "R1": 338,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000187",
+    "name": "Pisto manchego",
+    "region": "Spain & Portugal",
+    "queue_row": 187,
+    "source_row": "| 187 | Spain & Portugal | Pisto manchego | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1092,
+      "R1": 352,
+      "R2": 84
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000188",
+    "name": "Gambas al ajillo",
+    "region": "Spain & Portugal",
+    "queue_row": 188,
+    "source_row": "| 188 | Spain & Portugal | Gambas al ajillo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1106,
+      "R1": 420,
+      "R2": 211
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000189",
+    "name": "Bacalao al pil pil",
+    "region": "Spain & Portugal",
+    "queue_row": 189,
+    "source_row": "| 189 | Spain & Portugal | Bacalao al pil pil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 916,
+      "R1": 206,
+      "R2": 108
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000190",
+    "name": "Empanada gallega",
+    "region": "Spain & Portugal",
+    "queue_row": 190,
+    "source_row": "| 190 | Spain & Portugal | Empanada gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 468,
+      "R1": 216,
+      "R2": 144
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000191",
+    "name": "Arroz negro",
+    "region": "Spain & Portugal",
+    "queue_row": 191,
+    "source_row": "| 191 | Spain & Portugal | Arroz negro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1726,
+      "R1": 492,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000192",
+    "name": "Bacalao a bras",
+    "region": "Spain & Portugal",
+    "queue_row": 192,
+    "source_row": "| 192 | Spain & Portugal | Bacalao a bras | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1936,
+      "R1": 492,
+      "R2": 180
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000193",
+    "name": "Caldo verde",
+    "region": "Spain & Portugal",
+    "queue_row": 193,
+    "source_row": "| 193 | Spain & Portugal | Caldo verde | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1176,
+      "R1": 418,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000194",
+    "name": "Francesinha",
+    "region": "Spain & Portugal",
+    "queue_row": 194,
+    "source_row": "| 194 | Spain & Portugal | Francesinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 854,
+      "R1": 382,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000195",
+    "name": "Pastel de nata",
+    "region": "Spain & Portugal",
+    "queue_row": 195,
+    "source_row": "| 195 | Spain & Portugal | Pastel de nata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1008,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000196",
+    "name": "Arroz de pato",
+    "region": "Spain & Portugal",
+    "queue_row": 196,
+    "source_row": "| 196 | Spain & Portugal | Arroz de pato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1276,
+      "R1": 418,
+      "R2": 180
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000197",
+    "name": "Cataplana de marisco",
+    "region": "Spain & Portugal",
+    "queue_row": 197,
+    "source_row": "| 197 | Spain & Portugal | Cataplana de marisco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1250,
+      "R1": 392,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000198",
+    "name": "Bifana",
+    "region": "Spain & Portugal",
+    "queue_row": 198,
+    "source_row": "| 198 | Spain & Portugal | Bifana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1120,
+      "R1": 232,
+      "R2": 76
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000199",
+    "name": "Piri piri chicken",
+    "region": "Spain & Portugal",
+    "queue_row": 199,
+    "source_row": "| 199 | Spain & Portugal | Piri piri chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1038,
+      "R1": 224,
+      "R2": 84
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  },
+  {
+    "id": "PFD-000200",
+    "name": "Queijadas",
+    "region": "Spain & Portugal",
+    "queue_row": 200,
+    "source_row": "| 200 | Spain & Portugal | Queijadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 684,
+      "R1": 360,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_176_200"
+  }
+]

@@ -912,106 +912,6 @@ Removed from active curated creation queue after confirming completed functional
 
 | # | Region / cuisine | Dish / food definition | Production and game-system requirements |
 |---:|---|---|---|
-| 101 | Central & Northeast India | Poha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 102 | Central & Northeast India | Bhutte ka kees | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 103 | Central & Northeast India | Dal bafla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 104 | Central & Northeast India | Bafla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 105 | Central & Northeast India | Mawa bati | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 106 | Central & Northeast India | Indori sev | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 107 | Central & Northeast India | Khopra patties | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 108 | Central & Northeast India | Chakki ki shaak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 109 | Central & Northeast India | Litti chokha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 110 | Central & Northeast India | Sattu paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 111 | Central & Northeast India | Thekua | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 112 | Central & Northeast India | Dhuskha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 113 | Central & Northeast India | Pitha Assamese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 114 | Central & Northeast India | Khar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 115 | Central & Northeast India | Masor tenga | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 116 | Central & Northeast India | Aloo pitika | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 117 | Central & Northeast India | Bamboo shoot pickle | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 118 | Central & Northeast India | Smoked pork with bamboo shoot | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 119 | Central & Northeast India | Eromba | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 120 | Central & Northeast India | Singju | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 121 | Central & Northeast India | Jadoh | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 122 | Central & Northeast India | Tungrymbai | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 123 | Central & Northeast India | Northeastern momos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 124 | Central & Northeast India | Northeastern thukpa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 125 | Central & Northeast India | Sel roti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 126 | Italy | Pizza margherita | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 127 | Italy | Pizza marinara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 128 | Italy | Pizza quattro formaggi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 129 | Italy | Pizza diavola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 130 | Italy | Spaghetti carbonara | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 131 | Italy | Spaghetti bolognese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 132 | Italy | Lasagna | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 133 | Italy | Pasta arrabbiata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 134 | Italy | Pasta pesto | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 135 | Italy | Pasta alla norma | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 136 | Italy | Risotto alla milanese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 137 | Italy | Risotto ai funghi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 138 | Italy | Gnocchi | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 139 | Italy | Spinach ricotta ravioli | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 140 | Italy | Tortellini in brodo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 141 | Italy | Focaccia | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 142 | Italy | Bruschetta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 143 | Italy | Caprese salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 144 | Italy | Minestrone | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 145 | Italy | Osso buco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 146 | Italy | Arancini | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 147 | Italy | Parmigiana di melanzane | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 148 | Italy | Tiramisu | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 149 | Italy | Panna cotta | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 150 | Italy | Gelato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 151 | France | Baguette | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 152 | France | Croissant | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 153 | France | Pain au chocolat | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 154 | France | Quiche lorraine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 155 | France | Ratatouille | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 156 | France | Bouillabaisse | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 157 | France | Coq au vin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 158 | France | Boeuf bourguignon | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 159 | France | Cassoulet | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 160 | France | French onion soup | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 161 | France | Nicoise salad | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 162 | France | Steak frites | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 163 | France | Croque monsieur | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 164 | France | Croque madame | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 165 | France | Crepes | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 166 | France | Galette bretonne | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 167 | France | Souffle | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 168 | France | Gratin dauphinois | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 169 | France | Confit de canard | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 170 | France | Tarte tatin | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 171 | France | Macaron | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 172 | France | Eclair | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 173 | France | Madeleine | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 174 | France | Creme brulee | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 175 | France | Profiteroles | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 176 | Spain & Portugal | Paella valenciana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 177 | Spain & Portugal | Seafood paella | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 178 | Spain & Portugal | Tortilla espanola | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 179 | Spain & Portugal | Patatas bravas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 180 | Spain & Portugal | Gazpacho | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 181 | Spain & Portugal | Salmorejo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 182 | Spain & Portugal | Croquetas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 183 | Spain & Portugal | Churros con chocolate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 184 | Spain & Portugal | Pan con tomate | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 185 | Spain & Portugal | Pulpo a la gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 186 | Spain & Portugal | Fabada asturiana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 187 | Spain & Portugal | Pisto manchego | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 188 | Spain & Portugal | Gambas al ajillo | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 189 | Spain & Portugal | Bacalao al pil pil | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 190 | Spain & Portugal | Empanada gallega | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 191 | Spain & Portugal | Arroz negro | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 192 | Spain & Portugal | Bacalao a bras | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 193 | Spain & Portugal | Caldo verde | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 194 | Spain & Portugal | Francesinha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 195 | Spain & Portugal | Pastel de nata | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 196 | Spain & Portugal | Arroz de pato | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 197 | Spain & Portugal | Cataplana de marisco | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 198 | Spain & Portugal | Bifana | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 199 | Spain & Portugal | Piri piri chicken | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
-| 200 | Spain & Portugal | Queijadas | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 201 | Britain & Northern Europe | Fish and chips | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 202 | Britain & Northern Europe | Shepherds pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
 | 203 | Britain & Northern Europe | Cottage pie | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |
@@ -2238,3 +2138,111 @@ Latest checked primary count: **2998**. These checked rows are no longer in the 
 | ✅ | Mine ventilation fan and duct exterior | PMC-000137 | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
 
 Latest checked primary count: **3001**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority food dishes 101–200
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Poha | PFD-000101 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bhutte ka kees | PFD-000102 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Dal bafla | PFD-000103 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bafla | PFD-000104 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Mawa bati | PFD-000105 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Indori sev | PFD-000106 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Khopra patties | PFD-000107 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Chakki ki shaak | PFD-000108 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Litti chokha | PFD-000109 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Sattu paratha | PFD-000110 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Thekua | PFD-000111 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Dhuskha | PFD-000112 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pitha Assamese | PFD-000113 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Khar | PFD-000114 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Masor tenga | PFD-000115 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Aloo pitika | PFD-000116 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bamboo shoot pickle | PFD-000117 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Smoked pork with bamboo shoot | PFD-000118 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Eromba | PFD-000119 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Singju | PFD-000120 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Jadoh | PFD-000121 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Tungrymbai | PFD-000122 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Northeastern momos | PFD-000123 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Northeastern thukpa | PFD-000124 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Sel roti | PFD-000125 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pizza margherita | PFD-000126 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pizza marinara | PFD-000127 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pizza quattro formaggi | PFD-000128 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pizza diavola | PFD-000129 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Spaghetti carbonara | PFD-000130 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Spaghetti bolognese | PFD-000131 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Lasagna | PFD-000132 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pasta arrabbiata | PFD-000133 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pasta pesto | PFD-000134 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pasta alla norma | PFD-000135 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Risotto alla milanese | PFD-000136 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Risotto ai funghi | PFD-000137 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Gnocchi | PFD-000138 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Spinach ricotta ravioli | PFD-000139 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Tortellini in brodo | PFD-000140 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Focaccia | PFD-000141 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bruschetta | PFD-000142 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Caprese salad | PFD-000143 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Minestrone | PFD-000144 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Osso buco | PFD-000145 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Arancini | PFD-000146 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Parmigiana di melanzane | PFD-000147 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Tiramisu | PFD-000148 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Panna cotta | PFD-000149 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Gelato | PFD-000150 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Baguette | PFD-000151 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Croissant | PFD-000152 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pain au chocolat | PFD-000153 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Quiche lorraine | PFD-000154 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Ratatouille | PFD-000155 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bouillabaisse | PFD-000156 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Coq au vin | PFD-000157 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Boeuf bourguignon | PFD-000158 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Cassoulet | PFD-000159 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | French onion soup | PFD-000160 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Nicoise salad | PFD-000161 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Steak frites | PFD-000162 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Croque monsieur | PFD-000163 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Croque madame | PFD-000164 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Crepes | PFD-000165 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Galette bretonne | PFD-000166 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Souffle | PFD-000167 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Gratin dauphinois | PFD-000168 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Confit de canard | PFD-000169 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Tarte tatin | PFD-000170 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Macaron | PFD-000171 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Eclair | PFD-000172 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Madeleine | PFD-000173 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Creme brulee | PFD-000174 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Profiteroles | PFD-000175 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Paella valenciana | PFD-000176 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Seafood paella | PFD-000177 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Tortilla espanola | PFD-000178 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Patatas bravas | PFD-000179 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Gazpacho | PFD-000180 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Salmorejo | PFD-000181 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Croquetas | PFD-000182 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Churros con chocolate | PFD-000183 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pan con tomate | PFD-000184 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pulpo a la gallega | PFD-000185 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Fabada asturiana | PFD-000186 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pisto manchego | PFD-000187 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Gambas al ajillo | PFD-000188 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bacalao al pil pil | PFD-000189 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Empanada gallega | PFD-000190 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Arroz negro | PFD-000191 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bacalao a bras | PFD-000192 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Caldo verde | PFD-000193 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Francesinha | PFD-000194 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Pastel de nata | PFD-000195 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Arroz de pato | PFD-000196 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Cataplana de marisco | PFD-000197 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Bifana | PFD-000198 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Piri piri chicken | PFD-000199 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | Queijadas | PFD-000200 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+
+Latest checked primary count: **3101**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

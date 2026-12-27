@@ -29,10 +29,10 @@
 | Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
-| Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
+| Prepared food visuals | 199 | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
 | Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
-| **TOTAL** | **3001** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3101** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3224,3 +3224,109 @@
 | ✅ | PMC-000135 | Embernickel welding clamp | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
 | ✅ | PMC-000136 | Mineral exploration drill rig | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
 | ✅ | PMC-000137 | Mine ventilation fan and duct exterior | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
+
+
+### Priority food dishes 101–200 — 100 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PFD-000101 | Poha | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000102 | Bhutte ka kees | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000103 | Dal bafla | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000104 | Bafla | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000105 | Mawa bati | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000106 | Indori sev | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000107 | Khopra patties | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000108 | Chakki ki shaak | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000109 | Litti chokha | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000110 | Sattu paratha | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000111 | Thekua | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000112 | Dhuskha | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000113 | Pitha Assamese | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000114 | Khar | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000115 | Masor tenga | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000116 | Aloo pitika | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000117 | Bamboo shoot pickle | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000118 | Smoked pork with bamboo shoot | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000119 | Eromba | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000120 | Singju | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000121 | Jadoh | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000122 | Tungrymbai | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000123 | Northeastern momos | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000124 | Northeastern thukpa | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000125 | Sel roti | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000126 | Pizza margherita | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000127 | Pizza marinara | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000128 | Pizza quattro formaggi | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000129 | Pizza diavola | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000130 | Spaghetti carbonara | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000131 | Spaghetti bolognese | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000132 | Lasagna | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000133 | Pasta arrabbiata | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000134 | Pasta pesto | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000135 | Pasta alla norma | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000136 | Risotto alla milanese | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000137 | Risotto ai funghi | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000138 | Gnocchi | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000139 | Spinach ricotta ravioli | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000140 | Tortellini in brodo | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000141 | Focaccia | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000142 | Bruschetta | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000143 | Caprese salad | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000144 | Minestrone | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000145 | Osso buco | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000146 | Arancini | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000147 | Parmigiana di melanzane | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000148 | Tiramisu | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000149 | Panna cotta | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000150 | Gelato | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000151 | Baguette | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000152 | Croissant | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000153 | Pain au chocolat | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000154 | Quiche lorraine | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000155 | Ratatouille | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000156 | Bouillabaisse | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000157 | Coq au vin | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000158 | Boeuf bourguignon | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000159 | Cassoulet | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000160 | French onion soup | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000161 | Nicoise salad | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000162 | Steak frites | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000163 | Croque monsieur | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000164 | Croque madame | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000165 | Crepes | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000166 | Galette bretonne | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000167 | Souffle | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000168 | Gratin dauphinois | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000169 | Confit de canard | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000170 | Tarte tatin | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000171 | Macaron | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000172 | Eclair | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000173 | Madeleine | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000174 | Creme brulee | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000175 | Profiteroles | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000176 | Paella valenciana | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000177 | Seafood paella | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000178 | Tortilla espanola | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000179 | Patatas bravas | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000180 | Gazpacho | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000181 | Salmorejo | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000182 | Croquetas | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000183 | Churros con chocolate | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000184 | Pan con tomate | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000185 | Pulpo a la gallega | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000186 | Fabada asturiana | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000187 | Pisto manchego | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000188 | Gambas al ajillo | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000189 | Bacalao al pil pil | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000190 | Empanada gallega | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000191 | Arroz negro | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000192 | Bacalao a bras | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000193 | Caldo verde | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000194 | Francesinha | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000195 | Pastel de nata | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000196 | Arroz de pato | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000197 | Cataplana de marisco | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000198 | Bifana | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000199 | Piri piri chicken | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |
+| ✅ | PFD-000200 | Queijadas | [Priority food dishes 101–200](docs/assets/priority_food_status_101_200.md) |

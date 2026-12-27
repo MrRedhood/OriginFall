@@ -1,0 +1,477 @@
+[
+  {
+    "id": "PFD-000101",
+    "name": "Poha",
+    "region": "Central & Northeast India",
+    "queue_row": 101,
+    "source_row": "| 101 | Central & Northeast India | Poha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1792,
+      "R1": 404,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000102",
+    "name": "Bhutte ka kees",
+    "region": "Central & Northeast India",
+    "queue_row": 102,
+    "source_row": "| 102 | Central & Northeast India | Bhutte ka kees | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1224,
+      "R1": 274,
+      "R2": 128
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000103",
+    "name": "Dal bafla",
+    "region": "Central & Northeast India",
+    "queue_row": 103,
+    "source_row": "| 103 | Central & Northeast India | Dal bafla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1848,
+      "R1": 354,
+      "R2": 216
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000104",
+    "name": "Bafla",
+    "region": "Central & Northeast India",
+    "queue_row": 104,
+    "source_row": "| 104 | Central & Northeast India | Bafla | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1008,
+      "R1": 102,
+      "R2": 72
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000105",
+    "name": "Mawa bati",
+    "region": "Central & Northeast India",
+    "queue_row": 105,
+    "source_row": "| 105 | Central & Northeast India | Mawa bati | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1170,
+      "R1": 132,
+      "R2": 96
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000106",
+    "name": "Indori sev",
+    "region": "Central & Northeast India",
+    "queue_row": 106,
+    "source_row": "| 106 | Central & Northeast India | Indori sev | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1080,
+      "R1": 360,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000107",
+    "name": "Khopra patties",
+    "region": "Central & Northeast India",
+    "queue_row": 107,
+    "source_row": "| 107 | Central & Northeast India | Khopra patties | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 828,
+      "R1": 372,
+      "R2": 204
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000108",
+    "name": "Chakki ki shaak",
+    "region": "Central & Northeast India",
+    "queue_row": 108,
+    "source_row": "| 108 | Central & Northeast India | Chakki ki shaak | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 940,
+      "R1": 324,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000109",
+    "name": "Litti chokha",
+    "region": "Central & Northeast India",
+    "queue_row": 109,
+    "source_row": "| 109 | Central & Northeast India | Litti chokha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1284,
+      "R1": 230,
+      "R2": 132
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000110",
+    "name": "Sattu paratha",
+    "region": "Central & Northeast India",
+    "queue_row": 110,
+    "source_row": "| 110 | Central & Northeast India | Sattu paratha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1740,
+      "R1": 492,
+      "R2": 208
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000111",
+    "name": "Thekua",
+    "region": "Central & Northeast India",
+    "queue_row": 111,
+    "source_row": "| 111 | Central & Northeast India | Thekua | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 684,
+      "R1": 324,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000112",
+    "name": "Dhuskha",
+    "region": "Central & Northeast India",
+    "queue_row": 112,
+    "source_row": "| 112 | Central & Northeast India | Dhuskha | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 684,
+      "R1": 360,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000113",
+    "name": "Pitha Assamese",
+    "region": "Central & Northeast India",
+    "queue_row": 113,
+    "source_row": "| 113 | Central & Northeast India | Pitha Assamese | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 712,
+      "R1": 324,
+      "R2": 216
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000114",
+    "name": "Khar",
+    "region": "Central & Northeast India",
+    "queue_row": 114,
+    "source_row": "| 114 | Central & Northeast India | Khar | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 968,
+      "R1": 352,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000115",
+    "name": "Masor tenga",
+    "region": "Central & Northeast India",
+    "queue_row": 115,
+    "source_row": "| 115 | Central & Northeast India | Masor tenga | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1220,
+      "R1": 260,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000116",
+    "name": "Aloo pitika",
+    "region": "Central & Northeast India",
+    "queue_row": 116,
+    "source_row": "| 116 | Central & Northeast India | Aloo pitika | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 764,
+      "R1": 272,
+      "R2": 132
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000117",
+    "name": "Bamboo shoot pickle",
+    "region": "Central & Northeast India",
+    "queue_row": 117,
+    "source_row": "| 117 | Central & Northeast India | Bamboo shoot pickle | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1104,
+      "R1": 416,
+      "R2": 164
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000118",
+    "name": "Smoked pork with bamboo shoot",
+    "region": "Central & Northeast India",
+    "queue_row": 118,
+    "source_row": "| 118 | Central & Northeast India | Smoked pork with bamboo shoot | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1068,
+      "R1": 316,
+      "R2": 80
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000119",
+    "name": "Eromba",
+    "region": "Central & Northeast India",
+    "queue_row": 119,
+    "source_row": "| 119 | Central & Northeast India | Eromba | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 952,
+      "R1": 332,
+      "R2": 128
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000120",
+    "name": "Singju",
+    "region": "Central & Northeast India",
+    "queue_row": 120,
+    "source_row": "| 120 | Central & Northeast India | Singju | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1508,
+      "R1": 494,
+      "R2": 104
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000121",
+    "name": "Jadoh",
+    "region": "Central & Northeast India",
+    "queue_row": 121,
+    "source_row": "| 121 | Central & Northeast India | Jadoh | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      0,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1564,
+      "R1": 446,
+      "R2": 160
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000122",
+    "name": "Tungrymbai",
+    "region": "Central & Northeast India",
+    "queue_row": 122,
+    "source_row": "| 122 | Central & Northeast India | Tungrymbai | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      128,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1084,
+      "R1": 318,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000123",
+    "name": "Northeastern momos",
+    "region": "Central & Northeast India",
+    "queue_row": 123,
+    "source_row": "| 123 | Central & Northeast India | Northeastern momos | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      256,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 972,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000124",
+    "name": "Northeastern thukpa",
+    "region": "Central & Northeast India",
+    "queue_row": 124,
+    "source_row": "| 124 | Central & Northeast India | Northeastern thukpa | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      384,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1556,
+      "R1": 492,
+      "R2": 184
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  },
+  {
+    "id": "PFD-000125",
+    "name": "Sel roti",
+    "region": "Central & Northeast India",
+    "queue_row": 125,
+    "source_row": "| 125 | Central & Northeast India | Sel roti | Recipe ingredients, culture/era availability, cooking fuel/equipment, labor, nutrition, storage/spoilage, sale at suitable food shop |",
+    "icon_atlas_rect": [
+      512,
+      512,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 612,
+      "R1": 264,
+      "R2": 176
+    },
+    "asset_pack": "Priority_Foods_101_125"
+  }
+]
