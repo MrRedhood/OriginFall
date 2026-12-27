@@ -528,14 +528,12 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
 | 1 | ⬜ | Watershed outlet and stream junction | Stone Age onward | Defines water flow, settlement siting and irrigation routing |
-| 2 | ⬜ | River ford crossing | Stone Age onward | Allows foot, animal and cart crossing at safe low-water routes |
 | 3 | ⬜ | Floodplain embankment segment | Agricultural onward | Protects farmland and settlements with overtopping risk |
 | 4 | ⬜ | Coastal tidal inlet | Stone Age onward | Controls fishing access, ports and flood exposure |
 | 5 | ⬜ | Wetland reedbed habitat | Stone Age onward | Supports reeds, wildlife, water filtration and flood buffering |
 | 6 | ⬜ | Terraced hillside field | Agricultural onward | Converts slopes into cultivable land with erosion constraints |
 | 7 | ⬜ | Rockfall and landslide scar | Stone Age onward | Creates traversability hazards and repair/clearance jobs |
 | 8 | ⬜ | Geological survey outcrop | Stone Age onward | Provides visible clues to discover deposits before mining |
-| 9 | ⬜ | Communal seed store | Neolithic onward | Preserves seed stock for planting seasons and crop recovery |
 | 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
 | 11 | ⬜ | Irrigation diversion gate | Agricultural onward | Allocates river flow among fields and settlements |
 | 12 | ⬜ | Threshing and winnowing yard | Agricultural onward | Separates harvested grain from straw and chaff |
@@ -545,13 +543,11 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 16 | ⬜ | Community food preservation house | Agricultural onward | Dries, smokes or ferments surplus food to prevent waste |
 | 17 | ⬜ | Rotational grazing paddock | Agricultural onward | Controls herd access to pasture and soil recovery |
 | 18 | ⬜ | Livestock watering station | Agricultural onward | Supplies animals without consuming fictitious water |
-| 19 | ⬜ | Milking and collection shelter | Agricultural onward | Produces milk only from eligible, fed and healthy animals |
 | 20 | ⬜ | Shearing and wool sorting yard | Agricultural onward | Harvests and sorts wool for textiles |
 | 21 | ⬜ | Animal quarantine enclosure | Agricultural onward | Reduces contact between sick and healthy herds |
 | 22 | ⬜ | Veterinary field clinic exterior | Early modern onward | Provides species-appropriate treatment and recovery capacity |
 | 23 | ⬜ | Beehive and apiary module | Agricultural onward | Supports pollination and honey/wax production |
 | 24 | ⬜ | Fish hatchery or managed pond | Industrial onward | Raises fish stock with water-quality and feed constraints |
-| 25 | ⬜ | Herbal care shelter | Stone Age onward | Offers early supportive care and herb preparation |
 | 26 | ⬜ | Public bath and washing point | Classical onward | Improves hygiene where clean water and fuel exist |
 | 27 | ⬜ | Village clinic exterior | Classical onward | Provides basic triage and staffed treatment |
 | 28 | ⬜ | General hospital exterior | Industrial onward | Provides beds, skilled care and medical supply demand |
@@ -559,7 +555,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
 | 31 | ⬜ | Firefighting water cistern | Agricultural onward | Provides local extinguishing water independent of grid |
 | 32 | ⬜ | Public health laboratory exterior | Modern onward | Supports diagnostics and outbreak surveillance |
-| 33 | ⬜ | Clay extraction pit | Agricultural onward | Supplies pottery, adobe, bricks and tiles |
 | 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
 | 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
 | 36 | ⬜ | Cement clinker works | Industrial onward | Produces clinker from limestone and clay for cement |
@@ -590,10 +585,8 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 61 | ⬜ | Composting and organics processing site | Agricultural onward | Converts organic waste into soil amendments |
 | 62 | ⬜ | Engineered landfill and leachate treatment exterior | Modern onward | Safely contains residual waste with monitored impacts |
 | 63 | ⬜ | Industrial hazardous-waste holding area | Industrial onward | Separates hazardous streams from ordinary municipal waste |
-| 64 | ⬜ | Pack-animal loading yard | Agricultural onward | Transfers freight to animal-drawn routes |
 | 65 | ⬜ | River ferry landing and mooring | Agricultural onward | Connects settlements across navigable water |
 | 66 | ⬜ | Fishing dock and catch landing | Agricultural onward | Unloads fish into processing and trade |
-| 67 | ⬜ | Shipbuilding and repair slipway | Classical onward | Builds and maintains boats and ships |
 | 68 | ⬜ | Roadside caravan rest station | Classical onward | Provides shelter, water and cargo security for trade |
 | 69 | ⬜ | Rail freight siding and loading platform | Industrial onward | Transfers bulk materials between factories and rail |
 | 70 | ⬜ | Bus stop and accessible shelter | Modern onward | Creates public transit access and service coverage |
@@ -608,7 +601,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 79 | ⬜ | Schoolhouse with exterior yard | Classical onward | Provides foundational education to eligible citizens |
 | 80 | ⬜ | Technical college campus exterior | Industrial onward | Trains specialist industrial and engineering workers |
 | 81 | ⬜ | University research campus exterior | Medieval onward | Hosts advanced learning and organized research |
-| 82 | ⬜ | Mineral assay and geology lab exterior | Early modern onward | Improves survey certainty and ore valuation |
 | 83 | ⬜ | Public library exterior | Classical onward | Makes accumulated knowledge available to citizens |
 | 84 | ⬜ | Bank and trade-finance office exterior | Early modern onward | Supports lending, deposits and investment in commerce |
 | 85 | ⬜ | Telecommunications exchange and tower | Electrical onward | Supports long-distance communication and modern services |
@@ -639,23 +631,21 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 6. Source documents are planning references and may include superseded assumptions. Follow the latest canon, exterior-only and Android baseline requirements. No game implementation is authorized by this document edit.
 
 
-## Cross-check against `completed assets.md` — 101 curated concepts
+## Cross-check against `completed assets.md` — 93 remaining curated concepts
 
 **Audit:** 27 December 2026. Compared the 101 curated candidate names and functions against all **2,483 checked primary ID/name rows** in `completed assets.md`. Matches below indicate a **created visual** (not functional gameplay). A partial match may cover only one module or one step in the proposed asset's chain. An unconfirmed match means no sufficiently direct checked equivalent was identified in this name/function review; it does **not** prove no usable existing asset or shared module exists. Recheck canonical source records and geometry before producing duplicates.
 
-**Result:** 8 reusable direct visual matches; 11 partial/reusable matches needing review or additional support; 82 concepts without a confirmed direct completed visual. **All 101 concepts remain documented in the new-asset plan, but existing visuals are not new creation tasks.**
+**Result after cleanup:** 8 confirmed existing visuals removed from the active creation table and cross-check table; 11 partial/reusable concepts retained for missing-component review; 82 concepts without confirmed direct completed visuals retained. **93 active curated entries remain.**
 
 | # | Candidate | Audit classification | Checked existing primary / next action |
 |---:|---|---|---|
 | 1 | Watershed outlet and stream junction | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
-| 2 | River ford crossing | REUSE EXISTING | INF-000021 — Stepping-stone ford |
 | 3 | Floodplain embankment segment | PARTIAL / REUSE | WTR-000047 — Earth embankment segment |
 | 4 | Coastal tidal inlet | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 5 | Wetland reedbed habitat | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 6 | Terraced hillside field | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 7 | Rockfall and landslide scar | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 8 | Geological survey outcrop | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
-| 9 | Communal seed store | REUSE EXISTING | BLD-000043 — Raised Seed Store |
 | 10 | Granary with pest-proof exterior | PARTIAL / REUSE | BLD-000027 — Community Granary |
 | 11 | Irrigation diversion gate | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 12 | Threshing and winnowing yard | PARTIAL / REUSE | FOD-000018 — Winnowing station |
@@ -665,13 +655,11 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 16 | Community food preservation house | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 17 | Rotational grazing paddock | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 18 | Livestock watering station | PARTIAL / REUSE | BLD-000059 — Animal Watering Trough |
-| 19 | Milking and collection shelter | REUSE EXISTING | BLD-000101 — Milking Shelter |
 | 20 | Shearing and wool sorting yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 21 | Animal quarantine enclosure | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 22 | Veterinary field clinic exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 23 | Beehive and apiary module | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 24 | Fish hatchery or managed pond | PARTIAL / REUSE | BLD-000611 — River Fish Hatchery |
-| 25 | Herbal care shelter | REUSE EXISTING | BLD-000801 — Herbal Care Care Shelter |
 | 26 | Public bath and washing point | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 27 | Village clinic exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 28 | General hospital exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
@@ -679,7 +667,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 30 | Fire watch and response station | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 31 | Firefighting water cistern | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 32 | Public health laboratory exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
-| 33 | Clay extraction pit | REUSE EXISTING | BLD-000168 — Clay Hand-Digging Pit |
 | 34 | Brick drying and kiln yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 35 | Limestone quarry and lime kiln | PARTIAL / REUSE | BLD-000172 — Limestone Quarry (quarry only; lime kiln still needed) |
 | 36 | Cement clinker works | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
@@ -710,10 +697,8 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 61 | Composting and organics processing site | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 62 | Engineered landfill and leachate treatment exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 63 | Industrial hazardous-waste holding area | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
-| 64 | Pack-animal loading yard | REUSE EXISTING | BLD-000752 — Pack Animal Loading Depot |
 | 65 | River ferry landing and mooring | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 66 | Fishing dock and catch landing | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
-| 67 | Shipbuilding and repair slipway | REUSE EXISTING | INF-000063 — Shipbuilding slipway |
 | 68 | Roadside caravan rest station | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 69 | Rail freight siding and loading platform | PARTIAL / REUSE | BLD-000756 — Rail Loading Depot |
 | 70 | Bus stop and accessible shelter | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
@@ -728,7 +713,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 79 | Schoolhouse with exterior yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 80 | Technical college campus exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 81 | University research campus exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
-| 82 | Mineral assay and geology lab exterior | REUSE EXISTING | BLD-000199 — Mineral Assay Laboratory |
 | 83 | Public library exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 84 | Bank and trade-finance office exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 85 | Telecommunications exchange and tower | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
@@ -975,7 +959,25 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 ### Counts and no-duplication rules
 
 - This document has **1,170 approved target slots** in six original categories, not 1,170 individually enumerated asset names. Do not add the approved allocation to candidate-row totals as if each slot were a separately listed model.
-- The document currently contains **101 + 82 + 28 + 32 = 243 individually enumerated creation-review concept rows** from four curated batches. Some concepts overlap across batches or with existing assets; this is a raw planning-entry count, **not 243 verified missing unique models**.
-- The earlier 101-row audit classified 8 directly reusable and 11 partially reusable, leaving 82 unconfirmed. The other queues also contain shared-module and duplicate possibilities; deduplicate before setting final creation counts.
+- The document currently contains **93 + 82 + 28 + 32 = 235 individually enumerated creation-review concept rows** from four curated batches. Some concepts overlap across batches or with existing assets; this is a raw planning-entry count, **not 243 verified missing unique models**.
+- The original 101-row audit classified 8 directly reusable (now removed from the active queue), 11 partially reusable and 82 unconfirmed. The other queues also contain shared-module and duplicate possibilities; deduplicate before setting final creation counts.
 - `completed assets.md` still contains **2,483 checked primary visual assets** at the time of this audit; no new artwork is created or completed by this planning update.
 - Prioritize high-value missing dependency links, especially transport, medicine, minerals, shops, animal meshes, emergency services, water, energy and maintenance. No ornamental filler.
+
+
+## Completed-asset removal log — 27 December 2026
+
+The following **8 checked existing primary visuals** were removed from the **active curated creation queue** and its audit table. They remain safely recorded in `completed assets.md`; no existing artwork was deleted. This log is historical and **not a creation queue**.
+
+| Removed candidate | Verified completed primary | Completed name |
+|---|---|---|
+| River ford crossing | INF-000021 | Stepping-stone ford — irregular natural stones in diagonal crossing strip, no river terrain |
+| Communal seed store | BLD-000043 | Raised Seed Store |
+| Milking and collection shelter | BLD-000101 | Milking Shelter |
+| Herbal care shelter | BLD-000801 | Herbal Care Care Shelter |
+| Clay extraction pit | BLD-000168 | Clay Hand-Digging Pit |
+| Pack-animal loading yard | BLD-000752 | Pack Animal Loading Depot |
+| Shipbuilding and repair slipway | INF-000063 | Shipbuilding slipway — broad inclined masonry shoreline ramp with twin external wooden-looking track strips |
+| Mineral assay and geology lab exterior | BLD-000199 | Mineral Assay Laboratory |
+
+**Active individually named creation-review entries after this cleanup: 235** (93 curated + 82 mineral/commerce/medicine/animal/manufacturing + 28 draft transport + 32 resilience/trade/ecology/maintenance). These are **not yet a deduplicated unique-mesh count**; 11 curated partial matches and other possible cross-batch overlaps still require asset-level review. Original **1,170 approved category slots** are allocations, not 1,170 individually named missing models.
