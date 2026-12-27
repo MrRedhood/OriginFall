@@ -1,0 +1,768 @@
+{
+  "tag": "fiction_machine",
+  "assets": [
+    {
+      "id": "PMC-000096",
+      "name": "Aetherite gravity-balanced crane",
+      "queue_row": "| 1 | \u2b1c Review/create | Aetherite gravity-balanced crane | Lifts heavy construction pieces with reduced power draw | Aetherite, steel, electricity | Industrial / advanced | Requires maintenance and stable foundations |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1720,
+          "dimensions_m": [
+            3.104,
+            1.08,
+            2.335
+          ]
+        },
+        "R0": {
+          "triangles": 680,
+          "dimensions_m": [
+            3.104,
+            1.08,
+            2.335
+          ]
+        },
+        "R1": {
+          "triangles": 208,
+          "dimensions_m": [
+            3.104,
+            1.08,
+            2.335
+          ]
+        },
+        "R2": {
+          "triangles": 160,
+          "dimensions_m": [
+            3.061,
+            1.07,
+            2.335
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000097",
+      "name": "Ferracite magnetic ore sorter",
+      "queue_row": "| 2 | \u2b1c Review/create | Ferracite magnetic ore sorter | Separates iron-rich ores from waste | Ferracite, motors, electricity | Industrial | Tailings and calibration |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 4132,
+          "dimensions_m": [
+            2.31,
+            1.22,
+            1.48
+          ]
+        },
+        "R0": {
+          "triangles": 1664,
+          "dimensions_m": [
+            2.31,
+            1.22,
+            1.48
+          ]
+        },
+        "R1": {
+          "triangles": 664,
+          "dimensions_m": [
+            2.31,
+            1.21,
+            1.48
+          ]
+        },
+        "R2": {
+          "triangles": 488,
+          "dimensions_m": [
+            2.31,
+            1.179,
+            1.48
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000098",
+      "name": "Lumicopper signal loom",
+      "queue_row": "| 3 | \u2b1c Review/create | Lumicopper signal loom | Produces luminous conductor and beacon lines | Lumicopper, insulation, electricity | Electrical | Wire breaks and repair |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 2368,
+          "dimensions_m": [
+            1.826,
+            0.927,
+            1.545
+          ]
+        },
+        "R0": {
+          "triangles": 1184,
+          "dimensions_m": [
+            1.826,
+            0.927,
+            1.545
+          ]
+        },
+        "R1": {
+          "triangles": 372,
+          "dimensions_m": [
+            1.826,
+            0.917,
+            1.545
+          ]
+        },
+        "R2": {
+          "triangles": 300,
+          "dimensions_m": [
+            1.826,
+            0.917,
+            1.545
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000099",
+      "name": "Cryosteel cold-forging press",
+      "queue_row": "| 4 | \u2b1c Review/create | Cryosteel cold-forging press | Forms cold-resistant machine frames | Cryosteel, hydraulic fluid, electricity | Advanced industrial | Heat treatment and cooling |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1324,
+          "dimensions_m": [
+            1.34,
+            0.983,
+            1.835
+          ]
+        },
+        "R0": {
+          "triangles": 572,
+          "dimensions_m": [
+            1.34,
+            0.983,
+            1.835
+          ]
+        },
+        "R1": {
+          "triangles": 196,
+          "dimensions_m": [
+            1.34,
+            0.973,
+            1.835
+          ]
+        },
+        "R2": {
+          "triangles": 188,
+          "dimensions_m": [
+            1.34,
+            0.973,
+            1.835
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000100",
+      "name": "Verdantite nutrient blender",
+      "queue_row": "| 5 | \u2b1c Review/create | Verdantite nutrient blender | Makes controlled-release soil amendments | Verdantite, compost, water | Agricultural industrial | Soil toxicity if overdosed |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1936,
+          "dimensions_m": [
+            1.46,
+            1.042,
+            1.64
+          ]
+        },
+        "R0": {
+          "triangles": 960,
+          "dimensions_m": [
+            1.46,
+            1.042,
+            1.64
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "dimensions_m": [
+            1.46,
+            1.006,
+            1.64
+          ]
+        },
+        "R2": {
+          "triangles": 296,
+          "dimensions_m": [
+            1.46,
+            1.03,
+            1.64
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000101",
+      "name": "Stormsilver surge shield assembler",
+      "queue_row": "| 6 | \u2b1c Review/create | Stormsilver surge shield assembler | Manufactures grid protection modules | Stormsilver, copper, ceramics | Electrical | Wear and storm faults |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1296,
+          "dimensions_m": [
+            1.67,
+            0.8,
+            1.45
+          ]
+        },
+        "R0": {
+          "triangles": 576,
+          "dimensions_m": [
+            1.67,
+            0.8,
+            1.45
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.67,
+            0.8,
+            1.45
+          ]
+        },
+        "R2": {
+          "triangles": 204,
+          "dimensions_m": [
+            1.67,
+            0.8,
+            1.45
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000102",
+      "name": "Duskium thermal coating furnace",
+      "queue_row": "| 7 | \u2b1c Review/create | Duskium thermal coating furnace | Applies heat-resistant coatings | Duskium, fuel, binders | Industrial | Exhaust filtering |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1300,
+          "dimensions_m": [
+            1.24,
+            1.092,
+            2.06
+          ]
+        },
+        "R0": {
+          "triangles": 548,
+          "dimensions_m": [
+            1.24,
+            1.092,
+            2.06
+          ]
+        },
+        "R1": {
+          "triangles": 172,
+          "dimensions_m": [
+            1.24,
+            1.092,
+            2.06
+          ]
+        },
+        "R2": {
+          "triangles": 164,
+          "dimensions_m": [
+            1.24,
+            1.092,
+            2.06
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000103",
+      "name": "Tidelith corrosion-proof ship forge",
+      "queue_row": "| 8 | \u2b1c Review/create | Tidelith corrosion-proof ship forge | Makes saltwater-safe fittings | Tidelith, power, water | Maritime industrial | Saltwater washing |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1536,
+          "dimensions_m": [
+            1.53,
+            1.012,
+            1.4
+          ]
+        },
+        "R0": {
+          "triangles": 704,
+          "dimensions_m": [
+            1.53,
+            1.012,
+            1.4
+          ]
+        },
+        "R1": {
+          "triangles": 272,
+          "dimensions_m": [
+            1.53,
+            1.012,
+            1.4
+          ]
+        },
+        "R2": {
+          "triangles": 220,
+          "dimensions_m": [
+            1.53,
+            1.012,
+            1.4
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000104",
+      "name": "Gravemica vibration laminator",
+      "queue_row": "| 9 | \u2b1c Review/create | Gravemica vibration laminator | Builds low-vibration machine mounts | Gravemica, resin, power | Industrial | Delamination checks |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1792,
+          "dimensions_m": [
+            2.26,
+            0.942,
+            1.6
+          ]
+        },
+        "R0": {
+          "triangles": 716,
+          "dimensions_m": [
+            2.26,
+            0.942,
+            1.6
+          ]
+        },
+        "R1": {
+          "triangles": 292,
+          "dimensions_m": [
+            2.26,
+            0.932,
+            1.6
+          ]
+        },
+        "R2": {
+          "triangles": 260,
+          "dimensions_m": [
+            2.26,
+            0.932,
+            1.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000105",
+      "name": "Solarium concentrator mill",
+      "queue_row": "| 10 | \u2b1c Review/create | Solarium concentrator mill | Shapes solar heat-focusing components | Solarium crystal, abrasives, power | Solar industrial | Fragile optical alignment |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1816,
+          "dimensions_m": [
+            1.19,
+            0.994,
+            1.42
+          ]
+        },
+        "R0": {
+          "triangles": 760,
+          "dimensions_m": [
+            1.19,
+            0.994,
+            1.42
+          ]
+        },
+        "R1": {
+          "triangles": 264,
+          "dimensions_m": [
+            1.19,
+            0.994,
+            1.42
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.19,
+            0.994,
+            1.42
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000106",
+      "name": "Mistquartz humidity sensor printer",
+      "queue_row": "| 11 | \u2b1c Review/create | Mistquartz humidity sensor printer | Makes agricultural humidity probes | Mistquartz, electronics, power | Digital | Calibration and replacement |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1248,
+          "dimensions_m": [
+            0.88,
+            0.741,
+            1.41
+          ]
+        },
+        "R0": {
+          "triangles": 528,
+          "dimensions_m": [
+            0.88,
+            0.741,
+            1.41
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "dimensions_m": [
+            0.88,
+            0.731,
+            1.41
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "dimensions_m": [
+            0.88,
+            0.731,
+            1.41
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000107",
+      "name": "Embernickel heat exchanger forge",
+      "queue_row": "| 12 | \u2b1c Review/create | Embernickel heat exchanger forge | Builds high-temperature piping | Embernickel, power, coolant | Industrial | Thermal fatigue |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 2288,
+          "dimensions_m": [
+            1.777,
+            0.952,
+            1.38
+          ]
+        },
+        "R0": {
+          "triangles": 1152,
+          "dimensions_m": [
+            1.777,
+            0.952,
+            1.38
+          ]
+        },
+        "R1": {
+          "triangles": 448,
+          "dimensions_m": [
+            1.777,
+            0.943,
+            1.38
+          ]
+        },
+        "R2": {
+          "triangles": 328,
+          "dimensions_m": [
+            1.777,
+            0.943,
+            1.38
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000108",
+      "name": "Frostopal cooling panel press",
+      "queue_row": "| 13 | \u2b1c Review/create | Frostopal cooling panel press | Produces low-energy cold storage panels | Frostopal, casing, power | Advanced | Finite cooling capacity |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1248,
+          "dimensions_m": [
+            1.58,
+            0.913,
+            1.715
+          ]
+        },
+        "R0": {
+          "triangles": 528,
+          "dimensions_m": [
+            1.58,
+            0.913,
+            1.715
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.58,
+            0.904,
+            1.715
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.58,
+            0.904,
+            1.715
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000109",
+      "name": "Rootgold electroplating station",
+      "queue_row": "| 14 | \u2b1c Review/create | Rootgold electroplating station | Plates corrosion-resistant connectors | Rootgold, electrolyte, power | Electrical | Chemical waste treatment |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1440,
+          "dimensions_m": [
+            1.72,
+            0.782,
+            1.39
+          ]
+        },
+        "R0": {
+          "triangles": 672,
+          "dimensions_m": [
+            1.72,
+            0.782,
+            1.39
+          ]
+        },
+        "R1": {
+          "triangles": 288,
+          "dimensions_m": [
+            1.72,
+            0.782,
+            1.39
+          ]
+        },
+        "R2": {
+          "triangles": 264,
+          "dimensions_m": [
+            1.72,
+            0.782,
+            1.39
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000110",
+      "name": "Echozinc resonance lathe",
+      "queue_row": "| 15 | \u2b1c Review/create | Echozinc resonance lathe | Produces acoustic survey transducers | Echozinc, power, tooling | Industrial | Noise and vibration |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1352,
+          "dimensions_m": [
+            1.57,
+            0.821,
+            1.21
+          ]
+        },
+        "R0": {
+          "triangles": 568,
+          "dimensions_m": [
+            1.57,
+            0.821,
+            1.21
+          ]
+        },
+        "R1": {
+          "triangles": 176,
+          "dimensions_m": [
+            1.57,
+            0.811,
+            1.21
+          ]
+        },
+        "R2": {
+          "triangles": 160,
+          "dimensions_m": [
+            1.57,
+            0.811,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000111",
+      "name": "Bastionium structural rolling mill",
+      "queue_row": "| 16 | \u2b1c Review/create | Bastionium structural rolling mill | Makes reinforced beams and plates | Bastionium, heat, power | Advanced industrial | High energy cost |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1856,
+          "dimensions_m": [
+            1.854,
+            1.071,
+            1.755
+          ]
+        },
+        "R0": {
+          "triangles": 880,
+          "dimensions_m": [
+            1.854,
+            1.071,
+            1.755
+          ]
+        },
+        "R1": {
+          "triangles": 272,
+          "dimensions_m": [
+            1.854,
+            1.071,
+            1.755
+          ]
+        },
+        "R2": {
+          "triangles": 232,
+          "dimensions_m": [
+            1.854,
+            1.071,
+            1.755
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000112",
+      "name": "Fluxstone geothermal heat loop",
+      "queue_row": "| 17 | \u2b1c Review/create | Fluxstone geothermal heat loop | Transfers heat to industry and settlements | Fluxstone, pumps, water | Industrial | Scaling and leaks |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 2176,
+          "dimensions_m": [
+            1.6,
+            0.972,
+            1.64
+          ]
+        },
+        "R0": {
+          "triangles": 1040,
+          "dimensions_m": [
+            1.6,
+            0.972,
+            1.64
+          ]
+        },
+        "R1": {
+          "triangles": 352,
+          "dimensions_m": [
+            1.6,
+            0.962,
+            1.632
+          ]
+        },
+        "R2": {
+          "triangles": 248,
+          "dimensions_m": [
+            1.6,
+            0.962,
+            1.64
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000113",
+      "name": "Starshard alloy vacuum furnace",
+      "queue_row": "| 18 | \u2b1c Review/create | Starshard alloy vacuum furnace | Processes rare aerospace-grade alloy | Starshard titanium, power, inert gas | Advanced | High precision and rare inputs |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 1416,
+          "dimensions_m": [
+            1.52,
+            1.002,
+            1.71
+          ]
+        },
+        "R0": {
+          "triangles": 600,
+          "dimensions_m": [
+            1.52,
+            1.002,
+            1.71
+          ]
+        },
+        "R1": {
+          "triangles": 192,
+          "dimensions_m": [
+            1.52,
+            1.002,
+            1.71
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.52,
+            0.988,
+            1.71
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000114",
+      "name": "Glowphosphate lamp coater",
+      "queue_row": "| 19 | \u2b1c Review/create | Glowphosphate lamp coater | Manufactures safe low-power signal lights | Glowphosphate, glass, power | Electrical | Lamp replacement |",
+      "category": "Fictional machinery",
+      "lods": {
+        "MASTER": {
+          "triangles": 2948,
+          "dimensions_m": [
+            1.5,
+            0.861,
+            1.58
+          ]
+        },
+        "R0": {
+          "triangles": 1120,
+          "dimensions_m": [
+            1.5,
+            0.861,
+            1.58
+          ]
+        },
+        "R1": {
+          "triangles": 464,
+          "dimensions_m": [
+            1.5,
+            0.852,
+            1.58
+          ]
+        },
+        "R2": {
+          "triangles": 352,
+          "dimensions_m": [
+            1.5,
+            0.852,
+            1.58
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

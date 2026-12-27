@@ -28,7 +28,8 @@
 | Machinery and tools | 83 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
 | Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
-| **TOTAL** | **2793** | **Unique primary IDs; LODs/aliases excluded** |
+| Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| **TOTAL** | **2831** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2964,3 +2965,47 @@
 | ✅ | PRS-000066 | Nylon filament spool | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | ✅ | PRS-000067 | Aramid technical fibre | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | ✅ | PRS-000068 | Recycled textile fibre bale | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
+
+
+### Priority fictional machinery and tools 005–006 — 38 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PMC-000096 | Aetherite gravity-balanced crane | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000097 | Ferracite magnetic ore sorter | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000098 | Lumicopper signal loom | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000099 | Cryosteel cold-forging press | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000100 | Verdantite nutrient blender | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000101 | Stormsilver surge shield assembler | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000102 | Duskium thermal coating furnace | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000103 | Tidelith corrosion-proof ship forge | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000104 | Gravemica vibration laminator | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000105 | Solarium concentrator mill | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000106 | Mistquartz humidity sensor printer | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000107 | Embernickel heat exchanger forge | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000108 | Frostopal cooling panel press | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000109 | Rootgold electroplating station | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000110 | Echozinc resonance lathe | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000111 | Bastionium structural rolling mill | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000112 | Fluxstone geothermal heat loop | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000113 | Starshard alloy vacuum furnace | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000114 | Glowphosphate lamp coater | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000116 | Aetherite survey hammer | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000117 | Ferracite compass | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000118 | Lumicopper cave lantern | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000119 | Cryosteel ice pick | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000120 | Verdantite soil test kit | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000121 | Stormsilver insulated line tester | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000122 | Duskium furnace tongs | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000123 | Tidelith marine wrench | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000124 | Gravemica damping mallet | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000125 | Solarium lens alignment gauge | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000126 | Mistquartz moisture probe | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000127 | Frostopal cold-chain thermometer | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000128 | Rootgold plating brush | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000129 | Echozinc acoustic probe | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000130 | Bastionium rivet driver | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000131 | Fluxstone thermal inspection wand | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000132 | Starshard precision cutter | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000133 | Glowphosphate rescue beacon | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | PMC-000134 | Morrowite sterile scalpel | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |

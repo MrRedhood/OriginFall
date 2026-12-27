@@ -1,0 +1,768 @@
+{
+  "tag": "fiction_tools",
+  "assets": [
+    {
+      "id": "PMC-000116",
+      "name": "Aetherite survey hammer",
+      "queue_row": "| 1 | \u2b1c Review/create | Aetherite survey hammer | Tests impactite seams and structural resonance | Aetherite tip, wooden/metal handle | Surveying |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 176,
+          "dimensions_m": [
+            0.496,
+            0.203,
+            0.136
+          ]
+        },
+        "R0": {
+          "triangles": 112,
+          "dimensions_m": [
+            0.496,
+            0.203,
+            0.136
+          ]
+        },
+        "R1": {
+          "triangles": 80,
+          "dimensions_m": [
+            0.496,
+            0.203,
+            0.136
+          ]
+        },
+        "R2": {
+          "triangles": 64,
+          "dimensions_m": [
+            0.496,
+            0.203,
+            0.132
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000117",
+      "name": "Ferracite compass",
+      "queue_row": "| 2 | \u2b1c Review/create | Ferracite compass | Detects magnetic ore seams | Ferracite, copper | Prospecting |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 224,
+          "dimensions_m": [
+            0.3,
+            0.3,
+            0.084
+          ]
+        },
+        "R0": {
+          "triangles": 160,
+          "dimensions_m": [
+            0.3,
+            0.3,
+            0.084
+          ]
+        },
+        "R1": {
+          "triangles": 80,
+          "dimensions_m": [
+            0.3,
+            0.3,
+            0.084
+          ]
+        },
+        "R2": {
+          "triangles": 64,
+          "dimensions_m": [
+            0.3,
+            0.26,
+            0.084
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000118",
+      "name": "Lumicopper cave lantern",
+      "queue_row": "| 3 | \u2b1c Review/create | Lumicopper cave lantern | Low-power cave illumination | Lumicopper, battery | Exploration |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 612,
+          "dimensions_m": [
+            0.32,
+            0.32,
+            0.53
+          ]
+        },
+        "R0": {
+          "triangles": 372,
+          "dimensions_m": [
+            0.32,
+            0.32,
+            0.53
+          ]
+        },
+        "R1": {
+          "triangles": 252,
+          "dimensions_m": [
+            0.32,
+            0.32,
+            0.527
+          ]
+        },
+        "R2": {
+          "triangles": 164,
+          "dimensions_m": [
+            0.32,
+            0.277,
+            0.53
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000119",
+      "name": "Cryosteel ice pick",
+      "queue_row": "| 4 | \u2b1c Review/create | Cryosteel ice pick | Cold-resistant alpine mining | Cryosteel, grip | Mountain mining |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 188,
+          "dimensions_m": [
+            0.559,
+            0.48,
+            0.132
+          ]
+        },
+        "R0": {
+          "triangles": 124,
+          "dimensions_m": [
+            0.559,
+            0.48,
+            0.132
+          ]
+        },
+        "R1": {
+          "triangles": 92,
+          "dimensions_m": [
+            0.559,
+            0.48,
+            0.132
+          ]
+        },
+        "R2": {
+          "triangles": 76,
+          "dimensions_m": [
+            0.559,
+            0.48,
+            0.127
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000120",
+      "name": "Verdantite soil test kit",
+      "queue_row": "| 5 | \u2b1c Review/create | Verdantite soil test kit | Tests mineral amendment suitability | Verdantite reference sample, reagents | Agriculture |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 528,
+          "dimensions_m": [
+            0.49,
+            0.36,
+            0.206
+          ]
+        },
+        "R0": {
+          "triangles": 336,
+          "dimensions_m": [
+            0.49,
+            0.36,
+            0.206
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "dimensions_m": [
+            0.49,
+            0.36,
+            0.206
+          ]
+        },
+        "R2": {
+          "triangles": 192,
+          "dimensions_m": [
+            0.49,
+            0.36,
+            0.206
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000121",
+      "name": "Stormsilver insulated line tester",
+      "queue_row": "| 6 | \u2b1c Review/create | Stormsilver insulated line tester | Checks electrical surge protection | Stormsilver contacts, battery | Grid maintenance |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 180,
+          "dimensions_m": [
+            0.338,
+            0.39,
+            0.155
+          ]
+        },
+        "R0": {
+          "triangles": 132,
+          "dimensions_m": [
+            0.338,
+            0.39,
+            0.155
+          ]
+        },
+        "R1": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.338,
+            0.39,
+            0.155
+          ]
+        },
+        "R2": {
+          "triangles": 84,
+          "dimensions_m": [
+            0.338,
+            0.39,
+            0.155
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000122",
+      "name": "Duskium furnace tongs",
+      "queue_row": "| 7 | \u2b1c Review/create | Duskium furnace tongs | Handles high-temperature components | Duskium coated steel | Metallurgy |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 404,
+          "dimensions_m": [
+            0.519,
+            0.21,
+            0.108
+          ]
+        },
+        "R0": {
+          "triangles": 244,
+          "dimensions_m": [
+            0.519,
+            0.21,
+            0.108
+          ]
+        },
+        "R1": {
+          "triangles": 164,
+          "dimensions_m": [
+            0.519,
+            0.21,
+            0.108
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "dimensions_m": [
+            0.519,
+            0.21,
+            0.105
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000123",
+      "name": "Tidelith marine wrench",
+      "queue_row": "| 8 | \u2b1c Review/create | Tidelith marine wrench | Resists corrosion in ship repairs | Tidelith alloy | Marine repair |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 356,
+          "dimensions_m": [
+            0.56,
+            0.24,
+            0.081
+          ]
+        },
+        "R0": {
+          "triangles": 228,
+          "dimensions_m": [
+            0.56,
+            0.24,
+            0.081
+          ]
+        },
+        "R1": {
+          "triangles": 148,
+          "dimensions_m": [
+            0.56,
+            0.228,
+            0.081
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "dimensions_m": [
+            0.56,
+            0.24,
+            0.077
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000124",
+      "name": "Gravemica damping mallet",
+      "queue_row": "| 9 | \u2b1c Review/create | Gravemica damping mallet | Reduces vibration during fine assembly | Gravemica laminate, handle | Precision assembly |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 380,
+          "dimensions_m": [
+            0.52,
+            0.284,
+            0.2
+          ]
+        },
+        "R0": {
+          "triangles": 220,
+          "dimensions_m": [
+            0.52,
+            0.284,
+            0.2
+          ]
+        },
+        "R1": {
+          "triangles": 140,
+          "dimensions_m": [
+            0.52,
+            0.284,
+            0.2
+          ]
+        },
+        "R2": {
+          "triangles": 100,
+          "dimensions_m": [
+            0.52,
+            0.284,
+            0.173
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000125",
+      "name": "Solarium lens alignment gauge",
+      "queue_row": "| 10 | \u2b1c Review/create | Solarium lens alignment gauge | Aligns solar thermal arrays | Solarium crystal, frame | Solar energy |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 636,
+          "dimensions_m": [
+            0.43,
+            0.31,
+            0.18
+          ]
+        },
+        "R0": {
+          "triangles": 332,
+          "dimensions_m": [
+            0.43,
+            0.31,
+            0.18
+          ]
+        },
+        "R1": {
+          "triangles": 212,
+          "dimensions_m": [
+            0.43,
+            0.31,
+            0.18
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "dimensions_m": [
+            0.43,
+            0.31,
+            0.18
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000126",
+      "name": "Mistquartz moisture probe",
+      "queue_row": "| 11 | \u2b1c Review/create | Mistquartz moisture probe | Measures soil and air humidity | Mistquartz sensor, electronics | Farming |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1216,
+          "dimensions_m": [
+            0.299,
+            0.428,
+            0.154
+          ]
+        },
+        "R0": {
+          "triangles": 464,
+          "dimensions_m": [
+            0.299,
+            0.428,
+            0.154
+          ]
+        },
+        "R1": {
+          "triangles": 88,
+          "dimensions_m": [
+            0.299,
+            0.428,
+            0.154
+          ]
+        },
+        "R2": {
+          "triangles": 72,
+          "dimensions_m": [
+            0.299,
+            0.428,
+            0.154
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000127",
+      "name": "Frostopal cold-chain thermometer",
+      "queue_row": "| 13 | \u2b1c Review/create | Frostopal cold-chain thermometer | Monitors temperature-sensitive freight | Frostopal sensor, electronics | Food and medicine |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 244,
+          "dimensions_m": [
+            0.339,
+            0.372,
+            0.132
+          ]
+        },
+        "R0": {
+          "triangles": 164,
+          "dimensions_m": [
+            0.339,
+            0.372,
+            0.132
+          ]
+        },
+        "R1": {
+          "triangles": 124,
+          "dimensions_m": [
+            0.339,
+            0.372,
+            0.132
+          ]
+        },
+        "R2": {
+          "triangles": 92,
+          "dimensions_m": [
+            0.339,
+            0.372,
+            0.132
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000128",
+      "name": "Rootgold plating brush",
+      "queue_row": "| 14 | \u2b1c Review/create | Rootgold plating brush | Applies conductive surface coating | Rootgold, conductive brush | Electronics |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 212,
+          "dimensions_m": [
+            0.475,
+            0.13,
+            0.066
+          ]
+        },
+        "R0": {
+          "triangles": 148,
+          "dimensions_m": [
+            0.475,
+            0.13,
+            0.066
+          ]
+        },
+        "R1": {
+          "triangles": 80,
+          "dimensions_m": [
+            0.475,
+            0.13,
+            0.066
+          ]
+        },
+        "R2": {
+          "triangles": 64,
+          "dimensions_m": [
+            0.475,
+            0.13,
+            0.06
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000129",
+      "name": "Echozinc acoustic probe",
+      "queue_row": "| 15 | \u2b1c Review/create | Echozinc acoustic probe | Finds cracks and cave voids | Echozinc transducer, power | Mining safety |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 264,
+          "dimensions_m": [
+            0.464,
+            0.346,
+            0.18
+          ]
+        },
+        "R0": {
+          "triangles": 168,
+          "dimensions_m": [
+            0.464,
+            0.346,
+            0.18
+          ]
+        },
+        "R1": {
+          "triangles": 120,
+          "dimensions_m": [
+            0.464,
+            0.346,
+            0.18
+          ]
+        },
+        "R2": {
+          "triangles": 88,
+          "dimensions_m": [
+            0.464,
+            0.346,
+            0.18
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000130",
+      "name": "Bastionium rivet driver",
+      "queue_row": "| 16 | \u2b1c Review/create | Bastionium rivet driver | Assembles reinforced structures | Bastionium tip, power | Construction |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 48,
+          "dimensions_m": [
+            0.409,
+            0.13,
+            0.243
+          ]
+        },
+        "R0": {
+          "triangles": 48,
+          "dimensions_m": [
+            0.409,
+            0.13,
+            0.243
+          ]
+        },
+        "R1": {
+          "triangles": 48,
+          "dimensions_m": [
+            0.409,
+            0.13,
+            0.243
+          ]
+        },
+        "R2": {
+          "triangles": 48,
+          "dimensions_m": [
+            0.409,
+            0.13,
+            0.243
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000131",
+      "name": "Fluxstone thermal inspection wand",
+      "queue_row": "| 17 | \u2b1c Review/create | Fluxstone thermal inspection wand | Measures geothermal piping losses | Fluxstone ceramic, electronics | Energy maintenance |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 188,
+          "dimensions_m": [
+            0.517,
+            0.1,
+            0.106
+          ]
+        },
+        "R0": {
+          "triangles": 124,
+          "dimensions_m": [
+            0.517,
+            0.1,
+            0.106
+          ]
+        },
+        "R1": {
+          "triangles": 92,
+          "dimensions_m": [
+            0.517,
+            0.1,
+            0.106
+          ]
+        },
+        "R2": {
+          "triangles": 76,
+          "dimensions_m": [
+            0.517,
+            0.1,
+            0.104
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000132",
+      "name": "Starshard precision cutter",
+      "queue_row": "| 18 | \u2b1c Review/create | Starshard precision cutter | Cuts aerospace alloy sheet | Starshard edge, power | Advanced manufacturing |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1152,
+          "dimensions_m": [
+            0.58,
+            0.443,
+            0.485
+          ]
+        },
+        "R0": {
+          "triangles": 432,
+          "dimensions_m": [
+            0.58,
+            0.443,
+            0.485
+          ]
+        },
+        "R1": {
+          "triangles": 72,
+          "dimensions_m": [
+            0.58,
+            0.434,
+            0.485
+          ]
+        },
+        "R2": {
+          "triangles": 72,
+          "dimensions_m": [
+            0.58,
+            0.434,
+            0.485
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000133",
+      "name": "Glowphosphate rescue beacon",
+      "queue_row": "| 19 | \u2b1c Review/create | Glowphosphate rescue beacon | Marks safe routes in darkness | Glowphosphate, casing | Emergency response |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 328,
+          "dimensions_m": [
+            0.26,
+            0.26,
+            0.37
+          ]
+        },
+        "R0": {
+          "triangles": 200,
+          "dimensions_m": [
+            0.26,
+            0.26,
+            0.37
+          ]
+        },
+        "R1": {
+          "triangles": 136,
+          "dimensions_m": [
+            0.26,
+            0.26,
+            0.37
+          ]
+        },
+        "R2": {
+          "triangles": 96,
+          "dimensions_m": [
+            0.26,
+            0.26,
+            0.37
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000134",
+      "name": "Morrowite sterile scalpel",
+      "queue_row": "| 20 | \u2b1c Review/create | Morrowite sterile scalpel | Durable surgical cutting tool | Morrowite alloy | Healthcare |",
+      "category": "Fictional tools and equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.32,
+            0.14,
+            0.098
+          ]
+        },
+        "R0": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.32,
+            0.14,
+            0.098
+          ]
+        },
+        "R1": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.32,
+            0.14,
+            0.098
+          ]
+        },
+        "R2": {
+          "triangles": 108,
+          "dimensions_m": [
+            0.32,
+            0.14,
+            0.098
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

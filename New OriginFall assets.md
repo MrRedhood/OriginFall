@@ -1405,50 +1405,12 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Machine | Function | Inputs | Era | Constraint |
 |---:|---|---|---|---|---|---|
-| 1 | ⬜ Review/create | Aetherite gravity-balanced crane | Lifts heavy construction pieces with reduced power draw | Aetherite, steel, electricity | Industrial / advanced | Requires maintenance and stable foundations |
-| 2 | ⬜ Review/create | Ferracite magnetic ore sorter | Separates iron-rich ores from waste | Ferracite, motors, electricity | Industrial | Tailings and calibration |
-| 3 | ⬜ Review/create | Lumicopper signal loom | Produces luminous conductor and beacon lines | Lumicopper, insulation, electricity | Electrical | Wire breaks and repair |
-| 4 | ⬜ Review/create | Cryosteel cold-forging press | Forms cold-resistant machine frames | Cryosteel, hydraulic fluid, electricity | Advanced industrial | Heat treatment and cooling |
-| 5 | ⬜ Review/create | Verdantite nutrient blender | Makes controlled-release soil amendments | Verdantite, compost, water | Agricultural industrial | Soil toxicity if overdosed |
-| 6 | ⬜ Review/create | Stormsilver surge shield assembler | Manufactures grid protection modules | Stormsilver, copper, ceramics | Electrical | Wear and storm faults |
-| 7 | ⬜ Review/create | Duskium thermal coating furnace | Applies heat-resistant coatings | Duskium, fuel, binders | Industrial | Exhaust filtering |
-| 8 | ⬜ Review/create | Tidelith corrosion-proof ship forge | Makes saltwater-safe fittings | Tidelith, power, water | Maritime industrial | Saltwater washing |
-| 9 | ⬜ Review/create | Gravemica vibration laminator | Builds low-vibration machine mounts | Gravemica, resin, power | Industrial | Delamination checks |
-| 10 | ⬜ Review/create | Solarium concentrator mill | Shapes solar heat-focusing components | Solarium crystal, abrasives, power | Solar industrial | Fragile optical alignment |
-| 11 | ⬜ Review/create | Mistquartz humidity sensor printer | Makes agricultural humidity probes | Mistquartz, electronics, power | Digital | Calibration and replacement |
-| 12 | ⬜ Review/create | Embernickel heat exchanger forge | Builds high-temperature piping | Embernickel, power, coolant | Industrial | Thermal fatigue |
-| 13 | ⬜ Review/create | Frostopal cooling panel press | Produces low-energy cold storage panels | Frostopal, casing, power | Advanced | Finite cooling capacity |
-| 14 | ⬜ Review/create | Rootgold electroplating station | Plates corrosion-resistant connectors | Rootgold, electrolyte, power | Electrical | Chemical waste treatment |
-| 15 | ⬜ Review/create | Echozinc resonance lathe | Produces acoustic survey transducers | Echozinc, power, tooling | Industrial | Noise and vibration |
-| 16 | ⬜ Review/create | Bastionium structural rolling mill | Makes reinforced beams and plates | Bastionium, heat, power | Advanced industrial | High energy cost |
-| 17 | ⬜ Review/create | Fluxstone geothermal heat loop | Transfers heat to industry and settlements | Fluxstone, pumps, water | Industrial | Scaling and leaks |
-| 18 | ⬜ Review/create | Starshard alloy vacuum furnace | Processes rare aerospace-grade alloy | Starshard titanium, power, inert gas | Advanced | High precision and rare inputs |
-| 19 | ⬜ Review/create | Glowphosphate lamp coater | Manufactures safe low-power signal lights | Glowphosphate, glass, power | Electrical | Lamp replacement |
 | 20 | ⬜ Review/create | Morrowite surgical alloy workshop | Manufactures durable medical tools | Morrowite, power, sterile workspace | Advanced medicine | Sterilization and inspection |
 
 ### Fictional tools and equipment — player and NPC work
 
 | # | Status | Tool | Work action | Materials | Gameplay skill |
 |---:|---|---|---|---|---|
-| 1 | ⬜ Review/create | Aetherite survey hammer | Tests impactite seams and structural resonance | Aetherite tip, wooden/metal handle | Surveying |
-| 2 | ⬜ Review/create | Ferracite compass | Detects magnetic ore seams | Ferracite, copper | Prospecting |
-| 3 | ⬜ Review/create | Lumicopper cave lantern | Low-power cave illumination | Lumicopper, battery | Exploration |
-| 4 | ⬜ Review/create | Cryosteel ice pick | Cold-resistant alpine mining | Cryosteel, grip | Mountain mining |
-| 5 | ⬜ Review/create | Verdantite soil test kit | Tests mineral amendment suitability | Verdantite reference sample, reagents | Agriculture |
-| 6 | ⬜ Review/create | Stormsilver insulated line tester | Checks electrical surge protection | Stormsilver contacts, battery | Grid maintenance |
-| 7 | ⬜ Review/create | Duskium furnace tongs | Handles high-temperature components | Duskium coated steel | Metallurgy |
-| 8 | ⬜ Review/create | Tidelith marine wrench | Resists corrosion in ship repairs | Tidelith alloy | Marine repair |
-| 9 | ⬜ Review/create | Gravemica damping mallet | Reduces vibration during fine assembly | Gravemica laminate, handle | Precision assembly |
-| 10 | ⬜ Review/create | Solarium lens alignment gauge | Aligns solar thermal arrays | Solarium crystal, frame | Solar energy |
-| 11 | ⬜ Review/create | Mistquartz moisture probe | Measures soil and air humidity | Mistquartz sensor, electronics | Farming |
-| 13 | ⬜ Review/create | Frostopal cold-chain thermometer | Monitors temperature-sensitive freight | Frostopal sensor, electronics | Food and medicine |
-| 14 | ⬜ Review/create | Rootgold plating brush | Applies conductive surface coating | Rootgold, conductive brush | Electronics |
-| 15 | ⬜ Review/create | Echozinc acoustic probe | Finds cracks and cave voids | Echozinc transducer, power | Mining safety |
-| 16 | ⬜ Review/create | Bastionium rivet driver | Assembles reinforced structures | Bastionium tip, power | Construction |
-| 17 | ⬜ Review/create | Fluxstone thermal inspection wand | Measures geothermal piping losses | Fluxstone ceramic, electronics | Energy maintenance |
-| 18 | ⬜ Review/create | Starshard precision cutter | Cuts aerospace alloy sheet | Starshard edge, power | Advanced manufacturing |
-| 19 | ⬜ Review/create | Glowphosphate rescue beacon | Marks safe routes in darkness | Glowphosphate, casing | Emergency response |
-| 20 | ⬜ Review/create | Morrowite sterile scalpel | Durable surgical cutting tool | Morrowite alloy | Healthcare |
 
 ### Fictional support structures — extraction and husbandry
 
@@ -2161,3 +2123,49 @@ Latest checked primary count: **2772**. These checked rows are no longer in the 
 | ✅ Reuse | Yak down fibre | PRS-000063 | Visually equivalent stock form at gameplay scale; preserve resource identity and processing metadata separately. Shared non-duplicated primary. |
 
 Latest checked primary count: **2793**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority fictional machinery and tools 005–006
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Aetherite gravity-balanced crane | PMC-000096 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Ferracite magnetic ore sorter | PMC-000097 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Lumicopper signal loom | PMC-000098 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Cryosteel cold-forging press | PMC-000099 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Verdantite nutrient blender | PMC-000100 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Stormsilver surge shield assembler | PMC-000101 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Duskium thermal coating furnace | PMC-000102 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Tidelith corrosion-proof ship forge | PMC-000103 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Gravemica vibration laminator | PMC-000104 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Solarium concentrator mill | PMC-000105 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Mistquartz humidity sensor printer | PMC-000106 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Embernickel heat exchanger forge | PMC-000107 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Frostopal cooling panel press | PMC-000108 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Rootgold electroplating station | PMC-000109 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Echozinc resonance lathe | PMC-000110 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Bastionium structural rolling mill | PMC-000111 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Fluxstone geothermal heat loop | PMC-000112 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Starshard alloy vacuum furnace | PMC-000113 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Glowphosphate lamp coater | PMC-000114 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Aetherite survey hammer | PMC-000116 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Ferracite compass | PMC-000117 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Lumicopper cave lantern | PMC-000118 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Cryosteel ice pick | PMC-000119 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Verdantite soil test kit | PMC-000120 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Stormsilver insulated line tester | PMC-000121 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Duskium furnace tongs | PMC-000122 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Tidelith marine wrench | PMC-000123 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Gravemica damping mallet | PMC-000124 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Solarium lens alignment gauge | PMC-000125 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Mistquartz moisture probe | PMC-000126 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Frostopal cold-chain thermometer | PMC-000127 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Rootgold plating brush | PMC-000128 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Echozinc acoustic probe | PMC-000129 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Bastionium rivet driver | PMC-000130 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Fluxstone thermal inspection wand | PMC-000131 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Starshard precision cutter | PMC-000132 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Glowphosphate rescue beacon | PMC-000133 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+| ✅ | Morrowite sterile scalpel | PMC-000134 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
+
+Latest checked primary count: **2831**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
