@@ -1,5 +1,6 @@
 class_name OriginFallRecipeBookPanel
 extends PanelContainer
+const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Browsable reference for the entire independent catalog including locked
 ## content. Read-only; never grants tech, stock, station or production rights.
@@ -19,6 +20,9 @@ var _all_resources:Array[Dictionary]=[]
 var _all_recipes:Array[Dictionary]=[]
 var _all_assets:Array[Dictionary]=[]
 var _asset_rows_loaded:=false
+var _resource_rows_loaded:=false
+var _recipe_rows_loaded:=false
+var _needs_filter:=true
 var _filtered:Array[Dictionary]=[]
 var _page:=0
 var timer:Timer
@@ -28,17 +32,35 @@ var visuals=preload("res://game/scripts/resource_visuals.gd").new()
 var icon:TextureRect
 
 func bind(data)->void:
+	# The guide is optional. Do not eagerly traverse all 2,368 resource
+	# records and 461 recipe definitions on every world-launch request.
 	catalog=data
-	_all_resources.clear();_all_recipes.clear()
-	if catalog!=null and catalog.valid:
+	_all_resources.clear();_all_recipes.clear();_all_assets.clear();_filtered.clear()
+	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false
+	_needs_filter=true;selected_id=""
+	if timer!=null:timer.stop()
+	if ready_ui and visible:_filter()
+
+func _ensure_rows(selected_mode:int)->void:
+	if selected_mode==0 and not _resource_rows_loaded and catalog!=null and catalog.valid:
+		_resource_rows_loaded=true
 		for id in catalog.resource_ids():
 			var v:Dictionary=catalog.resource(id)
 			_all_resources.append({"id":id,"name":v.name,"search":("%s %s %s %s"%[id,v.name,v.get("category",""),v.get("era","")]).to_lower()})
+		_all_resources.sort_custom(func(a,b):return a.name.to_lower()<b.name.to_lower() if a.name!=b.name else a.id<b.id)
+	elif selected_mode==1 and not _recipe_rows_loaded and catalog!=null and catalog.valid:
+		_recipe_rows_loaded=true
 		for r in catalog.list_recipes():
 			_all_recipes.append({"id":r.id,"name":r.name,"search":("%s %s %s %s"%[r.id,r.name,r.era,r.workstation]).to_lower()})
-	_all_resources.sort_custom(func(a,b):return a.name.to_lower()<b.name.to_lower() if a.name!=b.name else a.id<b.id)
-	_all_recipes.sort_custom(func(a,b):return a.name.to_lower()<b.name.to_lower() if a.name!=b.name else a.id<b.id)
-	if ready_ui:_filter()
+		_all_recipes.sort_custom(func(a,b):return a.name.to_lower()<b.name.to_lower() if a.name!=b.name else a.id<b.id)
+	elif selected_mode==2 and not _asset_rows_loaded and asset_catalog!=null:
+		_asset_rows_loaded=true
+		for row in asset_catalog.reference_rows():
+			_all_assets.append({"id":row[0],"name":row[1],"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
+
+func open_guide()->void:
+	if _needs_filter:_filter()
+	show()
 
 func _ready()->void:
 	ready_ui=true
@@ -48,7 +70,7 @@ func _ready()->void:
 	var title:=Label.new();title.text="World reference guide";title.add_theme_font_size_override("font_size",21);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(title)
 	var close:=Button.new();close.text="Close";close.custom_minimum_size=Vector2(60,42);header.add_child(close);close.pressed.connect(hide)
 	mode=OptionButton.new();mode.add_item("Resources");mode.add_item("Recipes");mode.add_item("Assets");mode.custom_minimum_size=Vector2(0,42);col.add_child(mode);mode.item_selected.connect(func(_i):_filter())
-	search=LineEdit.new();search.placeholder_text="Search names, eras or IDs";search.custom_minimum_size=Vector2(0,40);col.add_child(search)
+	search=LineEdit.new();search.placeholder_text="Search names, eras or IDs";search.max_length=160;search.custom_minimum_size=Vector2(0,40);col.add_child(search)
 	timer=Timer.new();timer.one_shot=true;timer.wait_time=.16;add_child(timer);timer.timeout.connect(_filter)
 	search.text_changed.connect(func(_value):timer.start())
 	list=ItemList.new();list.custom_minimum_size=Vector2(0,120);list.size_flags_vertical=Control.SIZE_EXPAND_FILL;list.item_selected.connect(_selected);col.add_child(list)
@@ -62,11 +84,8 @@ func _ready()->void:
 
 func _filter()->void:
 	if not ready_ui:return
-	var needle:=search.text.strip_edges().to_lower();_filtered.clear()
-	if mode.selected==2 and not _asset_rows_loaded and asset_catalog!=null:
-		_asset_rows_loaded=true
-		for row in asset_catalog.reference_rows():
-			_all_assets.append({"id":row[0],"name":row[1],"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
+	var needle:=search.text.left(160).strip_edges().to_lower();_filtered.clear()
+	_ensure_rows(mode.selected);_needs_filter=false
 	var rows:Array[Dictionary]=_all_assets if mode.selected==2 else (_all_resources if mode.selected==0 else _all_recipes)
 	for r in rows:
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
@@ -84,12 +103,8 @@ func _render_page()->void:
 func _recipe_details(r:Dictionary)->String:
 	if r.is_empty():return "No supported recipe"
 	var lines:Array[String]=[str(r.name),"Era: "+str(r.era),"Station: "+str(catalog.workstation(r.workstation).get("name",r.workstation)),"Technology: "+str(catalog.technology(r.tech).get("name",r.tech)),"Minimum %d game hours; %d person-hours; up to %d workers."%[int(r.min_hours),int(r.labor_hours),int(r.max_workers)],"Inputs (abstract game stock units):"]
-	if construction_catalog!=null:
-		var d:Dictionary=construction_catalog.definition(r.workstation)
-		if d.is_empty():lines.append("Station unavailable in the current terrestrial preview; future environmental/site support required.")
-		elif r.id=="felt" and r.workstation=="BLD-000100" and d.get("operation_blockers",[])==["Process water and cloth washing are not yet simulated"] and construction_catalog.has_method("local_water_view"):
-			lines.append("Manual local water service: 2 delivered raw rainwater stock units per accepted job, from a completed nearby catchment. Bronze Age workshop entitlement required; not unlocked by this reference.")
-		elif not d.get("operation_blockers",[]).is_empty():lines.append("Operation service blockers: "+", ".join(d.operation_blockers))
+	var status:=RecipeReferenceStatus.describe(r,construction_catalog)
+	if not status.is_empty():lines.append(status)
 	for id in r.inputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.inputs[id])])
 	lines.append("Outputs:")
 	for id in r.outputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.outputs[id])])
@@ -136,10 +151,24 @@ func find_reference(query:String,recipe_mode:bool=false)->int:
 	return _filtered.size()
 
 func select_reference(id:String)->bool:
-	for i in list.item_count:
-		if str(list.get_item_metadata(i))==id:
-			list.select(i);_selected(i);return true
+	# Locate an exact stable ID anywhere in the current filtered results.
+	# Selecting a later row must render only its 50-row page.
+	for index in range(_filtered.size()):
+		if str(_filtered[index].id)!=id:continue
+		var target_page:int=index/PAGE_SIZE
+		if target_page!=_page:_page=target_page;_render_page()
+		var visible_row:int=index%PAGE_SIZE
+		if visible_row>=list.item_count or str(list.get_item_metadata(visible_row))!=id:return false
+		list.select(visible_row);_selected(visible_row);return true
 	return false
+
+func open_asset_reference(id:String)->bool:
+	if not ready_ui or asset_catalog==null or id.is_empty():return false
+	# Resolve the canonical definition before changing the existing view.
+	if asset_catalog.definition(id).is_empty():return false
+	mode.select(2);search.text=id;timer.stop();_filter()
+	if not select_reference(id):return false
+	show();return true
 
 func find_asset_reference(query:String)->int:
 	if not ready_ui:return 0

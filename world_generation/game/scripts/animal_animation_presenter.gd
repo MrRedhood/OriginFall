@@ -1,6 +1,7 @@
 extends Node3D
 ## Render-side presenter only. Authoritative ecology supplies positions, bearing and
 ## desired actions; this script never changes population, health or behavior.
+const WaterVisual=preload("res://game/scripts/animal_water_visual.gd")
 const BINDINGS_PATH = "res://game/data/animal_animation_bindings.json"
 const MOTION_PATH = "res://game/data/animal_motion_library.json"
 const JUVENILE_BINDINGS_PATH = "res://game/data/juvenile_model_bindings.json"
@@ -323,9 +324,12 @@ func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
     wrapper.add_child(model)
     model.rotate_y(float(entry["yaw_offset_radians"]))
     add_child(wrapper)
+    # Cache actual imported bind bounds in wrapper-local coordinates.
+    # Neither dynamic skeleton queries nor per-frame mesh allocations.
+    var local_bounds: AABB = (wrapper.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
     if near:
         _near_count += 1
-    return {"wrapper":wrapper,"model":model,"mesh":mesh,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
+    return {"bind_bounds":local_bounds,"wrapper":wrapper,"model":model,"mesh":mesh,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
 
 func _play(state: Dictionary, requested: String, entry: Dictionary, action_sequence: Variant = null) -> bool:
     if not ACTIONS.has(requested) and not AGE_ACTIONS.has(requested):
@@ -445,16 +449,26 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
         _entities[id] = state
     var state: Dictionary = _entities[id]
     var wrapper = state["wrapper"] as Node3D
-    wrapper.position = local_position
+    var pose: Dictionary = WaterVisual.visual_pose(adult_id,float(snapshot.get("visual_water_depth_m",0.0)),state["bind_bounds"],visual_scale,desired_action,entry["actions"])
+    wrapper.position = local_position + Vector3.UP * float(pose.offset_y)
     wrapper.rotation.y = bearing
     wrapper.scale = Vector3.ONE * visual_scale
+    state["water_mode"] = pose.mode
+    state["water_offset_y"] = pose.offset_y
+    state["observed_action"] = desired_action
     state["requested_model_id"] = requested_model
     state["adult_species_id"] = adult_id
     state["life_stage"] = life_stage
     state["juvenile_visual_fallback"] = fallback and not dedicated
     state["dedicated_juvenile_model"] = dedicated
     state["visual_scale"] = visual_scale
-    return _play(state, desired_action, entry, snapshot.get("action_sequence",null))
+    # Keep the authoritative activity in the published UI row. A visual
+    # swimming or bottom-crawl loop must not restart on walk/run/flee
+    # switches which resolve to the same continuous actual water clip.
+    var displayed_action: String = pose.action
+    var seq: Variant = snapshot.get("action_sequence",null)
+    if displayed_action!=desired_action and displayed_action in ["swim","walk"]:seq=displayed_action
+    return _play(state, displayed_action, entry, seq)
 
 func remove_entity(id: Variant) -> void:
     var key = str(id)
@@ -483,7 +497,7 @@ func get_entity_visual_state(id: Variant) -> Dictionary:
     if not _entities.has(str(id)):
         return {}
     var state: Dictionary = _entities[str(id)]
-    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0)}
+    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0),"water_mode":state.get("water_mode","unchanged"),"water_offset_y":state.get("water_offset_y",0.0),"observed_action":state.get("observed_action",state["requested"])}
 
 func get_visual_counts() -> Dictionary:
     return {"active":_entities.size(),"near":_near_count,"far":_entities.size()-_near_count,"cached_packs":_cache.size()}

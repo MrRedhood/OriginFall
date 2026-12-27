@@ -70,6 +70,21 @@ func _run()->void:
 		scene.profile_panel.close_profile()
 		check(not scene.profile_panel.visible,"Close profile")
 	var guide=scene.recipe_book
+	var felt:Dictionary=scene.profile_catalog.production_catalog.recipe("felt")
+	var felt_text:String=" ".join(scene.profile_catalog.recipe_lines("felt_sheet"))
+	if scene.workshop!=null and scene.workshop.ready:
+		check(guide._recipe_details(felt).contains("Conditional local water service") and felt_text.contains("Conditional local water service"),"Profile/guide agree on actual finite conditional felt service")
+		check(felt_text.contains("entitlement required"),"Reference does not invent Bronze entitlement")
+		var blocked:=false;var offworld:=false
+		for recipe in scene.profile_catalog.production_catalog.list_recipes():
+			var d:Dictionary=scene.workshop.construction.definition(recipe.workstation)
+			if not offworld and d.is_empty():
+				check(guide._recipe_details(recipe).contains("Station unavailable") and " ".join(scene.profile_catalog.recipe_lines(str(recipe.outputs.keys()[0]))).contains("Station unavailable"),"Profile and guide agree on unsupported offworld station")
+				offworld=true
+			elif not blocked and recipe.id!="felt" and not d.is_empty() and not d.get("operation_blockers",[]).is_empty():
+				check(guide._recipe_details(recipe).contains("Operation service blockers") and " ".join(scene.profile_catalog.recipe_lines(str(recipe.outputs.keys()[0]))).contains("Operation service blockers"),"Profile and guide preserve genuine service blockers")
+				blocked=true
+		check(offworld and blocked,"Actual examples of unavailable/service-blocked recipe found")
 	var digest_before:String=JSON.stringify(scene.workshop.production.snapshot()).sha256_text() if scene.workshop!=null and scene.workshop.ready else ""
 	check(guide.find_asset_reference("BLD-000001")==1,"Exact asset ID search")
 	check(guide.select_reference("BLD-000001") and guide.detail.text.contains("Where to find") and guide.detail.text.contains("slope") and not guide.detail.text.contains("Instance:"),"Actual guide uses same reference profile")

@@ -26,26 +26,45 @@ func build(world,world_seed:int)->bool:
 		r.flora=flora
 		profiles[int(r.id)]=r;counts[int(r.id)]=0
 	provinces.resize(WIDTH*HEIGHT)
+	# Precompute the same row/column trigonometry and sparse lake adjacency.
+	# Float64 retains the identical generated province classification.
+	var atlas:PackedByteArray=world.atlas
+	var routes:PackedByteArray=world.features.route_cells
+	var lakes:Dictionary=world.features.lakes_by_cell
+	var lake_neighbor:=PackedByteArray();lake_neighbor.resize(WIDTH*HEIGHT)
+	for cell in lakes:
+		var cx:int=int(cell)%WIDTH;var cy:int=int(cell)/WIDTH
+		lake_neighbor[cy*WIDTH+posmod(cx-1,WIDTH)]=1
+		lake_neighbor[cy*WIDTH+posmod(cx+1,WIDTH)]=1
+		if cy>0:lake_neighbor[int(cell)-WIDTH]=1
+		if cy<HEIGHT-1:lake_neighbor[int(cell)+WIDTH]=1
+	var lon_cos:=PackedFloat64Array();lon_cos.resize(WIDTH)
+	var lon_sin:=PackedFloat64Array();lon_sin.resize(WIDTH)
+	for x in range(WIDTH):
+		var lon:=(x+0.5)*TAU/WIDTH-PI
+		lon_cos[x]=cos(lon);lon_sin[x]=sin(lon)
+	var totals:=PackedInt32Array();totals.resize(256)
 	var phase:=float(posmod(seed,1000003))*TAU/1000003.0
 	var spin:=float(posmod(posmod(seed,1000003)*7,1000003))*TAU/1000003.0
 	for y in range(HEIGHT):
 		var lat:=asin((y+0.5)*2.0/HEIGHT-1.0)
+		var lat_cos:=cos(lat);var py:=sin(lat)
+		var row_start:=y*WIDTH
+		var north_start:=maxi(0,y-1)*WIDTH;var south_start:=mini(HEIGHT-1,y+1)*WIDTH
 		for x in range(WIDTH):
-			var i:=y*WIDTH+x;var at:=i*8
-			var b:int=world.atlas[at+1];var ocean:int=world.atlas[at]
-			var h:int=world.atlas.decode_s16(at+2);var temp:int=world.atlas.decode_s8(at+4)
-			var wet:=float(world.atlas[at+5])/255.0
-			var flags:int=world.atlas[at+6]
-			var lon:=(x+0.5)*TAU/WIDTH-PI
+			var i:=row_start+x;var at:=i*8
+			var b:int=atlas[at+1];var ocean:int=atlas[at]
+			var h:int=atlas.decode_s16(at+2);var temp:int=atlas.decode_s8(at+4)
+			var wet:=float(atlas[at+5])/255.0
+			var flags:int=atlas[at+6]
 			# Coherent spherical fields, not a checkerboard of independent random cells.
-			var px:=cos(lat)*cos(lon);var pz:=cos(lat)*sin(lon);var py:=sin(lat)
+			var px:=lat_cos*lon_cos[x];var pz:=lat_cos*lon_sin[x]
 			var n:=0.5+0.22*sin(14*px+9*pz+phase)+0.17*sin(21*py-11*pz+spin)+0.10*sin(47*px+29*py-phase)
 			var rare:=0.5+0.24*sin(29*px+19*pz+spin)+0.21*sin(31*py-24*pz-phase)
 			var coast:=bool(flags&4)
-			if ocean>0:
-				for c in [Vector2i(posmod(x-1,WIDTH),y),Vector2i(posmod(x+1,WIDTH),y),Vector2i(x,maxi(0,y-1)),Vector2i(x,mini(HEIGHT-1,y+1))]:
-					if world.atlas[(c.y*WIDTH+c.x)*8]==0:coast=true;break
-			var river:bool=world.features.route_cells[i]>0
+			if ocean>0 and not coast:
+				coast=atlas[(row_start+posmod(x-1,WIDTH))*8]==0 or atlas[(row_start+posmod(x+1,WIDTH))*8]==0 or atlas[(north_start+x)*8]==0 or atlas[(south_start+x)*8]==0
+			var river:bool=routes[i]>0
 			var id:=1
 			if ocean>0:
 				if temp<-10:id=35
@@ -56,9 +75,9 @@ func build(world,world_seed:int)->bool:
 				elif h<-3300 and n<.26:id=33
 				elif n>.76:id=34
 				else:id=32
-			elif world.features.lakes_by_cell.has(i):
-				id=40 if world.features.lakes_by_cell[i].freshwater else 41
-			elif wet>.40 and n>.52 and not coast and _near_lake_region(world,x,y):
+			elif lakes.has(i):
+				id=40 if lakes[i].freshwater else 41
+			elif wet>.40 and n>.52 and not coast and lake_neighbor[i]>0:
 				id=36
 			elif coast:
 				if temp<-3:id=37
@@ -111,28 +130,31 @@ func build(world,world_seed:int)->bool:
 			else:
 				id=2 if wet>.38 else 3 if wet<.25 else 1
 			provinces[i]=id
-			counts[id]=int(counts.get(id,0))+1
+			totals[id]+=1
+	for id in range(totals.size()):
+		if totals[id]>0 or counts.has(id):counts[id]=totals[id]
 	return _build_landmasses(world)
-
-func _near_lake_region(world,x:int,y:int)->bool:
-	for d in [Vector2i(-1,0),Vector2i(1,0),Vector2i(0,-1),Vector2i(0,1)]:
-		if y+d.y<0 or y+d.y>=HEIGHT:continue
-		if world.features.lakes_by_cell.has((y+d.y)*WIDTH+posmod(x+d.x,WIDTH)):return true
-	return false
 
 func _build_landmasses(world)->bool:
 	landmasses.clear();landmass_cells=PackedInt32Array();landmass_cells.resize(WIDTH*HEIGHT)
 	var total:=0
+	var atlas:PackedByteArray=world.atlas
 	for i in range(WIDTH*HEIGHT):
-		if world.atlas[i*8]>0 or landmass_cells[i]>0:continue
+		if atlas[i*8]>0 or landmass_cells[i]>0:continue
 		var id:=landmasses.size()+1
 		var q:=PackedInt32Array([i]);landmass_cells[i]=id;var at:=0
 		while at<q.size():
 			var u:=q[at];at+=1
 			var x:=u%WIDTH;var y:int=u/WIDTH
-			for v in [y*WIDTH+posmod(x-1,WIDTH),y*WIDTH+posmod(x+1,WIDTH),u-WIDTH if y>0 else -1,u+WIDTH if y<HEIGHT-1 else -1]:
-				if v<0 or world.atlas[v*8]>0 or landmass_cells[v]>0:continue
-				landmass_cells[v]=id;q.append(v)
+			# Same left, right, up, down traversal; avoid per-cell temporary arrays.
+			var v:=y*WIDTH+posmod(x-1,WIDTH)
+			if atlas[v*8]==0 and landmass_cells[v]==0:landmass_cells[v]=id;q.append(v)
+			v=y*WIDTH+posmod(x+1,WIDTH)
+			if atlas[v*8]==0 and landmass_cells[v]==0:landmass_cells[v]=id;q.append(v)
+			v=u-WIDTH
+			if y>0 and atlas[v*8]==0 and landmass_cells[v]==0:landmass_cells[v]=id;q.append(v)
+			v=u+WIDTH
+			if y<HEIGHT-1 and atlas[v*8]==0 and landmass_cells[v]==0:landmass_cells[v]=id;q.append(v)
 		var kind:="continent" if q.size()*CELL_AREA_KM2>=100000000000 else "island"
 		var stem:String=["Aural","Nereth","Velor","Cael","Mirdan","Thalen","Orven","Fendra","Lunor","Iskar"][posmod(seed+id,10)]
 		landmasses.append({"id":id,"name":stem+(" Land " if kind=="continent" else " Isle ")+str(id),"kind":kind,"cells":q.size(),"area_km2":q.size()*CELL_AREA_KM2})

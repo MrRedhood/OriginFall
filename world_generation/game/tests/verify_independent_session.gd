@@ -41,6 +41,13 @@ func _run()->void:
 	check(scene.recipe_book.detail.text.contains("Temperate") and scene.recipe_book.detail.text.contains("Uses"),"Exact source/use shown")
 	check(scene.recipe_book.find_reference("flatbread",true)>0,"Search actual validated recipes")
 	scene.recipe_book.hide()
+	# Pause the normal real-time clock while asserting a specific day-0
+	# placement. A pending genuine ecology tick must still finish normally.
+	scene.living.game_speed=0.0
+	var boundary_deadline:=Time.get_ticks_msec()+15000
+	while Time.get_ticks_msec()<boundary_deadline and (not scene.living._at_boundary() or not scene.workshop.synchronized(scene._current_game_day())):
+		await create_timer(.03).timeout
+	check(scene.living._at_boundary() and scene.workshop.synchronized(scene._current_game_day()),"Actual site assessment begins at safe simulation boundary")
 	scene._toggle_workshop()
 	check(scene.construction_panel.visible,"Actual build/craft overlay")
 	var c=scene.workshop.construction
@@ -58,7 +65,7 @@ func _run()->void:
 	for ll in candidates:
 		var q:Dictionary=c.assess("BLD-000001",ll[0],ll[1],0,Session.TECHS,Session.ERA)
 		var survey_deadline:=Time.get_ticks_msec()+3000
-		while q.get("reason")=="site_clearance_unavailable" and str(q.get("vegetation",{}).get("reason","")).begins_with("Preparing") and Time.get_ticks_msec()<survey_deadline:
+		while q.get("reason")=="site_clearance_unavailable" and (str(q.get("vegetation",{}).get("reason","")).begins_with("Preparing") or q.get("vegetation",{}).get("reason")=="Wait for authoritative plant state and game calendar") and Time.get_ticks_msec()<survey_deadline:
 			await create_timer(.03).timeout
 			q=c.assess("BLD-000001",ll[0],ll[1],0,Session.TECHS,Session.ERA)
 		if q.get("ok",false) and q.get("result")!="prohibited":site={"lat":ll[0],"lon":ll[1]};break

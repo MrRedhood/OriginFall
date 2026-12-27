@@ -38,5 +38,5 @@ func _select(i:int)->void:
 	if i<0 or i>=rows.size():return
 	var r:Dictionary=rows[i];selected_id=r.id
 	var meta:Dictionary=catalog.resource(r.resource_id)
-	detail.text="%s\n\n%s\n\nUses: %s\n\nAccessible stock: %d / %d game units\nSource: %s\nDistance: %.0f m\n\n%s"%[r.resource_name,meta.get("source",""),meta.get("uses",""),int(r.stock),int(r.capacity),r.evidence,float(r.distance_m),"Raw water is not potable by default." if r.kind=="water" else ("Beneath all three reed products is one shared finite aboveground pool. Collecting one reduces the other choices." if r.kind=="reed_fiber" else "Regeneration only follows the actual simulated site rules.")]
+	detail.text="%s\n\n%s\n\nUses: %s\n\nAccessible stock: %d / %d game units\nSource: %s\nDistance: %.0f m\n\n%s"%[r.resource_name,meta.get("source",""),meta.get("uses",""),int(r.stock),int(r.capacity),r.evidence,float(r.distance_m),"Raw water is not potable by default." if r.kind=="water" else ("Beneath all three reed products is one shared finite aboveground pool. Collecting one reduces the other choices." if r.kind=="reed_fiber" else ("Mature bamboo only. One game stock unit may recover every 60 in-game days during healthy growth; no instant refill." if r.kind=="plant_cutting" else "Regeneration only follows the actual simulated site rules."))]
 	collect.disabled=false

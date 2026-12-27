@@ -1,0 +1,14 @@
+# Source-specific resource and landscape profile enrichment
+
+Fixed profile scope: 4,042 existing checked primary visuals + 32 age variants, no new primary IDs. This changes read-only descriptions and reference metadata only; no meshes, world generation, resource catalog, recipes, ecology or simulation behavior are changed.
+
+- PRS-000001–PRS-000117: 117 former generic profiles upgraded to specific appearance descriptions and use/intended-context/availability boundaries. Covers four real geology/outcrop visuals, 20 explicitly fictional minerals, 28 planting-stock displays, 24 fibre stock visuals, 15 resource-site exterior concepts, 19 poultry products or supplies and seven habitat modules. PRS-000118–PRS-000200 remain unchanged in every record field.
+- TRN-000001–TRN-000020: all 20 natural landscape profiles now have specific feature appearance and seed-based context; cave profiles explicitly exterior-only, not explorable interiors.
+- Twelve original authoring QA manifests match exact Git blob SHA at `9ca9cdbe8ccd710f461c313deb2c2a27eb42d093`. Description details are drawn from those manifest names/planning references, verified render/contact sheets, and canonical legacy terrain source references. Each row links its exact authoring QA manifest and status-document Git blob; source queue row number is preserved where present and exact original source ID/document where available.
+- Six exact current natural-scatter references remain explicitly bound via the existing authoritative natural asset binding (PRS-000003, PRS-000012, PRS-000103, PRS-000104, PRS-000117, TRN-000014). Presence of a model/visual binding is not evidence of current seeded instance existence, resource quantity, extraction rights, acquisition, construction or operational function.
+- Existing `ostrich_egg` resource link preserved exactly. No new resource IDs or recipe edges. A terrain's catalog reference is provenance only, never an assertion of owned inventory. Real-life methods, medical, protective, engineering, nutrition or safety capability are not asserted from art.
+- Names, categories, eras, IDs and search rows are unchanged. No `index.json` or `search_index.json` modification. Both profile shards retain current counts (PRS 200, TRN 20). Three-shard runtime cache remains bounded.
+
+## Verified tests
+
+See `geology_profile_enrichment_validation.json` for before/after shard hashes, updated IDs, source snapshot and preserved resource/binding references. See `geology_profile_enrichment_tests.log` for actual Godot 4.8 headless results. The dedicated test opens real profile panels for every updated ID and checks visible description/acquisition/status text, exact search identity, no new resource linkage, and bounded profile cache. Existing food, civilian, new civilian art, geographic-profile and complete scene-reference regressions also run. Physical Android device performance remains unverified.

@@ -4,6 +4,8 @@ extends Node3D
 ## Load existing allowlisted packs lazily; instantiate only a chosen mesh, never a whole scene.
 const MAX_VISIBLE:=48
 const MAX_CACHED_PACKS:=3
+const MAX_STATUS_BADGES:=8
+const STATUS_BADGE_DISTANCE_M:=125.0
 const PACK_DIR:="res://game/building_assets/"
 const LocalViewSource=preload("res://game/scripts/building_view_source.gd")
 const MANIFEST_PATH:="res://game/data/building_asset_manifest.json"
@@ -19,6 +21,8 @@ var _last:Dictionary={}
 var _last_state:Dictionary={}
 var _proxy_ghost:StandardMaterial3D
 var _proxy_damage:StandardMaterial3D
+var _proxy_construction:StandardMaterial3D
+var _status_badges:Dictionary={}
 var _failed:Dictionary={}
 var _load_queue:Array[String]=[]
 var _active_pack:=""
@@ -102,7 +106,12 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			if not _valid_number(scalar) or absf(float(scalar))>10000000.0:return {"ok":false}
 			pos.append(float(scalar))
 		seen[id]=true
-		rows.append({"id":id,"definition_id":r.definition_id,"status":r.status,"condition":int(r.condition),"distance_m":float(r.distance_m),"position":pos,"orientation_deg":int(orientation)})
+		var row:={"id":id,"definition_id":r.definition_id,"status":r.status,"condition":int(r.condition),"distance_m":float(r.distance_m),"position":pos,"orientation_deg":int(orientation)}
+		if r.has("labor_progress_bp"):
+			var progress:Variant=r.labor_progress_bp
+			if r.status not in ["planned","building"] or not _valid_number(progress) or float(progress)!=floorf(float(progress)) or progress<0 or progress>10000:return {"ok":false}
+			row["labor_progress_bp"]=int(progress)
+		rows.append(row)
 	rows.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else str(a.id)<str(b.id))
 	return {"ok":true,"rows":rows}
 
@@ -112,7 +121,7 @@ func clear_view()->void:
 	if not _active_pack.is_empty():_discard_active=true
 	for n in _visible_nodes.values():
 		if is_instance_valid(n):n.queue_free()
-	_visible_nodes.clear();_last.clear();_last_state.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
+	_visible_nodes.clear();_last.clear();_last_state.clear();_status_badges.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
 
 func _collect(n:Node,found:Dictionary,allowed:Dictionary)->void:
 	if n is MeshInstance3D and n.mesh!=null:
@@ -196,20 +205,67 @@ func _view_state(row:Dictionary,d:Dictionary)->String:
 	return "authored"
 
 func _apply_state(node:MeshInstance3D,state:String)->void:
-	if state in ["blueprint_proxy","construction_proxy"]:
+	if state=="blueprint_proxy":
 		if _proxy_ghost==null:
 			_proxy_ghost=StandardMaterial3D.new()
 			_proxy_ghost.albedo_color=Color(0.40,0.75,0.95,0.48)
 			_proxy_ghost.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 			_proxy_ghost.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 		node.material_override=_proxy_ghost
+	elif state=="construction_proxy":
+		# Existing PBL R2 geometry has vertex colors. The active site is a warm,
+		# translucent proxy, distinguishable from the unstarted blue proposal.
+		if _proxy_construction==null:
+			_proxy_construction=StandardMaterial3D.new()
+			_proxy_construction.vertex_color_use_as_albedo=true
+			_proxy_construction.albedo_color=Color(1.0,0.78,0.48,0.82)
+			_proxy_construction.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+			_proxy_construction.roughness=0.88
+		node.material_override=_proxy_construction
 	elif state=="damage_proxy":
 		if _proxy_damage==null:
 			_proxy_damage=StandardMaterial3D.new()
-			_proxy_damage.albedo_color=Color("#9c603f")
+			_proxy_damage.vertex_color_use_as_albedo=true
+			_proxy_damage.albedo_color=Color(0.65,0.56,0.48)
 			_proxy_damage.roughness=1.0
 		node.material_override=_proxy_damage
 	else:node.material_override=null
+
+func _badge_text(row:Dictionary)->String:
+	match row.status:
+		"planned":return "Planned"
+		"building":return "Building %d%%"%floori(float(row.labor_progress_bp)/100.0) if row.has("labor_progress_bp") else "Building"
+		"repairing":return "Repairing · %d%% condition"%floori(float(row.condition)/100.0)
+	if int(row.condition)<3000:return "Damaged · %d%% condition"%floori(float(row.condition)/100.0)
+	return ""
+
+func _update_status_badges(rows:Array)->void:
+	var kept:Dictionary={}
+	for row in rows:
+		if kept.size()>=MAX_STATUS_BADGES or row.distance_m>STATUS_BADGE_DISTANCE_M:break
+		var key:String=row.id
+		if not _visible_nodes.has(key):continue
+		var text:=_badge_text(row)
+		if text.is_empty():continue
+		var node:MeshInstance3D=_visible_nodes[key]
+		var badge:Label3D
+		if _status_badges.has(key) and is_instance_valid(_status_badges[key]):badge=_status_badges[key]
+		else:
+			badge=Label3D.new();badge.name="WorkStatus";badge.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+			badge.fixed_size=true;badge.font_size=28;badge.pixel_size=0.0017;badge.outline_size=7
+			badge.outline_modulate=Color(0.055,0.075,0.085,0.95)
+			badge.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.add_child(badge);_status_badges[key]=badge
+		if badge.text!=text:badge.text=text
+		var tint:=Color("#8ed9fa") if row.status=="planned" else Color("#ffd082") if row.status=="building" or row.status=="repairing" else Color("#ff9987")
+		if badge.modulate!=tint:badge.modulate=tint
+		var b:=node.get_aabb()
+		badge.position=Vector3(b.get_center().x,b.end.y+0.8,b.get_center().z)
+		kept[key]=true
+	for key in _status_badges.keys():
+		if not kept.has(key):
+			if is_instance_valid(_status_badges[key]):_status_badges[key].hide();_status_badges[key].queue_free()
+			_status_badges.erase(key)
 
 func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	if _source==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m):return {"ok":false}
@@ -252,6 +308,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	for key in _visible_nodes.keys():
 		if not wanted.has(key):
 			_visible_nodes[key].queue_free();_visible_nodes.erase(key);_last.erase(key);_last_state.erase(key)
+	_update_status_badges(result.rows)
 	return {"ok":true,"visible":_visible_nodes.size(),"unresolved":unresolved,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
 
 func view_snapshot()->Dictionary:
@@ -259,7 +316,10 @@ func view_snapshot()->Dictionary:
 	for key in _visible_nodes:
 		var n:MeshInstance3D=_visible_nodes[key]
 		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[n.position.x,n.position.y,n.position.z],"surface_count":n.mesh.get_surface_count(),"orientation_deg":posmod(roundi(-rad_to_deg(n.rotation.y)),360)}
-	return {"meshes":meshes,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
+	var badges:Dictionary={}
+	for key in _status_badges:
+		if is_instance_valid(_status_badges[key]):badges[key]=_status_badges[key].text
+	return {"meshes":meshes,"status_badges":badges,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
 
 ## Scene picking reads only rendered geometry and stable projection identities.
 ## Bounds/Transform3D are value types; no Mesh, Node, or authority reference escapes.

@@ -1,0 +1,51 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: 'res://natural_assets/Botanical_Herbs_Flora_006.glb': In external resource #0, invalid UID: 'uid://5nxs0xaglsci' - using text path instead: 'res://natural_assets/Botanical_Herbs_Flora_006_flora_bark_fruit.jpg'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Botanical_Herbs_Flora_006.glb': In external resource #1, invalid UID: 'uid://bifmmcpm3l2oa' - using text path instead: 'res://natural_assets/Botanical_Herbs_Flora_006_flora_far_atlas.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Botanical_Herbs_Flora_006.glb': In external resource #2, invalid UID: 'uid://dn72emgvoer45' - using text path instead: 'res://natural_assets/Botanical_Herbs_Flora_006_flora_sprays.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Fiber_Woodland_Flora_015.glb': In external resource #0, invalid UID: 'uid://diy7fs1578i3j' - using text path instead: 'res://natural_assets/Fiber_Woodland_Flora_015_flora_bark_fruit.jpg'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Fiber_Woodland_Flora_015.glb': In external resource #1, invalid UID: 'uid://d1ddj02ehly4c' - using text path instead: 'res://natural_assets/Fiber_Woodland_Flora_015_flora_far_atlas.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Fiber_Woodland_Flora_015.glb': In external resource #2, invalid UID: 'uid://dpo00f80vays0' - using text path instead: 'res://natural_assets/Fiber_Woodland_Flora_015_flora_sprays.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Wild_Fruits_Flora_003.glb': In external resource #0, invalid UID: 'uid://pgxu1mo4outg' - using text path instead: 'res://natural_assets/Wild_Fruits_Flora_003_flora_bark_fruit.jpg'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Wild_Fruits_Flora_003.glb': In external resource #1, invalid UID: 'uid://byvh4ddp78h44' - using text path instead: 'res://natural_assets/Wild_Fruits_Flora_003_flora_sprays.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Wild_Fruits_Flora_003.glb': In external resource #2, invalid UID: 'uid://5ycp0e8yoigu' - using text path instead: 'res://natural_assets/Wild_Fruits_Flora_003_flora_far_atlas.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Wild_Fruits_Flora_001.glb': In external resource #0, invalid UID: 'uid://dsd0momyw3wds' - using text path instead: 'res://natural_assets/Wild_Fruits_Flora_001_flora_bark_fruit.jpg'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Wild_Fruits_Flora_001.glb': In external resource #1, invalid UID: 'uid://c43avxdyl3n4v' - using text path instead: 'res://natural_assets/Wild_Fruits_Flora_001_flora_sprays.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://natural_assets/Wild_Fruits_Flora_001.glb': In external resource #2, invalid UID: 'uid://dgmq7dhe4jtdb' - using text path instead: 'res://natural_assets/Wild_Fruits_Flora_001_flora_far_atlas.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Reindeer_mobile.glb': In external resource #0, invalid UID: 'uid://d1c3126v2q3f1' - using text path instead: 'res://animal_assets/Reindeer_mobile_reindeer_R0_diffuse.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Reindeer_mobile.glb': In external resource #1, invalid UID: 'uid://b8t73ka7saoqn' - using text path instead: 'res://animal_assets/Reindeer_mobile_reindeer_R0_normal.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Reindeer_mobile.glb': In external resource #2, invalid UID: 'uid://r15ojigw8h33' - using text path instead: 'res://animal_assets/Reindeer_mobile_reindeer_R1_diffuse.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Reindeer_mobile.glb': In external resource #3, invalid UID: 'uid://clbaxw1jsmvpn' - using text path instead: 'res://animal_assets/Reindeer_mobile_reindeer_R1_normal.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Wildlife_Avian_001.glb': In external resource #0, invalid UID: 'uid://c40yu1l3g1dy' - using text path instead: 'res://animal_assets/Wildlife_Avian_001_Wild adult feather skin — Android atlas_albedo.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Wildlife_Avian_001.glb': In external resource #1, invalid UID: 'uid://du4fxx6e7vytd' - using text path instead: 'res://animal_assets/Wildlife_Avian_001_Wild adult feather skin — Android atlas_normal.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Deer_mobile.glb': In external resource #0, invalid UID: 'uid://bf0u35is4wjjq' - using text path instead: 'res://animal_assets/Deer_mobile_deer_R0_diffuse.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Deer_mobile.glb': In external resource #1, invalid UID: 'uid://dxqhybhbony6d' - using text path instead: 'res://animal_assets/Deer_mobile_deer_R0_normal.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Deer_mobile.glb': In external resource #2, invalid UID: 'uid://ijjwo3xr6ys7' - using text path instead: 'res://animal_assets/Deer_mobile_deer_R1_diffuse.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Deer_mobile.glb': In external resource #3, invalid UID: 'uid://gcwctidwglb6' - using text path instead: 'res://animal_assets/Deer_mobile_deer_R1_normal.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Wildlife_Terrestrial_037_001.glb': In external resource #0, invalid UID: 'uid://decf1pxoqylgi' - using text path instead: 'res://animal_assets/Wildlife_Terrestrial_037_001_Terrestrial adult natural skin — mobile atlas_albedo.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WARNING: 'res://animal_assets/Wildlife_Terrestrial_037_001.glb': In external resource #1, invalid UID: 'uid://b7fymimmwfxqr' - using text path instead: 'res://animal_assets/Wildlife_Terrestrial_037_001_Terrestrial adult natural skin — mobile atlas_normal.png'.
+     at: open (core/io/resource_format_binary.cpp:1014)
+WORLD HUD LAYOUT checks=609 failures=0 sizes=[{"clock":[12.0,548.0,455.0,42.0],"construction":[558.0,202.0,390.0,386.0],"hud_bottom":194.0,"size":[960,600]},{"clock":[12.0,668.0,455.0,42.0],"construction":[878.0,202.0,390.0,506.0],"hud_bottom":194.0,"size":[1280,720]},{"clock":[12.0,448.0,455.0,42.0],"construction":[398.0,202.0,390.0,286.0],"hud_bottom":194.0,"size":[800,500]},{"clock":[12.0,428.0,455.0,42.0],"construction":[318.0,202.0,390.0,266.0],"hud_bottom":194.0,"size":[720,480]}]

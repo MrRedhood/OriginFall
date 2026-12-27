@@ -1,5 +1,6 @@
 extends SceneTree
 const View=preload("res://game/scripts/living_view_source.gd")
+const WaterVisual=preload("res://game/scripts/animal_water_visual.gd")
 const World=preload("res://planet_world.gd")
 const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const Plant=preload("res://plant_ecology.gd")
@@ -17,8 +18,13 @@ func _expected_position(world,ecology,a:Dictionary)->Vector3:
 	var profile:Dictionary=ecology.profiles.get(a.taxon_model_id,{})
 	if a.action=="swim" or profile.get("domain","") in ["marine","freshwater"]:
 		if state.water!="none":altitude=float(state.water_height)-minf(1.2,maxf(.15,float(state.get("water_depth_m",2.0))*.25))
+	if _expected_water_depth(state,profile,a)>0.0:altitude=float(state.water_height)
 	if a.action=="fly":altitude=maxf(altitude,float(state.water_height))+10.0
 	return Vector3(xy[0],altitude-world.anchor_height,xy[1])
+func _expected_water_depth(state:Dictionary,profile:Dictionary,a:Dictionary)->float:
+	var depth:float=float(state.get("water_depth_m",0.0))
+	if profile.get("domain","") in ["amphibious","marine","freshwater"] and state.water!="none" and a.action!="fly" and WaterVisual.has_policy(str(a.taxon_model_id)) and is_finite(depth) and depth>.001 and is_finite(float(state.water_height)):return depth
+	return 0.0
 func _test()->void:
 	var scene=load("res://planet_preview.tscn").instantiate()
 	root.add_child(scene)
@@ -47,9 +53,13 @@ func _test()->void:
 	var fields=["id","bearing","action","life_stage","age_days","health","represented_count","species_id","taxon_model_id","juvenile_visual_available","juvenile_render_mode","juvenile_visual_fallback","visual_scale","growth_progress","juvenile_growth_ratio","action_sequence"]
 	for i in snapshot.rows.size():
 		var a:Dictionary=snapshot.rows[i];var b:Dictionary=legacy[i]
-		expect(a.size()==fields.size()+1,"only exact approved render/inspection fields")
+		var sample:Dictionary=world.sample(b.lat,b.lon,180+ecology.tick/Ecology.DAY_TICKS)
+		var profile:Dictionary=ecology.profiles.get(b.taxon_model_id,{})
+		var depth:float=_expected_water_depth(sample,profile,b)
+		expect(a.size()==fields.size()+1+int(depth>0.0),"only exact approved render/inspection fields")
+		expect(a.has("visual_water_depth_m")==bool(depth>0.0) and (depth==0.0 or a.visual_water_depth_m==depth),"Only selected actual local visual water depth")
 		for field in fields:expect(a[field]==b[field],"legacy exact scalar parity "+field)
-		expect(a.render_position==_expected_position(world,ecology,b),"legacy exact local render position")
+		expect(a.render_position==_expected_position(world,ecology,b),"exact local render position with selected surface baseline")
 		expect(not a.has("lifecycle") and not a.has("owner") and not a.has("care") and not a.has("lat") and not a.has("lon"),"private state and geodetic coordinates absent")
 		var seen:Dictionary=live.inspect_observed("animal",a.id)
 		expect(seen==View.animal_observed(a),"published observed metadata matches actual UI boundary")

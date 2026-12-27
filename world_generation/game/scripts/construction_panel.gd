@@ -5,6 +5,8 @@ const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
 var _authority
 var _production
+var _production_view
+const ProductionViewSource=preload("res://game/scripts/production_view_source.gd")
 var _context:Callable
 var _dispatch:Callable
 var _ready_ui:=false
@@ -34,6 +36,7 @@ var _clearance_detail:RichTextLabel
 var _clearance_button:Button
 var _clearance_rows:Array=[]
 var _selected_clearance:=""
+var _site_boundary_wait:=false
 
 var _set_crew:Button
 var _cancel:Button
@@ -49,9 +52,13 @@ var _current_instance:=""
 var _current_recipe:=""
 var _current_job:=""
 
-func bind(authority,production,context_provider:Callable,command_dispatch:Callable=Callable())->bool:
+func bind(authority,production,context_provider:Callable,command_dispatch:Callable=Callable(),production_view=null)->bool:
 	if authority==null or production==null or not context_provider.is_valid():return false
-	_authority=authority;_production=production;_context=context_provider
+	if production_view==null:
+		production_view=ProductionViewSource.new()
+		if not production_view.configure(production):return false
+	if not production_view.has_method("stock_snapshot") or not production_view.has_method("jobs_snapshot") or not production_view.has_method("job_snapshot"):return false
+	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
 	if not _ready_ui:_build_ui()
 	refresh()
@@ -172,21 +179,24 @@ func refresh()->void:
 	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
 
 func _refresh_stock()->void:
-	if _production==null:return
-	var stock:Dictionary=_production.inventory_snapshot()
-	var keys:Array=stock.keys();keys.sort()
-	var query:=_stock_search.text.strip_edges().to_lower()
-	var shown:Dictionary={}
-	var matches:=0
-	for k in keys:
-		var meta:Dictionary=_production.resource(str(k))
-		if not query.is_empty() and query not in str(k).to_lower() and query not in str(meta.get("name",k)).to_lower():continue
-		matches+=1
-		if shown.size()<30:shown[k]=stock[k]
-	var extra:="\n+"+str(matches-30)+" additional matching types" if matches>30 else ""
-	_stock_label.text=_resources(shown)+extra
+	if _production_view==null:return
+	var stock:Variant=_production_view.stock_snapshot(_stock_search.text,ProductionViewSource.MAX_STOCK)
+	if not ProductionViewSource.valid_stock(stock):
+		_stock_label.text="Stock view unavailable";return
+	var shown:PackedStringArray=[]
+	for row in stock.rows:
+		shown.append(str(row.name)+" "+str(int(row.units)))
+	var extra:="\n+"+str(int(stock.matches)-shown.size())+" additional matching types" if int(stock.matches)>shown.size() else ""
+	_stock_label.text=(", ".join(shown) if not shown.is_empty() else "none")+extra
+
+func waiting_for_site_boundary()->bool:
+	return visible and _site_boundary_wait
+
+func refresh_pending_site()->void:
+	if waiting_for_site_boundary():_refresh_site()
 
 func _refresh_site()->void:
+	_site_boundary_wait=false
 	_clearance_rows=[]
 	_clearance_picker.hide()
 	_clearance_detail.hide()
@@ -209,6 +219,7 @@ func _refresh_site()->void:
 	if not blockers.is_empty():_site_label.text+="\nBlocked: "+"; ".join(blockers)
 	if not cautions.is_empty():_site_label.text+="\nCaution: "+"; ".join(cautions)
 	var vegetation:Dictionary=a.get("vegetation",{})
+	_site_boundary_wait=a.get("reason")=="site_clearance_unavailable" and vegetation.get("reason")=="Wait for authoritative plant state and game calendar"
 	if vegetation.get("status")=="clearance_required":
 		_clearance_rows=vegetation.get("obstructions",[])
 		if not _clearance_rows.is_empty():
@@ -276,14 +287,8 @@ func _refresh_recipe()->void:
 
 func _refresh_jobs()->void:
 	_jobs=[]
-	if _production.has_method("jobs_snapshot"):
-		var jobs:Dictionary=_production.jobs_snapshot()
-		var keys:Array=jobs.keys();keys.sort();keys.reverse()
-		for key in keys:
-			if str(key).begins_with("BUILDJOB-") and _jobs.size()<24:_jobs.append(jobs[key])
-	else:
-		for key in _production.active_jobs():
-			if str(key).begins_with("BUILDJOB-"):_jobs.append(_production.job(key))
+	var jobs:Variant=_production_view.jobs_snapshot(ProductionViewSource.MAX_JOBS)
+	if ProductionViewSource.valid_jobs(jobs):_jobs=jobs.rows
 	var i:=_fill(_job_picker,_jobs,_current_job,func(j):return str(j.id)+" • "+str(j.status)+" "+str(j.elapsed_hours)+" h","No production history")
 	_current_job=str(_jobs[i].id) if i>=0 else ""
 	_refresh_job_detail()
@@ -291,8 +296,10 @@ func _refresh_jobs()->void:
 func _refresh_job_detail()->void:
 	_cancel_recipe.disabled=true
 	if _current_job.is_empty():_job_detail.text="No selected production job.";return
-	var job:Dictionary=_production.job(_current_job)
-	if job.is_empty():return
+	var view:Variant=_production_view.job_snapshot(_current_job)
+	if not ProductionViewSource.valid_job(view,_current_job):
+		_job_detail.text="No selected production job.";return
+	var job:Dictionary=view.row
 	var recipe_row:Dictionary=_production.recipe(str(job.recipe_id))
 	_job_detail.text="%s • %s\nElapsed %s/%s h • Labor %s/%s h • Crew %s\nOutput: %s"%[str(recipe_row.get("name",job.recipe_id)),job.status,job.elapsed_hours,recipe_row.get("min_hours",0),job.labor_done,recipe_row.get("labor_hours",0),job.workers,_resources(recipe_row.get("outputs",{}))]
 	_cancel_recipe.disabled=job.status not in ["running","blocked_output"] or _authority.pending_work()

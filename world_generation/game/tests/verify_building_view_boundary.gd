@@ -50,7 +50,7 @@ func _test()->void:
 	var cat:Dictionary=s.visual_catalog();var snap:Dictionary=s.render_snapshot(lat,lon,420,48)
 	expect(cat.ok and cat.version==1 and cat.world_seed==str(w.world_seed) and cat.definitions.size()==95,"read-only versioned catalog")
 	expect(snap.ok and snap.rows.size()==1 and snap.rows[0].id==id and snap.rows[0].definition_id=="BLD-000001","actual stable projected ID")
-	expect(key_set(snap.rows[0])==["condition","definition_id","distance_m","id","orientation_deg","position","status"],"only approved snapshot primitives")
+	expect(key_set(snap.rows[0])==["condition","definition_id","distance_m","id","labor_progress_bp","orientation_deg","position","status"],"only approved snapshot primitives")
 	var rows:Array=c.building_view_rows()
 	expect(key_set(rows[0])==["condition","definition_id","height_m","id","lat","lon","orientation_deg","status"],"owner projection excludes receipt/history/materials")
 	rows[0].condition=-999;rows[0].id="forged"
@@ -85,6 +85,14 @@ func _test()->void:
 	await wait_mesh(view,id,lat,lon)
 	expect(view.view_snapshot().meshes==actual.meshes,"same exact meshes and transforms across providers")
 	var valid:=fake.snapshot.duplicate(true)
+	expect(valid.rows[0].labor_progress_bp==0,"real planned work has zero derived progress")
+	fake.snapshot.rows[0].erase("labor_progress_bp")
+	expect(view.refresh(lat,lon).ok,"older provider may omit optional progress")
+	fake.snapshot=valid.duplicate(true);fake.snapshot.rows[0].labor_progress_bp=10001
+	expect(not view.refresh(lat,lon).ok,"invalid optional progress rejected before display")
+	fake.snapshot=valid.duplicate(true);fake.snapshot.rows[0].labor_progress_bp=0.5
+	expect(not view.refresh(lat,lon).ok,"fractional optional progress rejected")
+	fake.snapshot=valid.duplicate(true)
 	fake.snapshot.version=2
 	expect(not view.refresh(lat,lon).ok and view.view_snapshot().meshes.is_empty(),"foreign schema fails closed")
 	fake.snapshot=valid.duplicate(true);fake.snapshot.world_seed="999"

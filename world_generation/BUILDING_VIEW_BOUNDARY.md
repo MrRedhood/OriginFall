@@ -23,11 +23,11 @@ fails when either expires.
   definitions at this checkpoint). IDs and roles remain stable.
 - Snapshot: `{"ok":true,"version":1,"world_seed":"…","rows":[…]}` with only
   stable `id`, `definition_id`, `status`, integer `condition` (0–10000),
-  `distance_m`, integer cardinal `orientation_deg` (0, 90, 180, 270), and an XYZ array of render-local metre coordinates. Older conforming version-1 providers may omit orientation (authored default 0°); invalid explicit values fail closed. Rotation is clockwise from authored default, not a change in geographic position or editable authoritative state. It is a
+  `distance_m`, optional integer labor_progress_bp (0–10000) for planned/building rows, integer cardinal `orientation_deg` (0, 90, 180, 270), and an XYZ array of render-local metre coordinates. Older conforming version-1 providers may omit orientation (authored default 0°); invalid explicit values fail closed. Rotation is clockwise from authored default, not a change in geographic position or editable authoritative state. It is a
   bounded nearest-48 view, maximum query radius 2,000 m, deterministic
   distance/ID ordering. Local coordinates are relative to the current
   render anchor, not authoritative movement. Cancelled sites are omitted.
-  The local owner returns at most 1,024 scalar rows and no nested state;
+  Construction labor progress is derived from the existing local owner for selected nearby rows only. Older providers may omit it; malformed values fail closed. It does not represent repair progress or authorize occupancy. The local owner returns at most 1,024 scalar rows and no nested state;
   this is bounded local preview work, not a planetary spatial index.
 - The presenter rejects invalid/mismatched snapshots before rendering or
   retaining a foreign record (duplicate IDs, unknown visuals, unsafe names,
@@ -77,3 +77,6 @@ Actual Godot 4.8.0 headless reference atlas and existing imported GLBs:
 The final suite was rerun on the exact current utility-rebased construction
 source with only the additive projection method. Device-native Android
 performance and native OriginAI integration remain unverified.
+
+## Nearby work-state presentation
+At most eight nearest visible non-finished, repairing or severely damaged sites within 125 m of the current view target display fixed-size depth-occluded billboard labels above their actual mesh bounds. Active building labels show the optional factual labor percentage (floored to avoid claiming completion early); older providers display only “Building”. Repair and damage labels show actual condition percentage, not a fabricated repair-completion estimate. Completed healthy sites and distant sites keep no label. Labels are reused, updated only with snapshot changes, have no shadows or picking semantics, and unload with the mesh. Existing actual authored BLD frame/damage roles remain unchanged; PBL visual-only construction proxies retain vertex colors with warm translucent material while unstarted plans keep the original blue ghost, and damage proxies darken rather than replacing all source colors. No new stage geometry or authoritative behavior is inferred.

@@ -1,0 +1,12 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "actual_glb": "Priority_Industrial_002.glb",
+  "stable_id": "PBL-000014",
+  "R1_unique_vertex_colors": 8,
+  "R2_unique_vertex_colors": 5,
+  "plan_build_changed_pixels": 59460,
+  "complete_damage_changed_pixels": 59460,
+  "approximate_neutral_lighting_not_godot_screenshot": true,
+  "physical_device": false
+}

@@ -50,6 +50,19 @@ func _run()->void:
 	ck(panel.visible and panel.select_building_definition("BLD-000001"),"real construction UI selected shelter at exact location")
 	panel._orientation_picker.select(1);panel._orientation_picker.item_selected.emit(1)
 	ck(panel._orientation_deg==90,"real preview cardinal option selected")
+	# Enter a genuine partially processed animal tick while the UI is open.
+	# Keep automatic speed at zero, but allow the existing scheduler to finish
+	# this exact tick. No forced mutation of the pending queue or site cache.
+	var next_tick:int=scene.living.ecology.tick+1
+	scene.living.ecology.advance_to(next_tick,1)
+	ck(not scene.living._at_boundary(),"Actual bounded ecology update remains pending")
+	panel.refresh()
+	ck(panel.waiting_for_site_boundary() and panel._place.disabled,"Actual UI waits for authoritative site boundary")
+	scene.living.tick_target=next_tick
+	var retry_deadline:=Time.get_ticks_msec()+15000
+	while Time.get_ticks_msec()<retry_deadline and (panel.waiting_for_site_boundary() or not panel._clearance_picker.visible):
+		await create_timer(.05).timeout
+	ck(not panel.waiting_for_site_boundary() and panel._clearance_picker.visible and panel._place.disabled,"Actual UI retries automatically when live boundary is safe; no click or camera change")
 	var deadline:=Time.get_ticks_msec()+15000
 	var assessed:Dictionary={}
 	while Time.get_ticks_msec()<deadline:

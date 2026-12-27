@@ -1,0 +1,205 @@
+[
+  {
+    "id": "FAU-000018",
+    "name": "Hippopotamus_mobile.glb",
+    "actual_sha256": "9c6e6601e6037a79b5ae66e248662b739641cad6c7c35554481d7419437555d4",
+    "binding_sha256": "9c6e6601e6037a79b5ae66e248662b739641cad6c7c35554481d7419437555d4",
+    "matches": true
+  },
+  {
+    "id": "FAU-000033",
+    "name": "Beaver_mobile.glb",
+    "actual_sha256": "77f86ffdb748ba38db872ce15bcd4d9827c296f530aea6b2fb160b4540c762da",
+    "binding_sha256": "77f86ffdb748ba38db872ce15bcd4d9827c296f530aea6b2fb160b4540c762da",
+    "matches": true
+  },
+  {
+    "id": "FAU-000034",
+    "name": "Otter_mobile.glb",
+    "actual_sha256": "272950d0f3c0648effedadedc17b841416c931bd031ba60717c1359087e9a0e4",
+    "binding_sha256": "272950d0f3c0648effedadedc17b841416c931bd031ba60717c1359087e9a0e4",
+    "matches": true
+  },
+  {
+    "id": "FAU-000035",
+    "name": "Crocodile_mobile.glb",
+    "actual_sha256": "2ccdc4e2c12f191696276c91a0da038b4c64dafac5c24a6a037434e957bea3ff",
+    "binding_sha256": "2ccdc4e2c12f191696276c91a0da038b4c64dafac5c24a6a037434e957bea3ff",
+    "matches": true
+  },
+  {
+    "id": "FAU-000036",
+    "name": "Alligator_mobile.glb",
+    "actual_sha256": "d641a51f7fa49552e15dc3cfef311db23dda96675c2f0cc268c73eeef79a26cb",
+    "binding_sha256": "d641a51f7fa49552e15dc3cfef311db23dda96675c2f0cc268c73eeef79a26cb",
+    "matches": true
+  },
+  {
+    "id": "FAU-000042",
+    "name": "Wildlife_Terrestrial_037_001.glb",
+    "actual_sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+    "binding_sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+    "matches": true
+  },
+  {
+    "id": "FAU-000043",
+    "name": "Wildlife_Terrestrial_037_001.glb",
+    "actual_sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+    "binding_sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+    "matches": true
+  },
+  {
+    "id": "FAU-000067",
+    "name": "Wildlife_Avian_001.glb",
+    "actual_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "binding_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "matches": true
+  },
+  {
+    "id": "FAU-000071",
+    "name": "Wildlife_Avian_001.glb",
+    "actual_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "binding_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "matches": true
+  },
+  {
+    "id": "FAU-000072",
+    "name": "Wildlife_Avian_001.glb",
+    "actual_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "binding_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "matches": true
+  },
+  {
+    "id": "FAU-000081",
+    "name": "Wildlife_Aquatic_037_001.glb",
+    "actual_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "binding_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "matches": true
+  },
+  {
+    "id": "FAU-000082",
+    "name": "Wildlife_Aquatic_037_001.glb",
+    "actual_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "binding_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "matches": true
+  },
+  {
+    "id": "FAU-000083",
+    "name": "Wildlife_Aquatic_037_001.glb",
+    "actual_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "binding_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "matches": true
+  },
+  {
+    "id": "FAU-000084",
+    "name": "Wildlife_Aquatic_037_001.glb",
+    "actual_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "binding_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "matches": true
+  },
+  {
+    "id": "FAU-000085",
+    "name": "Wildlife_Aquatic_037_001.glb",
+    "actual_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "binding_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "matches": true
+  },
+  {
+    "id": "FAU-000109",
+    "name": "Wildlife_Aquatic_003.glb",
+    "actual_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "binding_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "matches": true
+  },
+  {
+    "id": "FAU-000111",
+    "name": "Wildlife_Aquatic_003.glb",
+    "actual_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "binding_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "matches": true
+  },
+  {
+    "id": "FAU-000112",
+    "name": "Wildlife_Aquatic_002.glb",
+    "actual_sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
+    "binding_sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
+    "matches": true
+  },
+  {
+    "id": "FAU-000113",
+    "name": "Wildlife_Aquatic_002.glb",
+    "actual_sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
+    "binding_sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
+    "matches": true
+  },
+  {
+    "id": "FAU-000124",
+    "name": "Wildlife_Aquatic_003.glb",
+    "actual_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "binding_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "matches": true
+  },
+  {
+    "id": "FAU-000125",
+    "name": "Wildlife_Aquatic_003.glb",
+    "actual_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "binding_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "matches": true
+  },
+  {
+    "id": "PAN-000007",
+    "name": "PAN-000007_Refined_mobile.glb",
+    "actual_sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5",
+    "binding_sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5",
+    "matches": true
+  },
+  {
+    "id": "PAN-000008",
+    "name": "PAN-000008_Refined_mobile.glb",
+    "actual_sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4",
+    "binding_sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4",
+    "matches": true
+  },
+  {
+    "id": "PAN-000009",
+    "name": "PAN-000009_Refined_mobile.glb",
+    "actual_sha256": "da913295044d6d75b12dacf10a3dc3555024ef4c838aeb2e3d06ed30cd68fca6",
+    "binding_sha256": "da913295044d6d75b12dacf10a3dc3555024ef4c838aeb2e3d06ed30cd68fca6",
+    "matches": true
+  },
+  {
+    "id": "PAN-000013",
+    "name": "PAN-000013_Refined_mobile.glb",
+    "actual_sha256": "fd32fca00bd0bbdd1c45223b2eb3f286adf046188ee38046fec2230c553d0b85",
+    "binding_sha256": "fd32fca00bd0bbdd1c45223b2eb3f286adf046188ee38046fec2230c553d0b85",
+    "matches": true
+  },
+  {
+    "id": "PAN-000014",
+    "name": "PAN-000014_Refined_mobile.glb",
+    "actual_sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e",
+    "binding_sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e",
+    "matches": true
+  },
+  {
+    "id": "PAN-000022",
+    "name": "PAN-000022_Refined_mobile.glb",
+    "actual_sha256": "ca9af05c708177ea2c5e3898c2ce6523978996566eaa8c39ec13ff8125e2c4a4",
+    "binding_sha256": "ca9af05c708177ea2c5e3898c2ce6523978996566eaa8c39ec13ff8125e2c4a4",
+    "matches": true
+  },
+  {
+    "id": "PAN-000033",
+    "name": "Priority_Ecology_001.glb",
+    "actual_sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
+    "binding_sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995",
+    "matches": true
+  },
+  {
+    "id": "PAN-000043",
+    "name": "Priority_Wetland_001.glb",
+    "actual_sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
+    "binding_sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0",
+    "matches": true
+  }
+]

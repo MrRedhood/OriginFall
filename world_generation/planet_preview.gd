@@ -1,5 +1,6 @@
 extends Node3D
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
 signal world_return
 signal world_saved(seed:int,game_day:int)
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
@@ -61,6 +62,8 @@ var workshop_dirty:=true
 var workshop_view_wait:=false
 var workshop_last_day:=-1
 var ui_root:Control
+const HUDLayout=preload("res://game/scripts/world_hud_layout.gd")
+var hud_layout
 
 var profile_catalog
 var profile_panel
@@ -158,7 +161,7 @@ func _ready()->void:
 	gather_panel.collect_requested.connect(func(id):pending_loose=id)
 	gather_panel.refresh_requested.connect(func():pending_discovery=true)
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
-	profile_panel=ProfilePanel.new();root.add_child(profile_panel)
+	profile_panel=ProfilePanel.new();root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
 	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);label.add_theme_constant_override("outline_size",6);root.add_child(label)
@@ -191,6 +194,9 @@ func _ready()->void:
 	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
 	map=TextureRect.new();map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
 	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
+	hud_layout=HUDLayout.new()
+	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby],menu_button,clock_bar,map,local_clock_label)
+	for card in [[construction_panel,390.0],[recipe_book,430.0],[gather_panel,420.0],[profile_panel,365.0],[atlas_panel,444.0]]:hud_layout.register_card(card[0],card[1])
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
@@ -545,6 +551,7 @@ func inspect_screen(pos:Vector2)->Dictionary:
 	elif hit.kind=="natural":
 		observed["World object"]="Observed exterior at current location"
 		if living!=null:observed.merge(living.inspect_observed("natural",hit.id),true)
+		if atlas_panel!=null:observed.merge(GeographyObserved.inspect(atlas_panel.catalog,str(hit.id),asset,world.world_seed),true)
 		if str(hit.id).begins_with("DETAIL:"):observed["Availability"]="Decorative terrain; not an authoritative resource stock."
 	return profile_catalog.inspect(asset,hit.id,observed)
 
@@ -638,12 +645,19 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	workshop_dirty=true
 	return result
 
+func _open_asset_reference(asset_id:String)->void:
+	if map_open or recipe_book==null or profile_panel==null or not profile_panel.visible:return
+	if str(profile_panel.current.get("asset_id",""))!=asset_id:return
+	if recipe_book.open_asset_reference(asset_id):
+		profile_panel.close_profile();gather_panel.hide();construction_panel.hide()
+
 func _toggle_recipe_book()->void:
 	if recipe_book==null:return
 	if gather_panel!=null:gather_panel.hide()
 	if profile_panel!=null:profile_panel.close_profile()
 	construction_panel.hide()
-	recipe_book.visible=not recipe_book.visible
+	if recipe_book.visible:recipe_book.hide()
+	else:recipe_book.open_guide()
 
 func _toggle_workshop()->void:
 	if workshop==null or not workshop.ready:return
@@ -672,6 +686,9 @@ func _process_workshop()->void:
 		var result:Dictionary=workshop.advance(d,48)
 		if not result.ok and workshop_status!=null:workshop_status.text="Workshop blocked: "+str(result.get("reason",""))
 	if workshop.construction.current_day()!=old:workshop_dirty=true
+	# A panel opened mid-budgeted ecology tick must retry once the live
+	# authority settles, even if the camera and calendar day did not change.
+	if not workshop_dirty and not workshop_view_wait and construction_panel.waiting_for_site_boundary() and living._at_boundary() and workshop.synchronized(d):construction_panel.refresh_pending_site()
 	if workshop_dirty or workshop_view_wait:
 		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 		var r:Dictionary=building_presenter.refresh(ll[0],ll[1])
@@ -683,9 +700,10 @@ func _process_workshop()->void:
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}
 		var c:=_workshop_context()
-		var result:Dictionary=workshop.gather_plant(living.ecology,request.item,request.kind,c.lat,c.lon)
+		var is_loose:bool=str(request.kind).begins_with("loose:")
+		var result:Dictionary=workshop.gather_selected_loose(living.ecology,request.item,str(request.kind).substr(6),c.lat,c.lon) if is_loose else workshop.gather_plant(living.ecology,request.item,request.kind,c.lat,c.lon)
 		if result.ok:
-			living.accept_gather_visual(result.source_id,result.asset,result.kind)
+			if not is_loose:living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Recovered %d %s stock units"%[int(result.units),workshop.production.resource(result.resource_id).get("name",result.resource_id)]
 			workshop_dirty=true
 		else:living.message="Gathering blocked: "+str(result.get("error","Unknown blocker"))
@@ -743,6 +761,10 @@ func _gather_actions(profile:Dictionary)->Array:
 		var rid:String=mapping.lanes[kind]
 		var name:String=workshop.production.resource(rid).get("name",rid)
 		result.append({"kind":kind,"label":("Fell for "+name) if kind=="wood" else ("Collect "+name)})
+	if workshop.loose!=null:
+		for rid in workshop.loose._plant_litter_resources(item.asset):
+			var name:String=workshop.production.resource(rid).get("name",rid)
+			result.append({"kind":"loose:"+rid,"label":"Collect "+name})
 	return result
 
 func _queue_selected_gather(kind:String)->void:
@@ -797,6 +819,7 @@ func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		_camera_gestures.reset(true)
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and menu_managed:
+		if hud_layout!=null and hud_layout.close_details_if_open():return
 		if map_open:_toggle_map()
 		elif profile_panel!=null and profile_panel.visible:profile_panel.close_profile()
 		elif construction_panel!=null and construction_panel.visible:construction_panel.hide()

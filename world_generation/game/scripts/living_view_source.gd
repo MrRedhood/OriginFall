@@ -6,6 +6,7 @@ const API_VERSION:=1
 const MAX_RADIUS_M:=450.0
 const MAX_VISIBLE_ACTORS:=24
 const DAYS_TICKS:=21600
+const WaterVisual=preload("res://game/scripts/animal_water_visual.gd")
 var _world_ref:WeakRef
 var _ecology_ref:WeakRef
 var _plants_ref:WeakRef
@@ -33,6 +34,13 @@ func wildlife_snapshot(lat:float,lon:float,radius_m:float=450.0,limit:int=24)->D
 		var altitude:float=state.height
 		if actor.action=="swim" or actor.visual_domain in ["marine","freshwater"]:
 			if state.water!="none":altitude=float(state.water_height)-minf(1.2,maxf(.15,float(state.get("water_depth_m",2.0))*.25))
+		# Selected authored swimmers and bottom walkers expose only the
+		# finite local water depth to the presenter, not environmental
+		# or entity ownership. Position baseline is the water surface;
+		# actual imported visual bounds determine immersion there.
+		var depth:float=float(state.get("water_depth_m",0.0))
+		if actor.visual_domain in ["amphibious","marine","freshwater"] and state.water!="none" and actor.action!="fly" and WaterVisual.has_policy(str(actor.taxon_model_id)) and is_finite(depth) and depth>.001 and is_finite(float(state.water_height)):
+			altitude=float(state.water_height);actor.visual_water_depth_m=depth
 		if actor.action=="fly":altitude=maxf(altitude,float(state.water_height))+10.0
 		actor.render_position=Vector3(xy[0],altitude-world.anchor_height,xy[1])
 		# Only the projected local coordinates remain in the returned view.

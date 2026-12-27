@@ -75,7 +75,7 @@ func quote(source_id:String,kind:String,actor_lat:float,actor_lon:float,era:Stri
 	if room<=0 or (kind=="wood" and room<available_units):return {"ready":false,"reason":"Insufficient destination capacity"}
 	return {"ready":true,"reason":"","source_id":source_id,"asset":state.asset,"generation":state.generation,"kind":kind,"resource_id":resource_id,"resource_name":meta.name,"available":mini(room,available_units),"source_stock":available_units,"whole":kind=="wood","distance_m":distance,"location":{"lat":loc.lat,"lon":loc.lon},"evidence":mapping.evidence[kind]}
 
-func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitted:bool=false)->bool:
+func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitted:bool=false,verified_loose_mapping:bool=false)->bool:
 	## Explicit selection can materialize a genuine procedural source.
 	## Verify against actual deterministic geography before registration.
 	last_registration_error=""
@@ -93,7 +93,10 @@ func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitte
 		var matches:bool=known.asset==item.asset and world.distance_m(lat,lon,known.lat,known.lon)<.05
 		if not matches:last_registration_error="Existing source identity mismatch"
 		return matches
-	if not bindings.has(item.asset):
+	# Only the trusted loose-source owner supplies verified_loose_mapping,
+	# after resolving its exact resource/asset mapping. Geographic proof
+	# and bounded registration below remain identical.
+	if not bindings.has(item.asset) and not verified_loose_mapping:
 		last_registration_error="No verified canonical stock mapping for species";return false
 	var view=world.render_snapshot();view.set_anchor(lat,lon)
 	for z in range(-1,1):

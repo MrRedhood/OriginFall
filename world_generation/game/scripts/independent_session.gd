@@ -136,6 +136,17 @@ func gather_plant(ecology,item:Dictionary,kind:String,actor_lat:float,actor_lon:
 	if receipt.ok:gather_serial=serial
 	return receipt
 
+## Explicit visible-plant action. The owner resolves the exact canonical loose
+## source and verifies geographic identity before materialization; never grant
+## stock or manufacture raw source records from an arbitrary UI payload.
+func gather_selected_loose(ecology,item:Dictionary,resource_id:String,actor_lat:float,actor_lon:float)->Dictionary:
+	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS):return {"ok":false,"error":"Wait for game calendar"}
+	if not item.get("asset") is String or resource_id not in loose._plant_litter_resources(item.asset):return {"ok":false,"error":"No verified loose-resource mapping for this species"}
+	if not gathering.register_candidate(item,actor_lat,actor_lon,true,true):return {"ok":false,"error":gathering.last_registration_error}
+	var d:Dictionary=loose._branch_definition(item.id,resource_id,ecology.plant_locations)
+	if d.is_empty():return {"ok":false,"error":"No verified loose-resource source"}
+	return gather_loose(d.id,actor_lat,actor_lon,int(ecology.tick)/Ecology.DAY_TICKS)
+
 func gather_loose(source_id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if loose==null or not synchronized(day):return {"ok":false,"error":"Wait for game calendar"}
 	var q:Dictionary=loose.quote(source_id,actor_lat,actor_lon,ERA,true)

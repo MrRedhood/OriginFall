@@ -306,6 +306,50 @@ func restore(s:Dictionary)->bool:
 	_active=active;_station_locks=locks;clock=int(s.clock);_pending=bool(s.pending);_pending_ids.assign(pending_list);_cursor=int(s.cursor)
 	return true
 
+## A bounded presentation protocol; never expose escrow IDs, receipts, or full
+## historical job records to the workshop UI.
+const VIEW_VERSION:=1
+const VIEW_MAX_STOCK:=30
+const VIEW_MAX_JOBS:=24
+
+func workshop_stock_view(query:String="",limit:int=VIEW_MAX_STOCK)->Dictionary:
+	if not catalog.valid or limit<0 or limit>VIEW_MAX_STOCK:return {"ok":false}
+	var needle:=query.strip_edges().to_lower()
+	var keys:Array=_inventory.keys();keys.sort()
+	var rows:Array[Dictionary]=[]
+	var matches:=0
+	for id in keys:
+		var label:=catalog.resource_name(id)
+		if not needle.is_empty() and needle not in str(id).to_lower() and needle not in label.to_lower():continue
+		matches+=1
+		if rows.size()<limit:rows.append({"id":str(id),"name":label,"units":int(_inventory[id])})
+	return {"ok":true,"version":VIEW_VERSION,"rows":rows,"matches":matches}
+
+func _workshop_job_row(id:String)->Dictionary:
+	var j:Dictionary=_jobs[id]
+	return {"id":id,"recipe_id":str(j.recipe_id),"status":str(j.status),"elapsed_hours":int(j.elapsed_hours),"labor_done":int(j.labor_done),"workers":int(j.workers)}
+
+func workshop_jobs_view(limit:int=VIEW_MAX_JOBS)->Dictionary:
+	if not catalog.valid or limit<0 or limit>VIEW_MAX_JOBS:return {"ok":false}
+	var keys:Array[String]=[]
+	var matches:=0
+	for id in _jobs:
+		if not str(id).begins_with("BUILDJOB-"):continue
+		matches+=1
+		if limit==0:continue
+		# Keep at most 24 sorted IDs, then reverse for the historical UI order.
+		if keys.size()==limit and str(id)<keys[0]:continue
+		if keys.size()==limit:keys.pop_front()
+		keys.insert(keys.bsearch(str(id)),str(id))
+	keys.reverse()
+	var rows:Array[Dictionary]=[]
+	for id in keys:rows.append(_workshop_job_row(id))
+	return {"ok":true,"version":VIEW_VERSION,"rows":rows,"matches":matches}
+
+func workshop_job_view(id:String)->Dictionary:
+	if not catalog.valid or not id.begins_with("BUILDJOB-") or not _jobs.has(id):return {"ok":false}
+	return {"ok":true,"version":VIEW_VERSION,"row":_workshop_job_row(id)}
+
 func jobs_snapshot()->Dictionary:return _jobs.duplicate(true)
 
 

@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL_AQUATIC_PROJECTION {"checks":27,"failures":0,"rows":[{"depth_m":18.9970471203687,"id":"T:20261227:1","model":"FAU-000035","owner_action":"walk","state_hash":"38f75e289ddca0745133fa80897b457d3cdf9a4927a03ab5c80912d473b4ab50","top_above_surface_m":0.167976260185242,"travel_m":1.62499980471078,"visual_clip":"swim","water":"freshwater lake"},{"depth_m":424.546234042052,"id":"T:20261227:1","model":"FAU-000083","owner_action":"swim","state_hash":"430a5d5a8d50275ed476d345cb6d82383a00bc93d4b74ccdef84ee14af84f45e","top_above_surface_m":1.01386642456055,"travel_m":6.0000001366284,"visual_clip":"swim","water":"ocean"}]}

@@ -37,7 +37,12 @@ func build(world,seed:int)->bool:
 	seasons=[_name("Spring"),_name("Summer"),_name("Autumn"),_name("Winter"),_name("Wet Season"),_name("Dry Season")]
 	mountains.clear();lakes.clear();rivers.clear();forests.clear();mountains_by_cell.clear();lakes_by_cell.clear()
 	deposits.clear();caves.clear();rocks.clear();geology_by_cell.clear()
+	# Borrow the immutable packed atlas (copy-on-write), not a dynamic property per cell.
+	var atlas:PackedByteArray=world.atlas
 	var n:=WIDTH*HEIGHT
+	var eligible_latitude:=PackedByteArray();eligible_latitude.resize(HEIGHT)
+	for y in range(HEIGHT):
+		eligible_latitude[y]=1 if absf(asin((y+0.5)*2.0/HEIGHT-1.0))<1.05 else 0
 	forest_ids=PackedInt32Array();forest_ids.resize(n)
 	route_cells=PackedByteArray();route_cells.resize(n)
 	river_width=PackedByteArray();river_width.resize(n)
@@ -46,18 +51,17 @@ func build(world,seed:int)->bool:
 	var geology:=PackedInt32Array();var karst:=PackedInt32Array();var boulders:=PackedInt32Array()
 	for i in range(n):
 		var at:=i*RECORD
-		if world.atlas[at]>0:continue
-		var b:int=world.atlas[at+1];var h:int=world.atlas.decode_s16(at+2);var wet:int=world.atlas[at+5]
-		var latitude:float=world.center(_cell(i))[0]
-		if h>750 and absf(latitude)<1.05:peak_cells.append(i)
-		if h>300 and b in [9,10,13,4,2,3,6]:geology.append(i)
-		if h>650 and world.atlas[at+6]&8:karst.append(i)
-		if h>60 and b not in [8,11,12,14]:boulders.append(i)
+		if atlas[at]>0:continue
+		var b:int=atlas[at+1];var h:int=atlas.decode_s16(at+2);var wet:int=atlas[at+5]
+		if h>750 and eligible_latitude[i/WIDTH]>0:peak_cells.append(i)
+		if h>300 and (b==9 or b==10 or b==13 or b==4 or b==2 or b==3 or b==6):geology.append(i)
+		if h>650 and atlas[at+6]&8:karst.append(i)
+		if h>60 and b!=8 and b!=11 and b!=12 and b!=14:boulders.append(i)
 		if h<2200:
 			if wet>=112:wet_cells.append(i)
 			else:dry_cells.append(i)
-		if world.atlas[at+7]>0 and h>400:headwaters.append(i)
-		if b in [1,2,3,9,11,12] and b!=12 or (b==12 and wet>100):
+		if atlas[at+7]>0 and h>400:headwaters.append(i)
+		if b==1 or b==2 or b==3 or b==9 or b==11 or (b==12 and wet>100):
 			wooded.append(i);forest_ok[i]=1
 	_shuffle(peak_cells,rng);_shuffle(wet_cells,rng);_shuffle(dry_cells,rng);_shuffle(headwaters,rng);_shuffle(wooded,rng);_shuffle(geology,rng);_shuffle(karst,rng);_shuffle(boulders,rng)
 	if peak_cells.size()<325 or wet_cells.size()<342 or dry_cells.size()<542 or headwaters.size()<653 or wooded.size()<7000:return false
@@ -78,7 +82,7 @@ func build(world,seed:int)->bool:
 		if fresh:wet_index=idx+1
 		else:dry_index=idx+1
 		var radius:=rng.randf_range(1500,65000)
-		var row:={"id":"LAK-%04d"%(k+1),"name":_name("Lake" if fresh else "Salt Lake"),"eccentricity":rng.randf_range(.45,1.0),"bearing":rng.randf_range(0,TAU),"lobes":rng.randi_range(2,7),"shape_phase":rng.randf_range(0,TAU),"lat":p[0],"lon":p[1],"freshwater":fresh,"radius_m":radius,"cell":i,"surface_m":world.atlas.decode_s16(i*RECORD+2)-4.0}
+		var row:={"id":"LAK-%04d"%(k+1),"name":_name("Lake" if fresh else "Salt Lake"),"eccentricity":rng.randf_range(.45,1.0),"bearing":rng.randf_range(0,TAU),"lobes":rng.randi_range(2,7),"shape_phase":rng.randf_range(0,TAU),"lat":p[0],"lon":p[1],"freshwater":fresh,"radius_m":radius,"cell":i,"surface_m":atlas.decode_s16(i*RECORD+2)-4.0}
 		lakes.append(row);lakes_by_cell[i]=row
 	# Build distinct named headwater paths through the already deterministic drain graph.
 	var source_ids:Dictionary={}
@@ -86,14 +90,14 @@ func build(world,seed:int)->bool:
 		if rivers.size()==653:break
 		if source_ids.has(i) or route_cells[i]!=0:continue
 		var path:=PackedInt32Array();var v:=i
-		while v>=0 and world.atlas[v*RECORD]==0:
+		while v>=0 and atlas[v*RECORD]==0:
 			path.append(v)
-			var d:int=world.atlas[v*RECORD+7]
+			var d:int=atlas[v*RECORD+7]
 			if d<1 or d>4 or path.size()>10000:break
 			v=_neighbors(v)[d-1]
-		if path.size()<4 or v<0 or world.atlas[v*RECORD]==0:continue
+		if path.size()<4 or v<0 or atlas[v*RECORD]==0:continue
 		var width:=rng.randi_range(8,120)
-		var row:={"id":"RIV-%04d"%(rivers.size()+1),"name":_name("River"),"headwater_width_m":width,"source_cell":i,"ocean":world.atlas[v*RECORD],"path":path,"mouth_cell":v}
+		var row:={"id":"RIV-%04d"%(rivers.size()+1),"name":_name("River"),"headwater_width_m":width,"source_cell":i,"ocean":atlas[v*RECORD],"path":path,"mouth_cell":v}
 		rivers.append(row);source_ids[i]=true
 		for j in path:
 			route_cells[j]=1
@@ -139,9 +143,9 @@ func build(world,seed:int)->bool:
 		if deposits.size()==7894:break
 		if mountains_by_cell.has(i) or lakes_by_cell.has(i):continue
 		var p:Array=world.center(_cell(i))
-		var biome:int=world.atlas[i*RECORD+1]
-		var height:int=world.atlas.decode_s16(i*RECORD+2)
-		var moisture:int=world.atlas[i*RECORD+5]
+		var biome:int=atlas[i*RECORD+1]
+		var height:int=atlas.decode_s16(i*RECORD+2)
+		var moisture:int=atlas[i*RECORD+5]
 		var volcanic:bool=biome==10
 		var province:="sedimentary basin"
 		var allowed:Array=[ore_types[0],ore_types[3],ore_types[4]]

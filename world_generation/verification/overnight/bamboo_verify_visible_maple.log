@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAPLE atlas
+focus [-0.66111840550861, -2.22110600608798]
+actual { "id": "PLANT:20261227:50718072:40507738", "lat": -0.66111840295553, "lon": -2.22110600508106, "asset": "PLT-000149", "position": (0.708984, 0.024391, 125.7225), "rotation": 1.83998163383162, "scale": 1.04502568326193 }
+rebase identity PLT-000149 distance 0.0 pos (0.0, 0.0, 0.0)
+rebase found true distance focus 2.38530280802106 climate none
+activated patches 9 patch 1584939:1265866 count 128 max 128 already false plant total 1152 pending false actual asset mapped true
+bridge accepted true patch now 129 error 
+actual selected headroom 31 count 160 cap refused true
+MAPLE FIX VERIFIED: explicit real identity harvest 240 maple_log, baseline patch 128 -> 160 exact, extra refused, old+new valid restores and five corruptions rejected

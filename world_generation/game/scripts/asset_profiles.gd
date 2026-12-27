@@ -2,8 +2,10 @@ class_name OriginFallAssetProfiles
 extends RefCounted
 ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
 ## Load at most three group_ids; do not eagerly load all art or metadata.
+const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const BASE = "res://game/data/asset_profiles/"
 const CACHE_LIMIT := 3
+const LooseSource=preload("res://game/scripts/loose_sources.gd")
 var _cache:Dictionary={}
 var _order:Array[String]=[]
 var _index:Dictionary={}
@@ -60,11 +62,8 @@ func recipe_lines(resource_id:String)->Array[String]:
 			needs.append("%s × %d"%[item.get("name",id),int(recipe.inputs[id])])
 		var workstation:Dictionary=production_catalog.workstation(recipe.workstation)
 		var tech:Dictionary=production_catalog.technology(recipe.tech)
-		var status:=""
-		if construction_catalog!=null:
-			var d:Dictionary=construction_catalog.definition(recipe.workstation)
-			if d.is_empty():status=" | Station unavailable in current preview"
-			elif not d.get("operation_blockers",[]).is_empty():status=" | Operation blocked: "+", ".join(d.operation_blockers)
+		var status:=RecipeReferenceStatus.describe(recipe,construction_catalog)
+		if not status.is_empty():status=" | "+status
 		result.append("%s • %s | %s | %s | %d game hours minimum%s"%[recipe.name,", ".join(needs),workstation.get("name",recipe.workstation),tech.get("name",recipe.tech),int(recipe.min_hours),status])
 	return result
 
@@ -79,6 +78,12 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	if not str(p.get("resource_id","")).is_empty():resource_ids.append(str(p.resource_id))
 	for id in _gather_bindings.get(asset_id,{}).get("lanes",{}).values():
 		if str(id) not in resource_ids:resource_ids.append(str(id))
+	# These are the same exact IDs the actual finite loose-source owner accepts.
+	for id in LooseSource.plant_resource_ids(asset_id):
+		if id not in resource_ids:resource_ids.append(id)
+	if asset_id=="PLT-000163":
+		p["use"]="Mature bamboo culms for fuel and construction; partial clump harvest."
+		p["acquire"]="Tap a reachable mature bamboo clump to collect finite culms. Healthy growth can restore one stock unit per 60 in-game days, up to its source capacity."
 	var recipes:Array[String]=[]
 	var uses:Array[String]=[]
 	var linked:Array[String]=[]

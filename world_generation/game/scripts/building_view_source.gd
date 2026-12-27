@@ -40,5 +40,12 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 	for i in mini(candidates.size(),limit):
 		var r:Dictionary=candidates[i].row
 		var xy:Array=world.local_xy(float(r.lat),float(r.lon))
-		rows.append({"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"orientation_deg":int(r.get("orientation_deg",0)),"distance_m":float(candidates[i].distance),"position":[float(xy[0]),float(r.height_m)-float(world.anchor_height),float(xy[1])]})
+		var row:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"orientation_deg":int(r.get("orientation_deg",0)),"distance_m":float(candidates[i].distance),"position":[float(xy[0]),float(r.height_m)-float(world.anchor_height),float(xy[1])]}
+		# Optional scalar progress from the existing owner, selected local rows
+		# only. No stage data, receipts, new state or data mutation crosses.
+		if row.status in ["planned","building"] and owner.has_method("progress"):
+			var progress=owner.progress(row.id)
+			if progress is Dictionary and int(progress.get("labor_total",0))>0:
+				row["labor_progress_bp"]=clampi(floori(10000.0*float(progress.labor_done)/float(progress.labor_total)),0,10000)
+		rows.append(row)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"rows":rows}

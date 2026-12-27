@@ -44,7 +44,11 @@ func run()->void:
 	# A schema1 progressed save held only the legacy fiber pool and receipt.
 	var prior:=loose.snapshot();prior.schema=1;prior.receipts["old-fiber"].erase("pool_id")
 	var legacy=Loose.new(e,stock);ck(legacy.restore(JSON.parse_string(JSON.stringify(prior))),"Progressed schema1 preserves consumed fiber stock")
-	ck(legacy.snapshot().schema==2 and legacy.receipts["old-fiber"].pool_id==fiber.id and legacy.quote(culm.id,first.lat,first.lon,"Stone Age",true).available==fiber.capacity-2,"Migration reconstructs exact canonical pool; no fresh culm supply")
+	ck(legacy.snapshot().schema==Loose.SCHEMA and legacy.receipts["old-fiber"].pool_id==fiber.id and legacy.quote(culm.id,first.lat,first.lon,"Stone Age",true).available==fiber.capacity-2,"Migration reconstructs exact canonical pool; no fresh culm supply")
+	# Previous schema2 also migrates exactly, with no newly allocated stock.
+	var schema2:Dictionary=legacy.snapshot();schema2.schema=2
+	var second_ancestor=Loose.new(e,stock)
+	ck(second_ancestor.restore(JSON.parse_string(JSON.stringify(schema2))) and second_ancestor.snapshot()==legacy.snapshot(),"Previous progressed schema2 exact additive migration")
 	loose=legacy
 	var left:int=fiber.capacity-2
 	var x:Dictionary=loose.gather(cmd("new-culm",culm.id,left),first.lat,first.lon,"Stone Age",true)

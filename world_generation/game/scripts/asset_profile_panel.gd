@@ -2,10 +2,12 @@ class_name OriginFallAssetProfilePanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Presentation-only; receives immutable inspection snapshots, never takes stock.
+signal reference_requested(asset_id:String)
 var title_label:Label
 var body:RichTextLabel
 var current:Dictionary={}
 var close_button:Button
+var reference_button:Button
 var action_bar:VBoxContainer
 var action_dispatch:Callable
 var visuals=preload("res://game/scripts/resource_visuals.gd").new()
@@ -21,6 +23,10 @@ func _ready()->void:
 	title_label=Label.new();title_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;title_label.add_theme_font_size_override("font_size",21);header.add_child(title_label)
 	close_button=Button.new();close_button.text="Close";close_button.custom_minimum_size=Vector2(62,44);header.add_child(close_button);close_button.pressed.connect(close_profile)
 	icon=TextureRect.new();icon.custom_minimum_size=Vector2(78,78);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;box.add_child(icon);icon.hide()
+	reference_button=Button.new();reference_button.text="View in world guide";reference_button.custom_minimum_size=Vector2(0,42);box.add_child(reference_button)
+	reference_button.pressed.connect(func():
+		var id:=str(current.get("asset_id",""))
+		if not id.is_empty():reference_requested.emit(id))
 	action_bar=VBoxContainer.new();box.add_child(action_bar)
 	body=RichTextLabel.new();body.bbcode_enabled=false;body.scroll_active=true;body.selection_enabled=true;body.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_theme_font_size_override("normal_font_size",16);body.add_theme_color_override("default_color",UITheme.INK);box.add_child(body)
 	hide()

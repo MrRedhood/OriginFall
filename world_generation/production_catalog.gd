@@ -84,6 +84,8 @@ func has_resource(id:String)->bool:
 	return valid and _data.resources.has(id)
 func resource(id:String)->Dictionary:
 	return _data.get("resources",{}).get(id,{}).duplicate(true) if valid else {}
+func resource_name(id:String)->String:
+	return str(_data.resources.get(id,{}).get("name",id)) if valid else id
 func resource_ids()->Array[String]:
 	var ids:Array[String]=[]
 	if valid:ids.assign(_data.resources.keys());ids.sort()
