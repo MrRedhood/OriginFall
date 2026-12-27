@@ -7,7 +7,7 @@ func check(v:bool,label:String)->void:
 	if not v:fail+=1;push_error(label)
 func _initialize()->void:call_deferred("_run")
 func _run()->void:
-	var scene=load("res://planet_preview.tscn").instantiate();root.add_child(scene)
+	var scene=load("res://planet_preview.tscn").instantiate();scene.enable_development_fixture_before_tree();root.add_child(scene)
 	var deadline:=Time.get_ticks_msec()+150000
 	while Time.get_ticks_msec()<deadline and not scene.living.ready_for_life:await create_timer(.1).timeout
 	check(scene.living.ready_for_life and scene.workshop.ready,"Actual scene workshop/life initialized")

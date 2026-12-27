@@ -1,0 +1,13 @@
+{
+  "scope": "Actual staged active runtime GLB manifest on host; not all checked art resident; no physical FPS",
+  "packs": 166,
+  "pack_groups": {
+    "animal_assets": 100,
+    "game/building_assets": 30,
+    "natural_assets": 36
+  },
+  "raw_glb_bytes": 281895668,
+  "missing_or_hash_mismatch": [],
+  "cap_bytes": 377487360,
+  "below_cap": true
+}

@@ -1,0 +1,144 @@
+{
+  "added_definition_count": 46,
+  "total_definition_count": 95,
+  "actual_station_types": 73,
+  "recipe_station_coverage": 453,
+  "total_recipes": 457,
+  "new_station_operation_blocked_count": 28,
+  "recipes_linked_to_new_blocked_station": 97,
+  "new_station_abstract_ready_count": 18,
+  "future_unplaceable_stations": [
+    {
+      "id": "BLD-001161",
+      "name": "Orbital Fabrication Module",
+      "era": "Space Age",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** engineered orbital conditions with sealed life-support or process environment.",
+      "source_construction": "- **Construction baseline:** advanced alloy 10,000 kg; composites 4,000 kg; shielding 8,000 kg; sealed systems 1 set. Scale by actual footprint and construction technology.",
+      "source_labor_hours": 762,
+      "asset_path": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "pack_file": "Fabrication_Modules_117.glb",
+      "git_blob_sha1": "73904b62e11cfc09f1e205f649f9897207305920",
+      "sha256": "98d421658fc8a5c816cdf53572f4fef0562202ad87b98465b110b2a78cdd5b13",
+      "nominal_width_depth_m": [
+        25.0,
+        21.0
+      ],
+      "site_width_depth_m": [
+        25.0,
+        21.0
+      ],
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "recipe_ids": [
+        "space_panel"
+      ],
+      "blocked_reason": "Engineered orbital platform and sealed process environment unavailable"
+    },
+    {
+      "id": "BLD-001167",
+      "name": "Vacuum Fabrication Module",
+      "era": "Far Future",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** engineered vacuum conditions with sealed life-support or process environment.",
+      "source_construction": "- **Construction baseline:** advanced alloy 10,000 kg; composites 4,000 kg; shielding 8,000 kg; sealed systems 1 set. Scale by actual footprint and construction technology.",
+      "source_labor_hours": 834,
+      "asset_path": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "pack_file": "Fabrication_Modules_117.glb",
+      "git_blob_sha1": "73904b62e11cfc09f1e205f649f9897207305920",
+      "sha256": "98d421658fc8a5c816cdf53572f4fef0562202ad87b98465b110b2a78cdd5b13",
+      "nominal_width_depth_m": [
+        27.0,
+        22.0
+      ],
+      "site_width_depth_m": [
+        27.0,
+        22.0
+      ],
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "recipe_ids": [
+        "voidglass_fictional"
+      ],
+      "blocked_reason": "Engineered vacuum environment unavailable"
+    },
+    {
+      "id": "BLD-001170",
+      "name": "Closed Loop Fabrication Module",
+      "era": "Far Future",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** engineered closed loop conditions with sealed life-support or process environment.",
+      "source_construction": "- **Construction baseline:** advanced alloy 10,000 kg; composites 4,000 kg; shielding 8,000 kg; sealed systems 1 set. Scale by actual footprint and construction technology.",
+      "source_labor_hours": 870,
+      "asset_path": "assets/runtime/buildings/Fabrication_Modules_117.glb",
+      "pack_file": "Fabrication_Modules_117.glb",
+      "git_blob_sha1": "73904b62e11cfc09f1e205f649f9897207305920",
+      "sha256": "98d421658fc8a5c816cdf53572f4fef0562202ad87b98465b110b2a78cdd5b13",
+      "nominal_width_depth_m": [
+        28.0,
+        25.0
+      ],
+      "site_width_depth_m": [
+        28.0,
+        25.0
+      ],
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "recipe_ids": [
+        "xenofiber_fictional"
+      ],
+      "blocked_reason": "Verified sealed closed-loop process environment unavailable"
+    },
+    {
+      "id": "BLD-001181",
+      "name": "Orbital Life Support Module",
+      "era": "Space Age",
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** engineered orbital conditions with sealed life-support or process environment.",
+      "source_construction": "- **Construction baseline:** advanced alloy 10,000 kg; composites 4,000 kg; shielding 8,000 kg; sealed systems 1 set. Scale by actual footprint and construction technology.",
+      "source_labor_hours": 982,
+      "asset_path": "assets/runtime/buildings/Life_Support_Modules_119.glb",
+      "pack_file": "Life_Support_Modules_119.glb",
+      "git_blob_sha1": "4213174e3f197f83d693f6b3d7261c424426d13e",
+      "sha256": "966d237ecb46ff77f85fc4886bd5653947e020e65079656e5bc625dd8ec1e723",
+      "nominal_width_depth_m": [
+        25.0,
+        21.0
+      ],
+      "site_width_depth_m": [
+        25.0,
+        21.0
+      ],
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "recipe_ids": [
+        "life_support_filter"
+      ],
+      "blocked_reason": "Engineered orbital life-support site unavailable"
+    }
+  ],
+  "pack_count": 30,
+  "required_mesh_count": 451,
+  "asset_bytes": 73185628,
+  "note": "Station coverage means exact buildable terrestrial definition, not full machine utility operation. Future/sealed environments are excluded from buildable definition registry."
+}

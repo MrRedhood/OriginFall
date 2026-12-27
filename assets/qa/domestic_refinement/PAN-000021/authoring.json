@@ -1,0 +1,48 @@
+{
+  "id": "PAN-000021",
+  "name": "Domestic emu \u2014 adult",
+  "kind": "emu",
+  "life_stage": "adult",
+  "original_runtime_sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+  "source_sha256": "c2e6ed30b04591b21d80ae0ec2bc11e1ad6900d5903df95a6f8d01ca6463cd5c",
+  "runtime_sha256": "b23fdf2cab9667aeb2c4ae94eebd35d6982a02aea6bed97371e22b5fefd93975",
+  "lods": {
+    "R0": 1490,
+    "R1": 490,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000021_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000021_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000021_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_002.glb"
+}

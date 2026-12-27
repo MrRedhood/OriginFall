@@ -1,0 +1,2919 @@
+{
+  "schema_version": 1,
+  "quantity_unit": "canonical abstract stock unit; not kg, engineering counts or physical yields",
+  "labor_unit": "person-hour; manual strategic crew allocation, not NPC labor simulation",
+  "source_note": "Civilian early exteriors with actual GLB mesh roles. Stage names, dimensions and material families adapted from old canonical building source; selected abstract quantities and maintenance/wear are original balancing parameters. Excludes unsupported terrain cutting, overhang attachment, snow, bridges, roads and unverified materials.",
+  "records": [
+    {
+      "id": "BLD-000001",
+      "name": "Lean-to Branch Shelter",
+      "era": "Stone Age",
+      "width_m": 3,
+      "depth_m": 2,
+      "max_slope_deg": 12,
+      "capacity": 2,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Ground anchors",
+          "labor_hours": 6,
+          "materials": {
+            "river_pebble": 6
+          }
+        },
+        {
+          "name": "Branch frame",
+          "labor_hours": 7,
+          "materials": {
+            "oak_branch": 9,
+            "willow_twig": 3
+          }
+        },
+        {
+          "name": "Leaf cover",
+          "labor_hours": 5,
+          "materials": {
+            "oak_leaf": 5,
+            "common_reed_fiber": 1
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_leaf": 3,
+        "willow_twig": 1
+      },
+      "wear_per_day": 18,
+      "techs": [],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Dry ground, locally obtained branches/leaves; exposed cover requires frequent repair.",
+      "asset_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "pack_file": "Primitive_Shelters_001.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 3.1,
+      "site_depth_m": 2.2
+    },
+    {
+      "id": "BLD-000002",
+      "name": "Reed Windbreak",
+      "era": "Stone Age",
+      "width_m": 3,
+      "depth_m": 2,
+      "max_slope_deg": 10,
+      "capacity": 2,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Poles",
+          "labor_hours": 5,
+          "materials": {
+            "oak_branch": 5
+          }
+        },
+        {
+          "name": "Reed screen",
+          "labor_hours": 7,
+          "materials": {
+            "common_reed_culm": 9,
+            "common_reed_fiber": 1
+          }
+        },
+        {
+          "name": "Anchoring",
+          "labor_hours": 2,
+          "materials": {
+            "river_pebble": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_culm": 3,
+        "common_reed_fiber": 1
+      },
+      "wear_per_day": 20,
+      "techs": [],
+      "workstation_tags": [],
+      "site_rule": "reed_edge",
+      "notes": "Dry near reed habitat; windbreak is not a weatherproof house.",
+      "asset_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "pack_file": "Primitive_Shelters_001.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 3.2,
+      "site_depth_m": 2.2
+    },
+    {
+      "id": "BLD-000003",
+      "name": "Hide Tent",
+      "era": "Stone Age",
+      "width_m": 4,
+      "depth_m": 4,
+      "max_slope_deg": 8,
+      "capacity": 4,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Poles and stakes",
+          "labor_hours": 10,
+          "materials": {
+            "oak_branch": 11,
+            "willow_twig": 2
+          }
+        },
+        {
+          "name": "Hide cover",
+          "labor_hours": 12,
+          "materials": {
+            "deer_hide": 10
+          }
+        },
+        {
+          "name": "Tie and finish",
+          "labor_hours": 6,
+          "materials": {
+            "common_reed_fiber": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "deer_hide": 1,
+        "common_reed_fiber": 1
+      },
+      "wear_per_day": 12,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Hide visual uses abstract prepared-hide stock; no animal harvest implemented here.",
+      "asset_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "pack_file": "Primitive_Shelters_001.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 4.1,
+      "site_depth_m": 4.1
+    },
+    {
+      "id": "BLD-000004",
+      "name": "Brushwood Dome Hut",
+      "era": "Stone Age",
+      "width_m": 5,
+      "depth_m": 5,
+      "max_slope_deg": 10,
+      "capacity": 4,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Site",
+          "labor_hours": 8,
+          "materials": {
+            "river_pebble": 4
+          }
+        },
+        {
+          "name": "Dome frame",
+          "labor_hours": 22,
+          "materials": {
+            "willow_branch": 26
+          }
+        },
+        {
+          "name": "Brush cover",
+          "labor_hours": 25,
+          "materials": {
+            "oak_branch": 14,
+            "common_reed_thatch": 9
+          }
+        },
+        {
+          "name": "Seal",
+          "labor_hours": 10,
+          "materials": {
+            "alluvial_clay": 3,
+            "common_reed_fiber": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_thatch": 3,
+        "alluvial_clay": 1
+      },
+      "wear_per_day": 13,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "pack_file": "Primitive_Shelters_001.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 5.0,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-000005",
+      "name": "Grass-Thatch Roundhouse",
+      "era": "Neolithic",
+      "width_m": 6,
+      "depth_m": 6,
+      "max_slope_deg": 8,
+      "capacity": 5,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Ground base",
+          "labor_hours": 20,
+          "materials": {
+            "river_gravel": 8
+          }
+        },
+        {
+          "name": "Frame",
+          "labor_hours": 50,
+          "materials": {
+            "oak_log": 42
+          }
+        },
+        {
+          "name": "Walls",
+          "labor_hours": 40,
+          "materials": {
+            "willow_branch": 18,
+            "alluvial_clay": 8
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 40,
+          "materials": {
+            "common_reed_thatch": 38,
+            "common_reed_fiber": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_thatch": 6,
+        "alluvial_clay": 2
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "pack_file": "Primitive_Shelters_001.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 6.3,
+      "site_depth_m": 6.3
+    },
+    {
+      "id": "BLD-000008",
+      "name": "Timber Post Shelter",
+      "era": "Neolithic",
+      "width_m": 5,
+      "depth_m": 4,
+      "max_slope_deg": 10,
+      "capacity": 4,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Post holes and footing",
+          "labor_hours": 40,
+          "materials": {
+            "river_gravel": 7
+          }
+        },
+        {
+          "name": "Posts",
+          "labor_hours": 65,
+          "materials": {
+            "oak_log": 18,
+            "oak_branch": 14
+          }
+        },
+        {
+          "name": "Thatch",
+          "labor_hours": 70,
+          "materials": {
+            "common_reed_thatch": 30,
+            "common_reed_fiber": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_thatch": 5,
+        "oak_branch": 2
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "pack_file": "Primitive_Shelters_001.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 5.0,
+      "site_depth_m": 4.4
+    },
+    {
+      "id": "BLD-000010",
+      "name": "Raised Wetland Hut",
+      "era": "Neolithic",
+      "width_m": 5,
+      "depth_m": 4,
+      "max_slope_deg": 8,
+      "capacity": 4,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Piles",
+          "labor_hours": 120,
+          "materials": {
+            "oak_log": 23,
+            "river_pebble": 4
+          }
+        },
+        {
+          "name": "Platform",
+          "labor_hours": 85,
+          "materials": {
+            "oak_log": 9,
+            "common_reed_fiber": 2
+          }
+        },
+        {
+          "name": "Walls and roof",
+          "labor_hours": 85,
+          "materials": {
+            "common_reed_thatch": 24,
+            "common_reed_culm": 6
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 3,
+        "common_reed_thatch": 4
+      },
+      "wear_per_day": 10,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "wetland_edge",
+      "notes": "Dry surface near wetland/floodplain. No deep-water construction or geotechnical testing.",
+      "asset_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "pack_file": "Primitive_Shelters_001.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 5.0,
+      "site_depth_m": 5.6
+    },
+    {
+      "id": "BLD-000011",
+      "name": "Wattle-and-Daub Cottage",
+      "era": "Neolithic",
+      "width_m": 7,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 5,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 60,
+          "materials": {
+            "river_gravel": 8
+          }
+        },
+        {
+          "name": "Frame",
+          "labor_hours": 130,
+          "materials": {
+            "oak_log": 30
+          }
+        },
+        {
+          "name": "Daub walls",
+          "labor_hours": 140,
+          "materials": {
+            "willow_branch": 32,
+            "alluvial_clay": 20,
+            "bread_wheat_straw": 22
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 100,
+          "materials": {
+            "common_reed_thatch": 45
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 4,
+        "common_reed_thatch": 6
+      },
+      "wear_per_day": 6,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 7.1,
+      "site_depth_m": 5.4
+    },
+    {
+      "id": "BLD-000012",
+      "name": "Adobe Brick House",
+      "era": "Neolithic",
+      "width_m": 8,
+      "depth_m": 6,
+      "max_slope_deg": 6,
+      "capacity": 6,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 110,
+          "materials": {
+            "river_gravel": 10
+          }
+        },
+        {
+          "name": "Earthen masonry",
+          "labor_hours": 330,
+          "materials": {
+            "alluvial_clay": 48,
+            "river_sand": 14
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 180,
+          "materials": {
+            "oak_log": 22,
+            "common_reed_thatch": 18
+          }
+        },
+        {
+          "name": "Finishing",
+          "labor_hours": 60,
+          "materials": {
+            "alluvial_clay": 5
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 7,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 9,
+      "techs": [
+        "stone_tools",
+        "earth_masonry"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Adobe is represented by canonical clay/sand stock, not a newly invented resource ID.",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 8.3,
+      "site_depth_m": 6.1
+    },
+    {
+      "id": "BLD-000013",
+      "name": "Fieldstone Cottage",
+      "era": "Neolithic",
+      "width_m": 7,
+      "depth_m": 6,
+      "max_slope_deg": 10,
+      "capacity": 5,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 190,
+          "materials": {
+            "river_gravel": 30
+          }
+        },
+        {
+          "name": "Masonry",
+          "labor_hours": 500,
+          "materials": {
+            "limestone": 180,
+            "alluvial_clay": 20
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 260,
+          "materials": {
+            "oak_log": 20,
+            "common_reed_thatch": 8
+          }
+        },
+        {
+          "name": "Finish",
+          "labor_hours": 100,
+          "materials": {
+            "alluvial_clay": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "limestone": 4,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 4,
+      "techs": [
+        "stone_tools",
+        "earth_masonry"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 7.1,
+      "site_depth_m": 6.4
+    },
+    {
+      "id": "BLD-000014",
+      "name": "Timber Longhouse",
+      "era": "Neolithic",
+      "width_m": 18,
+      "depth_m": 7,
+      "max_slope_deg": 5,
+      "capacity": 15,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 170,
+          "materials": {
+            "river_gravel": 40
+          }
+        },
+        {
+          "name": "Frame",
+          "labor_hours": 550,
+          "materials": {
+            "oak_log": 100
+          }
+        },
+        {
+          "name": "Walls",
+          "labor_hours": 300,
+          "materials": {
+            "oak_log": 50,
+            "common_reed_fiber": 8
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 380,
+          "materials": {
+            "common_reed_thatch": 140
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 5,
+        "common_reed_thatch": 10
+      },
+      "wear_per_day": 5,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 18.1,
+      "site_depth_m": 7.4
+    },
+    {
+      "id": "BLD-000015",
+      "name": "Courtyard Mudbrick House",
+      "era": "Bronze Age",
+      "width_m": 12,
+      "depth_m": 10,
+      "max_slope_deg": 5,
+      "capacity": 8,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 160,
+          "materials": {
+            "river_gravel": 12
+          }
+        },
+        {
+          "name": "Earthen walls",
+          "labor_hours": 630,
+          "materials": {
+            "alluvial_clay": 95,
+            "river_sand": 30
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 310,
+          "materials": {
+            "oak_log": 35,
+            "common_reed_thatch": 70
+          }
+        },
+        {
+          "name": "Plaster",
+          "labor_hours": 200,
+          "materials": {
+            "alluvial_clay": 9
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 8,
+        "common_reed_thatch": 6
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "earth_masonry"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 12.0,
+      "site_depth_m": 10.0
+    },
+    {
+      "id": "BLD-000016",
+      "name": "Fired-Brick Cottage",
+      "era": "Classical",
+      "width_m": 8,
+      "depth_m": 6,
+      "max_slope_deg": 8,
+      "capacity": 5,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 160,
+          "materials": {
+            "limestone": 20
+          }
+        },
+        {
+          "name": "Masonry",
+          "labor_hours": 500,
+          "materials": {
+            "fired_brick": 75,
+            "lime_mortar": 21
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 300,
+          "materials": {
+            "oak_log": 28,
+            "roof_tile": 13
+          }
+        },
+        {
+          "name": "Finishing",
+          "labor_hours": 140,
+          "materials": {
+            "alluvial_clay": 6
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 5,
+        "roof_tile": 3,
+        "lime_mortar": 2
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Lime mortar canonical catalog era is Classical; profile is gated to legal material availability.",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 8.0,
+      "site_depth_m": 6.4
+    },
+    {
+      "id": "BLD-000017",
+      "name": "Stilt Village House",
+      "era": "Neolithic",
+      "width_m": 8,
+      "depth_m": 6,
+      "max_slope_deg": 8,
+      "capacity": 6,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Piles",
+          "labor_hours": 280,
+          "materials": {
+            "oak_log": 35
+          }
+        },
+        {
+          "name": "Deck",
+          "labor_hours": 180,
+          "materials": {
+            "oak_log": 25,
+            "common_reed_fiber": 4
+          }
+        },
+        {
+          "name": "Walls",
+          "labor_hours": 130,
+          "materials": {
+            "bamboo_culm": 35
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 150,
+          "materials": {
+            "common_reed_thatch": 65
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 5,
+        "common_reed_thatch": 8
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "wetland_edge",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 8.1,
+      "site_depth_m": 9.3
+    },
+    {
+      "id": "BLD-000019",
+      "name": "Plastered Stone House",
+      "era": "Classical",
+      "width_m": 9,
+      "depth_m": 7,
+      "max_slope_deg": 8,
+      "capacity": 6,
+      "role": "shelter",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 240,
+          "materials": {
+            "limestone": 45
+          }
+        },
+        {
+          "name": "Walls",
+          "labor_hours": 800,
+          "materials": {
+            "limestone": 175,
+            "lime_mortar": 30
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 440,
+          "materials": {
+            "oak_log": 35,
+            "roof_tile": 19
+          }
+        },
+        {
+          "name": "Plaster",
+          "labor_hours": 270,
+          "materials": {
+            "lime_mortar": 12
+          }
+        }
+      ],
+      "maintenance": {
+        "limestone": 6,
+        "roof_tile": 4,
+        "lime_mortar": 3
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "pack_file": "Early_Housing_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 9.0,
+      "site_depth_m": 7.0
+    },
+    {
+      "id": "BLD-000021",
+      "name": "Raised Basket Cache",
+      "era": "Stone Age",
+      "width_m": 2,
+      "depth_m": 2,
+      "max_slope_deg": 10,
+      "capacity": 25,
+      "role": "storage",
+      "stages": [
+        {
+          "name": "Stand and anchors",
+          "labor_hours": 16,
+          "materials": {
+            "oak_branch": 8,
+            "river_pebble": 2
+          }
+        },
+        {
+          "name": "Woven cache",
+          "labor_hours": 20,
+          "materials": {
+            "willow_twig": 6,
+            "common_reed_culm": 4,
+            "common_reed_fiber": 1,
+            "oak_leaf": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "willow_twig": 3,
+        "common_reed_fiber": 1
+      },
+      "wear_per_day": 10,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "pack_file": "Storage_Preservation_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 2.0,
+      "site_depth_m": 2.0
+    },
+    {
+      "id": "BLD-000023",
+      "name": "Clay Jar Storehouse",
+      "era": "Neolithic",
+      "width_m": 5,
+      "depth_m": 4,
+      "max_slope_deg": 8,
+      "capacity": 200,
+      "role": "storage",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 80,
+          "materials": {
+            "alluvial_clay": 15,
+            "river_gravel": 3
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 100,
+          "materials": {
+            "oak_log": 16,
+            "common_reed_thatch": 22
+          }
+        },
+        {
+          "name": "Storage fittings",
+          "labor_hours": 100,
+          "materials": {
+            "clay_pot": 35
+          }
+        }
+      ],
+      "maintenance": {
+        "clay_pot": 2,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "pack_file": "Storage_Preservation_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 5.0,
+      "site_depth_m": 5.1
+    },
+    {
+      "id": "BLD-000024",
+      "name": "Raised Timber Granary",
+      "era": "Neolithic",
+      "width_m": 6,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 500,
+      "role": "storage",
+      "stages": [
+        {
+          "name": "Footings and frame",
+          "labor_hours": 210,
+          "materials": {
+            "river_gravel": 12,
+            "oak_log": 42
+          }
+        },
+        {
+          "name": "Envelope",
+          "labor_hours": 200,
+          "materials": {
+            "common_reed_thatch": 40,
+            "alluvial_clay": 6
+          }
+        },
+        {
+          "name": "Finish",
+          "labor_hours": 100,
+          "materials": {
+            "oak_branch": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 4,
+        "common_reed_thatch": 6
+      },
+      "wear_per_day": 6,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "pack_file": "Storage_Preservation_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 6.1,
+      "site_depth_m": 7.0
+    },
+    {
+      "id": "BLD-000025",
+      "name": "Smoke-Drying Hut",
+      "era": "Stone Age",
+      "width_m": 4,
+      "depth_m": 3,
+      "max_slope_deg": 10,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Hearth base",
+          "labor_hours": 70,
+          "materials": {
+            "river_pebble": 7,
+            "alluvial_clay": 7
+          }
+        },
+        {
+          "name": "Frame and racks",
+          "labor_hours": 80,
+          "materials": {
+            "oak_log": 12,
+            "oak_branch": 6
+          }
+        },
+        {
+          "name": "Shelter",
+          "labor_hours": 70,
+          "materials": {
+            "common_reed_thatch": 18
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_branch": 3,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 9,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [
+        "smokehouse",
+        "drying_rack"
+      ],
+      "site_rule": "drained",
+      "notes": "Abstract preservation workstation; no operating food output without separate recipe.",
+      "asset_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "pack_file": "Storage_Preservation_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 4.2,
+      "site_depth_m": 4.0
+    },
+    {
+      "id": "BLD-000027",
+      "name": "Community Granary",
+      "era": "Classical",
+      "width_m": 12,
+      "depth_m": 8,
+      "max_slope_deg": 6,
+      "capacity": 3000,
+      "role": "storage",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 160,
+          "materials": {
+            "limestone": 20
+          }
+        },
+        {
+          "name": "Walls",
+          "labor_hours": 500,
+          "materials": {
+            "fired_brick": 120,
+            "lime_mortar": 30
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 350,
+          "materials": {
+            "oak_log": 80,
+            "roof_tile": 30
+          }
+        },
+        {
+          "name": "Finish",
+          "labor_hours": 180,
+          "materials": {
+            "oak_branch": 12
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 5,
+        "roof_tile": 4
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "pack_file": "Storage_Preservation_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 12.0,
+      "site_depth_m": 9.2
+    },
+    {
+      "id": "BLD-000031",
+      "name": "Communal Fire Hearth",
+      "era": "Stone Age",
+      "width_m": 4,
+      "depth_m": 3,
+      "max_slope_deg": 10,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Clear and anchor",
+          "labor_hours": 6,
+          "materials": {
+            "river_pebble": 5
+          }
+        },
+        {
+          "name": "Hearth",
+          "labor_hours": 10,
+          "materials": {
+            "river_pebble": 10,
+            "alluvial_clay": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "river_pebble": 3,
+        "alluvial_clay": 1
+      },
+      "wear_per_day": 4,
+      "techs": [],
+      "workstation_tags": [
+        "campfire",
+        "hearth",
+        "cooking_fire"
+      ],
+      "site_rule": "drained",
+      "notes": "Abstract game hearth; no ignition or hazardous procedure.",
+      "asset_path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "pack_file": "Settlement_Infrastructure_004.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 4.0,
+      "site_depth_m": 3.0
+    },
+    {
+      "id": "BLD-000032",
+      "name": "Rainwater Catchment Pit",
+      "era": "Stone Age",
+      "width_m": 4,
+      "depth_m": 4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "water",
+      "stages": [
+        {
+          "name": "Basin",
+          "labor_hours": 20,
+          "materials": {
+            "alluvial_clay": 8,
+            "river_gravel": 4
+          }
+        },
+        {
+          "name": "Cover",
+          "labor_hours": 15,
+          "materials": {
+            "oak_branch": 4,
+            "common_reed_thatch": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 3,
+        "common_reed_thatch": 2
+      },
+      "wear_per_day": 10,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Catchment exterior; water not automatically generated.",
+      "asset_path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "pack_file": "Settlement_Infrastructure_004.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 4.3,
+      "site_depth_m": 4.0
+    },
+    {
+      "id": "BLD-000034",
+      "name": "Village Latrine",
+      "era": "Neolithic",
+      "width_m": 3,
+      "depth_m": 2,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "sanitation",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 25,
+          "materials": {
+            "river_gravel": 5,
+            "alluvial_clay": 4
+          }
+        },
+        {
+          "name": "Shelter",
+          "labor_hours": 35,
+          "materials": {
+            "oak_branch": 8,
+            "common_reed_thatch": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_thatch": 3,
+        "alluvial_clay": 2
+      },
+      "wear_per_day": 9,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Exterior structure only; no sewage simulation in this module.",
+      "asset_path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "pack_file": "Settlement_Infrastructure_004.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 4.1,
+      "site_depth_m": 3.5
+    },
+    {
+      "id": "BLD-000037",
+      "name": "Village Meeting Shelter",
+      "era": "Neolithic",
+      "width_m": 8,
+      "depth_m": 6,
+      "max_slope_deg": 8,
+      "capacity": 20,
+      "role": "civic",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 50,
+          "materials": {
+            "river_gravel": 8
+          }
+        },
+        {
+          "name": "Frame",
+          "labor_hours": 110,
+          "materials": {
+            "oak_log": 25
+          }
+        },
+        {
+          "name": "Cover",
+          "labor_hours": 80,
+          "materials": {
+            "common_reed_thatch": 30
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 3,
+        "common_reed_thatch": 4
+      },
+      "wear_per_day": 6,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "pack_file": "Settlement_Infrastructure_004.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 10.1,
+      "site_depth_m": 8.4
+    },
+    {
+      "id": "BLD-000040",
+      "name": "Village Pottery Kiln",
+      "era": "Neolithic",
+      "width_m": 5,
+      "depth_m": 4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 30,
+          "materials": {
+            "river_gravel": 6
+          }
+        },
+        {
+          "name": "Kiln exterior",
+          "labor_hours": 65,
+          "materials": {
+            "alluvial_clay": 20,
+            "river_pebble": 8
+          }
+        },
+        {
+          "name": "Final shelter",
+          "labor_hours": 30,
+          "materials": {
+            "oak_branch": 8,
+            "common_reed_thatch": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 4,
+        "river_pebble": 2
+      },
+      "wear_per_day": 9,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [
+        "pottery_kiln",
+        "kiln"
+      ],
+      "site_rule": "drained",
+      "notes": "Abstract game production station; no engineering or operational instructions.",
+      "asset_path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "pack_file": "Settlement_Infrastructure_004.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_001.md",
+      "site_width_m": 5.3,
+      "site_depth_m": 4.0
+    },
+    {
+      "id": "BLD-000064",
+      "name": "Fish Drying Platform",
+      "era": "Neolithic",
+      "width_m": 8,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Dry ground",
+          "labor_hours": 20,
+          "materials": {
+            "river_gravel": 4
+          }
+        },
+        {
+          "name": "Poles and frame",
+          "labor_hours": 50,
+          "materials": {
+            "oak_log": 22
+          }
+        },
+        {
+          "name": "Woven drying surfaces",
+          "labor_hours": 40,
+          "materials": {
+            "common_reed_culm": 10,
+            "common_reed_fiber": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_branch": 4,
+        "common_reed_fiber": 2
+      },
+      "wear_per_day": 10,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "reed_edge",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "pack_file": "Early_Fishing_007.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_002.md",
+      "site_width_m": 8.0,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-000075",
+      "name": "Grain Grinding Hut",
+      "era": "Neolithic",
+      "width_m": 6,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 40,
+          "materials": {
+            "river_gravel": 4
+          }
+        },
+        {
+          "name": "Hut",
+          "labor_hours": 80,
+          "materials": {
+            "oak_log": 20,
+            "common_reed_thatch": 18
+          }
+        },
+        {
+          "name": "Grinding station exterior",
+          "labor_hours": 60,
+          "materials": {
+            "granite": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "granite": 2,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Water_008.glb",
+      "pack_file": "Early_Water_008.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_002.md",
+      "site_width_m": 6.0,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-000076",
+      "name": "Hand-Press Oil Workshop",
+      "era": "Neolithic",
+      "width_m": 6,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 70,
+          "materials": {
+            "river_gravel": 7,
+            "alluvial_clay": 2
+          }
+        },
+        {
+          "name": "Workshop",
+          "labor_hours": 110,
+          "materials": {
+            "oak_log": 20,
+            "common_reed_thatch": 12
+          }
+        },
+        {
+          "name": "Equipment",
+          "labor_hours": 100,
+          "materials": {
+            "oak_log": 10,
+            "river_pebble": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 3,
+        "alluvial_clay": 2
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Water_008.glb",
+      "pack_file": "Early_Water_008.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_002.md",
+      "site_width_m": 6.0,
+      "site_depth_m": 5.2
+    },
+    {
+      "id": "BLD-000077",
+      "name": "Fermentation House",
+      "era": "Neolithic",
+      "width_m": 6,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 50,
+          "materials": {
+            "alluvial_clay": 5
+          }
+        },
+        {
+          "name": "Shelter",
+          "labor_hours": 100,
+          "materials": {
+            "oak_log": 25,
+            "common_reed_thatch": 18
+          }
+        },
+        {
+          "name": "Vessel fittings",
+          "labor_hours": 70,
+          "materials": {
+            "clay_pot": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "clay_pot": 2,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Water_008.glb",
+      "pack_file": "Early_Water_008.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_002.md",
+      "site_width_m": 6.0,
+      "site_depth_m": 5.6
+    },
+    {
+      "id": "BLD-000078",
+      "name": "Community Bread Oven",
+      "era": "Neolithic",
+      "width_m": 7,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 70,
+          "materials": {
+            "river_gravel": 20
+          }
+        },
+        {
+          "name": "Oven exterior",
+          "labor_hours": 140,
+          "materials": {
+            "fired_brick": 16,
+            "alluvial_clay": 5
+          }
+        },
+        {
+          "name": "Shelter",
+          "labor_hours": 100,
+          "materials": {
+            "oak_log": 15,
+            "common_reed_thatch": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 3,
+        "alluvial_clay": 2
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "fired_ceramics",
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Early_Water_008.glb",
+      "pack_file": "Early_Water_008.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_002.md",
+      "site_width_m": 7.0,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-000085",
+      "name": "Smoke-Curing Hut",
+      "era": "Neolithic",
+      "width_m": 5,
+      "depth_m": 4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 40,
+          "materials": {
+            "river_pebble": 9,
+            "alluvial_clay": 5
+          }
+        },
+        {
+          "name": "Frame",
+          "labor_hours": 80,
+          "materials": {
+            "oak_log": 18
+          }
+        },
+        {
+          "name": "Roof",
+          "labor_hours": 70,
+          "materials": {
+            "common_reed_thatch": 16
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_thatch": 3,
+        "oak_branch": 3
+      },
+      "wear_per_day": 9,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "pack_file": "Animal_Processing_009.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_003.md",
+      "site_width_m": 5.0,
+      "site_depth_m": 4.6
+    },
+    {
+      "id": "BLD-000116",
+      "name": "Herbal Drying House",
+      "era": "Stone Age",
+      "width_m": 4,
+      "depth_m": 3,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 20,
+          "materials": {
+            "river_pebble": 3
+          }
+        },
+        {
+          "name": "Frame",
+          "labor_hours": 60,
+          "materials": {
+            "oak_branch": 20
+          }
+        },
+        {
+          "name": "Roof and trays",
+          "labor_hours": 50,
+          "materials": {
+            "common_reed_thatch": 18,
+            "willow_twig": 15,
+            "common_reed_fiber": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_thatch": 3,
+        "willow_twig": 3
+      },
+      "wear_per_day": 9,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "pack_file": "Plant_Processing_012.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_003.md",
+      "site_width_m": 6.3,
+      "site_depth_m": 5.2
+    },
+    {
+      "id": "BLD-000118",
+      "name": "Basket Weaving Hut",
+      "era": "Stone Age",
+      "width_m": 4,
+      "depth_m": 3,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 30,
+          "materials": {
+            "river_pebble": 4
+          }
+        },
+        {
+          "name": "Frame",
+          "labor_hours": 40,
+          "materials": {
+            "oak_branch": 16
+          }
+        },
+        {
+          "name": "Roof and weave zone",
+          "labor_hours": 50,
+          "materials": {
+            "common_reed_thatch": 12,
+            "common_reed_fiber": 1
+          }
+        }
+      ],
+      "maintenance": {
+        "common_reed_thatch": 3,
+        "oak_branch": 2
+      },
+      "wear_per_day": 9,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "pack_file": "Plant_Processing_012.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_003.md",
+      "site_width_m": 4.5,
+      "site_depth_m": 4.5
+    },
+    {
+      "id": "BLD-000119",
+      "name": "Rope-Making Workshop",
+      "era": "Neolithic",
+      "width_m": 8,
+      "depth_m": 4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Foundation",
+          "labor_hours": 40,
+          "materials": {
+            "river_pebble": 5
+          }
+        },
+        {
+          "name": "Long shelter",
+          "labor_hours": 80,
+          "materials": {
+            "oak_log": 13,
+            "common_reed_thatch": 15
+          }
+        },
+        {
+          "name": "Work fixtures",
+          "labor_hours": 70,
+          "materials": {
+            "oak_branch": 6,
+            "willow_twig": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_branch": 3,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "pack_file": "Plant_Processing_012.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_003.md",
+      "site_width_m": 12.0,
+      "site_depth_m": 4.0
+    },
+    {
+      "id": "BLD-000120",
+      "name": "Plant Starch Processing Hut",
+      "era": "Neolithic",
+      "width_m": 6,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footing",
+          "labor_hours": 60,
+          "materials": {
+            "river_pebble": 10,
+            "alluvial_clay": 6
+          }
+        },
+        {
+          "name": "Shelter",
+          "labor_hours": 110,
+          "materials": {
+            "oak_log": 15,
+            "common_reed_thatch": 15
+          }
+        },
+        {
+          "name": "Vessel fittings",
+          "labor_hours": 100,
+          "materials": {
+            "clay_pot": 6
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 3,
+        "clay_pot": 2
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "reed_edge",
+      "notes": "",
+      "asset_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "pack_file": "Plant_Processing_012.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_003.md",
+      "site_width_m": 6.1,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-000132",
+      "name": "Timber Drying Shelter",
+      "era": "Stone Age",
+      "width_m": 8,
+      "depth_m": 5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stand",
+          "labor_hours": 40,
+          "materials": {
+            "oak_log": 20,
+            "river_pebble": 5
+          }
+        },
+        {
+          "name": "Drying shelter",
+          "labor_hours": 72,
+          "materials": {
+            "oak_log": 20,
+            "common_reed_thatch": 30
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_branch": 4,
+        "common_reed_thatch": 4
+      },
+      "wear_per_day": 8,
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Source compact table omitted labor/footprint; initial design estimate.",
+      "asset_path": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "pack_file": "Timber_Sawmills_014.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_004.md",
+      "site_width_m": 10.1,
+      "site_depth_m": 6.6
+    },
+    {
+      "id": "BLD-000133",
+      "name": "Primitive Wood Splitting Yard",
+      "era": "Stone Age",
+      "width_m": 6,
+      "depth_m": 5,
+      "max_slope_deg": 10,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Ground",
+          "labor_hours": 20,
+          "materials": {
+            "river_pebble": 3
+          }
+        },
+        {
+          "name": "Work yard",
+          "labor_hours": 40,
+          "materials": {
+            "oak_log": 10,
+            "oak_branch": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_branch": 2,
+        "river_pebble": 1
+      },
+      "wear_per_day": 7,
+      "techs": [],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Source compact table omitted labor/footprint; initial design estimate. Abstract wood-processing station.",
+      "asset_path": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "pack_file": "Timber_Sawmills_014.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_004.md",
+      "site_width_m": 7.1,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-000195",
+      "name": "Stonecutting Workshop",
+      "era": "Classical",
+      "width_m": 9,
+      "depth_m": 7,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 170,
+          "materials": {
+            "limestone": 30
+          }
+        },
+        {
+          "name": "Workshop",
+          "labor_hours": 330,
+          "materials": {
+            "limestone": 20,
+            "oak_log": 40
+          }
+        },
+        {
+          "name": "Work fixtures",
+          "labor_hours": 200,
+          "materials": {
+            "oak_branch": 8,
+            "granite": 5
+          }
+        }
+      ],
+      "maintenance": {
+        "limestone": 3,
+        "oak_branch": 3
+      },
+      "wear_per_day": 4,
+      "techs": [
+        "masonry"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical building plan Classical era; lower-era recipes cannot run until this station is constructed.",
+      "asset_path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "pack_file": "Mineral_Workshops_020.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_005.md",
+      "site_width_m": 9.0,
+      "site_depth_m": 7.0
+    },
+    {
+      "id": "BLD-000197",
+      "name": "Gravel Screening Yard",
+      "era": "Industrial",
+      "width_m": 14,
+      "depth_m": 9,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 500,
+          "materials": {
+            "concrete_mix": 200
+          }
+        },
+        {
+          "name": "Structure",
+          "labor_hours": 700,
+          "materials": {
+            "structural_steel_beam": 60
+          }
+        },
+        {
+          "name": "Finish",
+          "labor_hours": 400,
+          "materials": {
+            "steel_rebar": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "structural_steel_beam": 4,
+        "steel_rebar": 2
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Abstract civilian material-processing yard, no machinery design. Footprint initial estimate.",
+      "asset_path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "pack_file": "Mineral_Workshops_020.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "originfall_buildings_batch_005.md",
+      "site_width_m": 14.0,
+      "site_depth_m": 9.0
+    },
+    {
+      "id": "PBL-000014",
+      "name": "Sugar mill factory exterior",
+      "era": "Industrial",
+      "width_m": 16,
+      "depth_m": 12,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 576,
+          "materials": {
+            "concrete_mix": 96
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 768,
+          "materials": {
+            "fired_brick": 96,
+            "structural_steel_beam": 38
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 384,
+          "materials": {
+            "structural_steel_beam": 19,
+            "glass_pane": 12
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 9,
+        "structural_steel_beam": 4
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 16.4,
+      "site_depth_m": 12.4
+    },
+    {
+      "id": "PBL-000018",
+      "name": "Spice grinding and packing workshop",
+      "era": "Industrial",
+      "width_m": 6.2,
+      "depth_m": 4.8,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 89,
+          "materials": {
+            "concrete_mix": 15
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 119,
+          "materials": {
+            "fired_brick": 15,
+            "structural_steel_beam": 6
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 59,
+          "materials": {
+            "structural_steel_beam": 3,
+            "glass_pane": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 2,
+        "structural_steel_beam": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 6.6,
+      "site_depth_m": 5.6
+    },
+    {
+      "id": "PBL-000020",
+      "name": "Fruit jam and preserves workshop",
+      "era": "Industrial",
+      "width_m": 8.5,
+      "depth_m": 5.8,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 147,
+          "materials": {
+            "concrete_mix": 25
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 197,
+          "materials": {
+            "fired_brick": 25,
+            "structural_steel_beam": 10
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 98,
+          "materials": {
+            "structural_steel_beam": 5,
+            "glass_pane": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 2,
+        "structural_steel_beam": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 8.9,
+      "site_depth_m": 6.2
+    },
+    {
+      "id": "PBL-000023",
+      "name": "Noodle and pasta processing factory",
+      "era": "Industrial",
+      "width_m": 12.2,
+      "depth_m": 9.0,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 329,
+          "materials": {
+            "concrete_mix": 55
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 439,
+          "materials": {
+            "fired_brick": 55,
+            "structural_steel_beam": 22
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 219,
+          "materials": {
+            "structural_steel_beam": 11,
+            "glass_pane": 7
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 5,
+        "structural_steel_beam": 2
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 12.6,
+      "site_depth_m": 9.5
+    },
+    {
+      "id": "PBL-000024",
+      "name": "Dairy pasteurization and bottling plant",
+      "era": "Industrial",
+      "width_m": 11.8,
+      "depth_m": 8.2,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 290,
+          "materials": {
+            "concrete_mix": 48
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 387,
+          "materials": {
+            "fired_brick": 48,
+            "structural_steel_beam": 19
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 193,
+          "materials": {
+            "structural_steel_beam": 9,
+            "glass_pane": 6
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 4,
+        "structural_steel_beam": 2
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 12.2,
+      "site_depth_m": 8.6
+    },
+    {
+      "id": "PBL-000029",
+      "name": "Coffee roasting and grinding plant",
+      "era": "Industrial",
+      "width_m": 11,
+      "depth_m": 8,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 264,
+          "materials": {
+            "concrete_mix": 44
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 352,
+          "materials": {
+            "fired_brick": 44,
+            "structural_steel_beam": 18
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 176,
+          "materials": {
+            "structural_steel_beam": 9,
+            "glass_pane": 6
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 4,
+        "structural_steel_beam": 2
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 11.4,
+      "site_depth_m": 8.4
+    },
+    {
+      "id": "PBL-000030",
+      "name": "Cocoa bean roasting and chocolate factory",
+      "era": "Industrial",
+      "width_m": 13.5,
+      "depth_m": 9.0,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 364,
+          "materials": {
+            "concrete_mix": 61
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 486,
+          "materials": {
+            "fired_brick": 61,
+            "structural_steel_beam": 24
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 243,
+          "materials": {
+            "structural_steel_beam": 12,
+            "glass_pane": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 6,
+        "structural_steel_beam": 3
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 13.9,
+      "site_depth_m": 9.4
+    },
+    {
+      "id": "PBL-000033",
+      "name": "Food packaging and labelling factory",
+      "era": "Industrial",
+      "width_m": 14,
+      "depth_m": 10.0,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 420,
+          "materials": {
+            "concrete_mix": 70
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 560,
+          "materials": {
+            "fired_brick": 70,
+            "structural_steel_beam": 28
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 280,
+          "materials": {
+            "structural_steel_beam": 14,
+            "glass_pane": 9
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 7,
+        "structural_steel_beam": 3
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "pack_file": "Priority_Industrial_002.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_002.md",
+      "site_width_m": 14.4,
+      "site_depth_m": 10.4
+    },
+    {
+      "id": "PBL-000151",
+      "name": "Steel rolling and fabrication works",
+      "era": "Industrial",
+      "width_m": 15.4,
+      "depth_m": 11.3,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 522,
+          "materials": {
+            "concrete_mix": 87
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 696,
+          "materials": {
+            "fired_brick": 87,
+            "structural_steel_beam": 35
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 348,
+          "materials": {
+            "structural_steel_beam": 17,
+            "glass_pane": 11
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 8,
+        "structural_steel_beam": 4
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "pack_file": "Priority_Utilities_007.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_007_008.md",
+      "site_width_m": 15.7,
+      "site_depth_m": 11.6
+    },
+    {
+      "id": "PBL-000157",
+      "name": "Electronic circuit board assembly factory",
+      "era": "Modern",
+      "width_m": 14.0,
+      "depth_m": 10.4,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site and base",
+          "labor_hours": 436,
+          "materials": {
+            "concrete_mix": 73
+          }
+        },
+        {
+          "name": "Exterior shell",
+          "labor_hours": 582,
+          "materials": {
+            "fired_brick": 73,
+            "structural_steel_beam": 29
+          }
+        },
+        {
+          "name": "Roof and commissioning",
+          "labor_hours": 291,
+          "materials": {
+            "structural_steel_beam": 14,
+            "glass_pane": 9
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 7,
+        "structural_steel_beam": 3
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Civilian exterior-only game workshop. Recipe outputs require separate finite stock and specific technology. Construction/damage uses explicitly tinted intact art proxies, not uncreated staged meshes.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "pack_file": "Priority_Utilities_007.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "source": "docs/assets/priority_commercial_status_007_008.md",
+      "site_width_m": 14.3,
+      "site_depth_m": 10.7
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "assets": [
+    {
+      "id": "BLD-002681",
+      "name": "Regional airport passenger terminal",
+      "triangle_counts": {
+        "MASTER": 1572,
+        "R0": 1572,
+        "R1": 796,
+        "R2": 368
+      },
+      "nominal_width_depth_m": [
+        31,
+        20
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-003286",
+      "name": "Cold chain food terminal",
+      "triangle_counts": {
+        "MASTER": 1728,
+        "R0": 1728,
+        "R1": 744,
+        "R2": 292
+      },
+      "nominal_width_depth_m": [
+        22,
+        16
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 2,
+  "blender": "4.3.2",
+  "material": "single shared 512\u00b2 original seamless surface atlas \u00d7 vertex color; one material per building",
+  "art_scope": "Distinct inert civilian exterior visual shells; no operational designs, processes, interiors, or real-world engineering. Physical Android not measured."
+}

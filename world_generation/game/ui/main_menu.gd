@@ -3,6 +3,7 @@ extends Control
 signal start_requested(seed: int, load_existing: bool)
 signal exit_requested
 const Storage = preload("res://game/ui/menu_storage.gd")
+const GraphicsPanel = preload("res://game/scripts/preview_quality_panel.gd")
 const INK := Color("#e9f0ec")
 const MUTED := Color("#9bada7")
 const TEAL := Color("#79c7ad")
@@ -20,11 +21,13 @@ var status: Label
 var seed_editor: LineEdit
 var start_button: Button
 var pending_settings: Dictionary
+var last_graphics_application: Dictionary = {}
 var _built := false
 
 func _ready() -> void:
 	settings = storage.read_settings()
 	storage.apply_audio(settings)
+	last_graphics_application = storage.apply_graphics(settings, get_viewport())
 	_build()
 	show_home()
 
@@ -187,8 +190,11 @@ func show_play() -> void:
 	for record: Dictionary in listing.worlds:
 		var c := _card()
 		c.add_child(_label("World seed " + str(record.seed), 20))
-		var details := "Last recorded day " + str(record.day) if record.metadata_valid else "Save found • metadata unavailable"
-		c.add_child(_label(details + " • compatibility checked on load", 14, MUTED))
+		if record.current_available:
+			var details := "Last recorded day " + str(record.day) if record.metadata_valid else "Save found • metadata unavailable"
+			c.add_child(_label(details + " • compatibility checked on load", 14, MUTED))
+		if record.previous_available:
+			c.add_child(_label("Previous generation available — recovery checked on load", 14, MUTED))
 		c.add_child(_button("Load World", _load_world.bind(int(record.seed)), "LoadSeed_" + str(record.seed)))
 
 func _validate_seed(text_value: String) -> void:
@@ -203,21 +209,21 @@ func _start_new() -> void:
 	if not text_value.is_empty() and (not storage.canonical_seed(text_value) or text_value == "0"):
 		return
 	var seed: int = text_value.to_int() if not text_value.is_empty() else int(Time.get_unix_time_from_system()) * 1000000 + int(randi() % 1000000)
-	if FileAccess.file_exists(storage.save_path(seed)):
-		status.text = "This seed already has a saved world. Use Load World, or choose another seed."
+	if storage.save_exists(seed):
+		status.text = "This seed already has a saved generation. Use Load World, or choose another seed."
 		return
 	start_requested.emit(seed, false)
 
 func _load_world(seed: int) -> void:
-	if not FileAccess.file_exists(storage.save_path(seed)):
-		status.text = "The save is no longer available. Return and refresh the list."
+	if not storage.has_load_candidate(seed):
+		status.text = "No nonempty saved generation is available. Return and refresh the list."
 		return
 	start_requested.emit(seed, true)
 
 func show_settings() -> void:
 	page = Page.SETTINGS
 	_clear()
-	pending_settings = settings.duplicate()
+	pending_settings = settings.duplicate(true)
 	_header("P R E F E R E N C E S", "Make it yours", "These preferences are saved on this device.")
 	_back()
 	var audio_card := _card()
@@ -244,6 +250,17 @@ func show_settings() -> void:
 	scale.item_selected.connect(func(index: int): pending_settings.menu_scale = [1.0, 1.25, 1.5][index])
 	access_card.add_child(scale)
 	access_card.add_child(_label("Larger text in these menus; does not change world rendering.", 14, MUTED))
+	var graphics_card := _card()
+	var graphics_panel := GraphicsPanel.new()
+	graphics_panel.name = "GraphicsPreferences"
+	graphics_panel.set_preferences(storage.graphics_preferences(settings))
+	graphics_panel.preferences_changed.connect(func(value: Dictionary): pending_settings.graphics = value.duplicate(true))
+	graphics_card.add_child(graphics_panel)
+	# The shared graphics panel's explicit title/caption sizes follow the menu
+	# accessibility scale just like the rest of this page.
+	for label in graphics_panel.find_children("*", "Label", true, false):
+		if label.has_theme_font_size_override("font_size"):
+			label.add_theme_font_size_override("font_size", roundi(float(label.get_theme_font_size("font_size"))*float(settings.menu_scale)))
 	body.add_child(_button("Save Preferences", _commit_settings, "SavePreferencesButton"))
 	status = _label("", 15, TEAL)
 	body.add_child(status)
@@ -252,11 +269,12 @@ func _commit_settings() -> void:
 	if not storage.write_settings(pending_settings):
 		status.text = "Preferences could not be saved. Try again."
 		return
-	settings = pending_settings.duplicate()
+	settings = pending_settings.duplicate(true)
 	storage.apply_audio(settings)
+	last_graphics_application = storage.apply_graphics(settings, get_viewport())
 	_apply_theme()
 	show_settings()
-	status.text = "Preferences saved."
+	status.text = "Preferences saved." if last_graphics_application.get("viewport_applied",false) else "Preferences saved. The world will reapply graphics scaling when opened."
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _built and is_visible_in_tree():

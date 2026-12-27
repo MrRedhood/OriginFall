@@ -1,0 +1,168 @@
+{
+  "blender": "4.3.2",
+  "primary_count": 4,
+  "canonical_ids_unchanged": true,
+  "canonical_rig_rest_and_native_tracks_unchanged": true,
+  "assets": [
+    {
+      "id": "FAU-000109",
+      "name": "Harbor seal",
+      "profile": "seal",
+      "representative_length_scale_m": 1.72,
+      "triangles": {
+        "MASTER": 32896,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000109_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000109_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000111",
+      "name": "Walrus",
+      "profile": "walrus",
+      "representative_length_scale_m": 3.2,
+      "triangles": {
+        "MASTER": 33056,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000111_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000111_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000124",
+      "name": "Manatee",
+      "profile": "manatee",
+      "representative_length_scale_m": 3.1,
+      "triangles": {
+        "MASTER": 32416,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000124_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000124_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000125",
+      "name": "Platypus",
+      "profile": "platypus",
+      "representative_length_scale_m": 0.48,
+      "triangles": {
+        "MASTER": 38116,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000125_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000125_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    }
+  ],
+  "geometry_validation": {
+    "mobile_sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+    "hq_sha256": "bd9a635ac1f49630239a4604b4f67fdd3845fb2233053ed9277a9c79cc3589af",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 4,
+      "meshes": 20,
+      "packed_images": 4,
+      "detail": {
+        "FAU-000109": {
+          "triangles": {
+            "MASTER": 32896,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000109_behavior"
+          ]
+        },
+        "FAU-000111": {
+          "triangles": {
+            "MASTER": 33056,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000111_behavior"
+          ]
+        },
+        "FAU-000124": {
+          "triangles": {
+            "MASTER": 32416,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000124_behavior"
+          ]
+        },
+        "FAU-000125": {
+          "triangles": {
+            "MASTER": 38116,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000125_behavior"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 36,
+    "max_stretch": 1.068025248969751,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 72,
+    "fallbacks": 16,
+    "worst_near_edge_stretch_ratio": 1.47288924119664,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

@@ -1,0 +1,117 @@
+{
+  "id": "PAN-000023",
+  "kind": "horse",
+  "name": "Horse",
+  "original_source_sha256": "0dad8f793aa8aa5012a260f28d3a80782168757199977755b75d3ef7416dec8a",
+  "original_runtime_sha256": "1c1b91830d83b7eaf27c14a0e5deb06e5c26f7ee22064d46a47b8c891cf8f5d3",
+  "source_sha256": "6731c6986284e2f51232bcec118342e0ceb744114081ad3ca67368b22c563579",
+  "runtime_sha256": "ff20eaa191bc40feed484f8651a6c4310f9b7f7013d3e0801e5b7e3ae1e24d85",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          756,
+          2193,
+          1457
+        ],
+        "after_counts": [
+          756,
+          2193,
+          1457
+        ]
+      },
+      "pigment": {
+        "uv_texels": 164644,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.20054316520690918,
+        "max_color_delta": 0.3270484209060669
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 1457
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          239,
+          651,
+          432
+        ],
+        "after_counts": [
+          239,
+          651,
+          432
+        ]
+      },
+      "pigment": {
+        "uv_texels": 18889,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.20183627307415009,
+        "max_color_delta": 0.3236596882343292
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 432
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "graze_walk",
+    "alert",
+    "drink",
+    "groom",
+    "rest",
+    "rise",
+    "kick_defense",
+    "listen",
+    "stretch",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/Horse_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/Horse_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Horse_mobile.glb"
+}

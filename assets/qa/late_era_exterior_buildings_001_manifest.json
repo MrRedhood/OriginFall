@@ -1,0 +1,127 @@
+{
+  "assets": [
+    {
+      "id": "BLD-003446",
+      "name": "Advanced ceramic composites plant",
+      "triangle_counts": {
+        "MASTER": 1256,
+        "R0": 1256,
+        "R1": 532,
+        "R2": 212
+      },
+      "nominal_width_depth_m": [
+        18,
+        14
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-003536",
+      "name": "Civilian robot assembly plant",
+      "triangle_counts": {
+        "MASTER": 1752,
+        "R0": 1752,
+        "R1": 640,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        22,
+        16
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-003581",
+      "name": "Semiconductor packaging plant",
+      "triangle_counts": {
+        "MASTER": 1032,
+        "R0": 1032,
+        "R1": 540,
+        "R2": 244
+      },
+      "nominal_width_depth_m": [
+        17,
+        14
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005676",
+      "name": "Microfabrication workshop",
+      "triangle_counts": {
+        "MASTER": 1004,
+        "R0": 1004,
+        "R1": 560,
+        "R2": 252
+      },
+      "nominal_width_depth_m": [
+        11.5,
+        9.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-005791",
+      "name": "Geopolymer works",
+      "triangle_counts": {
+        "MASTER": 1080,
+        "R0": 1080,
+        "R1": 500,
+        "R2": 176
+      },
+      "nominal_width_depth_m": [
+        17,
+        13
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006631",
+      "name": "High-speed rail depot",
+      "triangle_counts": {
+        "MASTER": 936,
+        "R0": 936,
+        "R1": 440,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        25,
+        15
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "BLD-006676",
+      "name": "Automated maritime terminal",
+      "triangle_counts": {
+        "MASTER": 808,
+        "R0": 808,
+        "R1": 460,
+        "R2": 268
+      },
+      "nominal_width_depth_m": [
+        24,
+        19
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 7,
+  "blender": "4.3.2",
+  "material": "single shared 512\u00b2 original seamless surface atlas \u00d7 vertex color; one material per building",
+  "art_scope": "Distinct inert civilian exterior visual shells; no operational designs, processes, interiors, or real-world engineering. Physical Android not measured."
+}

@@ -1,0 +1,104 @@
+{
+  "id": "PAN-000053",
+  "name": "Pig",
+  "kind": "pig",
+  "new_mesh_from_original_sculpt": true,
+  "original_source_sha256": "b857c9517a19f0d513fb8ba022e6d283cbc6856b2c03bfea0e45bf669a8e0394",
+  "original_runtime_sha256": "c01e931b993472c5ad23abf15d2b72a7a50c9a5a655db020c0158f2d2804e6bb",
+  "source_sha256": "ed786b7bf7fc48aedfca0674a5f59eb5d0b5d4cac6d89be63e1c85e01115065e",
+  "runtime_sha256": "8dc9369b7220097ba1cd08f7663aef9ab9cfbed16b49cd2f37974e56e1aa0733",
+  "lods": {
+    "R0": {
+      "triangles": 1433,
+      "vertices": 734,
+      "nearest_original_HQ_surface_m": {
+        "mean": 0.002052857492841505,
+        "max": 0.026799635961651802,
+        "p95": 0.0045210498385131375
+      },
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          734,
+          2142,
+          1421
+        ],
+        "after_counts": [
+          734,
+          2142,
+          1421
+        ]
+      }
+    },
+    "R1": {
+      "triangles": 440,
+      "vertices": 220,
+      "nearest_original_HQ_surface_m": {
+        "mean": 0.005071267017377646,
+        "max": 0.03634584695100784,
+        "p95": 0.010414210567250844
+      },
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          220,
+          659,
+          439
+        ],
+        "after_counts": [
+          220,
+          659,
+          439
+        ]
+      }
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "root_soil",
+    "alert",
+    "drink",
+    "forage_step",
+    "rest",
+    "rise",
+    "root_dig",
+    "alert_display",
+    "charge",
+    "hurt",
+    "death"
+  ],
+  "scope": "New clean re-sculpt from the actual original domestic pig, removing ridge geometry and rebaking original new color/normal; exact old rest skeleton and 15 old actions. Skin transferred from original HQ triangles with bounded nearest distance, new topology, not identical original weights. No device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/Pig_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/Pig_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Pig_mobile.glb"
+}

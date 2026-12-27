@@ -1,0 +1,222 @@
+name: OriginFall Android developer preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-preview.yml'
+      - 'world_generation/export_presets.cfg'
+      - 'world_generation/tools/stage_android_preview.py'
+      - 'world_generation/tools/optimize_preview_texture_imports.py'
+      - 'world_generation/tools/run_preview_measured.py'
+      - 'world_generation/tools/setup_android_preview_toolchain.sh'
+      - 'world_generation/tools/verify_android_preview_apk.py'
+      - 'world_generation/tools/smoke_android_preview.py'
+      - 'world_generation/game/scripts/preview_runtime_probe.gd'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: originfall-private-android-preview-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - name: Read runtime sources and manifests only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /world_generation/project.godot
+            /world_generation/export_presets.cfg
+            /world_generation/*.gd
+            /world_generation/*.gdshader
+            /world_generation/*.tscn
+            /world_generation/*.tres
+            /world_generation/data/*.json
+            /world_generation/data/planet_atlas.bin.gz
+            /world_generation/game/data/
+            /world_generation/game/scripts/
+            /world_generation/game/ui/
+            /world_generation/tools/stage_android_preview.py
+            /world_generation/tools/optimize_preview_texture_imports.py
+            /world_generation/tools/setup_android_preview_toolchain.sh
+            /world_generation/tools/run_preview_measured.py
+            /world_generation/tools/verify_android_preview_apk.py
+            /world_generation/tools/smoke_android_preview.py
+      - name: Expand sparse checkout to exact referenced runtime GLBs
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Checkout's read-only token remains local to this private job for lazy
+          # blob fetch, without cloning Blender/HQ asset libraries.
+          git sparse-checkout list > "$RUNNER_TEMP/preview-sparse-patterns"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --manifest-only >> "$RUNNER_TEMP/preview-sparse-patterns"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/preview-sparse-patterns"
+          git rev-parse HEAD
+      - name: Configure OpenJDK 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Stage bounded isolated export project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/preview-reports" "$RUNNER_TEMP/preview-apks"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --output "$RUNNER_TEMP/originfall-export"
+          cp "$RUNNER_TEMP/originfall-export.manifest.json" "$RUNNER_TEMP/preview-reports/stage-manifest.json"
+      - name: Install official hash-pinned prebuilt toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash world_generation/tools/setup_android_preview_toolchain.sh "$RUNNER_TEMP/originfall-toolchain"
+          cp "$RUNNER_TEMP/originfall-toolchain/template-badging.txt" "$RUNNER_TEMP/preview-reports/"
+      - name: Import actual checked runtime resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/originfall-toolchain/env.sh"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/preview-reports/import.log" --report "$RUNNER_TEMP/preview-reports/import-metrics.json" --timeout 2400 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/originfall-export" --editor --import
+          if grep -E 'SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:' "$RUNNER_TEMP/preview-reports/import.log"; then
+            echo "Mandatory actual runtime resource import failed"; exit 1
+          fi
+      - name: Reimport registered GLB textures for mobile ETC2 residency
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/originfall-toolchain/env.sh"
+          python3 world_generation/tools/optimize_preview_texture_imports.py --project "$RUNNER_TEMP/originfall-export" --stage-manifest "$RUNNER_TEMP/originfall-export.manifest.json" --report "$RUNNER_TEMP/preview-reports/texture-prepare.json"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/preview-reports/texture-import.log" --report "$RUNNER_TEMP/preview-reports/texture-import-metrics.json" --timeout 1800 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/originfall-export" --editor --import
+          if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' "$RUNNER_TEMP/preview-reports/texture-import.log"; then
+            echo "Mandatory mobile texture reimport failed"; exit 1
+          fi
+          python3 world_generation/tools/optimize_preview_texture_imports.py --project "$RUNNER_TEMP/originfall-export" --stage-manifest "$RUNNER_TEMP/originfall-export.manifest.json" --verify-only --report "$RUNNER_TEMP/preview-reports/textures.json"
+      - name: Verify actual main menu and reference world on Linux headless
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/originfall-toolchain/env.sh"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/preview-reports/linux-preview.log" --report "$RUNNER_TEMP/preview-reports/linux-preview-metrics.json" --timeout 240 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/originfall-export" -- --preview-probe-exit
+          python3 - "$RUNNER_TEMP/preview-reports/linux-preview.log" "$RUNNER_TEMP/preview-reports/linux-runtime-probe.json" <<'PY'
+          import json, pathlib, sys
+          text=pathlib.Path(sys.argv[1]).read_text()
+          lines=[line.split("ORIGINFALL_PREVIEW_PROBE_RESULT ",1)[1] for line in text.splitlines() if "ORIGINFALL_PREVIEW_PROBE_RESULT " in line]
+          assert len(lines)==1 and "ORIGINFALL_MENU_HOME " in text and "ORIGINFALL_MENU_PLAY " in text
+          report=json.loads(lines[0]); assert report["ok"] and report["actual_menu"] and report["world_seed"]=="20261227" and report["missing_packs"]==0
+          assert "SCRIPT ERROR:" not in text and "Parse Error:" not in text
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(report,indent=2))
+          print("LINUX_ACTUAL_PREVIEW_OK",report["chunks"],report["animal_entities"],report["plant_entities"])
+          PY
+      - name: Build and verify Android 7+ APKs for all three ABI targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/originfall-toolchain/env.sh"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            case "$abi" in
+              arm64-v8a) preset='OriginFall Preview ARM64' ;;
+              armeabi-v7a) preset='OriginFall Preview ARMv7' ;;
+              x86_64) preset='OriginFall Preview x86_64' ;;
+            esac
+            apk="$RUNNER_TEMP/preview-apks/OriginFall-preview-$abi.apk"
+            python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/preview-reports/export-$abi.log" --report "$RUNNER_TEMP/preview-reports/export-$abi-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/originfall-export" --export-debug "$preset" "$apk"
+            test -s "$apk"
+            python3 world_generation/tools/verify_android_preview_apk.py --apk "$apk" --abi "$abi" --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/originfall-export.manifest.json" --texture-report "$RUNNER_TEMP/preview-reports/textures.json" --report "$RUNNER_TEMP/preview-apks/$abi-static.json"
+          done
+          cd "$RUNNER_TEMP/preview-apks"
+          sha256sum *.apk > SHA256SUMS.txt
+      - name: Save private build reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: originfall-preview-build-reports
+          path: ${{ runner.temp }}/preview-reports/
+          retention-days: 5
+          if-no-files-found: error
+      - name: Save private developer APKs (temporary debug signing)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: originfall-preview-apks
+          path: ${{ runner.temp }}/preview-apks/
+          retention-days: 5
+          compression-level: 0
+          if-no-files-found: error
+
+  runtime:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 24
+            target: default
+          - api: 30
+            target: google_apis
+    steps:
+      - name: Read smoke verifier only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /world_generation/tools/smoke_android_preview.py
+      - name: Download built private APKs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: originfall-preview-apks
+          path: ${{ runner.temp }}/preview-apks
+      - name: Confirm exact build artifact checksums
+        run: |
+          cd "$RUNNER_TEMP/preview-apks"
+          sha256sum --check SHA256SUMS.txt
+      - name: Configure JDK 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare disposable hosted emulator acceleration
+        run: |
+          test -e /dev/kvm
+          sudo chmod 0666 /dev/kvm
+          mkdir -p "$RUNNER_TEMP/runtime-reports"
+      - name: Actual Android runtime and user entry-point smoke
+        uses: reactivecircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc # v2.38.0
+        env:
+          PREVIEW_API: ${{ matrix.api }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          emulator-build: 17302827
+          cores: 2
+          ram-size: 3072M
+          heap-size: 256M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          enable-hw-keyboard: true
+          disable-animations: true
+          script: |
+            python3 world_generation/tools/smoke_android_preview.py --apk "$RUNNER_TEMP/preview-apks/OriginFall-preview-x86_64.apk" --static-report "$RUNNER_TEMP/preview-apks/x86_64-static.json" --expected-api "$PREVIEW_API" --output "$RUNNER_TEMP/runtime-reports/x86_64"
+            if [ "$PREVIEW_API" = "30" ]; then python3 world_generation/tools/smoke_android_preview.py --apk "$RUNNER_TEMP/preview-apks/OriginFall-preview-arm64-v8a.apk" --static-report "$RUNNER_TEMP/preview-apks/arm64-v8a-static.json" --expected-api "$PREVIEW_API" --allow-unsupported-translated --output "$RUNNER_TEMP/runtime-reports/arm64-v8a"; fi
+            if [ "$PREVIEW_API" = "30" ]; then python3 world_generation/tools/smoke_android_preview.py --apk "$RUNNER_TEMP/preview-apks/OriginFall-preview-armeabi-v7a.apk" --static-report "$RUNNER_TEMP/preview-apks/armeabi-v7a-static.json" --expected-api "$PREVIEW_API" --allow-unsupported-translated --output "$RUNNER_TEMP/runtime-reports/armeabi-v7a"; fi
+      - name: Save actual emulator evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: originfall-preview-runtime-api-${{ matrix.api }}
+          path: ${{ runner.temp }}/runtime-reports/
+          retention-days: 5
+          if-no-files-found: warn

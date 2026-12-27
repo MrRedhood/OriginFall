@@ -1,0 +1,117 @@
+{
+  "id": "PAN-000025",
+  "kind": "mule",
+  "name": "Mule",
+  "original_source_sha256": "091607c7efa67ebef965f0e6c0cc92dcc9698687d896025340f8cfb8708e9825",
+  "original_runtime_sha256": "10a51ad0961fa0024790f1882dff517fe8a2ae87c798a44a5886094ed562bd48",
+  "source_sha256": "cc7fcfd880c28c0eca49b45d6dc8441ebe8f00a1dbbd9c1e995e6ca31755a5f6",
+  "runtime_sha256": "fa9406ad62ce9514fbb825bc99a123c57a14f0414a83aa249c572760ccdbc4c1",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          740,
+          2136,
+          1420
+        ],
+        "after_counts": [
+          740,
+          2136,
+          1420
+        ]
+      },
+      "pigment": {
+        "uv_texels": 170235,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.20951604843139648,
+        "max_color_delta": 0.36551445722579956
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 1420
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          237,
+          632,
+          419
+        ],
+        "after_counts": [
+          237,
+          632,
+          419
+        ]
+      },
+      "pigment": {
+        "uv_texels": 20773,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.21064338088035583,
+        "max_color_delta": 0.3588815927505493
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 419
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "graze_walk",
+    "alert",
+    "drink",
+    "groom",
+    "rest",
+    "rise",
+    "kick_defense",
+    "listen",
+    "stretch",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/Mule_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/Mule_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Mule_mobile.glb"
+}

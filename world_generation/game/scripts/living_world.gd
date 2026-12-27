@@ -22,6 +22,7 @@ var game_speed:=8.0
 var visual_seconds:=0.0
 var actor_snapshots:Array[Dictionary]=[]
 var displays:Dictionary={}
+var visual_retry_after:Dictionary={}
 var watched_by_chunk:Dictionary={}
 var watched_candidates:Dictionary={}
 var visual_stages:Dictionary={}
@@ -46,7 +47,10 @@ func focus(w,lat:float,lon:float)->void:
 	# baseline cohorts. The simulation owner is exclusively used by worker or main.
 	if ecology!=null and w==world:
 		var key:String=ecology.key(ecology.tile(lat,lon))
-		if key==focus_key and requested.is_empty():return
+		if key==focus_key and requested.is_empty():
+			if focus_job==null and w.distance_m(focus_lat,focus_lon,lat,lon)>32:
+				focus_lat=lat;focus_lon=lon;last_published=-1
+			return
 	requested={"world":w,"lat":lat,"lon":lon}
 
 func _reset(w)->bool:
@@ -78,19 +82,31 @@ func _materialize(e,lat:float,lon:float)->int:
 	return e.activate_region(lat,lon)
 
 func watch_chunk(c:Vector2i,items:Array)->void:
+	# A canonical geographic plant belongs to exactly one visible chunk.
+	# Replace a duplicate watch instead of leaving stale candidate projections.
+	if watched_by_chunk.has(c):unwatch_chunk(c)
 	var ids:Dictionary={}
 	for row in items:
 		if str(row.id).begins_with("PLANT:"):
 			ids[row.id]=row.asset;watched_candidates[row.id]=row
 	watched_by_chunk[c]=ids
-	if plants!=null and focus_job==null:_refresh_plants()
+	if plants!=null and focus_job==null:
+		var changes:Array=[]
+		_refresh_plant_ids(ids,changes)
+		if not changes.is_empty():vegetation_changed.emit(changes)
 
 func unwatch_chunk(c:Vector2i)->void:
-	for id in watched_by_chunk.get(c,{}):watched_candidates.erase(id)
+	for id in watched_by_chunk.get(c,{}):
+		watched_candidates.erase(id)
+		# These are derived render snapshots only. The actual PlantEcology
+		# record and ongoing falling state/journal remain authoritative.
+		visual_stages.erase(id)
+		visual_scales.erase(id)
 	watched_by_chunk.erase(c)
 
 func clear_watches()->void:
 	watched_by_chunk.clear();watched_candidates.clear()
+	visual_stages.clear();visual_scales.clear()
 
 func vegetation_visual(id:String,asset:String)->Dictionary:
 	if not id.begins_with("PLANT:"):return {"visible":true,"state":"mature","mesh":asset+"_R1","fall_angle":0.0}
@@ -104,15 +120,20 @@ func _refresh_plants()->void:
 	if plants==null:return
 	var changes:Array=[]
 	for key in watched_by_chunk:
-		var ids:Dictionary=watched_by_chunk[key]
-		for id in ids:
-			var state:String=plants.visual_stage(id)
-			if state.is_empty():state="mature"
-			var old:String=visual_stages.get(id,"mature")
-			var scale:float=plants.visual_scale(id) if plants.has_method("visual_scale") and plants.plants.has(id) else 1.0
-			if old!=state or absf(scale-float(visual_scales.get(id,1.0)))>.01:
-				visual_stages[id]=state;visual_scales[id]=scale;changes.append(id)
+		_refresh_plant_ids(watched_by_chunk[key],changes)
 	if not changes.is_empty():vegetation_changed.emit(changes)
+
+func _refresh_plant_ids(ids:Dictionary,changes:Array)->void:
+	# Watch additions only require this new chunk's immutable IDs. Full
+	# refresh remains necessary on authoritative ecology publications.
+	var supports_scale:bool=plants.has_method("visual_scale")
+	for id in ids:
+		var state:String=plants.visual_stage(id)
+		if state.is_empty():state="mature"
+		var old:String=visual_stages.get(id,"mature")
+		var scale:float=plants.visual_scale(id) if supports_scale and plants.plants.has(id) else 1.0
+		if old!=state or absf(scale-float(visual_scales.get(id,1.0)))>.01:
+			visual_stages[id]=state;visual_scales[id]=scale;changes.append(id)
 
 func cut_nearest()->void:
 	pending_cut=true;message="Tree harvest queued"
@@ -196,18 +217,24 @@ func _present(delta:float)->void:
 	if world==null:return
 	var desired:Dictionary={}
 	var newly_created:=0
+	var focus_xy:Array=world.local_xy(focus_lat,focus_lon)
+	var visual_center:=Vector2(float(focus_xy[0]),float(focus_xy[1]))
 	for actor in actor_snapshots:
 		desired[actor.id]=true
 		var next:Vector3=actor.render_position
 		if not displays.has(actor.id):
-			if newly_created>=1:continue
+			if newly_created>=1 or float(visual_retry_after.get(actor.id,0.0))>visual_seconds:continue
 			displays[actor.id]=next
 			newly_created+=1
 		else:displays[actor.id]=displays[actor.id].lerp(next,clampf(delta*7.0,0,1))
 		var snap:Dictionary=actor.duplicate(true)
-		snap.visual_detail="near" if Vector2(next.x,next.z).length()<230 else "far"
+		snap.visual_detail="near" if Vector2(next.x,next.z).distance_to(visual_center)<230 else "far"
 		if not presenter.show_entity(snap,displays[actor.id],PI-actor.bearing,actor.action):
 			displays.erase(actor.id)
+			visual_retry_after[actor.id]=visual_seconds+(0.12 if presenter.get_last_error().begins_with("Preparing") else 2.0)
+		else:visual_retry_after.erase(actor.id)
+	for id in visual_retry_after.keys():
+		if not desired.has(id):visual_retry_after.erase(id)
 	for id in displays.keys():
 		if not desired.has(id):presenter.remove_entity(id);displays.erase(id)
 	placed_animals=displays.size()
@@ -275,3 +302,8 @@ func accept_gather_visual(source_id:String,asset_id:String,kind:String)->void:
 		fall_ids[source_id]=asset_id
 		harvest_id=source_id;vegetation_changed.emit([source_id])
 	_refresh_plants()
+
+func reset_visual_focus()->void:
+	# Geodetic anchor changes invalidate render-local positions only.
+	if presenter!=null:presenter.clear_entities()
+	displays.clear();visual_retry_after.clear();actor_snapshots.clear();placed_animals=0;last_published=-1

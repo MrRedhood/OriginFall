@@ -1,0 +1,26 @@
+{
+  "id": "PAN-000005",
+  "lod_triangle_counts": {
+    "PAN-000005_R0": 1480,
+    "PAN-000005_R1": 484,
+    "PAN-000005_R2": 194
+  },
+  "bone_count": 25,
+  "clips": [
+    "PAN-000005_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "display"
+  ]
+}

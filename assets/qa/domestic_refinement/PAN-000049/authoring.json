@@ -1,0 +1,115 @@
+{
+  "id": "PAN-000049",
+  "kind": "dog",
+  "name": "DomesticDog",
+  "original_source_sha256": "1b73dd1fb211e8dc47ee56702ce03776468d066ced860142a01e3762340745a2",
+  "original_runtime_sha256": "dc6281ba24096242e6b4e0df613f4d4931a04aab6579fdf4c95b76a377ecc357",
+  "source_sha256": "79e4a32eab5116272cdc234f03c562494a75da01db20f8e6294a926c431da6cf",
+  "runtime_sha256": "8d485b25e40a5ec39fc11cc96ea5992d5ee4de91fd391b9cb7f3f2efb17cdebd",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          579,
+          1651,
+          1095
+        ],
+        "after_counts": [
+          579,
+          1651,
+          1095
+        ]
+      },
+      "pigment": {
+        "uv_texels": 168518,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.23132458329200745,
+        "max_color_delta": 0.47376543283462524
+      },
+      "geometry": {
+        "vertices_changed": 117,
+        "maximum_displacement_m": 0.02065562643110752
+      },
+      "triangles": 1095
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          177,
+          458,
+          300
+        ],
+        "after_counts": [
+          177,
+          458,
+          300
+        ]
+      },
+      "pigment": {
+        "uv_texels": 17723,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.23603548109531403,
+        "max_color_delta": 0.4730759859085083
+      },
+      "geometry": {
+        "vertices_changed": 44,
+        "maximum_displacement_m": 0.020442526787519455
+      },
+      "triangles": 300
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "sniff_walk",
+    "alert",
+    "drink",
+    "groom",
+    "rest",
+    "rise",
+    "social_rub",
+    "howl_pose",
+    "leap",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/DomesticDog_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/DomesticDog_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/DomesticDog_mobile.glb"
+}

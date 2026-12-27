@@ -1,0 +1,140 @@
+extends Node
+## Observational developer-preview startup probe. No state/stock/time changes.
+## Included only in isolated developer APK stage. Runs once, then yields no work.
+## Linux verification may opt in to --preview-probe-exit; normal app remains open.
+const TIMEOUT_MS:=180000
+const MAX_REPORT_SAMPLES:=256
+var _started:int
+var _ready_at:int=-1
+var _reported:=false
+var _exit_after:=false
+var _frame_ms:Array[float]=[]
+var _last_sample:int=0
+var _last_frame:int=0
+var _menu_sig:=""
+var _world_started:int=-1
+var _world_requested:int=-1
+var _qa_phase:=0
+var _world_seed_text:=""
+var _has_menu:=false
+
+func _ready()->void:
+	_started=Time.get_ticks_msec()
+	_exit_after="--preview-probe-exit" in OS.get_cmdline_user_args()
+	print("ORIGINFALL_PREVIEW_PROBE_START ",JSON.stringify({"schema":1,"renderer_requested":"gl_compatibility","os":OS.get_name(),"debug":OS.is_debug_build(),"engine":str(Engine.get_version_info().get("string",""))}))
+
+func _safe_count(value)->int:
+	if value is Array or value is Dictionary:return value.size()
+	return -1
+
+func _p(value:Object,key:String,default_value=null):
+	if value==null:return default_value
+	for item in value.get_property_list():
+		if str(item.get("name",""))==key:return value.get(key)
+	return default_value
+
+func _center(control:Control)->Array[int]:
+	var v:Vector2=control.get_screen_transform()*(control.size*0.5)
+	return [roundi(v.x),roundi(v.y)]
+
+func _menu_page(menu:Control,now:int)->void:
+	if now-_last_sample<180:return
+	_last_sample=now
+	var play=menu.find_child("PlayButton",true,false)
+	var settings=menu.find_child("SettingsButton",true,false)
+	var exit_button=menu.find_child("ExitButton",true,false)
+	if play is Button and settings is Button and exit_button is Button and play.visible and play.size.x>1 and settings.size.x>1 and exit_button.size.x>1:
+		var payload={"schema":1,"play":_center(play),"settings":_center(settings),"exit":_center(exit_button),"window_px":[get_window().size.x,get_window().size.y]}
+		var sig="home:"+JSON.stringify(payload)
+		if sig!=_menu_sig:
+			_menu_sig=sig;print("ORIGINFALL_MENU_HOME ",JSON.stringify(payload))
+		if _exit_after and _qa_phase==0:
+			_qa_phase=1;play.pressed.emit()
+		return
+	var seed=menu.find_child("WorldSeed",true,false)
+	var start=menu.find_child("StartNewButton",true,false)
+	if seed is LineEdit and start is Button and seed.visible and seed.size.x>1 and start.size.x>1:
+		if not start.button_down.is_connected(_mark_world_request):
+			start.button_down.connect(_mark_world_request)
+		var payload={"schema":1,"seed":_center(seed),"start":_center(start),"reference_seed_entered":seed.text=="20261227","start_enabled":not start.disabled,"window_px":[get_window().size.x,get_window().size.y]}
+		var sig="play:"+JSON.stringify(payload)
+		if sig!=_menu_sig:
+			_menu_sig=sig;print("ORIGINFALL_MENU_PLAY ",JSON.stringify(payload))
+		if _exit_after and _qa_phase==1:
+			_qa_phase=2;seed.text="20261227";seed.text_changed.emit(seed.text);_mark_world_request();start.pressed.emit()
+
+func _mark_world_request()->void:
+	_world_requested=Time.get_ticks_msec()
+
+func _process(_delta:float)->void:
+	if _reported:return
+	var now:=Time.get_ticks_msec()
+	var active:=get_tree().current_scene
+	var scene:Node=active
+	if active!=null and str(active.scene_file_path).ends_with("world_menu_controller.tscn"):
+		_has_menu=true
+		var world_node=_p(active,"world")
+		if world_node==null:
+			var menu=_p(active,"menu")
+			if menu is Control:_menu_page(menu,now)
+			# A normal user can remain in the menu indefinitely. Only an explicit
+			# headless QA run has a bounded menu timeout.
+			if _exit_after and now-_started>30000:
+				_reported=true;set_process(false);print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify({"schema":1,"ok":false,"reason":"menu_input_timeout"}));get_tree().quit(1)
+			return
+		if world_node is Node:scene=world_node
+	if scene!=null and _world_started<0:_world_started=_world_requested if _world_requested>=0 else now
+	var chunk_count:=0
+	var actor_count:=0
+	var plant_count:=0
+	var rendered:=0
+	var needed_count:=0
+	var missing_count:=0
+	var decoration_count:=0
+	var pending_count:=0
+	var animal_pending_count:=0
+	var animal_failed_count:=0
+	var chunk_apply_max_ms:=0
+	var decoration_apply_max_ms:=0
+	var life_ready:=false
+	var workshop_ready:=false
+	var ui_ready:=false
+	if scene!=null:
+		var geography=_p(scene,"world")
+		_world_seed_text=str(_p(geography,"world_seed",""))
+		var living=_p(scene,"living")
+		var work=_p(scene,"workshop")
+		chunk_count=_safe_count(_p(scene,"chunks",{}))
+		needed_count=_safe_count(_p(scene,"needed_cells",[]))
+		missing_count=_safe_count(_p(scene,"pack_failures",{}))
+		decoration_count=_safe_count(_p(scene,"decoration_queue",[]))
+		pending_count=_safe_count(_p(scene,"pack_requests",{}))
+		chunk_apply_max_ms=int(_p(scene,"max_chunk_apply_ms",0))
+		decoration_apply_max_ms=int(_p(scene,"max_decoration_apply_ms",0))
+		life_ready=bool(_p(living,"ready_for_life",false))
+		var presenter=_p(living,"presenter")
+		animal_pending_count=_safe_count(_p(presenter,"_pending_packs",{}))
+		animal_failed_count=_safe_count(_p(presenter,"_failed_packs",{}))
+		var ecology=_p(living,"ecology")
+		var plants=_p(living,"plants")
+		actor_count=_safe_count(_p(ecology,"entities",{}))
+		plant_count=_safe_count(_p(plants,"plants",{}))
+		rendered=int(_p(living,"placed_animals",0))
+		workshop_ready=bool(_p(work,"ready",false))
+		ui_ready=_p(scene,"camera")!=null and _p(scene,"profile_panel")!=null and _p(scene,"construction_panel")!=null and _p(scene,"recipe_book")!=null
+	var scene_ready=scene!=null and needed_count>0 and chunk_count==needed_count and missing_count==0 and decoration_count==0 and pending_count==0 and animal_pending_count==0 and animal_failed_count==0 and life_ready and actor_count>0 and plant_count>0 and rendered>0 and workshop_ready and ui_ready
+	if scene_ready:
+		if _ready_at<0:_ready_at=now;_last_frame=now
+		elif _frame_ms.size()<MAX_REPORT_SAMPLES:
+			_frame_ms.append(float(now-_last_frame));_last_frame=now
+	var timeout:=_world_started>=0 and now-_world_started>=TIMEOUT_MS
+	# Collect an actual steady startup window; not physical-phone FPS or game benchmark.
+	if not timeout and (_ready_at<0 or now-_ready_at<2000 or _frame_ms.size()<16):return
+	_reported=true
+	set_process(false)
+	var ok=scene_ready and _ready_at>=0 and _frame_ms.size()>=16
+	var sorted:=_frame_ms.duplicate();sorted.sort()
+	var p95:=float(sorted[clampi(ceili(sorted.size()*0.95)-1,0,sorted.size()-1)]) if not sorted.is_empty() else -1.0
+	var report={"schema":1,"ok":ok,"elapsed_ms":now-_started,"world_elapsed_ms":now-_world_started,"world_seed":_world_seed_text,"actual_menu":_has_menu,"settled_ms":_ready_at-_started if _ready_at>=0 else -1,"chunks":chunk_count,"expected_chunks":needed_count,"animal_entities":actor_count,"plant_entities":plant_count,"rendered_animals":rendered,"life_ready":life_ready,"workshop_ready":workshop_ready,"ui_ready":ui_ready,"missing_packs":missing_count,"pending_pack_requests":pending_count,"pending_animal_packs":animal_pending_count,"failed_animal_packs":animal_failed_count,"pending_decorations":decoration_count,"max_chunk_apply_ms":chunk_apply_max_ms,"max_decoration_apply_ms":decoration_apply_max_ms,"process_frame_samples":sorted.size(),"p95_process_frame_ms":p95,"static_memory_bytes":OS.get_static_memory_usage(),"static_memory_peak_bytes":OS.get_static_memory_peak_usage(),"renderer":RenderingServer.get_current_rendering_method(),"engine":str(Engine.get_version_info().get("string","")),"os":OS.get_name()}
+	print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify(report))
+	if _exit_after:get_tree().quit(0 if ok else 1)

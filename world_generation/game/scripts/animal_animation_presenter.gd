@@ -205,7 +205,7 @@ func _limit_native(player: AnimationPlayer, entry: Dictionary, model: Node3D, sk
         player.remove_animation_library(lib)
     return player.add_animation_library("", keep) == OK
 
-func _create_motion_player(model: Node3D, skeleton: Skeleton3D, species: String) -> AnimationPlayer:
+func _create_motion_player(model: Node3D, skeleton: Skeleton3D, species: String, wanted:Dictionary) -> AnimationPlayer:
     var player = AnimationPlayer.new()
     player.name = "LifeMotionPlayer"
     player.root_node = NodePath("..")
@@ -215,6 +215,7 @@ func _create_motion_player(model: Node3D, skeleton: Skeleton3D, species: String)
     skeleton.reset_bone_poses()
     var skeleton_path = String(model.get_path_to(skeleton))
     for action in authored:
+        if not wanted.has(action):continue
         var definition: Dictionary = authored[action]
         var times: Array = definition["times"]
         var animation = Animation.new()
@@ -272,11 +273,11 @@ func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
         return {}
     var keep: Dictionary = {}
     _remember_ancestors(mesh, model, keep)
-    var skeleton: Skeleton3D = null
+    var skeleton: Skeleton3D = mesh.get_node_or_null(mesh.skeleton) as Skeleton3D
+    if skeleton!=null:_remember_ancestors(skeleton,model,keep)
     var native: AnimationPlayer = null
     var overlay: AnimationPlayer = null
     if near:
-        skeleton = mesh.get_node_or_null(mesh.skeleton) as Skeleton3D
         if skeleton == null:
             _last_error = "Animal mesh has no runtime skeleton: " + mesh_name
             model.free()
@@ -294,10 +295,18 @@ func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
             return {}
     _prune(model, keep)
     if near:
-        overlay = _create_motion_player(model, skeleton, String(entry["species_id"]))
-        if overlay == null:
-            model.free()
-            return {}
+        var needed_authored:Dictionary={}
+        for spec in entry.actions.values():
+            if spec.get("kind")=="authored":needed_authored[str(spec.clip)]=true
+        if not needed_authored.is_empty():
+            overlay = _create_motion_player(model,skeleton,String(entry["species_id"]),needed_authored)
+            if overlay == null:
+                model.free()
+                return {}
+    elif skeleton!=null:
+        # A refined R1 may retain skinning for predictable bind pose. Keep
+        # its single static rig, but no AnimationPlayer or offscreen updates.
+        skeleton.reset_bone_poses()
     model.name = "AnimalVisual"
     var wrapper = Node3D.new()
     wrapper.name = "AnimalEntity"

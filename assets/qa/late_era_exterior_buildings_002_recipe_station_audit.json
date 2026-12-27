@@ -1,0 +1,527 @@
+{
+  "schema": 1,
+  "current_catalog_sha256": "032a1f127a2531c7b76b74d6687bc2ccf9519533e9c7d968f69ffd6eb7f3b20e",
+  "completed_register_blob": "f83dc80d7b1da5a41afd55596383f6be4a1d7fae",
+  "current_recipe_count": 364,
+  "current_station_count": 72,
+  "missing_current_station_visuals": 0,
+  "existing_stations": {
+    "BLD-000031": {
+      "name": "Communal Fire Hearth",
+      "recipe_count": 14,
+      "verified_register_row": "| ✅ | BLD-000031 | Communal Fire Hearth | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000040": {
+      "name": "Village Pottery Kiln",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | BLD-000040 | Village Pottery Kiln | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000064": {
+      "name": "Fish Drying Platform",
+      "recipe_count": 5,
+      "verified_register_row": "| ✅ | BLD-000064 | Fish Drying Platform | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000075": {
+      "name": "Grain Grinding Hut",
+      "recipe_count": 23,
+      "verified_register_row": "| ✅ | BLD-000075 | Grain Grinding Hut | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000076": {
+      "name": "Hand-Press Oil Workshop",
+      "recipe_count": 12,
+      "verified_register_row": "| ✅ | BLD-000076 | Hand-Press Oil Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000077": {
+      "name": "Fermentation House",
+      "recipe_count": 5,
+      "verified_register_row": "| ✅ | BLD-000077 | Fermentation House | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000078": {
+      "name": "Community Bread Oven",
+      "recipe_count": 10,
+      "verified_register_row": "| ✅ | BLD-000078 | Community Bread Oven | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000085": {
+      "name": "Smoke-Curing Hut",
+      "recipe_count": 6,
+      "verified_register_row": "| ✅ | BLD-000085 | Smoke-Curing Hut | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000094": {
+      "name": "Vegetable Tannery",
+      "recipe_count": 5,
+      "verified_register_row": "| ✅ | BLD-000094 | Vegetable Tannery | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000095": {
+      "name": "Leatherworking Workshop",
+      "recipe_count": 5,
+      "verified_register_row": "| ✅ | BLD-000095 | Leatherworking Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000100": {
+      "name": "Felt-Making Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000100 | Felt-Making Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000103": {
+      "name": "Butter-Churning Hut",
+      "recipe_count": 4,
+      "verified_register_row": "| ✅ | BLD-000103 | Butter-Churning Hut | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000104": {
+      "name": "Cheesemaking Hut",
+      "recipe_count": 3,
+      "verified_register_row": "| ✅ | BLD-000104 | Cheesemaking Hut | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000106": {
+      "name": "Dairy Processing House",
+      "recipe_count": 6,
+      "verified_register_row": "| ✅ | BLD-000106 | Dairy Processing House | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000112": {
+      "name": "Flax Breaking Workshop",
+      "recipe_count": 5,
+      "verified_register_row": "| ✅ | BLD-000112 | Flax Breaking Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000114": {
+      "name": "Cotton Ginning Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000114 | Cotton Ginning Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000116": {
+      "name": "Herbal Drying House",
+      "recipe_count": 30,
+      "verified_register_row": "| ✅ | BLD-000116 | Herbal Drying House | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000117": {
+      "name": "Dye Extraction Workshop",
+      "recipe_count": 14,
+      "verified_register_row": "| ✅ | BLD-000117 | Dye Extraction Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000118": {
+      "name": "Basket Weaving Hut",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000118 | Basket Weaving Hut | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000119": {
+      "name": "Rope-Making Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000119 | Rope-Making Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000120": {
+      "name": "Plant Starch Processing Hut",
+      "recipe_count": 10,
+      "verified_register_row": "| ✅ | BLD-000120 | Plant Starch Processing Hut | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000132": {
+      "name": "Timber Drying Shelter",
+      "recipe_count": 4,
+      "verified_register_row": "| ✅ | BLD-000132 | Timber Drying Shelter | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000133": {
+      "name": "Primitive Wood Splitting Yard",
+      "recipe_count": 14,
+      "verified_register_row": "| ✅ | BLD-000133 | Primitive Wood Splitting Yard | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000139": {
+      "name": "Electric Sawmill",
+      "recipe_count": 10,
+      "verified_register_row": "| ✅ | BLD-000139 | Electric Sawmill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000158": {
+      "name": "Timber Frame Construction Workshop",
+      "recipe_count": 17,
+      "verified_register_row": "| ✅ | BLD-000158 | Timber Frame Construction Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000159": {
+      "name": "Plywood and Veneer Factory",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000159 | Plywood and Veneer Factory | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000195": {
+      "name": "Stonecutting Workshop",
+      "recipe_count": 18,
+      "verified_register_row": "| ✅ | BLD-000195 | Stonecutting Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000196": {
+      "name": "Stone Polishing Workshop",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | BLD-000196 | Stone Polishing Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000197": {
+      "name": "Gravel Screening Yard",
+      "recipe_count": 36,
+      "verified_register_row": "| ✅ | BLD-000197 | Gravel Screening Yard | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000221": {
+      "name": "Copper Casting Foundry",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000221 | Copper Casting Foundry | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000223": {
+      "name": "Bronze Casting Foundry",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | BLD-000223 | Bronze Casting Foundry | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000225": {
+      "name": "Steel Casting Foundry",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000225 | Steel Casting Foundry | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000234": {
+      "name": "Iron Forging Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000234 | Iron Forging Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000235": {
+      "name": "Steel Forging Workshop",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | BLD-000235 | Steel Forging Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000241": {
+      "name": "Copper Metal Finishing Works",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | BLD-000241 | Copper Metal Finishing Works | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000262": {
+      "name": "Fired Clay Kiln Complex",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | BLD-000262 | Fired Clay Kiln Complex | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000282": {
+      "name": "Fired Clay Tile Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000282 | Fired Clay Tile Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000298": {
+      "name": "Gypsum Masonry Works",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000298 | Gypsum Masonry Works | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000299": {
+      "name": "Concrete Masonry Works",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | BLD-000299 | Concrete Masonry Works | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000311": {
+      "name": "Wheat Grinding Mill",
+      "recipe_count": 5,
+      "verified_register_row": "| ✅ | BLD-000311 | Wheat Grinding Mill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000313": {
+      "name": "Rye Grinding Mill",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000313 | Rye Grinding Mill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000314": {
+      "name": "Oat Grinding Mill",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000314 | Oat Grinding Mill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000315": {
+      "name": "Rice Grinding Mill",
+      "recipe_count": 3,
+      "verified_register_row": "| ✅ | BLD-000315 | Rice Grinding Mill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000317": {
+      "name": "Millet Grinding Mill",
+      "recipe_count": 4,
+      "verified_register_row": "| ✅ | BLD-000317 | Millet Grinding Mill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000318": {
+      "name": "Sorghum Grinding Mill",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000318 | Sorghum Grinding Mill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000319": {
+      "name": "Buckwheat Grinding Mill",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000319 | Buckwheat Grinding Mill | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000331": {
+      "name": "Wheat Baking House",
+      "recipe_count": 4,
+      "verified_register_row": "| ✅ | BLD-000331 | Wheat Baking House | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000341": {
+      "name": "Wheat Food Packaging Works",
+      "recipe_count": 4,
+      "verified_register_row": "| ✅ | BLD-000341 | Wheat Food Packaging Works | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000405": {
+      "name": "Silk Fiber Preparation House",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000405 | Silk Fiber Preparation House | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000411": {
+      "name": "Flax Spinning Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000411 | Flax Spinning Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000413": {
+      "name": "Cotton Spinning Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000413 | Cotton Spinning Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000414": {
+      "name": "Wool Spinning Workshop",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000414 | Wool Spinning Workshop | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000421": {
+      "name": "Flax Weaving Hall",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000421 | Flax Weaving Hall | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000423": {
+      "name": "Cotton Weaving Hall",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000423 | Cotton Weaving Hall | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000424": {
+      "name": "Wool Weaving Hall",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-000424 | Wool Weaving Hall | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000631": {
+      "name": "River Fish Catch Processing House",
+      "recipe_count": 4,
+      "verified_register_row": "| ✅ | BLD-000631 | River Fish Catch Processing House | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000928": {
+      "name": "Electricity Applied Research Laboratory",
+      "recipe_count": 4,
+      "verified_register_row": "| ✅ | BLD-000928 | Electricity Applied Research Laboratory | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-000929": {
+      "name": "Computing Applied Research Laboratory",
+      "recipe_count": 3,
+      "verified_register_row": "| ✅ | BLD-000929 | Computing Applied Research Laboratory | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-001161": {
+      "name": "Orbital Fabrication Module",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-001161 | Orbital Fabrication Module | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-001167": {
+      "name": "Vacuum Fabrication Module",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-001167 | Vacuum Fabrication Module | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-001170": {
+      "name": "Closed Loop Fabrication Module",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-001170 | Closed Loop Fabrication Module | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "BLD-001181": {
+      "name": "Orbital Life Support Module",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | BLD-001181 | Orbital Life Support Module | [asset_status.md](docs/assets/asset_status.md) |"
+    },
+    "PBL-000014": {
+      "name": "Sugar mill factory exterior",
+      "recipe_count": 3,
+      "verified_register_row": "| ✅ | PBL-000014 | Sugar mill factory exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000018": {
+      "name": "Spice grinding and packing workshop",
+      "recipe_count": 11,
+      "verified_register_row": "| ✅ | PBL-000018 | Spice grinding and packing workshop | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000020": {
+      "name": "Fruit jam and preserves workshop",
+      "recipe_count": 6,
+      "verified_register_row": "| ✅ | PBL-000020 | Fruit jam and preserves workshop | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000023": {
+      "name": "Noodle and pasta processing factory",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | PBL-000023 | Noodle and pasta processing factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000024": {
+      "name": "Dairy pasteurization and bottling plant",
+      "recipe_count": 3,
+      "verified_register_row": "| ✅ | PBL-000024 | Dairy pasteurization and bottling plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000029": {
+      "name": "Coffee roasting and grinding plant",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | PBL-000029 | Coffee roasting and grinding plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000030": {
+      "name": "Cocoa bean roasting and chocolate factory",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | PBL-000030 | Cocoa bean roasting and chocolate factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000033": {
+      "name": "Food packaging and labelling factory",
+      "recipe_count": 8,
+      "verified_register_row": "| ✅ | PBL-000033 | Food packaging and labelling factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |"
+    },
+    "PBL-000151": {
+      "name": "Steel rolling and fabrication works",
+      "recipe_count": 2,
+      "verified_register_row": "| ✅ | PBL-000151 | Steel rolling and fabrication works | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |"
+    },
+    "PBL-000157": {
+      "name": "Electronic circuit board assembly factory",
+      "recipe_count": 1,
+      "verified_register_row": "| ✅ | PBL-000157 | Electronic circuit board assembly factory | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |"
+    }
+  },
+  "future_candidate_stations": {
+    "BLD-003446": {
+      "name": "Advanced ceramic composites plant",
+      "role": "advanced construction material",
+      "usage": "Composite ceramics production station candidate; use future canonical material recipes only if defined.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "canonical_source_lines": [
+        14118,
+        14130
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-003536": {
+      "name": "Civilian robot assembly plant",
+      "role": "civilian automation equipment",
+      "usage": "Civilian robot fabrication station candidate; future machine assembly recipes and component inventory.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "canonical_source_lines": [
+        15332,
+        15344
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-003581": {
+      "name": "Semiconductor packaging plant",
+      "role": "semiconductor packaging",
+      "usage": "Chip packaging and component handling station candidate; existing circuit board assembly remains PBL-000157.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "canonical_source_lines": [
+        15939,
+        15951
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-005676": {
+      "name": "Microfabrication workshop",
+      "role": "precision prototype fabrication",
+      "usage": "Small research and prototype station candidate.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        784,
+        793
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-005791": {
+      "name": "Geopolymer works",
+      "role": "alternative construction binder",
+      "usage": "Geopolymer material factory station candidate.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        1946,
+        1955
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-006631": {
+      "name": "High-speed rail depot",
+      "role": "high-speed passenger rail service",
+      "usage": "Depot exterior; future route, fleet service and passenger network association.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        10430,
+        10439
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-006676": {
+      "name": "Automated maritime terminal",
+      "role": "civil maritime logistics",
+      "usage": "Modern port terminal exterior; future cargo or logistics station.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        10884,
+        10893
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-006876": {
+      "name": "Planetary governance forum",
+      "role": "planetary governance",
+      "usage": "Future civic institutions and council function, not production.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        12904,
+        12913
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-006916": {
+      "name": "Orbital rescue control station",
+      "role": "civil orbital emergency coordination",
+      "usage": "Future emergency coordination and rescue management, not spacecraft engineering.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        13308,
+        13317
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-007076": {
+      "name": "Planetary ecosystem repair center",
+      "role": "large-scale ecosystem restoration",
+      "usage": "Multi-habitat ecology research/restoration station candidate.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        14924,
+        14933
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-007136": {
+      "name": "Lunar water processing station",
+      "role": "extraterrestrial water availability",
+      "usage": "Future lunar water-resource service candidate, exterior only.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        15532,
+        15541
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-007166": {
+      "name": "Superconductor fabrication laboratory",
+      "role": "advanced electrical material",
+      "usage": "Specialized materials fabrication station candidate.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        15836,
+        15845
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-007176": {
+      "name": "Advanced battery materials plant",
+      "role": "advanced battery feedstock",
+      "usage": "Upstream future materials station; downstream battery cell PBL-000158 remains distinct.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        15936,
+        15945
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    },
+    "BLD-007181": {
+      "name": "Metamaterial fabrication center",
+      "role": "far-future fictional materials",
+      "usage": "Future speculative material station, no invented recipe.",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "canonical_source_lines": [
+        15986,
+        15995
+      ],
+      "implementation_status": "visual only after Blender/Godot QA; no recipe or game integration implied"
+    }
+  },
+  "rule": "Do not alter or duplicate any current recipes to attach these new visual assets. Add future data-driven gameplay functions only with explicit implemented canonical requirements, approved recipe inputs/outputs and validated placement."
+}

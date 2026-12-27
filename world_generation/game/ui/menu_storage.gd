@@ -1,7 +1,10 @@
 extends RefCounted
 ## Small metadata/settings only. World JSON is validated by the actual world restore implementation.
+const QualityProfiles = preload("res://game/scripts/preview_quality_profiles.gd")
+const SETTINGS_SCHEMA := 2
 const SAVE_PREFIX := "originfall_world_"
 const SAVE_SUFFIX := ".json"
+const PREVIOUS_SUFFIX := ".json.prev"
 const META_SUFFIX := ".menu.json"
 const MAX_METADATA_BYTES := 4096
 const MAX_SETTINGS_BYTES := 4096
@@ -14,6 +17,27 @@ func _init(directory: String = "user://") -> void:
 
 func save_path(seed: int) -> String:
 	return base_dir.path_join(SAVE_PREFIX + str(seed) + SAVE_SUFFIX)
+
+func previous_save_path(seed: int) -> String:
+	return base_dir.path_join(SAVE_PREFIX + str(seed) + PREVIOUS_SUFFIX)
+
+func save_exists(seed: int) -> bool:
+	# Even an empty, corrupt or unreadable generation protects its seed from
+	# accidental Start New overwrite; only restore authority can inspect contents.
+	return FileAccess.file_exists(save_path(seed)) or FileAccess.file_exists(previous_save_path(seed)) or DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(save_path(seed))) or DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(previous_save_path(seed)))
+
+func _generation_stat(path: String) -> Dictionary:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return {}
+	var size := f.get_length()
+	f.close()
+	if size <= 0:
+		return {}
+	return {"bytes": size, "updated_unix": int(FileAccess.get_modified_time(path))}
+
+func has_load_candidate(seed: int) -> bool:
+	return seed != 0 and (not _generation_stat(save_path(seed)).is_empty() or not _generation_stat(previous_save_path(seed)).is_empty())
 
 func meta_path(seed: int) -> String:
 	return base_dir.path_join(SAVE_PREFIX + str(seed) + META_SUFFIX)
@@ -68,6 +92,7 @@ func save_metadata(seed: int, game_day: int) -> bool:
 
 func list_worlds() -> Dictionary:
 	var result: Array[Dictionary] = []
+	var seen: Dictionary = {}
 	var dir := DirAccess.open(base_dir)
 	var scanned := 0
 	var truncated := false
@@ -80,21 +105,28 @@ func list_worlds() -> Dictionary:
 		if scanned > MAX_SCAN_ENTRIES:
 			truncated = true
 			break
-		if not dir.current_is_dir() and filename.begins_with(SAVE_PREFIX) and filename.ends_with(SAVE_SUFFIX):
-			var seed_text := filename.trim_prefix(SAVE_PREFIX).trim_suffix(SAVE_SUFFIX)
-			if canonical_seed(seed_text) and seed_text != "0":
-				var seed := seed_text.to_int()
-				var file := FileAccess.open(save_path(seed), FileAccess.READ)
-				# A file stat + mode check only; never deserialize world files in the menu.
-				if file != null and file.get_length() > 0:
-					var record: Dictionary = {"seed": seed, "metadata_valid": false, "day": -1, "updated_unix": int(FileAccess.get_modified_time(save_path(seed))), "file_bytes": file.get_length()}
-					file.close()
-					var meta := _read_small_json(meta_path(seed), MAX_METADATA_BYTES)
-					if _valid_metadata(seed, meta):
-						record.metadata_valid = true
-						record.day = int(meta.day)
-						record.updated_unix = int(meta.updated_unix)
-					result.append(record)
+		if not dir.current_is_dir() and filename.begins_with(SAVE_PREFIX):
+			var suffix := PREVIOUS_SUFFIX if filename.ends_with(PREVIOUS_SUFFIX) else SAVE_SUFFIX if filename.ends_with(SAVE_SUFFIX) else ""
+			if not suffix.is_empty():
+				var seed_text := filename.trim_prefix(SAVE_PREFIX).trim_suffix(suffix)
+				if canonical_seed(seed_text) and seed_text != "0":
+					var seed := seed_text.to_int()
+					if not seen.has(seed):
+						seen[seed] = true
+						var current := _generation_stat(save_path(seed))
+						var previous := _generation_stat(previous_save_path(seed))
+						if not current.is_empty() or not previous.is_empty():
+							# Stat only: a nonempty generation may still be corrupt.
+							# When current is absent, its sidecar cannot identify the previous day.
+							var selected := current if not current.is_empty() else previous
+							var record: Dictionary = {"seed": seed, "current_available": not current.is_empty(), "previous_available": not previous.is_empty(), "metadata_valid": false, "day": -1, "updated_unix": selected.updated_unix, "file_bytes": selected.bytes}
+							if record.current_available:
+								var meta := _read_small_json(meta_path(seed), MAX_METADATA_BYTES)
+								if _valid_metadata(seed, meta):
+									record.metadata_valid = true
+									record.day = int(meta.day)
+									record.updated_unix = int(meta.updated_unix)
+							result.append(record)
 		filename = dir.get_next()
 	dir.list_dir_end()
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.updated_unix > b.updated_unix if a.updated_unix != b.updated_unix else a.seed < b.seed)
@@ -104,21 +136,48 @@ func list_worlds() -> Dictionary:
 	return {"worlds": result, "truncated": truncated}
 
 func default_settings() -> Dictionary:
-	return {"schema": 1, "master_volume": 0.75, "menu_scale": 1.0}
+	return {"schema": SETTINGS_SCHEMA, "master_volume": 0.75, "menu_scale": 1.0, "graphics": QualityProfiles.default_preferences()}
 
-func _valid_settings(raw: Dictionary) -> bool:
-	if raw.size() != 3 or raw.get("schema") != 1:
-		return false
+func _valid_audio_accessibility(raw: Dictionary) -> bool:
 	var volume: Variant = raw.get("master_volume")
 	var scale: Variant = raw.get("menu_scale")
 	return (volume is int or volume is float) and is_finite(float(volume)) and volume >= 0.0 and volume <= 1.0 and (scale is int or scale is float) and float(scale) in [1.0, 1.25, 1.5]
 
+func _valid_legacy_settings(raw: Dictionary) -> bool:
+	return raw.size() == 3 and raw.get("schema") == 1 and _valid_audio_accessibility(raw)
+
+func _valid_settings(raw: Dictionary) -> bool:
+	return raw.size() == 4 and raw.get("schema") == SETTINGS_SCHEMA and _valid_audio_accessibility(raw) and QualityProfiles.is_valid(raw.get("graphics"))
+
+func _upgrade_legacy(raw: Dictionary) -> Dictionary:
+	return {"schema": SETTINGS_SCHEMA, "master_volume": float(raw.master_volume), "menu_scale": float(raw.menu_scale), "graphics": QualityProfiles.default_preferences()}
+
+func _canonical_settings(raw: Dictionary) -> Dictionary:
+	return {"schema": SETTINGS_SCHEMA, "master_volume": float(raw.master_volume), "menu_scale": float(raw.menu_scale), "graphics": QualityProfiles.normalize(raw.graphics)}
+
 func read_settings() -> Dictionary:
-	var raw := _read_small_json(base_dir.path_join("originfall_menu_settings.json"), MAX_SETTINGS_BYTES)
-	return raw if _valid_settings(raw) else default_settings()
+	var path := base_dir.path_join("originfall_menu_settings.json")
+	var raw := _read_small_json(path, MAX_SETTINGS_BYTES)
+	if _valid_settings(raw):
+		return _canonical_settings(raw)
+	if _valid_legacy_settings(raw):
+		# If storage is temporarily unavailable, retain the legacy preferences
+		# in memory and retry persistence next time instead of losing valid values.
+		var upgraded := _upgrade_legacy(raw)
+		_atomic_json(path, upgraded)
+		return upgraded
+	return default_settings()
 
 func write_settings(settings: Dictionary) -> bool:
-	return _valid_settings(settings) and _atomic_json(base_dir.path_join("originfall_menu_settings.json"), settings)
+	# Maintain the old caller contract while never writing a new schema-1 file.
+	var canonical := _upgrade_legacy(settings) if _valid_legacy_settings(settings) else settings
+	return _valid_settings(canonical) and _atomic_json(base_dir.path_join("originfall_menu_settings.json"), _canonical_settings(canonical))
+
+func graphics_preferences(settings: Dictionary) -> Dictionary:
+	return QualityProfiles.normalize(settings.get("graphics"))
+
+func apply_graphics(settings: Dictionary, viewport: Viewport) -> Dictionary:
+	return QualityProfiles.apply_preferences(graphics_preferences(settings), viewport)
 
 func apply_audio(settings: Dictionary) -> void:
 	var master := AudioServer.get_bus_index("Master")

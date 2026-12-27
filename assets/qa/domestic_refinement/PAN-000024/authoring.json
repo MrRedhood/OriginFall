@@ -1,0 +1,117 @@
+{
+  "id": "PAN-000024",
+  "kind": "donkey",
+  "name": "Donkey",
+  "original_source_sha256": "1491c55326eb7c4c9dfcdaf99726dca89b421e953d816785bca22b1bce764339",
+  "original_runtime_sha256": "7502a31ad1fa036c2eeff897072d10e417c20b5638d2792a2a24eeca677a101a",
+  "source_sha256": "808e96dc36ac44cb5b4b3c88f69dbe0bb6021ed7225103f57410375b4b35df8e",
+  "runtime_sha256": "3b17d876c3d8bde291d91eef0657128fa03fc0f59f7d7dcfeb2f8ed0e850ff7c",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          736,
+          2123,
+          1411
+        ],
+        "after_counts": [
+          736,
+          2123,
+          1411
+        ]
+      },
+      "pigment": {
+        "uv_texels": 164557,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.17822834849357605,
+        "max_color_delta": 0.32938137650489807
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 1411
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          236,
+          628,
+          416
+        ],
+        "after_counts": [
+          236,
+          628,
+          416
+        ]
+      },
+      "pigment": {
+        "uv_texels": 20528,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.17818325757980347,
+        "max_color_delta": 0.32922038435935974
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 416
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "graze_walk",
+    "alert",
+    "drink",
+    "groom",
+    "rest",
+    "rise",
+    "kick_defense",
+    "listen",
+    "stretch",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/Donkey_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Donkey_mobile.glb"
+}

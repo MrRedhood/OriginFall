@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "canonical_primary_count": 16,
+  "noncounted_visual_reuse": [
+    {
+      "canonical_id": "BLD-002936",
+      "existing_visual_id": "PBL-000147",
+      "evidence": "Checked District heating/cooling utility plant already present in current completed register blob 3e4992b9cd6e243902627f167767e63271dabfa9."
+    }
+  ],
+  "source_objects": 64,
+  "runtime_nodes": 48,
+  "unique_runtime_geometries": 48,
+  "source_reopen_passed_packs": 3,
+  "actual_godot_import_passed_packs": 3,
+  "textures_pixel_byte_identical_sha256": "5894cc7dbe9bf130e83034a83973bb79ea59d963b15cc6d4815680b0d614270a",
+  "theoretical_raw_rgba8_if_shared_bytes": 1048576,
+  "raw_rgba8_if_duplicate_residency_bytes": 3145728,
+  "runtime_glb_total_bytes": 3496804,
+  "max_triangles": {
+    "R0": 1864,
+    "R1": 840,
+    "R2": 368
+  },
+  "rows": [
+    {
+      "id": "BLD-003446",
+      "name": "Advanced ceramic composites plant",
+      "canonical_name": "Advanced Ceramic Composites Plant — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        14118,
+        14130
+      ],
+      "site": "mineral feedstock and emissions buffer; scenario emphasis: clay basin. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "No ceramic composite fabrication site; existing fired clay kiln/stone works are conventional materials, PBL-000056 general advanced materials R&D is not production.",
+      "triangle_counts": {
+        "MASTER": 1256,
+        "R0": 1256,
+        "R1": 532,
+        "R2": 212
+      },
+      "nominal_width_depth_m": [
+        18,
+        14
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_001.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "runtime_glb_sha256": "6085c860c507203eb76b5f9651159b4f1a6b8e019dcab02d27e85696103e19a3",
+      "verified_runtime_nodes": [
+        "BLD-003446_R0",
+        "BLD-003446_R1",
+        "BLD-003446_R2"
+      ]
+    },
+    {
+      "id": "BLD-003536",
+      "name": "Civilian robot assembly plant",
+      "canonical_name": "Robot Assembly Plant — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        15332,
+        15344
+      ],
+      "site": "power, logistics and skilled labor; scenario emphasis: frontier. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "PBL-000055 robotics maintenance is repair, PBL-000061 charging depot is logistics. No dedicated robot manufacturing.",
+      "triangle_counts": {
+        "MASTER": 1752,
+        "R0": 1752,
+        "R1": 640,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        22,
+        16
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_001.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "runtime_glb_sha256": "6085c860c507203eb76b5f9651159b4f1a6b8e019dcab02d27e85696103e19a3",
+      "verified_runtime_nodes": [
+        "BLD-003536_R0",
+        "BLD-003536_R1",
+        "BLD-003536_R2"
+      ]
+    },
+    {
+      "id": "BLD-003581",
+      "name": "Semiconductor packaging plant",
+      "canonical_name": "Semiconductor Packaging Plant — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        15939,
+        15951
+      ],
+      "site": "clean power, precision utilities; scenario emphasis: rural exchange. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "PBL-000157 circuit-board assembly downstream; semiconductor packaging has distinct upstream material function and sealed clean exterior.",
+      "triangle_counts": {
+        "MASTER": 1032,
+        "R0": 1032,
+        "R1": 540,
+        "R2": 244
+      },
+      "nominal_width_depth_m": [
+        17,
+        14
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_001.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "runtime_glb_sha256": "6085c860c507203eb76b5f9651159b4f1a6b8e019dcab02d27e85696103e19a3",
+      "verified_runtime_nodes": [
+        "BLD-003581_R0",
+        "BLD-003581_R1",
+        "BLD-003581_R2"
+      ]
+    },
+    {
+      "id": "BLD-005676",
+      "name": "Microfabrication workshop",
+      "canonical_name": "Microfabrication Shop — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        784,
+        793
+      ],
+      "site": "stable industrial site with power; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Dedicated compact research/prototype fabrication studio distinct from large packaged semiconductor output and generic advanced materials lab.",
+      "triangle_counts": {
+        "MASTER": 1004,
+        "R0": 1004,
+        "R1": 560,
+        "R2": 252
+      },
+      "nominal_width_depth_m": [
+        11.5,
+        9.5
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_001.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "runtime_glb_sha256": "6085c860c507203eb76b5f9651159b4f1a6b8e019dcab02d27e85696103e19a3",
+      "verified_runtime_nodes": [
+        "BLD-005676_R0",
+        "BLD-005676_R1",
+        "BLD-005676_R2"
+      ]
+    },
+    {
+      "id": "BLD-005791",
+      "name": "Geopolymer works",
+      "canonical_name": "Geopolymer Works — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        1946,
+        1955
+      ],
+      "site": "quarry access and industrial transport; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "No dedicated alternative binder production plant; existing concrete recycling BLD-005796 and conventional masonry works differ.",
+      "triangle_counts": {
+        "MASTER": 1080,
+        "R0": 1080,
+        "R1": 500,
+        "R2": 176
+      },
+      "nominal_width_depth_m": [
+        17,
+        13
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_001.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "runtime_glb_sha256": "6085c860c507203eb76b5f9651159b4f1a6b8e019dcab02d27e85696103e19a3",
+      "verified_runtime_nodes": [
+        "BLD-005791_R0",
+        "BLD-005791_R1",
+        "BLD-005791_R2"
+      ]
+    },
+    {
+      "id": "BLD-006631",
+      "name": "High-speed rail depot",
+      "canonical_name": "High Speed Rail Depot — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        10430,
+        10439
+      ],
+      "site": "transport corridor with safe gradients; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing rail freight/loading/maintenance depot BLD-000756/000776; dedicated high-speed passenger fleet sheltered handling is a different visual form and service.",
+      "triangle_counts": {
+        "MASTER": 936,
+        "R0": 936,
+        "R1": 440,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        25,
+        15
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_001.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "runtime_glb_sha256": "6085c860c507203eb76b5f9651159b4f1a6b8e019dcab02d27e85696103e19a3",
+      "verified_runtime_nodes": [
+        "BLD-006631_R0",
+        "BLD-006631_R1",
+        "BLD-006631_R2"
+      ]
+    },
+    {
+      "id": "BLD-006676",
+      "name": "Automated maritime terminal",
+      "canonical_name": "Automated Maritime Terminal — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        10884,
+        10893
+      ],
+      "site": "sheltered navigable water; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing intermodal PBL-000186 generic dry freight and BLD-000765 sailing transfer; distinct modern waterfront terminal with closed storage and gantry skyline.",
+      "triangle_counts": {
+        "MASTER": 808,
+        "R0": 808,
+        "R1": 460,
+        "R2": 268
+      },
+      "nominal_width_depth_m": [
+        24,
+        19
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_001.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_001.glb",
+      "runtime_glb_sha256": "6085c860c507203eb76b5f9651159b4f1a6b8e019dcab02d27e85696103e19a3",
+      "verified_runtime_nodes": [
+        "BLD-006676_R0",
+        "BLD-006676_R1",
+        "BLD-006676_R2"
+      ]
+    },
+    {
+      "id": "BLD-006876",
+      "name": "Planetary governance forum",
+      "canonical_name": "Planetary Governance Forum — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        12904,
+        12913
+      ],
+      "site": "accessible secure civic site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing assembly plaza PBL-000194 and civic buildings are local; dedicated planetary-level forum architectural landmark and role.",
+      "triangle_counts": {
+        "MASTER": 1416,
+        "R0": 1416,
+        "R1": 712,
+        "R2": 344
+      },
+      "nominal_width_depth_m": [
+        20,
+        20
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_002.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "runtime_glb_sha256": "102565f2d365bbcc74f7fcdd4b91c3f6a7e093889a612b7e38b20f09fa5d6b6e",
+      "verified_runtime_nodes": [
+        "BLD-006876_R0",
+        "BLD-006876_R1",
+        "BLD-006876_R2"
+      ]
+    },
+    {
+      "id": "BLD-006916",
+      "name": "Orbital rescue control station",
+      "canonical_name": "Orbital Rescue Control Station — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        13308,
+        13317
+      ],
+      "site": "fast access and safe ground; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing BLD-006901 mountain rescue and BLD-006991 satellite ground station; distinct fictional orbital civil emergency coordination building exterior.",
+      "triangle_counts": {
+        "MASTER": 664,
+        "R0": 664,
+        "R1": 428,
+        "R2": 308
+      },
+      "nominal_width_depth_m": [
+        14,
+        12
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_002.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "runtime_glb_sha256": "102565f2d365bbcc74f7fcdd4b91c3f6a7e093889a612b7e38b20f09fa5d6b6e",
+      "verified_runtime_nodes": [
+        "BLD-006916_R0",
+        "BLD-006916_R1",
+        "BLD-006916_R2"
+      ]
+    },
+    {
+      "id": "BLD-007076",
+      "name": "Planetary ecosystem repair center",
+      "canonical_name": "Planetary Ecosystem Repair Center — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        14924,
+        14933
+      ],
+      "site": "degraded habitat with restoration plan; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing wetland and coral restoration BLD-007056/007071 are habitat-specific; multi-ecosystem regional restoration campus distinct.",
+      "triangle_counts": {
+        "MASTER": 1048,
+        "R0": 1048,
+        "R1": 716,
+        "R2": 292
+      },
+      "nominal_width_depth_m": [
+        20,
+        16
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_002.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "runtime_glb_sha256": "102565f2d365bbcc74f7fcdd4b91c3f6a7e093889a612b7e38b20f09fa5d6b6e",
+      "verified_runtime_nodes": [
+        "BLD-007076_R0",
+        "BLD-007076_R1",
+        "BLD-007076_R2"
+      ]
+    },
+    {
+      "id": "BLD-007136",
+      "name": "Lunar water processing station",
+      "canonical_name": "Lunar Water Processing Station — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        15532,
+        15541
+      ],
+      "site": "stable orbit or verified planetary site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing BLD-001182 lunar life support generic, BLD-006476 terrestrial water reclamation; distinct lunar-specific water handling exterior, non-operational.",
+      "triangle_counts": {
+        "MASTER": 552,
+        "R0": 552,
+        "R1": 356,
+        "R2": 252
+      },
+      "nominal_width_depth_m": [
+        18,
+        14
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_002.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "runtime_glb_sha256": "102565f2d365bbcc74f7fcdd4b91c3f6a7e093889a612b7e38b20f09fa5d6b6e",
+      "verified_runtime_nodes": [
+        "BLD-007136_R0",
+        "BLD-007136_R1",
+        "BLD-007136_R2"
+      ]
+    },
+    {
+      "id": "BLD-007166",
+      "name": "Superconductor fabrication laboratory",
+      "canonical_name": "Superconductor Fabrication Lab — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        15836,
+        15845
+      ],
+      "site": "high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing PBL-000054 quantum research and PBL-000056 advanced materials R&D not specialized electrical materials manufacturing.",
+      "triangle_counts": {
+        "MASTER": 860,
+        "R0": 860,
+        "R1": 492,
+        "R2": 208
+      },
+      "nominal_width_depth_m": [
+        14,
+        12
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_002.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "runtime_glb_sha256": "102565f2d365bbcc74f7fcdd4b91c3f6a7e093889a612b7e38b20f09fa5d6b6e",
+      "verified_runtime_nodes": [
+        "BLD-007166_R0",
+        "BLD-007166_R1",
+        "BLD-007166_R2"
+      ]
+    },
+    {
+      "id": "BLD-007176",
+      "name": "Advanced battery materials plant",
+      "canonical_name": "Advanced Battery Materials Plant — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        15936,
+        15945
+      ],
+      "site": "high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing battery cell factory PBL-000158 and battery recycling BLD-006511; distinct material prep upstream supply.",
+      "triangle_counts": {
+        "MASTER": 1864,
+        "R0": 1864,
+        "R1": 840,
+        "R2": 352
+      },
+      "nominal_width_depth_m": [
+        20,
+        15
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_002.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "runtime_glb_sha256": "102565f2d365bbcc74f7fcdd4b91c3f6a7e093889a612b7e38b20f09fa5d6b6e",
+      "verified_runtime_nodes": [
+        "BLD-007176_R0",
+        "BLD-007176_R1",
+        "BLD-007176_R2"
+      ]
+    },
+    {
+      "id": "BLD-007181",
+      "name": "Metamaterial fabrication center",
+      "canonical_name": "Metamaterial Fabrication Center — Low-Resource",
+      "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+      "source_lines": [
+        15986,
+        15995
+      ],
+      "site": "high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "why_missing": "Existing advanced materials research plant PBL-000056 general; distinct specialized future materials fabrication output and geometric architectural language.",
+      "triangle_counts": {
+        "MASTER": 860,
+        "R0": 860,
+        "R1": 524,
+        "R2": 332
+      },
+      "nominal_width_depth_m": [
+        16,
+        14
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_002.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_002.glb",
+      "runtime_glb_sha256": "102565f2d365bbcc74f7fcdd4b91c3f6a7e093889a612b7e38b20f09fa5d6b6e",
+      "verified_runtime_nodes": [
+        "BLD-007181_R0",
+        "BLD-007181_R1",
+        "BLD-007181_R2"
+      ]
+    },
+    {
+      "id": "BLD-002681",
+      "name": "Regional airport passenger terminal",
+      "canonical_name": "Regional Airport Terminal — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        3807,
+        3819
+      ],
+      "site": "airspace, wind, approach clearance; scenario emphasis: plains. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing BLD-000768 air cargo transfer, INF-000079 ATC tower and regional vehicles are not civilian passenger terminal buildings. No current exact passenger airport terminal visual.",
+      "triangle_counts": {
+        "MASTER": 1572,
+        "R0": 1572,
+        "R1": 796,
+        "R2": 368
+      },
+      "nominal_width_depth_m": [
+        31,
+        20
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_003.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_003.glb",
+      "runtime_glb_sha256": "c822cbce578c8312ecb33b33bd75cb3f42628a1e1dfa9f7e7a73a82974f46f82",
+      "verified_runtime_nodes": [
+        "BLD-002681_R0",
+        "BLD-002681_R1",
+        "BLD-002681_R2"
+      ]
+    },
+    {
+      "id": "BLD-003286",
+      "name": "Cold chain food terminal",
+      "canonical_name": "Cold Chain Food Terminal — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        11962,
+        11974
+      ],
+      "site": "population access and logistics; scenario emphasis: forest village. Requires actual local suitability, access and hazard assessment.",
+      "why_missing": "Existing BLD-000641–000650 fish/seaweed cold storage and PBL-000072 wholesale food distribution are single-product cold storage or generic wholesale; dedicated multi-food cold chain distribution has different logistics purpose and landmark.",
+      "triangle_counts": {
+        "MASTER": 1728,
+        "R0": 1728,
+        "R1": 744,
+        "R2": 292
+      },
+      "nominal_width_depth_m": [
+        22,
+        16
+      ],
+      "materials": 1,
+      "source_blend": "assets/blender/buildings/late_era/Late_Era_Exterior_Buildings_003.blend",
+      "runtime_glb": "assets/runtime/buildings/late_era/Late_Era_Exterior_Buildings_003.glb",
+      "runtime_glb_sha256": "c822cbce578c8312ecb33b33bd75cb3f42628a1e1dfa9f7e7a73a82974f46f82",
+      "verified_runtime_nodes": [
+        "BLD-003286_R0",
+        "BLD-003286_R1",
+        "BLD-003286_R2"
+      ]
+    }
+  ],
+  "current_recipe_audit": "364 recipes use 72 existing verified visual station IDs; no missing current station visuals. These 16 new exteriors are candidates for future data-driven game stations/settlement services only.",
+  "limitations": "Visual shells only. No source or runtime interior, actual operations, collision/navigation, construction/damage stages, gameplay integration or physical Android FPS measurements. Individually placeable original mesh nodes. No quota filler."
+}

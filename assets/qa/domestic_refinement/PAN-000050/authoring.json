@@ -1,0 +1,115 @@
+{
+  "id": "PAN-000050",
+  "kind": "cat",
+  "name": "DomesticCat",
+  "original_source_sha256": "6e5ec075d51a97e024c05b2891735306bb992d39d2209030559efdaed78d769c",
+  "original_runtime_sha256": "41cba795dc6d54e5b3e186d9fcd9f5ee345ebf0ae5bf804ddd1d5f7c4740fa9a",
+  "source_sha256": "a11f57b4f9f989edfb9e2859b471d254adb660eab8c6b1183664c62e6e2505f9",
+  "runtime_sha256": "ec04ab24902fecb2f0af07d2ebde1baf7e755ac50ed7009d6e43218a135edc6d",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          649,
+          1764,
+          1156
+        ],
+        "after_counts": [
+          649,
+          1764,
+          1156
+        ]
+      },
+      "pigment": {
+        "uv_texels": 135922,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.19000428915023804,
+        "max_color_delta": 0.5303468704223633
+      },
+      "geometry": {
+        "vertices_changed": 164,
+        "maximum_displacement_m": 0.00659114820882678
+      },
+      "triangles": 1156
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          237,
+          531,
+          327
+        ],
+        "after_counts": [
+          237,
+          531,
+          327
+        ]
+      },
+      "pigment": {
+        "uv_texels": 19072,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.18734610080718994,
+        "max_color_delta": 0.5198930501937866
+      },
+      "geometry": {
+        "vertices_changed": 95,
+        "maximum_displacement_m": 0.00659114820882678
+      },
+      "triangles": 327
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "stalk",
+    "alert",
+    "drink",
+    "groom",
+    "rest",
+    "rise",
+    "social_rub",
+    "vocal_pose",
+    "pounce",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/DomesticCat_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/DomesticCat_mobile.glb"
+}

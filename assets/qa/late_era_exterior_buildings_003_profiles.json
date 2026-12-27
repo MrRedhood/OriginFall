@@ -1,0 +1,50 @@
+[
+  {
+    "id": "BLD-002681",
+    "name": "Regional airport passenger terminal",
+    "canonical_name": "Regional Airport Terminal — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      3807,
+      3819
+    ],
+    "canonical_excerpt": "#### `BLD-002681` — Regional Airport Terminal — Low-Resource Adaptation\n- **Sector / function:** Air & Aerospace Transport; regional airport terminal. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline concrete 15 t; structural metal 3 t; glass 0.5 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 510 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** airspace, wind, approach clearance; scenario emphasis: **plains**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** ground crew, mechanics, controllers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** fuel or energy, parts, instruments; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** air transport and maintenance; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `regional_airport_terminal` with construction/damage variants and near/mid/far LOD.\n",
+    "site": "airspace, wind, approach clearance; scenario emphasis: plains. Requires actual local suitability, access and hazard assessment.",
+    "visual": "deterministic inventories, staffing and wear; mesh family regional_airport_terminal with construction/damage variants and near/mid/far LOD.",
+    "why_missing": "Existing BLD-000768 air cargo transfer, INF-000079 ATC tower and regional vehicles are not civilian passenger terminal buildings. No current exact passenger airport terminal visual.",
+    "profile": [
+      "Regional airport passenger terminal",
+      "airport",
+      31,
+      20,
+      9.2,
+      "whitewash",
+      "blue"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-003286",
+    "name": "Cold chain food terminal",
+    "canonical_name": "Cold Chain Food Terminal — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      11962,
+      11974
+    ],
+    "canonical_excerpt": "#### `BLD-003286` — Cold Chain Food Terminal — Low-Resource Adaptation\n- **Sector / function:** Food Markets & Commerce; cold chain food terminal. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline timber 4 m³; masonry 5 t; stalls 0.5 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 555 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** population access and logistics; scenario emphasis: **forest village**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** merchants, handlers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** traded goods, packing, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** trade throughput, market services; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `cold_chain_food_terminal` with construction/damage variants and near/mid/far LOD.\n",
+    "site": "population access and logistics; scenario emphasis: forest village. Requires actual local suitability, access and hazard assessment.",
+    "visual": "deterministic inventories, staffing and wear; mesh family cold_chain_food_terminal with construction/damage variants and near/mid/far LOD.",
+    "why_missing": "Existing BLD-000641–000650 fish/seaweed cold storage and PBL-000072 wholesale food distribution are single-product cold storage or generic wholesale; dedicated multi-food cold chain distribution has different logistics purpose and landmark.",
+    "profile": [
+      "Cold chain food terminal",
+      "coldchain",
+      22,
+      16,
+      6.3,
+      "whitewash",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  }
+]

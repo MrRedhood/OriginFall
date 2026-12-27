@@ -2,7 +2,8 @@ class_name OriginFallConstruction
 extends RefCounted
 ## Replaceable local construction authority. No Node, rendering, network or NPC simulation.
 ## Quantities are canonical abstract stock units; labor by explicitly allocated player crew.
-const SCHEMA := 1
+const SCHEMA := 1 # catalog and command schema
+const SAVE_SCHEMA := 2 # exact signed integer seed encoded as decimal string
 const MAX_INSTANCES := 1024
 const MAX_CREW := 16
 const HOURS_PER_DAY := 8
@@ -34,6 +35,14 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 		if not row is Dictionary or not _valid_def(row,production) or validated.has(row.id):return false
 		validated[row.id]=row.duplicate(true)
 	if validated.is_empty():return false
+	# An append-only catalog may preserve one or more exact earlier prefixes.
+	# Validate monotonically increasing prefix sizes; old exact fingerprints are rederived on restore.
+	var prefixes = catalog.get("compatible_prefix_counts",[])
+	if not prefixes is Array or prefixes.size()>32:return false
+	var previous:=0
+	for count in prefixes:
+		if not _whole(count) or int(count)<=previous or int(count)>=catalog.records.size():return false
+		previous=int(count)
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
 	_records={};_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
@@ -59,9 +68,13 @@ func _valid_def(r:Dictionary,production)->bool:
 	if not _whole(r.get("wear_per_day",null)) or int(r.wear_per_day)<=0 or int(r.wear_per_day)>MAX_CONDITION:return false
 	if not _whole(r.get("capacity",null)) or int(r.capacity)<0:return false
 	if not r.get("techs",null) is Array or not r.get("stages",null) is Array or r.stages.is_empty() or r.stages.size()>16 or not _valid_requirements(r.get("maintenance",null),production):return false
-	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge"]:return false
+	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge","freshwater_margin"]:return false
 	if not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
+	var operation_blockers = r.get("operation_blockers",[])
+	if not operation_blockers is Array or operation_blockers.size()>16:return false
+	for blocker in operation_blockers:
+		if not blocker is String or blocker.is_empty() or blocker.length()>240:return false
 	for tech in r.techs:
 		if not tech is String or tech.is_empty():return false
 	for stage in r.stages:
@@ -118,11 +131,16 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 			if moisture>0.82:blockers.append("saturated ground")
 			elif moisture>0.67:cautions.append("damp ground may accelerate wear")
 		"dry":
-			if moisture>0.70:blockers.append("earthen masonry requires dry ground")
+			if moisture>0.70:blockers.append("dry workshop ground required" if d.role=="processing" else "earthen masonry requires dry ground")
 			elif moisture>0.50:cautions.append("moist soil requires upkeep")
 		"reed_edge":
 			if moisture>0.82:blockers.append("saturated footing")
 			if float(site.get("water_distance_m",INF))>1000 and int(sample.get("biome",-1))!=11:cautions.append("far from freshwater reed habitat")
+		"freshwater_margin":
+			var fresh_distance:=float(site.get("water_distance_m",INF))
+			if not is_finite(fresh_distance) or fresh_distance<0 or fresh_distance>1000:blockers.append("requires accessible freshwater margin")
+			if moisture>0.82:blockers.append("saturated treatment facility footing")
+			elif moisture>0.67:cautions.append("damp ground may accelerate wear")
 		"wetland_edge":
 			if int(sample.get("biome",-1))!=11 and float(site.get("water_distance_m",INF))>1000:blockers.append("requires wetland or freshwater margin")
 			if moisture>0.92:blockers.append("unstable saturated footing")
@@ -316,7 +334,7 @@ func progress(id:String)->Dictionary:
 	return {"labor_done":done,"labor_total":total,"stage_name":stage_name,"condition_percent":float(r.condition)/100.0,"blocker":r.blocker,"material_shortage":shortage,"operational":is_operational(id),"status":r.status}
 
 func snapshot()->Dictionary:
-	return {"schema_version":SCHEMA,"catalog_fingerprint":catalog_fingerprint(),"world_seed":_world_seed,"day":_day,"serial":_serial,"recipe_serial":_recipe_serial,"calendar_enabled":_calendar_enabled,"calendar_offset":_calendar_offset,"crew_capacity":_crew_total,"pending":_pending.duplicate(true),"buildings":list_instances(true)}
+	return {"schema_version":SAVE_SCHEMA,"catalog_fingerprint":catalog_fingerprint(),"world_seed":str(_world_seed),"day":_day,"serial":_serial,"recipe_serial":_recipe_serial,"calendar_enabled":_calendar_enabled,"calendar_offset":_calendar_offset,"crew_capacity":_crew_total,"pending":_pending.duplicate(true),"buildings":list_instances(true)}
 
 func _expected_receipts(records:Dictionary)->Dictionary:
 	var out:Dictionary={}
@@ -384,21 +402,36 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 		previous_day=int(ev.day)
 	return true
 
+func _save_seed_matches(value,version:int)->bool:
+	if version==SAVE_SCHEMA:
+		return value is String and value.length()<=20 and value.is_valid_int() and str(value.to_int())==value and value.to_int()==_world_seed
+	# Version 1 used JSON numbers. Reject every legacy value that could have
+	# been rounded during serialization/parsing, including values beyond 2^53-1.
+	if not (value is int or value is float):return false
+	var numeric:=float(value)
+	if not is_finite(numeric) or absf(numeric)>float(9007199254740991) or floor(numeric)!=numeric:return false
+	return int(numeric)==_world_seed
+
 func restore(data:Dictionary)->bool:
 	# Validate incoming building state and existing production escrow without changing either.
 	# Caller must configure same world and restore production before construction.
-	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version)!=SCHEMA or str(data.get("catalog_fingerprint",""))!=catalog_fingerprint():return false
-	if not data.get("world_seed",null) is int and not data.get("world_seed",null) is float:return false
-	if not is_finite(float(data.world_seed)) or float(int(data.world_seed))!=float(data.world_seed):return false
+	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version) not in [1,SAVE_SCHEMA]:return false
+	var incoming_fingerprint:=str(data.get("catalog_fingerprint",""))
+	var predecessor_ids:Dictionary={}
+	if incoming_fingerprint!=catalog_fingerprint():
+		predecessor_ids=_predecessor_definition_ids(incoming_fingerprint)
+		if predecessor_ids.is_empty():return false
+	if not _save_seed_matches(data.get("world_seed",null),int(data.schema_version)):return false
 	if not data.get("calendar_enabled",null) is bool or not _whole(data.get("calendar_offset",null)):return false
 	for k in ["day","serial","crew_capacity","recipe_serial"]:
 		if not _whole(data.get(k,null)):return false
-	if int(data.world_seed)!=_world_seed or int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>MAX_CREW:return false
+	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>MAX_CREW:return false
 	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
 	var records:Dictionary={}
 	var day:=int(data.day);var used_crew:=0
 	for r in data.buildings:
 		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
+		if not predecessor_ids.is_empty() and not predecessor_ids.has(r.definition_id):return false
 		var copy:Dictionary=r.duplicate(true)
 		for key in ["created_day","last_day","stage_index","stage_labor","crew","condition","repair_serial","repair_labor","cancelled_stage"]:copy[key]=int(copy[key])
 		for key in ["lat","lon","height_m"]:copy[key]=float(copy[key])
@@ -416,6 +449,7 @@ func restore(data:Dictionary)->bool:
 				if job_n.length()!=8 or not job_n.is_valid_int() or int(job_n)<1 or int(job_n)>int(data.recipe_serial):return false
 				var inst:=str(job.get("station_instance",""))
 				if not records.has(inst) or str(records[inst].definition_id)!=str(job.get("station_type","")) or records[inst].status not in ["complete","repairing"]:return false
+				if not _defs[records[inst].definition_id].get("operation_blockers",[]).is_empty():return false
 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
 		if count!=int(data.recipe_serial):return false
 	if used_crew>int(data.crew_capacity):return false
@@ -455,9 +489,28 @@ func restore(data:Dictionary)->bool:
 func catalog_fingerprint()->String:
 	return JSON.stringify(_catalog).sha256_text()
 
+func _predecessor_definition_ids(fingerprint:String)->Dictionary:
+	# No arbitrary legacy hash allowlist. Recompute exact prior catalog from unchanged prefix,
+	# including prior top-level metadata and its own earlier prefix declarations.
+	var prior_counts:Array=[]
+	for count in _catalog.get("compatible_prefix_counts",[]):
+		var prior:=_catalog.duplicate(true)
+		prior.records=_catalog.records.slice(0,int(count))
+		if prior_counts.is_empty():prior.erase("compatible_prefix_counts")
+		else:prior.compatible_prefix_counts=prior_counts.duplicate()
+		if JSON.stringify(prior).sha256_text()==fingerprint:
+			var allowed:Dictionary={}
+			for row in prior.records:allowed[row.id]=true
+			return allowed
+		prior_counts.append(count)
+	return {}
+
 func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
 	if pending_work():return {"ready":false,"reasons":["Construction clock busy"],"missing":{}}
+	# Structural condition is not proof that powered/cold/clean process services exist.
+	var operational_blockers:Array=_defs[_records[instance_id].definition_id].get("operation_blockers",[])
+	if not operational_blockers.is_empty():return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
 	if workers<1 or workers+_sum_crew()>_crew_total:return {"ready":false,"reasons":["Insufficient assigned manual workforce"],"missing":{}}
 	if not _stock.has_method("quote"):return {"ready":false,"reasons":["Production engine unavailable"],"missing":{}}
 	return _stock.quote(recipe_id,str(_records[instance_id].definition_id),techs,era,workers,instance_id)

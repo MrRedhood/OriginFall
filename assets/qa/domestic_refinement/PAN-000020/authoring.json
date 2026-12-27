@@ -1,0 +1,48 @@
+{
+  "id": "PAN-000020",
+  "name": "Domestic ostrich \u2014 adult",
+  "kind": "ostrich",
+  "life_stage": "adult",
+  "original_runtime_sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+  "source_sha256": "28885f1b90796bb523d72e60da250886967e53a82dd2964d8e309518f24524af",
+  "runtime_sha256": "058c8abded70dd0329d0cd2e57e9ff8223c7624bd21d91b4a36e6ba1ce8c4174",
+  "lods": {
+    "R0": 1490,
+    "R1": 490,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000020_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000020_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000020_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_002.glb"
+}

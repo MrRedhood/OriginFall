@@ -1,0 +1,306 @@
+{
+  "id": "PAN-000053",
+  "source_sha256": "ed786b7bf7fc48aedfca0674a5f59eb5d0b5d4cac6d89be63e1c85e01115065e",
+  "bone_hash": "aaebb4f5dff4d8cd5f518b1b8dd436803aaa447e6a79174996f071f048880bfa",
+  "action_hashes": {
+    "idle": "0274dbba6ee2f3d8e7ae58f7212d02644c9053290f3629d8988d208eeb2cf717",
+    "walk": "b83a383d48a50966e20eb86d123a38d88e4352fe2cd2318a299bcf339afbebe0",
+    "trot": "c7a2748e33ded5d44c2b58668abafc81dc53bc31bcec076305a4a86b3d157700",
+    "run": "05ad26963fa6a9524d7897fca2226b0d76de0618790fb258b4d643f9155089bb",
+    "root_soil": "91f82ed193ef9614b7bacc97fc8c30ec26157e9c5932539aa0304d04e928ec9b",
+    "alert": "340405d9525e68c1b4b15406798484b88e7d092f447504f98f94e3c243d47bb4",
+    "drink": "b36da9ee03c7f9dba3d1ce3e95fba97840b69d046a5ef3d94401144262932dd0",
+    "forage_step": "0f5d9f906090e64a5870c20d477b46defc3125096427a3dda53265f2603b6699",
+    "rest": "5040f335a467c41fdf054cad135c2ef30995474e1927871b06340b4bc39e15de",
+    "rise": "32d0d1b17d646102b89004eb179fc4ad34b1ccd91e0b4aeeb3d8a9cd60d2943f",
+    "root_dig": "8a3c09313afe1e4ac6a3a23168c008eb6922ee0187c32b64e01c0c0ce590486a",
+    "alert_display": "800971bb38202afa03342becc78a955472eb1ee680257d8aa432fcc04a6a3602",
+    "charge": "6b15ecdc0157b6b2080bceebd14e0b6e4e4f718d1ce1bbac1506dccf9ce3e78f",
+    "hurt": "824995225361f4f2e18b2a0d89942906051e4856a3712bff3ae52552e480da51",
+    "death": "8300fbdda3d4fc08f6cf601ea8192ef4a6cdf904651b029e61155dc70efebe19"
+  },
+  "original_mammal_rest_action_exact": true,
+  "original_mammal_rest_action_weights_exact": false,
+  "original_invalid_polygon_cleanup": {
+    "R0": {
+      "required": true,
+      "before_counts": [
+        750,
+        2197,
+        1461
+      ],
+      "after_counts": [
+        750,
+        2197,
+        1458
+      ]
+    },
+    "R1": {
+      "required": false,
+      "before_counts": [
+        233,
+        704,
+        469
+      ],
+      "after_counts": [
+        233,
+        704,
+        469
+      ]
+    }
+  },
+  "packed_image_hashes": {
+    "pig_R0_diffuse.001": "80762d26e80f069578e0acbcf853fbb73e69891ec9c0b0c2eaa913f1d58a6973",
+    "pig_R0_normal.001": "0b7a9b9e2056dd41764aa896b68a6a6eba70f19e70e5852aa2b3bc7a088b02b7",
+    "pig_R1_diffuse.001": "294e125de47bab325eb689db0b42d181009e357edfb091cab5ca49597d6a3655",
+    "pig_R1_normal.001": "8c7a5cc8ac550f31ee6b3b9594880e267ecba8971217f8cf4f6c22dc274401aa"
+  },
+  "lods": [
+    "R0",
+    "R1"
+  ],
+  "action_pose_checks": {
+    "idle": {
+      "moving_bones": 9,
+      "max_edge_stretch": {
+        "R0": 1.3677564859390259,
+        "R1": 1.2482107877731323
+      },
+      "p95_edge_stretch": {
+        "R0": 1.0159885883331299,
+        "R1": 1.015970230102539
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.025996075943112373,
+        "R1": 0.02387334033846855
+      },
+      "minimum_mesh_z_m": -0.0014450544258579612
+    },
+    "walk": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.5763047933578491,
+        "R1": 1.2535334825515747
+      },
+      "p95_edge_stretch": {
+        "R0": 1.0842989683151245,
+        "R1": 1.07227623462677
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.1550893634557724,
+        "R1": 0.15500156581401825
+      },
+      "minimum_mesh_z_m": 0.0005641565076075494
+    },
+    "trot": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.557307481765747,
+        "R1": 1.3342244625091553
+      },
+      "p95_edge_stretch": {
+        "R0": 1.0963315963745117,
+        "R1": 1.080800175666809
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.21101225912570953,
+        "R1": 0.21083733439445496
+      },
+      "minimum_mesh_z_m": -0.0005457518273033202
+    },
+    "run": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.7523113489151,
+        "R1": 1.5133650302886963
+      },
+      "p95_edge_stretch": {
+        "R0": 1.1520558595657349,
+        "R1": 1.125278353691101
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.2962517738342285,
+        "R1": 0.29441478848457336
+      },
+      "minimum_mesh_z_m": -0.0018200434278696775
+    },
+    "root_soil": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 3.1138687133789062,
+        "R1": 1.523955225944519
+      },
+      "p95_edge_stretch": {
+        "R0": 1.1306533813476562,
+        "R1": 1.118602991104126
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.08928392082452774,
+        "R1": 0.08922939747571945
+      },
+      "minimum_mesh_z_m": 0.0005641565076075494
+    },
+    "alert": {
+      "moving_bones": 9,
+      "max_edge_stretch": {
+        "R0": 2.0293116569519043,
+        "R1": 1.2482107877731323
+      },
+      "p95_edge_stretch": {
+        "R0": 1.043733835220337,
+        "R1": 1.0448596477508545
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.06520256400108337,
+        "R1": 0.06564249098300934
+      },
+      "minimum_mesh_z_m": -0.0014450544258579612
+    },
+    "drink": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 2.783081531524658,
+        "R1": 1.4313377141952515
+      },
+      "p95_edge_stretch": {
+        "R0": 1.1426252126693726,
+        "R1": 1.122379183769226
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.26090744137763977,
+        "R1": 0.2612511217594147
+      },
+      "minimum_mesh_z_m": -0.0007990518934093416
+    },
+    "forage_step": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 2.2055370807647705,
+        "R1": 1.2482107877731323
+      },
+      "p95_edge_stretch": {
+        "R0": 1.0883654356002808,
+        "R1": 1.0751591920852661
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.11429640650749207,
+        "R1": 0.11491455137729645
+      },
+      "minimum_mesh_z_m": -0.0010434157447889447
+    },
+    "rest": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.818821668624878,
+        "R1": 1.5307139158248901
+      },
+      "p95_edge_stretch": {
+        "R0": 1.2038540840148926,
+        "R1": 1.165985345840454
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.16946879029273987,
+        "R1": 0.16809546947479248
+      },
+      "minimum_mesh_z_m": -0.0007990518934093416
+    },
+    "rise": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.986242413520813,
+        "R1": 1.5307139158248901
+      },
+      "p95_edge_stretch": {
+        "R0": 1.2038540840148926,
+        "R1": 1.171995759010315
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.16946879029273987,
+        "R1": 0.16809546947479248
+      },
+      "minimum_mesh_z_m": -0.0007990518934093416
+    },
+    "root_dig": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 2.763390064239502,
+        "R1": 1.3906521797180176
+      },
+      "p95_edge_stretch": {
+        "R0": 1.1019843816757202,
+        "R1": 1.0873162746429443
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.23019330203533173,
+        "R1": 0.23119094967842102
+      },
+      "minimum_mesh_z_m": -0.0008856884087435901
+    },
+    "alert_display": {
+      "moving_bones": 9,
+      "max_edge_stretch": {
+        "R0": 2.351717948913574,
+        "R1": 1.2482107877731323
+      },
+      "p95_edge_stretch": {
+        "R0": 1.037806510925293,
+        "R1": 1.0513205528259277
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.09275753796100616,
+        "R1": 0.09643442183732986
+      },
+      "minimum_mesh_z_m": -0.0014450544258579612
+    },
+    "charge": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.8372478485107422,
+        "R1": 1.481790542602539
+      },
+      "p95_edge_stretch": {
+        "R0": 1.14797842502594,
+        "R1": 1.120473027229309
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.28919675946235657,
+        "R1": 0.28753983974456787
+      },
+      "minimum_mesh_z_m": -0.002222103765234351
+    },
+    "hurt": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.3677564859390259,
+        "R1": 1.2482107877731323
+      },
+      "p95_edge_stretch": {
+        "R0": 1.0693323612213135,
+        "R1": 1.0638251304626465
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.06842164695262909,
+        "R1": 0.06485462188720703
+      },
+      "minimum_mesh_z_m": -0.0009628236875869334
+    },
+    "death": {
+      "moving_bones": 25,
+      "max_edge_stretch": {
+        "R0": 1.9046369791030884,
+        "R1": 1.2482107877731323
+      },
+      "p95_edge_stretch": {
+        "R0": 1.06794011592865,
+        "R1": 1.068950891494751
+      },
+      "max_vertex_motion_m": {
+        "R0": 0.7919809222221375,
+        "R1": 0.7813591361045837
+      },
+      "minimum_mesh_z_m": -0.0014450488379225135
+    }
+  },
+  "status": "BLENDER_SOURCE_REOPEN_AND_POSE_PASS",
+  "limits": "Six sampled frames per clip, all mobile tiers. Orientation, finite deformation and edge ratios, not exhaustive contact/collision validation."
+}

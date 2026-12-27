@@ -1,0 +1,117 @@
+{
+  "id": "PAN-000051",
+  "kind": "sheep",
+  "name": "Sheep",
+  "original_source_sha256": "4049dc831cd2f8decd97dc2d4da1d3a784f51156100a42fb72e4fbdafec2e34e",
+  "original_runtime_sha256": "210b106c0547d5b86db2810c474b43c9e58d20228580fc3c86de9827e5fb05d2",
+  "source_sha256": "c4199f959aad85d6b46a79006d4a2a89361b890f7c74afcb68790996ecfd27ba",
+  "runtime_sha256": "ac1f578d13d500d4d88e33f8d102cd963ff9aa5896fd1a3aa0fce65fdbb2f4f8",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": true,
+        "before_counts": [
+          754,
+          2203,
+          1467
+        ],
+        "after_counts": [
+          754,
+          2203,
+          1465
+        ]
+      },
+      "pigment": {
+        "uv_texels": 212514,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.06360996514558792,
+        "max_color_delta": 0.19480472803115845
+      },
+      "geometry": {
+        "vertices_changed": 175,
+        "maximum_displacement_m": 0.004048645496368408
+      },
+      "triangles": 1465
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          210,
+          622,
+          414
+        ],
+        "after_counts": [
+          210,
+          622,
+          414
+        ]
+      },
+      "pigment": {
+        "uv_texels": 25794,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.06390829384326935,
+        "max_color_delta": 0.19017046689987183
+      },
+      "geometry": {
+        "vertices_changed": 47,
+        "maximum_displacement_m": 0.0029145479202270508
+      },
+      "triangles": 414
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "graze_walk",
+    "alert",
+    "drink",
+    "ledge_step",
+    "rest",
+    "rise",
+    "climb_step",
+    "listen",
+    "hop",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/Sheep_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/Sheep_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Sheep_mobile.glb"
+}

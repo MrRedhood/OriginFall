@@ -1,0 +1,117 @@
+{
+  "id": "PAN-000026",
+  "kind": "cattle",
+  "name": "Cattle",
+  "original_source_sha256": "714faffc893367353eacd90abec6c11124dcf29286782f8bf370c92292a03761",
+  "original_runtime_sha256": "d7a065fd3d1c02a6b11a24dd572e8c36341ef649c0816376dd63dbf754f78a12",
+  "source_sha256": "88562d41eb21599c3ae3bb8c5820453f6a2f68fe3b7ce02f742bdaf0b1ff4d64",
+  "runtime_sha256": "5c980fb1d1925627f799b771b2b82229ae71c368c74f740f5abac51ef687f8a6",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          651,
+          1869,
+          1243
+        ],
+        "after_counts": [
+          651,
+          1869,
+          1243
+        ]
+      },
+      "pigment": {
+        "uv_texels": 148909,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.18547721207141876,
+        "max_color_delta": 0.4934106767177582
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 1243
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          140,
+          414,
+          276
+        ],
+        "after_counts": [
+          140,
+          414,
+          276
+        ]
+      },
+      "pigment": {
+        "uv_texels": 22170,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.1902952641248703,
+        "max_color_delta": 0.4842159152030945
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 276
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "graze_walk",
+    "alert",
+    "drink",
+    "wade",
+    "rest",
+    "rise",
+    "defense_display",
+    "listen",
+    "stretch",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/Cattle_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/Cattle_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Cattle_mobile.glb"
+}

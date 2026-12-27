@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Inspect the real APK: ABI, platform contract, signatures, package content and size."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import zipfile
+
+MAX_APK_BYTES = 400 * 1024**2
+MAX_UNPACKED_BYTES = 700 * 1024**2
+
+def run(*cmd):
+    return subprocess.check_output([str(x) for x in cmd], stderr=subprocess.STDOUT, text=True)
+
+def need(ok, description):
+    if not ok:
+        raise RuntimeError(description)
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--apk", type=Path, required=True)
+    p.add_argument("--abi", choices=["arm64-v8a","armeabi-v7a","x86_64"], required=True)
+    p.add_argument("--sdk", type=Path, required=True)
+    p.add_argument("--stage-manifest", type=Path, required=True)
+    p.add_argument("--texture-report", type=Path, help="Verified actual ETC2 file report")
+    p.add_argument("--report", type=Path, required=True)
+    a=p.parse_args()
+    apk=a.apk.resolve()
+    root=a.sdk/"build-tools/36.1.0"
+    badging=run(root/"aapt","dump","badging",apk)
+    permissions=run(root/"aapt","dump","permissions",apk)
+    signed=run(root/"apksigner","verify","--min-sdk-version","24","--verbose","--print-certs",apk)
+    aligned=run(root/"zipalign","-c","-P","16","4",apk)
+    need("package: name='com.originfall.preview'" in badging,"Unexpected application package ID")
+    need("sdkVersion:'24'" in badging and "targetSdkVersion:'36'" in badging,"Android min/target SDK mismatch")
+    need("uses-gl-es: '0x30000'" in badging,"GLES3 feature requirement mismatch")
+    abis=re.findall(r"'([^']+)'",next((x for x in badging.splitlines() if x.startswith("native-code:")),""))
+    need(abis==[a.abi],f"Unexpected native architectures {abis}")
+    forbidden_permissions=["android.permission.INTERNET","android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.MANAGE_EXTERNAL_STORAGE","android.permission.ACCESS_FINE_LOCATION","android.permission.RECORD_AUDIO","android.permission.CAMERA"]
+    need(not any(x in permissions for x in forbidden_permissions),"Preview must not request network/external private device permissions")
+    need(apk.stat().st_size<=MAX_APK_BYTES,"APK exceeds deliberate preview package cap")
+    manifest=json.loads(a.stage_manifest.read_text(encoding="utf-8"))
+    with zipfile.ZipFile(apk) as z:
+        names=z.namelist()
+        need(len(names)==len(set(names)),"APK duplicate zip paths")
+        need(z.testzip() is None,"APK ZIP CRC failed")
+        unpacked=sum(x.file_size for x in z.infolist())
+        need(unpacked<=MAX_UNPACKED_BYTES,"Excessive unpacked package size budget")
+        native=[n for n in names if n.startswith("lib/") and n.endswith(".so")]
+        need(native and {n.split("/")[1] for n in native}=={a.abi},"APK native library tree mismatch")
+        need(any(n.endswith("/libgodot_android.so") for n in native),"Missing real Godot native library")
+        # Private content only: no authoring, QA tests, code tools, Blender assets, HQ duplicates.
+        lower=[n.lower() for n in names if n.startswith("assets/")]
+        bad_assets=[n for n in lower if any(segment in n.split("/") for segment in ["blender","verification","tests","tools"]) or n.endswith((".blend",".blend1",".py",".md"))]
+        need(not bad_assets,"Authoring/QA source in APK: "+str(bad_assets[:5]))
+        raw_data=[]
+        for row in manifest["runtime_sources"]:
+            rel=row["path"]
+            if rel.endswith((".json",".gz")):
+                raw_data.append("assets/"+rel)
+        missing_data=set(raw_data)-set(names)
+        need(not missing_data,"FileAccess raw data missing from APK: "+str(sorted(missing_data)[:10]))
+        # Exported imported resources must retain their exact original-path .import
+        # or .remap record. Do not allow the original binary pack to disappear silently.
+        missing_packs=[]
+        for row in manifest["asset_packs"]+manifest.get("icon_atlases",[]):
+            target="assets/"+row["target"]
+            if not any(n in names for n in [target,target+".import",target+".remap"]):
+                missing_packs.append(target)
+        need(not missing_packs,"Runtime GLB path remaps missing: "+str(missing_packs[:10]))
+        verified_texture_count=0
+        if a.texture_report:
+            textures=json.loads(a.texture_report.read_text())
+            need(textures["phase"]=="verified_actual_etc2_files","Actual ETC2 import verification required")
+            required={row["archive_required_path"] for row in textures["textures"]}
+            need(len(required)==textures["texture_count"] and None not in required,"Duplicate or missing actual ETC2 remap")
+            missing=required-set(names)
+            need(not missing,"Actual ETC2 textures absent from APK: "+str(sorted(missing)[:10]))
+            verified_texture_count=len(required)
+    h=hashlib.sha256()
+    with apk.open("rb") as f:
+        for block in iter(lambda:f.read(1<<20),b""):h.update(block)
+    launchable=re.search(r"launchable-activity: name='([^']+)'",badging)
+    manifest_xml=run(root/"aapt","dump","xmltree",apk,"AndroidManifest.xml")
+    launcher_name=launchable.group(1) if launchable else None
+    # Godot 4.8 uses an exported activity-alias launcher; aapt badging does not
+    # always list aliases. Inspect the actual binary manifest intent filter.
+    if launcher_name is None:
+        lines=manifest_xml.splitlines()
+        for i,line in enumerate(lines):
+            if re.match(r"^\s*E: activity-alias\b",line):
+                indent=len(line)-len(line.lstrip())
+                end=i+1
+                while end<len(lines) and len(lines[end])-len(lines[end].lstrip())>indent:end+=1
+                block="\n".join(lines[i:end])
+                m=re.search(r'android:name\([^)]*\)="([^"]+)"',block)
+                if m and "android.intent.action.MAIN" in block and "android.intent.category.LAUNCHER" in block and re.search(r"android:exported\([^)]*\)=\(type 0x12\)0xffffffff",block):
+                    launcher_name=m.group(1);break
+    need(launcher_name is not None,"No exported MAIN/LAUNCHER activity or alias in actual APK")
+    need("org.godotengine.rendering.method" in manifest_xml and "gl_compatibility" in manifest_xml,"Godot Compatibility metadata missing")
+    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_libraries":native,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":"com.originfall.preview","launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"runtime_execution":"not verified by static APK inspection"}
+    a.report.parent.mkdir(parents=True,exist_ok=True)
+    a.report.write_text(json.dumps(report,indent=2),encoding="utf-8")
+    print("ANDROID_APK_STATIC_OK",a.abi,report["bytes"],report["sha256"])
+if __name__=="__main__":main()

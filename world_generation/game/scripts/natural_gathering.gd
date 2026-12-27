@@ -143,6 +143,9 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 	if not valid or data.get("schema")!=SCHEMA or data.get("api")!=API_VERSION or data.get("seed")!=str(world.world_seed) or data.get("binding_digest")!=binding_digest or not data.get("receipts") is Dictionary:return false
 	if data.receipts.size()>MAX_RECEIPTS or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary or not life_save.get("plants") is Dictionary or not life_save.plants.get("plants") is Dictionary:return false
 	var total_wood:=0;var seen:Dictionary={};var wood_generations:Dictionary={}
+	var yield_totals:Dictionary={}
+	var plant_day:int=int(life_save.plants.get("clock",-1))+(1 if life_save.plants.get("pending",false) else 0)
+	if plant_day<0:return false
 	for id in data.receipts:
 		var r=data.receipts[id]
 		if not id is String or not _request_ok(id) or not r is Dictionary or r.get("request_id")!=id or r.get("receipt_id")!=_receipt_id(id):return false
@@ -157,10 +160,16 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 		if r.get("kind") not in ["edible","wood","seed"] or not bindings[r.asset].lanes.has(r.kind) or r.get("resource_id")!=bindings[r.asset].lanes[r.kind]:return false
 		if not _whole(r.get("generation"),0,int(state.get("generation",-1))) or not _whole(r.get("units"),1,1000000) or not _whole(r.get("ecology_tick"),0,int(life_save.get("tick",-1))) or not _whole(r.get("production_hour"),0,int(stock_save.get("clock",-1))):return false
 		var profile:Dictionary=plants.profiles[r.asset]
+		var elapsed_days:int=plant_day-int(state.get("registered_tick",-1))
+		if elapsed_days<0 or int(r.ecology_tick)/ecology.DAY_TICKS<int(state.get("registered_tick",0)) or int(state.generation)>elapsed_days+1:return false
+		if not yield_totals.has(r.source_id):yield_totals[r.source_id]={"edible":0,"seed":0}
+		if r.kind in ["edible","seed"]:yield_totals[r.source_id][r.kind]=int(yield_totals[r.source_id][r.kind])+int(r.units)
 		if r.kind=="edible" and int(r.units)>int(profile.edible_capacity):return false
 		if r.kind=="seed" and int(r.units)>plants.MAX_SEEDS:return false
 		if r.kind=="wood":
 			if int(r.units)!=int(profile.wood_capacity):return false
+			# A harvested generation cannot still be a standing usable tree.
+			if int(r.generation)==int(state.generation) and (state.get("stage")!="felled" or int(state.get("wood",-1))!=0):return false
 			var source_generation:String=r.source_id+":"+str(int(r.generation))
 			if wood_generations.has(source_generation):return false
 			wood_generations[source_generation]=true
@@ -171,6 +180,18 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 		if r.kind=="wood":total_wood+=int(r.units)
 	for ext in stock_save.external:
 		if str(ext).begins_with("gather:") and not seen.has(ext):return false
+	# Conservative upper supply bounds from actual plant generation and days.
+	# Historical animal consumption and weather-limited regrowth are not fully
+	# logged, so this is an impossibility check, not reconstructed history.
+	for source_id in yield_totals:
+		var state:Dictionary=life_save.plants.plants[source_id]
+		var profile:Dictionary=plants.profiles[state.asset]
+		var elapsed:int=plant_day-int(state.registered_tick)
+		var generation:int=int(state.generation)
+		var edible_limit:int=int(profile.edible_capacity)*(generation+1)
+		if not bool(profile.annual):edible_limit+=elapsed*int(profile.edible_regen_units)
+		var seed_limit:int=1+generation+elapsed/maxi(1,int(profile.seed_interval_ticks))
+		if int(yield_totals[source_id].edible)+int(state.edible)>edible_limit or int(yield_totals[source_id].seed)+int(state.seeds)>seed_limit:return false
 	# Prior visual-only timber cut counters may coexist; they cannot be below
 	# authoritative accepted player receipts. Full biological historical yield
 	# replay is not reconstructible from current regenerated stock alone.

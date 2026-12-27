@@ -8,6 +8,7 @@ var _cache:Dictionary={}
 var _order:Array[String]=[]
 var _index:Dictionary={}
 var production_catalog
+var construction_catalog
 var _gather_bindings:Dictionary={}
 
 func _init(catalog=null)->void:
@@ -57,7 +58,12 @@ func recipe_lines(resource_id:String)->Array[String]:
 			needs.append("%s × %d"%[item.get("name",id),int(recipe.inputs[id])])
 		var workstation:Dictionary=production_catalog.workstation(recipe.workstation)
 		var tech:Dictionary=production_catalog.technology(recipe.tech)
-		result.append("%s • %s | %s | %s | %d game hours minimum"%[recipe.name,", ".join(needs),workstation.get("name",recipe.workstation),tech.get("name",recipe.tech),int(recipe.min_hours)])
+		var status:=""
+		if construction_catalog!=null:
+			var d:Dictionary=construction_catalog.definition(recipe.workstation)
+			if d.is_empty():status=" | Station unavailable in current preview"
+			elif not d.get("operation_blockers",[]).is_empty():status=" | Operation blocked: "+", ".join(d.operation_blockers)
+		result.append("%s • %s | %s | %s | %d game hours minimum%s"%[recipe.name,", ".join(needs),workstation.get("name",recipe.workstation),tech.get("name",recipe.tech),int(recipe.min_hours),status])
 	return result
 
 func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dictionary:

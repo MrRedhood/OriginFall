@@ -1,0 +1,49 @@
+{
+  "id": "PAN-000018",
+  "name": "Domestic peafowl \u2014 peahen",
+  "kind": "peahen",
+  "life_stage": "adult",
+  "original_runtime_sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+  "source_sha256": "41d02142a096efe1d78f068d02de48ad216cb1df8e79ff66724db46399c3199c",
+  "runtime_sha256": "074806b8c66086d9056c9492a41890a2fc4f446959fa720ce751fa2b8a5842e5",
+  "lods": {
+    "R0": 1489,
+    "R1": 486,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000018_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "fly"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000018_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000018_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_002.glb"
+}

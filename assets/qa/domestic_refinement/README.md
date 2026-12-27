@@ -1,0 +1,5 @@
+# OriginFall domestic animal refinement
+
+32 existing PAN IDs improved; no new primary assets or species. Individual mobile override GLBs keep canonical mesh nodes while old shared source packs remain unchanged. Runtime selects one override per ID. Bird R0/R1/R2 are now all skinned, with exact prior legacy clip preserved plus native species-appropriate motions; no new flight capability is invented for juveniles or ratites. Original ten mammal rest rigs and all 15 native clips are retained; nine use existing weighted topology after any measured invalid-face repair, and pig has clean re-sculpted ridge-free topology with bounded interpolation from its original HQ skin. Android-editable compressed Blender files retain mobile geometry and packed textures; original optional HQ/MASTER source files remain unchanged separately.
+
+Actual Blender before/after renders, source reopen and six-frame-per-clip deformation checks all LODs, numeric GLB validation, actual GLB re-import visual comparison, and actual Godot imported native pose checks included. No physical-device FPS, collision, or full aerodynamic flight simulation is claimed.

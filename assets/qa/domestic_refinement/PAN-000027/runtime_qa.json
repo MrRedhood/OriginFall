@@ -1,0 +1,140 @@
+{
+  "id": "PAN-000027",
+  "sha256": "1dd2da0c15c0bcac54c5b20340b5e7a760e25c9a1e4a684714f42c8ccf1f74cf",
+  "runtime_bytes": 1639620,
+  "lods": [
+    {
+      "node": "PAN-000027_R0",
+      "triangles": 1308,
+      "vertices": 1448,
+      "min_double_area": 2.3525361029896885e-05,
+      "bounds_m": [
+        [
+          -0.9825983047485352,
+          0.01067432202398777,
+          -1.41701078414917
+        ],
+        [
+          0.9763113260269165,
+          2.0704054832458496,
+          1.8096750974655151
+        ]
+      ],
+      "skin_weight_max_error": 1.1920928955078125e-07,
+      "position_sha256": "ca897e2f31d627b4ed83994b2392bce0e122f7fa3d11a41d4a20e037aa2f774f"
+    },
+    {
+      "node": "PAN-000027_R1",
+      "triangles": 296,
+      "vertices": 427,
+      "min_double_area": 0.007166679482907057,
+      "bounds_m": [
+        [
+          -0.9733703136444092,
+          0.012686538510024548,
+          -1.3952174186706543
+        ],
+        [
+          0.9684860110282898,
+          1.9826349020004272,
+          1.8141287565231323
+        ]
+      ],
+      "skin_weight_max_error": 1.1920928955078125e-07,
+      "position_sha256": "4860b34f86a36e556a4713a60bdbd609f659e05b68a52e03095b25b04bda8043"
+    }
+  ],
+  "bone_names": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "bone_count": 25,
+  "clips": {
+    "idle": {
+      "moving_tracks": 9,
+      "duration_seconds": 3.0416667461395264
+    },
+    "walk": {
+      "moving_tracks": 22,
+      "duration_seconds": 2.0416667461395264
+    },
+    "trot": {
+      "moving_tracks": 22,
+      "duration_seconds": 1.375
+    },
+    "run": {
+      "moving_tracks": 22,
+      "duration_seconds": 1.0416666269302368
+    },
+    "graze_walk": {
+      "moving_tracks": 22,
+      "duration_seconds": 2.7083332538604736
+    },
+    "alert": {
+      "moving_tracks": 9,
+      "duration_seconds": 3.0416667461395264
+    },
+    "drink": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "wade": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "rest": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "rise": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "defense_display": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "listen": {
+      "moving_tracks": 9,
+      "duration_seconds": 3.0416667461395264
+    },
+    "stretch": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "hurt": {
+      "moving_tracks": 22,
+      "duration_seconds": 3.0416667461395264
+    },
+    "death": {
+      "moving_tracks": 19,
+      "duration_seconds": 3.0416667461395264
+    }
+  },
+  "embedded_images": 4,
+  "source_sha256": "bbb8e7a038753e5ea0e5b1cdcf89f22193318858abc643fed00bcf55553a1fb0",
+  "status": "GLB_EXACT_VALIDATED"
+}

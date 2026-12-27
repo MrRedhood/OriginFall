@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ATLAS_REFERENCE_NAMES b7886e16474389b3ef54d3630ed58892852770dc94515af203a6e8dc964cdfb9
+ATLAS_UI_LAYOUT viewport=[P: (0.0, 0.0), S: (960.0, 600.0)] panel=[P: (516.0, 140.0), S: (432.0, 448.0)] list=[P: (529.0, 376.0), S: (406.0, 151.0)]
+ATLAS_NEW_NAMES 8fb407fc65660c7b4d0a6508316e443cceaa7c77bdbda270d53324d809935c2e
+ATLAS_QA checks=78196 failures=0 elapsed_ms=20821

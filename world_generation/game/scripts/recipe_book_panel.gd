@@ -4,6 +4,7 @@ extends PanelContainer
 ## content. Read-only; never grants tech, stock, station or production rights.
 const PAGE_SIZE:=50
 var catalog
+var construction_catalog
 var mode:OptionButton
 var search:LineEdit
 var list:ItemList
@@ -74,6 +75,10 @@ func _render_page()->void:
 func _recipe_details(r:Dictionary)->String:
 	if r.is_empty():return "No supported recipe"
 	var lines:Array[String]=[str(r.name),"Era: "+str(r.era),"Station: "+str(catalog.workstation(r.workstation).get("name",r.workstation)),"Technology: "+str(catalog.technology(r.tech).get("name",r.tech)),"Minimum %d game hours; %d person-hours; up to %d workers."%[int(r.min_hours),int(r.labor_hours),int(r.max_workers)],"Inputs (abstract game stock units):"]
+	if construction_catalog!=null:
+		var d:Dictionary=construction_catalog.definition(r.workstation)
+		if d.is_empty():lines.append("Station unavailable in the current terrestrial preview; future environmental/site support required.")
+		elif not d.get("operation_blockers",[]).is_empty():lines.append("Operation service blockers: "+", ".join(d.operation_blockers))
 	for id in r.inputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.inputs[id])])
 	lines.append("Outputs:")
 	for id in r.outputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.outputs[id])])

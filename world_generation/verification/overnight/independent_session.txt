@@ -1,7 +1,7 @@
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-ACTUAL HARVEST { "request_id": "manual:1", "receipt_id": "gather:20261227:manual:1", "source_id": "PLANT:20261227:50718072:40507738", "asset": "PLT-000149", "generation": 0, "kind": "wood", "resource_id": "maple_log", "units": 240, "ecology_tick": 11, "production_hour": 0 }
+ACTUAL HARVEST { "request_id": "manual:1", "receipt_id": "gather:20261227:manual:1", "source_id": "PLANT:20261227:50718072:40507738", "asset": "PLT-000149", "generation": 0, "kind": "wood", "resource_id": "maple_log", "units": 240, "ecology_tick": 5, "production_hour": 0 }
 ACTUAL LOOSE { "request_id": "manual:1", "receipt_id": "loose:20261227:manual:1", "source_id": "LITTER:PLANT:20261227:50718063:40507733:oak_branch", "resource_id": "oak_branch", "units": 5, "day": 0, "production_hour": 0 }
 INDEPENDENT QA tests=28 failed=0 day=4 construction=BUILD-00000001
-WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2609)

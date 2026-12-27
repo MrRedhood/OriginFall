@@ -77,11 +77,11 @@ func run()->void:
 	catalog=Catalog.new();check(catalog.valid,"actual production catalog loaded")
 	if not catalog.valid:quit(1);return
 	var f:=FixtureWorld.new();var p=Production.new(catalog);var c=make(f,p)
-	check(c.definitions().size()==49,"49 civilian building definitions")
+	check(c.definitions().size()==95,"95 civilian building definitions (49 preserved + 46 exact additions)")
 	var matched:=0
 	for d in c.definitions():
 		if not p.list_recipes("",d.id).is_empty():matched+=p.list_recipes("",d.id).size()
-	check(matched>=229,"exact BLD/PBL workstation recipe bindings "+str(matched))
+	check(matched==453,"exact BLD/PBL workstation recipe bindings "+str(matched))
 	check(p.inventory_snapshot().is_empty(),"no starting stock grant")
 	f.submerged=true
 	check(c.assess("BLD-000001",0,0,0).result=="prohibited","water footprint forbidden")
@@ -226,7 +226,7 @@ func run()->void:
 					if str(k).replace("_","-")==mesh_key.replace("_","-"):
 						exists=meshes[k].get_surface_count()>0
 				check(exists,"exact authored mesh "+mesh_key)
-	check(required==225 and pack_meshes.size()==12,"actual all 225 runtime mesh role checks")
+	check(required==451 and pack_meshes.size()==30,"actual all 451 runtime mesh role checks")
 	var presenter=PresenterScript.new();get_root().add_child(presenter);check(presenter.bind(f,cc),"scene-independent presenter bind")
 	for i in 120:
 		presenter.refresh(0,0,200)

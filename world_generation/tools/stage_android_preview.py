@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Prepare a minimal isolated Android export project from current checked private main.
+
+Only active runtime scripts/manifest data and exact referenced GLB packs are copied.
+Developer QA/master artwork and unrelated assets are excluded. The generated project
+contains an observational startup probe; the actual planet_preview remains main_scene.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import struct
+
+MAX_SOURCE_BYTES = 360 * 1024**2  # bounded raw staged GLBs, not measured runtime RAM
+MAX_ASSET_PACKS = 220  # 178 projected exact checked packs (current 148 + 18 station + 12 juveniles); allow bounded additions, retain 360 MiB raw cap
+MAX_DATA_BYTES = 24 * 1024**2
+MAX_ICON_BYTES = 8 * 1024**2
+MAX_ICON_PACKS = 32
+DATA_ROOT_FILES = {
+    "planet_atlas.bin.gz", "environment_profiles.json", "natural_asset_bindings.json",
+    "vegetation_motion_bindings.json", "plant_ecology_profiles.json", "production_catalog.json",
+}
+GAME_DATA_FILES = {
+    "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json",
+    "animal_species.json", "juvenile_growth_scales.json", "juvenile_model_bindings.json",
+    "juvenile_motion_library.json", "building_definitions.json", "building_asset_manifest.json",
+}
+SOURCE_EXT = {".gd", ".gdshader", ".tscn", ".tres"}
+NATURAL_ROOTS = {"flora", "resources", "terrain", "crops"}
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def sha256(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def safe_rel(path):
+    # Avoid any expansion or sparse-checkout wildcard injection.
+    p = Path(path)
+    if p.is_absolute() or ".." in p.parts or "\\" in path or any(not re.fullmatch(r"[A-Za-z0-9._-]+", part) for part in p.parts):
+        raise ValueError(f"Unsafe relative source path: {path}")
+    return p
+
+def manifest_assets(project):
+    assets = {}
+    def add(repo_path, target, expected=None, size=None):
+        rp = safe_rel(repo_path)
+        tp = safe_rel(target)
+        if rp.parts[:2] != ("assets", "runtime") or rp.suffix != ".glb" or tp.name != rp.name:
+            raise ValueError(f"Unapproved runtime pack {repo_path}")
+        if len(rp.parts) not in (4, 5):
+            raise ValueError(f"Unapproved pack depth: {repo_path}")
+        if expected and not re.fullmatch(r"[0-9a-f]{64}", expected):
+            raise ValueError(f"Malformed expected SHA for {repo_path}")
+        previous = assets.get(str(tp))
+        candidate = {"repo_path": str(rp), "target": str(tp), "sha256": expected, "expected_bytes": size}
+        if previous and previous != candidate:
+            raise ValueError(f"Runtime basename collision at {target}")
+        assets[str(tp)] = candidate
+    # Only natural bindings; no source masters or high-quality optional meshes.
+    natural = read_json(project / "data/natural_asset_bindings.json")
+    for row in natural:
+        p = safe_rel(row["path"])
+        if len(p.parts) != 4 or p.parts[2] not in NATURAL_ROOTS:
+            raise ValueError(f"Invalid natural asset root {p}")
+        add(str(p), f"natural_assets/{p.name}", row.get("sha256"))
+    if "natural_assets/Gravemica_Cave_Exterior.glb" not in assets:
+        raise ValueError("Explicit PRS-000117 cave binding required")
+    adult = read_json(project / "game/data/animal_animation_bindings.json")
+    juveniles = read_json(project / "game/data/juvenile_model_bindings.json")
+    if adult.get("schema") != 1 or juveniles.get("schema") != 1:
+        raise ValueError("Unsupported animal binding version")
+    rows = list(adult["animals"].values()) + list(juveniles["variants"].values())
+    for row in rows:
+        p = safe_rel(row["repository_path"])
+        if p.parts[:3] != ("assets", "runtime", "fauna") or (len(p.parts) == 5 and p.parts[3] != "juveniles"):
+            raise ValueError(f"Invalid animal pack root {p}")
+        if "hq" in p.stem.lower().split("_") or "master" in p.stem.lower().split("_"):
+            raise ValueError(f"Unexpected optional source/HQ animal: {p}")
+        target = f"animal_assets/{p.name}"
+        if row["path"] != "res://" + target:
+            raise ValueError("Animal runtime binding mismatch")
+        add(str(p), target, row["sha256"])
+    building = read_json(project / "game/data/building_asset_manifest.json")
+    if building.get("schema") != 1:
+        raise ValueError("Unsupported building manifest version")
+    expected_packs = {d["asset_path"] for d in read_json(project / "game/data/building_definitions.json")["records"]}
+    if {r["repository_path"] for r in building["packs"]} != expected_packs:
+        raise ValueError("Building pack/definition mapping mismatch")
+    for row in building["packs"]:
+        p = safe_rel(row["repository_path"])
+        if p.parts[:3] != ("assets", "runtime", "buildings") or (len(p.parts) == 5 and p.parts[3] != "priority"):
+            raise ValueError(f"Invalid building pack root {p}")
+        target = f"game/building_assets/{p.name}"
+        if row["path"] != "res://" + target:
+            raise ValueError("Building runtime binding mismatch")
+        add(str(p), target, row["sha256"], row["bytes"])
+    if len(assets) > MAX_ASSET_PACKS:
+        raise ValueError("Asset pack budget exceeded; deliberate release review required")
+    return sorted(assets.values(), key=lambda x: x["target"])
+
+def manifest_icons(project):
+    path = project / "game/data/resource_icon_bindings.json"
+    if not path.is_file():
+        return []
+    data = read_json(path)
+    if data.get("schema") != 1 or len(data.get("packs", {})) > MAX_ICON_PACKS:
+        raise ValueError("Invalid/budget-exceeded resource icon manifest")
+    out=[]
+    for name,row in sorted(data["packs"].items()):
+        p=safe_rel(row["repository_path"])
+        if p.parts[:2]!=("assets","icons") or p.name!=name or len(p.parts)<3 or len(p.parts)>6 or not name.endswith(".png") or not re.fullmatch(r"[0-9a-f]{64}",row["sha256"]):
+            raise ValueError(f"Unapproved icon atlas: {name}")
+        out.append({"repo_path":str(p),"target":"game/resource_icons/"+name,"sha256":row["sha256"],"expected_bytes":None})
+    return out
+
+def source_paths(project):
+    paths = [Path("project.godot"), Path("export_presets.cfg")]
+    for folder in [project, project / "game/scripts", project / "game/ui"]:
+        if not folder.is_dir():continue
+        for p in sorted(folder.iterdir()):
+            if not p.is_file() or p.suffix not in SOURCE_EXT or p.name.startswith(("test_", "verify_", "benchmark_")):
+                continue
+            paths.append(p.relative_to(project))
+    for name in sorted(DATA_ROOT_FILES):
+        paths.append(Path("data") / name)
+    for name in sorted(GAME_DATA_FILES):
+        paths.append(Path("game/data") / name)
+    # Additive production save compatibility and resource icon registries are
+    # explicit known files on newer main. A literal script reference also makes
+    # either mandatory even on a checkout where the file is missing.
+    for rel in (Path("data/production_compatibility.json"), Path("game/data/resource_icon_bindings.json")):
+        if (project/rel).is_file():paths.append(rel)
+    profile_dir = project / "game/data/asset_profiles"
+    index = read_json(profile_dir / "index.json")
+    if index.get("schema") != 1:
+        raise ValueError("Unknown asset profile index version")
+    paths.append(Path("game/data/asset_profiles/index.json"))
+    for shard in sorted(index["counts"]):
+        if not re.fullmatch(r"[A-Z0-9_]+", shard):
+            raise ValueError("Unsafe asset profile shard key")
+        paths.append(Path("game/data/asset_profiles") / (shard + ".json"))
+    # Explicit run-time code dependencies must exist in staged source set. No silent
+    # inclusion of arbitrary files outside this allowlisted path set.
+    return sorted(set(paths))
+
+def validate_refs(source, paths, assets, overrides=None):
+    allowed = {str(p).replace("\\", "/") for p in paths}
+    allowed.update(x["target"] for x in assets)
+    for rel in paths:
+        if rel.suffix not in SOURCE_EXT and rel.name != "project.godot":
+            continue
+        text = ((overrides or {}).get(str(rel),source / rel)).read_text(encoding="utf-8")
+        # Check static res:// filename literals; dynamically constructed dirs are
+        # resolved by manifests above. Runtime file references cannot reach QA dirs.
+        for match in re.findall(r'res://([A-Za-z0-9._/-]+\.(?:gdshader|gd|tscn|tres|json|gz|glb|png|jpg|svg))(?=["\'])', text):
+            if match not in allowed:
+                raise ValueError(f"Missing staged static reference {match} in {rel}")
+
+def verify_glb(path):
+    with path.open("rb") as f:
+        header = f.read(12)
+    if len(header) != 12 or header[:4] != b"glTF" or struct.unpack("<II", header[4:])[0] != 2:
+        raise ValueError(f"Not glTF v2: {path.name}")
+    if struct.unpack("<II", header[4:])[1] != path.stat().st_size:
+        raise ValueError(f"GLB length mismatch: {path.name}")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
+    ap.add_argument("--source-project", type=Path)
+    ap.add_argument("--source-commit", help="Exact git source commit; mandatory for reproducible CI")
+    ap.add_argument("--output", type=Path)
+    ap.add_argument("--manifest-only", action="store_true", help="Print exact git sparse-checkout patterns")
+    ap.add_argument("--from-staged", action="store_true", help="Use local verified already-staged packs, not repo sources")
+    ap.add_argument("--extra-natural-dir", type=Path, help="Local missing natural pack cache, only known bound filenames")
+    args = ap.parse_args()
+    if args.source_commit and not re.fullmatch(r"[a-f0-9]{40}",args.source_commit):
+        ap.error("--source-commit requires a full Git SHA")
+    root = args.repo_root.resolve()
+    project = (args.source_project or root / "world_generation").resolve()
+    assets = manifest_assets(project)
+    icons = manifest_icons(project)
+    if args.manifest_only:
+        # Initial workflow sparse checkout already includes exact runtime source/data dirs.
+        for pattern in sorted({"/" + x["repo_path"] for x in assets+icons}):
+            print(pattern)
+        return
+    if not args.output:
+        ap.error("--output required for staging")
+    dest = args.output.resolve()
+    if dest.exists():
+        raise FileExistsError("Export stage directory must be new; will not overwrite")
+    if dest.is_relative_to(project):
+        raise ValueError("Use isolated export staging directory, outside source project")
+    paths = source_paths(project)
+    # Local fixture may use build config from this tool's own isolated source;
+    # actual CI has the same committed files in the checked source project.
+    config_root=Path(__file__).resolve().parents[1]
+    overrides={}
+    for rel in [Path("export_presets.cfg"), Path("game/scripts/preview_runtime_probe.gd"), Path("game/ui/preview_icon.svg"),Path("game/ui/preview_icon_foreground.svg"),Path("game/ui/preview_icon_background.svg")]:
+        if not (project/rel).is_file():overrides[str(rel)]=config_root/rel
+        if rel not in paths:paths.append(rel)
+    # Source runtime logic may add new bounded data files in subsequent milestones.
+    # Discover only literal JSON/GZIP reads inside allowlisted runtime dirs.
+    for rel in list(paths):
+        origin=overrides.get(str(rel),project/rel)
+        if rel.suffix not in SOURCE_EXT or not origin.is_file():continue
+        text=origin.read_text(encoding="utf-8")
+        for match in re.findall(r'res://([A-Za-z0-9._/-]+\.(?:json|gz))(?=["\'])', text):
+            path=safe_rel(match)
+            if path.parts[0]=="data" and len(path.parts)==2 or path.parts[:2]==("game","data") and len(path.parts)<=4:
+                if path not in paths:paths.append(path)
+    paths=sorted(set(paths))
+    for rel in paths:
+        if not overrides.get(str(rel),project / rel).is_file():
+            raise FileNotFoundError(f"Missing required runtime source {rel}")
+    validate_refs(project, paths, assets+icons, overrides)
+    data_size = sum((project / p).stat().st_size for p in paths if ".json" == p.suffix or p.suffix == ".gz")
+    if data_size > MAX_DATA_BYTES:
+        raise ValueError("Runtime data budget exceeded")
+    src_total = 0
+    icon_total=0
+    for item in assets+icons:
+        if args.from_staged:
+            src = project / item["target"]
+            if not src.is_file() and args.extra_natural_dir and item["target"].startswith("natural_assets/"):
+                src = args.extra_natural_dir / src.name
+        else:
+            src = (root / item["repo_path"]).resolve()
+            if not src.is_relative_to(root):
+                raise ValueError("Canonical source escapes repository")
+        if not src.is_file():
+            raise FileNotFoundError(f"Missing checked source {item['repo_path']}")
+        if item in icons:
+            with src.open("rb") as f:
+                if f.read(8)!=b"\x89PNG\r\n\x1a\n": raise ValueError(f"Invalid PNG atlas {src.name}")
+        else:verify_glb(src)
+        digest = sha256(src)
+        if item["sha256"] and digest != item["sha256"]:
+            raise ValueError(f"Checked asset SHA mismatch: {item['repo_path']}")
+        if item["expected_bytes"] and src.stat().st_size != item["expected_bytes"]:
+            raise ValueError(f"Checked asset size mismatch: {item['repo_path']}")
+        item["actual_sha256"] = digest
+        item["actual_bytes"] = src.stat().st_size
+        item["_src"] = src
+        if item in icons:icon_total += src.stat().st_size
+        else:src_total += src.stat().st_size
+    if icon_total>MAX_ICON_BYTES:raise ValueError("Icon source budget exceeded")
+    if src_total > MAX_SOURCE_BYTES:
+        raise ValueError(f"Asset source size exceeds deliberate preview cap: {src_total}")
+    dest.mkdir(parents=True)
+    report = {"schema": 1, "source_commit":args.source_commit, "asset_packs": [], "icon_atlases": [], "runtime_sources": [], "raw_glb_bytes": src_total, "runtime_data_bytes": data_size,"icon_bytes":icon_total}
+    for rel in paths:
+        dst = dest / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(overrides.get(str(rel),project / rel), dst)
+        report["runtime_sources"].append({"path": str(rel), "sha256": sha256(dst), "bytes": dst.stat().st_size})
+    for item in assets+icons:
+        dst = dest / item["target"]
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(item.pop("_src"), dst)
+        if sha256(dst) != item["actual_sha256"]:
+            raise ValueError(f"Asset copy failed integrity check: {dst}")
+        report["icon_atlases" if item in icons else "asset_packs"].append(item)
+    # Add an observational probe in the export stage only. Actual preview main scene
+    # runs unchanged; no auto gameplay, stock grants, remote connection or UI automation.
+    config = dest / "project.godot"
+    settings = config.read_text(encoding="utf-8")
+    if not re.search(r"^config/icon=", settings, re.MULTILINE):
+        settings=settings.replace("[application]\n", '[application]\nconfig/icon="res://game/ui/preview_icon.svg"\n', 1)
+    if '[autoload]' in settings:
+        if re.search(r"^PreviewRuntimeProbe=", settings, re.MULTILINE):
+            raise ValueError("Runtime probe autoload already present")
+        settings = settings.replace("[autoload]\n", '[autoload]\nPreviewRuntimeProbe="*res://game/scripts/preview_runtime_probe.gd"\n', 1)
+    else:
+        settings += '\n[autoload]\nPreviewRuntimeProbe="*res://game/scripts/preview_runtime_probe.gd"\n'
+    # Android prebuilt Compatibility export requires ETC2 textures, not desktop-only S3TC.
+    if not re.search(r"^textures/vram_compression/import_etc2_astc=",settings,re.MULTILINE):
+        settings=settings.replace("[rendering]\n","[rendering]\ntextures/vram_compression/import_etc2_astc=true\n",1)
+    else:
+        settings=re.sub(r"^textures/vram_compression/import_etc2_astc=.*$","textures/vram_compression/import_etc2_astc=true",settings,flags=re.MULTILINE)
+    if not any('run/main_scene="'+path+'"' in settings for path in ["res://planet_preview.tscn","res://game/ui/world_menu_controller.tscn"]) or 'renderer/rendering_method.mobile="gl_compatibility"' not in settings:
+        raise ValueError("Export scene or Compatibility renderer contract changed")
+    config.write_text(settings, encoding="utf-8")
+    report["export_project_sha256"] = sha256(config)
+    report_path = dest.parent / (dest.name + ".manifest.json")
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("ANDROID_STAGE_OK", len(assets), "exact packs", src_total, "raw GLB bytes", len(paths), "runtime files", data_size, "data bytes",len(icons),"icon atlases",icon_total,"icon bytes")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,51 @@
+{
+  "id": "PAN-000007",
+  "name": "Domestic duck \u2014 female",
+  "kind": "duck",
+  "life_stage": "adult",
+  "original_runtime_sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+  "source_sha256": "6fd61e70296cbe89359ed5d517d88a9b6f850e2abae3d6df152662604101286c",
+  "runtime_sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5",
+  "lods": {
+    "R0": 1424,
+    "R1": 490,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000007_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "swim",
+    "dabble",
+    "fly"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000007_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000007_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_001.glb"
+}

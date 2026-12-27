@@ -1,0 +1,170 @@
+[
+  {
+    "id": "BLD-003446",
+    "name": "Advanced ceramic composites plant",
+    "canonical_name": "Advanced Ceramic Composites Plant — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      14118,
+      14130
+    ],
+    "canonical_excerpt": "#### `BLD-003446` — Advanced Ceramic Composites Plant — Low-Resource Adaptation\n- **Sector / function:** Ceramics & Construction Materials; advanced ceramic composites plant. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline clay 5 t; stone 5 t; refractory 1 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 645 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** mineral feedstock and emissions buffer; scenario emphasis: **clay basin**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** potters, kiln workers, engineers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** clay, limestone, sand, fuel; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** construction products, dust, kiln waste; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `advanced_ceramic_composites_plant` with construction/damage variants and near/mid/far LOD.\n",
+    "site": "mineral feedstock and emissions buffer; scenario emphasis: clay basin. Requires actual local suitability, access and hazard assessment.",
+    "visual": "deterministic inventories, staffing and wear; mesh family advanced_ceramic_composites_plant with construction/damage variants and near/mid/far LOD.",
+    "why_missing": "No ceramic composite fabrication site; existing fired clay kiln/stone works are conventional materials, PBL-000056 general advanced materials R&D is not production.",
+    "profile": [
+      "Advanced ceramic composites plant",
+      "ceramic",
+      18,
+      14,
+      6,
+      "cream",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-003536",
+    "name": "Civilian robot assembly plant",
+    "canonical_name": "Robot Assembly Plant — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      15332,
+      15344
+    ],
+    "canonical_excerpt": "#### `BLD-003536` — Robot Assembly Plant — Low-Resource Adaptation\n- **Sector / function:** Machine Tools & Manufacturing; robot assembly plant. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline steel 5 t; masonry 8 t; machinery 2 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 555 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** power, logistics and skilled labor; scenario emphasis: **frontier**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** machinists, engineers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** metal stock, cutting fluids, energy; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** tools, parts, scrap; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `robot_assembly_plant` with construction/damage variants and near/mid/far LOD.\n",
+    "site": "power, logistics and skilled labor; scenario emphasis: frontier. Requires actual local suitability, access and hazard assessment.",
+    "visual": "deterministic inventories, staffing and wear; mesh family robot_assembly_plant with construction/damage variants and near/mid/far LOD.",
+    "why_missing": "PBL-000055 robotics maintenance is repair, PBL-000061 charging depot is logistics. No dedicated robot manufacturing.",
+    "profile": [
+      "Civilian robot assembly plant",
+      "robot",
+      22,
+      16,
+      7,
+      "silver",
+      "blue"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-003581",
+    "name": "Semiconductor packaging plant",
+    "canonical_name": "Semiconductor Packaging Plant — Low-Resource Adaptation",
+    "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+    "source_lines": [
+      15939,
+      15951
+    ],
+    "canonical_excerpt": "#### `BLD-003581` — Semiconductor Packaging Plant — Low-Resource Adaptation\n- **Sector / function:** Electronics & Computing; semiconductor packaging plant. This is an operational configuration, not a visual-only variant.\n- **Construction materials:** baseline steel 3 t; concrete 12 t; copper 0.6 t; **low-resource adaptation** changes quantities, substitutions and equipment; calculate final bill by size, era and terrain.\n- **Construction labor:** provisional 510 person-hours; survey → foundation → structure → equipment → commissioning.\n- **Suitable location:** clean power, precision utilities; scenario emphasis: **rural exchange**. Requires actual local suitability, access and hazard assessment.\n- **Assigned workforce:** technicians, engineers; shift staffing and skills vary with technology and service demand.\n- **Operational inputs:** components, ultrapure inputs as applicable, power; only consume available inventory or measured natural energy flux.\n- **Operational outputs / services:** devices, computation, electronic scrap; quantify capacity, byproducts, losses and quality in a separate validated recipe/service model.\n- **Configuration-specific gameplay:** Local substitutes reduce imported materials by a provisional 20–35%; service capacity falls 15–30%; labor increases.\n- **Research & dependencies:** unlock the underlying facility and this configuration separately; require prerequisite know-how, supporting utilities and proven supply chains.\n- **Environmental & safety rules:** record emissions, effluent, noise, fire/structural risk and resource depletion where relevant; require mitigation or disallow unsafe sites.\n- **Simulation / asset family:** deterministic inventories, staffing and wear; mesh family `semiconductor_packaging_plant` with construction/damage variants and near/mid/far LOD.\n",
+    "site": "clean power, precision utilities; scenario emphasis: rural exchange. Requires actual local suitability, access and hazard assessment.",
+    "visual": "deterministic inventories, staffing and wear; mesh family semiconductor_packaging_plant with construction/damage variants and near/mid/far LOD.",
+    "why_missing": "PBL-000157 circuit-board assembly downstream; semiconductor packaging has distinct upstream material function and sealed clean exterior.",
+    "profile": [
+      "Semiconductor packaging plant",
+      "semi",
+      17,
+      14,
+      6,
+      "white",
+      "blue"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-005676",
+    "name": "Microfabrication workshop",
+    "canonical_name": "Microfabrication Shop — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      784,
+      793
+    ],
+    "canonical_excerpt": "### `BLD-005676` — Microfabrication Shop — Low-Resource\n- **Construction quantities:** 6.48 m³ timber; 10.80 t masonry; 1.44 t roofing; 0.36 t equipment and fittings; construction labor **505 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** basic construction; relevant craft apprenticeship; local materials and site knowledge; machine tools, metrology; configuration dependency: local substitution and hand tools.\n- **Site suitability:** stable industrial site with power; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** metal stock + cutting tools + electricity; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Illustrative material cycle (100 kg dry feedstock):** 75 kg primary saleable output + 15 kg recoverable secondary material + 10 kg residual solids, **only for dry-solid sorting/processing archetypes**. For thermal, chemical, wet, extraction or phase-change processes this placeholder is NOT applicable: use a process-specific stoichiometric mass/energy balance including water, oxygen, gases, evaporation and reagents before implementation. Candidate stream: metal stock + cutting tools + electricity → machined components + recyclable swarf.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `microfabrication_shop` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "stable industrial site with power; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular microfabrication_shop mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Dedicated compact research/prototype fabrication studio distinct from large packaged semiconductor output and generic advanced materials lab.",
+    "profile": [
+      "Microfabrication workshop",
+      "micro",
+      11.5,
+      9.5,
+      4.2,
+      "teal",
+      "silver"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-005791",
+    "name": "Geopolymer works",
+    "canonical_name": "Geopolymer Works — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      1946,
+      1955
+    ],
+    "canonical_excerpt": "### `BLD-005791` — Geopolymer Works — Low-Resource\n- **Construction quantities:** 6.48 m³ timber; 10.80 t masonry; 1.44 t roofing; 0.36 t equipment and fittings; construction labor **496 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** specialized craft knowledge; mechanization; reliable fuel and logistics; lime burning, cement chemistry; configuration dependency: local substitution and hand tools.\n- **Site suitability:** quarry access and industrial transport; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** limestone + clay + aggregate + water + fuel; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Illustrative material cycle (100 kg dry feedstock):** 75 kg primary saleable output + 15 kg recoverable secondary material + 10 kg residual solids, **only for dry-solid sorting/processing archetypes**. For thermal, chemical, wet, extraction or phase-change processes this placeholder is NOT applicable: use a process-specific stoichiometric mass/energy balance including water, oxygen, gases, evaporation and reagents before implementation. Candidate stream: limestone + clay + aggregate + water + fuel → cement or concrete products + dust.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `geopolymer_works` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "quarry access and industrial transport; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular geopolymer_works mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "No dedicated alternative binder production plant; existing concrete recycling BLD-005796 and conventional masonry works differ.",
+    "profile": [
+      "Geopolymer works",
+      "geo",
+      17,
+      13,
+      6.3,
+      "sand",
+      "orange"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-006631",
+    "name": "High-speed rail depot",
+    "canonical_name": "High Speed Rail Depot — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      10430,
+      10439
+    ],
+    "canonical_excerpt": "### `BLD-006631` — High Speed Rail Depot — Low-Resource\n- **Construction quantities:** 6.48 m³ timber; 10.80 t masonry; 1.44 t roofing; 0.36 t equipment and fittings; construction labor **802 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** industrial metallurgy; electrical engineering; mechanical systems; trained specialists; road engineering, rail systems; configuration dependency: local substitution and hand tools.\n- **Site suitability:** transport corridor with safe gradients; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** construction materials + fuel or power; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to high speed rail depot; provides measurable transport services capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `high_speed_rail_depot` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "transport corridor with safe gradients; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular high_speed_rail_depot mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing rail freight/loading/maintenance depot BLD-000756/000776; dedicated high-speed passenger fleet sheltered handling is a different visual form and service.",
+    "profile": [
+      "High-speed rail depot",
+      "hsr",
+      25,
+      15,
+      7.5,
+      "silver",
+      "blue"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-006676",
+    "name": "Automated maritime terminal",
+    "canonical_name": "Automated Maritime Terminal — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      10884,
+      10893
+    ],
+    "canonical_excerpt": "### `BLD-006676` — Automated Maritime Terminal — Low-Resource\n- **Construction quantities:** 46.80 t reinforced concrete; 11.52 t structural steel; 2.88 t glass and insulation; 2.16 t machinery and fittings; construction labor **870 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** electricity; electronics; computing; trained technicians; shipbuilding, navigation; configuration dependency: local substitution and hand tools.\n- **Site suitability:** sheltered navigable water; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** timber or steel + fuel + maintenance; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to automated maritime terminal; provides measurable transport services capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `automated_maritime_terminal` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "sheltered navigable water; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular automated_maritime_terminal mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing intermodal PBL-000186 generic dry freight and BLD-000765 sailing transfer; distinct modern waterfront terminal with closed storage and gantry skyline.",
+    "profile": [
+      "Automated maritime terminal",
+      "maritime",
+      24,
+      19,
+      8,
+      "steel",
+      "orange"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  }
+]

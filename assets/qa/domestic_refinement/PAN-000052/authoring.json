@@ -1,0 +1,117 @@
+{
+  "id": "PAN-000052",
+  "kind": "domesticgoat",
+  "name": "DomesticGoat",
+  "original_source_sha256": "26d790b1fc0e8bd7d805c1854f1ff94f0298e09d923f6cfd4484c225de812ecb",
+  "original_runtime_sha256": "779cb3757f837539d4954114177a55b3822b9d9ca70561f724dc90745aae55ea",
+  "source_sha256": "8d84758c4d36a81a097fc278bac3c18aa84d28d1e8f9e3e527828497bed48e25",
+  "runtime_sha256": "0444528d8002a18fe309c6f19cfdd969256afa0bca53f3d116eead60aab1c0ea",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          756,
+          2201,
+          1464
+        ],
+        "after_counts": [
+          756,
+          2201,
+          1464
+        ]
+      },
+      "pigment": {
+        "uv_texels": 164852,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.10090002417564392,
+        "max_color_delta": 0.3371482491493225
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 1464
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          190,
+          557,
+          370
+        ],
+        "after_counts": [
+          190,
+          557,
+          370
+        ]
+      },
+      "pigment": {
+        "uv_texels": 21371,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.10206172615289688,
+        "max_color_delta": 0.33526039123535156
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 370
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "graze_walk",
+    "alert",
+    "drink",
+    "ledge_step",
+    "rest",
+    "rise",
+    "climb_step",
+    "listen",
+    "hop",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/DomesticGoat_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/DomesticGoat_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/DomesticGoat_mobile.glb"
+}

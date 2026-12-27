@@ -8,7 +8,7 @@
 
 | Category | ✅ Created primary visuals | Source |
 |---|---:|---|
-| Buildings | 1910 | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
+| Buildings | 1926 | [Legacy priority production, infrastructure and civic exteriors 002–004](docs/assets/legacy_priority_buildings_002_004.md) |
 | Crops | 22 | [crop_status.md](docs/assets/crop_status.md) |
 | Energy | 26 | [energy_status.md](docs/assets/energy_status.md) |
 | Animals & wildlife | 96 | [Legacy priority real wildlife 60 primaries](docs/assets/legacy_priority_real_wildlife_status.md) |
@@ -37,7 +37,7 @@
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | Advanced civilian stock | 49 | [APE verified stock](docs/assets/advanced_civilian_stock_001_009_status.md) |
-| **TOTAL** | **3995** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **4011** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4478,3 +4478,19 @@
 | ✅ | APE-000047 | Fictional Lumicrystal cluster stock | [verified art](docs/assets/advanced_civilian_stock_046_049_status.md) |
 | ✅ | APE-000048 | Fictional Frostbloom fibre harvest stock | [verified art](docs/assets/advanced_civilian_stock_046_049_status.md) |
 | ✅ | APE-000049 | Fictional Echomoss harvest stock | [verified art](docs/assets/advanced_civilian_stock_046_049_status.md) |
+| ✅ | BLD-003446 | Advanced ceramic composites plant | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-003536 | Civilian robot assembly plant | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-003581 | Semiconductor packaging plant | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-005676 | Microfabrication workshop | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-005791 | Geopolymer works | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-006631 | High-speed rail depot | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-006676 | Automated maritime terminal | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-006876 | Planetary governance forum | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-006916 | Orbital rescue control station | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-007076 | Planetary ecosystem repair center | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-007136 | Lunar water processing station | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-007166 | Superconductor fabrication laboratory | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-007176 | Advanced battery materials plant | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-007181 | Metamaterial fabrication center | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-002681 | Regional airport passenger terminal | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |
+| ✅ | BLD-003286 | Cold chain food terminal | [Verified late-era exterior](docs/assets/late_era_exteriors_status.md) |

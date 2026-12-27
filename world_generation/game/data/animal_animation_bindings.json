@@ -8096,9 +8096,9 @@
         "FAU-000109_behavior"
       ],
       "profile": "aquatic_mammal",
-      "sha256": "5c7c2ef89c2c50e2213e72a90980180b715e2ee7959d6fac01d763b23c0d2477",
+      "sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_003_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -8180,9 +8180,9 @@
         "FAU-000111_behavior"
       ],
       "profile": "aquatic_mammal",
-      "sha256": "5c7c2ef89c2c50e2213e72a90980180b715e2ee7959d6fac01d763b23c0d2477",
+      "sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_003_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -8644,9 +8644,9 @@
         "FAU-000124_behavior"
       ],
       "profile": "aquatic_mammal",
-      "sha256": "5c7c2ef89c2c50e2213e72a90980180b715e2ee7959d6fac01d763b23c0d2477",
+      "sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_003_REALISTIC.blend.parts.json",
       "actions": {
         "dead": {
           "kind": "authored",
@@ -8712,9 +8712,9 @@
         "FAU-000125_behavior"
       ],
       "profile": "aquatic_mammal",
-      "sha256": "5c7c2ef89c2c50e2213e72a90980180b715e2ee7959d6fac01d763b23c0d2477",
+      "sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_003_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -8777,8 +8777,8 @@
     "PAN-000001": {
       "species_id": "PAN-000001",
       "name": "Domestic chicken — adult hen",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000001_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000001_Refined_mobile.glb",
       "mesh": "PAN-000001_R0",
       "lods": [
         "PAN-000001_R0",
@@ -8793,53 +8793,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000001_idle_peck"
+        "PAN-000001_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "0c9026818ab2f6d255230cf59eec2224ae5de33463737a9999c690f480ee4c19",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000001_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000001_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -8857,13 +8872,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000002": {
       "species_id": "PAN-000002",
       "name": "Domestic chicken — rooster",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000002_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000002_Refined_mobile.glb",
       "mesh": "PAN-000002_R0",
       "lods": [
         "PAN-000002_R0",
@@ -8878,53 +8893,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000002_idle_peck"
+        "PAN-000002_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "ced6979d3fd45cc4f6b825127fa24f7b01d5bb2eaa9a89b60e7c2367a6672549",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000002_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000002_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -8942,13 +8972,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000003": {
       "species_id": "PAN-000003",
       "name": "Domestic chicken — chick",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000003_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000003_Refined_mobile.glb",
       "mesh": "PAN-000003_R0",
       "lods": [
         "PAN-000003_R0",
@@ -8963,53 +8993,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000003_idle_peck"
+        "PAN-000003_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "db5f54c181622c7b6367ac1b0ad43b026f2fedc783bd8ad20f187c427abcbfef",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000003_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000003_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -9027,13 +9072,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000004": {
       "species_id": "PAN-000004",
       "name": "Domestic turkey — adult hen",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000004_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000004_Refined_mobile.glb",
       "mesh": "PAN-000004_R0",
       "lods": [
         "PAN-000004_R0",
@@ -9048,53 +9093,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000004_idle_peck"
+        "PAN-000004_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "dd9617d35f85547a758c558ed6c02a4bf20984b410dc222a74038d81100c5860",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000004_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000004_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -9112,13 +9172,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000005": {
       "species_id": "PAN-000005",
       "name": "Domestic turkey — adult tom",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000005_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000005_Refined_mobile.glb",
       "mesh": "PAN-000005_R0",
       "lods": [
         "PAN-000005_R0",
@@ -9130,56 +9190,85 @@
         "neck",
         "head",
         "tail",
+        "fan_00",
+        "fan_01",
+        "fan_02",
+        "fan_03",
+        "fan_04",
+        "fan_05",
+        "fan_06",
+        "fan_07",
+        "fan_08",
+        "fan_09",
+        "fan_10",
+        "fan_11",
+        "fan_12",
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000005_idle_peck"
+        "PAN-000005_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "display"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "949b5add4bf117c0e157ca23dd0d42d43e279c0cbb9c21ead7743f4395f439d9",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000005_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000005_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -9197,13 +9286,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000006": {
       "species_id": "PAN-000006",
       "name": "Domestic turkey — poult",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000006_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000006_Refined_mobile.glb",
       "mesh": "PAN-000006_R0",
       "lods": [
         "PAN-000006_R0",
@@ -9218,53 +9307,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000006_idle_peck"
+        "PAN-000006_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "a29b0c1a0a907d27f8711afd83319c16a10bed43e4b083898b2e4754d63a0371",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000006_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000006_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -9282,13 +9386,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000007": {
       "species_id": "PAN-000007",
       "name": "Domestic duck — female",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000007_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000007_Refined_mobile.glb",
       "mesh": "PAN-000007_R0",
       "lods": [
         "PAN-000007_R0",
@@ -9303,61 +9407,79 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000007_idle_peck"
+        "PAN-000007_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "swim",
+        "dabble",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000007_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "fly"
         },
-        "idle": {
-          "kind": "native",
-          "clip": "PAN-000007_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
         "swim": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "swim"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
         }
       },
       "unsupported_fallback": {},
@@ -9374,13 +9496,13 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000008": {
       "species_id": "PAN-000008",
       "name": "Domestic duck — duckling",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000008_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000008_Refined_mobile.glb",
       "mesh": "PAN-000008_R0",
       "lods": [
         "PAN-000008_R0",
@@ -9395,57 +9517,74 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000008_idle_peck"
+        "PAN-000008_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "swim",
+        "dabble"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000008_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000008_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
+          "clip": "death"
         },
         "swim": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "swim"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
         }
       },
       "unsupported_fallback": {
@@ -9463,13 +9602,13 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000009": {
       "species_id": "PAN-000009",
       "name": "Domestic goose — female",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000009_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000009_Refined_mobile.glb",
       "mesh": "PAN-000009_R0",
       "lods": [
         "PAN-000009_R0",
@@ -9484,61 +9623,79 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000009_idle_peck"
+        "PAN-000009_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "swim",
+        "dabble",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "da913295044d6d75b12dacf10a3dc3555024ef4c838aeb2e3d06ed30cd68fca6",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000009_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "fly"
         },
-        "idle": {
-          "kind": "native",
-          "clip": "PAN-000009_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
         "swim": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "swim"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
         }
       },
       "unsupported_fallback": {},
@@ -9555,13 +9712,13 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000010": {
       "species_id": "PAN-000010",
       "name": "Domestic quail — adult",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000010_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000010_Refined_mobile.glb",
       "mesh": "PAN-000010_R0",
       "lods": [
         "PAN-000010_R0",
@@ -9576,57 +9733,73 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000010_idle_peck"
+        "PAN-000010_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "9911963b05c8f6fc74b7cec09a721ed73689730c3118c83deb1f0ad319326507",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000010_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000010_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "fly"
         }
       },
       "unsupported_fallback": {
@@ -9644,13 +9817,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000011": {
       "species_id": "PAN-000011",
       "name": "Domestic guinea fowl — adult",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000011_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000011_Refined_mobile.glb",
       "mesh": "PAN-000011_R0",
       "lods": [
         "PAN-000011_R0",
@@ -9665,57 +9838,73 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000011_idle_peck"
+        "PAN-000011_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "d4310763a2d8c0cbd219b0026d3b669b7993275b596c8648f10708f7cc15d4dd",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000011_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000011_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "fly"
         }
       },
       "unsupported_fallback": {
@@ -9733,13 +9922,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000012": {
       "species_id": "PAN-000012",
       "name": "Domestic pigeon — adult",
-      "path": "res://animal_assets/Priority_Birds_001.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
+      "path": "res://animal_assets/PAN-000012_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000012_Refined_mobile.glb",
       "mesh": "PAN-000012_R0",
       "lods": [
         "PAN-000012_R0",
@@ -9754,57 +9943,73 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000012_idle_peck"
+        "PAN-000012_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+      "sha256": "f0f7a058433675e294e2ee0bd9de12150b766b19356792023b122c9190aa0241",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000012_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000012_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "fly"
         }
       },
       "unsupported_fallback": {
@@ -9822,13 +10027,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000013": {
       "species_id": "PAN-000013",
       "name": "Domestic duck — drake",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000013_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000013_Refined_mobile.glb",
       "mesh": "PAN-000013_R0",
       "lods": [
         "PAN-000013_R0",
@@ -9843,61 +10048,79 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000013_idle_peck"
+        "PAN-000013_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "swim",
+        "dabble",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "fd32fca00bd0bbdd1c45223b2eb3f286adf046188ee38046fec2230c553d0b85",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000013_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "fly"
         },
-        "idle": {
-          "kind": "native",
-          "clip": "PAN-000013_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
         "swim": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "swim"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
         }
       },
       "unsupported_fallback": {},
@@ -9914,13 +10137,13 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000014": {
       "species_id": "PAN-000014",
       "name": "Domestic goose — gosling",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000014_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000014_Refined_mobile.glb",
       "mesh": "PAN-000014_R0",
       "lods": [
         "PAN-000014_R0",
@@ -9935,57 +10158,74 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000014_idle_peck"
+        "PAN-000014_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "swim",
+        "dabble"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000014_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000014_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
+          "clip": "death"
         },
         "swim": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "swim"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
         }
       },
       "unsupported_fallback": {
@@ -10003,13 +10243,13 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000015": {
       "species_id": "PAN-000015",
       "name": "Domestic quail — chick",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000015_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000015_Refined_mobile.glb",
       "mesh": "PAN-000015_R0",
       "lods": [
         "PAN-000015_R0",
@@ -10024,53 +10264,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000015_idle_peck"
+        "PAN-000015_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "8e3ed43d8e715b022e855b332de98d4689b2a87be6e4d7b725260a566215afdd",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000015_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000015_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -10088,13 +10343,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000016": {
       "species_id": "PAN-000016",
       "name": "Domestic guinea fowl — keet",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000016_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000016_Refined_mobile.glb",
       "mesh": "PAN-000016_R0",
       "lods": [
         "PAN-000016_R0",
@@ -10109,53 +10364,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000016_idle_peck"
+        "PAN-000016_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "3b5dd5200196be674172766b9e898897726e2e9ee675fe639486096da71aa219",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000016_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000016_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -10173,13 +10443,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000017": {
       "species_id": "PAN-000017",
       "name": "Domestic pigeon — squab",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000017_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000017_Refined_mobile.glb",
       "mesh": "PAN-000017_R0",
       "lods": [
         "PAN-000017_R0",
@@ -10194,53 +10464,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000017_idle_peck"
+        "PAN-000017_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "e9c4943b1c63e1fbf7f324371411cb481309f030132bce67b03ab0cc88b2bfa4",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000017_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000017_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -10258,13 +10543,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000018": {
       "species_id": "PAN-000018",
       "name": "Domestic peafowl — peahen",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000018_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000018_Refined_mobile.glb",
       "mesh": "PAN-000018_R0",
       "lods": [
         "PAN-000018_R0",
@@ -10279,57 +10564,73 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000018_idle_peck"
+        "PAN-000018_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "074806b8c66086d9056c9492a41890a2fc4f446959fa720ce751fa2b8a5842e5",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000018_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000018_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "fly"
         }
       },
       "unsupported_fallback": {
@@ -10347,13 +10648,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000019": {
       "species_id": "PAN-000019",
       "name": "Domestic peafowl — peacock",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000019_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000019_Refined_mobile.glb",
       "mesh": "PAN-000019_R0",
       "lods": [
         "PAN-000019_R0",
@@ -10365,60 +10666,90 @@
         "neck",
         "head",
         "tail",
+        "fan_00",
+        "fan_01",
+        "fan_02",
+        "fan_03",
+        "fan_04",
+        "fan_05",
+        "fan_06",
+        "fan_07",
+        "fan_08",
+        "fan_09",
+        "fan_10",
+        "fan_11",
+        "fan_12",
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000019_idle_peck"
+        "PAN-000019_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "fly",
+        "display"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "578414cc0bb32157890432a70cb4c2c3b653a5ffeb1d1de5890cd75ffb6be884",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000019_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000019_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "fly"
         }
       },
       "unsupported_fallback": {
@@ -10436,13 +10767,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000020": {
       "species_id": "PAN-000020",
       "name": "Domestic ostrich — adult",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000020_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000020_Refined_mobile.glb",
       "mesh": "PAN-000020_R0",
       "lods": [
         "PAN-000020_R0",
@@ -10457,53 +10788,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000020_idle_peck"
+        "PAN-000020_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "058c8abded70dd0329d0cd2e57e9ff8223c7624bd21d91b4a36e6ba1ce8c4174",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000020_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000020_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -10521,13 +10867,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000021": {
       "species_id": "PAN-000021",
       "name": "Domestic emu — adult",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000021_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000021_Refined_mobile.glb",
       "mesh": "PAN-000021_R0",
       "lods": [
         "PAN-000021_R0",
@@ -10542,53 +10888,68 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000021_idle_peck"
+        "PAN-000021_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "b23fdf2cab9667aeb2c4ae94eebd35d6982a02aea6bed97371e22b5fefd93975",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000021_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
-        },
-        "idle": {
           "kind": "native",
-          "clip": "PAN-000021_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "clip": "death"
         }
       },
       "unsupported_fallback": {
@@ -10606,13 +10967,13 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000022": {
       "species_id": "PAN-000022",
       "name": "Domestic Muscovy duck — adult",
-      "path": "res://animal_assets/Priority_Birds_002.glb",
-      "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
+      "path": "res://animal_assets/PAN-000022_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/PAN-000022_Refined_mobile.glb",
       "mesh": "PAN-000022_R0",
       "lods": [
         "PAN-000022_R0",
@@ -10627,61 +10988,79 @@
         "wing_L",
         "leg_L",
         "foot_L",
+        "toe_L",
         "wing_R",
         "leg_R",
-        "foot_R"
+        "foot_R",
+        "toe_R"
       ],
       "native_clips": [
-        "PAN-000022_idle_peck"
+        "PAN-000022_idle_peck",
+        "idle",
+        "walk",
+        "run",
+        "drink",
+        "peck",
+        "rest",
+        "rise",
+        "alert",
+        "preen",
+        "flap",
+        "attack",
+        "hurt",
+        "death",
+        "swim",
+        "dabble",
+        "fly"
       ],
       "profile": "bird",
-      "sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+      "sha256": "ca9af05c708177ea2c5e3898c2ce6523978996566eaa8c39ec13ff8125e2c4a4",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/PAN-000022_REFINED_EDITABLE.blend",
       "actions": {
+        "idle": {
+          "kind": "native",
+          "clip": "idle"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "run"
+        },
+        "eat": {
+          "kind": "native",
+          "clip": "peck"
+        },
+        "drink": {
+          "kind": "native",
+          "clip": "drink"
+        },
+        "rest": {
+          "kind": "native",
+          "clip": "rest"
+        },
         "attack": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "attack"
         },
         "dead": {
-          "kind": "authored",
-          "clip": "dead"
-        },
-        "drink": {
-          "kind": "authored",
-          "clip": "drink"
-        },
-        "eat": {
-          "kind": "authored",
-          "clip": "eat"
-        },
-        "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "death"
         },
         "fly": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "fly"
         },
-        "idle": {
-          "kind": "native",
-          "clip": "PAN-000022_idle_peck"
-        },
-        "rest": {
-          "kind": "authored",
-          "clip": "rest"
-        },
-        "run": {
-          "kind": "authored",
-          "clip": "run"
-        },
         "swim": {
-          "kind": "authored",
+          "kind": "native",
           "clip": "swim"
-        },
-        "walk": {
-          "kind": "authored",
-          "clip": "walk"
         }
       },
       "unsupported_fallback": {},
@@ -10698,13 +11077,13 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Native in-place articulated motion; no physical flight simulation."
     },
     "PAN-000023": {
       "species_id": "PAN-000023",
       "name": "Domestic horse — rigged adult",
-      "path": "res://animal_assets/Horse_mobile.glb",
-      "repository_path": "assets/runtime/fauna/Horse_mobile.glb",
+      "path": "res://animal_assets/Horse_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Horse_Refined_mobile.glb",
       "mesh": "PAN-000023_R0",
       "lods": [
         "PAN-000023_R0",
@@ -10755,9 +11134,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "1c1b91830d83b7eaf27c14a0e5deb06e5c26f7ee22064d46a47b8c891cf8f5d3",
+      "sha256": "ff20eaa191bc40feed484f8651a6c4310f9b7f7013d3e0801e5b7e3ae1e24d85",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/Horse_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",
@@ -10816,8 +11195,8 @@
     "PAN-000024": {
       "species_id": "PAN-000024",
       "name": "Domestic donkey — rigged adult",
-      "path": "res://animal_assets/Donkey_mobile.glb",
-      "repository_path": "assets/runtime/fauna/Donkey_mobile.glb",
+      "path": "res://animal_assets/Donkey_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
       "mesh": "PAN-000024_R0",
       "lods": [
         "PAN-000024_R0",
@@ -10868,9 +11247,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "7502a31ad1fa036c2eeff897072d10e417c20b5638d2792a2a24eeca677a101a",
+      "sha256": "3b17d876c3d8bde291d91eef0657128fa03fc0f59f7d7dcfeb2f8ed0e850ff7c",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/Donkey_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",
@@ -10929,8 +11308,8 @@
     "PAN-000025": {
       "species_id": "PAN-000025",
       "name": "Mule — rigged adult hybrid",
-      "path": "res://animal_assets/Mule_mobile.glb",
-      "repository_path": "assets/runtime/fauna/Mule_mobile.glb",
+      "path": "res://animal_assets/Mule_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Mule_Refined_mobile.glb",
       "mesh": "PAN-000025_R0",
       "lods": [
         "PAN-000025_R0",
@@ -10981,9 +11360,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "10a51ad0961fa0024790f1882dff517fe8a2ae87c798a44a5886094ed562bd48",
+      "sha256": "fa9406ad62ce9514fbb825bc99a123c57a14f0414a83aa249c572760ccdbc4c1",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/Mule_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",
@@ -11042,8 +11421,8 @@
     "PAN-000026": {
       "species_id": "PAN-000026",
       "name": "Domestic cattle / draft ox — rigged adult",
-      "path": "res://animal_assets/Cattle_mobile.glb",
-      "repository_path": "assets/runtime/fauna/Cattle_mobile.glb",
+      "path": "res://animal_assets/Cattle_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Cattle_Refined_mobile.glb",
       "mesh": "PAN-000026_R0",
       "lods": [
         "PAN-000026_R0",
@@ -11094,9 +11473,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "d7a065fd3d1c02a6b11a24dd572e8c36341ef649c0816376dd63dbf754f78a12",
+      "sha256": "5c980fb1d1925627f799b771b2b82229ae71c368c74f740f5abac51ef687f8a6",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/Cattle_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",
@@ -11155,8 +11534,8 @@
     "PAN-000027": {
       "species_id": "PAN-000027",
       "name": "Draft buffalo — rigged adult where appropriate",
-      "path": "res://animal_assets/WaterBuffalo_mobile.glb",
-      "repository_path": "assets/runtime/fauna/WaterBuffalo_mobile.glb",
+      "path": "res://animal_assets/WaterBuffalo_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/WaterBuffalo_Refined_mobile.glb",
       "mesh": "PAN-000027_R0",
       "lods": [
         "PAN-000027_R0",
@@ -11207,9 +11586,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "153c60ee97277aa53e007f93106edfc48e31a9afb043a6eb0316d25d48868120",
+      "sha256": "1dd2da0c15c0bcac54c5b20340b5e7a760e25c9a1e4a684714f42c8ccf1f74cf",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/WaterBuffalo_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",
@@ -12972,8 +13351,8 @@
     "PAN-000049": {
       "species_id": "PAN-000049",
       "name": "Domestic dog primary animal model",
-      "path": "res://animal_assets/DomesticDog_mobile.glb",
-      "repository_path": "assets/runtime/fauna/DomesticDog_mobile.glb",
+      "path": "res://animal_assets/DomesticDog_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/DomesticDog_Refined_mobile.glb",
       "mesh": "PAN-000049_R0",
       "lods": [
         "PAN-000049_R0",
@@ -13022,9 +13401,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "dc6281ba24096242e6b4e0df613f4d4931a04aab6579fdf4c95b76a377ecc357",
+      "sha256": "8d485b25e40a5ec39fc11cc96ea5992d5ee4de91fd391b9cb7f3f2efb17cdebd",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/DomesticDog_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",
@@ -13083,8 +13462,8 @@
     "PAN-000050": {
       "species_id": "PAN-000050",
       "name": "Domestic cat primary animal model",
-      "path": "res://animal_assets/DomesticCat_mobile.glb",
-      "repository_path": "assets/runtime/fauna/DomesticCat_mobile.glb",
+      "path": "res://animal_assets/DomesticCat_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
       "mesh": "PAN-000050_R0",
       "lods": [
         "PAN-000050_R0",
@@ -13133,9 +13512,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "41cba795dc6d54e5b3e186d9fcd9f5ee345ebf0ae5bf804ddd1d5f7c4740fa9a",
+      "sha256": "ec04ab24902fecb2f0af07d2ebde1baf7e755ac50ed7009d6e43218a135edc6d",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/DomesticCat_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",
@@ -13194,8 +13573,8 @@
     "PAN-000051": {
       "species_id": "PAN-000051",
       "name": "Domestic sheep primary animal model",
-      "path": "res://animal_assets/Sheep_mobile.glb",
-      "repository_path": "assets/runtime/fauna/Sheep_mobile.glb",
+      "path": "res://animal_assets/Sheep_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Sheep_Refined_mobile.glb",
       "mesh": "PAN-000051_R0",
       "lods": [
         "PAN-000051_R0",
@@ -13246,9 +13625,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "210b106c0547d5b86db2810c474b43c9e58d20228580fc3c86de9827e5fb05d2",
+      "sha256": "ac1f578d13d500d4d88e33f8d102cd963ff9aa5896fd1a3aa0fce65fdbb2f4f8",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/Sheep_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -13307,8 +13686,8 @@
     "PAN-000052": {
       "species_id": "PAN-000052",
       "name": "Domestic goat primary animal model",
-      "path": "res://animal_assets/DomesticGoat_mobile.glb",
-      "repository_path": "assets/runtime/fauna/DomesticGoat_mobile.glb",
+      "path": "res://animal_assets/DomesticGoat_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/DomesticGoat_Refined_mobile.glb",
       "mesh": "PAN-000052_R0",
       "lods": [
         "PAN-000052_R0",
@@ -13359,9 +13738,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "779cb3757f837539d4954114177a55b3822b9d9ca70561f724dc90745aae55ea",
+      "sha256": "0444528d8002a18fe309c6f19cfdd969256afa0bca53f3d116eead60aab1c0ea",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/DomesticGoat_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -13420,8 +13799,8 @@
     "PAN-000053": {
       "species_id": "PAN-000053",
       "name": "Domestic pig primary animal model",
-      "path": "res://animal_assets/Pig_mobile.glb",
-      "repository_path": "assets/runtime/fauna/Pig_mobile.glb",
+      "path": "res://animal_assets/Pig_Refined_mobile.glb",
+      "repository_path": "assets/runtime/fauna/Pig_Refined_mobile.glb",
       "mesh": "PAN-000053_R0",
       "lods": [
         "PAN-000053_R0",
@@ -13472,9 +13851,9 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "c01e931b993472c5ad23abf15d2b72a7a50c9a5a655db020c0158f2d2804e6bb",
+      "sha256": "8dc9369b7220097ba1cd08f7663aef9ab9cfbed16b49cd2f37974e56e1aa0733",
       "yaw_offset_radians": 0,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/overrides/Pig_REFINED_MOBILE_EDITABLE.blend",
       "actions": {
         "attack": {
           "kind": "native",

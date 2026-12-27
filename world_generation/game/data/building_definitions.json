@@ -2914,6 +2914,2939 @@
       "source": "docs/assets/priority_commercial_status_007_008.md",
       "site_width_m": 14.3,
       "site_depth_m": 10.7
+    },
+    {
+      "id": "BLD-000094",
+      "name": "Vegetable Tannery",
+      "era": "Medieval",
+      "width_m": 10.5,
+      "depth_m": 7.2,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site footing",
+          "labor_hours": 350,
+          "materials": {
+            "limestone": 18,
+            "river_gravel": 9
+          }
+        },
+        {
+          "name": "Masonry workshop",
+          "labor_hours": 700,
+          "materials": {
+            "fired_brick": 43,
+            "lime_mortar": 13,
+            "oak_log": 16
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 350,
+          "materials": {
+            "clay_pot": 11,
+            "oak_branch": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 4,
+        "lime_mortar": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "fiber.leather"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified. Building era intentionally later than earliest recipe era; do not unlock this particular structure early.",
+      "asset_path": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "pack_file": "Hide_Textiles_010.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** industrial fringe; reliable water; wastewater handling. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [
+        "Reliable water and controlled wastewater services are not yet simulated"
+      ],
+      "site_width_m": 10.5,
+      "site_depth_m": 7.2
+    },
+    {
+      "id": "BLD-000095",
+      "name": "Leatherworking Workshop",
+      "era": "Bronze Age",
+      "width_m": 5.9,
+      "depth_m": 4.7,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone base",
+          "labor_hours": 65,
+          "materials": {
+            "limestone": 6,
+            "alluvial_clay": 3
+          }
+        },
+        {
+          "name": "Craft shelter",
+          "labor_hours": 130,
+          "materials": {
+            "oak_log": 10,
+            "common_reed_thatch": 10
+          }
+        },
+        {
+          "name": "Finishing fixtures",
+          "labor_hours": 65,
+          "materials": {
+            "oak_branch": 5,
+            "willow_twig": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 1,
+        "common_reed_thatch": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "woven_fiber",
+        "fiber.leather"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified. Building era intentionally later than earliest recipe era; do not unlock this particular structure early.",
+      "asset_path": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "pack_file": "Hide_Textiles_010.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** near leather supply and trade routes. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [],
+      "site_width_m": 5.9,
+      "site_depth_m": 4.7
+    },
+    {
+      "id": "BLD-000100",
+      "name": "Felt-Making Workshop",
+      "era": "Bronze Age",
+      "width_m": 6.2,
+      "depth_m": 4.6,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone and clay base",
+          "labor_hours": 58,
+          "materials": {
+            "limestone": 6,
+            "alluvial_clay": 3
+          }
+        },
+        {
+          "name": "Dry workshop",
+          "labor_hours": 115,
+          "materials": {
+            "oak_log": 10,
+            "common_reed_thatch": 10
+          }
+        },
+        {
+          "name": "Finishing frames",
+          "labor_hours": 57,
+          "materials": {
+            "willow_twig": 5,
+            "oak_branch": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 1,
+        "common_reed_thatch": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.felt"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified. Building era intentionally later than earliest recipe era; do not unlock this particular structure early.",
+      "asset_path": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "pack_file": "Hide_Textiles_010.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** water access; dry finishing/storage area. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [
+        "Process water and cloth washing are not yet simulated"
+      ],
+      "site_width_m": 6.2,
+      "site_depth_m": 4.6
+    },
+    {
+      "id": "BLD-000103",
+      "name": "Butter-Churning Hut",
+      "era": "Neolithic",
+      "width_m": 4.0,
+      "depth_m": 4.2,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Dry foundation",
+          "labor_hours": 41,
+          "materials": {
+            "alluvial_clay": 3,
+            "river_gravel": 3
+          }
+        },
+        {
+          "name": "Shade shelter",
+          "labor_hours": 82,
+          "materials": {
+            "oak_log": 8,
+            "common_reed_thatch": 10
+          }
+        },
+        {
+          "name": "Storage fittings",
+          "labor_hours": 42,
+          "materials": {
+            "clay_pot": 3,
+            "oak_branch": 2
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 1,
+        "common_reed_thatch": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.dairy"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "pack_file": "Dairy_Food_011.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** cool shaded location near milk/cream supply. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [
+        "Dairy water hygiene and cool storage are not yet simulated"
+      ],
+      "site_width_m": 4.0,
+      "site_depth_m": 4.2
+    },
+    {
+      "id": "BLD-000104",
+      "name": "Cheesemaking Hut",
+      "era": "Neolithic",
+      "width_m": 5.7,
+      "depth_m": 5.0,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone base",
+          "labor_hours": 65,
+          "materials": {
+            "alluvial_clay": 5,
+            "limestone": 6
+          }
+        },
+        {
+          "name": "Curing shelter",
+          "labor_hours": 130,
+          "materials": {
+            "oak_log": 10,
+            "common_reed_thatch": 13
+          }
+        },
+        {
+          "name": "Storage fittings",
+          "labor_hours": 65,
+          "materials": {
+            "clay_pot": 5
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 1,
+        "common_reed_thatch": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.dairy"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "pack_file": "Dairy_Food_011.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** clean water; cool curing area; dairy access. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [
+        "Dairy water hygiene and cool curing are not yet simulated"
+      ],
+      "site_width_m": 5.7,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-000106",
+      "name": "Dairy Processing House",
+      "era": "Industrial",
+      "width_m": 9.0,
+      "depth_m": 6.6,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 175,
+          "materials": {
+            "limestone": 15,
+            "river_gravel": 7
+          }
+        },
+        {
+          "name": "Cleanable shell",
+          "labor_hours": 350,
+          "materials": {
+            "fired_brick": 27,
+            "lime_mortar": 8,
+            "oak_log": 13
+          }
+        },
+        {
+          "name": "Storage fixtures",
+          "labor_hours": 175,
+          "materials": {
+            "glass_pane": 6,
+            "clay_pot": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 3,
+        "lime_mortar": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified. Source Early modern maps conservatively to Industrial in current era ladder. Building era intentionally later than earliest recipe era; do not unlock this particular structure early.",
+      "asset_path": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "pack_file": "Dairy_Food_011.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** clean water; dairy supply; cool storage. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "site_width_m": 9.1,
+      "site_depth_m": 6.6
+    },
+    {
+      "id": "BLD-000112",
+      "name": "Flax Breaking Workshop",
+      "era": "Neolithic",
+      "width_m": 5.5,
+      "depth_m": 4.4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footing",
+          "labor_hours": 48,
+          "materials": {
+            "limestone": 4,
+            "river_gravel": 2
+          }
+        },
+        {
+          "name": "Shelter",
+          "labor_hours": 95,
+          "materials": {
+            "oak_log": 8,
+            "common_reed_thatch": 9
+          }
+        },
+        {
+          "name": "Work surfaces",
+          "labor_hours": 47,
+          "materials": {
+            "oak_branch": 5,
+            "willow_twig": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 1,
+        "common_reed_thatch": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.prepare"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "pack_file": "Plant_Processing_012.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** dry location near retting and spinning. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [],
+      "site_width_m": 5.5,
+      "site_depth_m": 4.4
+    },
+    {
+      "id": "BLD-000114",
+      "name": "Cotton Ginning Workshop",
+      "era": "Industrial",
+      "width_m": 8.4,
+      "depth_m": 5.6,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Base",
+          "labor_hours": 138,
+          "materials": {
+            "limestone": 10,
+            "river_gravel": 4
+          }
+        },
+        {
+          "name": "Masonry workshop",
+          "labor_hours": 275,
+          "materials": {
+            "fired_brick": 20,
+            "lime_mortar": 6,
+            "oak_log": 12
+          }
+        },
+        {
+          "name": "Finishing fittings",
+          "labor_hours": 137,
+          "materials": {
+            "wrought_iron": 3,
+            "oak_branch": 5
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 2,
+        "lime_mortar": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "fiber.prepare"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified. Source Early modern maps conservatively to Industrial in current era ladder. Building era intentionally later than earliest recipe era; do not unlock this particular structure early.",
+      "asset_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "pack_file": "Plant_Processing_012.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** dry cotton-growing region; transport access. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [],
+      "site_width_m": 8.4,
+      "site_depth_m": 5.6
+    },
+    {
+      "id": "BLD-000117",
+      "name": "Dye Extraction Workshop",
+      "era": "Bronze Age",
+      "width_m": 6.9,
+      "depth_m": 5.5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 70,
+          "materials": {
+            "limestone": 5,
+            "alluvial_clay": 5
+          }
+        },
+        {
+          "name": "Sheltered workshop",
+          "labor_hours": 140,
+          "materials": {
+            "oak_log": 10,
+            "common_reed_thatch": 9
+          }
+        },
+        {
+          "name": "Work and storage fittings",
+          "labor_hours": 70,
+          "materials": {
+            "clay_pot": 6,
+            "oak_branch": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 1,
+        "common_reed_thatch": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "woven_fiber"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "pack_file": "Plant_Processing_012.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_003.md",
+      "source_site": "- **Placement:** water/fuel access; effluent management; plant supply. Avoid floodplain unless engineered; slope typically ≤8° for basic buildings, ≤5° for large industrial structures unless terraced/founded.",
+      "operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "site_width_m": 6.9,
+      "site_depth_m": 5.5
+    },
+    {
+      "id": "BLD-000139",
+      "name": "Electric Sawmill",
+      "era": "Industrial",
+      "width_m": 15.2,
+      "depth_m": 11.1,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 211,
+          "materials": {
+            "concrete_mix": 48
+          }
+        },
+        {
+          "name": "Exterior structure",
+          "labor_hours": 422,
+          "materials": {
+            "fired_brick": 64,
+            "structural_steel_beam": 36
+          }
+        },
+        {
+          "name": "Workshop fittings",
+          "labor_hours": 211,
+          "materials": {
+            "steel_rebar": 12,
+            "glass_pane": 16
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 7,
+        "structural_steel_beam": 4
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "wood.sawmill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "pack_file": "Timber_Sawmills_014.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_004.md",
+      "source_site": "Industrial land with reliable power",
+      "operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "site_width_m": 15.2,
+      "site_depth_m": 11.1
+    },
+    {
+      "id": "BLD-000158",
+      "name": "Timber Frame Construction Workshop",
+      "era": "Industrial",
+      "width_m": 12.3,
+      "depth_m": 8.3,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 128,
+          "materials": {
+            "limestone": 24,
+            "river_gravel": 10
+          }
+        },
+        {
+          "name": "Timber workshop",
+          "labor_hours": 255,
+          "materials": {
+            "oak_log": 38,
+            "fired_brick": 24
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 127,
+          "materials": {
+            "wrought_iron": 10,
+            "oak_branch": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 4,
+        "fired_brick": 2
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "wood.beams"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "pack_file": "Woodcraft_Manufacturing_016.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_004.md",
+      "source_site": "Near building demand and transport",
+      "operation_blockers": [],
+      "site_width_m": 12.3,
+      "site_depth_m": 8.3
+    },
+    {
+      "id": "BLD-000159",
+      "name": "Plywood and Veneer Factory",
+      "era": "Industrial",
+      "width_m": 15.8,
+      "depth_m": 11.6,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 229,
+          "materials": {
+            "concrete_mix": 82
+          }
+        },
+        {
+          "name": "Industrial enclosure",
+          "labor_hours": 458,
+          "materials": {
+            "fired_brick": 103,
+            "structural_steel_beam": 56
+          }
+        },
+        {
+          "name": "Workshop fittings",
+          "labor_hours": 229,
+          "materials": {
+            "steel_rebar": 22,
+            "glass_pane": 13
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 11,
+        "structural_steel_beam": 6
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "wood.panels"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "pack_file": "Woodcraft_Manufacturing_016.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_004.md",
+      "source_site": "Industrial site with power",
+      "operation_blockers": [
+        "Powered industrial process equipment is not yet simulated"
+      ],
+      "site_width_m": 15.8,
+      "site_depth_m": 11.6
+    },
+    {
+      "id": "BLD-000196",
+      "name": "Stone Polishing Workshop",
+      "era": "Medieval",
+      "width_m": 7.1,
+      "depth_m": 5.9,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Ground base",
+          "labor_hours": 170,
+          "materials": {
+            "river_gravel": 6,
+            "limestone": 12
+          }
+        },
+        {
+          "name": "Craft enclosure",
+          "labor_hours": 340,
+          "materials": {
+            "fired_brick": 14,
+            "oak_log": 10
+          }
+        },
+        {
+          "name": "Workbench fittings",
+          "labor_hours": 170,
+          "materials": {
+            "granite": 5,
+            "oak_branch": 3
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 1,
+        "oak_log": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "stone.cut"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified. Building era intentionally later than earliest recipe era; do not unlock this particular structure early.",
+      "asset_path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "pack_file": "Mineral_Workshops_020.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_005.md",
+      "source_site": "- **Suitable site:** craft district, dust control; confirm geological stock, stable access, hazard exposure, and permissions.",
+      "operation_blockers": [],
+      "site_width_m": 7.2,
+      "site_depth_m": 5.9
+    },
+    {
+      "id": "BLD-000221",
+      "name": "Copper Casting Foundry",
+      "era": "Copper Age",
+      "width_m": 12.8,
+      "depth_m": 10.5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 85,
+          "materials": {
+            "limestone": 32,
+            "river_gravel": 16
+          }
+        },
+        {
+          "name": "Masonry stock",
+          "labor_hours": 170,
+          "materials": {
+            "fireclay": 25,
+            "fired_brick": 38
+          }
+        },
+        {
+          "name": "Sheltered stock area",
+          "labor_hours": 85,
+          "materials": {
+            "oak_log": 25,
+            "refined_copper": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "fireclay": 2,
+        "fired_brick": 4
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics",
+        "metal.finish"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "pack_file": "Casting_Foundries_023.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible copper feedstock or supply route; ore/metal logistics, water, fuel or electricity; industrial separation.",
+      "operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "site_width_m": 12.8,
+      "site_depth_m": 10.5
+    },
+    {
+      "id": "BLD-000223",
+      "name": "Bronze Casting Foundry",
+      "era": "Bronze Age",
+      "width_m": 12.5,
+      "depth_m": 10.9,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 91,
+          "materials": {
+            "limestone": 34,
+            "river_gravel": 19
+          }
+        },
+        {
+          "name": "Masonry stock",
+          "labor_hours": 182,
+          "materials": {
+            "fireclay": 29,
+            "fired_brick": 42
+          }
+        },
+        {
+          "name": "Sheltered stock area",
+          "labor_hours": 91,
+          "materials": {
+            "oak_log": 27,
+            "copper_ingot": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "fireclay": 3,
+        "fired_brick": 4
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics",
+        "metal.finish"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "pack_file": "Casting_Foundries_023.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible bronze feedstock or supply route; ore/metal logistics, water, fuel or electricity; industrial separation.",
+      "operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "site_width_m": 12.5,
+      "site_depth_m": 10.9
+    },
+    {
+      "id": "BLD-000225",
+      "name": "Steel Casting Foundry",
+      "era": "Iron Age",
+      "width_m": 20.7,
+      "depth_m": 14.4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 97,
+          "materials": {
+            "limestone": 77,
+            "river_gravel": 46
+          }
+        },
+        {
+          "name": "Masonry stock",
+          "labor_hours": 194,
+          "materials": {
+            "fireclay": 70,
+            "fired_brick": 105
+          }
+        },
+        {
+          "name": "Sheltered stock area",
+          "labor_hours": 97,
+          "materials": {
+            "oak_log": 63,
+            "bronze_ingot": 24
+          }
+        }
+      ],
+      "maintenance": {
+        "fireclay": 7,
+        "fired_brick": 11
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics",
+        "metal.finish"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "pack_file": "Casting_Foundries_023.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible steel feedstock or supply route; ore/metal logistics, water, fuel or electricity; industrial separation.",
+      "operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "site_width_m": 20.7,
+      "site_depth_m": 14.4
+    },
+    {
+      "id": "BLD-000234",
+      "name": "Iron Forging Workshop",
+      "era": "Iron Age",
+      "width_m": 12.0,
+      "depth_m": 9.2,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 122,
+          "materials": {
+            "limestone": 29,
+            "river_gravel": 17
+          }
+        },
+        {
+          "name": "Masonry stock",
+          "labor_hours": 243,
+          "materials": {
+            "fireclay": 26,
+            "fired_brick": 39
+          }
+        },
+        {
+          "name": "Sheltered stock area",
+          "labor_hours": 121,
+          "materials": {
+            "oak_log": 23,
+            "bronze_ingot": 9
+          }
+        }
+      ],
+      "maintenance": {
+        "fireclay": 2,
+        "fired_brick": 4
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics",
+        "metal.finish"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "pack_file": "Forging_Workshops_024.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible iron feedstock or supply route; ore/metal logistics, water, fuel or electricity; industrial separation.",
+      "operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "site_width_m": 12.0,
+      "site_depth_m": 9.2
+    },
+    {
+      "id": "BLD-000235",
+      "name": "Steel Forging Workshop",
+      "era": "Industrial",
+      "width_m": 17.2,
+      "depth_m": 12.4,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 124,
+          "materials": {
+            "concrete_mix": 75
+          }
+        },
+        {
+          "name": "Industrial enclosure",
+          "labor_hours": 249,
+          "materials": {
+            "fired_brick": 95,
+            "carbon_steel": 40
+          }
+        },
+        {
+          "name": "Workshop stock",
+          "labor_hours": 125,
+          "materials": {
+            "wrought_iron": 25,
+            "glass_pane": 15
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 10,
+        "carbon_steel": 4
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "metal.finish"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "pack_file": "Forging_Workshops_024.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible steel feedstock or supply route; ore/metal logistics, water, fuel or electricity; industrial separation.",
+      "operation_blockers": [
+        "Powered metal shop and process energy are not yet simulated"
+      ],
+      "site_width_m": 17.2,
+      "site_depth_m": 12.4
+    },
+    {
+      "id": "BLD-000241",
+      "name": "Copper Metal Finishing Works",
+      "era": "Industrial",
+      "width_m": 11.0,
+      "depth_m": 9.4,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 140,
+          "materials": {
+            "concrete_mix": 27
+          }
+        },
+        {
+          "name": "Industrial enclosure",
+          "labor_hours": 280,
+          "materials": {
+            "fired_brick": 39,
+            "structural_steel_beam": 15
+          }
+        },
+        {
+          "name": "Workshop stock",
+          "labor_hours": 140,
+          "materials": {
+            "wrought_iron": 10,
+            "glass_pane": 6
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 4,
+        "structural_steel_beam": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "metal.finish"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "pack_file": "Metal_Finishing_025.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible copper feedstock or supply route; ore/metal logistics, water, fuel or electricity; industrial separation.",
+      "operation_blockers": [
+        "Metal finishing process utilities and waste services are not yet simulated"
+      ],
+      "site_width_m": 11.0,
+      "site_depth_m": 9.4
+    },
+    {
+      "id": "BLD-000262",
+      "name": "Fired Clay Kiln Complex",
+      "era": "Neolithic",
+      "width_m": 10.4,
+      "depth_m": 8.6,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Ground footing",
+          "labor_hours": 68,
+          "materials": {
+            "river_gravel": 8,
+            "limestone": 13
+          }
+        },
+        {
+          "name": "Masonry exterior",
+          "labor_hours": 135,
+          "materials": {
+            "alluvial_clay": 23,
+            "fireclay": 9
+          }
+        },
+        {
+          "name": "Shelter and finishing",
+          "labor_hours": 67,
+          "materials": {
+            "oak_log": 13,
+            "common_reed_thatch": 13
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 2,
+        "fireclay": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "pack_file": "Kiln_Complexes_027.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible fired clay feedstock or supply route; suitable mineral inputs, dry access, controlled dust and heat.",
+      "operation_blockers": [
+        "Process fuel and kiln operation are not yet simulated"
+      ],
+      "site_width_m": 10.4,
+      "site_depth_m": 8.6
+    },
+    {
+      "id": "BLD-000282",
+      "name": "Fired Clay Tile Workshop",
+      "era": "Neolithic",
+      "width_m": 10.3,
+      "depth_m": 8.3,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Ground footing",
+          "labor_hours": 122,
+          "materials": {
+            "river_gravel": 8,
+            "limestone": 11
+          }
+        },
+        {
+          "name": "Clay workshop shell",
+          "labor_hours": 245,
+          "materials": {
+            "alluvial_clay": 17,
+            "fireclay": 8
+          }
+        },
+        {
+          "name": "Dry work shelter",
+          "labor_hours": 123,
+          "materials": {
+            "oak_log": 15,
+            "common_reed_thatch": 15
+          }
+        }
+      ],
+      "maintenance": {
+        "alluvial_clay": 1,
+        "fireclay": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "pack_file": "Tile_Workshops_029.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible fired clay feedstock or supply route; suitable mineral inputs, dry access, controlled dust and heat.",
+      "operation_blockers": [
+        "Process fuel and kiln operation are not yet simulated"
+      ],
+      "site_width_m": 10.3,
+      "site_depth_m": 8.3
+    },
+    {
+      "id": "BLD-000298",
+      "name": "Gypsum Masonry Works",
+      "era": "Classical",
+      "width_m": 17.6,
+      "depth_m": 12.5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site footing",
+          "labor_hours": 168,
+          "materials": {
+            "limestone": 47,
+            "river_gravel": 36
+          }
+        },
+        {
+          "name": "Masonry enclosure",
+          "labor_hours": 336,
+          "materials": {
+            "fired_brick": 62,
+            "oak_log": 39
+          }
+        },
+        {
+          "name": "Material stock fittings",
+          "labor_hours": 168,
+          "materials": {
+            "gypsum_rock": 21,
+            "fireclay": 13
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 6,
+        "oak_log": 4
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "masonry",
+        "fired_ceramics"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "pack_file": "Masonry_Works_030.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible gypsum feedstock or supply route; suitable mineral inputs, dry access, controlled dust and heat.",
+      "operation_blockers": [
+        "Industrial process equipment and heat requirements are not yet simulated"
+      ],
+      "site_width_m": 17.6,
+      "site_depth_m": 12.5
+    },
+    {
+      "id": "BLD-000299",
+      "name": "Concrete Masonry Works",
+      "era": "Industrial",
+      "width_m": 20.4,
+      "depth_m": 14.5,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Aggregate base",
+          "labor_hours": 171,
+          "materials": {
+            "river_gravel": 104,
+            "limestone": 70
+          }
+        },
+        {
+          "name": "Industrial enclosure",
+          "labor_hours": 342,
+          "materials": {
+            "fired_brick": 146,
+            "lime_mortar": 42
+          }
+        },
+        {
+          "name": "Stock and workshop fixtures",
+          "labor_hours": 171,
+          "materials": {
+            "oak_log": 84,
+            "carbon_steel": 28
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 16,
+        "lime_mortar": 4
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "pack_file": "Masonry_Works_030.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible concrete feedstock or supply route; suitable mineral inputs, dry access, controlled dust and heat.",
+      "operation_blockers": [
+        "Industrial equipment and process water are not yet simulated"
+      ],
+      "site_width_m": 20.4,
+      "site_depth_m": 14.5
+    },
+    {
+      "id": "BLD-000311",
+      "name": "Wheat Grinding Mill",
+      "era": "Bronze Age",
+      "width_m": 12.8,
+      "depth_m": 10.1,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone footing",
+          "labor_hours": 72,
+          "materials": {
+            "river_gravel": 8,
+            "limestone": 18
+          }
+        },
+        {
+          "name": "Dry timber shelter",
+          "labor_hours": 143,
+          "materials": {
+            "oak_log": 33,
+            "common_reed_thatch": 24
+          }
+        },
+        {
+          "name": "Milling work surfaces",
+          "labor_hours": 71,
+          "materials": {
+            "granite": 9,
+            "oak_branch": 9
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 3,
+        "common_reed_thatch": 2
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.mill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "pack_file": "Crop_Grinding_Mills_032.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible wheat feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [],
+      "site_width_m": 12.8,
+      "site_depth_m": 10.1
+    },
+    {
+      "id": "BLD-000313",
+      "name": "Rye Grinding Mill",
+      "era": "Bronze Age",
+      "width_m": 11.1,
+      "depth_m": 10.4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone footing",
+          "labor_hours": 78,
+          "materials": {
+            "river_gravel": 7,
+            "limestone": 16
+          }
+        },
+        {
+          "name": "Dry timber shelter",
+          "labor_hours": 155,
+          "materials": {
+            "oak_log": 30,
+            "common_reed_thatch": 22
+          }
+        },
+        {
+          "name": "Milling work surfaces",
+          "labor_hours": 77,
+          "materials": {
+            "granite": 8,
+            "oak_branch": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 3,
+        "common_reed_thatch": 2
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.mill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "pack_file": "Crop_Grinding_Mills_032.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible rye feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [],
+      "site_width_m": 11.1,
+      "site_depth_m": 10.4
+    },
+    {
+      "id": "BLD-000314",
+      "name": "Oat Grinding Mill",
+      "era": "Neolithic",
+      "width_m": 16.1,
+      "depth_m": 11.5,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone footing",
+          "labor_hours": 80,
+          "materials": {
+            "river_gravel": 11,
+            "limestone": 26
+          }
+        },
+        {
+          "name": "Dry timber shelter",
+          "labor_hours": 161,
+          "materials": {
+            "oak_log": 48,
+            "common_reed_thatch": 35
+          }
+        },
+        {
+          "name": "Milling work surfaces",
+          "labor_hours": 81,
+          "materials": {
+            "granite": 13,
+            "oak_branch": 13
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 5,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.mill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "pack_file": "Crop_Grinding_Mills_032.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible oat feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [],
+      "site_width_m": 16.1,
+      "site_depth_m": 11.5
+    },
+    {
+      "id": "BLD-000315",
+      "name": "Rice Grinding Mill",
+      "era": "Bronze Age",
+      "width_m": 14.1,
+      "depth_m": 11.3,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone footing",
+          "labor_hours": 84,
+          "materials": {
+            "river_gravel": 9,
+            "limestone": 22
+          }
+        },
+        {
+          "name": "Dry timber shelter",
+          "labor_hours": 167,
+          "materials": {
+            "oak_log": 41,
+            "common_reed_thatch": 30
+          }
+        },
+        {
+          "name": "Milling work surfaces",
+          "labor_hours": 83,
+          "materials": {
+            "granite": 11,
+            "oak_branch": 11
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 4,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.mill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "pack_file": "Crop_Grinding_Mills_032.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible rice feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [],
+      "site_width_m": 14.1,
+      "site_depth_m": 11.3
+    },
+    {
+      "id": "BLD-000317",
+      "name": "Millet Grinding Mill",
+      "era": "Bronze Age",
+      "width_m": 10.2,
+      "depth_m": 8.8,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone footing",
+          "labor_hours": 90,
+          "materials": {
+            "river_gravel": 5,
+            "limestone": 13
+          }
+        },
+        {
+          "name": "Dry timber shelter",
+          "labor_hours": 179,
+          "materials": {
+            "oak_log": 23,
+            "common_reed_thatch": 17
+          }
+        },
+        {
+          "name": "Milling work surfaces",
+          "labor_hours": 89,
+          "materials": {
+            "granite": 6,
+            "oak_branch": 6
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 2,
+        "common_reed_thatch": 1
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.mill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "pack_file": "Crop_Grinding_Mills_032.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible millet feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [],
+      "site_width_m": 10.2,
+      "site_depth_m": 8.8
+    },
+    {
+      "id": "BLD-000318",
+      "name": "Sorghum Grinding Mill",
+      "era": "Bronze Age",
+      "width_m": 16.6,
+      "depth_m": 11.6,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone footing",
+          "labor_hours": 92,
+          "materials": {
+            "river_gravel": 11,
+            "limestone": 27
+          }
+        },
+        {
+          "name": "Dry timber shelter",
+          "labor_hours": 185,
+          "materials": {
+            "oak_log": 50,
+            "common_reed_thatch": 36
+          }
+        },
+        {
+          "name": "Milling work surfaces",
+          "labor_hours": 93,
+          "materials": {
+            "granite": 14,
+            "oak_branch": 14
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 5,
+        "common_reed_thatch": 4
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.mill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "pack_file": "Crop_Grinding_Mills_032.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible sorghum feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [],
+      "site_width_m": 16.6,
+      "site_depth_m": 11.6
+    },
+    {
+      "id": "BLD-000319",
+      "name": "Buckwheat Grinding Mill",
+      "era": "Bronze Age",
+      "width_m": 12.6,
+      "depth_m": 9.2,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Stone footing",
+          "labor_hours": 96,
+          "materials": {
+            "river_gravel": 7,
+            "limestone": 16
+          }
+        },
+        {
+          "name": "Dry timber shelter",
+          "labor_hours": 191,
+          "materials": {
+            "oak_log": 30,
+            "common_reed_thatch": 22
+          }
+        },
+        {
+          "name": "Milling work surfaces",
+          "labor_hours": 95,
+          "materials": {
+            "granite": 8,
+            "oak_branch": 8
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 3,
+        "common_reed_thatch": 2
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "food.mill"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "pack_file": "Crop_Grinding_Mills_032.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible buckwheat feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [],
+      "site_width_m": 12.6,
+      "site_depth_m": 9.2
+    },
+    {
+      "id": "BLD-000331",
+      "name": "Wheat Baking House",
+      "era": "Industrial",
+      "width_m": 10.5,
+      "depth_m": 8.8,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 126,
+          "materials": {
+            "limestone": 22,
+            "concrete_mix": 20
+          }
+        },
+        {
+          "name": "Masonry workshop",
+          "labor_hours": 253,
+          "materials": {
+            "fired_brick": 43,
+            "lime_mortar": 13
+          }
+        },
+        {
+          "name": "Facility fittings",
+          "labor_hours": 127,
+          "materials": {
+            "steel_rebar": 7,
+            "oak_log": 16
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 4,
+        "lime_mortar": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "pack_file": "Crop_Baking_Houses_034.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible wheat feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [
+        "Food-grade water and powered processing are not yet simulated"
+      ],
+      "site_width_m": 10.5,
+      "site_depth_m": 8.8
+    },
+    {
+      "id": "BLD-000341",
+      "name": "Wheat Food Packaging Works",
+      "era": "Industrial",
+      "width_m": 14.7,
+      "depth_m": 10.8,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 154,
+          "materials": {
+            "concrete_mix": 45
+          }
+        },
+        {
+          "name": "Enclosure",
+          "labor_hours": 308,
+          "materials": {
+            "fired_brick": 60,
+            "structural_steel_beam": 30
+          }
+        },
+        {
+          "name": "Storage and finish",
+          "labor_hours": 154,
+          "materials": {
+            "glass_pane": 15,
+            "oak_log": 30
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 6,
+        "structural_steel_beam": 3
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "pack_file": "Crop_Food_Packaging_Works_035.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible wheat feedstock or supply route; food-grade water, crop supply, pest control, access to market.",
+      "operation_blockers": [
+        "Food-grade hygiene and packaging equipment are not yet simulated"
+      ],
+      "site_width_m": 14.7,
+      "site_depth_m": 10.8
+    },
+    {
+      "id": "BLD-000405",
+      "name": "Silk Fiber Preparation House",
+      "era": "Classical",
+      "width_m": 13.1,
+      "depth_m": 10.9,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 70,
+          "materials": {
+            "limestone": 17,
+            "river_gravel": 10
+          }
+        },
+        {
+          "name": "Preparation house",
+          "labor_hours": 140,
+          "materials": {
+            "oak_log": 34,
+            "common_reed_thatch": 30
+          }
+        },
+        {
+          "name": "Handling and storage fixtures",
+          "labor_hours": 70,
+          "materials": {
+            "clay_pot": 13,
+            "oak_branch": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 3,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "woven_fiber",
+        "fiber.prepare"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "pack_file": "Fiber_Preparation_Houses_041.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible silk feedstock or supply route; water and transport, labor, effluent treatment for dyeing.",
+      "operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "site_width_m": 13.1,
+      "site_depth_m": 10.9
+    },
+    {
+      "id": "BLD-000411",
+      "name": "Flax Spinning Workshop",
+      "era": "Neolithic",
+      "width_m": 11.0,
+      "depth_m": 12.4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 86,
+          "materials": {
+            "limestone": 14,
+            "river_gravel": 8
+          }
+        },
+        {
+          "name": "Dry workshop",
+          "labor_hours": 171,
+          "materials": {
+            "oak_log": 26,
+            "common_reed_thatch": 24
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 85,
+          "materials": {
+            "oak_branch": 16,
+            "willow_twig": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 2,
+        "common_reed_thatch": 2
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.spin"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "pack_file": "Spinning_Workshops_042.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible flax feedstock or supply route; water and transport, labor, effluent treatment for dyeing.",
+      "operation_blockers": [],
+      "site_width_m": 11.0,
+      "site_depth_m": 12.4
+    },
+    {
+      "id": "BLD-000413",
+      "name": "Cotton Spinning Workshop",
+      "era": "Neolithic",
+      "width_m": 18.2,
+      "depth_m": 13.1,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 92,
+          "materials": {
+            "limestone": 25,
+            "river_gravel": 14
+          }
+        },
+        {
+          "name": "Dry workshop",
+          "labor_hours": 183,
+          "materials": {
+            "oak_log": 45,
+            "common_reed_thatch": 42
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 91,
+          "materials": {
+            "oak_branch": 28,
+            "willow_twig": 17
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 5,
+        "common_reed_thatch": 4
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.spin"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "pack_file": "Spinning_Workshops_042.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible cotton feedstock or supply route; water and transport, labor, effluent treatment for dyeing.",
+      "operation_blockers": [],
+      "site_width_m": 18.2,
+      "site_depth_m": 13.1
+    },
+    {
+      "id": "BLD-000414",
+      "name": "Wool Spinning Workshop",
+      "era": "Neolithic",
+      "width_m": 12.6,
+      "depth_m": 11.1,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 94,
+          "materials": {
+            "limestone": 15,
+            "river_gravel": 8
+          }
+        },
+        {
+          "name": "Dry workshop",
+          "labor_hours": 189,
+          "materials": {
+            "oak_log": 26,
+            "common_reed_thatch": 25
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 95,
+          "materials": {
+            "oak_branch": 16,
+            "willow_twig": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 2,
+        "common_reed_thatch": 2
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.spin"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "pack_file": "Spinning_Workshops_042.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible wool feedstock or supply route; water and transport, labor, effluent treatment for dyeing.",
+      "operation_blockers": [],
+      "site_width_m": 12.6,
+      "site_depth_m": 11.1
+    },
+    {
+      "id": "BLD-000421",
+      "name": "Flax Weaving Hall",
+      "era": "Neolithic",
+      "width_m": 14.2,
+      "depth_m": 10.8,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 113,
+          "materials": {
+            "limestone": 22,
+            "river_gravel": 13
+          }
+        },
+        {
+          "name": "Dry hall",
+          "labor_hours": 226,
+          "materials": {
+            "oak_log": 43,
+            "common_reed_thatch": 32
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 113,
+          "materials": {
+            "oak_branch": 25,
+            "willow_twig": 18,
+            "common_reed_fiber": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 4,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.weave"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "pack_file": "Weaving_Halls_043.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible flax feedstock or supply route; water and transport, labor, effluent treatment for dyeing.",
+      "operation_blockers": [],
+      "site_width_m": 14.2,
+      "site_depth_m": 10.8
+    },
+    {
+      "id": "BLD-000423",
+      "name": "Cotton Weaving Hall",
+      "era": "Neolithic",
+      "width_m": 20.2,
+      "depth_m": 14.3,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 119,
+          "materials": {
+            "limestone": 41,
+            "river_gravel": 24
+          }
+        },
+        {
+          "name": "Dry hall",
+          "labor_hours": 238,
+          "materials": {
+            "oak_log": 82,
+            "common_reed_thatch": 61
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 119,
+          "materials": {
+            "oak_branch": 48,
+            "willow_twig": 34,
+            "common_reed_fiber": 7
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 9,
+        "common_reed_thatch": 6
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.weave"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "pack_file": "Weaving_Halls_043.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible cotton feedstock or supply route; water and transport, labor, effluent treatment for dyeing.",
+      "operation_blockers": [],
+      "site_width_m": 20.2,
+      "site_depth_m": 14.3
+    },
+    {
+      "id": "BLD-000424",
+      "name": "Wool Weaving Hall",
+      "era": "Neolithic",
+      "width_m": 14.0,
+      "depth_m": 11.4,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 122,
+          "materials": {
+            "limestone": 23,
+            "river_gravel": 13
+          }
+        },
+        {
+          "name": "Dry hall",
+          "labor_hours": 244,
+          "materials": {
+            "oak_log": 45,
+            "common_reed_thatch": 34
+          }
+        },
+        {
+          "name": "Work fittings",
+          "labor_hours": 122,
+          "materials": {
+            "oak_branch": 26,
+            "willow_twig": 19,
+            "common_reed_fiber": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_log": 5,
+        "common_reed_thatch": 3
+      },
+      "wear_per_day": 7,
+      "techs": [
+        "stone_tools",
+        "fiber.weave"
+      ],
+      "workstation_tags": [],
+      "site_rule": "dry",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "pack_file": "Weaving_Halls_043.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible wool feedstock or supply route; water and transport, labor, effluent treatment for dyeing.",
+      "operation_blockers": [],
+      "site_width_m": 14.0,
+      "site_depth_m": 11.4
+    },
+    {
+      "id": "BLD-000631",
+      "name": "River Fish Catch Processing House",
+      "era": "Industrial",
+      "width_m": 17.2,
+      "depth_m": 15.2,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Raised dry base",
+          "labor_hours": 168,
+          "materials": {
+            "river_gravel": 37,
+            "concrete_mix": 74
+          }
+        },
+        {
+          "name": "Enclosure",
+          "labor_hours": 337,
+          "materials": {
+            "fired_brick": 98,
+            "structural_steel_beam": 49
+          }
+        },
+        {
+          "name": "Storage and finish",
+          "labor_hours": 169,
+          "materials": {
+            "glass_pane": 25,
+            "oak_log": 43
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 10,
+        "structural_steel_beam": 5
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "workstation_tags": [],
+      "site_rule": "wetland_edge",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "pack_file": "Aquatic_Catch_Processing_Houses_064.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** viable river fish stock and matching water quality.",
+      "operation_blockers": [
+        "Verified fish catch, water quality and cold-chain services are not yet simulated"
+      ],
+      "site_width_m": 17.2,
+      "site_depth_m": 15.2
+    },
+    {
+      "id": "BLD-000928",
+      "name": "Electricity Applied Research Laboratory",
+      "era": "Modern",
+      "width_m": 32.0,
+      "depth_m": 25.0,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 204,
+          "materials": {
+            "concrete_mix": 91
+          }
+        },
+        {
+          "name": "Laboratory shell",
+          "labor_hours": 408,
+          "materials": {
+            "fired_brick": 126,
+            "structural_steel_beam": 49,
+            "glass_pane": 42
+          }
+        },
+        {
+          "name": "Interior equipment stock allowance",
+          "labor_hours": 204,
+          "materials": {
+            "aluminum_ingot": 18,
+            "oak_log": 28
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 14,
+        "structural_steel_beam": 5
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "electric.civilian_parts"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "pack_file": "Applied_Research_Laboratories_093.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible electricity feedstock or supply route; relevant inputs, safety separation, knowledge access.",
+      "operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "site_width_m": 32.0,
+      "site_depth_m": 25.0
+    },
+    {
+      "id": "BLD-000929",
+      "name": "Computing Applied Research Laboratory",
+      "era": "Modern",
+      "width_m": 33.0,
+      "depth_m": 25.0,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site base",
+          "labor_hours": 207,
+          "materials": {
+            "concrete_mix": 91
+          }
+        },
+        {
+          "name": "Laboratory shell",
+          "labor_hours": 414,
+          "materials": {
+            "fired_brick": 126,
+            "structural_steel_beam": 49,
+            "glass_pane": 42
+          }
+        },
+        {
+          "name": "Interior equipment stock allowance",
+          "labor_hours": 207,
+          "materials": {
+            "aluminum_ingot": 18,
+            "oak_log": 28
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 14,
+        "structural_steel_beam": 5
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "electric.civilian_parts"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Canonical source material families and exact source hours where supplied; abstract stock units scaled by checked exterior footprint. Not an engineering bill. Site utility, logistics and staffing constraints beyond current terrain/crew/stock simulation remain unverified.",
+      "asset_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "pack_file": "Applied_Research_Laboratories_093.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "- **Site:** accessible computing feedstock or supply route; relevant inputs, safety separation, knowledge access.",
+      "operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "site_width_m": 33.0,
+      "site_depth_m": 25.0
+    },
+    {
+      "id": "PBL-000135",
+      "name": "Cement clinker works",
+      "era": "Industrial",
+      "width_m": 16.8,
+      "depth_m": 12.1,
+      "site_width_m": 16.8,
+      "site_depth_m": 12.1,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site stock and footing",
+          "labor_hours": 188,
+          "materials": {
+            "limestone": 35,
+            "river_gravel": 22
+          }
+        },
+        {
+          "name": "Industrial shell",
+          "labor_hours": 375,
+          "materials": {
+            "fired_brick": 42,
+            "lime_mortar": 16,
+            "structural_steel_beam": 18
+          }
+        },
+        {
+          "name": "Workshop fit-out",
+          "labor_hours": 187,
+          "materials": {
+            "fireclay": 12,
+            "wrought_iron": 10
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 4,
+        "lime_mortar": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "masonry.material_supply"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Abstract game construction only. Checked existing exterior; source material families adapted into stock units. Process services and operational safety unverified and explicitly blocking recipe execution; no real fabrication or water treatment instructions. PBL stage/damage shapes are proxy tints only.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "pack_file": "Priority_Utilities_007.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "source": "docs/assets/priority_commercial_status_007_008.md",
+      "source_site": "Civilian cement factory; dry industrial site with feedstock access",
+      "operation_blockers": [
+        "Process heat, appropriate equipment, electricity and industrial waste control are not yet simulated"
+      ],
+      "state_mesh_proxy": true
+    },
+    {
+      "id": "PBL-000155",
+      "name": "Flat glass sheet factory",
+      "era": "Industrial",
+      "width_m": 16.4,
+      "depth_m": 12.1,
+      "site_width_m": 16.4,
+      "site_depth_m": 12.1,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site stock and footing",
+          "labor_hours": 195,
+          "materials": {
+            "concrete_mix": 30,
+            "limestone": 12
+          }
+        },
+        {
+          "name": "Industrial shell",
+          "labor_hours": 390,
+          "materials": {
+            "fired_brick": 46,
+            "structural_steel_beam": 20
+          }
+        },
+        {
+          "name": "Workshop fit-out",
+          "labor_hours": 195,
+          "materials": {
+            "steel_rebar": 10,
+            "roof_tile": 12
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 5,
+        "structural_steel_beam": 2
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "material.glass_supply"
+      ],
+      "workstation_tags": [],
+      "site_rule": "drained",
+      "notes": "Abstract game construction only. Checked existing exterior; source material families adapted into stock units. Process services and operational safety unverified and explicitly blocking recipe execution; no real fabrication or water treatment instructions. PBL stage/damage shapes are proxy tints only.",
+      "asset_path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "pack_file": "Priority_Utilities_007.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "source": "docs/assets/priority_commercial_status_007_008.md",
+      "source_site": "Civilian glass sheet factory; dry industrial site with feedstock access",
+      "operation_blockers": [
+        "Process heat, powered precision equipment and industrial waste control are not yet simulated"
+      ],
+      "state_mesh_proxy": true
+    },
+    {
+      "id": "BLD-000661",
+      "name": "River Treatment Works",
+      "era": "Industrial",
+      "width_m": 23.0,
+      "depth_m": 18.0,
+      "site_width_m": 23.0,
+      "site_depth_m": 18.0,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site stock and foundation",
+          "labor_hours": 120,
+          "materials": {
+            "river_gravel": 14,
+            "concrete_mix": 28
+          }
+        },
+        {
+          "name": "Treatment facility exterior",
+          "labor_hours": 241,
+          "materials": {
+            "fired_brick": 30,
+            "structural_steel_beam": 14
+          }
+        },
+        {
+          "name": "Service stock and finishing",
+          "labor_hours": 121,
+          "materials": {
+            "ceramic_pipe": 20,
+            "river_sand": 10,
+            "glass_pane": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 3,
+        "structural_steel_beam": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "water.treatment"
+      ],
+      "workstation_tags": [],
+      "site_rule": "freshwater_margin",
+      "notes": "Abstract source-based construction; exact source labor baseline, canonical stock and site check. Hydraulic source/quality and watershed/service requirements unverified and explicitly block operational recipes. No real water-treatment process indicated.",
+      "asset_path": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "pack_file": "Water_Treatment_Works_067.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "Accessible river feedstock/supply route, verified source, watershed protection and hydraulic access",
+      "operation_blockers": [
+        "Verified river intake, watershed protection, treatment quality, filtration media and process power are not yet simulated"
+      ]
+    },
+    {
+      "id": "BLD-000662",
+      "name": "Lake Treatment Works",
+      "era": "Industrial",
+      "width_m": 21.0,
+      "depth_m": 19.0,
+      "site_width_m": 21.0,
+      "site_depth_m": 19.0,
+      "max_slope_deg": 5,
+      "capacity": 0,
+      "role": "processing",
+      "stages": [
+        {
+          "name": "Site stock and foundation",
+          "labor_hours": 124,
+          "materials": {
+            "river_gravel": 18,
+            "concrete_mix": 30
+          }
+        },
+        {
+          "name": "Treatment facility exterior",
+          "labor_hours": 247,
+          "materials": {
+            "fired_brick": 32,
+            "structural_steel_beam": 15
+          }
+        },
+        {
+          "name": "Service stock and finishing",
+          "labor_hours": 123,
+          "materials": {
+            "ceramic_pipe": 22,
+            "river_sand": 12,
+            "glass_pane": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 3,
+        "structural_steel_beam": 1
+      },
+      "wear_per_day": 3,
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "water.treatment"
+      ],
+      "workstation_tags": [],
+      "site_rule": "freshwater_margin",
+      "notes": "Abstract source-based construction; exact source labor baseline, canonical stock and site check. Hydraulic source/quality and watershed/service requirements unverified and explicitly block operational recipes. No real water-treatment process indicated.",
+      "asset_path": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "pack_file": "Water_Treatment_Works_067.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_mega_batch_006_030.md",
+      "source_site": "Accessible lake feedstock/supply route, verified source, watershed protection and hydraulic access",
+      "operation_blockers": [
+        "Verified lake intake, watershed protection, treatment quality, filtration media and process power are not yet simulated"
+      ]
     }
+  ],
+  "compatible_prefix_counts": [
+    49,
+    91
   ]
 }

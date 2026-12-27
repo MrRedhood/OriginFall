@@ -1,0 +1,51 @@
+{
+  "id": "PAN-000022",
+  "name": "Domestic Muscovy duck \u2014 adult",
+  "kind": "muscovy",
+  "life_stage": "adult",
+  "original_runtime_sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+  "source_sha256": "20245f2c7623ce78041fd531b423f556cc7b57267e8adb077b1ccd426d093e9e",
+  "runtime_sha256": "ca9af05c708177ea2c5e3898c2ce6523978996566eaa8c39ec13ff8125e2c4a4",
+  "lods": {
+    "R0": 1490,
+    "R1": 490,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000022_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "swim",
+    "dabble",
+    "fly"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000022_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000022_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_002.glb"
+}

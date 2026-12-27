@@ -28,6 +28,11 @@ func _start_world(seed: int, restore: bool) -> void:
 		return
 	# The parent game owns save validation and generation. No large JSON reads here.
 	requested.call("set_requested_world", seed, restore)
+	# Forward the committed choice, not an unconfirmed in-progress Settings page.
+	var graphics: Dictionary = storage.graphics_preferences(menu.settings)
+	storage.apply_graphics(menu.settings, get_viewport())
+	if requested.has_method("set_graphics_preferences"):
+		requested.call("set_graphics_preferences", graphics.duplicate(true))
 	requested.connect("world_return", _return_to_menu)
 	_world_seed = seed
 	if requested.has_signal("world_saved"):

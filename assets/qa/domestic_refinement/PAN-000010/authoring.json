@@ -1,0 +1,49 @@
+{
+  "id": "PAN-000010",
+  "name": "Domestic quail \u2014 adult",
+  "kind": "quail",
+  "life_stage": "adult",
+  "original_runtime_sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+  "source_sha256": "8b99a735de93907220564abb0b16fe040acbe9f92952d2ea3be5005b9d9c924c",
+  "runtime_sha256": "9911963b05c8f6fc74b7cec09a721ed73689730c3118c83deb1f0ad319326507",
+  "lods": {
+    "R0": 1490,
+    "R1": 489,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000010_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "fly"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000010_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000010_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_001.glb"
+}

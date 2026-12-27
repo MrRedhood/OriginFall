@@ -1,0 +1,50 @@
+{
+  "id": "PAN-000014",
+  "name": "Domestic goose \u2014 gosling",
+  "kind": "gosling",
+  "life_stage": "juvenile",
+  "original_runtime_sha256": "579d6e0bec54b61d2cf185a6498281474382c6eae839027f3747da75841fa366",
+  "source_sha256": "ab010c4ed2fbd055c83fd7a2c9495db908fa12a056521982295edab2b404f797",
+  "runtime_sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e",
+  "lods": {
+    "R0": 1328,
+    "R1": 482,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000014_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "swim",
+    "dabble"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000014_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000014_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_002.glb"
+}

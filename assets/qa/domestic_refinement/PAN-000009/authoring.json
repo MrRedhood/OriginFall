@@ -1,0 +1,51 @@
+{
+  "id": "PAN-000009",
+  "name": "Domestic goose \u2014 female",
+  "kind": "goose",
+  "life_stage": "adult",
+  "original_runtime_sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+  "source_sha256": "99755a1465ea13d9fc9999ad0be42b1c712fb5a514da182139de2df214265c01",
+  "runtime_sha256": "da913295044d6d75b12dacf10a3dc3555024ef4c838aeb2e3d06ed30cd68fca6",
+  "lods": {
+    "R0": 1424,
+    "R1": 490,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000009_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "swim",
+    "dabble",
+    "fly"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000009_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000009_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_001.glb"
+}

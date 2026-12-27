@@ -105,9 +105,9 @@
     },
     "JUV-PAN-000051": {
       "adult_id": "PAN-000051",
-      "adult_height_m": 1.0040415064431727,
+      "adult_height_m": 1.0040413872338831,
       "juvenile_height_m": 0.5037434180267155,
-      "scale_to_adult_height": 1.993160546645444
+      "scale_to_adult_height": 1.993160309998601
     },
     "JUV-PAN-000052": {
       "adult_id": "PAN-000052",
@@ -117,51 +117,51 @@
     },
     "JUV-PAN-000053": {
       "adult_id": "PAN-000053",
-      "adult_height_m": 0.9266618741676211,
+      "adult_height_m": 0.8922534240409732,
       "juvenile_height_m": 0.43139077024534345,
-      "scale_to_adult_height": 2.148079973154279
+      "scale_to_adult_height": 2.068318298821101
     },
     "PAN-000003": {
       "adult_id": "PAN-000001",
-      "adult_height_m": 0.511375417932868,
-      "juvenile_height_m": 0.1455044113099575,
-      "scale_to_adult_height": 3.5145011297528432
+      "adult_height_m": 0.48764763958752155,
+      "juvenile_height_m": 0.1437773008365184,
+      "scale_to_adult_height": 3.391687260438976
     },
     "PAN-000006": {
       "adult_id": "PAN-000004",
-      "adult_height_m": 0.873124266974628,
-      "juvenile_height_m": 0.24923456506803632,
-      "scale_to_adult_height": 3.5032230250097194
+      "adult_height_m": 0.8592713717371225,
+      "juvenile_height_m": 0.23295524646528065,
+      "scale_to_adult_height": 3.6885684472669182
     },
     "PAN-000008": {
       "adult_id": "PAN-000007",
-      "adult_height_m": 0.4776735445484519,
-      "juvenile_height_m": 0.16955365310423076,
-      "scale_to_adult_height": 2.817241243718935
+      "adult_height_m": 0.40392793668434024,
+      "juvenile_height_m": 0.15830252459272742,
+      "scale_to_adult_height": 2.5516203087951075
     },
     "PAN-000014": {
       "adult_id": "PAN-000009",
-      "adult_height_m": 0.9131529945880175,
-      "juvenile_height_m": 0.28400058345869184,
-      "scale_to_adult_height": 3.2153208400743885
+      "adult_height_m": 0.9190375413745642,
+      "juvenile_height_m": 0.2675821555312723,
+      "scale_to_adult_height": 3.434599514118782
     },
     "PAN-000015": {
       "adult_id": "PAN-000010",
-      "adult_height_m": 0.18010668247006834,
-      "juvenile_height_m": 0.07231157086789608,
-      "scale_to_adult_height": 2.490703497495581
+      "adult_height_m": 0.16894116741605103,
+      "juvenile_height_m": 0.06832970143295825,
+      "scale_to_adult_height": 2.4724411767232413
     },
     "PAN-000016": {
       "adult_id": "PAN-000011",
-      "adult_height_m": 0.6215144149027765,
-      "juvenile_height_m": 0.12530150229576975,
-      "scale_to_adult_height": 4.0
+      "adult_height_m": 0.6012480347417295,
+      "juvenile_height_m": 0.11451752844732255,
+      "scale_to_adult_height": 5.250270791674485
     },
     "PAN-000017": {
       "adult_id": "PAN-000012",
-      "adult_height_m": 0.32046618312597275,
-      "juvenile_height_m": 0.13097447622567415,
-      "scale_to_adult_height": 2.4467834677483036
+      "adult_height_m": 0.28594571189023554,
+      "juvenile_height_m": 0.12832125660497695,
+      "scale_to_adult_height": 2.2283581025900356
     },
     "PAN-000054": {
       "adult_id": "FAU-000029",

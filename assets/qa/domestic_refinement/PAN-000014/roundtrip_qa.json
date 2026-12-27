@@ -1,0 +1,11 @@
+{
+  "id": "PAN-000014",
+  "runtime_sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e",
+  "source_render_sha256": "567650465e4b583a10492cf952ea02a6f83a0a7fb294847a47ba7a6ff326124c",
+  "actual_GLTF_reimport_render_sha256": "cd625c261ec47ad806a5e017af10dbcee5ab1e122b9d48868c3dff9bd6157494",
+  "opaque_pixel_count": 65519,
+  "silhouette_iou": 1.0,
+  "mean_absolute_rgb_delta": 1.4963478637688985e-06,
+  "status": "ACTUAL_GLTF_REIMPORT_VISUAL_PASS",
+  "scope": "Identical Blender camera and lighting, source preview vs separately imported final GLB; not a physical Android rendering guarantee."
+}

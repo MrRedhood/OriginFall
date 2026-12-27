@@ -1,0 +1,117 @@
+{
+  "id": "PAN-000027",
+  "kind": "waterbuffalo",
+  "name": "WaterBuffalo",
+  "original_source_sha256": "f9a5cc80288ec1ffbd8bf5c4995e8080465cbc7ff672d0d32b7d142d9a0f9c30",
+  "original_runtime_sha256": "153c60ee97277aa53e007f93106edfc48e31a9afb043a6eb0316d25d48868120",
+  "source_sha256": "bbb8e7a038753e5ea0e5b1cdcf89f22193318858abc643fed00bcf55553a1fb0",
+  "runtime_sha256": "1dd2da0c15c0bcac54c5b20340b5e7a760e25c9a1e4a684714f42c8ccf1f74cf",
+  "lods": {
+    "R0": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          681,
+          1957,
+          1300
+        ],
+        "after_counts": [
+          681,
+          1957,
+          1300
+        ]
+      },
+      "pigment": {
+        "uv_texels": 181768,
+        "texture_size": [
+          768,
+          768
+        ],
+        "mean_color_delta": 0.18978382647037506,
+        "max_color_delta": 0.38168245553970337
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 1300
+    },
+    "R1": {
+      "preexisting_invalid_polygon_cleanup": {
+        "required": false,
+        "before_counts": [
+          150,
+          443,
+          295
+        ],
+        "after_counts": [
+          150,
+          443,
+          295
+        ]
+      },
+      "pigment": {
+        "uv_texels": 23834,
+        "texture_size": [
+          256,
+          256
+        ],
+        "mean_color_delta": 0.19304172694683075,
+        "max_color_delta": 0.3744196593761444
+      },
+      "geometry": {
+        "vertices_changed": 0,
+        "maximum_displacement_m": 0.0
+      },
+      "triangles": 295
+    }
+  },
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "graze_walk",
+    "alert",
+    "drink",
+    "wade",
+    "rest",
+    "rise",
+    "defense_display",
+    "listen",
+    "stretch",
+    "hurt",
+    "death"
+  ],
+  "scope": "Localized anatomy corrections and original anatomical UV pigment. Original mobile rest rig/weight topology and 15 actions preserved. No physical device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/WaterBuffalo_REFINED_MOBILE_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/WaterBuffalo_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/WaterBuffalo_mobile.glb"
+}

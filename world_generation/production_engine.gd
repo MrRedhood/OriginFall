@@ -234,7 +234,7 @@ func audit()->Dictionary:
 
 func restore(s:Dictionary)->bool:
 	last_error=""
-	if not catalog.valid or s.get("schema")!=SCHEMA or s.get("api")!=API_VERSION or s.get("catalog_digest")!=catalog.digest or s.get("clock_unit")!="game_hour":return _fail("Incompatible production save contract or catalog")
+	if not catalog.valid or s.get("schema")!=SCHEMA or s.get("api")!=API_VERSION or (not s.get("catalog_digest") is String or not catalog.accepts_save_digest(s.catalog_digest)) or s.get("clock_unit")!="game_hour":return _fail("Incompatible production save contract or catalog")
 	if not _whole(s.get("clock"),0,1000000000) or typeof(s.get("pending"))!=TYPE_BOOL:return _fail("Invalid clock")
 	for key in ["inventory","external","reservations","jobs"]:
 		if not s.get(key) is Dictionary:return _fail("Invalid save map: "+key)
@@ -254,7 +254,7 @@ func restore(s:Dictionary)->bool:
 		var j=s.jobs[id]
 		if not id is String or not _id_ok(id) or id.length()>140 or not j is Dictionary or j.get("id")!=id or not j.get("recipe_id") is String:return _fail("Invalid job identity")
 		var r:=recipe(j.recipe_id)
-		if r.is_empty() or j.get("station_type")!=r.workstation or not j.get("station_instance") is String or not _id_ok(j.station_instance) or j.get("technology")!=r.tech or not j.get("era") is String or not catalog.era_allows(j.era,r.era):return _fail("Invalid job requirements")
+		if r.is_empty() or not catalog.save_recipe_allowed(s.catalog_digest,j.recipe_id) or j.get("station_type")!=r.workstation or not j.get("station_instance") is String or not _id_ok(j.station_instance) or j.get("technology")!=r.tech or not j.get("era") is String or not catalog.era_allows(j.era,r.era):return _fail("Invalid job requirements")
 		if j.get("status") not in ["running","blocked_output","completed","cancelled"] or not _whole(j.get("workers"),0,int(r.max_workers)) or not _whole(j.get("elapsed_hours"),0,int(r.min_hours)) or not _whole(j.get("labor_done"),0,int(r.labor_hours)) or not _whole(j.get("started_at"),0,int(s.clock)) or not _whole(j.get("completed_at"),-1,max_completion):return _fail("Invalid job progress")
 		if int(j.elapsed_hours)>max_completion-int(j.started_at) or int(j.labor_done)>(max_completion-int(j.started_at))*int(r.max_workers):return _fail("Impossible job progress")
 		var receipt_id:String="production:"+str(id)

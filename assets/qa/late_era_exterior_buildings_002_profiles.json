@@ -1,0 +1,170 @@
+[
+  {
+    "id": "BLD-006876",
+    "name": "Planetary governance forum",
+    "canonical_name": "Planetary Governance Forum — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      12904,
+      12913
+    ],
+    "canonical_excerpt": "### `BLD-006876` — Planetary Governance Forum — Low-Resource\n- **Construction quantities:** 6.48 m³ timber; 10.80 t masonry; 1.44 t roofing; 0.36 t equipment and fittings; construction labor **943 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** orbital engineering; closed-loop life support or space logistics; advanced power systems; writing, institutions, law; configuration dependency: local substitution and hand tools.\n- **Site suitability:** accessible secure civic site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** records + supplies + energy; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to planetary governance forum; provides measurable governance services capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `planetary_governance_forum` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "accessible secure civic site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular planetary_governance_forum mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing assembly plaza PBL-000194 and civic buildings are local; dedicated planetary-level forum architectural landmark and role.",
+    "profile": [
+      "Planetary governance forum",
+      "forum",
+      20,
+      20,
+      8,
+      "cream",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-006916",
+    "name": "Orbital rescue control station",
+    "canonical_name": "Orbital Rescue Control Station — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      13308,
+      13317
+    ],
+    "canonical_excerpt": "### `BLD-006916` — Orbital Rescue Control Station — Low-Resource\n- **Construction quantities:** 12.96 t alloy structural frame; 6.48 t composite panels; 2.16 t electrical equipment; 1.44 t sealed system components; construction labor **957 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** orbital engineering; closed-loop life support or space logistics; advanced power systems; emergency planning, rescue; configuration dependency: local substitution and hand tools.\n- **Site suitability:** fast access and safe ground; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** equipment + water + energy; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to orbital rescue control station; provides measurable protection services capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `orbital_rescue_control_station` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "fast access and safe ground; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular orbital_rescue_control_station mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing BLD-006901 mountain rescue and BLD-006991 satellite ground station; distinct fictional orbital civil emergency coordination building exterior.",
+    "profile": [
+      "Orbital rescue control station",
+      "rescue",
+      14,
+      12,
+      7,
+      "white",
+      "red"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-007076",
+    "name": "Planetary ecosystem repair center",
+    "canonical_name": "Planetary Ecosystem Repair Center — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      14924,
+      14933
+    ],
+    "canonical_excerpt": "### `BLD-007076` — Planetary Ecosystem Repair Center — Low-Resource\n- **Construction quantities:** 46.80 t reinforced concrete; 11.52 t structural steel; 2.88 t glass and insulation; 2.16 t machinery and fittings; construction labor **1016 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** orbital engineering; closed-loop life support or space logistics; advanced power systems; ecology, conservation; configuration dependency: local substitution and hand tools.\n- **Site suitability:** degraded habitat with restoration plan; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** seeds + soil amendments + water + energy; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to planetary ecosystem repair center; provides measurable restored habitat capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `planetary_ecosystem_repair_center` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "degraded habitat with restoration plan; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular planetary_ecosystem_repair_center mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing wetland and coral restoration BLD-007056/007071 are habitat-specific; multi-ecosystem regional restoration campus distinct.",
+    "profile": [
+      "Planetary ecosystem repair center",
+      "eco",
+      20,
+      16,
+      6.5,
+      "green",
+      "silver"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-007136",
+    "name": "Lunar water processing station",
+    "canonical_name": "Lunar Water Processing Station — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      15532,
+      15541
+    ],
+    "canonical_excerpt": "### `BLD-007136` — Lunar Water Processing Station — Low-Resource\n- **Construction quantities:** 12.96 t alloy structural frame; 6.48 t composite panels; 2.16 t electrical equipment; 1.44 t sealed system components; construction labor **831 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** orbital engineering; closed-loop life support or space logistics; advanced power systems; space habitats, life support; configuration dependency: local substitution and hand tools.\n- **Site suitability:** stable orbit or verified planetary site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** structural materials + air + water + power; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to lunar water processing station; provides measurable habitation or life support capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `lunar_water_processing_station` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "stable orbit or verified planetary site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular lunar_water_processing_station mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing BLD-001182 lunar life support generic, BLD-006476 terrestrial water reclamation; distinct lunar-specific water handling exterior, non-operational.",
+    "profile": [
+      "Lunar water processing station",
+      "lunar",
+      18,
+      14,
+      5.5,
+      "silver",
+      "blue"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-007166",
+    "name": "Superconductor fabrication laboratory",
+    "canonical_name": "Superconductor Fabrication Lab — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      15836,
+      15845
+    ],
+    "canonical_excerpt": "### `BLD-007166` — Superconductor Fabrication Lab — Low-Resource\n- **Construction quantities:** 6.48 m³ timber; 10.80 t masonry; 1.44 t roofing; 0.36 t equipment and fittings; construction labor **739 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** advanced materials science; precision instrumentation; high-energy safety systems; advanced materials, experimental physics; configuration dependency: local substitution and hand tools.\n- **Site suitability:** high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** advanced feedstocks + electricity + cooling; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to superconductor fabrication lab; provides measurable specialized materials or knowledge capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `superconductor_fabrication_lab` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular superconductor_fabrication_lab mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing PBL-000054 quantum research and PBL-000056 advanced materials R&D not specialized electrical materials manufacturing.",
+    "profile": [
+      "Superconductor fabrication laboratory",
+      "super",
+      14,
+      12,
+      6.1,
+      "blue",
+      "silver"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-007176",
+    "name": "Advanced battery materials plant",
+    "canonical_name": "Advanced Battery Materials Plant — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      15936,
+      15945
+    ],
+    "canonical_excerpt": "### `BLD-007176` — Advanced Battery Materials Plant — Low-Resource\n- **Construction quantities:** 46.80 t reinforced concrete; 11.52 t structural steel; 2.88 t glass and insulation; 2.16 t machinery and fittings; construction labor **846 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** industrial metallurgy; electrical engineering; mechanical systems; trained specialists; advanced materials, experimental physics; configuration dependency: local substitution and hand tools.\n- **Site suitability:** high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** advanced feedstocks + electricity + cooling; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Illustrative material cycle (100 kg dry feedstock):** 75 kg primary saleable output + 15 kg recoverable secondary material + 10 kg residual solids, **only for dry-solid sorting/processing archetypes**. For thermal, chemical, wet, extraction or phase-change processes this placeholder is NOT applicable: use a process-specific stoichiometric mass/energy balance including water, oxygen, gases, evaporation and reagents before implementation. Candidate stream: advanced feedstocks + electricity + cooling → specialized materials or knowledge + rejects.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `advanced_battery_materials_plant` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular advanced_battery_materials_plant mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing battery cell factory PBL-000158 and battery recycling BLD-006511; distinct material prep upstream supply.",
+    "profile": [
+      "Advanced battery materials plant",
+      "battery",
+      20,
+      15,
+      7.4,
+      "steel",
+      "teal"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  },
+  {
+    "id": "BLD-007181",
+    "name": "Metamaterial fabrication center",
+    "canonical_name": "Metamaterial Fabrication Center — Low-Resource",
+    "source": "docs/buildings/originfall_buildings_mega_batch_141_180.md.gz",
+    "source_lines": [
+      15986,
+      15995
+    ],
+    "canonical_excerpt": "### `BLD-007181` — Metamaterial Fabrication Center — Low-Resource\n- **Construction quantities:** 46.80 t reinforced concrete; 11.52 t structural steel; 2.88 t glass and insulation; 2.16 t machinery and fittings; construction labor **899 person-hours**; survey → foundations → shell → process equipment → inspection.\n- **Technology requirements:** advanced materials science; precision instrumentation; high-energy safety systems; advanced materials, experimental physics; configuration dependency: local substitution and hand tools.\n- **Site suitability:** high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.\n- **Operational inputs:** advanced feedstocks + electricity + cooling; staffing, consumables and utilities are metered.\n- **Resource recipe / service rule:** **Service cycle (1 day):** consumes staff time + metered water/energy + supplies appropriate to metamaterial fabrication center; provides measurable specialized materials or knowledge capacity; records wastewater, worn consumables and service backlog. No material goods are created unless a separate validated fabrication recipe is attached.\n- **Capacity baseline:** 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.\n- **Byproducts and environmental controls:** track solids, liquid effluent, gas emissions, waste heat, noise and ecological effects when applicable; preserve mass/energy accounting.\n- **Simulation / assets:** deterministic offscreen updates, modular `metamaterial_fabrication_center` mesh family, near/mid/far LOD, construction and damage states.\n",
+    "site": "high containment research/industry zone; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+    "visual": "deterministic offscreen updates, modular metamaterial_fabrication_center mesh family, near/mid/far LOD, construction and damage states.",
+    "why_missing": "Existing advanced materials research plant PBL-000056 general; distinct specialized future materials fabrication output and geometric architectural language.",
+    "profile": [
+      "Metamaterial fabrication center",
+      "meta",
+      16,
+      14,
+      6.2,
+      "white",
+      "purple"
+    ],
+    "safe_scope": "Exterior-only visual representation. No internals, operating equipment, technical specifications, engineering, actual gameplay or physical Android test."
+  }
+]

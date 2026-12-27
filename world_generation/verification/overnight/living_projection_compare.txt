@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVING_PROJECTION_TESTS 2040/2040 old_reads=20800 new_reads=1600 old_us=163109 new_us=11984 retained_old=200 retained_new=0 peak_visible_cache=201 repeated_cycles=8 authoritative_plants=1601

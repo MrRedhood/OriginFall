@@ -324,10 +324,18 @@ func _bearing(a:Dictionary,lat:float,lon:float)->float:
 	var d:=fposmod(lon-a.lon+PI,TAU)-PI
 	return atan2(sin(d)*cos(lat),cos(a.lat)*sin(lat)-sin(a.lat)*cos(lat)*cos(d))
 
+func _mobility(a:Dictionary,pr:Dictionary,sample:Dictionary)->float:
+	var factor:=clampf(float(a.health)/1000.0,.25,1.0)*lerpf(1.0,.45,clampf(float(a.fatigue)/1000.0,0,1))
+	if a.life_stage=="juvenile":factor*=.65
+	var climate:Dictionary=sample.get("climate",{})
+	if pr.domain not in ["marine","freshwater"]:
+		factor/=maxf(1.0,float(sample.get("travel_cost",1.0)))
+		if bool(climate.get("storm",false)):factor*=.8
+	return clampf(factor,.08,1.0)
+
 func _move(a:Dictionary,pr:Dictionary,bearing:float,fast:bool,action:String)->bool:
-	var speed:float=(pr.run_mps if fast else pr.walk_mps)
-	if a.life_stage=="juvenile":speed*=.65
-	speed*=clampf(a.health/1000.0,.25,1.0)
+	var sample:Dictionary=world.sample(a.lat,a.lon,180+tick/DAY_TICKS)
+	var speed:float=(pr.run_mps if fast else pr.walk_mps)*_mobility(a,pr,sample)
 	var dist:=speed*TICK_SECONDS
 	for turn in [0.0,.55,-.55,1.1,-1.1,PI]:
 		var b:float=bearing+turn
@@ -362,15 +370,19 @@ func _kill(a:Dictionary,reason:String)->void:
 	if not a.alive:return
 	a.alive=false;a.health=0;a.action="dead";a.goal_id=""
 	var pr:Dictionary=profiles[a.species_id]
-	a.carcass_created=maxi(1,int(pr.mass*(.5 if a.life_stage=="juvenile" else 1.0)*8))
+	a.carcass_created=maxi(1,int(pr.mass*(.5 if a.life_stage=="juvenile" else 1.0)*8*maxi(1,int(a.represented_count))))
 	a.carcass_remaining=a.carcass_created;a.carcass_consumed=0;a.death_reason=reason
 	event_counts.deaths+=a.represented_count
 
 func _refill_patch(p:Dictionary)->void:
-	var periods:=maxi(0,(tick-int(p.last_regen_tick))/16)
+	# Bounded renewable ecology resource on elapsed game days, not frames or
+	# seconds. Fraction is a game-balancing approximation, not marine biology.
+	var now:int=fast_day*DAY_TICKS if fast_day>0 else tick
+	var periods:=maxi(0,(now-int(p.last_regen_tick))/DAY_TICKS)
 	if periods==0:return
-	var added:=mini(p.plankton_capacity-p.plankton,periods*2)
-	p.plankton+=added;p.plankton_regenerated+=added;p.last_regen_tick+=periods*16
+	var daily:=maxi(1,roundi(float(p.plankton_capacity)*.08)) if p.plankton_capacity>0 else 0
+	var added:=mini(p.plankton_capacity-p.plankton,periods*daily)
+	p.plankton+=added;p.plankton_regenerated+=added;p.last_regen_tick+=periods*DAY_TICKS
 
 func _nearest_forage(a:Dictionary,pr:Dictionary)->Dictionary:
 	if plants==null:return {}
@@ -387,18 +399,33 @@ func _nearest_forage(a:Dictionary,pr:Dictionary)->Dictionary:
 		if d<best_d and d<240.0:best_d=d;best={"id":id,"lat":loc.lat,"lon":loc.lon,"distance":d}
 	return best
 
+func _relief(full:int,taken:int,requested:int)->int:
+	return 0 if taken<=0 or requested<=0 else maxi(1,roundi(float(full)*mini(taken,requested)/requested))
+
+func _feeding_request(a:Dictionary,per_animal:int)->int:
+	return clampi(per_animal*maxi(1,int(a.get("represented_count",1))),1,1000000)
+
+func _carcass_access(a:Dictionary,pr:Dictionary,b:Dictionary,q:Dictionary)->bool:
+	if b.alive or b.carcass_remaining<=0 or a.id==b.id or a.species_key==b.species_key:return false
+	if str(b.owner)!="" and b.owner!=a.owner:return false
+	if pr.domain in ["marine","freshwater"] and q.domain not in ["marine","freshwater","amphibious"]:return false
+	if pr.domain=="land" and q.domain in ["marine","freshwater"]:return false
+	return true
+
 func _feed(a:Dictionary,pr:Dictionary,near:Array)->bool:
 	if a.owner!="" and managed_feed.get(a.owner,0)>0:
-		var take:=mini(int(managed_feed[a.owner]),maxi(1,int(pr.mass/8.0)+1))
-		managed_feed[a.owner]-=take;a.hunger=maxi(0,a.hunger-120);a.action="eat";event_counts.feeding+=1;return true
+		var request:=_feeding_request(a,maxi(1,int(pr.mass/8.0)+1))
+		var take:=mini(int(managed_feed[a.owner]),request)
+		managed_feed[a.owner]-=take;a.hunger=maxi(0,a.hunger-_relief(120,take,request));a.action="eat";event_counts.feeding+=1;return true
 	if pr.diet in ["predator","omnivore","scavenger"]:
 		for row in near:
 			var b:Dictionary=entities[row.id]
-			if b.alive or b.carcass_remaining<=0 or a.id==b.id:continue
+			if not _carcass_access(a,pr,b,profiles[b.species_id]):continue
 			if row.distance<=maxf(2.5,sqrt(pr.mass)*.16):
-				var take:=mini(int(b.carcass_remaining),maxi(1,int(pr.mass/5.0)+1))
-				b.carcass_remaining-=take;b.carcass_consumed+=take;a.hunger=maxi(0,a.hunger-160);a.action="eat";event_counts.feeding+=1;return true
-			_move(a,pr,_bearing(a,b.lat,b.lon),false,"walk");return true
+				var request:=_feeding_request(a,maxi(1,int(pr.mass/5.0)+1))
+				var take:=mini(int(b.carcass_remaining),request)
+				b.carcass_remaining-=take;b.carcass_consumed+=take;a.hunger=maxi(0,a.hunger-_relief(160,take,request));a.action="eat";event_counts.feeding+=1;return true
+			if _move(a,pr,_bearing(a,b.lat,b.lon),false,"walk"):return true
 	if pr.diet in ["predator","omnivore"] and a.owner=="":
 		for row in near:
 			var b:Dictionary=entities[row.id];var q:Dictionary=profiles[b.species_id]
@@ -408,24 +435,24 @@ func _feed(a:Dictionary,pr:Dictionary,near:Array)->bool:
 				a.action="attack";b.health=maxi(0,b.health-maxi(35,int(sqrt(pr.mass)*12)))
 				event_counts.attacks+=1
 				if b.health==0:_kill(b,"predation")
-			else:_move(a,pr,_bearing(a,b.lat,b.lon),true,"run")
-			return true
+				return true
+			elif _move(a,pr,_bearing(a,b.lat,b.lon),true,"run"):return true
 	if pr.domain in ["marine","freshwater"] and pr.diet in ["filter","grazer","omnivore","detritivore","insect_or_nectar"]:
 		var p:Dictionary=patches[a.tile];_refill_patch(p)
 		if p.plankton>0:
-			var take:=mini(int(p.plankton),maxi(1,int(pr.mass/10.0)+1))
-			p.plankton-=take;p.plankton_consumed+=take;a.hunger=maxi(0,a.hunger-95);a.action="eat";event_counts.feeding+=1;return true
+			var request:=_feeding_request(a,maxi(1,int(pr.mass/10.0)+1))
+			var take:=mini(int(p.plankton),request)
+			p.plankton-=take;p.plankton_consumed+=take;a.hunger=maxi(0,a.hunger-_relief(95,take,request));a.action="eat";event_counts.feeding+=1;return true
 	if pr.diet in ["grazer","omnivore","detritivore","insect_or_nectar"] and plants!=null:
 		var target:=_nearest_forage(a,pr)
 		if not target.is_empty():
 			a.goal_id=target.id
 			if target.distance<=maxf(3.0,sqrt(pr.mass)*.16):
-				var request:=maxi(1,int(pr.mass/10.0)+1)
+				var request:=_feeding_request(a,maxi(1,int(pr.mass/10.0)+1))
 				var taken:int=plants.consume_forage(target.id,request,pr.get("forage_kind","any_plant"))
 				if taken>0:
-					a.hunger=maxi(0,a.hunger-maxi(1,roundi(95.0*taken/request)));a.action="eat";event_counts.feeding+=1;return true
-			else:
-				_move(a,pr,_bearing(a,target.lat,target.lon),false,"walk");return true
+					a.hunger=maxi(0,a.hunger-_relief(95,taken,request));a.action="eat";event_counts.feeding+=1;return true
+			elif _move(a,pr,_bearing(a,target.lat,target.lon),false,"walk"):return true
 	return false
 
 func _drink(a:Dictionary,pr:Dictionary,s:Dictionary)->bool:
@@ -440,8 +467,15 @@ func _drink(a:Dictionary,pr:Dictionary,s:Dictionary)->bool:
 		var f:Dictionary=world.sample(p[0],p[1],180+tick/DAY_TICKS)
 		var d:float=f.get("freshwater_distance_m",INF)
 		if d<best:best=d;chosen=b
-	if chosen!=INF:_move(a,pr,chosen,false,"walk");return true
+	if chosen!=INF:return _move(a,pr,chosen,false,"walk")
 	return false
+
+func _metabolic_rates(a:Dictionary,pr:Dictionary)->Vector2i:
+	var food_rate:int=1400 if pr.mass<1 else 1050 if pr.mass>200 else 820
+	var water_rate:int=350 if pr.species_key in ["wild_20","wild_21","dunewalker_strider"] else 1050
+	if pr.domain in ["marine","freshwater"]:water_rate=0
+	if a.life_stage=="juvenile":food_rate=int(food_rate*1.22);water_rate=int(water_rate*1.15)
+	return Vector2i(food_rate,water_rate)
 
 func _update_actor(a:Dictionary)->void:
 	if not a.alive:return
@@ -449,12 +483,9 @@ func _update_actor(a:Dictionary)->void:
 	var is_active:=active.has(a.tile)
 	a.action="idle";a.goal_id="";a.last_action_tick=tick
 	# Fixed-clock fractional needs: no frame-dependent metabolism.
-	var food_rate:int=1400 if pr.mass<1 else 1050 if pr.mass>200 else 820
-	var water_rate:int=350 if pr.species_key in ["wild_20","wild_21","dunewalker_strider"] else 1050
-	if pr.domain in ["marine","freshwater"]:water_rate=0
-	if a.life_stage=="juvenile":food_rate=int(food_rate*1.22);water_rate=int(water_rate*1.15)
-	var fq:int=int(a.get("food_remainder",0))+food_rate
-	var wq:int=int(a.get("water_remainder",0))+water_rate
+	var rates:=_metabolic_rates(a,pr)
+	var fq:int=int(a.get("food_remainder",0))+rates.x
+	var wq:int=int(a.get("water_remainder",0))+rates.y
 	a.hunger=mini(1000,int(a.hunger)+fq/DAY_TICKS);a.food_remainder=posmod(fq,DAY_TICKS)
 	a.thirst=mini(1000,int(a.thirst)+wq/DAY_TICKS);a.water_remainder=posmod(wq,DAY_TICKS)
 	if (a.hunger>=1000 or a.thirst>=1000) and tick%15==0:a.health=maxi(0,a.health-2)
@@ -471,7 +502,7 @@ func _update_actor(a:Dictionary)->void:
 		var b:Dictionary=entities[row.id]
 		if not b.alive:continue
 		var q:Dictionary=profiles[b.species_id]
-		if q.diet=="predator" and b.owner=="" and row.distance<55 and _prey_ok(q,pr,b,a):
+		if (q.diet=="predator" or (q.diet=="omnivore" and b.hunger>600)) and b.owner=="" and row.distance<55 and _prey_ok(q,pr,b,a):
 			if pr.can_attack and pr.mass>q.mass*2 and row.distance<5:
 				a.action="attack";b.health=maxi(0,b.health-80);event_counts.attacks+=1
 				if b.health==0:_kill(b,"defense")
@@ -794,7 +825,8 @@ func _move_daily(a:Dictionary,pr:Dictionary,lat:float,lon:float)->bool:
 	# Coarse elapsed-day travel is bounded by actual distance and domain.
 	# This is not a render teleport or a detailed 4-second movement action.
 	var distance:float=world.distance_m(a.lat,a.lon,lat,lon)
-	if distance>300.0:return false
+	var sample:Dictionary=world.sample(a.lat,a.lon,180+fast_day)
+	if distance>300.0*_mobility(a,pr,sample):return false
 	var b:=_bearing(a,lat,lon)
 	var mid:Array=world.geodesic(a.lat,a.lon,distance*.5*sin(b),distance*.5*cos(b))
 	if not _domain_ok(pr,world.sample(lat,lon,180+fast_day)) or not _domain_ok(pr,world.sample(mid[0],mid[1],180+fast_day)):return false
@@ -810,8 +842,9 @@ func _move_daily(a:Dictionary,pr:Dictionary,lat:float,lon:float)->bool:
 func _daily_actor(a:Dictionary)->void:
 	if not a.alive:return
 	var pr:Dictionary=profiles[a.species_id]
-	a.hunger=mini(1000,int(a.hunger)+roundi(820*fast_fraction))
-	if pr.domain not in ["marine","freshwater"]:a.thirst=mini(1000,int(a.thirst)+roundi(1050*fast_fraction))
+	var rates:=_metabolic_rates(a,pr)
+	a.hunger=mini(1000,int(a.hunger)+roundi(rates.x*fast_fraction))
+	if pr.domain not in ["marine","freshwater"]:a.thirst=mini(1000,int(a.thirst)+roundi(rates.y*fast_fraction))
 	else:a.thirst=0
 	# An elapsed day permits at most eight local feeding opportunities, using
 	# finite plant/carcass/plankton/managed stock. No free aggregate intake.

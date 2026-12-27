@@ -1,0 +1,48 @@
+{
+  "id": "PAN-000001",
+  "name": "Domestic chicken \u2014 adult hen",
+  "kind": "hen",
+  "life_stage": "adult",
+  "original_runtime_sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+  "source_sha256": "be087aaedcb8beb51cd1ca3823bed48185d78ae36d2cc7ca9c645c46b3fb44bd",
+  "runtime_sha256": "0c9026818ab2f6d255230cf59eec2224ae5de33463737a9999c690f480ee4c19",
+  "lods": {
+    "R0": 1490,
+    "R1": 486,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000001_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000001_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000001_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_001.glb"
+}

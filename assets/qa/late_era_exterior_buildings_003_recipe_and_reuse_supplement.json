@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "completed_register_blob": "3e4992b9cd6e243902627f167767e63271dabfa9",
+  "added_future_visual_candidates": {
+    "BLD-002681": {
+      "name": "Regional airport passenger terminal",
+      "canonical_name": "Regional Airport Terminal — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        3807,
+        3819
+      ],
+      "why_missing": "Existing BLD-000768 air cargo transfer, INF-000079 ATC tower and regional vehicles are not civilian passenger terminal buildings. No current exact passenger airport terminal visual.",
+      "functional_role": "Civilian passenger transport and connections; separate from cargo and ATC exterior."
+    },
+    "BLD-003286": {
+      "name": "Cold chain food terminal",
+      "canonical_name": "Cold Chain Food Terminal — Low-Resource Adaptation",
+      "source": "docs/buildings/originfall_buildings_mega_batch_061_100.md.gz",
+      "source_lines": [
+        11962,
+        11974
+      ],
+      "why_missing": "Existing BLD-000641–000650 fish/seaweed cold storage and PBL-000072 wholesale food distribution are single-product cold storage or generic wholesale; dedicated multi-food cold chain distribution has different logistics purpose and landmark.",
+      "functional_role": "Multi-food preservation/distribution logistics; connect future data-driven stock systems, do not create arbitrary recipe."
+    }
+  },
+  "reused_not_counted": [
+    {
+      "canonical_id": "BLD-002936",
+      "canonical_name": "District Heating Station — Low-Resource Adaptation",
+      "existing_visual_id": "PBL-000147",
+      "existing_name": "District heating/cooling utility plant",
+      "evidence": "| ✅ | PBL-000147 | District heating/cooling utility plant | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |",
+      "reason": "Exact service visual already exists; reuse without new primary count. Canonical gameplay semantics may differ; integrate explicit utility rules only when implemented."
+    }
+  ]
+}

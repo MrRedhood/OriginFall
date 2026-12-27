@@ -2,6 +2,11 @@ class_name OriginFallProductionCatalog
 extends RefCounted
 ## Immutable view/index, independent of current stock authority.
 const PATH:="res://data/production_catalog.json"
+const COMPAT_PATH:="res://data/production_compatibility.json"
+const COMPAT_SHA256:="263b43c98341cb5e4462f6984209dd8fbdf68761d92483fecb7a94efd58fbd8e"
+const RECIPE_FIELDS=["id","name","inputs","outputs","loss_units","era","tech","workstation","min_hours","labor_hours","max_workers"]
+var _compatible:Dictionary={}
+var compatibility_errors:Array[String]=[]
 var _data:Dictionary={}
 var _recipes:Dictionary={}
 var _outputs:Dictionary={}
@@ -54,6 +59,7 @@ func _init(path:String=PATH)->void:
 		if _has_cycle(out,visiting,done):
 			errors.append("Recipe dependency cycle at "+out);return
 	digest=FileAccess.get_sha256(path);valid=true
+	_load_compatibility()
 
 func _whole(value:Variant,lo:int,hi:int)->bool:
 	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and float(value)==floorf(float(value)) and float(value)>=lo and float(value)<=hi
@@ -113,3 +119,49 @@ func recipes_using(id:String)->Array[Dictionary]:
 	if valid:
 		for key in _inputs.get(id,[]):out.append(_recipes[key].duplicate(true))
 	return out
+
+## Only pinned, independently generated historical compatibility manifests can
+## admit a previous digest. A changed current recipe invalidates that ancestor.
+func _semantic(r:Dictionary)->Dictionary:
+	var result:Dictionary={}
+	for field in RECIPE_FIELDS:
+		if field in ["inputs","outputs"]:
+			var q:Dictionary={}
+			for id in r[field]:q[id]=int(r[field][id])
+			result[field]=q
+		elif field in ["loss_units","min_hours","labor_hours","max_workers"]:result[field]=int(r[field])
+		else:result[field]=r[field]
+	return result
+
+func _load_compatibility()->void:
+	var file=FileAccess.open(COMPAT_PATH,FileAccess.READ)
+	if file==null or file.get_length()>262144:
+		compatibility_errors.append("Historical compatibility manifest unavailable or oversized");return
+	file.close()
+	if FileAccess.get_sha256(COMPAT_PATH)!=COMPAT_SHA256:
+		compatibility_errors.append("Historical compatibility manifest fingerprint failed");return
+	var manifest=JSON.parse_string(FileAccess.get_file_as_string(COMPAT_PATH))
+	if not manifest is Dictionary or manifest.get("schema")!=1 or manifest.get("kind")!="verified_additive_ancestors" or not manifest.get("ancestors") is Array or manifest.ancestors.size()>4:
+		compatibility_errors.append("Historical compatibility manifest contract failed");return
+	var resource_digest:String=JSON.stringify(_data.resources,"",true,true).sha256_text()
+	for a in manifest.ancestors:
+		if not a is Dictionary or not a.get("digest") is String or not a.get("recipe_fingerprints") is Dictionary or a.recipe_fingerprints.size()!=a.get("recipe_count") or a.recipe_fingerprints.size()>10000:
+			compatibility_errors.append("Historical ancestor record invalid");continue
+		var unchanged:bool=a.get("resource_digest")==resource_digest and a.get("source_digest")==_data.get("source_sha256") and a.get("schema")==_data.schema and a.get("ledger_unit")==_data.ledger_unit and a.get("clock_unit")==_data.clock_unit and a.get("eras")==_data.eras
+		for field in ["workstations","workstation_sources","technologies"]:
+			if not a.get(field) is Dictionary or not _data.get(field) is Dictionary:
+				unchanged=false;break
+			for key in a[field]:
+				if _data[field].get(key)!=a[field][key]:
+					unchanged=false;break
+		for rid in a.recipe_fingerprints:
+			if not _recipes.has(rid) or JSON.stringify(_semantic(_recipes[rid]),"",true,true).sha256_text()!=a.recipe_fingerprints[rid]:
+				unchanged=false;break
+		if unchanged:_compatible[a.digest]=a.recipe_fingerprints.duplicate(true)
+		else:compatibility_errors.append("Historical catalog semantics changed: "+a.digest)
+
+func accepts_save_digest(value:String)->bool:
+	return valid and (value==digest or _compatible.has(value))
+
+func save_recipe_allowed(saved_digest:String,recipe_id:String)->bool:
+	return accepts_save_digest(saved_digest) and _recipes.has(recipe_id) and (saved_digest==digest or _compatible[saved_digest].has(recipe_id))

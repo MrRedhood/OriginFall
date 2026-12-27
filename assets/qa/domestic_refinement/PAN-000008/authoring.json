@@ -1,0 +1,50 @@
+{
+  "id": "PAN-000008",
+  "name": "Domestic duck \u2014 duckling",
+  "kind": "duckling",
+  "life_stage": "juvenile",
+  "original_runtime_sha256": "c5f5ca7f19c7c0b6f9d857da86e4fc3f75bf42b9b7689b4355f68ce933b501da",
+  "source_sha256": "912982ae6d3db45d7a5988577cf236dd54b26a5f566e4a18238d4f6c7192449a",
+  "runtime_sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4",
+  "lods": {
+    "R0": 1328,
+    "R1": 482,
+    "R2": 196
+  },
+  "bones": [
+    "body",
+    "neck",
+    "head",
+    "tail",
+    "wing_L",
+    "leg_L",
+    "foot_L",
+    "toe_L",
+    "wing_R",
+    "leg_R",
+    "foot_R",
+    "toe_R"
+  ],
+  "clips": [
+    "PAN-000008_idle_peck",
+    "idle",
+    "walk",
+    "run",
+    "drink",
+    "peck",
+    "rest",
+    "rise",
+    "alert",
+    "preen",
+    "flap",
+    "attack",
+    "hurt",
+    "death",
+    "swim",
+    "dabble"
+  ],
+  "scope": "Original authored species morphology, packed plumage atlas, articulated 3 skinned mobile LODs. In-place animation, no physical-device benchmark.",
+  "source_path": "assets/blender/fauna/overrides/PAN-000008_REFINED_EDITABLE.blend",
+  "repository_path": "assets/runtime/fauna/PAN-000008_Refined_mobile.glb",
+  "superseded_repository_path": "assets/runtime/fauna/Priority_Birds_001.glb"
+}

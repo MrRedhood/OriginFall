@@ -1,0 +1,91 @@
+{
+  "bind_usec": 46,
+  "host_only": true,
+  "max_matching_index_payload_bytes": 99344,
+  "max_page_rows": 24,
+  "max_query_records_per_chunk": 256,
+  "ocean_detail_usec": [
+    750,
+    1491,
+    463
+  ],
+  "queries": [
+    {
+      "chunk_max_usec": 10178,
+      "chunk_p50_usec": 1390,
+      "chunk_p95_usec": 2044,
+      "matching": 325,
+      "packed_result_payload_bytes": 1300,
+      "page_usec": 156,
+      "query": "peak",
+      "records_examined": 24836,
+      "scan_chunks": 98,
+      "total_search_usec": 150862
+    },
+    {
+      "chunk_max_usec": 6755,
+      "chunk_p50_usec": 1384,
+      "chunk_p95_usec": 3065,
+      "matching": 7894,
+      "packed_result_payload_bytes": 31576,
+      "page_usec": 215,
+      "query": "deposit",
+      "records_examined": 24836,
+      "scan_chunks": 100,
+      "total_search_usec": 154768
+    },
+    {
+      "chunk_max_usec": 12199,
+      "chunk_p50_usec": 1520,
+      "chunk_p95_usec": 3692,
+      "matching": 5683,
+      "packed_result_payload_bytes": 22732,
+      "page_usec": 184,
+      "query": "forest",
+      "records_examined": 24836,
+      "scan_chunks": 100,
+      "total_search_usec": 183646
+    },
+    {
+      "chunk_max_usec": 22768,
+      "chunk_p50_usec": 1465,
+      "chunk_p95_usec": 6824,
+      "matching": 7,
+      "packed_result_payload_bytes": 28,
+      "page_usec": 97,
+      "query": "mardell",
+      "records_examined": 24836,
+      "scan_chunks": 104,
+      "total_search_usec": 233240
+    },
+    {
+      "chunk_max_usec": 7792,
+      "chunk_p50_usec": 1419,
+      "chunk_p95_usec": 3904,
+      "matching": 542,
+      "packed_result_payload_bytes": 2168,
+      "page_usec": 171,
+      "query": "salt lake",
+      "records_examined": 24836,
+      "scan_chunks": 103,
+      "total_search_usec": 176927
+    },
+    {
+      "chunk_max_usec": 2338,
+      "chunk_p50_usec": 1302,
+      "chunk_p95_usec": 1941,
+      "matching": 0,
+      "packed_result_payload_bytes": 0,
+      "page_usec": 58,
+      "query": "nonexistent-text",
+      "records_examined": 24836,
+      "scan_chunks": 98,
+      "total_search_usec": 136289
+    }
+  ],
+  "records": 24836,
+  "ui_time_guard_usec": 3000,
+  "godot": "4.8.stable.official.6b1d9928d",
+  "platform": "Cloud Linux headless host; concurrent development workload; not Android or device FPS.",
+  "notes": "Soft 3 ms guard checks every 16 records; OS scheduling may exceed guard. Exact result is independent of scheduling."
+}

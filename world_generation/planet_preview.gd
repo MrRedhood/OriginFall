@@ -1,6 +1,8 @@
 extends Node3D
 signal world_return
 signal world_saved(seed:int,game_day:int)
+const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
+var graphics_preferences:Dictionary=Graphics.default_preferences()
 var requested_start_seed:=0
 var requested_restore:=false
 var menu_managed:=false
@@ -9,6 +11,11 @@ var leave_dialog:ConfirmationDialog
 var clock_picker:OptionButton
 var local_clock_label:Label
 
+func set_graphics_preferences(preferences:Dictionary)->void:
+	if Graphics.is_valid(preferences):
+		graphics_preferences=Graphics.normalize(preferences)
+		if is_inside_tree() and camera!=null and living!=null:Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
+		
 func set_requested_world(seed:int,restore:bool)->void:
 	# Controller configures this before adding the scene to the tree.
 	if is_inside_tree():return
@@ -31,6 +38,8 @@ const ConstructionPanel=preload("res://game/scripts/construction_panel.gd")
 const BuildingPresenter=preload("res://game/scripts/building_presenter.gd")
 const RecipeBook=preload("res://game/scripts/recipe_book_panel.gd")
 const GatherPanel=preload("res://game/scripts/nearby_gather_panel.gd")
+const AtlasPanel=preload("res://game/scripts/planet_atlas_panel.gd")
+var atlas_panel
 var gather_panel
 var pending_discovery:=false
 var pending_loose:=""
@@ -41,6 +50,9 @@ var building_presenter
 var workshop_status:Label
 var workshop_button:Button
 var workshop_save:=""
+var _development_fixture_mode:=false
+var recovery_dialog:ConfirmationDialog
+var repair_dialog:ConfirmationDialog
 var pending_gather:Dictionary={}
 var selected_natural_id:=""
 var workshop_dirty:=true
@@ -96,6 +108,10 @@ var pack_failures:Dictionary={}
 var new_button:Button
 var generation_seed:=0
 
+func enable_development_fixture_before_tree()->void:
+	# Explicit host QA only. Not a player command, not serialized, no menu path.
+	if not is_inside_tree():_development_fixture_mode=true
+
 func _ready()->void:
 	if not world.load_atlas():
 		push_error("Invalid atlas");get_tree().quit(1);return
@@ -123,6 +139,7 @@ func _ready()->void:
 	var layer:=CanvasLayer.new();add_child(layer)
 	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(root);ui_root=root
 	living=Living.new();add_child(living);living.vegetation_changed.connect(_vegetation_changed);living.calendar_gate=_calendar_gate
+	Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 	profile_catalog=Profiles.new(ProductionCatalog.new())
 	building_presenter=BuildingPresenter.new();add_child(building_presenter)
 	construction_panel=ConstructionPanel.new();root.add_child(construction_panel)
@@ -135,7 +152,7 @@ func _ready()->void:
 	recipe_book=RecipeBook.new();root.add_child(recipe_book)
 	recipe_book.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	recipe_book.offset_left=-430;recipe_book.offset_right=-12;recipe_book.offset_top=142;recipe_book.offset_bottom=-12
-	recipe_book.bind(profile_catalog.production_catalog)
+	recipe_book.bind(profile_catalog.production_catalog);recipe_book.construction_catalog=workshop.construction if workshop!=null and workshop.ready else null
 	var guide:=Button.new();guide.text="Recipe guide";guide.position=Vector2(158,144);guide.custom_minimum_size=Vector2(125,40);root.add_child(guide);guide.pressed.connect(_toggle_recipe_book)
 	gather_panel=GatherPanel.new();root.add_child(gather_panel)
 	gather_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
@@ -152,8 +169,12 @@ func _ready()->void:
 	new_button.visible=not menu_managed
 	var seasons:=Button.new();seasons.text="+91 days";seasons.position=Vector2(148,76);root.add_child(seasons);seasons.pressed.connect(_season)
 	var cut:=Button.new();cut.text="Cut tree";cut.position=Vector2(405,76);root.add_child(cut);cut.pressed.connect(_queue_nearest_tree)
-	var save_life:=Button.new();save_life.text="Save world";save_life.position=Vector2(505,76);root.add_child(save_life);save_life.pressed.connect(func():workshop_save="save")
+	var save_life:=Button.new();save_life.text="Save world";save_life.position=Vector2(505,76);root.add_child(save_life);save_life.pressed.connect(_queue_world_save)
 	var restore_life:=Button.new();restore_life.text="Load world";restore_life.position=Vector2(605,76);root.add_child(restore_life);restore_life.pressed.connect(func():workshop_save="restore")
+	recovery_dialog=ConfirmationDialog.new();recovery_dialog.title="Recover previous world?";recovery_dialog.dialog_text="The current world could not be validated. Restore the verified previous generation? The damaged current file will remain preserved.";root.add_child(recovery_dialog)
+	recovery_dialog.get_ok_button().text="Restore previous";recovery_dialog.confirmed.connect(func():recovery_dialog.hide();workshop_save="restore_previous")
+	repair_dialog=ConfirmationDialog.new();repair_dialog.title="Save recovered world?";repair_dialog.dialog_text="This explicitly replaces the damaged current save. The previous generation and quarantined damaged bytes are preserved.";root.add_child(repair_dialog)
+	repair_dialog.get_ok_button().text="Save recovered";repair_dialog.confirmed.connect(func():repair_dialog.hide();workshop_save="save_recovered")
 	var days:=Button.new();days.text="+30 days";days.position=Vector2(710,76);root.add_child(days);days.pressed.connect(func():living.request_days(30))
 	var year:=Button.new();year.text="+1 year";year.position=Vector2(825,76);root.add_child(year);year.pressed.connect(func():living.request_days(365))
 	life_label=Label.new();life_label.position=Vector2(18,112);life_label.add_theme_color_override("font_outline_color",Color("#17282b"));life_label.add_theme_constant_override("outline_size",5);root.add_child(life_label)
@@ -170,7 +191,8 @@ func _ready()->void:
 	clock_picker.select(2);clock_bar.add_child(clock_picker)
 	clock_picker.item_selected.connect(func(i):living.game_speed=[0.0,1.0,8.0,30.0,120.0][i])
 	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",Color("#17282b"));local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
-	map=TextureRect.new();map.texture=ImageTexture.create_from_image(world.environment_map_image());map.position=Vector2(12,145);map.size=Vector2(760,380);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
+	map=TextureRect.new();map.texture=ImageTexture.create_from_image(world.environment_map_image());map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
+	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.bind_world(world);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
@@ -201,17 +223,27 @@ func _initial_focus()->void:
 	if not found:_jump(.18,.4)
 
 func _toggle_map()->void:
-	map_open=not map_open;map.visible=map_open
-	if map_open and profile_panel!=null:profile_panel.close_profile()
-	if map_open and construction_panel!=null:construction_panel.hide()
-	if map_open and recipe_book!=null:recipe_book.hide()
-	if map_open and gather_panel!=null:gather_panel.hide()
+	if map_open:
+		map_open=false;map.visible=false
+		if atlas_panel!=null:atlas_panel.close_atlas()
+		return
+	if worker!=null:return
+	map_open=true;map.visible=true
+	if profile_panel!=null:profile_panel.close_profile()
+	if construction_panel!=null:construction_panel.hide()
+	if recipe_book!=null:recipe_book.hide()
+	if gather_panel!=null:gather_panel.hide()
+	if atlas_panel!=null:atlas_panel.open_atlas()
+
+func _atlas_locate(_key:String,lat:float,lon:float,seed:int)->void:
+	if worker!=null or living.focus_job!=null or seed!=world.world_seed:return
+	_jump(lat,lon)
+	if map_open:_toggle_map()
 
 func _map_click(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		var uv:Vector2=event.position/map.size
-		_jump(asin(clampf(1-2*uv.y,-1,1)),uv.x*TAU-PI)
-		_toggle_map()
+		_atlas_locate("map",asin(clampf(1-2*uv.y,-1,1)),uv.x*TAU-PI,world.world_seed)
 
 func _season()->void:
 	if living!=null:living.request_days(91)
@@ -223,7 +255,7 @@ func _jump(lat:float,lon:float)->void:
 	if profile_panel!=null:profile_panel.close_profile()
 	for node in chunks.values():node.queue_free()
 	chunks.clear();pending.clear();decoration_queue.clear();chunk_natural.clear();plant_chunks.clear();dirty_chunks.clear();falling_nodes.clear()
-	if living!=null:living.clear_watches()
+	if living!=null:living.clear_watches();living.reset_visual_focus()
 	# Mesh resource caches are bounded to the current biome; no global asset residency.
 	meshes.clear();pack_cache.clear();wind_cache.clear()
 	world.set_anchor(lat,lon);target=Vector3.ZERO
@@ -288,7 +320,7 @@ func _process(_delta:float)->void:
 		if not worker.is_alive():
 			var generated=worker.wait_to_finish();worker=null;new_button.disabled=false
 			if generated!=null:
-				world=generated;_setup_workshop();map.texture=ImageTexture.create_from_image(world.environment_map_image());_initial_focus()
+				world=generated;_setup_workshop();atlas_panel.bind_world(world);map.texture=ImageTexture.create_from_image(world.environment_map_image());_initial_focus()
 				if requested_restore:workshop_save="restore";requested_restore=false
 			else:label.text="Generation did not meet feature quotas. Try another seed."
 		return
@@ -549,10 +581,12 @@ func _unhandled_input(e:InputEvent)->void:
 	_update_camera();_schedule()
 
 func _setup_workshop()->void:
-	workshop=IndependentSession.new()
+	workshop=IndependentSession.new(_development_fixture_mode)
 	if not workshop.configure(world,profile_catalog.production_catalog):return
 	building_presenter.bind(world,workshop.construction)
+	profile_catalog.construction_catalog=workshop.construction
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
+	if recipe_book!=null:recipe_book.construction_catalog=workshop.construction
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
 func _workshop_context()->Dictionary:
@@ -587,6 +621,14 @@ func _toggle_workshop()->void:
 	if profile_panel!=null:profile_panel.close_profile()
 	construction_panel.visible=not construction_panel.visible
 	if construction_panel.visible:construction_panel.refresh()
+
+func _queue_world_save()->void:
+	if workshop==null or not workshop.ready:return
+	var state:Dictionary=workshop.save_status
+	if state.get("restore_generation")=="previous" or state.get("code") in ["loaded_previous","recovery_not_authorized"]:
+		if state.get("can_save_recovered",false):repair_dialog.popup_centered()
+		else:living.message="Previous generation loaded; choose a different saved world if current is not replaceable."
+	else:workshop_save="save"
 
 func _process_workshop()->void:
 	if workshop==null or not workshop.ready or living==null or living.ecology==null or living.focus_job!=null or living.world!=world:return
@@ -630,20 +672,26 @@ func _process_workshop()->void:
 	if workshop_save!="" and living._at_boundary() and workshop.synchronized(d):
 		var path:="user://originfall_world_%s.json"%world.world_seed
 		var op:=workshop_save;workshop_save=""
-		if op=="save":
+		if op in ["save","save_recovered"]:
 			var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
-			var saved:bool=workshop.save(living.ecology,path,{"lat":ll[0],"lon":ll[1],"zoom":zoom})
-			living.message="World saved" if saved else "World save failed"
+			var view:Dictionary={"lat":ll[0],"lon":ll[1],"zoom":zoom}
+			var saved:bool=workshop.save(living.ecology,path,view) if op=="save" else workshop.save_recovered(living.ecology,path,view)
+			living.message=str(workshop.save_status.get("message","World saved" if saved else "World save failed"))
 			if saved:world_saved.emit(world.world_seed,d)
 		else:
-			var restored:Dictionary=workshop.restore_file(path)
-			if restored.is_empty():living.message="No compatible world save"
+			var restored:Dictionary=workshop.restore_previous(path) if op=="restore_previous" else workshop.restore_file(path)
+			if restored.is_empty():
+				living.message=str(workshop.save_status.get("message","No compatible world save"))
+				if op=="restore" and workshop.save_status.get("previous_available",false):recovery_dialog.popup_centered()
 			elif living.apply_independent_restore(restored):
 				building_presenter.bind(world,workshop.construction)
+				profile_catalog.construction_catalog=workshop.construction
 				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
+				recipe_book.construction_catalog=workshop.construction
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})
 				if not view.is_empty():zoom=float(view.zoom);_jump(float(view.lat),float(view.lon))
+				living.message="World restored" if restored.get("restore_generation")=="current" else "Previous generation restored; damaged current remains preserved."
 
 func _natural_candidate(id:String)->Dictionary:
 	if not plant_chunks.has(id):return {}

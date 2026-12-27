@@ -13,6 +13,9 @@ const Gather=preload("res://game/scripts/natural_gathering.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const SCHEMA:=3
 const MAX_PAYLOAD:=48000000
+const MAX_ENVELOPE:=MAX_PAYLOAD*2+4096
+const MAX_JSON_DEPTH:=64
+const MAX_GAME_DAY:=40000000
 const ERA:="Stone Age"
 ## Preview-only basic handcraft knowledge; not a canonical research/founder rule.
 const TECHS=["wood.basic","wood.drying","stone.cut","stone.aggregate","fiber.prepare","fiber.rope","food.hearth"]
@@ -27,9 +30,23 @@ var gathering
 var gather_serial:=0
 var loose
 var loose_serial:=0
+var save_status:Dictionary={}
+var _development_fixture:=false
+var _recovery_path:=""
+var _recovery_previous_hash:=""
+var _recovery_current_token:=""
+var _verified_path:=""
+var _verified_token:=""
+var _verified_identity:=""
+var _staged_token:=""
+
+func _init(development_fixture:bool=false)->void:
+	# QA caller only, never serialized and never exposed through player commands.
+	_development_fixture=development_fixture
 
 func configure(w,catalog_override=null)->bool:
 	world=w
+	_clear_recovery();_verified_path="";_verified_token="";_verified_identity=""
 	catalog=catalog_override if catalog_override!=null else ProductionCatalog.new()
 	var d=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	if not d is Dictionary or not catalog.valid:return false
@@ -99,18 +116,275 @@ func snapshot(ecology)->Dictionary:
 	if not ensure_gathering(ecology):return {}
 	return {"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial}
 
-func save(ecology,path:String,view:Dictionary={})->bool:
+func _clear_recovery()->void:
+	_recovery_path="";_recovery_previous_hash="";_recovery_current_token=""
+
+func _status(code:String,message:String,extra:Dictionary={})->void:
+	save_status={"code":code,"message":message};save_status.merge(extra,true)
+	last_error="" if code in ["saved","loaded_current","loaded_previous","recovered_saved"] else message
+
+func _whole(value:Variant,lo:int,hi:int)->bool:
+	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and floorf(float(value))==float(value) and value>=lo and value<=hi
+
+## Bound the nested structure before JSON.parse_string can construct objects.
+## Quote/escape handling is byte based, so Unicode text cannot affect depth.
+func _bounded_json(text:String,max_bytes:int)->bool:
+	var bytes:PackedByteArray=text.to_utf8_buffer()
+	if bytes.is_empty() or bytes.size()>max_bytes:return false
+	var stack:PackedByteArray=PackedByteArray()
+	var quoted:=false;var escaped:=false
+	for c in bytes:
+		if quoted:
+			if escaped:escaped=false
+			elif c==92:escaped=true
+			elif c==34:quoted=false
+			continue
+		if c==34:quoted=true
+		elif c==123 or c==91:
+			stack.append(c)
+			if stack.size()>MAX_JSON_DEPTH:return false
+		elif c==125 or c==93:
+			if stack.is_empty() or (c==125 and stack[-1]!=123) or (c==93 and stack[-1]!=91):return false
+			stack.resize(stack.size()-1)
+	return not quoted and not escaped and stack.is_empty()
+
+func _disk(path:String)->Dictionary:
+	# No temporary file is ever considered a committed save.
+	if not FileAccess.file_exists(path):
+		return {"code":"missing","token":"missing"}
+	var f:=FileAccess.open(path,FileAccess.READ)
+	if f==null:return {"code":"read_failed","token":""}
+	var length:=f.get_length()
+	if length<=0 or length>MAX_ENVELOPE:
+		f.close()
+		# Empty interrupted writes are safely identifiable; oversized files
+		# remain untouched and are never hashed/decoded as part of recovery.
+		return {"code":"invalid_file_size","token":"".sha256_text() if length==0 else ""}
+	var bytes:=f.get_buffer(length);f.close()
+	if bytes.size()!=length:return {"code":"read_failed","token":""}
+	var hash:=HashingContext.new()
+	hash.start(HashingContext.HASH_SHA256);hash.update(bytes)
+	var token:=hash.finish().hex_encode()
+	var text:=bytes.get_string_from_utf8()
+	bytes.clear()
+	if not _bounded_json(text,MAX_ENVELOPE):return {"code":"malformed_envelope","token":token}
+	var json:=JSON.new()
+	if json.parse(text)!=OK or not json.data is Dictionary:return {"code":"malformed_envelope","token":token}
+	var envelope:Dictionary=json.data
+	text=""
+	if envelope.size()!=2 or not envelope.get("payload") is String or not envelope.get("sha256") is String:
+		return {"code":"malformed_envelope","token":token}
+	var payload:String=envelope.payload
+	if payload.to_utf8_buffer().size()>MAX_PAYLOAD or envelope.sha256!=payload.sha256_text():return {"code":"checksum_mismatch","token":token}
+	if not _bounded_json(payload,MAX_PAYLOAD):return {"code":"malformed_payload","token":token}
+	envelope.clear();json=JSON.new()
+	if json.parse(payload)!=OK or not json.data is Dictionary:return {"code":"malformed_payload","token":token}
+	var data:Dictionary=json.data
+	if data.get("schema")!=SCHEMA:return {"code":"unsupported_schema","token":token}
+	if data.get("world_seed")!=str(world.world_seed) or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash():
+		return {"code":"world_mismatch","token":token}
+	var validated:=_restore_validated(data)
+	if validated.is_empty():return {"code":"invalid_components","token":token}
+	return {"code":"valid","token":token,"validated":validated}
+
+func _absolute(path:String)->String:return ProjectSettings.globalize_path(path)
+
+func _write_stage(ecology,path:String,view:Dictionary)->bool:
+	_staged_token=""
 	var data:=snapshot(ecology)
-	if data.is_empty():return false
+	if data.is_empty():_status("invalid_live_state","World is not ready to save");return false
 	if not view.is_empty():data["view"]=view.duplicate(true)
 	var payload:=JSON.stringify(data,"",true,true)
-	if payload.to_utf8_buffer().size()>MAX_PAYLOAD:return false
+	if payload.to_utf8_buffer().size()>MAX_PAYLOAD:
+		_status("payload_limit","World exceeds bounded save size");return false
+	var envelope:=JSON.stringify({"sha256":payload.sha256_text(),"payload":payload})
+	if envelope.to_utf8_buffer().size()>MAX_ENVELOPE:_status("payload_limit","Encoded world exceeds bounded file size");return false
+	# No current or previous generation is touched until this temporary file is
+	# flushed, closed, decoded, checksummed and fully revalidated.
 	var f:=FileAccess.open(path+".tmp",FileAccess.WRITE)
-	if f==null:return false
-	f.store_string(JSON.stringify({"sha256":payload.sha256_text(),"payload":payload}));f.flush()
+	if f==null:_status("stage_open_failed","Could not open temporary save");return false
+	f.store_string(envelope);f.flush()
 	var err:=f.get_error();f.close()
-	if err!=OK:return false
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(path+".tmp"),ProjectSettings.globalize_path(path))==OK
+	if err!=OK:_status("stage_write_failed","Temporary save write failed");return false
+	data.clear();payload="";envelope=""
+	var staged:=_disk(path+".tmp")
+	if staged.code!="valid":_status("stage_invalid","Temporary save did not validate",{"detail":staged.code});return false
+	_staged_token=staged.token
+	return true
+
+func _world_identity()->String:
+	return str(world.world_seed)+":"+world.atlas_hash()+":"+world.environment_hash()+":"+catalog.digest+":"+construction.catalog_fingerprint()
+
+func _record_verified(path:String,token:String)->void:
+	_verified_path=path;_verified_token=token;_verified_identity=_world_identity()
+
+func _current_for_rotation(path:String)->Dictionary:
+	# The exact file bytes already validated in this session can be reused.
+	# No trust is granted merely from a filename or a claimed saved digest.
+	if path==_verified_path and not _verified_token.is_empty() and _verified_identity==_world_identity():
+		var file:=FileAccess.open(path,FileAccess.READ)
+		if file!=null:
+			var n:=file.get_length();file.close()
+			if n>0 and n<=MAX_ENVELOPE and FileAccess.get_sha256(path)==_verified_token:
+				return {"code":"valid","token":_verified_token}
+	return _disk(path)
+
+func save(ecology,path:String,view:Dictionary={})->bool:
+	if not ready:_status("not_ready","World is not ready");return false
+	if _recovery_path==path:
+		_status("recovery_required","Explicit recovered save or current restore is required");return false
+	var current:=_current_for_rotation(path)
+	var current_code:String=current.code
+	var token:String=current.token
+	current.clear()
+	if current_code!="valid" and (current_code!="missing" or FileAccess.file_exists(path+".prev")):
+		_status("existing_save_protected","Existing world is not a validated current generation; load or explicitly recover it first",{"current":current_code})
+		return false
+	if not _write_stage(ecology,path,view):return false
+	if current_code=="valid":
+		# The old committed current must be copied, never moved out of the way.
+		# If either rename fails, the old current is still committed.
+		if FileAccess.get_sha256(path)!=token:
+			_status("current_changed","Current world changed during save");return false
+		if DirAccess.copy_absolute(_absolute(path),_absolute(path+".prev.tmp"))!=OK:
+			_status("backup_copy_failed","Could not preserve previous generation");return false
+		if FileAccess.get_sha256(path+".prev.tmp")!=token:
+			_status("backup_copy_failed","Previous generation copy failed verification");return false
+		if DirAccess.rename_absolute(_absolute(path+".prev.tmp"),_absolute(path+".prev"))!=OK:
+			_status("backup_replace_failed","Could not publish previous known-good generation");return false
+	elif FileAccess.file_exists(path) or FileAccess.file_exists(path+".prev"):
+		_status("current_changed","Another world generation appeared during save");return false
+	if DirAccess.rename_absolute(_absolute(path+".tmp"),_absolute(path))!=OK:
+		_status("current_replace_failed","Could not publish staged world; committed generations preserved");return false
+	_record_verified(path,_staged_token)
+	_clear_recovery()
+	_status("saved","World saved",{"previous_available":FileAccess.file_exists(path+".prev")})
+	return true
+
+## Explicit repair after a previous generation was selected. Never replace a
+## different world/schema, and preserve corrupted bytes under a unique name.
+func save_recovered(ecology,path:String,view:Dictionary={})->bool:
+	if not ready or _recovery_path!=path:
+		_status("recovery_not_authorized","Explicitly restore the previous generation first");return false
+	var previous:=_disk(path+".prev")
+	var current:=_disk(path)
+	if previous.code!="valid" or previous.token!=_recovery_previous_hash or current.token!=_recovery_current_token or current.token=="" or current.code in ["valid","world_mismatch","unsupported_schema"]:
+		_status("recovery_changed","Recovery generations changed or belong to an incompatible world; no files replaced");return false
+	var token:String=current.token
+	var current_code:String=current.code
+	previous.clear();current.clear()
+	if not _write_stage(ecology,path,view):return false
+	# Recheck exactly the same bounded generation bytes before any rename.
+	if FileAccess.get_sha256(path+".prev")!=_recovery_previous_hash or (current_code=="missing" and FileAccess.file_exists(path)) or (current_code!="missing" and FileAccess.get_sha256(path)!=token):
+		_status("recovery_changed","Recovery files changed during validation");return false
+	var quarantine:=""
+	if current_code!="missing":
+		quarantine=path+".corrupt."+token
+		if FileAccess.file_exists(quarantine) or DirAccess.dir_exists_absolute(_absolute(quarantine)):
+			_status("quarantine_exists","Corrupt generation already has a preserved file; no files replaced");return false
+		if DirAccess.rename_absolute(_absolute(path),_absolute(quarantine))!=OK:
+			_status("quarantine_failed","Could not preserve corrupt current bytes");return false
+	if DirAccess.rename_absolute(_absolute(path+".tmp"),_absolute(path))!=OK:
+		# The previous committed generation and preserved corrupted bytes remain
+		# intact; restore original name where possible without overwriting.
+		if not quarantine.is_empty() and not FileAccess.file_exists(path):
+			DirAccess.rename_absolute(_absolute(quarantine),_absolute(path))
+		_status("current_replace_failed","Recovery save replacement failed; previous generation preserved");return false
+	_record_verified(path,_staged_token)
+	_clear_recovery()
+	_status("recovered_saved","Recovered world saved; previous generation retained",{"previous_available":true,"quarantined":quarantine})
+	return true
+
+func _receipt_sequence(rows:Dictionary,serial:Variant)->bool:
+	if not _whole(serial,0,50000) or rows.size()!=int(serial):return false
+	for n in range(1,int(serial)+1):
+		if not rows.has("manual:"+str(n)):return false
+	return true
+
+func _ecology_shape_ok(e:Dictionary)->bool:
+	# Guard variant types used by existing deep component validators. JSON
+	# decoding alone is not permission to index an arbitrary nested value.
+	for key in ["entities","patches","active","plant_locations","managed_receipts","managed_feed","events","birth_events","plants"]:
+		if not e.get(key) is Dictionary:return false
+	for key in ["pending","fast_order","plant_weather_ids"]:
+		if not e.get(key) is Array:return false
+	if not _whole(e.get("tick"),0,MAX_GAME_DAY*Ecology.DAY_TICKS) or not _whole(e.get("cursor"),0,e.pending.size()):return false
+	var life_day:int=int(e.tick)/Ecology.DAY_TICKS
+	for key in ["managed_counter","birth_counter","capacity_rejections","wood_harvested"]:
+		if not _whole(e.get(key),0,9007199254740991):return false
+	for key in ["births","deaths","attacks","feeding","drinking","travel"]:
+		if not _whole(e.events.get(key),0,9007199254740991):return false
+	if not _whole(e.get("fast_day"),0,life_day+1) or not _whole(e.get("fast_cursor"),0,e.fast_order.size()):return false
+	var frac=e.get("fast_fraction")
+	if typeof(frac) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(frac)) or frac<=0 or frac>1:return false
+	if not _whole(e.get("plant_weather_day"),0,life_day+(1 if e.fast_day!=0 else 0)) or not _whole(e.get("plant_weather_cursor"),0,e.plant_weather_ids.size()):return false
+	if e.entities.size()>Ecology.MAX_ENTITIES or e.patches.size()>Ecology.MAX_PATCHES or e.plant_locations.size()>Plants.MAX_PLANTS or e.pending.size()>e.entities.size() or e.fast_order.size()>e.entities.size() or e.plant_weather_ids.size()>e.plant_locations.size():return false
+	if not _whole(e.plants.get("clock"),maxi(0,life_day-1),life_day+(1 if e.fast_day!=0 else 0)):return false
+	var weather_ids:Dictionary={}
+	for id in e.plant_weather_ids:
+		if not id is String or weather_ids.has(id) or not e.plant_locations.has(id):return false
+		weather_ids[id]=true
+	if e.plant_weather_ids.is_empty() and e.plant_weather_cursor!=0:return false
+	for key in e.active:
+		if not e.patches.has(key) or e.active[key]!=true:return false
+	for key in e.patches:
+		var r=e.patches[key]
+		if not r is Dictionary or not r.get("generated") is bool:return false
+		for field in ["row","col","plankton","plankton_initial","plankton_capacity","plankton_regenerated","plankton_consumed","last_regen_tick"]:
+			if not _whole(r.get(field),0,9007199254740991):return false
+	for key in e.entities:
+		var a=e.entities[key]
+		if not a is Dictionary:return false
+		for field in ["id","species_id","species_key","model_id","tile","action","owner","goal_id","life_stage","mother_id","father_id"]:
+			if not a.get(field) is String:return false
+		for field in ["lat","lon","home_lat","home_lon","bearing"]:
+			if typeof(a.get(field)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(a[field])):return false
+		for field in ["health","hunger","thirst","fatigue","carcass_remaining","carcass_created","carcass_consumed","represented_count","last_action_tick","age_days"]:
+			if not _whole(a.get(field),0,9007199254740991):return false
+		if not a.get("alive") is bool or not a.get("lifecycle") is Dictionary:return false
+	for key in e.birth_events:
+		if not _whole(e.birth_events[key],1,6):return false
+	for key in e.managed_feed:
+		if not _whole(e.managed_feed[key],0,9007199254740991) or not e.managed_receipts.has(key):return false
+	for key in e.managed_receipts:
+		if e.managed_receipts[key]!=true or not e.managed_feed.has(key):return false
+	return true
+
+func _cross_owner_valid(data:Dictionary)->bool:
+	var s:Dictionary=data.production;var c:Dictionary=data.construction;var e:Dictionary=data.ecology;var l:Dictionary=data.loose
+	var day:int=int(e.tick)/Ecology.DAY_TICKS
+	var construction_day:int=int(c.day)
+	# The game gate may leave one day awaiting workshop/loose-source work.
+	# A workshop cannot run ahead of ecology and has no arbitrary clock offset.
+	if construction_day>day or day-construction_day>1 or c.calendar_offset!=0 or c.crew_capacity!=2:return false
+	if not c.calendar_enabled and (construction_day!=0 or s.clock!=0 or s.pending or not c.pending.is_empty()):return false
+	if int(s.clock)>day*24 or (s.pending and int(s.clock)>=day*24):return false
+	if construction_day==day and (s.clock!=day*24 or s.pending or not c.pending.is_empty()):return false
+	if int(l.clock)>construction_day or construction_day-int(l.clock)>1 or day-int(l.clock)>1 or (l.pending and int(l.clock)>=construction_day):return false
+	if not _receipt_sequence(data.gathering.receipts,data.get("gather_serial")) or not _receipt_sequence(l.receipts,data.get("loose_serial")):return false
+	# Each actual accepted receipt was issued at a synchronized day boundary.
+	var credited:Dictionary={}
+	var last_tick:=-1;var last_generation:Dictionary={}
+	for n in range(1,int(data.gather_serial)+1):
+		var r:Dictionary=data.gathering.receipts["manual:"+str(n)]
+		if int(r.ecology_tick)<last_tick or int(r.generation)<int(last_generation.get(r.source_id,0)):return false
+		last_tick=int(r.ecology_tick);last_generation[r.source_id]=int(r.generation)
+		if int(r.production_hour)!=(int(r.ecology_tick)/Ecology.DAY_TICKS)*24 or credited.has(r.receipt_id):return false
+		credited[r.receipt_id]=true
+	var last_day:=-1
+	for n in range(1,int(data.loose_serial)+1):
+		var r:Dictionary=l.receipts["manual:"+str(n)]
+		if int(r.day)<last_day:return false
+		last_day=int(r.day)
+		if int(r.production_hour)!=int(r.day)*24 or credited.has(r.receipt_id):return false
+		credited[r.receipt_id]=true
+	for id in s.external:
+		if not credited.has(id) and not (_development_fixture and str(id).begins_with("fixture:")):return false
+	for id in s.jobs:
+		if not str(id).begins_with("BUILDJOB-"):return false
+	for id in s.reservations:
+		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-"):return false
+	return true
 
 func _restore_validated(data:Dictionary)->Dictionary:
 	# Validate all components in fresh owners before changing any live state.
@@ -123,6 +397,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		for key in ["lat","lon","zoom"]:
 			if not (view.get(key) is int or view.get(key) is float) or not is_finite(float(view[key])):return {}
 		if absf(float(view.lat))>PI/2 or absf(float(view.lon))>PI or float(view.zoom)<35 or float(view.zoom)>600:return {}
+	if not _ecology_shape_ok(data.ecology):return {}
 	var next_stock=Production.new(catalog)
 	if not next_stock.restore(data.production):return {}
 	var next_construction=Construction.new()
@@ -144,19 +419,40 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if not (lserial is int or lserial is float) or not is_finite(float(lserial)) or int(lserial)!=float(lserial) or lserial<0 or lserial>1000000000:return {}
 	for id in next_loose.receipts:
 		if str(id).begins_with("manual:") and (not str(id).get_slice(":",1).is_valid_int() or int(str(id).get_slice(":",1))>int(lserial)):return {}
+	if not _cross_owner_valid(data):return {}
 	return {"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
 	if validated.is_empty():return {}
+	_clear_recovery()
+	return _apply_restored(validated,"snapshot")
+
+func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial
+	validated["restore_generation"]=generation
 	return validated
 
 func restore_file(path:String)->Dictionary:
-	var f:=FileAccess.open(path,FileAccess.READ)
-	if f==null or f.get_length()>MAX_PAYLOAD*2:return {}
-	var envelope=JSON.parse_string(f.get_as_text());f.close()
-	if not envelope is Dictionary or not envelope.get("payload") is String:return {}
-	if str(envelope.payload).to_utf8_buffer().size()>MAX_PAYLOAD or envelope.payload.sha256_text()!=envelope.get("sha256",""):return {}
-	var data=JSON.parse_string(envelope.payload)
-	return load_snapshot(data) if data is Dictionary else {}
+	if not ready:_status("not_ready","World is not ready");return {}
+	var current:=_disk(path)
+	if current.code=="valid":
+		_record_verified(path,current.token)
+		_clear_recovery();_status("loaded_current","Current world restored",{"restore_generation":"current"})
+		return _apply_restored(current.validated,"current")
+	var previous:=_disk(path+".prev")
+	_status("current_unavailable","Current world could not be restored",{"current":current.code,"previous":previous.code,"previous_available":previous.code=="valid"})
+	return {}
+
+func restore_previous(path:String)->Dictionary:
+	# Caller explicitly selected fallback, no automatic rollback.
+	if not ready:_status("not_ready","World is not ready");return {}
+	var current:=_disk(path)
+	if current.code=="valid":
+		_status("current_valid","Current generation is valid; recovery was not performed");return {}
+	var previous:=_disk(path+".prev")
+	if previous.code!="valid":
+		_status("previous_unavailable","Previous generation is unavailable or invalid",{"current":current.code,"previous":previous.code});return {}
+	_recovery_path=path;_recovery_previous_hash=previous.token;_recovery_current_token=current.token
+	_status("loaded_previous","Previous known-good generation restored; normal save will not overwrite damaged current",{"restore_generation":"previous","previous_available":true,"current":current.code,"can_save_recovered":current.token!="" and current.code not in ["world_mismatch","unsupported_schema"]})
+	return _apply_restored(previous.validated,"previous")

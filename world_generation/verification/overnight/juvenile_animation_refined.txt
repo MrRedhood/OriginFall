@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+JUVENILE_INTEGRATION_RESULT {"actions":160,"failures":0,"fallbacks":60,"variants":20}

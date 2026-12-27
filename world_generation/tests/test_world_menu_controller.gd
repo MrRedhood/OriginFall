@@ -11,6 +11,7 @@ func _run() -> void:
 	var base := "user://bridge_test_" + str(Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(base))
 	var s := Storage.new(base)
+	check(s.write_settings({"schema":2,"master_volume":0.4,"menu_scale":1.25,"graphics":{"schema":1,"profile":"high","fps_cap":90}}),"write committed graphics")
 	var c := Controller.instantiate()
 	c.world_scene = Stub
 	c.storage = s
@@ -19,6 +20,8 @@ func _run() -> void:
 	check(c.world == null and c.menu.visible, "menu first, not world")
 	c.menu.start_requested.emit(-55, false)
 	check(c.world != null and not c.menu.visible and c.world.requested_seed == -55 and not c.world.restore_requested and c.world.entered_configured, "configure new world before _ready")
+	check(c.world.entered_graphics_configured and c.world.graphics_preferences=={"schema":1,"profile":"high","fps_cap":90},"launch forwards exact committed graphics before world ready")
+	check(Engine.max_fps==90 and is_equal_approx(root.scaling_3d_scale,1.0),"launch applies actual engine/viewport graphics")
 	var first: Node = c.world
 	c.menu.start_requested.emit(112, false)
 	check(c.world == first, "duplicate launch rejected")
@@ -34,11 +37,12 @@ func _run() -> void:
 	check(c.world == null and c.menu.visible and not is_instance_valid(first), "safe return removes previous world")
 	c.menu.start_requested.emit(-55,true)
 	check(c.world.entered_configured and c.world.restore_requested and c.world.requested_seed == -55, "restore configure before _ready")
+	check(c.world.entered_graphics_configured and c.world.graphics_preferences.profile=="high" and c.world.graphics_preferences.fps_cap==90,"restore launch retains exact graphics")
 	c.world.world_return.emit()
 	await process_frame
 	c.queue_free()
 	if issues.is_empty():
-		print("PASS menu bridge: configured before ready, duplicate launch guarded, save metadata on actual save signal, exact restore seed, safe return")
+		print("PASS menu bridge: configured before ready, duplicate launch guarded, save metadata on actual save signal, exact restore seed, committed graphics before ready, actual cap/viewport, safe return")
 		quit(0)
 	else:
 		for issue in issues: push_error(issue)
