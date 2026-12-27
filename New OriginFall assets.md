@@ -1,4 +1,5 @@
 # New OriginFall assets
+| 12 | ⬜ Review/create | Embernickel welding clamp | Holds hot metal components | Embernickel | Industrial repair |
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -1291,7 +1292,14 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Structure | Purpose | Supports |
 |---:|---|---|---|---|
+| 1 | ⬜ Review/create | Aetherite impact quarry and assay outpost | Extracts and grades impactite | Aetherite |
 | 2 | ⬜ Review/create | Ferracite magnetic mountain mine | Mines magnetic seam deposits | Ferracite |
+| 3 | ⬜ Review/create | Lumicopper cave mining camp | Extracts conductive cave ore | Lumicopper |
+| 4 | ⬜ Review/create | Cryosteel polar mine and shelter | Supports safe cold-region mining | Cryosteel ore |
+| 5 | ⬜ Review/create | Verdantite forest mineral nursery | Recovers soil mineral without forest destruction | Verdantite |
+| 6 | ⬜ Review/create | Stormsilver stormplain mining station | Mines safely under storm conditions | Stormsilver |
+| 7 | ⬜ Review/create | Duskium volcanic mining platform | Mines hot ash ore with safety controls | Duskium |
+| 8 | ⬜ Review/create | Tidelith coastal nodule dock | Collects nodules under marine limits | Tidelith |
 | 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
 | 10 | ⬜ Review/create | Solarium salt-flat crystal farm | Grows/collects solar optical crystals | Solarium crystal |
 | 11 | ⬜ Review/create | Fictional draft-animal care and breeding barn | Supports fictional draft species with welfare and food | Aetherhorn / Stonehoof / Dunewalker |
@@ -2193,3 +2201,7 @@ Latest checked primary count: **2959**. These checked rows are no longer in the 
 | ✅ Reuse | Domestic bantam chicken — adult | PAN-000001 | Existing hen as species representative variant; bantam smaller breed not new primary; breeding/scale profile remains pending. |
 
 Latest checked primary count: **2981**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+### Queue reconciliation safety audit — 27 December 2026
+Restored eight unfinished dependency/facility entries that shared a completed material name in a *different* table column. Only match an asset's actual candidate/name column, not inputs/supporting materials; a completed mineral is not itself a completed mine or tool. No checked primary was removed or recounted.
