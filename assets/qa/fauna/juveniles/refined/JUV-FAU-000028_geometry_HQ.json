@@ -1,0 +1,121 @@
+{
+  "id": "JUV-FAU-000028",
+  "path": "Reindeer_juvenile_HQ.glb",
+  "sha256": "1f1a8a9fd6b4ec0ae0270c921d93f93355c24f52155e0350401082ae0bde5bc9",
+  "bytes": 1845904,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000028_HQ",
+      "triangles": 4174,
+      "vertices": 3629,
+      "degenerate": 0,
+      "mesh_sha256": "a3b6aacfbe1c57f5e15aeef18c0bbb8e89f811d0b467e5625f987f454833d2e2",
+      "bounds": [
+        [
+          -0.12308159470558167,
+          0.12322930246591568
+        ],
+        [
+          0.0,
+          0.71323561668396
+        ],
+        [
+          -0.32445472478866577,
+          0.44808945059776306
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "migration_trot": {
+      "duration": 1.7083333730697632,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "lichen_browse": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "reindeer_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 613008,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "reindeer_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 656890,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "JUV-FAU-000001",
+    "variant_id": "JUV-FAU-000001",
+    "adult_id": "FAU-000001",
+    "species_id": "FAU-000001",
+    "name": "African elephant calf",
+    "repository_path": "assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb",
+    "path": "res://assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb",
+    "mesh": "JUV-FAU-000001_R0",
+    "lods": [
+      "JUV-FAU-000001_R0",
+      "JUV-FAU-000001_R1"
+    ],
+    "rig": "JUV-FAU-000001_RIG",
+    "native_clips": [
+      "alert",
+      "drink",
+      "fast_walk",
+      "feed",
+      "flee",
+      "idle",
+      "social_touch",
+      "standing_rest",
+      "walk"
+    ],
+    "clip_mapping": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": "fast_walk",
+      "flee": "flee",
+      "eat": "feed",
+      "drink": "drink",
+      "rest": "standing_rest",
+      "alert": "alert",
+      "social": "social_touch"
+    },
+    "bone_count": 21,
+    "bones": [
+      "root",
+      "pelvis",
+      "spine",
+      "head",
+      "trunk0",
+      "trunk1",
+      "trunk2",
+      "trunk3",
+      "trunk4",
+      "earL",
+      "earR",
+      "frontLUpper",
+      "frontLLower",
+      "frontRUpper",
+      "frontRLower",
+      "hindLUpper",
+      "hindLLower",
+      "hindRUpper",
+      "hindRLower",
+      "tail0",
+      "tail1"
+    ],
+    "sha256": "5aa8cc11e93c67475bca1f10f7a94ddb81f43bd2bf5fe41edc978c873058f4d9",
+    "blend_path": "assets/blender/fauna/juveniles/refined/African_Elephant_juvenile_REFINED.blend",
+    "blend_sha256": "b5c4a23da81e276c948903471da809bca23b5beef0b8f814728728b2af3b5ba2",
+    "adult_sha256": "df828173f1291909cd6f7a11ba48d9ab83fc65ca00a32574bab1755765d5616f",
+    "triangle_counts": {
+      "R0": 3000,
+      "R1": 382,
+      "HQ": 7238
+    },
+    "juvenile_height": 1.3129837699234486,
+    "age_scale_baked": true,
+    "qa_status": "verified",
+    "godot_motion": {
+      "alert": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "drink": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "fast_walk": {
+        "moved_bones": 18,
+        "duration": 1.375
+      },
+      "feed": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "flee": {
+        "moved_bones": 18,
+        "duration": 1.375
+      },
+      "idle": {
+        "moved_bones": 9,
+        "duration": 3.04166674613953
+      },
+      "social_touch": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "standing_rest": {
+        "moved_bones": 10,
+        "duration": 3.04166674613953
+      },
+      "walk": {
+        "moved_bones": 18,
+        "duration": 2.04166674613953
+      }
+    },
+    "pose_checks": {
+      "variant_id": "JUV-FAU-000001",
+      "edge_threshold_m": 0.006564918849617243,
+      "clips": {
+        "alert": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.1394,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0047
+        },
+        "drink": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.245,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0047
+        },
+        "fast_walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.7619,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.005
+        },
+        "feed": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.4077,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0047
+        },
+        "flee": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.9609,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0092
+        },
+        "idle": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.1152,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0047
+        },
+        "social_touch": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.2135,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0047
+        },
+        "standing_rest": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.3615,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0047
+        },
+        "walk": {
+          "sample_frames": 4,
+          "max_edge_stretch": 1.4479,
+          "edge_observations_gt2": 0,
+          "max_abs_floor_m": 0.0048
+        }
+      }
+    },
+    "hq_mesh": "JUV-FAU-000001_HQ",
+    "hq_repository_path": "assets/runtime/fauna/juveniles/African_Elephant_juvenile_HQ.glb",
+    "hq_path": "res://assets/runtime/fauna/juveniles/African_Elephant_juvenile_HQ.glb",
+    "hq_sha256": "37b0ecff40bac490fc9006d010c66f69096df4e57f36c2329002e28d491de170",
+    "resident_rgba8_mobile_bytes": 5242880,
+    "resident_rgba8_hq_bytes": 8388608,
+    "rest_shape_repair": {},
+    "skin_repair": {
+      "before_count": 45,
+      "after_count": 8,
+      "max_before": 2.6076,
+      "max_after": 2.3866
+    },
+    "physical_android": "unverified"
+  }
+]

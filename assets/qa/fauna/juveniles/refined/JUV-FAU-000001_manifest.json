@@ -1,0 +1,832 @@
+{
+  "id": "JUV-FAU-000001",
+  "adult_id": "FAU-000001",
+  "name": "African elephant calf",
+  "mode": "Wild detailed adult source warped to original juvenile rest rig, age-specific maturity removal",
+  "original_juvenile_source_sha256": "2f779f62ea0f024e9c7a814156cf188f23b91c711569411ed4d1fdaa11662292",
+  "adult_hq_source_sha256": "6bd68ba740095824ef6a0e983ae68d2af05f3f20cd0a34c1c64a0607975ac94d",
+  "source_blend": "African_Elephant_juvenile_REFINED.blend",
+  "runtime_glb": "African_Elephant_juvenile.glb",
+  "hq_glb": "African_Elephant_juvenile_HQ.glb",
+  "bones": 21,
+  "clips": [
+    "alert",
+    "drink",
+    "fast_walk",
+    "feed",
+    "flee",
+    "idle",
+    "social_touch",
+    "standing_rest",
+    "walk"
+  ],
+  "triangle_counts": {
+    "R0": 3000,
+    "R1": 382,
+    "HQ": 7238
+  },
+  "adult_mapped_juvenile_height": 1.3147149085998535,
+  "before_bounds": [
+    [
+      -0.9462500214576721,
+      0.946606457233429
+    ],
+    [
+      -1.2254961729049683,
+      0.9602249264717102
+    ],
+    [
+      0.0027810148894786835,
+      1.3157647848129272
+    ]
+  ],
+  "after_bounds": [
+    [
+      -0.9479811191558838,
+      0.9450954794883728
+    ],
+    [
+      -1.2231590747833252,
+      0.9616149067878723
+    ],
+    [
+      0.004467805847525597,
+      1.3147149085998535
+    ]
+  ],
+  "mature_features_removed": [
+    {
+      "vertices": 149,
+      "min": [
+        -0.5504369735717773,
+        -4.005283355712891,
+        1.9903664588928223
+      ],
+      "max": [
+        -0.23650215566158295,
+        -2.3348143100738525,
+        2.4639065265655518
+      ]
+    },
+    {
+      "vertices": 148,
+      "min": [
+        0.23636376857757568,
+        -4.004171848297119,
+        1.9910178184509277
+      ],
+      "max": [
+        0.5504170060157776,
+        -2.3348476886749268,
+        2.4656436443328857
+      ]
+    }
+  ],
+  "limitations": "Original authored HQ texture/normal with improved age anatomy and actual shape. Representative natural mobile game art, not photographic; optional HQ separately streamed; no physical Android validation.",
+  "elephant_flank_repair": {
+    "JUV-FAU-000001_HQ": {
+      "local_flank_vertices": 148,
+      "seed": 43
+    },
+    "JUV-FAU-000001_R0": {
+      "local_flank_vertices": 74,
+      "seed": 22
+    },
+    "JUV-FAU-000001_R1": {
+      "local_flank_vertices": 42,
+      "seed": 6
+    }
+  },
+  "prior_skin_repair": {
+    "initial": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.32,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.7427,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 5.7401,
+          "edge_observations_gt2": 72
+        },
+        "feed": {
+          "max_edge_stretch": 1.5491,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 6.8419,
+          "edge_observations_gt2": 93
+        },
+        "idle": {
+          "max_edge_stretch": 1.1315,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.4525,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.4108,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 3.8042,
+          "edge_observations_gt2": 27
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.32,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.8286,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 3.6947,
+          "edge_observations_gt2": 26
+        },
+        "feed": {
+          "max_edge_stretch": 1.4006,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 4.2662,
+          "edge_observations_gt2": 35
+        },
+        "idle": {
+          "max_edge_stretch": 1.1157,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.3938,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.3027,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 2.6845,
+          "edge_observations_gt2": 4
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.1872,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 1.9247,
+          "edge_observations_gt2": 0
+        },
+        "feed": {
+          "max_edge_stretch": 1.0931,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.1624,
+          "edge_observations_gt2": 2
+        },
+        "idle": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.1959,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.2102,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.5464,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "after_weight_smoothing": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.32,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.3801,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 3.1372,
+          "edge_observations_gt2": 14
+        },
+        "feed": {
+          "max_edge_stretch": 1.5491,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 3.6572,
+          "edge_observations_gt2": 22
+        },
+        "idle": {
+          "max_edge_stretch": 1.2055,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.4525,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.4108,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 2.3195,
+          "edge_observations_gt2": 1
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.32,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.3952,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.5026,
+          "edge_observations_gt2": 3
+        },
+        "feed": {
+          "max_edge_stretch": 1.4006,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.878,
+          "edge_observations_gt2": 4
+        },
+        "idle": {
+          "max_edge_stretch": 1.1618,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.3938,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.3027,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.9108,
+          "edge_observations_gt2": 0
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.1693,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 1.6447,
+          "edge_observations_gt2": 0
+        },
+        "feed": {
+          "max_edge_stretch": 1.0931,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 1.8058,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.1959,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.2102,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.3828,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "final": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.32,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.3801,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.5904,
+          "edge_observations_gt2": 3
+        },
+        "feed": {
+          "max_edge_stretch": 1.5491,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.5398,
+          "edge_observations_gt2": 3
+        },
+        "idle": {
+          "max_edge_stretch": 1.2055,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.4525,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.4108,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 2.3195,
+          "edge_observations_gt2": 1
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.32,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.3952,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.108,
+          "edge_observations_gt2": 1
+        },
+        "feed": {
+          "max_edge_stretch": 1.4006,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.0719,
+          "edge_observations_gt2": 1
+        },
+        "idle": {
+          "max_edge_stretch": 1.1618,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.3938,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.3027,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.9108,
+          "edge_observations_gt2": 0
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.1693,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 1.4722,
+          "edge_observations_gt2": 0
+        },
+        "feed": {
+          "max_edge_stretch": 1.0931,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 1.4576,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.1959,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.2102,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.3828,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "vertices_relaxed": {
+      "HQ": 327,
+      "R0": 152,
+      "R1": 50
+    },
+    "amplitude_changes": {
+      "fast_walk": 0.7720381807973048,
+      "flee": 0.6209543880776757
+    },
+    "observations_before": 259,
+    "observations_after": 9,
+    "maximum_before": 6.8419,
+    "maximum_after": 2.5904
+  },
+  "shading_seam_repair": true,
+  "flank_topology_repair": {
+    "boundary_vertices": 39,
+    "boundary_edges": 40,
+    "filled_polygons": 1,
+    "original_vertices": 5687,
+    "welded_vertices": 3682,
+    "after_polygons": 7238
+  },
+  "skin_repair": {
+    "initial": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.32,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.3801,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.5904,
+          "edge_observations_gt2": 15
+        },
+        "feed": {
+          "max_edge_stretch": 1.5491,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.5398,
+          "edge_observations_gt2": 14
+        },
+        "idle": {
+          "max_edge_stretch": 1.3052,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.4525,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.4108,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 2.3195,
+          "edge_observations_gt2": 9
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.3052,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.4592,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.6076,
+          "edge_observations_gt2": 3
+        },
+        "feed": {
+          "max_edge_stretch": 1.6735,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.5547,
+          "edge_observations_gt2": 2
+        },
+        "idle": {
+          "max_edge_stretch": 1.3052,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.3743,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.3614,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 2.3149,
+          "edge_observations_gt2": 2
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1346,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.1693,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 1.6679,
+          "edge_observations_gt2": 0
+        },
+        "feed": {
+          "max_edge_stretch": 1.0931,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 1.6489,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.1959,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.2102,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.5501,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "after_weight_smoothing": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.3245,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.3801,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.3866,
+          "edge_observations_gt2": 2
+        },
+        "feed": {
+          "max_edge_stretch": 1.5491,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.3429,
+          "edge_observations_gt2": 1
+        },
+        "idle": {
+          "max_edge_stretch": 1.3245,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.4525,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.4108,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 2.1528,
+          "edge_observations_gt2": 1
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.3052,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.4592,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.1845,
+          "edge_observations_gt2": 2
+        },
+        "feed": {
+          "max_edge_stretch": 1.6735,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.1471,
+          "edge_observations_gt2": 2
+        },
+        "idle": {
+          "max_edge_stretch": 1.3052,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.3743,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.3614,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.9991,
+          "edge_observations_gt2": 0
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1346,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.1693,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 1.6679,
+          "edge_observations_gt2": 0
+        },
+        "feed": {
+          "max_edge_stretch": 1.0931,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 1.6489,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.1959,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.2102,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.5501,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "final": {
+      "HQ": {
+        "alert": {
+          "max_edge_stretch": 1.3245,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.3801,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.3866,
+          "edge_observations_gt2": 2
+        },
+        "feed": {
+          "max_edge_stretch": 1.5491,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.3429,
+          "edge_observations_gt2": 1
+        },
+        "idle": {
+          "max_edge_stretch": 1.3245,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.4525,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.4108,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 2.1528,
+          "edge_observations_gt2": 1
+        }
+      },
+      "R0": {
+        "alert": {
+          "max_edge_stretch": 1.3052,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.4592,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 2.1845,
+          "edge_observations_gt2": 2
+        },
+        "feed": {
+          "max_edge_stretch": 1.6735,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 2.1471,
+          "edge_observations_gt2": 2
+        },
+        "idle": {
+          "max_edge_stretch": 1.3052,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.3743,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.3614,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.9991,
+          "edge_observations_gt2": 0
+        }
+      },
+      "R1": {
+        "alert": {
+          "max_edge_stretch": 1.1346,
+          "edge_observations_gt2": 0
+        },
+        "drink": {
+          "max_edge_stretch": 1.1693,
+          "edge_observations_gt2": 0
+        },
+        "fast_walk": {
+          "max_edge_stretch": 1.6679,
+          "edge_observations_gt2": 0
+        },
+        "feed": {
+          "max_edge_stretch": 1.0931,
+          "edge_observations_gt2": 0
+        },
+        "flee": {
+          "max_edge_stretch": 1.6489,
+          "edge_observations_gt2": 0
+        },
+        "idle": {
+          "max_edge_stretch": 1.0864,
+          "edge_observations_gt2": 0
+        },
+        "social_touch": {
+          "max_edge_stretch": 1.1959,
+          "edge_observations_gt2": 0
+        },
+        "standing_rest": {
+          "max_edge_stretch": 1.2102,
+          "edge_observations_gt2": 0
+        },
+        "walk": {
+          "max_edge_stretch": 1.5501,
+          "edge_observations_gt2": 0
+        }
+      }
+    },
+    "vertices_relaxed": {
+      "HQ": 118,
+      "R0": 56,
+      "R1": 0
+    },
+    "amplitude_changes": {},
+    "observations_before": 45,
+    "observations_after": 8,
+    "maximum_before": 2.6076,
+    "maximum_after": 2.3866
+  }
+}

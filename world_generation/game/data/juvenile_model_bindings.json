@@ -47,7 +47,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "ccb3cb5871f0eef511e907181bf61a3936bbc047b4faf8db61be956e348862ef",
+      "sha256": "5aa8cc11e93c67475bca1f10f7a94ddb81f43bd2bf5fe41edc978c873058f4d9",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -844,7 +844,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "4eb7fc401028cc1986771b25a6e42cbedf6c0d3c8e6f7d8847d706c02b271f32",
+      "sha256": "d0a3aa3d6567e18ab9fe5855562687215ce9b9fa5e8938824335e601c5f92630",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -960,7 +960,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "5a9a2659c3127b8472c4a39166fc655c912314d4da185030fab4bf12b5a08134",
+      "sha256": "eb70826853af64318e16680fe58bdf17d176fb4d4e935b7432e2ec61ef186092",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -1076,7 +1076,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "7dd8a28869a31a7d6170285973d84dcff5b46d04ddeea07d03797aaf3ca80abd",
+      "sha256": "e4930444c9399e35550b7f417f2a0179736671bff9f3a8b94cbd021494c5d330",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -1192,7 +1192,7 @@
         "idle"
       ],
       "profile": "large",
-      "sha256": "376793e89ed1c59f57c08e2f7f9101391a9269ee9d81ca5e76b6d0e3a4d1c23e",
+      "sha256": "659f785d34be6f99dcdda46aca251a7d2ba211614f100de7850447681ea3a796",
       "yaw_offset_radians": 0,
       "clip_mapping": {
         "idle": "idle",
@@ -1754,7 +1754,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "655b5d8f6f56b132d7583b496ce342d4b13a80872726f4709a1248785b6015c4",
+      "sha256": "c6fe2122363fc8d2e736034e2403ef3d871a3b45d996e0262f9573c05485f73d",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",
@@ -2196,7 +2196,7 @@
         "walk"
       ],
       "profile": "large",
-      "sha256": "11164b99913ec8bbb0ea6f0c135e24f0d7242000372b92c5907a021dbbdaeb6c",
+      "sha256": "1c02bc74058354b5db0313fc3fb5783761309209e290843172049a1b45aab1e4",
       "yaw_offset_radians": 0,
       "clip_mapping": {},
       "source_source": "actual verified juvenile GLB and juvenile worker mapping; no adult mesh scaling",

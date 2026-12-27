@@ -1,0 +1,125 @@
+{
+  "id": "JUV-FAU-000030",
+  "path": "Deer_juvenile_HQ.glb",
+  "sha256": "a7a4a7967189a2accbfa688cc104fb4bdec0443e6f4b3c2de58ac3a73d5bdedb",
+  "bytes": 1802148,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000030_HQ",
+      "triangles": 4376,
+      "vertices": 3912,
+      "degenerate": 0,
+      "mesh_sha256": "c0b98d1537a3cb6cc0d6d3c3db84208ef1dd4d1c161e6a8ad344dd9de81b345c",
+      "bounds": [
+        [
+          -0.10886365175247192,
+          0.10950488597154617
+        ],
+        [
+          0.0035224929451942444,
+          0.7330423593521118
+        ],
+        [
+          -0.2965874969959259,
+          0.3871656060218811
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "bolt": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "freeze": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "graze_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "deer_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 567953,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "deer_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 619995,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

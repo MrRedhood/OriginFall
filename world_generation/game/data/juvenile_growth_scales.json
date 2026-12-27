@@ -4,8 +4,8 @@
     "JUV-FAU-000001": {
       "adult_id": "FAU-000001",
       "adult_height_m": 3.556496715755202,
-      "juvenile_height_m": 1.3129837699234486,
-      "scale_to_adult_height": 2.7087133879519
+      "juvenile_height_m": 1.308863129466772,
+      "scale_to_adult_height": 2.717241119935979
     },
     "JUV-FAU-000002": {
       "adult_id": "FAU-000002",
@@ -46,26 +46,26 @@
     "JUV-FAU-000014": {
       "adult_id": "FAU-000014",
       "adult_height_m": 5.094753288431093,
-      "juvenile_height_m": 2.2049405574798584,
-      "scale_to_adult_height": 2.310607998545844
+      "juvenile_height_m": 2.206664165831171,
+      "scale_to_adult_height": 2.3088032004689225
     },
     "JUV-FAU-000015": {
       "adult_id": "FAU-000015",
       "adult_height_m": 2.2660881523042917,
-      "juvenile_height_m": 1.183774709701538,
-      "scale_to_adult_height": 1.9142900534474456
+      "juvenile_height_m": 1.1920155405532569,
+      "scale_to_adult_height": 1.9010558799028068
     },
     "JUV-FAU-000028": {
       "adult_id": "FAU-000028",
       "adult_height_m": 2.244262379594147,
-      "juvenile_height_m": 0.7332562804222107,
-      "scale_to_adult_height": 3.060679382523523
+      "juvenile_height_m": 0.7140533673518803,
+      "scale_to_adult_height": 3.1429897010599643
     },
     "JUV-FAU-000030": {
       "adult_id": "FAU-000030",
       "adult_height_m": 2.3303406219929457,
-      "juvenile_height_m": 0.750684104859829,
-      "scale_to_adult_height": 3.104289283477072
+      "juvenile_height_m": 0.7289970319252461,
+      "scale_to_adult_height": 3.196639382520705
     },
     "JUV-PAN-000023": {
       "adult_id": "PAN-000023",
@@ -94,8 +94,8 @@
     "JUV-PAN-000049": {
       "adult_id": "PAN-000049",
       "adult_height_m": 0.7815250623971224,
-      "juvenile_height_m": 0.38203031616285443,
-      "scale_to_adult_height": 2.045714775326806
+      "juvenile_height_m": 0.387925632763654,
+      "scale_to_adult_height": 2.014625991145244
     },
     "JUV-PAN-000050": {
       "adult_id": "PAN-000050",
@@ -118,8 +118,8 @@
     "JUV-PAN-000053": {
       "adult_id": "PAN-000053",
       "adult_height_m": 0.9266618741676211,
-      "juvenile_height_m": 0.44479767279699445,
-      "scale_to_adult_height": 2.083333458874794
+      "juvenile_height_m": 0.43139077024534345,
+      "scale_to_adult_height": 2.148079973154279
     },
     "PAN-000003": {
       "adult_id": "PAN-000001",

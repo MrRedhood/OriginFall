@@ -1,0 +1,121 @@
+{
+  "id": "JUV-FAU-000015",
+  "path": "Zebra_juvenile_HQ.glb",
+  "sha256": "bba0af5ed31241c8afafa5343d10ca0cba0cac8547c67286282f34e394ada777",
+  "bytes": 1986080,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000015_HQ",
+      "triangles": 7912,
+      "vertices": 6142,
+      "degenerate": 0,
+      "mesh_sha256": "d335802bb6b23dc70e93653c3bc4a9332cffedc25441c2da8d9dbee5d6b94a0d",
+      "bounds": [
+        [
+          -0.19459374248981476,
+          0.19522865116596222
+        ],
+        [
+          0.0,
+          1.1881190538406372
+        ],
+        [
+          -0.5190340280532837,
+          0.652861475944519
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "graze_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "zebra_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 547650,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "zebra_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 713488,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

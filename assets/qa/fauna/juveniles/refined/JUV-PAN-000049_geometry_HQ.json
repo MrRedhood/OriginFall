@@ -1,0 +1,139 @@
+{
+  "id": "JUV-PAN-000049",
+  "path": "Puppy_HQ.glb",
+  "sha256": "d76d9fe067f80088d1c646432ce2caa6c3743c437b4a367e0d4ad49fbaf2d140",
+  "bytes": 2174356,
+  "meshes": [
+    {
+      "name": "JUV-PAN-000049_HQ",
+      "triangles": 6444,
+      "vertices": 5364,
+      "degenerate": 0,
+      "mesh_sha256": "783761cc991383fc5c1a36a77017f884773dac19ce1a8480d057f33d4cca87b9",
+      "bounds": [
+        [
+          -0.12895816564559937,
+          0.1281382441520691
+        ],
+        [
+          0.0040605380199849606,
+          0.3914756774902344
+        ],
+        [
+          -0.2822483479976654,
+          0.3922867178916931
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw",
+    "tail0",
+    "tail1",
+    "tail2"
+  ],
+  "clips": {
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "death": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 16
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 21
+    },
+    "howl_pose": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "hurt": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 7
+    },
+    "leap": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 20
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 21
+    },
+    "sniff_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 21
+    },
+    "social_rub": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 21
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 21
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "dog_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 576992,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "dog_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 767778,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

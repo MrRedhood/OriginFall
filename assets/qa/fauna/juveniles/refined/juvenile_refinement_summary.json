@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "scope": "20 existing age variants; not 20 new species or primary assets. Editable source and actual GLB/Godot/motion tests per existing stable ID.",
+  "models": {
+    "JUV-PAN-000026": {
+      "name": "Domestic cattle calf",
+      "clips": 15,
+      "bones": 25,
+      "triangles": {
+        "R0": 2798,
+        "R1": 276,
+        "HQ": 6790
+      },
+      "deformation_sample_max_before": 9.1204,
+      "deformation_sample_max_after": 2.6102,
+      "gt2_before": 366,
+      "gt2_after": 36,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "aeec427b8a42afe1f0cd37de7c0d3687729455c5d3b79d00b210dfdea7d7c97a",
+      "hq_sha256": "4a844e08befa6efd1da8686f09f703388d78382b39eac1f977d1b61db0d794a8",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000051": {
+      "name": "Domestic sheep lamb",
+      "clips": 15,
+      "bones": 25,
+      "triangles": {
+        "R0": 2794,
+        "R1": 416,
+        "HQ": 7860
+      },
+      "deformation_sample_max_before": 4.9066,
+      "deformation_sample_max_after": 2.4223,
+      "gt2_before": 65,
+      "gt2_after": 19,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7",
+      "hq_sha256": "229093f948a29cdda1b1332ef8148fb444ff8f9fb32f486c684e71f3affc144b",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000002": {
+      "name": "Asian elephant calf",
+      "clips": 9,
+      "bones": 21,
+      "triangles": {
+        "R0": 3000,
+        "R1": 386,
+        "HQ": 7274
+      },
+      "deformation_sample_max_before": 3.4702,
+      "deformation_sample_max_after": 1.9811,
+      "gt2_before": 215,
+      "gt2_after": 0,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "a109bc88b9e2ac0e1fa5aad959cd9d561f28f96dca77ba0c2b02dae46044cb81",
+      "hq_sha256": "36a986db0229df19019487171fb99bf1399ec43b5044fadccdc0107cebc22dcd",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000003": {
+      "name": "African lion cub",
+      "clips": 10,
+      "bones": 23,
+      "triangles": {
+        "R0": 2850,
+        "R1": 326,
+        "HQ": 5772
+      },
+      "deformation_sample_max_before": 3.2764,
+      "deformation_sample_max_after": 2.5969,
+      "gt2_before": 400,
+      "gt2_after": 28,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "76616b277de61509c89cf4c2682807923c0f3315e50fef576ca3baa295416966",
+      "hq_sha256": "32e7a92c9c6e380be17ac88bf2fad3b30980694a784c225a9f65450e24f49bad",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000004": {
+      "name": "Bengal tiger cub",
+      "clips": 10,
+      "bones": 23,
+      "triangles": {
+        "R0": 2850,
+        "R1": 353,
+        "HQ": 7231
+      },
+      "deformation_sample_max_before": 8.0277,
+      "deformation_sample_max_after": 2.6081,
+      "gt2_before": 559,
+      "gt2_after": 10,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "c70921437f739a8acb6afd1ecce24adadb9f4c3b5e1889aa4c930a916a348ca2",
+      "hq_sha256": "0db641c7f08def8856f128b43f40e33dda608e0657716e62009dbe7e9dbacbc1",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000006": {
+      "name": "Grey wolf pup",
+      "clips": 11,
+      "bones": 23,
+      "triangles": {
+        "R0": 2850,
+        "R1": 322,
+        "HQ": 6744
+      },
+      "deformation_sample_max_before": 9.0315,
+      "deformation_sample_max_after": 2.6002,
+      "gt2_before": 1655,
+      "gt2_after": 82,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "a36745d93c507a86c7adcf799ea9e949e9247be630cbca18be5f0a71bac31ddc",
+      "hq_sha256": "8501aa8f3c8c85c0e9badc4db4c9f161f9922e313c9d0fabc57395fccad32e00",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000007": {
+      "name": "Red fox kit",
+      "clips": 10,
+      "bones": 23,
+      "triangles": {
+        "R0": 2850,
+        "R1": 306,
+        "HQ": 6346
+      },
+      "deformation_sample_max_before": 3.7408,
+      "deformation_sample_max_after": 2.8911,
+      "gt2_before": 922,
+      "gt2_after": 31,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "6414ff462c5cc1815cc8e0ae0383468d7e13455f17df643db20b0f77fdfa657e",
+      "hq_sha256": "8716b20c97686c2e13424ad3d3c75f3287e7203572901fa66cbd52c5d13fb86d",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000008": {
+      "name": "Brown bear cub",
+      "clips": 11,
+      "bones": 23,
+      "triangles": {
+        "R0": 2850,
+        "R1": 312,
+        "HQ": 6396
+      },
+      "deformation_sample_max_before": 4.3579,
+      "deformation_sample_max_after": 2.6421,
+      "gt2_before": 1175,
+      "gt2_after": 410,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "9b76dfeea6967e11c21ca2d4bfc3623be590120aba95775f2c7e61c97d73cb3b",
+      "hq_sha256": "d9a8edfdc745cc43d226f4701f5956dad6aaac9e2d499bebe96bc3a40dfc7cf7",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000023": {
+      "name": "Domestic horse foal",
+      "clips": 15,
+      "bones": 25,
+      "triangles": {
+        "R0": 2998,
+        "R1": 432,
+        "HQ": 7860
+      },
+      "deformation_sample_max_before": 3.671,
+      "deformation_sample_max_after": 2.699,
+      "gt2_before": 189,
+      "gt2_after": 42,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "c41b8297f5268a97ec9d5c8e31adb0b8a341f0f03a9d487b9b4d5c3317517188",
+      "hq_sha256": "61e71cbbc832f81c224f58fcbcbe3545716da270537095967d5b3050465be1dd",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000024": {
+      "name": "Domestic donkey foal",
+      "clips": 15,
+      "bones": 25,
+      "triangles": {
+        "R0": 2998,
+        "R1": 418,
+        "HQ": 7998
+      },
+      "deformation_sample_max_before": 4.551,
+      "deformation_sample_max_after": 2.6968,
+      "gt2_before": 83,
+      "gt2_after": 15,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "2e479e84dd871612048d10e772a067e909a5a6ecad1f195c369915eb2d36f3a4",
+      "hq_sha256": "28d439c0e91a05b2d7d8e8bb674f8fb92f7d45ed831fb26616fe2beafe350d11",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000027": {
+      "name": "Domestic water buffalo calf",
+      "clips": 15,
+      "bones": 25,
+      "triangles": {
+        "R0": 2798,
+        "R1": 296,
+        "HQ": 7140
+      },
+      "deformation_sample_max_before": 5.4506,
+      "deformation_sample_max_after": 2.6469,
+      "gt2_before": 350,
+      "gt2_after": 24,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "f443cb6ee85d4b9182f4880a454b6464bcaf9e26bbbc01541b9516e5686d72e1",
+      "hq_sha256": "5b52c91c89c19cce55ee59ab32358ebfd974cf8856277bcd396627eca804c91f",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000050": {
+      "name": "Domestic cat kitten",
+      "clips": 15,
+      "bones": 23,
+      "triangles": {
+        "R0": 2982,
+        "R1": 327,
+        "HQ": 6893
+      },
+      "deformation_sample_max_before": 2.1299,
+      "deformation_sample_max_after": 1.8621,
+      "gt2_before": 2,
+      "gt2_after": 0,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "659ba4c4b5baa4a6ea3a05d58e6079edec4c3f6f274ab2ed81aca0ac5fb357c8",
+      "hq_sha256": "916096d636f40d65ee918b95fa34bb5f0b8d1a2ff6f05f999dd521ad771aec1c",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000052": {
+      "name": "Domestic goat kid",
+      "clips": 15,
+      "bones": 25,
+      "triangles": {
+        "R0": 2800,
+        "R1": 371,
+        "HQ": 7860
+      },
+      "deformation_sample_max_before": 2.0963,
+      "deformation_sample_max_after": 1.6698,
+      "gt2_before": 1,
+      "gt2_after": 0,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "4e988597d62c2b393bdc661033e583b36c11c964fd0d2a354c0a802fc620841b",
+      "hq_sha256": "f3f52c4d3c534066dbd62d1ac0ac62353ea78f1a716e7bccbf2494e00f779739",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000049": {
+      "name": "Domestic dog puppy",
+      "clips": 15,
+      "bones": 23,
+      "triangles": {
+        "R0": 2990,
+        "R1": 301,
+        "HQ": 6444
+      },
+      "deformation_sample_max_before": 2.3868,
+      "deformation_sample_max_after": 2.3868,
+      "gt2_before": 12,
+      "gt2_after": 12,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "c6fe2122363fc8d2e736034e2403ef3d871a3b45d996e0262f9573c05485f73d",
+      "hq_sha256": "d76d9fe067f80088d1c646432ce2caa6c3743c437b4a367e0d4ad49fbaf2d140",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-PAN-000053": {
+      "name": "Domestic piglet",
+      "clips": 15,
+      "bones": 25,
+      "triangles": {
+        "R0": 2798,
+        "R1": 470,
+        "HQ": 7860
+      },
+      "deformation_sample_max_before": 4.8666,
+      "deformation_sample_max_after": 2.6263,
+      "gt2_before": 203,
+      "gt2_after": 15,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "1c02bc74058354b5db0313fc3fb5783761309209e290843172049a1b45aab1e4",
+      "hq_sha256": "43f24fa81824f8d6f9918452d762bba523899d6f023d36a0da6a622dbfb9be15",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000014": {
+      "name": "Giraffe calf",
+      "clips": 11,
+      "bones": 26,
+      "triangles": {
+        "R0": 2999,
+        "R1": 280,
+        "HQ": 5788
+      },
+      "deformation_sample_max_before": 5.2882,
+      "deformation_sample_max_after": 2.6507,
+      "gt2_before": 398,
+      "gt2_after": 20,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "d0a3aa3d6567e18ab9fe5855562687215ce9b9fa5e8938824335e601c5f92630",
+      "hq_sha256": "6b6095d8755b7a4dc45e083fc31e4f9dd88fb307664f2fdb5068546cf9f6ce79",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000015": {
+      "name": "Zebra foal",
+      "clips": 10,
+      "bones": 25,
+      "triangles": {
+        "R0": 2999,
+        "R1": 414,
+        "HQ": 7912
+      },
+      "deformation_sample_max_before": 6.5954,
+      "deformation_sample_max_after": 2.617,
+      "gt2_before": 632,
+      "gt2_after": 66,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "eb70826853af64318e16680fe58bdf17d176fb4d4e935b7432e2ec61ef186092",
+      "hq_sha256": "bba0af5ed31241c8afafa5343d10ca0cba0cac8547c67286282f34e394ada777",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000028": {
+      "name": "Reindeer calf",
+      "clips": 10,
+      "bones": 25,
+      "triangles": {
+        "R0": 3000,
+        "R1": 186,
+        "HQ": 4174
+      },
+      "deformation_sample_max_before": 2.5896,
+      "deformation_sample_max_after": 2.2543,
+      "gt2_before": 18,
+      "gt2_after": 10,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "e4930444c9399e35550b7f417f2a0179736671bff9f3a8b94cbd021494c5d330",
+      "hq_sha256": "1f1a8a9fd6b4ec0ae0270c921d93f93355c24f52155e0350401082ae0bde5bc9",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000030": {
+      "name": "Red deer fawn",
+      "clips": 11,
+      "bones": 25,
+      "triangles": {
+        "R0": 2999,
+        "R1": 198,
+        "HQ": 4376
+      },
+      "deformation_sample_max_before": 3.297,
+      "deformation_sample_max_after": 2.5668,
+      "gt2_before": 21,
+      "gt2_after": 10,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "659f785d34be6f99dcdda46aca251a7d2ba211614f100de7850447681ea3a796",
+      "hq_sha256": "a7a4a7967189a2accbfa688cc104fb4bdec0443e6f4b3c2de58ac3a73d5bdedb",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    },
+    "JUV-FAU-000001": {
+      "name": "African elephant calf",
+      "clips": 9,
+      "bones": 21,
+      "triangles": {
+        "R0": 3000,
+        "R1": 382,
+        "HQ": 7238
+      },
+      "deformation_sample_max_before": 2.6076,
+      "deformation_sample_max_after": 2.3866,
+      "gt2_before": 45,
+      "gt2_after": 8,
+      "mobile_texture_rgba8_bytes": 5242880,
+      "hq_texture_rgba8_bytes": 8388608,
+      "mobile_sha256": "5aa8cc11e93c67475bca1f10f7a94ddb81f43bd2bf5fe41edc978c873058f4d9",
+      "hq_sha256": "37b0ecff40bac490fc9006d010c66f69096df4e57f36c2329002e28d491de170",
+      "rest_joint_transform_delta": {
+        "translation": 0,
+        "rotation": 0,
+        "scale": 0,
+        "matrix": 0,
+        "inv": 0
+      }
+    }
+  },
+  "summary": {
+    "count": 20,
+    "glb_files_verified": 40,
+    "native_clip_count_per_quality": 247,
+    "actual_clip_motion_checks_both_qualities": 494,
+    "before_count_gt2": 7311,
+    "after_count_gt2": 838,
+    "worst_before": 9.1204,
+    "worst_after": 2.8911,
+    "r0_range": [
+      2794,
+      3000
+    ],
+    "r1_range": [
+      186,
+      470
+    ],
+    "hq_range": [
+      4174,
+      7998
+    ],
+    "total_raw_texture_mib_all_mobile": 100.0,
+    "source_reopens": 20,
+    "actual_pose_renders": 40,
+    "rest_binding_deltas_all_zero": true
+  },
+  "known_limitation": "Representative anatomically refined textured game art, not photographic high realism; no physical Android performance measurement. Sampled deformation metrics probe 4 frames per animation across 3 meshes and are not exhaustive full-motion skin quality guarantees."
+}

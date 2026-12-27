@@ -1,0 +1,180 @@
+{
+  "id": "JUV-PAN-000053",
+  "path": "Piglet_mobile.glb",
+  "sha256": "1c02bc74058354b5db0313fc3fb5783761309209e290843172049a1b45aab1e4",
+  "bytes": 1857228,
+  "meshes": [
+    {
+      "name": "JUV-PAN-000053_R0",
+      "triangles": 2798,
+      "vertices": 2628,
+      "degenerate": 0,
+      "mesh_sha256": "94a781566366f234d3d85bdea0d8c9f1b7097780625424f490aab9ba9e3f915f",
+      "bounds": [
+        [
+          -0.12071051448583603,
+          0.12117883563041687
+        ],
+        [
+          0.004000000189989805,
+          0.43539077043533325
+        ],
+        [
+          -0.26972368359565735,
+          0.4241134524345398
+        ]
+      ]
+    },
+    {
+      "name": "JUV-PAN-000053_R1",
+      "triangles": 470,
+      "vertices": 544,
+      "degenerate": 0,
+      "mesh_sha256": "6dbca7a0a18ddcf6a150153c13c8288412cc02003cc76ed821d4b83406755a36",
+      "bounds": [
+        [
+          -0.12090044468641281,
+          0.12173796445131302
+        ],
+        [
+          0.0006723730475641787,
+          0.43368080258369446
+        ],
+        [
+          -0.2690809965133667,
+          0.4186703562736511
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "alert_display": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "charge": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "death": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 19
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "forage_step": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "hurt": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "root_dig": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 22
+    },
+    "root_soil": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 22
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 22
+    },
+    "trot": {
+      "duration": 1.375,
+      "moving_tracks": 22
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 22
+    }
+  },
+  "materials": 2,
+  "images": [
+    {
+      "name": "pig_HQ_normal",
+      "size": [
+        768,
+        768
+      ],
+      "bytes": 429082,
+      "resident_rgba8_bytes": 2359296
+    },
+    {
+      "name": "pig_HQ_diffuse",
+      "size": [
+        768,
+        768
+      ],
+      "bytes": 516439,
+      "resident_rgba8_bytes": 2359296
+    },
+    {
+      "name": "pig_R1_normal",
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 97866,
+      "resident_rgba8_bytes": 262144
+    },
+    {
+      "name": "pig_R1_diffuse",
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 72987,
+      "resident_rgba8_bytes": 262144
+    }
+  ],
+  "resident_rgba8_bytes": 5242880,
+  "physical_android": "unverified"
+}

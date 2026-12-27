@@ -1,0 +1,126 @@
+{
+  "id": "JUV-FAU-000014",
+  "path": "Giraffe_juvenile_HQ.glb",
+  "sha256": "6b6095d8755b7a4dc45e083fc31e4f9dd88fb307664f2fdb5068546cf9f6ce79",
+  "bytes": 1962972,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000014_HQ",
+      "triangles": 5788,
+      "vertices": 4845,
+      "degenerate": 0,
+      "mesh_sha256": "c9f6a06aaa7c8c2f7fc4819ae205f9cbcf5774712cadf97c59167989e4714d9f",
+      "bounds": [
+        [
+          -0.2730552554130554,
+          0.27413344383239746
+        ],
+        [
+          0.0,
+          2.2049832344055176
+        ],
+        [
+          -0.6492027044296265,
+          0.7006743550300598
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neckA",
+    "neckB",
+    "neckC",
+    "neckD",
+    "head",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontLPaw",
+    "frontRUpper",
+    "frontRLower",
+    "frontRPaw",
+    "tailA",
+    "tailB",
+    "tailC",
+    "hindLUpper",
+    "hindLLower",
+    "hindLPaw",
+    "hindRUpper",
+    "hindRLower",
+    "hindRPaw"
+  ],
+  "clips": {
+    "browse_high": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "rise": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 23
+    },
+    "rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 23
+    },
+    "groom": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 23
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "sniff_walk": {
+      "duration": 2.7083332538604736,
+      "moving_tracks": 23
+    },
+    "run": {
+      "duration": 1.0416666269302368,
+      "moving_tracks": 23
+    },
+    "fast_walk": {
+      "duration": 1.375,
+      "moving_tracks": 23
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 23
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "giraffe_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 538626,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "giraffe_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 731984,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}

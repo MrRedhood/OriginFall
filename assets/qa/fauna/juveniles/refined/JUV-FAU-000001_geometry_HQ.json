@@ -1,0 +1,113 @@
+{
+  "id": "JUV-FAU-000001",
+  "path": "African_Elephant_juvenile_HQ.glb",
+  "sha256": "37b0ecff40bac490fc9006d010c66f69096df4e57f36c2329002e28d491de170",
+  "bytes": 2300168,
+  "meshes": [
+    {
+      "name": "JUV-FAU-000001_HQ",
+      "triangles": 7238,
+      "vertices": 5719,
+      "degenerate": 0,
+      "mesh_sha256": "3b919256a726b73e8612937d32acc62b324c52d6d1dab566b25d43a9895d2d20",
+      "bounds": [
+        [
+          -0.9462053179740906,
+          0.9462108016014099
+        ],
+        [
+          0.0027810148894786835,
+          1.3123717308044434
+        ],
+        [
+          -0.9604883790016174,
+          1.2231590747833252
+        ]
+      ]
+    }
+  ],
+  "bones": [
+    "root",
+    "pelvis",
+    "spine",
+    "head",
+    "trunk0",
+    "trunk1",
+    "trunk2",
+    "trunk3",
+    "trunk4",
+    "earL",
+    "earR",
+    "frontLUpper",
+    "frontLLower",
+    "frontRUpper",
+    "frontRLower",
+    "hindLUpper",
+    "hindLLower",
+    "hindRUpper",
+    "hindRLower",
+    "tail0",
+    "tail1"
+  ],
+  "clips": {
+    "social_touch": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "standing_rest": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "flee": {
+      "duration": 1.375,
+      "moving_tracks": 20
+    },
+    "alert": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "drink": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "feed": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 10
+    },
+    "fast_walk": {
+      "duration": 1.375,
+      "moving_tracks": 20
+    },
+    "walk": {
+      "duration": 2.0416667461395264,
+      "moving_tracks": 20
+    },
+    "idle": {
+      "duration": 3.0416667461395264,
+      "moving_tracks": 9
+    }
+  },
+  "materials": 1,
+  "images": [
+    {
+      "name": "elephant_HQ_normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 747038,
+      "resident_rgba8_bytes": 4194304
+    },
+    {
+      "name": "elephant_HQ_diffuse",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 961927,
+      "resident_rgba8_bytes": 4194304
+    }
+  ],
+  "resident_rgba8_bytes": 8388608,
+  "physical_android": "unverified"
+}
