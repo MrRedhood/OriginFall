@@ -2,6 +2,7 @@ extends Node3D
 ## Render-side presenter only. Authoritative ecology supplies positions, bearing and
 ## desired actions; this script never changes population, health or behavior.
 const WaterVisual=preload("res://game/scripts/animal_water_visual.gd")
+const RenderMotion=preload("res://game/scripts/animal_render_motion.gd")
 const BINDINGS_PATH = "res://game/data/animal_animation_bindings.json"
 const MOTION_PATH = "res://game/data/animal_motion_library.json"
 const JUVENILE_BINDINGS_PATH = "res://game/data/juvenile_model_bindings.json"
@@ -371,6 +372,20 @@ func _play(state: Dictionary, requested: String, entry: Dictionary, action_seque
     state["animation"] = player
     return true
 
+func _apply_visual_clock(state: Dictionary, snapshot: Dictionary) -> void:
+    # Preserve the real chosen clip and its playhead. Direct standalone
+    # presenter calls without host flags continue at their original rate.
+    var paused: bool = bool(snapshot.get("visual_paused",false))
+    var moving: bool = bool(snapshot.get("visual_in_motion",true))
+    var player := state["animation"] as AnimationPlayer
+    var frozen: bool = paused or (state["resolved"] in RenderMotion.LOCOMOTION and not moving)
+    var speed: float = 0.0 if frozen or player==null else 1.0
+    if player!=null and player.speed_scale!=speed:
+        player.speed_scale=speed
+    state["visual_paused"]=paused
+    state["visual_in_motion"]=moving
+    state["playback_speed"]=speed
+
 ## snapshot.id is the authoritative stable ID; snapshot.species_id is exact FAU-/PAN-ID.
 ## bearing radians clockwise from +Z toward +X. local_position is render-local metres.
 ## snapshot.visual_detail may be "far" to request static distance LOD. No simulation writes.
@@ -468,7 +483,10 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
     var displayed_action: String = pose.action
     var seq: Variant = snapshot.get("action_sequence",null)
     if displayed_action!=desired_action and displayed_action in ["swim","walk"]:seq=displayed_action
-    return _play(state, displayed_action, entry, seq)
+    if not _play(state, displayed_action, entry, seq):
+        return false
+    _apply_visual_clock(state,snapshot)
+    return true
 
 func remove_entity(id: Variant) -> void:
     var key = str(id)
@@ -497,7 +515,7 @@ func get_entity_visual_state(id: Variant) -> Dictionary:
     if not _entities.has(str(id)):
         return {}
     var state: Dictionary = _entities[str(id)]
-    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0),"water_mode":state.get("water_mode","unchanged"),"water_offset_y":state.get("water_offset_y",0.0),"observed_action":state.get("observed_action",state["requested"])}
+    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0),"water_mode":state.get("water_mode","unchanged"),"water_offset_y":state.get("water_offset_y",0.0),"observed_action":state.get("observed_action",state["requested"]),"visual_paused":state.get("visual_paused",false),"visual_in_motion":state.get("visual_in_motion",true),"playback_speed":state.get("playback_speed",0.0)}
 
 func get_visual_counts() -> Dictionary:
     return {"active":_entities.size(),"near":_near_count,"far":_entities.size()-_near_count,"cached_packs":_cache.size()}

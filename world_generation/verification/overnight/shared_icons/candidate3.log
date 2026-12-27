@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SHARED_ICON_MEASURE first_profile_id=-9223371937449767626 same_guide=true distinct_cache_objects=2 estimated_rgba_bytes=4718592 current={ "existing_stock_early_material_icons.png": { "id": -9223371930789212590, "pixels": 524288, "rgba_estimate": 2097152 }, "existing_stock_early_food_icons.png": { "id": -9223371929061159322, "pixels": 655360, "rgba_estimate": 2621440 } }
+SHARED_ICON_SCROLL available=1040.0 before=125.0 after=125.0
+SHARED_ICON_NEAR_END before=1038.0 after=1038.0
+SHARED_ICON_LIFETIME checks=44 failures=0 exact_refs=578

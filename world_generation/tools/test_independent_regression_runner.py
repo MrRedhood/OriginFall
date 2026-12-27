@@ -52,6 +52,24 @@ class RunnerTest(unittest.TestCase):
         self.assertTrue(timed)
         self.assertLess(elapsed,7)
         self.assertNotEqual(code,0)
+    def test_explicit_external_evidence_isolated_and_hashed(self):
+        project=self.dir/"repo/world_generation"
+        project.mkdir(parents=True)
+        output=self.dir/"out";output.mkdir()
+        script="game/tests/verify_active_construction_icons.gd"
+        exact=project.parent/runner.EXTERNAL_EVIDENCE[script][0]
+        self.assertEqual(runner.copy_external_evidence(project,output,["other"]),[])
+        with self.assertRaises(ValueError):
+            runner.copy_external_evidence(project,output,[script])
+        exact.parent.mkdir(parents=True)
+        exact.write_text('{"manifest":true}')
+        rows=runner.copy_external_evidence(project,output,[script])
+        staged=output/runner.EXTERNAL_EVIDENCE[script][0]
+        self.assertEqual(rows,[{"path":runner.EXTERNAL_EVIDENCE[script][0],"bytes":exact.stat().st_size,"sha256":runner.sha256(exact)}])
+        self.assertEqual(staged.read_bytes(),exact.read_bytes())
+        exact.unlink();exact.symlink_to(staged)
+        with self.assertRaises(ValueError):
+            runner.copy_external_evidence(project,self.dir/"out2",[script])
     def test_raw_log_hash_and_diagnostics(self):
         r=self.result(["DONE","ERROR: unexpected","ERROR: unexpected"])
         self.assertEqual(r["unexpected_diagnostics"],{"ERROR: unexpected":2})

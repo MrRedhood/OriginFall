@@ -1,0 +1,61 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REFERENCE atlas=a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39 environments=bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61 load_ms=1460
+PROFILE 1 Rolling plains cells=18300
+PROFILE 2 Tallgrass prairie cells=16800
+PROFILE 3 Rocky steppe cells=18515
+PROFILE 4 Savanna woodland cells=30684
+PROFILE 5 Rainforest valleys cells=16291
+PROFILE 6 Temperate woodland cells=24525
+PROFILE 7 Boreal taiga cells=24863
+PROFILE 8 Sand dune sea cells=7548
+PROFILE 9 Rock desert and mesas cells=9236
+PROFILE 10 Salt flats cells=13249
+PROFILE 11 Desert oasis cells=1414
+PROFILE 12 Alpine ridges cells=12447
+PROFILE 13 Glacial trough valleys cells=9473
+PROFILE 14 Ice sheets and glaciers cells=43216
+PROFILE 15 Patterned tundra cells=59776
+PROFILE 16 Basalt lava fields cells=2544
+PROFILE 17 Volcanic caldera cells=1361
+PROFILE 18 Geothermal springs cells=858
+PROFILE 19 Limestone karst cells=1593
+PROFILE 20 Canyon badlands cells=2657
+PROFILE 21 River floodplain cells=4795
+PROFILE 22 River delta cells=49
+PROFILE 23 Alluvial river valleys cells=2674
+PROFILE 24 Freshwater marsh cells=8180
+PROFILE 25 Peat bog cells=7075
+PROFILE 26 Sandy beaches cells=1862
+PROFILE 27 Rocky sea cliffs cells=223
+PROFILE 28 Tidal mudflats cells=616
+PROFILE 29 Mangrove estuary cells=501
+PROFILE 30 Coral reef lagoons cells=376
+PROFILE 31 Continental shelf cells=3321
+PROFILE 32 Open ocean cells=103255
+PROFILE 33 Abyssal trenches cells=1208
+PROFILE 34 Mid-ocean ridges cells=15817
+PROFILE 35 Sea ice cells=936
+PROFILE 36 Lake shores cells=717
+PROFILE 37 Fjords and glacial coasts cells=632
+PROFILE 38 High plateaus cells=5990
+PROFILE 39 Meandering river terraces cells=4192
+PROFILE 40 Freshwater lake basin cells=342
+PROFILE 41 Saline lake basin cells=542
+PROFILE 42 Ironroot forest cells=747
+PROFILE 43 Starglass dunes cells=1452
+PROFILE 44 Glowfern mistwoods cells=776
+PROFILE 45 Stormbark highlands cells=1535
+PROFILE 46 Frostsilk tundra cells=7878
+PROFILE 47 Ashflower volcanic plains cells=381
+PROFILE 48 Mistcap reed marsh cells=865
+PROFILE 49 Moonleaf duskwood cells=1794
+PROFILE 50 Ribbonweed shallows cells=87
+PROFILE 51 Skyvine escarpments cells=445
+PROFILE 52 Amberfruit glades cells=3565
+PROFILE 53 Gravemica karst cells=221
+PROFILE 54 Luminous crystal barrens cells=1601
+LANDMASSES=21 islands=20 area=7500000000000
+ONE COMPLETE 128m CHUNK wall_ms=52
+NEW atlas=03e7d9b15a179bc2af84779ca898196709a3cd635cb71c4784f36a60c4386716 environment=b866447aec9632224148deedd28471fb24a12a15acedb31787196c49e9cc5f32 ms=4683
+ENVIRONMENT FAILURES=0

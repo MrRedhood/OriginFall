@@ -36,6 +36,7 @@ var last_solar_tick:=-1
 var last_solar_target:=Vector3(INF,INF,INF)
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
+const ResourceVisuals=preload("res://game/scripts/resource_visuals.gd")
 const Pick=preload("res://game/scripts/asset_pick.gd")
 const ProductionCatalog=preload("res://production_catalog.gd")
 const IndependentSession=preload("res://game/scripts/independent_session.gd")
@@ -166,7 +167,8 @@ func _ready()->void:
 		if not construction_panel.visible:site_footprint.clear())
 	workshop_button=Button.new();workshop_button.text="Build & craft";workshop_button.position=Vector2(18,144);workshop_button.custom_minimum_size=Vector2(125,40);root.add_child(workshop_button);workshop_button.pressed.connect(_toggle_workshop)
 	workshop_status=Label.new();workshop_status.position=Vector2(445,153);workshop_status.add_theme_color_override("font_outline_color",UITheme.OUTLINE);workshop_status.add_theme_constant_override("outline_size",5);root.add_child(workshop_status)
-	recipe_book=RecipeBook.new();root.add_child(recipe_book)
+	var world_icon_source=ResourceVisuals.new()
+	recipe_book=RecipeBook.new(world_icon_source);root.add_child(recipe_book)
 	recipe_book.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	recipe_book.offset_left=-430;recipe_book.offset_right=-12;recipe_book.offset_top=142;recipe_book.offset_bottom=-12
 	recipe_book.asset_catalog=profile_catalog;recipe_book.bind(profile_catalog.production_catalog);recipe_book.construction_catalog=workshop.construction if workshop!=null and workshop.ready else null
@@ -177,7 +179,7 @@ func _ready()->void:
 	gather_panel.collect_requested.connect(func(id):pending_loose=id)
 	gather_panel.refresh_requested.connect(func():pending_discovery=true)
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
-	profile_panel=ProfilePanel.new();root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
+	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
 	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);label.add_theme_constant_override("outline_size",6);root.add_child(label)
@@ -212,6 +214,7 @@ func _ready()->void:
 	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
 	hud_layout=HUDLayout.new()
 	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby],menu_button,clock_bar,map,local_clock_label)
+	hud_layout.configure_observation(_frame_observation_snapshot)
 	for card in [[construction_panel,390.0],[recipe_book,430.0],[gather_panel,420.0],[profile_panel,365.0],[atlas_panel,444.0]]:hud_layout.register_card(card[0],card[1])
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
@@ -288,14 +291,14 @@ func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
 	if living!=null:living.focus(world,lat,lon)
 	_update_camera();_schedule()
 
-func _update_camera()->void:
+func _update_camera(sampled_surface:Dictionary={})->void:
 	camera.position=target+Vector3(0,zoom*0.8,zoom*0.78)
 	camera.look_at(target,Vector3.UP)
-	var f:=world.local_sample(target.x,target.z,day)
+	var f:=world.local_sample(target.x,target.z,day) if sampled_surface.is_empty() else sampled_surface
 	var title:String=World.BIOMES[f.biome]
 	if f.ocean>0:title=world.features.oceans[f.ocean-1].name
 	elif f.forest_id>0:title=world.features.forests[f.forest_id-1].name+" • "+title
-	label.text="ORIGINFALL  •  10,000,000,000,000 km²  •  seed %s\n%s | %s | %.1f°C | %s | chunks %d/25"%[world.world_seed,f.get("landform",title),f.season,f.temp,f.get("soil_type","terrain"),chunks.size()]
+	label.text="ORIGINFALL  •  10,000,000,000,000 km²  •  seed %s\n%s | %.1f°C | %s | %s | %s | chunks %d/25"%[world.world_seed,Solar.weather(f.get("climate",{})).caption,f.temp,f.get("landform",title),f.season,f.get("soil_type","terrain"),chunks.size()]
 
 func _schedule()->void:
 	var c:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
@@ -326,7 +329,10 @@ func _update_solar()->void:
 	if last_solar_tick>=0 and abs(tick-last_solar_tick)<24 and last_solar_target.distance_to(target)<8:return
 	last_solar_tick=tick;last_solar_target=target
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
-	var sky:=Solar.state(ll[0],ll[1],tick,living.climate)
+	# Actual camera-local sample, not last published life-focus weather. Reuse
+	# this one bounded sample for camera HUD; no separate weather query/scan.
+	var sampled:Dictionary=world.sample(ll[0],ll[1],180+tick/Solar.DAY_TICKS)
+	var sky:=Solar.state(ll[0],ll[1],tick,sampled.get("climate",{}))
 	day=int(sky.day)
 	var light_position:Vector3=sky.direction*1000.0
 	var axis:=Vector3.FORWARD if absf(sky.direction.y)>.99 else Vector3.UP
@@ -334,12 +340,18 @@ func _update_solar()->void:
 	sun_light.light_energy=float(sky.sun_energy);sun_light.light_color=sky.sun_color
 	sky_environment.background_color=sky.sky
 	sky_environment.ambient_light_energy=float(sky.ambient_energy)
+	sky_environment.ambient_light_color=sky.ambient_color
 	if local_clock_label!=null:
 		var hh:=floori(float(sky.local_hour));var mm:=floori((float(sky.local_hour)-hh)*60)
 		local_clock_label.text="%02d:%02d local • game day %d"%[hh,mm,tick/21600]
-	_update_camera()
+	_update_camera(sampled)
+
+func _frame_observation_snapshot()->Dictionary:
+	var life_ready:bool=living!=null and living.ready_for_life and living.focus_job==null
+	return {"ready":worker==null and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
 
 func _process(_delta:float)->void:
+	if hud_layout!=null:hud_layout.observe_frame()
 	_camera_gestures.reconcile()
 	_flush_camera_input()
 	_update_solar()
@@ -957,6 +969,7 @@ func _exit_tree()->void:
 func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		_camera_gestures.reset(true)
+		if hud_layout!=null:hud_layout.interrupt_observation()
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and menu_managed:
 		if hud_layout!=null and hud_layout.close_details_if_open():return
 		if map_open:_toggle_map()

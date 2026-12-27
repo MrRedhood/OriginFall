@@ -6,11 +6,13 @@ const SCHEMA := 1 # catalog and command schema
 const SAVE_SCHEMA := 3 # cardinal orientation, exact signed decimal seed
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
+const SphereWorld=preload("res://planet_world.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
 const OCCUPATION_CELL_M := 4096.0
 const MAX_OCCUPATION_RADIUS_M := 128.0
 var _occupied_cells:Dictionary={}
+var _occupation_rank:=0
 const MAX_CREW := 16
 const HOURS_PER_DAY := 8
 const MAX_ADVANCE_DAYS := 3660
@@ -55,7 +57,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 		previous=int(count)
 	_utility_service=null
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
-	_records={};_occupied_cells.clear();_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	_records={};_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
 	_site_clearance_required=false
 	_site_clearance=Callable()
@@ -74,7 +76,8 @@ func _index_occupation(id:String)->void:
 	if row.status=="cancelled":return
 	var key:=_occupation_cell(row.lat,row.lon)
 	if not _occupied_cells.has(key):_occupied_cells[key]={}
-	_occupied_cells[key][id]=true
+	_occupied_cells[key][id]=_occupation_rank
+	_occupation_rank+=1
 
 func _unindex_occupation(id:String)->void:
 	var row:Dictionary=_records[id]
@@ -82,6 +85,32 @@ func _unindex_occupation(id:String)->void:
 	if not _occupied_cells.has(key):return
 	_occupied_cells[key].erase(id)
 	if _occupied_cells[key].is_empty():_occupied_cells.erase(key)
+
+# For the known metric sphere, a site half-diagonal is at most sqrt(2)*1000m.
+# Two half-diagonals + the existing 1m gap < 4096m, hence an overlapping
+# spherical pair must share one of 27 neighboring Cartesian buckets. This is
+# only a conservative broad phase: exact existing distance_m still decides.
+# Generic world fixtures/providers retain the original full-scan semantics.
+func _overlap_candidates(lat:float,lon:float,cells:Dictionary,records:Dictionary)->Array:
+	if not _world is SphereWorld:return records.keys()
+	var at:=_occupation_cell(lat,lon)
+	var result:Array=[]
+	for z in range(-1,2):
+		for y in range(-1,2):
+			for x in range(-1,2):
+				var bucket:Dictionary=cells.get(at+Vector3i(x,y,z),{})
+				for id in bucket:result.append([int(bucket[id]),id])
+	# Prior local assessor returned first insertion-order match. The derived
+	# rank preserves that exact UI reason even after a reordered valid save.
+	result.sort_custom(func(a,b):return int(a[0])<int(b[0]))
+	var ids:Array=[]
+	for row in result:ids.append(row[1])
+	return ids
+
+func _insert_candidate(cells:Dictionary,id:String,row:Dictionary,rank:int)->void:
+	var cell:=_occupation_cell(float(row.lat),float(row.lon))
+	if not cells.has(cell):cells[cell]={}
+	cells[cell][id]=rank
 
 func vegetation_occupation(lat:float,lon:float,radius:float)->String:
 	if _occupied_cells.is_empty():return ""
@@ -223,7 +252,7 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 		var h:=str(hazard)
 		if h not in cautions:cautions.append(h)
 	if str(site.get("result","suitable"))=="conditional" and cautions.is_empty():cautions.append("terrain hazard assessment is conditional")
-	for k in _records:
+	for k in _overlap_candidates(lat,lon,_occupied_cells,_records):
 		var a:Dictionary=_records[k]
 		if str(a.status)=="cancelled":continue
 		var other:Dictionary=_defs[a.definition_id]
@@ -554,10 +583,13 @@ func restore(data:Dictionary)->bool:
 		records[r.id]=copy
 		if r.status in ["planned","building","repairing"]:used_crew+=int(r.crew)
 	if _stock.has_method("jobs_snapshot"):
-		var actual_jobs:Dictionary=_stock.jobs_snapshot()
+		var compact:bool=_stock.has_method("validation_job_ids") and _stock.has_method("validation_job")
+		var actual_jobs:Dictionary={} if compact else _stock.jobs_snapshot()
+		var job_ids:Array=_stock.validation_job_ids() if compact else actual_jobs.keys()
 		var count:=0
-		for jid in actual_jobs:
-			var job:Dictionary=actual_jobs[jid]
+		for jid in job_ids:
+			var job:Dictionary=_stock.validation_job(str(jid)) if compact else actual_jobs[jid]
+			if job.is_empty():return false
 			if str(jid).begins_with("BUILDJOB-"):
 				count+=1
 				var job_n:=str(jid).substr(9)
@@ -584,23 +616,36 @@ func restore(data:Dictionary)->bool:
 	for k in records:
 		var a:Dictionary=records[k]
 		if a.status!="cancelled" and int(a.last_day)!=day+(1 if processed.has(k) else 0):return false
-	# Check placement overlap, without re-evaluating historical weather or resource availability.
+	# Check historical placement overlap using only temporary derived buckets;
+	# no live index is published until all state/stock validation passes.
 	var ids:Array=records.keys();ids.sort()
-	for i in ids.size():
-		var a:Dictionary=records[ids[i]]
-		if a.status=="cancelled":continue
-		for j in range(i+1,ids.size()):
-			var b:Dictionary=records[ids[j]]
-			if b.status=="cancelled":continue
-			if float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0:return false
+	if _world is SphereWorld:
+		var checked_cells:Dictionary={}
+		var rank:=0
+		for id in ids:
+			var a:Dictionary=records[id]
+			if a.status=="cancelled":continue
+			for previous in _overlap_candidates(float(a.lat),float(a.lon),checked_cells,records):
+				var b:Dictionary=records[previous]
+				if float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0:return false
+			_insert_candidate(checked_cells,id,a,rank)
+			rank+=1
+	else:
+		for i in ids.size():
+			var a:Dictionary=records[ids[i]]
+			if a.status=="cancelled":continue
+			for j in range(i+1,ids.size()):
+				var b:Dictionary=records[ids[j]]
+				if b.status=="cancelled":continue
+				if float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0:return false
 	var expected:=_expected_receipts(records)
 	for receipt in expected:
 		if not _reserved(receipt,expected[receipt].requirements,expected[receipt].status):return false
 	if _stock.has_method("reservations_snapshot"):
-		var all_reservations:Dictionary=_stock.reservations_snapshot()
-		for receipt in all_reservations:
+		var all_receipt_ids:Array=_stock.validation_reservation_ids() if _stock.has_method("validation_reservation_ids") else _stock.reservations_snapshot().keys()
+		for receipt in all_receipt_ids:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
-	_records=records;_occupied_cells.clear()
+	_records=records;_occupied_cells.clear();_occupation_rank=0
 	for id in _records:_index_occupation(id)
 	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
 	if not _pending.is_empty():_pending.day=int(_pending.day);_pending.cursor=int(_pending.cursor)

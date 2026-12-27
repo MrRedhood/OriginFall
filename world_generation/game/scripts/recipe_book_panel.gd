@@ -28,8 +28,37 @@ var _page:=0
 var timer:Timer
 var selected_id:=""
 var ready_ui:=false
-var visuals=preload("res://game/scripts/resource_visuals.gd").new()
+const ResourceVisuals=preload("res://game/scripts/resource_visuals.gd")
+var visuals
 var icon:TextureRect
+var _icon_asset_id:=""
+var _icon_resources:Array[String]=[]
+
+func _init(icon_source=null)->void:
+	visuals=icon_source if icon_source!=null else ResourceVisuals.new()
+
+func _release_icon()->void:
+	if not is_instance_valid(icon):return
+	icon.texture=null;icon.hide()
+
+func _reset_icon_selection()->void:
+	_icon_asset_id="";_icon_resources.clear();_release_icon()
+
+func _refresh_selected_icon()->void:
+	_release_icon()
+	if not is_instance_valid(icon) or selected_id.is_empty():return
+	if not _icon_asset_id.is_empty():icon.texture=visuals.asset_icon(_icon_asset_id)
+	if icon.texture==null:
+		for resource in _icon_resources:
+			var tex:Texture2D=visuals.resource_icon(resource)
+			if tex!=null:icon.texture=tex;break
+	icon.visible=icon.texture!=null
+
+func _icon_visibility_changed()->void:
+	# Persist selected IDs only. Reopening restores the icon without rebuilding
+	# rich text, re-filtering, changing page/selection or resetting scroll.
+	if not is_visible_in_tree():_release_icon()
+	elif is_instance_valid(icon) and icon.texture==null:_refresh_selected_icon()
 
 func bind(data)->void:
 	# The guide is optional. Do not eagerly traverse all 2,368 resource
@@ -37,7 +66,7 @@ func bind(data)->void:
 	catalog=data
 	_all_resources.clear();_all_recipes.clear();_all_assets.clear();_filtered.clear()
 	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false
-	_needs_filter=true;selected_id=""
+	_needs_filter=true;selected_id="";_reset_icon_selection()
 	if timer!=null:timer.stop()
 	if ready_ui and visible:_filter()
 
@@ -80,6 +109,7 @@ func _ready()->void:
 	next=Button.new();next.text="Next";next.custom_minimum_size=Vector2(74,36);pages.add_child(next);next.pressed.connect(func():_page+=1;_render_page())
 	icon=TextureRect.new();icon.custom_minimum_size=Vector2(82,82);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;col.add_child(icon);icon.hide()
 	detail=RichTextLabel.new();detail.bbcode_enabled=false;detail.scroll_active=true;detail.custom_minimum_size=Vector2(0,110);detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;col.add_child(detail)
+	visibility_changed.connect(_icon_visibility_changed)
 	_filter();hide()
 
 func _filter()->void:
@@ -92,7 +122,7 @@ func _filter()->void:
 	_page=0;_render_page()
 
 func _render_page()->void:
-	list.clear();selected_id="";icon.hide();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
+	list.clear();selected_id="";_reset_icon_selection();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
 	var pages:=maxi(1,ceili(float(_filtered.size())/PAGE_SIZE))
 	_page=clampi(_page,0,pages-1)
 	for i in range(_page*PAGE_SIZE,mini(_filtered.size(),(_page+1)*PAGE_SIZE)):
@@ -114,25 +144,20 @@ func _recipe_details(r:Dictionary)->String:
 
 func _selected(i:int)->void:
 	if i<0 or i>=list.item_count:return
-	selected_id=str(list.get_item_metadata(i))
+	selected_id=str(list.get_item_metadata(i));_reset_icon_selection()
 	if mode.selected==2:
 		var profile:Dictionary=asset_catalog.inspect(selected_id) if asset_catalog!=null else {}
-		if profile.is_empty():detail.text="Asset reference unavailable";icon.hide();return
+		if profile.is_empty():detail.text="Asset reference unavailable";return
 		detail.text=ProfilePanel.profile_text(profile)
-		icon.texture=visuals.asset_icon(selected_id)
-		if icon.texture==null:icon.texture=visuals.resource_icon(str(profile.get("resource_id","")))
-		icon.visible=icon.texture!=null
+		_icon_asset_id=selected_id
+		_icon_resources.append(str(profile.get("resource_id","")))
 	elif mode.selected==1:
 		var recipe:Dictionary=catalog.recipe(selected_id)
 		detail.text=_recipe_details(recipe)
-		icon.texture=null
-		for resource in recipe.get("outputs",{}):
-			var tex:Texture2D=visuals.resource_icon(resource)
-			if tex!=null:icon.texture=tex;break
-		icon.visible=icon.texture!=null
+		for resource in recipe.get("outputs",{}):_icon_resources.append(str(resource))
 	else:
 		var r:Dictionary=catalog.resource(selected_id)
-		icon.texture=visuals.resource_icon(selected_id);icon.visible=icon.texture!=null
+		_icon_resources.append(selected_id)
 		var lines:Array[String]=[str(r.get("name",selected_id)),"Era: "+str(r.get("era","")),"Category: "+str(r.get("category","")),"Source: "+str(r.get("source","")),"Acquisition: "+str(r.get("acquisition","")),"Uses: "+str(r.get("uses",""))]
 		var used_in:Array[String]=[]
 		for use_recipe in catalog.recipes_using(selected_id):used_in.append(str(use_recipe.name))
@@ -143,6 +168,7 @@ func _selected(i:int)->void:
 			lines.append("Recipes:")
 			for recipe in recipes:lines.append(_recipe_details(recipe))
 		detail.text="\n\n".join(lines)
+	_refresh_selected_icon()
 	detail.scroll_to_line(0)
 
 func find_reference(query:String,recipe_mode:bool=false)->int:

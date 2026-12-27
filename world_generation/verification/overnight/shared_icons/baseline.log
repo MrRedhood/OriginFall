@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BASELINE duplicate atlas instance IDs profile=-9223372003921099156 guide=-9223372002528590164 same=false resource=APE-000001 refs=578
+BASELINE after close/hide profile_texture=true guide_texture=true
+BASELINE independent caches profile={ "advanced_civilian_stock_001_009_icons.png": { "id": -9223372003921099156, "pixels": 262144, "rgba_estimate": 1048576 }, "existing_stock_early_material_icons.png": { "id": -9223372002193045843, "pixels": 524288, "rgba_estimate": 2097152 } } guide={ "advanced_civilian_stock_001_009_icons.png": { "id": -9223372002528590164, "pixels": 262144, "rgba_estimate": 1048576 }, "existing_stock_early_food_icons.png": { "id": -9223372000834091409, "pixels": 655360, "rgba_estimate": 2621440 } }
+BASELINE distinct decoded atlas object count=4 theoretical RGBA bytes=6815744 profile hidden retained=true guide hidden retained=true

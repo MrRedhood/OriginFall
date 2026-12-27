@@ -1,0 +1,42 @@
+[
+  {
+    "id": "FAU-000029",
+    "path": "assets/runtime/fauna/WildBoar_mobile.glb",
+    "sha256": "037cfe07d630b9e2b3bde77bdc860a153fb6bea67cd2166aaa90d0eb2edc3b90",
+    "binding_matches": true,
+    "actual_clip": "walk",
+    "source": "native"
+  },
+  {
+    "id": "FAU-000035",
+    "path": "assets/runtime/fauna/Crocodile_mobile.glb",
+    "sha256": "2ccdc4e2c12f191696276c91a0da038b4c64dafac5c24a6a037434e957bea3ff",
+    "binding_matches": true,
+    "actual_clip": "swim",
+    "source": "native"
+  },
+  {
+    "id": "FAU-000081",
+    "path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+    "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "binding_matches": true,
+    "actual_clip": "swim",
+    "source": "authored"
+  },
+  {
+    "id": "FAU-000003",
+    "path": "assets/runtime/fauna/African_Lion_mobile.glb",
+    "sha256": "f3fe4d968960da4b262168c52d68e22d740cc3c2a6c0ead164a1c8cc6c6a6c37",
+    "binding_matches": true,
+    "actual_clip": "run",
+    "source": "native"
+  },
+  {
+    "id": "FAU-000060",
+    "path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+    "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "binding_matches": true,
+    "actual_clip": "fly",
+    "source": "authored"
+  }
+]

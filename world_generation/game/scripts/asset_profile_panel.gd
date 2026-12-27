@@ -13,8 +13,29 @@ var action_dispatch:Callable
 var action_feedback:Label
 var action_pending:=false
 var profile_revision:=0
-var visuals=preload("res://game/scripts/resource_visuals.gd").new()
+const ResourceVisuals=preload("res://game/scripts/resource_visuals.gd")
+var visuals
 var icon:TextureRect
+
+func _init(icon_source=null)->void:
+	# World preview injects one bounded cache; standalone panels keep their
+	# own isolated provider, preserving the direct inspection API.
+	visuals=icon_source if icon_source!=null else ResourceVisuals.new()
+
+func _release_icon()->void:
+	if not is_instance_valid(icon):return
+	icon.texture=null;icon.hide()
+
+func _refresh_icon()->void:
+	_release_icon()
+	if not is_instance_valid(icon) or current.is_empty():return
+	icon.texture=visuals.asset_icon(str(current.get("asset_id","")))
+	if icon.texture==null:icon.texture=visuals.resource_icon(str(current.get("resource_id","")))
+	icon.visible=icon.texture!=null
+
+func _icon_visibility_changed()->void:
+	if not is_visible_in_tree():_release_icon()
+	elif is_instance_valid(icon) and icon.texture==null and not current.is_empty():_refresh_icon()
 
 func _ready()->void:
 	set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
@@ -33,10 +54,11 @@ func _ready()->void:
 	action_bar=VBoxContainer.new();box.add_child(action_bar)
 	action_feedback=Label.new();action_feedback.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;action_feedback.add_theme_font_size_override("font_size",14);box.add_child(action_feedback);action_feedback.hide()
 	body=RichTextLabel.new();body.bbcode_enabled=false;body.scroll_active=true;body.selection_enabled=true;body.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_theme_font_size_override("normal_font_size",16);body.add_theme_color_override("default_color",UITheme.INK);box.add_child(body)
+	visibility_changed.connect(_icon_visibility_changed)
 	hide()
 
 func close_profile()->void:
-	current={};action_dispatch=Callable();profile_revision+=1;set_action_status("");hide()
+	current={};action_dispatch=Callable();profile_revision+=1;set_action_status("");_release_icon();hide()
 
 static func _line(lines:Array[String],caption:String,value:Variant)->void:
 	if value==null:return
@@ -54,9 +76,7 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 			if not action_pending and not button.disabled and action_dispatch.is_valid():action_dispatch.call(str(action.get("kind",""))))
 
 	title_label.text=str(profile.get("name","Unknown asset"))
-	icon.texture=visuals.asset_icon(str(profile.get("asset_id","")))
-	if icon.texture==null:icon.texture=visuals.resource_icon(str(profile.get("resource_id","")))
-	icon.visible=icon.texture!=null
+	_refresh_icon()
 	body.text=profile_text(profile)
 	body.scroll_to_line(0)
 	show();return true

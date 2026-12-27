@@ -21,6 +21,7 @@ CORE = {
     "tests/verify_production.gd": ("PRODUCTION_QA:", 180),
     "tests/verify_additive_compatibility.gd": ("ADDITIVE_QA:", 120),
     "game/tests/verify_construction.gd": ("SUMMARY ", 180),
+    "game/tests/verify_construction_spatial_index.gd": ("CONSTRUCTION_SPATIAL ", 180),
     "game/tests/verify_station_expansion.gd": ("STATION_EXPANSION_CHECKS ", 240),
     "game/tests/verify_local_water_service.gd": ("WATER_QA ", 240),
     "game/tests/verify_bamboo_source.gd": ("BAMBOO_QA ", 300),
@@ -43,6 +44,7 @@ CORE = {
     "game/tests/verify_long_calendar.gd": ('"simulated_days":365', 600),
     "game/tests/verify_season_growth.gd": ("SEASON_QA ", 240),
     "game/tests/verify_solar.gd": ("SOLAR QA ", 60),
+    "game/tests/verify_weather_visual.gd": ("WEATHER VISUAL ", 240),
     "game/tests/verify_save_recovery.gd": ("SAVE_RECOVERY_QA ", 240),
     "game/tests/verify_visible_maple.gd": ("MAPLE FIX VERIFIED:", 240),
     "tests/test_main_menu.gd": ("PASS menu:", 90),
@@ -83,11 +85,14 @@ SCENE = {
     "game/tests/verify_geology_asset_profiles.gd": ("GEOLOGY_ASSET_PROFILE_CHECKS ", 120),
     "game/tests/verify_utility_asset_profiles.gd": ("UTILITY_ASSET_PROFILE_CHECKS ", 120),
     "game/tests/verify_lazy_world_guide.gd": ("LAZY_GUIDE ", 120),
+    "game/tests/verify_shared_icon_lifetime.gd": ("SHARED_ICON_LIFETIME ", 300),
     "game/tests/verify_civilian_profiles.gd": ("CIVILIAN_PROFILE_GODOT_PASS ", 120),
     "game/tests/verify_food_profiles.gd": ("FOOD_STOCK_PROFILES_GODOT_PASS ", 120),
     "game/tests/verify_new_civilian_art_profiles.gd": ("NEW_CIVILIAN_ART_PROFILES ", 120),
     "game/tests/verify_growth_visual.gd": ("GROWTH VISUAL ", 240),
     "game/tests/verify_animal_water_visual.gd": ("AQUATIC_VISUAL_QA ", 300),
+    "game/tests/verify_animal_render_motion.gd": ("ANIMAL_RENDER_MOTION_QA ", 300),
+    "game/tests/verify_live_animal_render_clock.gd": ("LIVE_ANIMAL_RENDER_CLOCK ", 300),
     "game/tests/verify_actual_aquatic_projection.gd": ("ACTUAL_AQUATIC_PROJECTION ", 300),
     "game/tests/verify_juvenile_care.gd": ("JUVENILE_CARE ", 240),
     "game/scripts/test_animal_animation_integration.gd": ("ANIMAL_INTEGRATION_RESULT ", 900),
@@ -106,6 +111,7 @@ SCENE = {
     "game/tests/verify_async_world_menu.gd": ("ASYNC_WORLD_MENU ", 900),
     "tests/test_workbench_theme.gd": ("WORKBENCH_THEME ", 300),
     "tests/verify_world_hud_layout.gd": ("WORLD HUD LAYOUT ", 300),
+    "game/tests/verify_frame_observation.gd": ("FRAME_OBSERVATION ", 180),
 }
 # Never execute helper scripts as suites: these generate fixtures, benchmarks,
 # or QA exports. Their results are not general regression acceptance gates.
@@ -115,6 +121,13 @@ EXCLUDED = {"tests/stub_world.gd", "tests/counting_plant_ecology.gd",
             "tests/build_compatibility_manifest.gd", "tests/export_environment_gallery.gd",
             "tests/export_world_evidence.gd", "game/tests/repro_visible_maple.gd"}
 ALL = {**CORE, **SCENE}
+# Exact external developer evidence required by a suite, not app runtime.
+# Copy only this fixed file from the project's authorized repository sibling
+# into the isolated output sibling, and hash it with all other inputs.
+EXTERNAL_EVIDENCE = {
+    "game/tests/verify_active_construction_icons.gd":
+        ("assets/qa/active_construction_profiles_001_manifest.json",),
+}
 
 # This deliberately missing .tscn fixture emits precise loader diagnostics.
 # No general "Parse Error" or "failed loading" exceptions. Exact expected
@@ -169,7 +182,7 @@ def isolated_env(home: Path) -> dict[str, str]:
     # This is a host regression, not an Android export or connected-device
     # operation. Remove inherited SDK location from the editor environment.
     sdk_paths={env.get(k, "") for k in ("ANDROID_HOME","ANDROID_SDK_ROOT")} - {""}
-    for k in ("ANDROID_HOME","ANDROID_SDK_ROOT","ANDROID_NDK_HOME","ADB_SERVER_SOCKET"):
+    for k in ("ANDROID_HOME","ANDROID_SDK_ROOT","ANDROID_NDK_HOME","ADB_SERVER_SOCKET","CONSTRUCTION_ICON_QA"):
         env.pop(k,None)
     env["PATH"]=os.pathsep.join(p for p in env.get("PATH","").split(os.pathsep)
                                 if not any(p==sdk or p.startswith(sdk+os.sep) for sdk in sdk_paths))
@@ -207,6 +220,24 @@ def write_json(path: Path, data: dict) -> None:
     temp.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     temp.replace(path)
 
+def copy_external_evidence(project: Path, output: Path, selected: list[str]) -> list[dict]:
+    paths=sorted({path for script in selected for path in EXTERNAL_EVIDENCE.get(script,())})
+    rows=[]
+    for rel in paths:
+        source=project.parent/rel
+        if source.is_symlink() or not source.is_file() or source.stat().st_size<=0 or source.stat().st_size>2*1024*1024:
+            raise ValueError("required canonical test evidence missing/invalid: "+rel)
+        if project.parent not in source.resolve().parents:
+            raise ValueError("canonical test evidence leaves repository: "+rel)
+        destination=output/rel
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        source_hash=sha256(source)
+        shutil.copyfile(source,destination)
+        if sha256(destination)!=source_hash:
+            raise ValueError("external evidence changed during snapshot: "+rel)
+        rows.append({"path":rel,"bytes":destination.stat().st_size,"sha256":source_hash})
+    return rows
+
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project",required=True,type=Path,help="already staged Godot project, assets included")
@@ -243,10 +274,12 @@ def main() -> int:
         manifest=[]
         for p in sorted(snapshot.rglob("*")):
             if p.is_file():manifest.append({"path":p.relative_to(snapshot).as_posix(),"bytes":p.stat().st_size,"sha256":sha256(p)})
+        external_evidence=copy_external_evidence(project,output,selected)
         manifest_path=output/"input-files.json"
-        write_json(manifest_path,{"files":manifest})
+        write_json(manifest_path,{"files":manifest,"external_evidence":external_evidence})
         summary["input_manifest_sha256"]=sha256(manifest_path)
-        summary["input_file_count"]=len(manifest)
+        summary["input_file_count"]=len(manifest)+len(external_evidence)
+        summary["external_evidence"]=external_evidence
         discovered={p.relative_to(snapshot).as_posix() for directory in ["tests","game/tests"] for p in (snapshot/directory).glob("*.gd")}
         discovered.update(p.relative_to(snapshot).as_posix() for p in (snapshot/"game/scripts").glob("test_*.gd"))
         summary["unclassified_scripts"]=sorted(discovered-set(ALL)-EXCLUDED)

@@ -6,6 +6,7 @@ const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const PlantEcology=preload("res://plant_ecology.gd")
 const PlantVisual=preload("res://vegetation_state.gd")
 const Presenter=preload("res://game/scripts/animal_animation_presenter.gd")
+const RenderMotion=preload("res://game/scripts/animal_render_motion.gd")
 const ViewSource=preload("res://game/scripts/living_view_source.gd")
 var _view_source:=ViewSource.new()
 var world
@@ -24,6 +25,7 @@ var game_speed:=8.0
 var visual_seconds:=0.0
 var actor_snapshots:Array[Dictionary]=[]
 var displays:Dictionary={}
+var display_tracks:Dictionary={}
 var visual_retry_after:Dictionary={}
 var watched_by_chunk:Dictionary={}
 var watched_candidates:Dictionary={}
@@ -62,7 +64,7 @@ func _reset(w)->bool:
 		message="Life catalog failed";return false
 	if not _view_source.configure(world,ecology,plants):
 		message="Life view catalog failed";return false
-	presenter.clear_entities();actor_snapshots.clear();displays.clear();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
+	presenter.clear_entities();actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
 	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
 	return true
 
@@ -193,7 +195,8 @@ func _apply_save()->void:
 		message="Life saved" if ecology.save(_save_path())==OK else "Life save failed"
 	elif operation=="restore":
 		if ecology.load_save(_save_path()):
-			journal=PlantVisual.new(world.world_seed);fall_ids.clear();tick_target=ecology.tick;time_debt=0;_publish()
+			journal=PlantVisual.new(world.world_seed);fall_ids.clear();tick_target=ecology.tick;time_debt=0
+			presenter.clear_entities();_clear_display_tracks();_publish()
 			message="Life restored"
 		else:message="No compatible life save"
 
@@ -203,7 +206,7 @@ func _publish()->void:
 	# read window. The presenter and asset UI never query entity ownership.
 	var projection:Dictionary=_view_source.wildlife_snapshot(focus_lat,focus_lon,450,24)
 	if not projection.get("ok",false) or projection.get("version")!=ViewSource.API_VERSION or projection.get("world_seed")!=str(world.world_seed):
-		actor_snapshots.clear();presenter.clear_entities();return
+		actor_snapshots.clear();presenter.clear_entities();_clear_display_tracks();return
 	actor_snapshots=projection.rows
 	presenter.visible=true
 	last_published=ecology.tick
@@ -223,30 +226,57 @@ func inspect_observed(kind:String,id:String)->Dictionary:
 		return _view_source.plant_observed(id)
 	return {}
 
+func _clear_display_tracks()->void:
+	displays.clear();display_tracks.clear();visual_retry_after.clear()
+
+func _reanchor_after_calendar_jump()->void:
+	# An explicit multi-day advance is a discontinuity, not a route to
+	# animate. Keep existing presenter nodes and adopt the final actual
+	# positions/bearings; no fabricated long-distance straight-line travel.
+	for actor in actor_snapshots:
+		if displays.has(actor.id):
+			var position:Vector3=actor.render_position
+			displays[actor.id]=position
+			display_tracks[actor.id]=RenderMotion.initial(position,PI-float(actor.bearing),last_published)
+
 func _present(delta:float)->void:
 	if world==null:return
 	var desired:Dictionary={}
 	var newly_created:=0
+	# This is strictly a presentation gate. Wind, UI and accepted tree
+	# falls keep their existing visual_seconds behavior. Manual calendar
+	# skips hold biological poses until the final authoritative snapshot.
+	var calendar_busy:bool=ecology!=null and (calendar_target>ecology.tick/Ecology.DAY_TICKS or ecology.fast_day>0)
+	var visual_paused:bool=game_speed<=0.0 or calendar_busy
 	var focus_xy:Array=world.local_xy(focus_lat,focus_lon)
 	var visual_center:=Vector2(float(focus_xy[0]),float(focus_xy[1]))
 	for actor in actor_snapshots:
 		desired[actor.id]=true
 		var next:Vector3=actor.render_position
+		var bearing:float=PI-float(actor.bearing)
 		if not displays.has(actor.id):
 			if newly_created>=1 or float(visual_retry_after.get(actor.id,0.0))>visual_seconds:continue
 			displays[actor.id]=next
+			display_tracks[actor.id]=RenderMotion.initial(next,bearing,last_published)
 			newly_created+=1
-		else:displays[actor.id]=displays[actor.id].lerp(next,clampf(delta*7.0,0,1))
+		elif not display_tracks.has(actor.id):
+			display_tracks[actor.id]=RenderMotion.initial(displays[actor.id],bearing,last_published)
+		var track:Dictionary=display_tracks[actor.id]
+		RenderMotion.step(track,next,bearing,last_published,delta,game_speed,Ecology.TICK_SECONDS,visual_paused,str(actor.action))
+		displays[actor.id]=track.position
 		var snap:Dictionary=actor.duplicate()
-		snap.visual_detail="near" if Vector2(next.x,next.z).distance_to(visual_center)<230 else "far"
-		if not presenter.show_entity(snap,displays[actor.id],PI-actor.bearing,actor.action):
-			displays.erase(actor.id)
+		var drawn:Vector3=displays[actor.id]
+		snap.visual_detail="near" if Vector2(drawn.x,drawn.z).distance_to(visual_center)<230 else "far"
+		snap.visual_paused=visual_paused
+		snap.visual_in_motion=track.in_motion
+		if not presenter.show_entity(snap,displays[actor.id],float(track.bearing),actor.action):
+			displays.erase(actor.id);display_tracks.erase(actor.id)
 			visual_retry_after[actor.id]=visual_seconds+(0.12 if presenter.get_last_error().begins_with("Preparing") else 2.0)
 		else:visual_retry_after.erase(actor.id)
 	for id in visual_retry_after.keys():
 		if not desired.has(id):visual_retry_after.erase(id)
 	for id in displays.keys():
-		if not desired.has(id):presenter.remove_entity(id);displays.erase(id)
+		if not desired.has(id):presenter.remove_entity(id);displays.erase(id);display_tracks.erase(id)
 	placed_animals=displays.size()
 
 func _process(delta:float)->void:
@@ -270,19 +300,21 @@ func _process(delta:float)->void:
 	if calendar_gate.is_valid() and not bool(calendar_gate.call(int(ecology.tick)/Ecology.DAY_TICKS)):
 		_present(delta)
 		return
+	var calendar_completed:=false
 	if calendar_target>ecology.tick/Ecology.DAY_TICKS:
 		if not ecology.pending.is_empty():
 			ecology.advance_to(ecology.tick+1,24)
 		else:
 			ecology.advance_days(mini(calendar_target,int(ecology.tick)/Ecology.DAY_TICKS+1),48)
 		if ecology.tick/Ecology.DAY_TICKS>=calendar_target:
-			tick_target=ecology.tick;time_debt=0;calendar_target=0;message="Calendar advance completed"
+			tick_target=ecology.tick;time_debt=0;calendar_target=0;message="Calendar advance completed";calendar_completed=true
 	else:
 		time_debt+=delta*game_speed
 		var due:=floori(time_debt/Ecology.TICK_SECONDS)
 		if due>0:tick_target+=due;time_debt-=due*Ecology.TICK_SECONDS
 		if tick_target>ecology.tick:ecology.advance_to(mini(tick_target,(int(ecology.tick)/Ecology.DAY_TICKS+1)*Ecology.DAY_TICKS),12)
 	if ecology.tick!=last_published:_publish()
+	if calendar_completed:_reanchor_after_calendar_jump()
 	_present(delta)
 
 func status_text()->String:
@@ -299,7 +331,7 @@ func apply_independent_restore(restored:Dictionary)->bool:
 	if not next_view.configure(world,restored.ecology,restored.plants):return false
 	ecology=restored.ecology;plants=restored.plants;_view_source=next_view
 	journal=PlantVisual.new(world.world_seed);fall_ids.clear()
-	presenter.clear_entities();actor_snapshots.clear();displays.clear()
+	presenter.clear_entities();actor_snapshots.clear();_clear_display_tracks()
 	visual_stages.clear();visual_scales.clear()
 	tick_target=ecology.tick;time_debt=0;calendar_target=0;pending_cut=false;pending_save="none"
 	message="World restored";_publish()
@@ -318,4 +350,4 @@ func accept_gather_visual(source_id:String,asset_id:String,kind:String)->void:
 func reset_visual_focus()->void:
 	# Geodetic anchor changes invalidate render-local positions only.
 	if presenter!=null:presenter.clear_entities()
-	displays.clear();visual_retry_after.clear();actor_snapshots.clear();placed_animals=0;last_published=-1
+	_clear_display_tracks();actor_snapshots.clear();placed_animals=0;last_published=-1

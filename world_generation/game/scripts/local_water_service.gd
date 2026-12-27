@@ -314,16 +314,16 @@ func _felt_proof(raw:Dictionary)->Variant:
 	# transit and spent conservation is checked later with restored buildings.
 	var receipts=raw.get("felt_receipts",{})
 	if not receipts is Dictionary or receipts.size()>MAX_SERVICE_JOBS:return null
-	var jobs:Dictionary=production.jobs_snapshot()
 	var proof:Dictionary={}
 	for id in receipts:
 		var r=receipts[id]
-		if not id is String or not id.begins_with("BUILDJOB-") or not r is Dictionary or r.get("job_id")!=id or r.get("status")!="spent" or not r.get("station") is String or not _whole(r.get("units"),FELT_WATER,FELT_WATER) or not _whole(r.get("day"),0,MAX_DAY) or not jobs.has(id):return null
-		var j:Dictionary=jobs[id]
-		if j.get("recipe_id")!=FELT_RECIPE or j.get("station_type")!=FELT_TYPE or j.get("station_instance")!=r.station or int(j.started_at)!=int(r.day)*24:return null
+		if not id is String or not id.begins_with("BUILDJOB-") or not r is Dictionary or r.get("job_id")!=id or r.get("status")!="spent" or not r.get("station") is String or not _whole(r.get("units"),FELT_WATER,FELT_WATER) or not _whole(r.get("day"),0,MAX_DAY):return null
+		var j:Dictionary=production.validation_job(id)
+		if j.is_empty() or j.get("recipe_id")!=FELT_RECIPE or j.get("station_type")!=FELT_TYPE or j.get("station_instance")!=r.station or int(j.started_at)!=int(r.day)*24:return null
 		proof[id]=r.station
-	for id in jobs:
-		var j:Dictionary=jobs[id]
+	for id in production.validation_job_ids():
+		var j:Dictionary=production.validation_job(str(id))
+		if j.is_empty():return null
 		if str(id).begins_with("BUILDJOB-") and j.get("station_type")==FELT_TYPE and j.get("recipe_id")==FELT_RECIPE and not proof.has(id):return null
 	return proof
 

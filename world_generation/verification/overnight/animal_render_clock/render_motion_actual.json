@@ -1,0 +1,71 @@
+{
+  "actual_player_rows": [
+    {
+      "after_resume": 0.266666666666667,
+      "before_pause": 0.133333333333333,
+      "clip": "walk",
+      "final_position": 0.266666666666667,
+      "id": "FAU-000029",
+      "observed_action": "walk",
+      "paused_position": 0.133333333333333,
+      "source": "native",
+      "stationary_position": 0.266666666666667
+    },
+    {
+      "after_resume": 0.255393555555556,
+      "before_pause": 0.124829,
+      "clip": "swim",
+      "final_position": 0.255393555555556,
+      "id": "FAU-000035",
+      "observed_action": "walk",
+      "paused_position": 0.124829,
+      "source": "native",
+      "stationary_position": 0.255393555555556
+    },
+    {
+      "after_resume": 0.269346333333333,
+      "before_pause": 0.136013,
+      "clip": "swim",
+      "final_position": 0.269346333333333,
+      "id": "FAU-000081",
+      "observed_action": "swim",
+      "paused_position": 0.136013,
+      "source": "authored",
+      "stationary_position": 0.269346333333333
+    },
+    {
+      "after_resume": 0.264740666666667,
+      "before_pause": 0.131433,
+      "clip": "run",
+      "final_position": 0.264740666666667,
+      "id": "FAU-000003",
+      "observed_action": "run",
+      "paused_position": 0.131433,
+      "source": "native",
+      "stationary_position": 0.264740666666667
+    },
+    {
+      "after_resume": 0.266631333333333,
+      "before_pause": 0.133316666666667,
+      "clip": "fly",
+      "final_position": 0.266631333333333,
+      "id": "FAU-000060",
+      "observed_action": "fly",
+      "paused_position": 0.133316666666667,
+      "source": "authored",
+      "stationary_position": 0.266631333333333
+    }
+  ],
+  "checks": 85,
+  "failures": 0,
+  "render_math_benchmark": {
+    "actors": 24,
+    "frames": 600,
+    "hardware": "Linux",
+    "legacy_interpolation_us": 1943,
+    "legacy_us_per_frame": 3.23833333333333,
+    "new_segment_heading_us": 29131,
+    "new_us_per_frame": 48.5516666666667,
+    "scope": "Render math only; not physical Android FPS or real animal gait speed"
+  }
+}

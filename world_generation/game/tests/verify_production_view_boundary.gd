@@ -104,6 +104,23 @@ func run()->void:
 		check(projected.rows.size()==24,"repeated bounded projection")
 	print("JOB_VIEW_MEASURE full_json_bytes=",JSON.stringify(full).to_utf8_buffer().size()," projected_json_bytes=",JSON.stringify(source.jobs_snapshot()).to_utf8_buffer().size()," old_7_usec=",old_elapsed," projected_7_usec=",projected_elapsed)
 	check(p.snapshot()==before and p.audit().valid,"projection does not change authority or conservation")
+	var restore_ids:Array=p.validation_job_ids()
+	check(restore_ids==full.keys(),"Exact full original order for persistence validation")
+	var valid_rows:=0;var largest_row:=0
+	var validation_started:=Time.get_ticks_usec()
+	for id in restore_ids:
+		var ref:Dictionary=p.validation_job(str(id));var old:Dictionary=full[id]
+		var exact:=ref.size()==7
+		for k in ["id","recipe_id","station_type","station_instance","status","workers","started_at"]:exact=exact and ref.get(k)==old.get(k)
+		if exact:valid_rows+=1
+		largest_row=maxi(largest_row,JSON.stringify(ref).to_utf8_buffer().size())
+	var validation_elapsed:=Time.get_ticks_usec()-validation_started
+	check(valid_rows==full.size(),"Every actual copied scalar persistence job ref equals original")
+	var altered:Dictionary=p.validation_job(str(restore_ids[0]));altered.status="forged"
+	check(p.validation_job(str(restore_ids[0])).status!="forged" and p.validation_job("missing").is_empty(),"Persistence job reference copy-only and missing closed")
+	check(p.validation_reservation_ids()==p.reservations_snapshot().keys(),"Exact reservation identities without deep ledger")
+	check(p.snapshot()==before and p.audit().valid,"Internal validation projection leaves all state untouched")
+	print("RESTORE_JOB_PROJECTION rows=",valid_rows," old_full_json_bytes=",JSON.stringify(full).to_utf8_buffer().size()," ids_json_bytes=",JSON.stringify(restore_ids).to_utf8_buffer().size()," max_single_row_bytes=",largest_row," all_validation_compare_us=",validation_elapsed)
 	var w=FixtureWorld.new()
 	var construction=Construction.new()
 	var definitions=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))

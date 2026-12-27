@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BUILDJOB stress fixture 10000 real transactions ms=152.865
+JOB_VIEW_MEASURE full_json_bytes=3160612 projected_json_bytes=2876 old_7_usec=277045 projected_7_usec=19758
+RESTORE_JOB_PROJECTION rows=10002 old_full_json_bytes=3160612 ids_json_bytes=170029 max_single_row_bytes=159 all_validation_compare_us=108938
+PRODUCTION_VIEW_QA 317 checks; 0 failures

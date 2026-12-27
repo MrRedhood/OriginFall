@@ -1,0 +1,74 @@
+{
+  "evidence": "Actual Godot 4.8 scene Environment and DirectionalLight scalar/property checks on actual reference planet climate. Palette swatches are not screenshots or physical device measurements.",
+  "checks": 123,
+  "failures": 0,
+  "actual_camera_weather_stale_focus_cases": 4,
+  "atlas_sha256": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+  "environment_sha256": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+  "sites": [
+    {
+      "actual_scene_caption": "Clear • wind 10 m/s",
+      "actual_scene_sky": "#a1c3d1",
+      "kind": "clear",
+      "loc": [
+        -0.606505855213087,
+        -0.342433599241287
+      ],
+      "night_sky": "#132239",
+      "noon_ambient": 0.737379457399151,
+      "noon_sky": "#a1c3d1",
+      "noon_sun": 1.03486990123212,
+      "precipitation_mm_day": 0.0,
+      "temperature_c": 0.0233943427689268,
+      "wind_m_s": 10.1448442813077
+    },
+    {
+      "actual_scene_caption": "Rainy day 6.5 mm/day • wind 12 m/s",
+      "actual_scene_sky": "#91adbb",
+      "kind": "rain",
+      "loc": [
+        -0.563324550932953,
+        0.392699081698724
+      ],
+      "night_sky": "#142033",
+      "noon_ambient": 0.631997835981476,
+      "noon_sky": "#91adbb",
+      "noon_sun": 0.868156767762449,
+      "precipitation_mm_day": 6.53886092495617,
+      "temperature_c": 3.12790761359728,
+      "wind_m_s": 11.7273212486563
+    },
+    {
+      "actual_scene_caption": "Snowy day 5.7 mm/day • wind 12 m/s • snow cover 3.0 m",
+      "actual_scene_sky": "#a9c2cd",
+      "kind": "snow",
+      "loc": [
+        -0.904311998087434,
+        0.392699081698724
+      ],
+      "night_sky": "#142134",
+      "noon_ambient": 0.638679940684455,
+      "noon_sky": "#a9c2cd",
+      "noon_sun": 0.651459362705869,
+      "precipitation_mm_day": 5.69030453513698,
+      "temperature_c": -18.9700817955686,
+      "wind_m_s": 11.7549076223886
+    },
+    {
+      "actual_scene_caption": "Storm 19.7 mm/day • wind 12 m/s",
+      "actual_scene_sky": "#697c88",
+      "kind": "storm",
+      "loc": [
+        -0.285878077392846,
+        0.392699081698724
+      ],
+      "night_sky": "#151e2c",
+      "noon_ambient": 0.536084680463081,
+      "noon_sky": "#697c88",
+      "noon_sun": 0.665679788760006,
+      "precipitation_mm_day": 19.7359756150231,
+      "temperature_c": 6.46906906449025,
+      "wind_m_s": 11.9757134775765
+    }
+  ]
+}

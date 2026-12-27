@@ -19,6 +19,11 @@ var _details:AcceptDialog
 var _detail_text:RichTextLabel
 var _status_button:Button
 var hud_bottom:=0.0
+const FrameObservation=preload("res://game/scripts/frame_observation.gd")
+var frame_observation=FrameObservation.new()
+var _benchmark_provider:Callable
+var _start_observation_button:Button
+var _copy_observation_button:Button
 
 func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,actions:Array,menu:Button,clock:HBoxContainer,map:TextureRect,clock_text:Label)->void:
 	_root=root;_headline=headline;_life=life;_work=work;_commands=commands;_actions=actions.duplicate();_menu=menu;_clock=clock;_map=map;_clock_text=clock_text
@@ -40,6 +45,35 @@ func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,
 	root.resized.connect(_queue_layout)
 	_queue_layout()
 
+func configure_observation(provider:Callable)->void:
+	_benchmark_provider=provider
+	_start_observation_button=_details.add_button("Start 15s test",true,"frame_start")
+	_copy_observation_button=_details.add_button("Copy report",true,"frame_copy")
+	_details.custom_action.connect(_observation_action)
+
+func _observation_action(action:String)->void:
+	if not _benchmark_provider.is_valid():return
+	if action=="frame_start":
+		var view:Variant=_benchmark_provider.call()
+		if view is Dictionary and frame_observation.begin(Time.get_ticks_usec(),view):
+			_details.hide()
+		else:
+			_detail_text.text+="\n\nWorld is still preparing or a test is already running."
+	elif action=="frame_copy" and not frame_observation.report.is_empty():
+		DisplayServer.clipboard_set(JSON.stringify(frame_observation.report,"  "))
+		_detail_text.text+="\nReport copied locally. Paste it into your message when ready."
+
+func observe_frame()->void:
+	if not frame_observation.running:return
+	var now:=Time.get_ticks_usec()
+	if frame_observation.sample(now):
+		var view:Variant=_benchmark_provider.call() if _benchmark_provider.is_valid() else {}
+		frame_observation.finish(now,view if view is Dictionary else {},FrameObservation.platform_observation())
+		if _details.visible:_set_detail_text()
+
+func interrupt_observation()->void:
+	frame_observation.interrupt()
+
 func register_card(card:Control,width:float)->void:
 	if card==null:return
 	_cards[card]=width
@@ -50,9 +84,16 @@ func register_card(card:Control,width:float)->void:
 	card.minimum_size_changed.connect(_queue_layout)
 	_queue_layout()
 
+func _set_detail_text()->void:
+	_detail_text.text=_headline.text+"\n\n"+_life.text+"\n\n"+_work.text+"\n\n"+_clock_text.text
+	if _benchmark_provider.is_valid():
+		_detail_text.text+="\n\nFrame observation (local only)\n"+frame_observation.readable()
+		_start_observation_button.disabled=frame_observation.running
+		_copy_observation_button.disabled=frame_observation.report.is_empty()
+
 func _open_details()->void:
 	if not is_instance_valid(_root):return
-	_detail_text.text=_headline.text+"\n\n"+_life.text+"\n\n"+_work.text+"\n\n"+_clock_text.text
+	_set_detail_text()
 	_details.popup_centered(Vector2i(int(minf(650.0,_root.size.x-36.0)),int(minf(420.0,_root.size.y-36.0))))
 
 func close_details_if_open()->bool:

@@ -350,6 +350,20 @@ func workshop_job_view(id:String)->Dictionary:
 	if not catalog.valid or not id.begins_with("BUILDJOB-") or not _jobs.has(id):return {"ok":false}
 	return {"ok":true,"version":VIEW_VERSION,"row":_workshop_job_row(id)}
 
+## Internal persistence cross-validation, not player presentation. Copy only
+## stable ID order and one scalar job reference at a time; no full history or
+## private escrow ledger needs to be resident in the secondary validator.
+func validation_job_ids()->Array:
+	return _jobs.keys()
+
+func validation_job(id:String)->Dictionary:
+	if not _jobs.has(id):return {}
+	var j:Dictionary=_jobs[id]
+	return {"id":str(j.id),"recipe_id":str(j.recipe_id),"station_type":str(j.station_type),"station_instance":str(j.station_instance),"status":str(j.status),"workers":int(j.workers),"started_at":int(j.started_at)}
+
+func validation_reservation_ids()->Array:
+	return _reservations.keys()
+
 func jobs_snapshot()->Dictionary:return _jobs.duplicate(true)
 
 
