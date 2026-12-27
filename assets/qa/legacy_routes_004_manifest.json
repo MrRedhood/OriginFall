@@ -1,0 +1,210 @@
+[
+  {
+    "id": "INF-000005",
+    "name": "Packed-earth cart road",
+    "runtime_triangles": {
+      "MASTER": 3200,
+      "R0": 800,
+      "R1": 288,
+      "R2": 72
+    },
+    "bounds_m_visual_only": [
+      5.300000190734863,
+      12.0,
+      0.12792062759399414
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000006",
+    "name": "Gravel farm lane",
+    "runtime_triangles": {
+      "MASTER": 3456,
+      "R0": 1056,
+      "R1": 368,
+      "R2": 72
+    },
+    "bounds_m_visual_only": [
+      5.300000190734863,
+      12.0,
+      0.13971002399921417
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000007",
+    "name": "Cobblestone town road",
+    "runtime_triangles": {
+      "MASTER": 1632,
+      "R0": 1632,
+      "R1": 492,
+      "R2": 156
+    },
+    "bounds_m_visual_only": [
+      5.400000095367432,
+      12.0,
+      0.22727233171463013
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000008",
+    "name": "Mountain switchback road",
+    "runtime_triangles": {
+      "MASTER": 3214,
+      "R0": 814,
+      "R1": 302,
+      "R2": 86
+    },
+    "bounds_m_visual_only": [
+      14.0,
+      14.0,
+      3.853793144226074
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000009",
+    "name": "Desert caravan track",
+    "runtime_triangles": {
+      "MASTER": 3232,
+      "R0": 832,
+      "R1": 320,
+      "R2": 104
+    },
+    "bounds_m_visual_only": [
+      5.300000190734863,
+      12.0,
+      0.41376906633377075
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000012",
+    "name": "Brick urban street",
+    "runtime_triangles": {
+      "MASTER": 1572,
+      "R0": 1572,
+      "R1": 324,
+      "R2": 108
+    },
+    "bounds_m_visual_only": [
+      5.400000095367432,
+      12.0,
+      0.30000001192092896
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000013",
+    "name": "Macadam regional road",
+    "runtime_triangles": {
+      "MASTER": 3296,
+      "R0": 896,
+      "R1": 288,
+      "R2": 72
+    },
+    "bounds_m_visual_only": [
+      6.5,
+      12.0,
+      0.1599999964237213
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000015",
+    "name": "Concrete arterial road",
+    "runtime_triangles": {
+      "MASTER": 144,
+      "R0": 144,
+      "R1": 120,
+      "R2": 96
+    },
+    "bounds_m_visual_only": [
+      7.599999904632568,
+      12.0,
+      0.23000000417232513
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000038",
+    "name": "Steam railway line",
+    "runtime_triangles": {
+      "MASTER": 232,
+      "R0": 232,
+      "R1": 136,
+      "R2": 88
+    },
+    "bounds_m_visual_only": [
+      3.200000047683716,
+      14.0,
+      0.4300000071525574
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000039",
+    "name": "Rail passing loop",
+    "runtime_triangles": {
+      "MASTER": 384,
+      "R0": 384,
+      "R1": 228,
+      "R2": 180
+    },
+    "bounds_m_visual_only": [
+      7.0,
+      14.0,
+      0.4300000071525574
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000055",
+    "name": "Canoe beach",
+    "runtime_triangles": {
+      "MASTER": 3224,
+      "R0": 824,
+      "R1": 312,
+      "R2": 96
+    },
+    "bounds_m_visual_only": [
+      10.0,
+      9.0,
+      0.8202433586120605
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000064",
+    "name": "Canal lock",
+    "runtime_triangles": {
+      "MASTER": 264,
+      "R0": 264,
+      "R1": 168,
+      "R2": 120
+    },
+    "bounds_m_visual_only": [
+      8.0,
+      13.0,
+      1.534999966621399
+    ],
+    "independent_nodes": true
+  },
+  {
+    "id": "INF-000078",
+    "name": "Taxiway",
+    "runtime_triangles": {
+      "MASTER": 168,
+      "R0": 168,
+      "R1": 96,
+      "R2": 72
+    },
+    "bounds_m_visual_only": [
+      10.800000190734863,
+      12.0,
+      0.27000001072883606
+    ],
+    "independent_nodes": true
+  }
+]

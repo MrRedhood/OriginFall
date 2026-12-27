@@ -15,7 +15,7 @@
 | Flora | 271 | [flora_status.md](docs/assets/flora_status.md) |
 | Food preparation | 34 | [food_status.md](docs/assets/food_status.md) |
 | Household | 30 | [household_status.md](docs/assets/household_status.md) |
-| Infrastructure | 44 | [infrastructure_status.md](docs/assets/infrastructure_status.md) |
+| Infrastructure | 57 | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
 | Vehicles | 139 | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
@@ -36,7 +36,7 @@
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
-| **TOTAL** | **3934** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3947** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4369,3 +4369,22 @@
 | ✅ | VEH-000185 | Sail-powered cargo clipper | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
 | ✅ | VEH-000186 | Floating river ambulance | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
 | ✅ | VEH-000187 | Tourist observation submarine | [Legacy priority civilian watercraft 003](docs/assets/legacy_priority_watercraft_003.md) |
+
+
+### Legacy priority exterior roads, transit and crossing modules 004 — 13 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | INF-000005 | Packed-earth cart road | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000006 | Gravel farm lane | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000007 | Cobblestone town road | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000008 | Mountain switchback road | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000009 | Desert caravan track | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000012 | Brick urban street | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000013 | Macadam regional road | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000015 | Concrete arterial road | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000038 | Steam railway line | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000039 | Rail passing loop | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000055 | Canoe beach | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000064 | Canal lock | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ | INF-000078 | Taxiway | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
