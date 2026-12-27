@@ -162,3 +162,7 @@ Ten standalone new civilian farm vehicle exterior silhouettes, canonically far m
 | ✅ | VEH-000094 | Electric commuter train — two compact low passenger car bodies with dense door/window rhythm and inert roof silhouette | 660 | 284 | map |
 
 Ten standalone new civilian field and rail vehicle exterior silhouettes, canonically far map/route token only. Ten decorative wheel roll clips, no real vehicle operation. No actual transport, mechanics, engineering, riders or physical Android FPS verification.
+
+
+## Legacy priority wave 2 — 49 new canonical civilian vehicle visuals
+49 additional individually named approved VEH primaries (20 air/rail, 18 road/farm, 11 watercraft) were selected from actual older source records, added to the new priority queue and now verified as independent visual exteriors. The canonical checked vehicle total is 139; new PVT and transport support visuals are tracked separately. [Air/rail](legacy_priority_air_rail_001.md) · [Road/farm](legacy_priority_road_agri_002.md) · [Watercraft](legacy_priority_watercraft_003.md). No real mechanisms or gameplay, no physical Android FPS claims.

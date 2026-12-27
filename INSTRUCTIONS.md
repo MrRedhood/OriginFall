@@ -1018,3 +1018,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority exterior roads, transit and crossing modules 004: [docs/assets/legacy_priority_routes_004.md](docs/assets/legacy_priority_routes_004.md) (new priority queue, 13 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- [Legacy priority wave 2 report](docs/assets/legacy_priority_wave2_report_20261227.md): 515 selected useful named concepts addressed, 514 new primaries and one non-counted alternative, 3,946 distinct checked primaries, zero named pending. [Canonical old-ID reconciliation](docs/assets/legacy_priority_wave2_old_id_reconciliation.json) tracks 201 newly checked canonical profiles and the road exception. Use old MD source records only to select genuinely useful missed visuals, add exact named priorities before modeling, and audit canonical shared/host crosswalk entries as well as visual names. No gameplay implementation or old catalog filler. Caves and buildings exterior-only.

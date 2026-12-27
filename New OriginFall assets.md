@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (27 December 2026): 3,432 unique checked primary assets; 949 newly created in this run.** All individually named priority requests have been addressed as checked primary art, visually appropriate reuse/variants, or the owner-approved exterior-only cave entrance replacement. See [run report](docs/assets/priority_production_run_20261227.md). Original category allocations below remain planning targets, not individually approved named designs.
+**Latest verified production checkpoint (27 December 2026): 3,946 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -3071,7 +3071,7 @@ Latest checked primary count: **3934**. These checked rows are no longer in the 
 
 | Status | Requested asset | Primary ID | Evidence |
 |---|---|---|---|
-| ✅ | Packed-earth cart road | INF-000005 | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
+| ✅ Variant | Packed-earth cart road | BLD-000038 / INF-000005 | [Legacy priority routes](docs/assets/legacy_priority_routes_004.md) — verified 12 m alternate of the already checked packed-earth road primary; no extra count. |
 | ✅ | Gravel farm lane | INF-000006 | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
 | ✅ | Cobblestone town road | INF-000007 | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
 | ✅ | Mountain switchback road | INF-000008 | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
@@ -3086,3 +3086,7 @@ Latest checked primary count: **3934**. These checked rows are no longer in the 
 | ✅ | Taxiway | INF-000078 | [Legacy priority exterior roads, transit and crossing modules 004](docs/assets/legacy_priority_routes_004.md) |
 
 Latest checked primary count: **3947**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+### Wave 2 final count reconciliation
+Canonically checked BLD-000038 already represented a 100 m packed-earth dirt road. The newly authored independently addressable 12 m INF-000005 road tile remains available as a verified modular alternative; it is not another counted primary. WTR-000084 represents paired lock gates only; INF-000064 is the genuinely distinct complete exterior canal-lock basin module. All 515 named requests are addressed; 514 count as new primaries. Total **3,946** unique checked primaries. No named entries pending. All building and cave art remains exterior-only.

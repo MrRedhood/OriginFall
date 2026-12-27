@@ -84,3 +84,7 @@ Five shared visual references, 25 host/composite candidates, 4 terrain-dependent
 | ✅ | INF-000123 | Orbital shipyard — open skeletal fictional cradle frame and paired closed service pods, no vehicle or fabrication equipment | 360 | 122 | map |
 
 14 existing host/composite candidates and one hidden tunnel profile. Canonical far map/route art only. No pressure, docking, propulsion, fabrication, navigation, engineering, operation or physical Android FPS verification.
+
+
+## Legacy priority wave 2 — 12 independent route primaries and one alternative
+56 canonical checked INF primaries. The updated source-profile crosswalk promotes 12 role-specific new independently authored route/terrain modules to checked primary while preserving INF-000005 as shared BLD-000038 with optional 12 m alternate. No routing or physical integrations implied. [Exact geometry and visual QA](legacy_priority_routes_004.md).
