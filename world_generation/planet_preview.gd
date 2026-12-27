@@ -18,6 +18,7 @@ func set_graphics_preferences(preferences:Dictionary)->void:
 		graphics_preferences=Graphics.normalize(preferences)
 		if is_inside_tree() and camera!=null and living!=null:Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 		_refresh_water_materials()
+		if is_inside_tree():_refresh_vegetation_lod(Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M)))
 		
 func set_requested_world(seed:int,restore:bool)->void:
 	# Controller configures this before adding the scene to the tree.
@@ -27,6 +28,7 @@ func set_requested_world(seed:int,restore:bool)->void:
 const World=preload("res://planet_world.gd")
 const Living=preload("res://game/scripts/living_world.gd")
 const Motion=preload("res://vegetation_motion.gd")
+const FloraLod=preload("res://game/scripts/vegetation_lod_policy.gd")
 const Solar=preload("res://game/scripts/solar_presentation.gd")
 var sun_light:DirectionalLight3D
 var sky_environment:Environment
@@ -38,6 +40,8 @@ const Pick=preload("res://game/scripts/asset_pick.gd")
 const ProductionCatalog=preload("res://production_catalog.gd")
 const IndependentSession=preload("res://game/scripts/independent_session.gd")
 const ConstructionPanel=preload("res://game/scripts/construction_panel.gd")
+const SiteFootprint=preload("res://game/scripts/site_footprint_preview.gd")
+var site_footprint
 const BuildingPresenter=preload("res://game/scripts/building_presenter.gd")
 const RecipeBook=preload("res://game/scripts/recipe_book_panel.gd")
 const GatherPanel=preload("res://game/scripts/nearby_gather_panel.gd")
@@ -74,6 +78,13 @@ var last_pick_ms:=-1000
 
 var living
 var motion=Motion.new()
+var flora_lod=FloraLod.new()
+var _flora_lod_focus:=Vector2i.ZERO
+var _flora_lod_profile:=""
+var _flora_lod_groups:Dictionary={}
+var _flora_lod_swaps:Dictionary={}
+var _flora_lod_missing:Dictionary={}
+var _prefer_flora_swap:=true
 var wind_cache:Dictionary={}
 var chunk_natural:Dictionary={}
 var plant_chunks:Dictionary={}
@@ -148,6 +159,11 @@ func _ready()->void:
 	construction_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	construction_panel.offset_left=-390;construction_panel.offset_right=-12;construction_panel.offset_top=142;construction_panel.offset_bottom=-12
 	construction_panel.hide()
+	site_footprint=SiteFootprint.new();add_child(site_footprint)
+	construction_panel.site_preview_changed.connect(_show_site_quote)
+	construction_panel.stock_reference_requested.connect(_open_stock_reference)
+	construction_panel.visibility_changed.connect(func():
+		if not construction_panel.visible:site_footprint.clear())
 	workshop_button=Button.new();workshop_button.text="Build & craft";workshop_button.position=Vector2(18,144);workshop_button.custom_minimum_size=Vector2(125,40);root.add_child(workshop_button);workshop_button.pressed.connect(_toggle_workshop)
 	workshop_status=Label.new();workshop_status.position=Vector2(445,153);workshop_status.add_theme_color_override("font_outline_color",UITheme.OUTLINE);workshop_status.add_theme_constant_override("outline_size",5);root.add_child(workshop_status)
 	recipe_book=RecipeBook.new();root.add_child(recipe_book)
@@ -255,6 +271,7 @@ func _season()->void:
 	if living!=null:living.request_days(91)
 
 func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
+	if site_footprint!=null:site_footprint.clear()
 	_camera_input_dirty=false
 	if not keep_gesture:_camera_gestures.reset()
 	stream_revision+=1
@@ -263,6 +280,7 @@ func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
 	if profile_panel!=null:profile_panel.close_profile()
 	for node in chunks.values():node.queue_free()
 	chunks.clear();pending.clear();decoration_queue.clear();chunk_natural.clear();plant_chunks.clear();dirty_chunks.clear();falling_nodes.clear()
+	_flora_lod_groups.clear();_flora_lod_swaps.clear()
 	if living!=null:living.clear_watches();living.reset_visual_focus()
 	# Mesh resource caches are bounded to the current biome; no global asset residency.
 	meshes.clear();pack_cache.clear();wind_cache.clear()
@@ -287,6 +305,7 @@ func _schedule()->void:
 	needed_cells=needed
 	for key in chunks.keys():
 		if key not in needed:
+			_drop_flora_lod_chunk(key)
 			chunks[key].queue_free();chunks.erase(key)
 			for item in chunk_natural.get(key,[]):plant_chunks.erase(item.id)
 			chunk_natural.erase(key);dirty_chunks.erase(key)
@@ -295,6 +314,7 @@ func _schedule()->void:
 	for key in needed:
 		if not chunks.has(key) and not (chunk_worker!=null and job_revision==stream_revision and key==job_cell):pending.append(key)
 	pending.sort_custom(func(a,b):return a.distance_squared_to(c)<b.distance_squared_to(c))
+	_refresh_vegetation_lod(c)
 	workshop_dirty=true
 	if living!=null:
 		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -395,11 +415,12 @@ func _queue_life_decorations(c:Vector2i,holder:Node3D)->void:
 		var falling:bool=v.state=="falling"
 		var key:=mesh_name+(":"+str(item.id) if falling else "")
 		item.growth_scale=v.get("growth_scale",1.0)
-		if not groups.has(key):groups[key]={"asset":asset,"mesh":mesh_name,"falling":falling,"items":[]}
+		var lod_eligible:bool=v.state=="mature" and mesh_name==asset+"_R1" and float(item.growth_scale)>=.999 and vegetation_bindings.has(asset) and flora_lod.has_variants(asset)
+		if not groups.has(key):groups[key]={"asset":asset,"mesh":mesh_name,"falling":falling,"lod_eligible":lod_eligible,"items":[]}
 		groups[key].items.append(item)
 	for key in groups:
 		var group:Dictionary=groups[key]
-		decoration_queue.append({"cell":c,"revision":stream_revision,"holder":holder,"id":group.asset,"mesh_name":group.mesh,"falling":group.falling,"items":group.items})
+		decoration_queue.append({"cell":c,"revision":stream_revision,"holder":holder,"id":group.asset,"mesh_name":group.mesh,"falling":group.falling,"lod_eligible":group.lod_eligible,"items":group.items})
 
 func _vegetation_changed(ids:Array)->void:
 	for id in ids:
@@ -410,6 +431,7 @@ func _process_dirty_vegetation()->void:
 	var c=dirty_chunks.keys()[0];dirty_chunks.erase(c)
 	if not chunks.has(c):return
 	var holder:Node3D=chunks[c]
+	_drop_flora_lod_chunk(c)
 	for i in range(decoration_queue.size()-1,-1,-1):
 		if decoration_queue[i].cell==c:decoration_queue.remove_at(i)
 	for node in holder.get_children():
@@ -426,6 +448,94 @@ func _update_vegetation_motion()->void:
 		if not v.visible or v.state!="falling":
 			row.node.multimesh.set_instance_transform(0,Transform3D(Basis().scaled(Vector3.ZERO),row.base.origin));falling_nodes.remove_at(i);continue
 		row.node.multimesh.set_instance_transform(0,living.journal.apply_visual(row.base,v))
+
+# Render-local chunk bands change only on camera-cell or quality changes.
+# No lifecycle writes or per-frame traversal of stationary vegetation.
+func _refresh_vegetation_lod(focus:Vector2i)->void:
+	var profile:String=graphics_preferences.profile
+	if focus==_flora_lod_focus and profile==_flora_lod_profile:return
+	var old_focus:=_flora_lod_focus
+	var old_profile:=_flora_lod_profile
+	_flora_lod_focus=focus;_flora_lod_profile=profile
+	if old_profile!="" and old_profile!=profile:
+		# Retain checked raw variants within the original eight-pack cap.
+		# Releasing only incompatible prepared motion variants avoids a
+		# texture-pack reload and duplicate texture residency on a toggle.
+		# Live MultiMeshes still own their meshes until the in-place swap.
+		for key in wind_cache.keys():
+			if (str(key).ends_with("_R0") and profile!="high") or (str(key).ends_with("_R2") and profile!="low"):wind_cache.erase(key)
+	for c in _flora_lod_groups:
+		if FloraLod.ring_tier(old_profile,c,old_focus)==FloraLod.ring_tier(profile,c,focus):continue
+		for ref in _flora_lod_groups[c]:
+			var node:=ref.get_ref() as MultiMeshInstance3D
+			if not is_instance_valid(node) or node.is_queued_for_deletion():continue
+			var id:String=node.get_meta("flora_lod_asset","")
+			var tier:String=_flora_tier(id,c)
+			if tier!=node.get_meta("flora_lod_tier","R1"):_flora_lod_swaps[node.get_instance_id()]={"cell":c,"node":ref,"revision":stream_revision}
+			else:_flora_lod_swaps.erase(node.get_instance_id())
+
+func _flora_tier(id:String,c:Vector2i)->String:
+	var tier:String=flora_lod.select(id,graphics_preferences.profile,c,_flora_lod_focus,true)
+	return "R1" if _flora_lod_missing.has(id+"_"+tier) else tier
+
+func _drop_flora_lod_chunk(c:Vector2i)->void:
+	for ref in _flora_lod_groups.get(c,[]):
+		var node:=ref.get_ref() as MultiMeshInstance3D
+		if is_instance_valid(node):_flora_lod_swaps.erase(node.get_instance_id())
+	_flora_lod_groups.erase(c)
+
+func _motion_mesh(id:String,raw:Mesh,mkey:String)->Mesh:
+	if not wind_cache.has(mkey):
+		if wind_cache.size()>=64:wind_cache.erase(wind_cache.keys()[0])
+		var tier:="R2" if mkey.ends_with("_R2") else "R0" if mkey.ends_with("_R0") else "R1"
+		wind_cache[mkey]=motion.build_mesh(raw,vegetation_bindings[id],tier,tier=="R2" and flora_lod.allowed(id,"R2"))
+	var mesh:Mesh=wind_cache[mkey]
+	motion.update_weather(mesh,living.climate if living!=null else {},living.visual_seconds if living!=null else 0.0)
+	return mesh
+
+func _request_decoration_pack(file:String)->bool:
+	if file.is_empty() or pack_cache.has(file) or pack_failures.has(file) or pack_requests.has(file) or pack_requests.size()>=2:return false
+	var path:="res://natural_assets/"+file
+	if not ResourceLoader.exists(path):pack_failures[file]=true;return true
+	var error:=ResourceLoader.load_threaded_request(path,"PackedScene",false,ResourceLoader.CACHE_MODE_IGNORE)
+	if error==OK:pack_requests[file]=path
+	else:pack_failures[file]=true
+	return true
+
+func _process_flora_lod_swap()->bool:
+	# At most four pending tickets examined and one actual mesh swap or
+	# pack request per frame; waiting groups rotate, never block other work.
+	for attempt in range(mini(4,_flora_lod_swaps.size())):
+		var ticket_id:Variant=null
+		for first in _flora_lod_swaps:
+			ticket_id=first;break
+		var q:Dictionary=_flora_lod_swaps[ticket_id];_flora_lod_swaps.erase(ticket_id)
+		var node:=q.node.get_ref() as MultiMeshInstance3D
+		if q.revision!=stream_revision or not is_instance_valid(node) or node.is_queued_for_deletion() or not chunks.has(q.cell) or node.get_parent()!=chunks[q.cell]:continue
+		var id:String=node.get_meta("flora_lod_asset","")
+		var tier:String=_flora_tier(id,q.cell)
+		if tier==node.get_meta("flora_lod_tier","R1"):continue
+		var start:=Time.get_ticks_msec()
+		var key:=id+"_"+tier
+		var file:String=binds.get(id,"")
+		if pack_failures.has(file) or file.is_empty():continue # keep actual prior visual
+		var raw:Mesh=_cached_mesh(id,file,key)
+		if wind_cache.has(key) or raw!=null:
+			# Existing instance transforms, phase data, picking metadata and
+			# node identity remain exactly unchanged. Never duplicate a plant.
+			node.multimesh.mesh=_motion_mesh(id,raw,key)
+			node.set_meta("flora_lod_tier",tier)
+			max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
+			return true
+		if pack_cache.has(file):
+			# Optional authored variant missing: keep/select canonical R1.
+			if tier!="R1":
+				_flora_lod_missing[key]=true
+				if node.get_meta("flora_lod_tier","R1")!="R1":_flora_lod_swaps[ticket_id]=q
+			continue
+		_flora_lod_swaps[ticket_id]=q
+		if _request_decoration_pack(file):return true
+	return false
 
 func _process_decorations()->void:
 	# Drop groups from unloaded chunks and stale anchors. At most two engine
@@ -452,23 +562,30 @@ func _process_decorations()->void:
 		pack_cache[file]=found
 		max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
 		return
+	var tried_swap:bool=false
+	if _prefer_flora_swap or decoration_queue.is_empty():
+		tried_swap=true
+		if _process_flora_lod_swap():
+			_prefer_flora_swap=false;return
 	for i in range(decoration_queue.size()):
 		var q:=decoration_queue[i]
 		var id:String=q.id
 		var file:String=binds.get(id,"")
 		if file.is_empty() or pack_failures.has(file):
-			decoration_queue.remove_at(i);return
-		var mesh:=_cached_mesh(id,file,q.get("mesh_name",id+"_R1"))
+			decoration_queue.remove_at(i);_prefer_flora_swap=true;return
+		var mkey:String=q.get("mesh_name",id+"_R1")
+		var tier:="R1"
+		if q.get("lod_eligible",false):
+			tier=_flora_tier(id,q.cell);mkey=id+"_"+tier
+		var mesh:=_cached_mesh(id,file,mkey)
+		if mesh==null and tier!="R1" and pack_cache.has(file):
+			_flora_lod_missing[mkey]=true;tier="R1";mkey=id+"_R1"
+			mesh=_cached_mesh(id,file,mkey)
 		if mesh!=null:
 			var start:=Time.get_ticks_msec()
 			var mm:MultiMesh
 			if vegetation_bindings.has(id):
-				var mkey:String=q.get("mesh_name",id+"_R1")
-				if not wind_cache.has(mkey):
-					if wind_cache.size()>=64:wind_cache.erase(wind_cache.keys()[0])
-					wind_cache[mkey]=motion.build_mesh(mesh,vegetation_bindings[id],"R1")
-				var wind_mesh:Mesh=wind_cache[mkey]
-				motion.update_weather(wind_mesh,living.climate if living!=null else {},living.visual_seconds if living!=null else 0.0)
+				var wind_mesh:Mesh=_motion_mesh(id,mesh,mkey)
 				var base_mesh:=_cached_mesh(id,file,id+"_R1")
 				var adjusted:Array=[]
 				for raw in q.items:
@@ -484,22 +601,21 @@ func _process_decorations()->void:
 					mm.set_instance_transform(j,Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*item.scale),item.position))
 			var node:=MultiMeshInstance3D.new();node.multimesh=mm;q.holder.add_child(node)
 			node.set_meta("inspect_items",q.items)
+			if q.get("lod_eligible",false):
+				node.set_meta("flora_lod_asset",id);node.set_meta("flora_lod_tier",tier)
+				if not _flora_lod_groups.has(q.cell):_flora_lod_groups[q.cell]=[]
+				_flora_lod_groups[q.cell].append(weakref(node))
 			if q.get("falling",false) and mm.instance_count==1:
 				falling_nodes.append({"node":node,"item":q.items[0],"base":mm.get_instance_transform(0)})
 			decoration_queue.remove_at(i)
 			max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
-			return
+			_prefer_flora_swap=true;return
 		if pack_cache.has(file):
 			# Checked pack without the needed mesh is a genuine binding error.
-			push_warning("Missing named R1 mesh: "+id+" in "+file);decoration_queue.remove_at(i);return
-		if not pack_requests.has(file) and pack_requests.size()<2:
-			var path:="res://natural_assets/"+file
-			if not ResourceLoader.exists(path):
-				pack_failures[file]=true;decoration_queue.remove_at(i);return
-			var error:=ResourceLoader.load_threaded_request(path,"PackedScene",false,ResourceLoader.CACHE_MODE_IGNORE)
-			if error==OK:pack_requests[file]=path
-			else:pack_failures[file]=true
-			return
+			push_warning("Missing named R1 mesh: "+id+" in "+file);decoration_queue.remove_at(i);_prefer_flora_swap=true;return
+		if _request_decoration_pack(file):
+			_prefer_flora_swap=true;return
+	if not tried_swap and _process_flora_lod_swap():_prefer_flora_swap=false
 
 func _cached_mesh(id:String,file:String,mesh_name:String="")->Mesh:
 	var selected:=mesh_name if not mesh_name.is_empty() else id+"_R1"
@@ -514,7 +630,8 @@ func _cached_mesh(id:String,file:String,mesh_name:String="")->Mesh:
 func _collect(n:Node,found:Dictionary)->void:
 	if n is MeshInstance3D:
 		var nm:=str(n.name)
-		if nm.ends_with("R1") or nm.ends_with("_seedling") or nm.ends_with("_harvested") or nm.ends_with("_dead") or nm.ends_with("_vegetative") or nm.ends_with("_flowering") or nm.ends_with("_stressed"):
+		var optional:bool=(nm.ends_with("_R0") and flora_lod.allowed(nm.trim_suffix("_R0"),"R0")) or (nm.ends_with("_R2") and flora_lod.allowed(nm.trim_suffix("_R2"),"R2"))
+		if optional or nm.ends_with("R1") or nm.ends_with("_seedling") or nm.ends_with("_harvested") or nm.ends_with("_dead") or nm.ends_with("_vegetative") or nm.ends_with("_flowering") or nm.ends_with("_stressed"):
 			found[nm]=n.mesh
 	for child in n.get_children():_collect(child,found)
 
@@ -651,6 +768,11 @@ func _open_asset_reference(asset_id:String)->void:
 	if recipe_book.open_asset_reference(asset_id):
 		profile_panel.close_profile();gather_panel.hide();construction_panel.hide()
 
+func _open_stock_reference(resource_id:String)->void:
+	if map_open or not construction_panel.visible or resource_id!=construction_panel._selected_stock_id:return
+	if recipe_book.open_resource_reference(resource_id):
+		construction_panel.hide();gather_panel.hide();profile_panel.close_profile()
+
 func _toggle_recipe_book()->void:
 	if recipe_book==null:return
 	if gather_panel!=null:gather_panel.hide()
@@ -658,6 +780,12 @@ func _toggle_recipe_book()->void:
 	construction_panel.hide()
 	if recipe_book.visible:recipe_book.hide()
 	else:recipe_book.open_guide()
+
+func _show_site_quote(quote:Dictionary)->void:
+	if site_footprint==null:return
+	if not construction_panel.visible or map_open or worker!=null or quote.is_empty():
+		site_footprint.clear();return
+	site_footprint.show_quote(world,quote,day)
 
 func _toggle_workshop()->void:
 	if workshop==null or not workshop.ready:return

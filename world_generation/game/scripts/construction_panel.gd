@@ -25,6 +25,11 @@ var _work_label:RichTextLabel
 var _recipe_label:RichTextLabel
 var _stock_label:RichTextLabel
 var _stock_search:LineEdit
+var _stock_picker:OptionButton
+var _stock_reference:Button
+var _stock_rows:Array=[]
+var _selected_stock_id:=""
+signal stock_reference_requested(resource_id:String)
 var _job_detail:RichTextLabel
 var _message:Label
 var _condition:CheckBox
@@ -37,6 +42,7 @@ var _clearance_button:Button
 var _clearance_rows:Array=[]
 var _selected_clearance:=""
 var _site_boundary_wait:=false
+signal site_preview_changed(quote:Dictionary)
 
 var _set_crew:Button
 var _cancel:Button
@@ -128,6 +134,9 @@ func _build_ui()->void:
 	_heading(col,"Available stocks")
 	_stock_search=LineEdit.new();_stock_search.placeholder_text="Search stocked resource";_stock_search.custom_minimum_size=Vector2(0,42);col.add_child(_stock_search);_stock_search.text_changed.connect(func(_text):_refresh_stock())
 	_stock_label=_info(col,50)
+	_stock_picker=_option(col,_select_stock)
+	_stock_reference=_button(col,"View selected stock in guide",_open_stock_reference)
+	_stock_reference.disabled=true
 	_button(col,"Refresh",refresh)
 	_message=Label.new();_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_message)
 
@@ -181,13 +190,29 @@ func refresh()->void:
 func _refresh_stock()->void:
 	if _production_view==null:return
 	var stock:Variant=_production_view.stock_snapshot(_stock_search.text,ProductionViewSource.MAX_STOCK)
+	_stock_rows=[]
 	if not ProductionViewSource.valid_stock(stock):
-		_stock_label.text="Stock view unavailable";return
+		_stock_label.text="Stock view unavailable";_fill(_stock_picker,[],"",func(_r):return "","No available stock");_selected_stock_id="";_stock_reference.disabled=true;return
+	_stock_rows=stock.rows
 	var shown:PackedStringArray=[]
-	for row in stock.rows:
+	for row in _stock_rows:
 		shown.append(str(row.name)+" "+str(int(row.units)))
 	var extra:="\n+"+str(int(stock.matches)-shown.size())+" additional matching types" if int(stock.matches)>shown.size() else ""
 	_stock_label.text=(", ".join(shown) if not shown.is_empty() else "none")+extra
+	var i:=_fill(_stock_picker,_stock_rows,_selected_stock_id,func(row):return str(row.name)+" • "+str(int(row.units)),"No available stock")
+	_select_stock(i)
+
+func _select_stock(i:int)->void:
+	_selected_stock_id=str(_stock_rows[i].id) if i>=0 and i<_stock_rows.size() else ""
+	_stock_reference.disabled=_selected_stock_id.is_empty() or _production.resource(_selected_stock_id).is_empty()
+
+func select_stock(id:String)->bool:
+	for i in _stock_rows.size():
+		if _stock_rows[i].id==id:_stock_picker.select(i);_select_stock(i);return true
+	return false
+
+func _open_stock_reference()->void:
+	if not _stock_reference.disabled and not _selected_stock_id.is_empty():stock_reference_requested.emit(_selected_stock_id)
 
 func waiting_for_site_boundary()->bool:
 	return visible and _site_boundary_wait
@@ -202,15 +227,23 @@ func _refresh_site()->void:
 	_clearance_detail.hide()
 	_clearance_button.hide()
 	_clearance_button.disabled=true
-	if _current_def.is_empty():_site_label.text="No building selected.";_place.disabled=true;return
+	if _current_def.is_empty():_site_label.text="No building selected.";_place.disabled=true;site_preview_changed.emit({});return
 	var d:Dictionary=_authority.definition(_current_def);var ctx:=_ctx()
 	var total:Dictionary={};var hours:=0
 	for st in d.stages:
 		hours+=int(st.labor_hours)
 		for k in st.materials:total[k]=int(total.get(k,0))+int(st.materials[k])
 	if not ctx.has("lat") or not ctx.has("lon"):
-		_site_label.text="Select a world location.\nTotal: "+str(hours)+" crew-hours\nMaterials: "+_resources(total,true);_place.disabled=true;return
+		_site_label.text="Select a world location.\nTotal: "+str(hours)+" crew-hours\nMaterials: "+_resources(total,true);_place.disabled=true;site_preview_changed.emit({});return
 	var a:Dictionary=_authority.assess(_current_def,float(ctx.lat),float(ctx.lon),int(ctx.get("day",_authority.current_day())),ctx.get("techs",[]),str(ctx.get("era","Stone Age")),_orientation_deg)
+	# Copy only the current assessed dimensions/location/status. No mutation
+	# or authorization enters the render outline.
+	var result:=str(a.get("result",""))
+	var visual_status:="pending" if a.get("reason")=="site_clearance_unavailable" else result
+	if not visual_status in ["suitable","conditional","prohibited","pending"] or not a.has("site_width_m") or not a.has("site_depth_m"):
+		site_preview_changed.emit({})
+	else:
+		site_preview_changed.emit({"definition_id":_current_def,"lat":float(ctx.lat),"lon":float(ctx.lon),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status})
 	var blockers:PackedStringArray=[]
 	for b in a.get("blockers",[]):blockers.append(str(b))
 	var cautions:PackedStringArray=[]

@@ -2,6 +2,9 @@
  "purpose": "offline_developer_evidence_only",
  "records": {
   "PFS-000001": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000001"
+   },
    "id": "PFS-000001",
    "lod_nodes": {
     "R0": [
@@ -21,6 +24,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000002": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000002"
+   },
    "id": "PFS-000002",
    "lod_nodes": {
     "R0": [
@@ -40,6 +46,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000003": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000003"
+   },
    "id": "PFS-000003",
    "lod_nodes": {
     "R0": [
@@ -59,6 +68,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000004": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000004"
+   },
    "id": "PFS-000004",
    "lod_nodes": {
     "R0": [
@@ -78,6 +90,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000005": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000005"
+   },
    "id": "PFS-000005",
    "lod_nodes": {
     "R0": [
@@ -97,6 +112,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000006": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000006"
+   },
    "id": "PFS-000006",
    "lod_nodes": {
     "R0": [
@@ -116,6 +134,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000007": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000007"
+   },
    "id": "PFS-000007",
    "lod_nodes": {
     "R0": [
@@ -135,6 +156,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000008": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000008"
+   },
    "id": "PFS-000008",
    "lod_nodes": {
     "R0": [
@@ -154,6 +178,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000009": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000009"
+   },
    "id": "PFS-000009",
    "lod_nodes": {
     "R0": [
@@ -173,6 +200,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000010": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000010"
+   },
    "id": "PFS-000010",
    "lod_nodes": {
     "R0": [
@@ -192,6 +222,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000011": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000011"
+   },
    "id": "PFS-000011",
    "lod_nodes": {
     "R0": [
@@ -211,6 +244,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000012": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000012"
+   },
    "id": "PFS-000012",
    "lod_nodes": {
     "R0": [
@@ -230,6 +266,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000013": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000013"
+   },
    "id": "PFS-000013",
    "lod_nodes": {
     "R0": [
@@ -249,6 +288,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000014": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000014"
+   },
    "id": "PFS-000014",
    "lod_nodes": {
     "R0": [
@@ -268,6 +310,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000015": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000015"
+   },
    "id": "PFS-000015",
    "lod_nodes": {
     "R0": [
@@ -287,6 +332,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000016": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000016"
+   },
    "id": "PFS-000016",
    "lod_nodes": {
     "R0": [
@@ -306,6 +354,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000017": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000017"
+   },
    "id": "PFS-000017",
    "lod_nodes": {
     "R0": [
@@ -325,6 +376,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000018": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000018"
+   },
    "id": "PFS-000018",
    "lod_nodes": {
     "R0": [
@@ -344,6 +398,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000019": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000019"
+   },
    "id": "PFS-000019",
    "lod_nodes": {
     "R0": [
@@ -363,6 +420,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000020": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000020"
+   },
    "id": "PFS-000020",
    "lod_nodes": {
     "R0": [
@@ -382,6 +442,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000021": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000021"
+   },
    "id": "PFS-000021",
    "lod_nodes": {
     "R0": [
@@ -401,6 +464,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000022": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000022"
+   },
    "id": "PFS-000022",
    "lod_nodes": {
     "R0": [
@@ -420,6 +486,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000023": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000023"
+   },
    "id": "PFS-000023",
    "lod_nodes": {
     "R0": [
@@ -439,6 +508,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000024": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000024"
+   },
    "id": "PFS-000024",
    "lod_nodes": {
     "R0": [
@@ -458,6 +530,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000025": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000025"
+   },
    "id": "PFS-000025",
    "lod_nodes": {
     "R0": [
@@ -477,6 +552,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000026": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000026"
+   },
    "id": "PFS-000026",
    "lod_nodes": {
     "R0": [
@@ -496,6 +574,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000027": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000027"
+   },
    "id": "PFS-000027",
    "lod_nodes": {
     "R0": [
@@ -515,6 +596,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000028": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000028"
+   },
    "id": "PFS-000028",
    "lod_nodes": {
     "R0": [
@@ -534,6 +618,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000029": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000029"
+   },
    "id": "PFS-000029",
    "lod_nodes": {
     "R0": [
@@ -553,6 +640,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000030": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000030"
+   },
    "id": "PFS-000030",
    "lod_nodes": {
     "R0": [
@@ -572,6 +662,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000031": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000031"
+   },
    "id": "PFS-000031",
    "lod_nodes": {
     "R0": [
@@ -591,6 +684,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000032": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000032"
+   },
    "id": "PFS-000032",
    "lod_nodes": {
     "R0": [
@@ -610,6 +706,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000033": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000033"
+   },
    "id": "PFS-000033",
    "lod_nodes": {
     "R0": [
@@ -629,6 +728,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000034": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000034"
+   },
    "id": "PFS-000034",
    "lod_nodes": {
     "R0": [
@@ -648,6 +750,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000035": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000035"
+   },
    "id": "PFS-000035",
    "lod_nodes": {
     "R0": [
@@ -667,6 +772,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000036": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000036"
+   },
    "id": "PFS-000036",
    "lod_nodes": {
     "R0": [
@@ -686,6 +794,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000037": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000037"
+   },
    "id": "PFS-000037",
    "lod_nodes": {
     "R0": [
@@ -705,6 +816,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000038": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000038"
+   },
    "id": "PFS-000038",
    "lod_nodes": {
     "R0": [
@@ -724,6 +838,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000039": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000039"
+   },
    "id": "PFS-000039",
    "lod_nodes": {
     "R0": [
@@ -743,6 +860,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000040": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000040"
+   },
    "id": "PFS-000040",
    "lod_nodes": {
     "R0": [
@@ -762,6 +882,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000041": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000041"
+   },
    "id": "PFS-000041",
    "lod_nodes": {
     "R0": [
@@ -781,6 +904,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000042": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000042"
+   },
    "id": "PFS-000042",
    "lod_nodes": {
     "R0": [
@@ -800,6 +926,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000043": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000043"
+   },
    "id": "PFS-000043",
    "lod_nodes": {
     "R0": [
@@ -819,6 +948,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000044": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000044"
+   },
    "id": "PFS-000044",
    "lod_nodes": {
     "R0": [
@@ -838,6 +970,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000045": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000045"
+   },
    "id": "PFS-000045",
    "lod_nodes": {
     "R0": [
@@ -857,6 +992,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000046": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000046"
+   },
    "id": "PFS-000046",
    "lod_nodes": {
     "R0": [
@@ -876,6 +1014,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000047": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000047"
+   },
    "id": "PFS-000047",
    "lod_nodes": {
     "R0": [
@@ -895,6 +1036,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000048": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000048"
+   },
    "id": "PFS-000048",
    "lod_nodes": {
     "R0": [
@@ -914,6 +1058,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000049": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000049"
+   },
    "id": "PFS-000049",
    "lod_nodes": {
     "R0": [
@@ -933,6 +1080,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000050": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000050"
+   },
    "id": "PFS-000050",
    "lod_nodes": {
     "R0": [
@@ -952,6 +1102,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000051": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000051"
+   },
    "id": "PFS-000051",
    "lod_nodes": {
     "R0": [
@@ -971,6 +1124,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000052": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000052"
+   },
    "id": "PFS-000052",
    "lod_nodes": {
     "R0": [
@@ -990,6 +1146,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000053": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000053"
+   },
    "id": "PFS-000053",
    "lod_nodes": {
     "R0": [
@@ -1009,6 +1168,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000054": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000054"
+   },
    "id": "PFS-000054",
    "lod_nodes": {
     "R0": [
@@ -1028,6 +1190,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000055": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000055"
+   },
    "id": "PFS-000055",
    "lod_nodes": {
     "R0": [
@@ -1047,6 +1212,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000056": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000056"
+   },
    "id": "PFS-000056",
    "lod_nodes": {
     "R0": [
@@ -1066,6 +1234,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000057": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000057"
+   },
    "id": "PFS-000057",
    "lod_nodes": {
     "R0": [
@@ -1085,6 +1256,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000058": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000058"
+   },
    "id": "PFS-000058",
    "lod_nodes": {
     "R0": [
@@ -1104,6 +1278,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000059": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000059"
+   },
    "id": "PFS-000059",
    "lod_nodes": {
     "R0": [
@@ -1123,6 +1300,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000060": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000060"
+   },
    "id": "PFS-000060",
    "lod_nodes": {
     "R0": [
@@ -1142,6 +1322,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000061": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000061"
+   },
    "id": "PFS-000061",
    "lod_nodes": {
     "R0": [
@@ -1161,6 +1344,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000062": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000062"
+   },
    "id": "PFS-000062",
    "lod_nodes": {
     "R0": [
@@ -1180,6 +1366,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000063": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000063"
+   },
    "id": "PFS-000063",
    "lod_nodes": {
     "R0": [
@@ -1313,6 +1502,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000070": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000070"
+   },
    "id": "PFS-000070",
    "lod_nodes": {
     "R0": [
@@ -1332,6 +1524,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000071": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000071"
+   },
    "id": "PFS-000071",
    "lod_nodes": {
     "R0": [
@@ -1351,6 +1546,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000072": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000072"
+   },
    "id": "PFS-000072",
    "lod_nodes": {
     "R0": [
@@ -1370,6 +1568,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000073": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000073"
+   },
    "id": "PFS-000073",
    "lod_nodes": {
     "R0": [
@@ -1389,6 +1590,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000074": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000074"
+   },
    "id": "PFS-000074",
    "lod_nodes": {
     "R0": [
@@ -1408,6 +1612,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000075": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000075"
+   },
    "id": "PFS-000075",
    "lod_nodes": {
     "R0": [
@@ -1427,6 +1634,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000076": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000076"
+   },
    "id": "PFS-000076",
    "lod_nodes": {
     "R0": [
@@ -1446,6 +1656,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000077": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000077"
+   },
    "id": "PFS-000077",
    "lod_nodes": {
     "R0": [
@@ -1465,6 +1678,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000078": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000078"
+   },
    "id": "PFS-000078",
    "lod_nodes": {
     "R0": [
@@ -1484,6 +1700,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000079": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000079"
+   },
    "id": "PFS-000079",
    "lod_nodes": {
     "R0": [
@@ -1503,6 +1722,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000080": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000080"
+   },
    "id": "PFS-000080",
    "lod_nodes": {
     "R0": [
@@ -1522,6 +1744,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000081": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000081"
+   },
    "id": "PFS-000081",
    "lod_nodes": {
     "R0": [
@@ -1541,6 +1766,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000082": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000082"
+   },
    "id": "PFS-000082",
    "lod_nodes": {
     "R0": [
@@ -1560,6 +1788,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000083": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000083"
+   },
    "id": "PFS-000083",
    "lod_nodes": {
     "R0": [
@@ -1579,6 +1810,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000084": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000084"
+   },
    "id": "PFS-000084",
    "lod_nodes": {
     "R0": [
@@ -1769,6 +2003,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000094": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000094"
+   },
    "id": "PFS-000094",
    "lod_nodes": {
     "R0": [
@@ -1788,6 +2025,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000095": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000095"
+   },
    "id": "PFS-000095",
    "lod_nodes": {
     "R0": [
@@ -1807,6 +2047,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000096": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000096"
+   },
    "id": "PFS-000096",
    "lod_nodes": {
     "R0": [
@@ -1826,6 +2069,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000097": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000097"
+   },
    "id": "PFS-000097",
    "lod_nodes": {
     "R0": [
@@ -1845,6 +2091,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000098": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000098"
+   },
    "id": "PFS-000098",
    "lod_nodes": {
     "R0": [
@@ -1864,6 +2113,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000099": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000099"
+   },
    "id": "PFS-000099",
    "lod_nodes": {
     "R0": [
@@ -1883,6 +2135,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000100": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000100"
+   },
    "id": "PFS-000100",
    "lod_nodes": {
     "R0": [
@@ -1902,6 +2157,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000101": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000101"
+   },
    "id": "PFS-000101",
    "lod_nodes": {
     "R0": [
@@ -1921,6 +2179,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000102": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000102"
+   },
    "id": "PFS-000102",
    "lod_nodes": {
     "R0": [
@@ -1940,6 +2201,9 @@
    "status": "exact_visual_observed"
   },
   "PFS-000103": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PFS-000103"
+   },
    "id": "PFS-000103",
    "lod_nodes": {
     "R0": [

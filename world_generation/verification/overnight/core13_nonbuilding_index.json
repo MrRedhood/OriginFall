@@ -1,0 +1,16 @@
+{
+  "verified_rows": 1904,
+  "packs": 223,
+  "mesh_names_owned": 7394,
+  "active_binding_refs": {
+    "stock_icon": 244,
+    "natural_visual": 313,
+    "vegetation_motion": 293,
+    "gather_profile": 110,
+    "animal_animation": 156
+  },
+  "statuses": {
+    "exact_visual_observed": 1904
+  },
+  "validation": "fixed_snapshot_visual_paths_plus_explicit_local_candidate_binding_overlay_and_staged_status_repairs"
+}

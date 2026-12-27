@@ -50,6 +50,12 @@ func _run()->void:
 	check(scene.living._at_boundary() and scene.workshop.synchronized(scene._current_game_day()),"Actual site assessment begins at safe simulation boundary")
 	scene._toggle_workshop()
 	check(scene.construction_panel.visible,"Actual build/craft overlay")
+	var stock_hash:String=JSON.stringify(scene.workshop.production.snapshot()).sha256_text()
+	check(scene.construction_panel.select_stock("maple_log"),"Actual gathered maple stock selectable")
+	scene.construction_panel._stock_reference.emit_signal("pressed")
+	check(scene.recipe_book.visible and not scene.construction_panel.visible and scene.recipe_book.selected_id=="maple_log" and scene.recipe_book.detail.text.contains("Uses"),"Actual stock button opens exact canonical resource guide")
+	check(stock_hash==JSON.stringify(scene.workshop.production.snapshot()).sha256_text(),"Stock reference creates or consumes nothing")
+	scene._toggle_workshop()
 	var c=scene.workshop.construction
 	var context:Dictionary=scene._workshop_context()
 	var site:Dictionary={}

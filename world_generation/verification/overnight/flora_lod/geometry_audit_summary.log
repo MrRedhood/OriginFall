@@ -1,0 +1,28 @@
+{
+  "bindings": 293,
+  "packs": 29,
+  "staged_glb_bytes": 60839660,
+  "R0_total_triangles": 168690,
+  "R1_total_triangles": 56207,
+  "R2_total_triangles": 17486,
+  "low_far_allowed": 100,
+  "low_far_R1_triangles": 21920,
+  "low_far_R2_triangles": 13367,
+  "high_near_allowed": 253,
+  "high_near_R1_triangles": 50013,
+  "high_near_R0_triangles": 147788,
+  "reasons": {
+    "R2_baked_card_or_planar": 161,
+    "R2_materials": 160,
+    "R2_bounds": 47,
+    "R0_bounds": 39,
+    "R2_ground_origin": 2,
+    "R0_detail_budget": 1,
+    "R2_insufficient_reduction": 14
+  },
+  "all_allowed_variant_material_indices_exact": true,
+  "low_far_extra_views_bytes_all_packs": 778062,
+  "low_far_extra_views_bytes_worst_eight_packs": 579990,
+  "high_near_extra_views_bytes_all_packs": 8538980,
+  "high_near_extra_views_bytes_worst_eight_packs": 3021748
+}

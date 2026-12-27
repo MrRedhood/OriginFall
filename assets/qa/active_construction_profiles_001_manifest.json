@@ -1,0 +1,3061 @@
+{
+  "schema": 1,
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "source_pack_count": 30,
+  "active_count": 95,
+  "new_icon_count": 95,
+  "preexisting_active_icons_preserved": 0,
+  "preexisting_icon_bindings_untouched": 88,
+  "atlas_size_px": [
+    960,
+    960
+  ],
+  "raw_rgba_bytes": 3686400,
+  "png_bytes": 710567,
+  "atlas_sha256": "ebbe137d8ea403fb00d8127055da548e46a5e499178a7469fe9680105d40fe8d",
+  "unique_tiles": 95,
+  "geometry_source": "actual approved R0 original GLB positions, indices, normals, exact albedo/normal texture or vertex colors, neutral lighting",
+  "records": [
+    {
+      "id": "BLD-000001",
+      "name": "Lean-to Branch Shelter",
+      "source_runtime_glb": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "source_glb_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "source_node": "BLD-000001_R0",
+      "source_triangles": 814,
+      "source_vertices": 1608,
+      "source_materials": [
+        {
+          "name": "OriginFall Primitive natural atlas",
+          "albedo_sha256": "e284cf7c7f079f176c27dd5137c26af70e1811bd1429a70bee026819e3327e82",
+          "normal_sha256": "42ed4244e39875c6e0703344fa5ae8dfa550ad2bd80767c4b2962c6dcd949b26",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "e7350c6e44c9fff6601eb5ebe3e81b84bcbf3c13fcb6a1e08c8ab55f5d5541c0",
+      "coverage_and_opaque_rgba_sha256": "baf6ff8a6ef376d8289157d3f4186edda341a9bfad7197bb1644fd34a3c86f1b",
+      "visible_pixels": 1433,
+      "alpha_bounds": [
+        5,
+        16,
+        90,
+        80
+      ]
+    },
+    {
+      "id": "BLD-000002",
+      "name": "Reed Windbreak",
+      "source_runtime_glb": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "source_glb_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "source_node": "BLD-000002_R0",
+      "source_triangles": 1876,
+      "source_vertices": 3698,
+      "source_materials": [
+        {
+          "name": "OriginFall Primitive natural atlas",
+          "albedo_sha256": "e284cf7c7f079f176c27dd5137c26af70e1811bd1429a70bee026819e3327e82",
+          "normal_sha256": "42ed4244e39875c6e0703344fa5ae8dfa550ad2bd80767c4b2962c6dcd949b26",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "15f73871f7f10fabe27b10f005aa8234cb0c8a0ae906070715f46cfd5a105976",
+      "coverage_and_opaque_rgba_sha256": "5998ecae6f4c45c1b3edd4d5574f54a31dd9d6ebf04b0b6314f92f42b520a7c2",
+      "visible_pixels": 2806,
+      "alpha_bounds": [
+        5,
+        12,
+        91,
+        84
+      ]
+    },
+    {
+      "id": "BLD-000003",
+      "name": "Hide Tent",
+      "source_runtime_glb": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "source_glb_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "source_node": "BLD-000003_R0",
+      "source_triangles": 539,
+      "source_vertices": 1073,
+      "source_materials": [
+        {
+          "name": "OriginFall Primitive natural atlas",
+          "albedo_sha256": "e284cf7c7f079f176c27dd5137c26af70e1811bd1429a70bee026819e3327e82",
+          "normal_sha256": "42ed4244e39875c6e0703344fa5ae8dfa550ad2bd80767c4b2962c6dcd949b26",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "be43505fb6983d544041a77c6dd956be8994eb10202e781ef15ddf90031e8af3",
+      "coverage_and_opaque_rgba_sha256": "55a7b71bc5f1c75d67da16bb54db7062c819a326458a845340cdf3f6a21db6f1",
+      "visible_pixels": 3629,
+      "alpha_bounds": [
+        6,
+        5,
+        90,
+        91
+      ]
+    },
+    {
+      "id": "BLD-000004",
+      "name": "Brushwood Dome Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "source_glb_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "source_node": "BLD-000004_R0",
+      "source_triangles": 1392,
+      "source_vertices": 2638,
+      "source_materials": [
+        {
+          "name": "OriginFall Primitive natural atlas",
+          "albedo_sha256": "e284cf7c7f079f176c27dd5137c26af70e1811bd1429a70bee026819e3327e82",
+          "normal_sha256": "42ed4244e39875c6e0703344fa5ae8dfa550ad2bd80767c4b2962c6dcd949b26",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "396f2e5322d55819fc9aa0d30e1316dcf533513aefbb88144cd29261133a0be6",
+      "coverage_and_opaque_rgba_sha256": "b2b3b12cff50e2136ebe1b4c19832fe104078a8f227f834d07b6083002efa397",
+      "visible_pixels": 3457,
+      "alpha_bounds": [
+        5,
+        14,
+        91,
+        82
+      ]
+    },
+    {
+      "id": "BLD-000005",
+      "name": "Grass-Thatch Roundhouse",
+      "source_runtime_glb": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "source_glb_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "source_node": "BLD-000005_R0",
+      "source_triangles": 1167,
+      "source_vertices": 2329,
+      "source_materials": [
+        {
+          "name": "OriginFall Primitive natural atlas",
+          "albedo_sha256": "e284cf7c7f079f176c27dd5137c26af70e1811bd1429a70bee026819e3327e82",
+          "normal_sha256": "42ed4244e39875c6e0703344fa5ae8dfa550ad2bd80767c4b2962c6dcd949b26",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "8e9c9883d32f19b67e33517fd6cfbd246688a9687924673440c2019c0351a8b9",
+      "coverage_and_opaque_rgba_sha256": "3f3ea1bb9ac812357e8f919db5d738f7d0466f5b4cc3251107d35642d811ccaf",
+      "visible_pixels": 3205,
+      "alpha_bounds": [
+        6,
+        14,
+        90,
+        82
+      ]
+    },
+    {
+      "id": "BLD-000008",
+      "name": "Timber Post Shelter",
+      "source_runtime_glb": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "source_glb_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "source_node": "BLD-000008_R0",
+      "source_triangles": 688,
+      "source_vertices": 1380,
+      "source_materials": [
+        {
+          "name": "OriginFall Primitive natural atlas",
+          "albedo_sha256": "e284cf7c7f079f176c27dd5137c26af70e1811bd1429a70bee026819e3327e82",
+          "normal_sha256": "42ed4244e39875c6e0703344fa5ae8dfa550ad2bd80767c4b2962c6dcd949b26",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "6518b9041503a44fcf4128202a3e22a264c73c96e7a82b85fd2153e3a5e1c55e",
+      "coverage_and_opaque_rgba_sha256": "1ffd736926e9ee9bb3ebeab94c24bb626bcf1318a786ba3b58d57ce96d964aab",
+      "visible_pixels": 1951,
+      "alpha_bounds": [
+        6,
+        14,
+        89,
+        82
+      ]
+    },
+    {
+      "id": "BLD-000010",
+      "name": "Raised Wetland Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "source_glb_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "source_node": "BLD-000010_R0",
+      "source_triangles": 1026,
+      "source_vertices": 2168,
+      "source_materials": [
+        {
+          "name": "OriginFall Primitive natural atlas",
+          "albedo_sha256": "e284cf7c7f079f176c27dd5137c26af70e1811bd1429a70bee026819e3327e82",
+          "normal_sha256": "42ed4244e39875c6e0703344fa5ae8dfa550ad2bd80767c4b2962c6dcd949b26",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "3fcc297e9d31f7efba579c1b3c124410773118ad5f1f180d953e19a903c7b19a",
+      "coverage_and_opaque_rgba_sha256": "6e834d18fbec72780bde7eaf0fc36424f39368acc57cde2c1d82c894b4c2cfdc",
+      "visible_pixels": 3627,
+      "alpha_bounds": [
+        6,
+        7,
+        89,
+        89
+      ]
+    },
+    {
+      "id": "BLD-000011",
+      "name": "Wattle-and-Daub Cottage",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000011_R0",
+      "source_triangles": 1586,
+      "source_vertices": 3168,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "ad57c9575007f99fb077496da0bae185852ef0e172b53c7aeddf4a3e77c7a3a1",
+      "coverage_and_opaque_rgba_sha256": "0de97cee0c2c5ab6d3f9314a82f96bd9779afc2ebe874c50f5c5f0e703cae84b",
+      "visible_pixels": 3141,
+      "alpha_bounds": [
+        6,
+        15,
+        90,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000012",
+      "name": "Adobe Brick House",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000012_R0",
+      "source_triangles": 1176,
+      "source_vertices": 2262,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "c73c45b81dcff04d37beb7b94a1ea3903696b46ce94ba50189d4f9da2486d955",
+      "coverage_and_opaque_rgba_sha256": "20833e0a30cc8e369ec974161c668b9b7c5e9c7bd029d71094f665285b0316f6",
+      "visible_pixels": 3240,
+      "alpha_bounds": [
+        5,
+        17,
+        91,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000013",
+      "name": "Fieldstone Cottage",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000013_R0",
+      "source_triangles": 1322,
+      "source_vertices": 2652,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        0,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "ee26bab4b001ffa6590b513c671c13fb605226801b352c702f9e88b1a07d1a4c",
+      "coverage_and_opaque_rgba_sha256": "c8895969a4ce3fd53fd52f59b1d8ff2b3fe0319a286d0d3c78e018cb3a93338d",
+      "visible_pixels": 3243,
+      "alpha_bounds": [
+        6,
+        15,
+        89,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000014",
+      "name": "Timber Longhouse",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000014_R0",
+      "source_triangles": 1490,
+      "source_vertices": 3184,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "d8eb070f10e799f9647ad2c161aac0491caf5459dd71628cc7760cf97261150b",
+      "coverage_and_opaque_rgba_sha256": "165f329fbdaeef69ddf904e4508ef05c14760e01b22e92201652f329b193f0b5",
+      "visible_pixels": 2037,
+      "alpha_bounds": [
+        6,
+        22,
+        89,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000015",
+      "name": "Courtyard Mudbrick House",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000015_R0",
+      "source_triangles": 1060,
+      "source_vertices": 2082,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "b7e59edc9ad2fa622b096e74a371c78d0aa391c4484275d008b9ce3e0e70a70e",
+      "coverage_and_opaque_rgba_sha256": "65666ba0da4a137419549d2b029b9a05cbfc4e2e91e0617112676a2cb7a2feb2",
+      "visible_pixels": 2660,
+      "alpha_bounds": [
+        5,
+        21,
+        91,
+        75
+      ]
+    },
+    {
+      "id": "BLD-000016",
+      "name": "Fired-Brick Cottage",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000016_R0",
+      "source_triangles": 1402,
+      "source_vertices": 2820,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "4ea6ee103af16959c4653926b574e7e065eb31a85fbc442cdabd3207578a0a88",
+      "coverage_and_opaque_rgba_sha256": "96d7ae561004bd5ba7fe22e9415580f5eca67483122f07bb9f7f586f8c07165d",
+      "visible_pixels": 3102,
+      "alpha_bounds": [
+        6,
+        16,
+        89,
+        80
+      ]
+    },
+    {
+      "id": "BLD-000017",
+      "name": "Stilt Village House",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000017_R0",
+      "source_triangles": 1270,
+      "source_vertices": 2580,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "f0c46ab24ee6d9e775109e0919da0b8439f04f164b9ef1b82026fc89d36165da",
+      "coverage_and_opaque_rgba_sha256": "c1dae8da7424514f49307a14b3a1a0dbe16732c9aa1dd2f6386629c7c7143c70",
+      "visible_pixels": 3152,
+      "alpha_bounds": [
+        5,
+        13,
+        89,
+        84
+      ]
+    },
+    {
+      "id": "BLD-000019",
+      "name": "Plastered Stone House",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Housing_002.glb",
+      "source_glb_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "source_node": "BLD-000019_R0",
+      "source_triangles": 1366,
+      "source_vertices": 2646,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "3bb1009270740dd97cfb8e182d4201dd6c59884a6810256702694e9662800e3e",
+      "coverage_and_opaque_rgba_sha256": "fe05bb74bbf06be98be8d473f9375863d5f496ec5586fb32393dd1eacfe48132",
+      "visible_pixels": 2991,
+      "alpha_bounds": [
+        7,
+        18,
+        90,
+        78
+      ]
+    },
+    {
+      "id": "BLD-000021",
+      "name": "Raised Basket Cache",
+      "source_runtime_glb": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "source_glb_sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "source_node": "BLD-000021_R0",
+      "source_triangles": 762,
+      "source_vertices": 1450,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "576a50aeb6d6035a0a5242e0006c4217b5f02a23b21964a603f749926f9030ce",
+      "coverage_and_opaque_rgba_sha256": "f20760abb296f7b9d12a5171a96265d4ccc9b12bb825fe61c3acf5883cae5a84",
+      "visible_pixels": 3139,
+      "alpha_bounds": [
+        8,
+        6,
+        87,
+        91
+      ]
+    },
+    {
+      "id": "BLD-000023",
+      "name": "Clay Jar Storehouse",
+      "source_runtime_glb": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "source_glb_sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "source_node": "BLD-000023_R0",
+      "source_triangles": 1236,
+      "source_vertices": 2444,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "4724e03f1c699f53a1f125fa40c14d442adf1a91f810713b02898f8fe3e95651",
+      "coverage_and_opaque_rgba_sha256": "f1f5a62fa5a2d52181178f7b57ffc6ea380e4247bf8142879889ae93c08b4f48",
+      "visible_pixels": 3422,
+      "alpha_bounds": [
+        6,
+        13,
+        90,
+        83
+      ]
+    },
+    {
+      "id": "BLD-000024",
+      "name": "Raised Timber Granary",
+      "source_runtime_glb": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "source_glb_sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "source_node": "BLD-000024_R0",
+      "source_triangles": 1018,
+      "source_vertices": 2028,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "7de2532c37c70d04ee528ce9e179fdb3cba5edac6d06615297614ad2e4a14193",
+      "coverage_and_opaque_rgba_sha256": "b92f37d75feb070e5254387ebdb690defba88d765a746992722fea38ec292206",
+      "visible_pixels": 3647,
+      "alpha_bounds": [
+        6,
+        10,
+        90,
+        86
+      ]
+    },
+    {
+      "id": "BLD-000025",
+      "name": "Smoke-Drying Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "source_glb_sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "source_node": "BLD-000025_R0",
+      "source_triangles": 634,
+      "source_vertices": 1290,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "f4999c00fb3be48c26b1b999a00e106c9cfa473f82989b22af72e7d73175766d",
+      "coverage_and_opaque_rgba_sha256": "e2463f14fb7cbfb04738211c66ed734e8501ebfc60c31aa199bd8d1a8874f747",
+      "visible_pixels": 3929,
+      "alpha_bounds": [
+        6,
+        9,
+        88,
+        87
+      ]
+    },
+    {
+      "id": "BLD-000027",
+      "name": "Community Granary",
+      "source_runtime_glb": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "source_glb_sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "source_node": "BLD-000027_R0",
+      "source_triangles": 1002,
+      "source_vertices": 2130,
+      "source_materials": [
+        {
+          "name": "OriginFall Early housing natural atlas",
+          "albedo_sha256": "0e1bcecd154f20c3cecc7f808e23122f057d0e0c871febb5530169935ec15aed",
+          "normal_sha256": "1e6ffd533b6da74f61254793d3224e3db3717613e9177860e77867f2b85ae6c4",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        96,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "3b12211213d111cfd822526702c9124e8fc8b0710b6e620ddda41fc17f0200c7",
+      "coverage_and_opaque_rgba_sha256": "1bb06c110c97a0ee914354e4699ac1ec26dc044edc19110b4e7ed100cf530339",
+      "visible_pixels": 2779,
+      "alpha_bounds": [
+        6,
+        19,
+        88,
+        77
+      ]
+    },
+    {
+      "id": "BLD-000031",
+      "name": "Communal Fire Hearth",
+      "source_runtime_glb": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "source_glb_sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "source_node": "BLD-000031_R0",
+      "source_triangles": 606,
+      "source_vertices": 1140,
+      "source_materials": [
+        {
+          "name": "OriginFall Settlement natural atlas",
+          "albedo_sha256": "81a45d1286f65eb47017e4c71a1ccd7cdaeb6e2cbf7ce94635636ec8096fdca3",
+          "normal_sha256": "4701a7880041356e3d1136f1baf9082ddfe655fe5675a5627af19657bdca72c6",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "d017ebcc745bac341c030855f95361c154d101662d1f984425864cf21c62aa3a",
+      "coverage_and_opaque_rgba_sha256": "5f0e6299a82d655fa82b64bf3ecdb02812103dd386d6cf25cc1368e92b99dbb8",
+      "visible_pixels": 2451,
+      "alpha_bounds": [
+        5,
+        26,
+        91,
+        70
+      ]
+    },
+    {
+      "id": "BLD-000032",
+      "name": "Rainwater Catchment Pit",
+      "source_runtime_glb": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "source_glb_sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "source_node": "BLD-000032_R0",
+      "source_triangles": 440,
+      "source_vertices": 828,
+      "source_materials": [
+        {
+          "name": "OriginFall Settlement natural atlas",
+          "albedo_sha256": "81a45d1286f65eb47017e4c71a1ccd7cdaeb6e2cbf7ce94635636ec8096fdca3",
+          "normal_sha256": "4701a7880041356e3d1136f1baf9082ddfe655fe5675a5627af19657bdca72c6",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "e89f0e2de0ef54a18475a37cbd8b6a230794c2428ca840c3601a8e07a6ac70f0",
+      "coverage_and_opaque_rgba_sha256": "2efa16c533d57ad243e8301cc5af712d2d79f6a210a50d8451be96e33b08288c",
+      "visible_pixels": 2054,
+      "alpha_bounds": [
+        5,
+        23,
+        91,
+        73
+      ]
+    },
+    {
+      "id": "BLD-000034",
+      "name": "Village Latrine",
+      "source_runtime_glb": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "source_glb_sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "source_node": "BLD-000034_R0",
+      "source_triangles": 720,
+      "source_vertices": 1440,
+      "source_materials": [
+        {
+          "name": "OriginFall Settlement natural atlas",
+          "albedo_sha256": "81a45d1286f65eb47017e4c71a1ccd7cdaeb6e2cbf7ce94635636ec8096fdca3",
+          "normal_sha256": "4701a7880041356e3d1136f1baf9082ddfe655fe5675a5627af19657bdca72c6",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "8cf9cb82b81cdcaeef6a40e1246a54a2b01bbac11ffc00bb17b4939ba3375aaf",
+      "coverage_and_opaque_rgba_sha256": "46c074851b8efa2bf0fba27fd877a211c9fc5e071c2f8a391db0f142b3e4adbc",
+      "visible_pixels": 3623,
+      "alpha_bounds": [
+        6,
+        12,
+        89,
+        84
+      ]
+    },
+    {
+      "id": "BLD-000037",
+      "name": "Village Meeting Shelter",
+      "source_runtime_glb": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "source_glb_sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "source_node": "BLD-000037_R0",
+      "source_triangles": 896,
+      "source_vertices": 1830,
+      "source_materials": [
+        {
+          "name": "OriginFall Settlement natural atlas",
+          "albedo_sha256": "81a45d1286f65eb47017e4c71a1ccd7cdaeb6e2cbf7ce94635636ec8096fdca3",
+          "normal_sha256": "4701a7880041356e3d1136f1baf9082ddfe655fe5675a5627af19657bdca72c6",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "9466c9ad11f7f2f9003dde26dce5288293207e47e97dfeebc7113aedaf652e2c",
+      "coverage_and_opaque_rgba_sha256": "677c2798d8348fc2f342157684b64ca691243ab44cb2a97b8d6600b31b33f673",
+      "visible_pixels": 1706,
+      "alpha_bounds": [
+        6,
+        19,
+        90,
+        78
+      ]
+    },
+    {
+      "id": "BLD-000040",
+      "name": "Village Pottery Kiln",
+      "source_runtime_glb": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "source_glb_sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "source_node": "BLD-000040_R0",
+      "source_triangles": 672,
+      "source_vertices": 1304,
+      "source_materials": [
+        {
+          "name": "OriginFall Settlement natural atlas",
+          "albedo_sha256": "81a45d1286f65eb47017e4c71a1ccd7cdaeb6e2cbf7ce94635636ec8096fdca3",
+          "normal_sha256": "4701a7880041356e3d1136f1baf9082ddfe655fe5675a5627af19657bdca72c6",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "2e416c4e843d2a215c508d7314feb02ba481f529c44ed4da0907a91e92082c90",
+      "coverage_and_opaque_rgba_sha256": "81a343abeb985e0d64c644fecc396c5582285c8f38ceff6e9eff65b5bbcbc6e5",
+      "visible_pixels": 2699,
+      "alpha_bounds": [
+        5,
+        15,
+        90,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000064",
+      "name": "Fish Drying Platform",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "source_glb_sha256": "eba83cb8df5d87e5d7f050c79ab827b48e62800fc2c2c014557aedbb8f4be617",
+      "source_node": "BLD-000064_R0",
+      "source_triangles": 1032,
+      "source_vertices": 2002,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "8b17ddc256b56feecc1826dd4a81fe20989160a0457c470c5c98c36ea8d785f9",
+      "coverage_and_opaque_rgba_sha256": "96ab7628b5407809f006b9edc544270ebcd63ee7ae8c3a66d52eea79df4497fc",
+      "visible_pixels": 1467,
+      "alpha_bounds": [
+        5,
+        25,
+        91,
+        71
+      ]
+    },
+    {
+      "id": "BLD-000075",
+      "name": "Grain Grinding Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Water_008.glb",
+      "source_glb_sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+      "source_node": "BLD-000075_R0",
+      "source_triangles": 970,
+      "source_vertices": 1890,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "3f395fafd20960f64d798460cbd1c721649c018c4636a951409a610d337e8162",
+      "coverage_and_opaque_rgba_sha256": "9997e0d27e4b589d266177b42d055f1fcb105296c9fb0e52e51c322c8582ca8e",
+      "visible_pixels": 2896,
+      "alpha_bounds": [
+        6,
+        17,
+        89,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000076",
+      "name": "Hand-Press Oil Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Water_008.glb",
+      "source_glb_sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+      "source_node": "BLD-000076_R0",
+      "source_triangles": 1132,
+      "source_vertices": 2166,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "28a88125fd72b18b58892acd7f4ab0ee825c235e13d0c80a088fedc690a6f9d5",
+      "coverage_and_opaque_rgba_sha256": "97031055ad09b5a7e227c0d2adf4dd21de9bc21c3d7bbea22d40495a736c2be6",
+      "visible_pixels": 3216,
+      "alpha_bounds": [
+        5,
+        17,
+        91,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000077",
+      "name": "Fermentation House",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Water_008.glb",
+      "source_glb_sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+      "source_node": "BLD-000077_R0",
+      "source_triangles": 1035,
+      "source_vertices": 2085,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "1df265ad4e8f706592c3696052c5830a1b3ca56f0ad29fab44ae9cde10305941",
+      "coverage_and_opaque_rgba_sha256": "2b93888680d68d72c2d17f1417d2132d5751db12676922b4ac27310e85090a22",
+      "visible_pixels": 3408,
+      "alpha_bounds": [
+        7,
+        15,
+        90,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000078",
+      "name": "Community Bread Oven",
+      "source_runtime_glb": "assets/runtime/buildings/Early_Water_008.glb",
+      "source_glb_sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+      "source_node": "BLD-000078_R0",
+      "source_triangles": 1007,
+      "source_vertices": 1987,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        192,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "7db1c8b65c0e6614e4ba240498a274bf51313fdf20982b0fd668805f0be73274",
+      "coverage_and_opaque_rgba_sha256": "1f95a0e2e72fad752a46e3e91edcef850582d7dfed0f695291f6d0bd4cf04247",
+      "visible_pixels": 2078,
+      "alpha_bounds": [
+        5,
+        21,
+        91,
+        76
+      ]
+    },
+    {
+      "id": "BLD-000085",
+      "name": "Smoke-Curing Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "source_glb_sha256": "894e82090ae4591fbd17df055f99ab6264e839f03494d65086620a5ff8ccd2a0",
+      "source_node": "BLD-000085_R0",
+      "source_triangles": 694,
+      "source_vertices": 1392,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "5541296ca7790004dd8ed64eb7c96855affa2f54a01aef4db8ba038f8d286619",
+      "coverage_and_opaque_rgba_sha256": "6203a1ed2f118dfa6c368f5009a47a8592bbbde7ec682947f1f8bb61eb821571",
+      "visible_pixels": 3502,
+      "alpha_bounds": [
+        6,
+        13,
+        89,
+        83
+      ]
+    },
+    {
+      "id": "BLD-000094",
+      "name": "Vegetable Tannery",
+      "source_runtime_glb": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "source_glb_sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd",
+      "source_node": "BLD-000094_R0",
+      "source_triangles": 1646,
+      "source_vertices": 3126,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "f57721bca7d3ec16b80f7d5415f5641b763627403380a0c4befb2c09101fbe3a",
+      "coverage_and_opaque_rgba_sha256": "f164e9aadb134bcc56eaece94a5bfef7629f9c38b6bad1a616afc102811172e8",
+      "visible_pixels": 2798,
+      "alpha_bounds": [
+        5,
+        18,
+        91,
+        78
+      ]
+    },
+    {
+      "id": "BLD-000095",
+      "name": "Leatherworking Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "source_glb_sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd",
+      "source_node": "BLD-000095_R0",
+      "source_triangles": 1121,
+      "source_vertices": 2143,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "40b9e650838e5d0cc07c696fb7439dfb6962adda64c5503b3165926d23deddda",
+      "coverage_and_opaque_rgba_sha256": "889eef0352c7157dae056b1f6935a2c58e58f2b19ac43d0abab71251462fdcf9",
+      "visible_pixels": 3401,
+      "alpha_bounds": [
+        5,
+        15,
+        91,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000100",
+      "name": "Felt-Making Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "source_glb_sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd",
+      "source_node": "BLD-000100_R0",
+      "source_triangles": 748,
+      "source_vertices": 1396,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "48f9c2dbed2bdbf73dad900440950ad7945649f3fa3429099e5d8982a5478979",
+      "coverage_and_opaque_rgba_sha256": "a802a8cee32a5c0eeb2da2533ad75b1df020d7f6fa8a3f82cdf379c863f23028",
+      "visible_pixels": 3160,
+      "alpha_bounds": [
+        6,
+        15,
+        90,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000103",
+      "name": "Butter-Churning Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "source_glb_sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079",
+      "source_node": "BLD-000103_R0",
+      "source_triangles": 769,
+      "source_vertices": 1553,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "d958bfd5a32edfd1d14a40782112190526adfe73896b2ec5f00322ebf9c18569",
+      "coverage_and_opaque_rgba_sha256": "6d5bfe4c7a6b768e345084649dd0539c6e2079c5000d0082c72a12530e25808a",
+      "visible_pixels": 3857,
+      "alpha_bounds": [
+        5,
+        10,
+        89,
+        86
+      ]
+    },
+    {
+      "id": "BLD-000104",
+      "name": "Cheesemaking Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "source_glb_sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079",
+      "source_node": "BLD-000104_R0",
+      "source_triangles": 1296,
+      "source_vertices": 2568,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "8ff42d70163a38c1f6d92dee009cfbeaa634085e97250f76f5a578462e755993",
+      "coverage_and_opaque_rgba_sha256": "338f60a14673e95137410c0686f276ea34b804b201a26f05adc9397e9d98b4ea",
+      "visible_pixels": 3048,
+      "alpha_bounds": [
+        6,
+        17,
+        88,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000106",
+      "name": "Dairy Processing House",
+      "source_runtime_glb": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "source_glb_sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079",
+      "source_node": "BLD-000106_R0",
+      "source_triangles": 1970,
+      "source_vertices": 3916,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "e810bb2985d260218c8e904299a171d01c549bb067dfe7d6a7a660a57d201345",
+      "coverage_and_opaque_rgba_sha256": "e0363c8765603b54ca1acf9fdce363e9aa3b8088a63714b212a815684aca3505",
+      "visible_pixels": 2914,
+      "alpha_bounds": [
+        6,
+        17,
+        90,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000112",
+      "name": "Flax Breaking Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "source_glb_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "source_node": "BLD-000112_R0",
+      "source_triangles": 844,
+      "source_vertices": 1662,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "9370b19a4d32ec9e5f322e0a885b1b0aff8af4ded735aef2e7f0bdb862cc169d",
+      "coverage_and_opaque_rgba_sha256": "ab2f8cb8d6f234478891f771a8494d718e95a171601805eba3075961230e72c2",
+      "visible_pixels": 2847,
+      "alpha_bounds": [
+        6,
+        16,
+        90,
+        80
+      ]
+    },
+    {
+      "id": "BLD-000114",
+      "name": "Cotton Ginning Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "source_glb_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "source_node": "BLD-000114_R0",
+      "source_triangles": 1274,
+      "source_vertices": 2462,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "b4c90e62e4c8d7405a82084c112bc91a685eb676b10bd56b0c44e607bef47bb2",
+      "coverage_and_opaque_rgba_sha256": "a064c3a1dc3b9037d0bc8f9f7b8b910877d44d80b1b7821f6a885f84c128a14b",
+      "visible_pixels": 3476,
+      "alpha_bounds": [
+        6,
+        14,
+        90,
+        82
+      ]
+    },
+    {
+      "id": "BLD-000116",
+      "name": "Herbal Drying House",
+      "source_runtime_glb": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "source_glb_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "source_node": "BLD-000116_R0",
+      "source_triangles": 822,
+      "source_vertices": 1638,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        288,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "3a18d38cd6734539908d1cbd82d420d9f97f172e5feb4c166beeac48ad9a13fa",
+      "coverage_and_opaque_rgba_sha256": "6955604d0dbbdb9381fbf8b944a8a91a08b6f456a92551e5e28edb05681595db",
+      "visible_pixels": 2193,
+      "alpha_bounds": [
+        6,
+        16,
+        89,
+        80
+      ]
+    },
+    {
+      "id": "BLD-000117",
+      "name": "Dye Extraction Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "source_glb_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "source_node": "BLD-000117_R0",
+      "source_triangles": 998,
+      "source_vertices": 1880,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "ef552f5d2a1e30af1bf137138f5aef842cd9ecdc8f53a2ff96784af3c266aa23",
+      "coverage_and_opaque_rgba_sha256": "49ebfe24b5e8d8616fcadad0669d05eb9fb5c804763f611d8d13ba4d8879dbfb",
+      "visible_pixels": 2727,
+      "alpha_bounds": [
+        5,
+        17,
+        90,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000118",
+      "name": "Basket Weaving Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "source_glb_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "source_node": "BLD-000118_R0",
+      "source_triangles": 715,
+      "source_vertices": 1455,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "889779cb0e5a5a7d2f16c5e7935716257ef553f4a78e6a604c3c0c6272ce6fb8",
+      "coverage_and_opaque_rgba_sha256": "2e97e451d969553a7c8c53bcc7d2b15af6b98739181d1ef5138781777fd5e1cd",
+      "visible_pixels": 2790,
+      "alpha_bounds": [
+        6,
+        13,
+        90,
+        83
+      ]
+    },
+    {
+      "id": "BLD-000119",
+      "name": "Rope-Making Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "source_glb_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "source_node": "BLD-000119_R0",
+      "source_triangles": 262,
+      "source_vertices": 488,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "79534a89faab9a3eddad95f6a7b42357edd113588be7c484ae12ef4728fa3253",
+      "coverage_and_opaque_rgba_sha256": "237de8e067f2b2f8a04e6a514b78f7354d24ff36d182253f344df2b03ccf0858",
+      "visible_pixels": 1440,
+      "alpha_bounds": [
+        6,
+        22,
+        90,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000120",
+      "name": "Plant Starch Processing Hut",
+      "source_runtime_glb": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "source_glb_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "source_node": "BLD-000120_R0",
+      "source_triangles": 1112,
+      "source_vertices": 2094,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "832b26d699cd8bc08acf064d559a5c6392898e58771c5cbbcda2d0d557e99f43",
+      "coverage_and_opaque_rgba_sha256": "30f316a878a8bd7401e46252c7fe1a455fcff6d883803bbf3c3ee51102876fa3",
+      "visible_pixels": 3149,
+      "alpha_bounds": [
+        6,
+        15,
+        91,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000132",
+      "name": "Timber Drying Shelter",
+      "source_runtime_glb": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "source_glb_sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814",
+      "source_node": "BLD-000132_R0",
+      "source_triangles": 1808,
+      "source_vertices": 3630,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "b18e091f6c44cb33a46d34a19e35134ba7b731aa0b59fe210b91b31ee8b3980d",
+      "coverage_and_opaque_rgba_sha256": "a455747151b9928acbca82d99574a861f05b4f48d1cdc647b67c91c18b2463b2",
+      "visible_pixels": 2636,
+      "alpha_bounds": [
+        6,
+        18,
+        90,
+        78
+      ]
+    },
+    {
+      "id": "BLD-000133",
+      "name": "Primitive Wood Splitting Yard",
+      "source_runtime_glb": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "source_glb_sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814",
+      "source_node": "BLD-000133_R0",
+      "source_triangles": 606,
+      "source_vertices": 1118,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "5e4ff7dcff1edabc159a549df13d10b12f841e0fb520a89b49f67dede7069ba4",
+      "coverage_and_opaque_rgba_sha256": "19fa925a73af9589702bfff2fd2cc0d065f9f4f7811a9e0b735510e9b43ee129",
+      "visible_pixels": 1482,
+      "alpha_bounds": [
+        5,
+        26,
+        91,
+        70
+      ]
+    },
+    {
+      "id": "BLD-000139",
+      "name": "Electric Sawmill",
+      "source_runtime_glb": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "source_glb_sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814",
+      "source_node": "BLD-000139_R0",
+      "source_triangles": 1888,
+      "source_vertices": 3622,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "ffdb5a67ffde4223d0c4431f432d07181612f316706b8695ba9b14005c54773b",
+      "coverage_and_opaque_rgba_sha256": "6e6aa15c20e22f30192a13f2e1af4090a3f7116335153dc34b6331ee1d2e440f",
+      "visible_pixels": 2776,
+      "alpha_bounds": [
+        6,
+        20,
+        91,
+        76
+      ]
+    },
+    {
+      "id": "BLD-000158",
+      "name": "Timber Frame Construction Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "source_glb_sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d",
+      "source_node": "BLD-000158_R0",
+      "source_triangles": 1312,
+      "source_vertices": 2460,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "7c39ae7d3955344e09957b1e598b99af8463be5375ad1dbf4f940fd99e19a5f2",
+      "coverage_and_opaque_rgba_sha256": "aa77b9b25e76469ec8a923b6218b0173162ec4d6c5ff8d3a946bfdd4bdeaf3f8",
+      "visible_pixels": 1838,
+      "alpha_bounds": [
+        5,
+        20,
+        91,
+        76
+      ]
+    },
+    {
+      "id": "BLD-000159",
+      "name": "Plywood and Veneer Factory",
+      "source_runtime_glb": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "source_glb_sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d",
+      "source_node": "BLD-000159_R0",
+      "source_triangles": 844,
+      "source_vertices": 1666,
+      "source_materials": [
+        {
+          "name": "OriginFall Shore natural atlas",
+          "albedo_sha256": "26a0db3d8ccd4a617ead5620e32e18e8b2aa731706bee3241b5b526070332808",
+          "normal_sha256": "30f332b201231ca6ec5d25be9f9c43ca331f1276a044833a7fef4f67c3750724",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "9c2f292e67da4a8d3eb5ed8a7aedfad377faf9fee7c42c8fd0d14cf753af0181",
+      "coverage_and_opaque_rgba_sha256": "4cb4e4effa28c771130fe6ee9ccaecc53a497eac2bb9c59ee307bcd682b18bb2",
+      "visible_pixels": 2481,
+      "alpha_bounds": [
+        5,
+        21,
+        91,
+        75
+      ]
+    },
+    {
+      "id": "BLD-000195",
+      "name": "Stonecutting Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "source_glb_sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+      "source_node": "BLD-000195_R0",
+      "source_triangles": 1324,
+      "source_vertices": 2646,
+      "source_materials": [
+        {
+          "name": "OriginFall Mineral ore atlas",
+          "albedo_sha256": "cae54f9ffcd1bc6a03b5869d4655c8c74305c0dd8b6704b2a78e9354c430e456",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        384,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "b5790ee054403157d6217c1d2231c4f593177955851b39683a983481f00f9874",
+      "coverage_and_opaque_rgba_sha256": "ceca83ebb2d5af4f59910dc0752545df5417528901c54de2dd4e3ce75a9dd0ff",
+      "visible_pixels": 2723,
+      "alpha_bounds": [
+        6,
+        19,
+        88,
+        77
+      ]
+    },
+    {
+      "id": "BLD-000196",
+      "name": "Stone Polishing Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "source_glb_sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+      "source_node": "BLD-000196_R0",
+      "source_triangles": 1242,
+      "source_vertices": 2484,
+      "source_materials": [
+        {
+          "name": "OriginFall Mineral ore atlas",
+          "albedo_sha256": "cae54f9ffcd1bc6a03b5869d4655c8c74305c0dd8b6704b2a78e9354c430e456",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "ac6b8c991508d8e078389932be75f981cf7cbb6c0170ca7727893c3b41472962",
+      "coverage_and_opaque_rgba_sha256": "20dd129f1913b455d237e186af55039e6d2777a9dcf3e57113e588f80772e6bf",
+      "visible_pixels": 3065,
+      "alpha_bounds": [
+        6,
+        17,
+        90,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000197",
+      "name": "Gravel Screening Yard",
+      "source_runtime_glb": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "source_glb_sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+      "source_node": "BLD-000197_R0",
+      "source_triangles": 1792,
+      "source_vertices": 3384,
+      "source_materials": [
+        {
+          "name": "OriginFall Mineral ore atlas",
+          "albedo_sha256": "cae54f9ffcd1bc6a03b5869d4655c8c74305c0dd8b6704b2a78e9354c430e456",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "fccbdaecaa2bb917475bb1f1be7ac72c30ad9bdf71f73432ea7cb3ffd243bda1",
+      "coverage_and_opaque_rgba_sha256": "a1a703ea2abbd5d849f00233a4a25aafab462d00b3ab7ee789928ce725987f8a",
+      "visible_pixels": 1516,
+      "alpha_bounds": [
+        6,
+        23,
+        91,
+        73
+      ]
+    },
+    {
+      "id": "BLD-000221",
+      "name": "Copper Casting Foundry",
+      "source_runtime_glb": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "source_glb_sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027",
+      "source_node": "BLD-000221_R0",
+      "source_triangles": 1104,
+      "source_vertices": 2288,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "6f383746bdc3f12b2d57a438997acfc292fddb0b32315456f77c330e3a2741dc",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "4fca2e8445fe492ac1a5aa7b13386e08afe46ff241d82f5ecb6d393270fcf127",
+      "coverage_and_opaque_rgba_sha256": "3f19e21303e7b07ce14fab310a09733a6f9334f25563beda526d940d416f38f3",
+      "visible_pixels": 2168,
+      "alpha_bounds": [
+        5,
+        20,
+        91,
+        76
+      ]
+    },
+    {
+      "id": "BLD-000223",
+      "name": "Bronze Casting Foundry",
+      "source_runtime_glb": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "source_glb_sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027",
+      "source_node": "BLD-000223_R0",
+      "source_triangles": 1126,
+      "source_vertices": 2268,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "6f383746bdc3f12b2d57a438997acfc292fddb0b32315456f77c330e3a2741dc",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "1694fd9e3ff47f10f0592f0d2b78e5b1baa48925429a9ea846eb649d6c991f36",
+      "coverage_and_opaque_rgba_sha256": "0c0c9b473261af3220d7810c7db912142d218a839b9f38154167e37dc5d7e47f",
+      "visible_pixels": 2231,
+      "alpha_bounds": [
+        5,
+        22,
+        91,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000225",
+      "name": "Steel Casting Foundry",
+      "source_runtime_glb": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "source_glb_sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027",
+      "source_node": "BLD-000225_R0",
+      "source_triangles": 1642,
+      "source_vertices": 3396,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "6f383746bdc3f12b2d57a438997acfc292fddb0b32315456f77c330e3a2741dc",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "9add0422ed98bf3749f440fad2df4d87e15501c5699a248cc9d7b2ea9db109f4",
+      "coverage_and_opaque_rgba_sha256": "dd8ff624d237935f59417dbcf60266ae027b3547aeac78ec7d1dc6e0021566f5",
+      "visible_pixels": 2275,
+      "alpha_bounds": [
+        5,
+        22,
+        91,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000234",
+      "name": "Iron Forging Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "source_glb_sha256": "8b4aa7e47d442ff3dfe42b4efc025e4f5dd7aae81fe849bdd5c4d4580a702e74",
+      "source_node": "BLD-000234_R0",
+      "source_triangles": 1366,
+      "source_vertices": 2852,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "6f383746bdc3f12b2d57a438997acfc292fddb0b32315456f77c330e3a2741dc",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "3129a2e43a5444f3865aae5839cfd7e0e6053e8f76f60b12f273e8c87235a3e4",
+      "coverage_and_opaque_rgba_sha256": "5082d0f9a5119df2463f1ee0afcb2e9fb75dd9c8982f505be1ab7dfb2d4d8c08",
+      "visible_pixels": 2655,
+      "alpha_bounds": [
+        5,
+        15,
+        91,
+        81
+      ]
+    },
+    {
+      "id": "BLD-000235",
+      "name": "Steel Forging Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "source_glb_sha256": "8b4aa7e47d442ff3dfe42b4efc025e4f5dd7aae81fe849bdd5c4d4580a702e74",
+      "source_node": "BLD-000235_R0",
+      "source_triangles": 1632,
+      "source_vertices": 3198,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "6f383746bdc3f12b2d57a438997acfc292fddb0b32315456f77c330e3a2741dc",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "b8aea40ed5111cfb05588bd71f9156126d86d646be0bebb19fe0663224917d36",
+      "coverage_and_opaque_rgba_sha256": "8e8a19de431ae1e01cb19bda332191d164166035438f9335d56464c3d71da0f8",
+      "visible_pixels": 2395,
+      "alpha_bounds": [
+        6,
+        18,
+        91,
+        78
+      ]
+    },
+    {
+      "id": "BLD-000241",
+      "name": "Copper Metal Finishing Works",
+      "source_runtime_glb": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "source_glb_sha256": "f360898aa7123dfc78b269de6917c72766f8fa61b8e6f1ff27c1dbcd72a1e388",
+      "source_node": "BLD-000241_R0",
+      "source_triangles": 728,
+      "source_vertices": 1446,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "6f383746bdc3f12b2d57a438997acfc292fddb0b32315456f77c330e3a2741dc",
+          "normal_sha256": "288fc1ad8849fb295b7496e13aecd1a38dacefdd6712c50a71086325641878af",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "4508b83955d23fe71ce445f805c7fba561cadd0ede11c423e5ee3d9729b1611d",
+      "coverage_and_opaque_rgba_sha256": "f7b5ecad5247c033eb17da2264e7cfd3a61ff2bc73efbdb59a5bfab033c53f45",
+      "visible_pixels": 2152,
+      "alpha_bounds": [
+        5,
+        22,
+        91,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000262",
+      "name": "Fired Clay Kiln Complex",
+      "source_runtime_glb": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "source_glb_sha256": "1ff94b19ead9279b49efcf0d8ff6ca0e8ace79aeb428b2b3a1a8b953fe2f4237",
+      "source_node": "BLD-000262_R0",
+      "source_triangles": 477,
+      "source_vertices": 965,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "c815730ad79f75bebfaa0a890366c712ad95845e145e69f3b86f462bea217add",
+      "coverage_and_opaque_rgba_sha256": "0eb93ba4565d853d70dbecf461033fba76dbbac5c2ded2bf73e4b42afb82a7fa",
+      "visible_pixels": 1795,
+      "alpha_bounds": [
+        5,
+        23,
+        91,
+        73
+      ]
+    },
+    {
+      "id": "BLD-000282",
+      "name": "Fired Clay Tile Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "source_glb_sha256": "254e1b5502de428e35c4a6d11ec68fbe86337d64a021c737921afbf77beed702",
+      "source_node": "BLD-000282_R0",
+      "source_triangles": 974,
+      "source_vertices": 2028,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        480,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "0ca21e3bf277d507bf0d5d7f37359294a0a68c10869a4d39ef8e88343e3dcdfa",
+      "coverage_and_opaque_rgba_sha256": "3be1e0e62950b797c63f666eda0f9ded9311f7b08059c7fcffa3c78bad7cf9a0",
+      "visible_pixels": 2306,
+      "alpha_bounds": [
+        5,
+        20,
+        91,
+        76
+      ]
+    },
+    {
+      "id": "BLD-000298",
+      "name": "Gypsum Masonry Works",
+      "source_runtime_glb": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "source_glb_sha256": "1bcddf320caeb2fbdf190fbdeae703077b965fed47e022e5b6619eeb0c666ee8",
+      "source_node": "BLD-000298_R0",
+      "source_triangles": 1392,
+      "source_vertices": 2764,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "09c562c2b936407c0ab220be1fe4145260ec9ed3ec886d3d2e5e6d59b968ab9c",
+      "coverage_and_opaque_rgba_sha256": "4420bf46b35efb063868c584ddcb5acd8f1f7d7631ff9060a410646300655675",
+      "visible_pixels": 2143,
+      "alpha_bounds": [
+        6,
+        22,
+        90,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000299",
+      "name": "Concrete Masonry Works",
+      "source_runtime_glb": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "source_glb_sha256": "1bcddf320caeb2fbdf190fbdeae703077b965fed47e022e5b6619eeb0c666ee8",
+      "source_node": "BLD-000299_R0",
+      "source_triangles": 1266,
+      "source_vertices": 2656,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "e8e94bafbe269cac399abfac71a0abf5eefbd014d8088cda3503b5b3835b310d",
+      "coverage_and_opaque_rgba_sha256": "3ff67100c6d6b2e343f26eb3920b54b35aa34294d4ab3c3c904ac086e10bb847",
+      "visible_pixels": 2027,
+      "alpha_bounds": [
+        5,
+        22,
+        90,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000311",
+      "name": "Wheat Grinding Mill",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "source_glb_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "source_node": "BLD-000311_R0",
+      "source_triangles": 1470,
+      "source_vertices": 2972,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "17a4f4bafe700ddd9a362b257f7ecafaf068c3ca9f9ccdaa5e7243c7b64eac79",
+      "coverage_and_opaque_rgba_sha256": "ad1ea749b21e4b80bd27e9b3349ac8c9b7ecddf3c270819fbb393b38e9cd25f8",
+      "visible_pixels": 2132,
+      "alpha_bounds": [
+        6,
+        21,
+        91,
+        75
+      ]
+    },
+    {
+      "id": "BLD-000313",
+      "name": "Rye Grinding Mill",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "source_glb_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "source_node": "BLD-000313_R0",
+      "source_triangles": 1168,
+      "source_vertices": 2346,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "7b572bd523fcdb7609c9cd3801e83b16fc07422d7603f465ee6abe27a77be433",
+      "coverage_and_opaque_rgba_sha256": "fc8e7ef7944f6c3a10cb3d48f80153f113bc6d9fdbfdcd1e55fcdd77ae97d6b8",
+      "visible_pixels": 2399,
+      "alpha_bounds": [
+        5,
+        17,
+        90,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000314",
+      "name": "Oat Grinding Mill",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "source_glb_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "source_node": "BLD-000314_R0",
+      "source_triangles": 1482,
+      "source_vertices": 2856,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "586c4a2402cede360e51fddeb356c02b0300e232ebaec2d0d63c2fe389c407fb",
+      "coverage_and_opaque_rgba_sha256": "bd4490e701d8198d9638f1a81043a0bab9267b3baf20244c29b2aff4514e184e",
+      "visible_pixels": 2398,
+      "alpha_bounds": [
+        6,
+        21,
+        91,
+        75
+      ]
+    },
+    {
+      "id": "BLD-000315",
+      "name": "Rice Grinding Mill",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "source_glb_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "source_node": "BLD-000315_R0",
+      "source_triangles": 1492,
+      "source_vertices": 3072,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "38fbb8323f9b8ef1d95005bf5186733166791f889c8852f8d078229860f81718",
+      "coverage_and_opaque_rgba_sha256": "b6e02ed370f49935536ae9d020fedbebb37594b8d2aa245bc429bda0215b5d63",
+      "visible_pixels": 1892,
+      "alpha_bounds": [
+        6,
+        23,
+        91,
+        73
+      ]
+    },
+    {
+      "id": "BLD-000317",
+      "name": "Millet Grinding Mill",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "source_glb_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "source_node": "BLD-000317_R0",
+      "source_triangles": 754,
+      "source_vertices": 1522,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "6213c491fe30f1c9c3071aea89698bd6a8bb56ed83968a4cc05628ffc23b7288",
+      "coverage_and_opaque_rgba_sha256": "d3eff002ceae9a0ad10863187d43a45f59b17394ffaa0f126edc27f509afac77",
+      "visible_pixels": 1817,
+      "alpha_bounds": [
+        5,
+        25,
+        90,
+        71
+      ]
+    },
+    {
+      "id": "BLD-000318",
+      "name": "Sorghum Grinding Mill",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "source_glb_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "source_node": "BLD-000318_R0",
+      "source_triangles": 1640,
+      "source_vertices": 3338,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "a4413cc700d9eda7bab4eced44cd4f71169614a6826307826aa63a1168dff295",
+      "coverage_and_opaque_rgba_sha256": "99c8efa8f46ce78042c3ded4b6e1cff3ecdb5fdf59f29cdef1fc4fabb5c71ff9",
+      "visible_pixels": 2133,
+      "alpha_bounds": [
+        6,
+        20,
+        90,
+        76
+      ]
+    },
+    {
+      "id": "BLD-000319",
+      "name": "Buckwheat Grinding Mill",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "source_glb_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "source_node": "BLD-000319_R0",
+      "source_triangles": 898,
+      "source_vertices": 1750,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "eb156a580ac471a901a68fcef1c45a66086b7f447b1f46d5524dce47c3680581",
+      "coverage_and_opaque_rgba_sha256": "0f64d10021df377676dd48d89e5eda4261e4e168d3d508218a0b131e8c030a98",
+      "visible_pixels": 1875,
+      "alpha_bounds": [
+        6,
+        23,
+        91,
+        73
+      ]
+    },
+    {
+      "id": "BLD-000331",
+      "name": "Wheat Baking House",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "source_glb_sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+      "source_node": "BLD-000331_R0",
+      "source_triangles": 1006,
+      "source_vertices": 2068,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        576,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "64fc3c178f50f107fdb2016c3e8ec57116039532052c2b0e66358aa8c3a83611",
+      "coverage_and_opaque_rgba_sha256": "d4183bf5abbea1b93a2b94a8d92344588f56bab60a3cfc2915e5d7af89b2ec61",
+      "visible_pixels": 2392,
+      "alpha_bounds": [
+        5,
+        17,
+        91,
+        79
+      ]
+    },
+    {
+      "id": "BLD-000341",
+      "name": "Wheat Food Packaging Works",
+      "source_runtime_glb": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "source_glb_sha256": "1aee814c29589f8b371a10410ec392d3323858abfe302942538f26b385f42afa",
+      "source_node": "BLD-000341_R0",
+      "source_triangles": 1620,
+      "source_vertices": 3330,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "e3ed95492be7570ff60761414136fdd34af50dc28c9e4c332b89a41dc951455d",
+      "coverage_and_opaque_rgba_sha256": "becd7e570bc30dd394482ca211a86eba2dd4d2d50716e7671ad5097b42f16b14",
+      "visible_pixels": 2179,
+      "alpha_bounds": [
+        5,
+        22,
+        90,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000405",
+      "name": "Silk Fiber Preparation House",
+      "source_runtime_glb": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "source_glb_sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+      "source_node": "BLD-000405_R0",
+      "source_triangles": 1308,
+      "source_vertices": 2578,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "e248595e6533e2450fae6ae62a789ab2a574a9fc0f4a27e2a29d71bd48e7db38",
+      "coverage_and_opaque_rgba_sha256": "91a932c7d8013bd70a20ce532bb2f060335474f774dc5a116152b89e1868a958",
+      "visible_pixels": 1978,
+      "alpha_bounds": [
+        5,
+        24,
+        90,
+        72
+      ]
+    },
+    {
+      "id": "BLD-000411",
+      "name": "Flax Spinning Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "source_glb_sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78",
+      "source_node": "BLD-000411_R0",
+      "source_triangles": 970,
+      "source_vertices": 1984,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "a03f02a00476fe332c4e8250b3a23cb312aac0da14bc72d12147e56fe2dd5288",
+      "coverage_and_opaque_rgba_sha256": "0dd3684cb74f1751575da4fb5cf35e1982618af8a0019fcfc9517f2688410623",
+      "visible_pixels": 2199,
+      "alpha_bounds": [
+        5,
+        21,
+        91,
+        75
+      ]
+    },
+    {
+      "id": "BLD-000413",
+      "name": "Cotton Spinning Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "source_glb_sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78",
+      "source_node": "BLD-000413_R0",
+      "source_triangles": 2008,
+      "source_vertices": 4096,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        288,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "accfd1ca2481ca5ffcf4e6bb3871130f2d4784ec48e426b69e289818b520d6a0",
+      "coverage_and_opaque_rgba_sha256": "82a0b2a1f186186c5a538c14994a381c7a121f21021775fe2e1c0431efad0924",
+      "visible_pixels": 2108,
+      "alpha_bounds": [
+        6,
+        23,
+        90,
+        73
+      ]
+    },
+    {
+      "id": "BLD-000414",
+      "name": "Wool Spinning Workshop",
+      "source_runtime_glb": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "source_glb_sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78",
+      "source_node": "BLD-000414_R0",
+      "source_triangles": 1284,
+      "source_vertices": 2520,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        384,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "9635fa9ddaa4b54d056d0550bf2d5e6f79a3a9087c275fafc0073821f9847e80",
+      "coverage_and_opaque_rgba_sha256": "c037cf60a954ff96a4483fc8d0cdcf3086e689e34f3e465c37d4ba122f8aa937",
+      "visible_pixels": 2150,
+      "alpha_bounds": [
+        5,
+        21,
+        91,
+        75
+      ]
+    },
+    {
+      "id": "BLD-000421",
+      "name": "Flax Weaving Hall",
+      "source_runtime_glb": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "source_glb_sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d",
+      "source_node": "BLD-000421_R0",
+      "source_triangles": 1520,
+      "source_vertices": 3160,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        480,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "54c60eac44e3f146e9abfa6d993c3480b990634615961d776e8838dbacdff113",
+      "coverage_and_opaque_rgba_sha256": "4609ce75887155bd5d46dfabc8fbb567d67a7de8b5be666fde8851bb7f714765",
+      "visible_pixels": 2123,
+      "alpha_bounds": [
+        6,
+        22,
+        91,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000423",
+      "name": "Cotton Weaving Hall",
+      "source_runtime_glb": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "source_glb_sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d",
+      "source_node": "BLD-000423_R0",
+      "source_triangles": 2086,
+      "source_vertices": 4154,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        576,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "c93e9bb023c5d2b7740ad41724291636820d23944edee615ae541e2f6410c9ad",
+      "coverage_and_opaque_rgba_sha256": "63ae29fc8e2e53effeb49dd54ba7886a06a2ff9a05113b5582d55badd5df53cd",
+      "visible_pixels": 2140,
+      "alpha_bounds": [
+        5,
+        23,
+        90,
+        73
+      ]
+    },
+    {
+      "id": "BLD-000424",
+      "name": "Wool Weaving Hall",
+      "source_runtime_glb": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "source_glb_sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d",
+      "source_node": "BLD-000424_R0",
+      "source_triangles": 800,
+      "source_vertices": 1578,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "09f2bee52397e442b92892b00b3c0250bfacebbb192c81449174385d68c2c24d",
+          "normal_sha256": "8a766a4eb936cd3979f0e229219d10b080e26375575362ac56901c6ce7aa6229",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        672,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "abec6601aca02fe6ad9dff8626d8f813e2636c05e55850808eecd011bc5ea555",
+      "coverage_and_opaque_rgba_sha256": "efa4b9b0e94367c8d0974309f25ecea5d0561cfcd702789c31de8fe4a5785bbf",
+      "visible_pixels": 2278,
+      "alpha_bounds": [
+        5,
+        22,
+        91,
+        74
+      ]
+    },
+    {
+      "id": "BLD-000631",
+      "name": "River Fish Catch Processing House",
+      "source_runtime_glb": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "source_glb_sha256": "2c45380562b34ebc764ff53b520160a01503245275183b213a995651e201c754",
+      "source_node": "BLD-000631_R0",
+      "source_triangles": 1334,
+      "source_vertices": 2750,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "ff72cd72322eb3b03905a5df0c123c13a4f8d032a9f0faf52bdf0bf976504127",
+          "normal_sha256": "eaccde2d76dca6d1381103872c694a9a26cac464c290723a509c721686f7ecaf",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        768,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "48550c73ab8a3fa1b03fac1c28dd127b619a205a147cc7b36bf62e18bede2321",
+      "coverage_and_opaque_rgba_sha256": "0aa45d7410903b3f4f52a6135373d183f8a08385325d4b9d87d9ea4e5022ccd3",
+      "visible_pixels": 1806,
+      "alpha_bounds": [
+        6,
+        25,
+        90,
+        71
+      ]
+    },
+    {
+      "id": "BLD-000661",
+      "name": "River Treatment Works",
+      "source_runtime_glb": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "source_glb_sha256": "f3323d62518d192fbe753c4724aaae9841867ff55b36dae5576cc661ac8255a9",
+      "source_node": "BLD-000661_R0",
+      "source_triangles": 902,
+      "source_vertices": 1752,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "ff72cd72322eb3b03905a5df0c123c13a4f8d032a9f0faf52bdf0bf976504127",
+          "normal_sha256": "eaccde2d76dca6d1381103872c694a9a26cac464c290723a509c721686f7ecaf",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        864,
+        672,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "c85a88f4e97c9dcd3a26c35b33b07ecdc8a579a9ecba9d04bd73b8e56be53ba1",
+      "coverage_and_opaque_rgba_sha256": "a3df63966e8438a64b4c5495a6c0e8c001af3a2aa1b66df8e3dce7fcfb110482",
+      "visible_pixels": 1663,
+      "alpha_bounds": [
+        6,
+        26,
+        90,
+        70
+      ]
+    },
+    {
+      "id": "BLD-000662",
+      "name": "Lake Treatment Works",
+      "source_runtime_glb": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "source_glb_sha256": "f3323d62518d192fbe753c4724aaae9841867ff55b36dae5576cc661ac8255a9",
+      "source_node": "BLD-000662_R0",
+      "source_triangles": 842,
+      "source_vertices": 1628,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "ff72cd72322eb3b03905a5df0c123c13a4f8d032a9f0faf52bdf0bf976504127",
+          "normal_sha256": "eaccde2d76dca6d1381103872c694a9a26cac464c290723a509c721686f7ecaf",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        0,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "1fc14dccc1bffccd66e71c8d028a7abeeca66cd2503967092cf5b43dca578a7d",
+      "coverage_and_opaque_rgba_sha256": "85558846cb4df14455962ef0e12c66781a371eee1b5fd48f5afcbb7ea45ac8d6",
+      "visible_pixels": 1585,
+      "alpha_bounds": [
+        6,
+        28,
+        90,
+        68
+      ]
+    },
+    {
+      "id": "BLD-000928",
+      "name": "Electricity Applied Research Laboratory",
+      "source_runtime_glb": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "source_glb_sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+      "source_node": "BLD-000928_R0",
+      "source_triangles": 418,
+      "source_vertices": 838,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "ff72cd72322eb3b03905a5df0c123c13a4f8d032a9f0faf52bdf0bf976504127",
+          "normal_sha256": "eaccde2d76dca6d1381103872c694a9a26cac464c290723a509c721686f7ecaf",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        96,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "707aa86f81c65782ff992c5fdb1cbdd0998e24f0d82d62ee7a290d87e754b5f1",
+      "coverage_and_opaque_rgba_sha256": "aeea915742f7810deca47fbd23bfa753d15cff3c4cf5e4daeee73bd3b963be93",
+      "visible_pixels": 1729,
+      "alpha_bounds": [
+        6,
+        25,
+        91,
+        71
+      ]
+    },
+    {
+      "id": "BLD-000929",
+      "name": "Computing Applied Research Laboratory",
+      "source_runtime_glb": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "source_glb_sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+      "source_node": "BLD-000929_R0",
+      "source_triangles": 476,
+      "source_vertices": 952,
+      "source_materials": [
+        {
+          "name": "OriginFall Metalwork exterior atlas",
+          "albedo_sha256": "ff72cd72322eb3b03905a5df0c123c13a4f8d032a9f0faf52bdf0bf976504127",
+          "normal_sha256": "eaccde2d76dca6d1381103872c694a9a26cac464c290723a509c721686f7ecaf",
+          "vertex_color": false
+        }
+      ],
+      "rect": [
+        192,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "c72dea791bf87bda65ffd025b756520f507a1a1a6097d30ee7fe39dfdaeca170",
+      "coverage_and_opaque_rgba_sha256": "8af3e34ad0d6ef15fa5badbbd5e57a23f7b858c479a4c769a4459686bf80dc51",
+      "visible_pixels": 1719,
+      "alpha_bounds": [
+        5,
+        26,
+        90,
+        70
+      ]
+    },
+    {
+      "id": "PBL-000014",
+      "name": "Sugar mill factory exterior",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000014_R0",
+      "source_triangles": 632,
+      "source_vertices": 1218,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        288,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "667b3b61b1fdbb5b83938828fd7981e0908cecac8af39abc36cce64526cc55d2",
+      "coverage_and_opaque_rgba_sha256": "14f25d44ed598ae905df8d85ad16db2edc5f412660c9a6ad81ef0e4c1944e4cf",
+      "visible_pixels": 3173,
+      "alpha_bounds": [
+        5,
+        16,
+        91,
+        80
+      ]
+    },
+    {
+      "id": "PBL-000018",
+      "name": "Spice grinding and packing workshop",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000018_R0",
+      "source_triangles": 260,
+      "source_vertices": 522,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        384,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "9d6f188f8003f24692bfaf0fb36777ecde8bc9aafe009b276fcb966945cb6332",
+      "coverage_and_opaque_rgba_sha256": "1addfa937c194f5ada3bf2969fadb48d0788269c31e82a0140b874b327167a7a",
+      "visible_pixels": 3286,
+      "alpha_bounds": [
+        5,
+        15,
+        91,
+        81
+      ]
+    },
+    {
+      "id": "PBL-000020",
+      "name": "Fruit jam and preserves workshop",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000020_R0",
+      "source_triangles": 540,
+      "source_vertices": 1002,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        480,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "72d5e42180ba518972b2cc4876b074744cd180cb7127c1754fca30354f3718fd",
+      "coverage_and_opaque_rgba_sha256": "ee21891a8f3fcb3617ff9e209e8a352f7c0b9e7f798b2e8b0f31cf31b7575202",
+      "visible_pixels": 3121,
+      "alpha_bounds": [
+        5,
+        16,
+        91,
+        80
+      ]
+    },
+    {
+      "id": "PBL-000023",
+      "name": "Noodle and pasta processing factory",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000023_R0",
+      "source_triangles": 492,
+      "source_vertices": 990,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        576,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "65e452ebfd507002acd9b5f03f0061fd7d99710dabb42a466edcc91c175c13f3",
+      "coverage_and_opaque_rgba_sha256": "1530debdf43f77f2f677f271b231f100b6bbb9c88798dd1e8df839a3d4ab44d0",
+      "visible_pixels": 2703,
+      "alpha_bounds": [
+        5,
+        20,
+        91,
+        76
+      ]
+    },
+    {
+      "id": "PBL-000024",
+      "name": "Dairy pasteurization and bottling plant",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000024_R0",
+      "source_triangles": 656,
+      "source_vertices": 1242,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        672,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "758bb66e95af145c425fff4ef102f324254c5bdbc1d8b716328bc4be9b665e1a",
+      "coverage_and_opaque_rgba_sha256": "f317f2f5d99644d83d564bb86f120526668e6e128b5702ea5a8bf214b148c07b",
+      "visible_pixels": 2744,
+      "alpha_bounds": [
+        5,
+        18,
+        91,
+        78
+      ]
+    },
+    {
+      "id": "PBL-000029",
+      "name": "Coffee roasting and grinding plant",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000029_R0",
+      "source_triangles": 356,
+      "source_vertices": 690,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        768,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "ce01a370a25f0db4604e03ce8f769383cfb9a0e5708b8e8fc600c1404b356875",
+      "coverage_and_opaque_rgba_sha256": "9a9446f5643c3aec4eb5c081ee040859de8331ac78c9d4ed2de80aa47a5d6e7c",
+      "visible_pixels": 3155,
+      "alpha_bounds": [
+        5,
+        16,
+        91,
+        80
+      ]
+    },
+    {
+      "id": "PBL-000030",
+      "name": "Cocoa bean roasting and chocolate factory",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000030_R0",
+      "source_triangles": 396,
+      "source_vertices": 792,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        864,
+        768,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "00823feaa6ef54f9752a77c1ef9910a38d8427bd46f1a6afbfa6b7ec5c25c05f",
+      "coverage_and_opaque_rgba_sha256": "c6939b801670897157cd130755e46555da09e036fb1cab130a4853c434b3e801",
+      "visible_pixels": 2855,
+      "alpha_bounds": [
+        5,
+        16,
+        91,
+        80
+      ]
+    },
+    {
+      "id": "PBL-000033",
+      "name": "Food packaging and labelling factory",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "source_glb_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "source_node": "PBL-000033_R0",
+      "source_triangles": 704,
+      "source_vertices": 1410,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        0,
+        864,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "5a0799dcdbfe47a1e2a90ae8a189bc469f284896d34cd6571642b2b907ad516e",
+      "coverage_and_opaque_rgba_sha256": "7e18e4eb1503b679c17a7805f64b306b0e83f88f2516739bae3c3ebc4dcacaf8",
+      "visible_pixels": 2676,
+      "alpha_bounds": [
+        5,
+        20,
+        91,
+        76
+      ]
+    },
+    {
+      "id": "PBL-000135",
+      "name": "Cement clinker works",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "source_glb_sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "source_node": "PBL-000135_R0",
+      "source_triangles": 504,
+      "source_vertices": 960,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        96,
+        864,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "d5d415eae9fa3c0d612e86bda35c829df6aa1f3e7eb29df0d5e1892327dcb7cf",
+      "coverage_and_opaque_rgba_sha256": "81083b0abddd393949cb1fdb5a5c502a181dbd207f06c1237e530937450f227c",
+      "visible_pixels": 2596,
+      "alpha_bounds": [
+        6,
+        20,
+        91,
+        75
+      ]
+    },
+    {
+      "id": "PBL-000151",
+      "name": "Steel rolling and fabrication works",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "source_glb_sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "source_node": "PBL-000151_R0",
+      "source_triangles": 344,
+      "source_vertices": 690,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        192,
+        864,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "9615ec0648bb12ece64ad182c566394c807d73a5416f1d7162886a24470bcc6f",
+      "coverage_and_opaque_rgba_sha256": "59b426f16f5c9368c2902523291a56e6f2887abd5c62318ba131c958718a796c",
+      "visible_pixels": 2988,
+      "alpha_bounds": [
+        6,
+        18,
+        91,
+        78
+      ]
+    },
+    {
+      "id": "PBL-000155",
+      "name": "Flat glass sheet factory",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "source_glb_sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "source_node": "PBL-000155_R0",
+      "source_triangles": 276,
+      "source_vertices": 552,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        288,
+        864,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "7bbf42732effac6ee1175e08be63dc9a0d54b888ae17b5ed39e733e910a635e6",
+      "coverage_and_opaque_rgba_sha256": "6094cbf89016382cc5056cf170190030a2eb066588ed41c9c5bf16fd7e6c1393",
+      "visible_pixels": 2634,
+      "alpha_bounds": [
+        5,
+        19,
+        91,
+        77
+      ]
+    },
+    {
+      "id": "PBL-000157",
+      "name": "Electronic circuit board assembly factory",
+      "source_runtime_glb": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "source_glb_sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "source_node": "PBL-000157_R0",
+      "source_triangles": 204,
+      "source_vertices": 408,
+      "source_materials": [
+        {
+          "name": "OriginFall Exterior Facade Palette",
+          "albedo_sha256": null,
+          "normal_sha256": null,
+          "vertex_color": true
+        }
+      ],
+      "rect": [
+        384,
+        864,
+        96,
+        96
+      ],
+      "tile_rgba_sha256": "cdea2cb45f33c65d168116999310ee5c6851bd7988620d50b38d0724c6e0cc00",
+      "coverage_and_opaque_rgba_sha256": "4eb9da3fadb73faee725a94b76783753605704b70f64708b17205e2f14a95ea7",
+      "visible_pixels": 2673,
+      "alpha_bounds": [
+        5,
+        18,
+        91,
+        78
+      ]
+    }
+  ]
+}

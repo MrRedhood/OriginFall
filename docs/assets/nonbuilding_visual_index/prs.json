@@ -1642,6 +1642,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000087": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000087"
+   },
    "id": "PRS-000087",
    "lod_nodes": {
     "R0": [
@@ -2240,6 +2243,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000118": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000118"
+   },
    "id": "PRS-000118",
    "lod_nodes": {
     "R0": [
@@ -2259,6 +2265,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000119": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000119"
+   },
    "id": "PRS-000119",
    "lod_nodes": {
     "R0": [
@@ -2278,6 +2287,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000120": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000120"
+   },
    "id": "PRS-000120",
    "lod_nodes": {
     "R0": [
@@ -2297,6 +2309,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000121": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000121"
+   },
    "id": "PRS-000121",
    "lod_nodes": {
     "R0": [
@@ -2317,7 +2332,8 @@
   },
   "PRS-000122": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000122"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000122",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000122"
    },
    "id": "PRS-000122",
    "lod_nodes": {
@@ -2338,6 +2354,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000123": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000123"
+   },
    "id": "PRS-000123",
    "lod_nodes": {
     "R0": [
@@ -2357,6 +2376,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000124": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000124"
+   },
    "id": "PRS-000124",
    "lod_nodes": {
     "R0": [
@@ -2376,6 +2398,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000125": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000125"
+   },
    "id": "PRS-000125",
    "lod_nodes": {
     "R0": [
@@ -2395,6 +2420,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000126": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000126"
+   },
    "id": "PRS-000126",
    "lod_nodes": {
     "R0": [
@@ -2414,6 +2442,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000127": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000127"
+   },
    "id": "PRS-000127",
    "lod_nodes": {
     "R0": [
@@ -2433,6 +2464,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000128": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000128"
+   },
    "id": "PRS-000128",
    "lod_nodes": {
     "R0": [
@@ -2453,7 +2487,8 @@
   },
   "PRS-000129": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000129"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000129",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000129"
    },
    "id": "PRS-000129",
    "lod_nodes": {
@@ -2475,7 +2510,8 @@
   },
   "PRS-000130": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000130"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000130",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000130"
    },
    "id": "PRS-000130",
    "lod_nodes": {
@@ -2497,7 +2533,8 @@
   },
   "PRS-000131": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000131"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000131",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000131"
    },
    "id": "PRS-000131",
    "lod_nodes": {
@@ -2518,6 +2555,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000132": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000132"
+   },
    "id": "PRS-000132",
    "lod_nodes": {
     "R0": [
@@ -2537,6 +2577,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000133": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000133"
+   },
    "id": "PRS-000133",
    "lod_nodes": {
     "R0": [
@@ -2556,6 +2599,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000134": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000134"
+   },
    "id": "PRS-000134",
    "lod_nodes": {
     "R0": [
@@ -2575,6 +2621,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000135": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000135"
+   },
    "id": "PRS-000135",
    "lod_nodes": {
     "R0": [
@@ -2594,6 +2643,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000136": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000136"
+   },
    "id": "PRS-000136",
    "lod_nodes": {
     "R0": [
@@ -2613,6 +2665,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000137": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000137"
+   },
    "id": "PRS-000137",
    "lod_nodes": {
     "R0": [
@@ -2632,6 +2687,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000138": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000138"
+   },
    "id": "PRS-000138",
    "lod_nodes": {
     "R0": [
@@ -2651,6 +2709,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000139": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000139"
+   },
    "id": "PRS-000139",
    "lod_nodes": {
     "R0": [
@@ -2670,6 +2731,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000140": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000140"
+   },
    "id": "PRS-000140",
    "lod_nodes": {
     "R0": [
@@ -2689,6 +2753,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000141": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000141"
+   },
    "id": "PRS-000141",
    "lod_nodes": {
     "R0": [
@@ -2709,7 +2776,8 @@
   },
   "PRS-000142": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000142"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000142",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000142"
    },
    "id": "PRS-000142",
    "lod_nodes": {
@@ -2731,7 +2799,8 @@
   },
   "PRS-000143": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000143"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000143",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000143"
    },
    "id": "PRS-000143",
    "lod_nodes": {
@@ -2753,7 +2822,8 @@
   },
   "PRS-000144": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000144"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000144",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000144"
    },
    "id": "PRS-000144",
    "lod_nodes": {
@@ -2774,6 +2844,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000145": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000145"
+   },
    "id": "PRS-000145",
    "lod_nodes": {
     "R0": [
@@ -2793,6 +2866,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000146": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000146"
+   },
    "id": "PRS-000146",
    "lod_nodes": {
     "R0": [
@@ -2812,6 +2888,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000147": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000147"
+   },
    "id": "PRS-000147",
    "lod_nodes": {
     "R0": [
@@ -2832,7 +2911,8 @@
   },
   "PRS-000148": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000148"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000148",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000148"
    },
    "id": "PRS-000148",
    "lod_nodes": {
@@ -2854,7 +2934,8 @@
   },
   "PRS-000149": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000149"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000149",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000149"
    },
    "id": "PRS-000149",
    "lod_nodes": {
@@ -2875,6 +2956,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000150": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000150"
+   },
    "id": "PRS-000150",
    "lod_nodes": {
     "R0": [
@@ -2894,6 +2978,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000151": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000151"
+   },
    "id": "PRS-000151",
    "lod_nodes": {
     "R0": [
@@ -2914,7 +3001,8 @@
   },
   "PRS-000152": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000152"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000152",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000152"
    },
    "id": "PRS-000152",
    "lod_nodes": {
@@ -2936,7 +3024,8 @@
   },
   "PRS-000153": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000153"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000153",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000153"
    },
    "id": "PRS-000153",
    "lod_nodes": {
@@ -2958,7 +3047,8 @@
   },
   "PRS-000154": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000154"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000154",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000154"
    },
    "id": "PRS-000154",
    "lod_nodes": {
@@ -2979,6 +3069,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000155": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000155"
+   },
    "id": "PRS-000155",
    "lod_nodes": {
     "R0": [
@@ -2998,6 +3091,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000156": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000156"
+   },
    "id": "PRS-000156",
    "lod_nodes": {
     "R0": [
@@ -3017,6 +3113,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000157": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000157"
+   },
    "id": "PRS-000157",
    "lod_nodes": {
     "R0": [
@@ -3037,7 +3136,8 @@
   },
   "PRS-000158": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000158"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000158",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000158"
    },
    "id": "PRS-000158",
    "lod_nodes": {
@@ -3058,6 +3158,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000159": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000159"
+   },
    "id": "PRS-000159",
    "lod_nodes": {
     "R0": [
@@ -3077,6 +3180,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000160": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000160"
+   },
    "id": "PRS-000160",
    "lod_nodes": {
     "R0": [
@@ -3096,6 +3202,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000161": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000161"
+   },
    "id": "PRS-000161",
    "lod_nodes": {
     "R0": [
@@ -3115,6 +3224,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000162": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000162"
+   },
    "id": "PRS-000162",
    "lod_nodes": {
     "R0": [
@@ -3135,7 +3247,8 @@
   },
   "PRS-000163": {
    "authority_refs": {
-    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000163"
+    "natural_visual": "world_generation/data/natural_asset_bindings.json#id=PRS-000163",
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000163"
    },
    "id": "PRS-000163",
    "lod_nodes": {
@@ -3156,6 +3269,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000164": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000164"
+   },
    "id": "PRS-000164",
    "lod_nodes": {
     "R0": [
@@ -3175,6 +3291,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000165": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000165"
+   },
    "id": "PRS-000165",
    "lod_nodes": {
     "R0": [
@@ -3194,6 +3313,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000166": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000166"
+   },
    "id": "PRS-000166",
    "lod_nodes": {
     "R0": [
@@ -3213,6 +3335,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000167": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000167"
+   },
    "id": "PRS-000167",
    "lod_nodes": {
     "R0": [
@@ -3232,6 +3357,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000168": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000168"
+   },
    "id": "PRS-000168",
    "lod_nodes": {
     "R0": [
@@ -3251,6 +3379,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000169": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000169"
+   },
    "id": "PRS-000169",
    "lod_nodes": {
     "R0": [
@@ -3270,6 +3401,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000170": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000170"
+   },
    "id": "PRS-000170",
    "lod_nodes": {
     "R0": [
@@ -3289,6 +3423,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000171": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000171"
+   },
    "id": "PRS-000171",
    "lod_nodes": {
     "R0": [
@@ -3308,6 +3445,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000172": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000172"
+   },
    "id": "PRS-000172",
    "lod_nodes": {
     "R0": [
@@ -3327,6 +3467,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000173": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000173"
+   },
    "id": "PRS-000173",
    "lod_nodes": {
     "R0": [
@@ -3346,6 +3489,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000174": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000174"
+   },
    "id": "PRS-000174",
    "lod_nodes": {
     "R0": [
@@ -3365,6 +3511,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000175": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000175"
+   },
    "id": "PRS-000175",
    "lod_nodes": {
     "R0": [
@@ -3384,6 +3533,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000176": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000176"
+   },
    "id": "PRS-000176",
    "lod_nodes": {
     "R0": [
@@ -3403,6 +3555,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000177": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000177"
+   },
    "id": "PRS-000177",
    "lod_nodes": {
     "R0": [
@@ -3422,6 +3577,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000178": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000178"
+   },
    "id": "PRS-000178",
    "lod_nodes": {
     "R0": [
@@ -3441,6 +3599,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000179": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000179"
+   },
    "id": "PRS-000179",
    "lod_nodes": {
     "R0": [
@@ -3460,6 +3621,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000180": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000180"
+   },
    "id": "PRS-000180",
    "lod_nodes": {
     "R0": [
@@ -3479,6 +3643,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000181": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000181"
+   },
    "id": "PRS-000181",
    "lod_nodes": {
     "R0": [
@@ -3498,6 +3665,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000182": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000182"
+   },
    "id": "PRS-000182",
    "lod_nodes": {
     "R0": [
@@ -3517,6 +3687,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000183": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000183"
+   },
    "id": "PRS-000183",
    "lod_nodes": {
     "R0": [
@@ -3536,6 +3709,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000184": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000184"
+   },
    "id": "PRS-000184",
    "lod_nodes": {
     "R0": [
@@ -3555,6 +3731,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000185": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000185"
+   },
    "id": "PRS-000185",
    "lod_nodes": {
     "R0": [
@@ -3574,6 +3753,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000186": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000186"
+   },
    "id": "PRS-000186",
    "lod_nodes": {
     "R0": [
@@ -3593,6 +3775,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000187": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000187"
+   },
    "id": "PRS-000187",
    "lod_nodes": {
     "R0": [
@@ -3612,6 +3797,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000188": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000188"
+   },
    "id": "PRS-000188",
    "lod_nodes": {
     "R0": [
@@ -3631,6 +3819,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000189": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000189"
+   },
    "id": "PRS-000189",
    "lod_nodes": {
     "R0": [
@@ -3650,6 +3841,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000190": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000190"
+   },
    "id": "PRS-000190",
    "lod_nodes": {
     "R0": [
@@ -3669,6 +3863,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000191": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000191"
+   },
    "id": "PRS-000191",
    "lod_nodes": {
     "R0": [
@@ -3688,6 +3885,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000192": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000192"
+   },
    "id": "PRS-000192",
    "lod_nodes": {
     "R0": [
@@ -3707,6 +3907,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000193": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000193"
+   },
    "id": "PRS-000193",
    "lod_nodes": {
     "R0": [
@@ -3726,6 +3929,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000194": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000194"
+   },
    "id": "PRS-000194",
    "lod_nodes": {
     "R0": [
@@ -3745,6 +3951,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000195": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000195"
+   },
    "id": "PRS-000195",
    "lod_nodes": {
     "R0": [
@@ -3764,6 +3973,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000196": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000196"
+   },
    "id": "PRS-000196",
    "lod_nodes": {
     "R0": [
@@ -3783,6 +3995,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000197": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000197"
+   },
    "id": "PRS-000197",
    "lod_nodes": {
     "R0": [
@@ -3802,6 +4017,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000198": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000198"
+   },
    "id": "PRS-000198",
    "lod_nodes": {
     "R0": [
@@ -3821,6 +4039,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000199": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000199"
+   },
    "id": "PRS-000199",
    "lod_nodes": {
     "R0": [
@@ -3840,6 +4061,9 @@
    "status": "exact_visual_observed"
   },
   "PRS-000200": {
+   "authority_refs": {
+    "stock_icon": "world_generation/game/data/resource_icon_bindings.json#/assets/PRS-000200"
+   },
    "id": "PRS-000200",
    "lod_nodes": {
     "R0": [

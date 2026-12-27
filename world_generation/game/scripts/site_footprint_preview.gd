@@ -1,0 +1,62 @@
+extends Node3D
+## One render-only footprint projected from a *current authoritative site quote*.
+## No building instance, collision, placement rights or stock changes.
+const MAX_SIDE_M:=2000.0
+const COLORS:={"suitable":Color("#8ce3ae"),"conditional":Color("#ffd081"),"prohibited":Color("#ff9185"),"pending":Color("#b6c8d8")}
+var marker:MeshInstance3D
+var _material:StandardMaterial3D
+var current:Dictionary={}
+var updates:=0
+
+func _ready()->void:
+	marker=MeshInstance3D.new();marker.name="QuotedSiteOutline";marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_material=StandardMaterial3D.new();_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	marker.material_override=_material;add_child(marker);clear()
+
+func clear()->void:
+	current={};if is_instance_valid(marker):marker.hide()
+
+func show_quote(world,quote:Dictionary,day:int)->bool:
+	if marker==null or world==null or not quote.get("lat") is float or not quote.get("lon") is float or not quote.get("status") in COLORS or not quote.get("orientation_deg") in [0,90,180,270]:
+		clear();return false
+	var w:=float(quote.get("width_m",0));var d:=float(quote.get("depth_m",0))
+	var lat:float=quote.lat;var lon:float=quote.lon
+	if not is_finite(w) or not is_finite(d) or w<=0 or d<=0 or w>MAX_SIDE_M or d>MAX_SIDE_M or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI:
+		clear();return false
+	var full:=quote.duplicate(true)
+	full["seed"]=str(world.world_seed);full["anchor_lat"]=world.anchor_lat;full["anchor_lon"]=world.anchor_lon;full["anchor_height"]=world.anchor_height;full["day"]=day
+	if full==current:
+		marker.show();return true
+	# Quote dimensions already reflect the validated cardinal rotation. Build
+	# a bounded ribbon along exact site perimeter, split at midpoint to follow
+	# local relief. Sample at actual geographic metre offsets, not map pixels.
+	var edges:=[Vector2(-w/2,-d/2),Vector2(w/2,-d/2),Vector2(w/2,d/2),Vector2(-w/2,d/2)]
+	var band:=minf(minf(w,d)*.25,minf(1.0,maxf(.3,minf(w,d)*.035)))
+	var inner:=[Vector2(-w/2+band,-d/2+band),Vector2(w/2-band,-d/2+band),Vector2(w/2-band,d/2-band),Vector2(-w/2+band,d/2-band)]
+	var outer_points:=PackedVector3Array();var inner_points:=PackedVector3Array()
+	# Eight unique perimeter points per ring, not duplicated terrain reads
+	# for adjacent ribbon segments. The inner ring has closed/mitered corners.
+	for i in range(4):
+		for j in range(2):
+			var a:Vector2=edges[i].lerp(edges[(i+1)%4],float(j)/2)
+			var b:Vector2=inner[i].lerp(inner[(i+1)%4],float(j)/2)
+			var v0:=_at(world,lat,lon,a,day);var v1:=_at(world,lat,lon,b,day)
+			if not v0.is_finite() or not v1.is_finite():clear();return false
+			outer_points.append(v0);inner_points.append(v1)
+	var vertices:=PackedVector3Array()
+	for i in range(8):
+		var next:=(i+1)%8
+		var v0:=outer_points[i];var v1:=outer_points[next];var v2:=inner_points[next];var v3:=inner_points[i]
+		vertices.append_array(PackedVector3Array([v0,v1,v2,v0,v2,v3]))
+
+	var arrays:=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=vertices
+	var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	marker.mesh=mesh;_material.albedo_color=COLORS[quote.status];marker.show()
+	current=full;updates+=1;return true
+
+static func _at(world,lat:float,lon:float,offset:Vector2,day:int)->Vector3:
+	var geo:Array=world.geodesic(lat,lon,float(offset.x),-float(offset.y))
+	var xy:Array=world.local_xy(geo[0],geo[1]);var site:Dictionary=world.sample(geo[0],geo[1],day)
+	# Display above terrain or water surface to communicate a prohibited wet site.
+	var height:float=maxf(float(site.height),float(site.water_height)) if site.water!="none" else float(site.height)
+	return Vector3(xy[0],height-float(world.anchor_height)+.18,xy[1])

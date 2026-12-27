@@ -48,6 +48,26 @@
     "early_timber_fiber_001_icons.png": {
       "repository_path": "assets/icons/early_stock/early_timber_fiber_001_icons.png",
       "sha256": "cb08c854a542362b9dc4d5effca7cd0571943dcf497ef6772588c5b8cc03141b"
+    },
+    "existing_stock_early_food_icons.png": {
+      "repository_path": "assets/icons/stock/existing_stock_early_food_icons.png",
+      "sha256": "0a78ae85a318b9094e6d8600efa4304a9ca6396f95c87a50dac02973c5fc6177"
+    },
+    "existing_stock_early_material_icons.png": {
+      "repository_path": "assets/icons/stock/existing_stock_early_material_icons.png",
+      "sha256": "61a5f321d5bd89f1d51d43414174a74652912a7c58d1563dd770b95754cdad92"
+    },
+    "existing_stock_later_food_icons.png": {
+      "repository_path": "assets/icons/stock/existing_stock_later_food_icons.png",
+      "sha256": "683725e5c70db696f0bcc10ad5f5ff7b8e5830ad15a27b95a5a51e5180da4c40"
+    },
+    "existing_stock_later_material_icons.png": {
+      "repository_path": "assets/icons/stock/existing_stock_later_material_icons.png",
+      "sha256": "f6ffee5140ed71026faf627dd2b306c9163755a69cc14930d19263764ab5a12c"
+    },
+    "active_construction_profiles_001.png": {
+      "repository_path": "assets/icons/buildings/active_construction_profiles_001.png",
+      "sha256": "ebbe137d8ea403fb00d8127055da548e46a5e499178a7469fe9680105d40fe8d"
     }
   },
   "assets": {
@@ -930,6 +950,2676 @@
         128
       ],
       "asset_id": "EST-000008"
+    },
+    "PFS-000007": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000007"
+    },
+    "PFS-000003": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000003"
+    },
+    "PFS-000004": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000004"
+    },
+    "PFS-000035": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000035"
+    },
+    "PFS-000010": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000010"
+    },
+    "PFS-000034": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000034"
+    },
+    "PFS-000036": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000036"
+    },
+    "PFS-000030": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000030"
+    },
+    "PFS-000103": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000103"
+    },
+    "PFS-000028": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000028"
+    },
+    "PFS-000102": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000102"
+    },
+    "PFS-000012": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000012"
+    },
+    "PFS-000029": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000029"
+    },
+    "PFS-000011": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000011"
+    },
+    "PFS-000095": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000095"
+    },
+    "PFS-000041": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000041"
+    },
+    "PFS-000100": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000100"
+    },
+    "PFS-000038": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000038"
+    },
+    "PFS-000098": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000098"
+    },
+    "PFS-000094": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000094"
+    },
+    "PRS-000087": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000087"
+    },
+    "PFS-000097": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000097"
+    },
+    "PFS-000039": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000039"
+    },
+    "PFS-000013": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000013"
+    },
+    "PFS-000033": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000033"
+    },
+    "PFS-000032": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000032"
+    },
+    "PFS-000037": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000037"
+    },
+    "PFS-000014": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000014"
+    },
+    "PFS-000096": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000096"
+    },
+    "PFS-000040": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000040"
+    },
+    "PFS-000099": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000099"
+    },
+    "PFS-000101": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000101"
+    },
+    "PFS-000008": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000008"
+    },
+    "PFS-000031": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000031"
+    },
+    "PFS-000001": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000001"
+    },
+    "PFS-000006": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000006"
+    },
+    "PFS-000009": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000009"
+    },
+    "PFS-000002": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000002"
+    },
+    "PFS-000005": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000005"
+    },
+    "PRS-000121": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000121"
+    },
+    "PRS-000130": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000130"
+    },
+    "PRS-000159": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000159"
+    },
+    "PRS-000125": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000125"
+    },
+    "PRS-000128": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000128"
+    },
+    "PRS-000161": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000161"
+    },
+    "PRS-000127": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000127"
+    },
+    "PRS-000160": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000160"
+    },
+    "PRS-000166": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000166"
+    },
+    "PRS-000137": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000137"
+    },
+    "PRS-000129": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000129"
+    },
+    "PRS-000165": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000165"
+    },
+    "PRS-000126": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000126"
+    },
+    "PRS-000163": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000163"
+    },
+    "PRS-000122": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000122"
+    },
+    "PRS-000134": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000134"
+    },
+    "PRS-000162": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000162"
+    },
+    "PRS-000131": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000131"
+    },
+    "PRS-000138": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000138"
+    },
+    "PRS-000179": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000179"
+    },
+    "PRS-000132": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000132"
+    },
+    "PRS-000158": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000158"
+    },
+    "PRS-000119": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000119"
+    },
+    "PRS-000118": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000118"
+    },
+    "PRS-000120": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000120"
+    },
+    "PRS-000123": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000123"
+    },
+    "PRS-000136": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000136"
+    },
+    "PRS-000133": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000133"
+    },
+    "PRS-000124": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000124"
+    },
+    "PRS-000135": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000135"
+    },
+    "PRS-000164": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000164"
+    },
+    "PFS-000019": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000019"
+    },
+    "PFS-000047": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000047"
+    },
+    "PFS-000082": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000082"
+    },
+    "PFS-000052": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000052"
+    },
+    "PFS-000075": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000075"
+    },
+    "PFS-000076": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000076"
+    },
+    "PFS-000045": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000045"
+    },
+    "PFS-000043": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000043"
+    },
+    "PFS-000081": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000081"
+    },
+    "PFS-000016": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000016"
+    },
+    "PFS-000079": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000079"
+    },
+    "PFS-000025": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000025"
+    },
+    "PFS-000026": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000026"
+    },
+    "PFS-000084": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000084"
+    },
+    "PFS-000054": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000054"
+    },
+    "PFS-000018": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000018"
+    },
+    "PFS-000072": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000072"
+    },
+    "PFS-000058": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000058"
+    },
+    "PFS-000073": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000073"
+    },
+    "PFS-000022": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000022"
+    },
+    "PFS-000083": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000083"
+    },
+    "PFS-000051": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000051"
+    },
+    "PFS-000021": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000021"
+    },
+    "PFS-000053": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000053"
+    },
+    "PFS-000078": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000078"
+    },
+    "PFS-000071": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000071"
+    },
+    "PFS-000059": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000059"
+    },
+    "PFS-000017": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000017"
+    },
+    "PFS-000050": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000050"
+    },
+    "PFS-000020": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000020"
+    },
+    "PFS-000048": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000048"
+    },
+    "PFS-000015": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000015"
+    },
+    "PFS-000074": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000074"
+    },
+    "PFS-000024": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000024"
+    },
+    "PFS-000023": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000023"
+    },
+    "PFS-000055": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000055"
+    },
+    "PFS-000049": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000049"
+    },
+    "PFS-000070": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000070"
+    },
+    "PFS-000080": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000080"
+    },
+    "PFS-000060": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000060"
+    },
+    "PFS-000056": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000056"
+    },
+    "PFS-000062": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000062"
+    },
+    "PFS-000061": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000061"
+    },
+    "PFS-000042": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000042"
+    },
+    "PFS-000027": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000027"
+    },
+    "PFS-000057": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000057"
+    },
+    "PFS-000046": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000046"
+    },
+    "PFS-000077": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000077"
+    },
+    "PFS-000063": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000063"
+    },
+    "PFS-000044": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000044"
+    },
+    "PRS-000198": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000198"
+    },
+    "PRS-000141": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000141"
+    },
+    "PRS-000175": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000175"
+    },
+    "PRS-000152": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000152"
+    },
+    "PRS-000181": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000181"
+    },
+    "PRS-000143": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000143"
+    },
+    "PRS-000187": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000187"
+    },
+    "PRS-000142": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000142"
+    },
+    "PRS-000194": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000194"
+    },
+    "PRS-000182": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182"
+    },
+    "PRS-000188": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000188"
+    },
+    "PRS-000167": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000167"
+    },
+    "PRS-000169": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000169"
+    },
+    "PRS-000185": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000185"
+    },
+    "PRS-000148": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000148"
+    },
+    "PRS-000190": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000190"
+    },
+    "PRS-000146": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000146"
+    },
+    "PRS-000144": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000144"
+    },
+    "PRS-000174": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000174"
+    },
+    "PRS-000173": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000173"
+    },
+    "PRS-000157": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000157"
+    },
+    "PRS-000180": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000180"
+    },
+    "PRS-000145": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000145"
+    },
+    "PRS-000140": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000140"
+    },
+    "PRS-000189": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000189"
+    },
+    "PRS-000200": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000200"
+    },
+    "PRS-000154": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000154"
+    },
+    "PRS-000139": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000139"
+    },
+    "PRS-000150": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000150"
+    },
+    "PRS-000151": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000151"
+    },
+    "PRS-000191": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000191"
+    },
+    "PRS-000170": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000170"
+    },
+    "PRS-000176": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000176"
+    },
+    "PRS-000199": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000199"
+    },
+    "PRS-000193": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000193"
+    },
+    "PRS-000178": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000178"
+    },
+    "PRS-000195": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000195"
+    },
+    "PRS-000186": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000186"
+    },
+    "PRS-000168": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000168"
+    },
+    "PRS-000155": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000155"
+    },
+    "PRS-000153": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000153"
+    },
+    "PRS-000147": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000147"
+    },
+    "PRS-000149": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000149"
+    },
+    "PRS-000156": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000156"
+    },
+    "PRS-000196": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000196"
+    },
+    "PRS-000197": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000197"
+    },
+    "PRS-000192": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000192"
+    },
+    "PRS-000184": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000184"
+    },
+    "PRS-000172": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000172"
+    },
+    "PRS-000171": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000171"
+    },
+    "PRS-000177": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000177"
+    },
+    "PRS-000183": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000183"
+    },
+    "BLD-000001": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000001"
+    },
+    "BLD-000002": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000002"
+    },
+    "BLD-000003": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000003"
+    },
+    "BLD-000004": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000004"
+    },
+    "BLD-000005": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000005"
+    },
+    "BLD-000008": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000008"
+    },
+    "BLD-000010": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000010"
+    },
+    "BLD-000011": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000011"
+    },
+    "BLD-000012": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000012"
+    },
+    "BLD-000013": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        0,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000013"
+    },
+    "BLD-000014": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000014"
+    },
+    "BLD-000015": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000015"
+    },
+    "BLD-000016": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000016"
+    },
+    "BLD-000017": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000017"
+    },
+    "BLD-000019": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000019"
+    },
+    "BLD-000021": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000021"
+    },
+    "BLD-000023": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000023"
+    },
+    "BLD-000024": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000024"
+    },
+    "BLD-000025": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000025"
+    },
+    "BLD-000027": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        96,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000027"
+    },
+    "BLD-000031": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000031"
+    },
+    "BLD-000032": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000032"
+    },
+    "BLD-000034": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000034"
+    },
+    "BLD-000037": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000037"
+    },
+    "BLD-000040": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000040"
+    },
+    "BLD-000064": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000064"
+    },
+    "BLD-000075": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000075"
+    },
+    "BLD-000076": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000076"
+    },
+    "BLD-000077": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000077"
+    },
+    "BLD-000078": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        192,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000078"
+    },
+    "BLD-000085": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000085"
+    },
+    "BLD-000094": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000094"
+    },
+    "BLD-000095": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000095"
+    },
+    "BLD-000100": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000100"
+    },
+    "BLD-000103": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000103"
+    },
+    "BLD-000104": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000104"
+    },
+    "BLD-000106": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000106"
+    },
+    "BLD-000112": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000112"
+    },
+    "BLD-000114": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000114"
+    },
+    "BLD-000116": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        288,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000116"
+    },
+    "BLD-000117": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000117"
+    },
+    "BLD-000118": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000118"
+    },
+    "BLD-000119": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000119"
+    },
+    "BLD-000120": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000120"
+    },
+    "BLD-000132": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000132"
+    },
+    "BLD-000133": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000133"
+    },
+    "BLD-000139": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000139"
+    },
+    "BLD-000158": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000158"
+    },
+    "BLD-000159": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000159"
+    },
+    "BLD-000195": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        384,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000195"
+    },
+    "BLD-000196": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000196"
+    },
+    "BLD-000197": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000197"
+    },
+    "BLD-000221": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000221"
+    },
+    "BLD-000223": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000223"
+    },
+    "BLD-000225": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000225"
+    },
+    "BLD-000234": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000234"
+    },
+    "BLD-000235": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000235"
+    },
+    "BLD-000241": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000241"
+    },
+    "BLD-000262": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000262"
+    },
+    "BLD-000282": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        480,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000282"
+    },
+    "BLD-000298": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000298"
+    },
+    "BLD-000299": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000299"
+    },
+    "BLD-000311": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000311"
+    },
+    "BLD-000313": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000313"
+    },
+    "BLD-000314": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000314"
+    },
+    "BLD-000315": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000315"
+    },
+    "BLD-000317": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000317"
+    },
+    "BLD-000318": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000318"
+    },
+    "BLD-000319": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000319"
+    },
+    "BLD-000331": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        576,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000331"
+    },
+    "BLD-000341": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000341"
+    },
+    "BLD-000405": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000405"
+    },
+    "BLD-000411": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000411"
+    },
+    "BLD-000413": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000413"
+    },
+    "BLD-000414": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000414"
+    },
+    "BLD-000421": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000421"
+    },
+    "BLD-000423": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000423"
+    },
+    "BLD-000424": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000424"
+    },
+    "BLD-000631": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000631"
+    },
+    "BLD-000661": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        672,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000661"
+    },
+    "BLD-000662": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000662"
+    },
+    "BLD-000928": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000928"
+    },
+    "BLD-000929": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "BLD-000929"
+    },
+    "PBL-000014": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000014"
+    },
+    "PBL-000018": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000018"
+    },
+    "PBL-000020": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        480,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000020"
+    },
+    "PBL-000023": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        576,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000023"
+    },
+    "PBL-000024": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        672,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000024"
+    },
+    "PBL-000029": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        768,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000029"
+    },
+    "PBL-000030": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        864,
+        768,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000030"
+    },
+    "PBL-000033": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        0,
+        864,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000033"
+    },
+    "PBL-000135": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        96,
+        864,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000135"
+    },
+    "PBL-000151": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        192,
+        864,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000151"
+    },
+    "PBL-000155": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        288,
+        864,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000155"
+    },
+    "PBL-000157": {
+      "pack": "active_construction_profiles_001.png",
+      "rect": [
+        384,
+        864,
+        96,
+        96
+      ],
+      "asset_id": "PBL-000157"
     }
   },
   "resources": {
@@ -1468,6 +4158,1726 @@
         128
       ],
       "asset_id": "EST-000008"
+    },
+    "baobab_fruit": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000007"
+    },
+    "blackberry": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000003"
+    },
+    "blueberry": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000004"
+    },
+    "brazil_nut": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000035"
+    },
+    "breadfruit": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000010"
+    },
+    "cashew_nut": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000034"
+    },
+    "chanterelle": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000036"
+    },
+    "chestnut": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000030"
+    },
+    "clam": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000103"
+    },
+    "coconut": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000028"
+    },
+    "crab": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000102"
+    },
+    "guava": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000012"
+    },
+    "hazelnut": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000029"
+    },
+    "jackfruit": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000011"
+    },
+    "kelp": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000095"
+    },
+    "lion’s_mane_mushroom": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000041"
+    },
+    "lobster": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000100"
+    },
+    "morel": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000038"
+    },
+    "mussel": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000098"
+    },
+    "nori_seaweed": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000094"
+    },
+    "ostrich_egg": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000087"
+    },
+    "oyster": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000097"
+    },
+    "oyster_mushroom": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000039"
+    },
+    "passion_fruit": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000013"
+    },
+    "pecan": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000033"
+    },
+    "pine_nut": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000032"
+    },
+    "porcini": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000037"
+    },
+    "prickly_pear_fruit": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000014"
+    },
+    "scallop": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000096"
+    },
+    "shiitake": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000040"
+    },
+    "shrimp": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000099"
+    },
+    "squid": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000101"
+    },
+    "tamarind_pod": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000008"
+    },
+    "walnut": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000031"
+    },
+    "wild_apple": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000001"
+    },
+    "wild_fig": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000006"
+    },
+    "wild_mango": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000009"
+    },
+    "wild_pear": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000002"
+    },
+    "wild_strawberry": {
+      "pack": "existing_stock_early_food_icons.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000005"
+    },
+    "alluvial_clay": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000121"
+    },
+    "basalt": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000130"
+    },
+    "calcite": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000159"
+    },
+    "chalk": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000125"
+    },
+    "conglomerate": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000128"
+    },
+    "feldspar": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000161"
+    },
+    "flint": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000127"
+    },
+    "fluorite": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000160"
+    },
+    "garnet": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000166"
+    },
+    "gneiss": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000137"
+    },
+    "granite": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000129"
+    },
+    "graphite": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000165"
+    },
+    "gypsum_rock": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000126"
+    },
+    "halite": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000163"
+    },
+    "limestone": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000122"
+    },
+    "marble": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000134"
+    },
+    "mica": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000162"
+    },
+    "obsidian": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000131"
+    },
+    "peat": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000138"
+    },
+    "peat_block": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000179"
+    },
+    "pumice": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000132"
+    },
+    "quartz_crystal": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000158"
+    },
+    "river_gravel": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000119"
+    },
+    "river_pebble": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000118"
+    },
+    "river_sand": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000120"
+    },
+    "sandstone": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000123"
+    },
+    "schist": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000136"
+    },
+    "scoria": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000133"
+    },
+    "shale": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000124"
+    },
+    "slate": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000135"
+    },
+    "sulfur": {
+      "pack": "existing_stock_early_material_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000164"
+    },
+    "banana": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000019"
+    },
+    "beetroot": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000047"
+    },
+    "butter": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000082"
+    },
+    "cabbage": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000052"
+    },
+    "canned_beans": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000075"
+    },
+    "canned_fish": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000076"
+    },
+    "carrot": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000045"
+    },
+    "cassava": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000043"
+    },
+    "cheese": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000081"
+    },
+    "cherry": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000016"
+    },
+    "chocolate": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000079"
+    },
+    "cocoa_bean": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000025"
+    },
+    "coffee_cherry": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000026"
+    },
+    "cow_milk": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000084"
+    },
+    "cucumber": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000054"
+    },
+    "date": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000018"
+    },
+    "dried_fruit": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000072"
+    },
+    "eggplant": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000058"
+    },
+    "fruit_jam": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000073"
+    },
+    "grape": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000022"
+    },
+    "honey": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000083"
+    },
+    "leek": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000051"
+    },
+    "lemon": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000021"
+    },
+    "lettuce": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000053"
+    },
+    "milk_powder": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000078"
+    },
+    "molasses": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000071"
+    },
+    "okra": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000059"
+    },
+    "olive": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000017"
+    },
+    "onion": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000050"
+    },
+    "orange": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000020"
+    },
+    "parsnip": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000048"
+    },
+    "peach": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000015"
+    },
+    "pickled_vegetables": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000074"
+    },
+    "pineapple": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000024"
+    },
+    "pomegranate": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000023"
+    },
+    "pumpkin": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000055"
+    },
+    "radish": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000049"
+    },
+    "refined_sugar": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000070"
+    },
+    "roasted_coffee": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000080"
+    },
+    "spinach": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000060"
+    },
+    "squash": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000056"
+    },
+    "sugar_beet": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000062"
+    },
+    "sugarcane": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        256,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000061"
+    },
+    "sweet_potato": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        384,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000042"
+    },
+    "tea_leaf": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        512,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000027"
+    },
+    "tomato": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        640,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000057"
+    },
+    "turnip": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        768,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000046"
+    },
+    "vegetable_oil": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        896,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000077"
+    },
+    "wheat_flour": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        0,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000063"
+    },
+    "yam": {
+      "pack": "existing_stock_later_food_icons.png",
+      "rect": [
+        128,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PFS-000044"
+    },
+    "asphalt_mix": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000198"
+    },
+    "azurite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000141"
+    },
+    "barite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000175"
+    },
+    "bauxite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000152"
+    },
+    "bituminous_coal": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000181"
+    },
+    "cassiterite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000143"
+    },
+    "ceramic_pipe": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000187"
+    },
+    "chalcopyrite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000142"
+    },
+    "concrete_mix": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000194"
+    },
+    "copper_ingot": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000182"
+    },
+    "cut_limestone_block": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000188"
+    },
+    "diamond": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000167"
+    },
+    "emerald": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000169"
+    },
+    "fired_brick": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000185"
+    },
+    "galena": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000148"
+    },
+    "glass_pane": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000190"
+    },
+    "goethite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000146"
+    },
+    "hematite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000144"
+    },
+    "jadeite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000174"
+    },
+    "lapis_lazuli": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000173"
+    },
+    "lepidolite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000157"
+    },
+    "lignite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000180"
+    },
+    "magnetite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000145"
+    },
+    "malachite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000140"
+    },
+    "marble_slab": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000189"
+    },
+    "mineral_wool": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000200"
+    },
+    "molybdenite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000154"
+    },
+    "native_copper": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000139"
+    },
+    "native_gold": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000150"
+    },
+    "native_silver": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000151"
+    },
+    "oak_plank": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000191"
+    },
+    "opal": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000170"
+    },
+    "perlite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000176"
+    },
+    "plywood": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000199"
+    },
+    "portland_cement": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000193"
+    },
+    "pyrite_crystal": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000178"
+    },
+    "reinforced_concrete_beam": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000195"
+    },
+    "roof_tile": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000186"
+    },
+    "ruby": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000168"
+    },
+    "rutile": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        512,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000155"
+    },
+    "scheelite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000153"
+    },
+    "siderite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000147"
+    },
+    "sphalerite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000149"
+    },
+    "spodumene": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000156"
+    },
+    "steel_rebar": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        512,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000196"
+    },
+    "structural_steel_beam": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        640,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000197"
+    },
+    "timber_beam": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        768,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000192"
+    },
+    "titanium_sponge": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        896,
+        640,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000184"
+    },
+    "tourmaline": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        0,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000172"
+    },
+    "turquoise": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        128,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000171"
+    },
+    "vermiculite": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        256,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000177"
+    },
+    "wrought_iron": {
+      "pack": "existing_stock_later_material_icons.png",
+      "rect": [
+        384,
+        768,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000183"
     }
   }
 }

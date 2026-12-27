@@ -62,6 +62,8 @@ SCENE = {
     "tests/verify_assets.gd": ("ASSET FAILURES=0", 180),
     "tests/verify_environment_assets.gd": ("ENVIRONMENT ASSETS ", 240),
     "tests/verify_vegetation.gd": ("VEGETATION_QA:", 180),
+    "tests/verify_flora_lod_policy.gd": ("FLORA_LOD_POLICY ", 300),
+    "tests/verify_flora_lod_live.gd": ("FLORA_LOD_LIVE ", 360),
     "tests/verify_plant_phenology.gd": ("PHENOLOGY_QA ", 240),
     "tests/verify_water_surface.gd": ("WATER SURFACE ", 240),
     "game/tests/verify_motion_live_registry.gd": ("MOTION_LIVE_REGISTRY_TESTS ", 120),
@@ -73,6 +75,8 @@ SCENE = {
     "game/tests/verify_production_view_boundary.gd": ("PRODUCTION_VIEW_QA ", 300),
     "game/tests/verify_cardinal_orientation.gd": ("CARDINAL_ORIENTATION ", 240),
     "game/tests/verify_resource_icons.gd": ("RESOURCE ICON QA ", 180),
+    "game/tests/verify_exact_stock_icon_expansion.gd": ("EXACT_STOCK_ICON_QA ", 180),
+    "game/tests/verify_active_construction_icons.gd": ("ACTIVE CONSTRUCTION ICONS ", 180),
     "game/tests/verify_early_stock_profiles.gd": ("EARLY_STOCK_PROFILES ", 180),
     "game/tests/verify_asset_profiles.gd": ("PROFILE_CHECKS ", 300),
     "game/tests/verify_geographic_profile.gd": ("GEOGRAPHIC_PROFILE ", 300),
@@ -107,6 +111,7 @@ SCENE = {
 # or QA exports. Their results are not general regression acceptance gates.
 EXCLUDED = {"tests/stub_world.gd", "tests/counting_plant_ecology.gd",
             "tests/benchmark_planet_atlas.gd", "tests/benchmark_production.gd",
+    "tests/measure_flora_lod_regions.gd",
             "tests/build_compatibility_manifest.gd", "tests/export_environment_gallery.gd",
             "tests/export_world_evidence.gd", "game/tests/repro_visible_maple.gd"}
 ALL = {**CORE, **SCENE}

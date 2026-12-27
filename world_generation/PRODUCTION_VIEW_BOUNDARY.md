@@ -83,3 +83,15 @@ unchanged authoritative snapshot/conservation. Existing production exhaustive
 Additional unchanged regression gates: construction 599/599, cardinal
 orientation 66/66, actual local water service 141/141, actual rainwater UI
 19/19, actual save-recovery UI 11/11; zero failures in each.
+
+### Direct resource reference from actual available stock
+The Build & craft card exposes a bounded stock dropdown derived from the same
+validated 30-row projection. Selecting a real canonical resource and pressing
+"View selected stock in guide" opens its exact static resource entry, including
+its verified icon when available, source/use and actual catalog recipes.
+Unknown or malformed provider resources fail closed; a reference is not a
+stock grant, reservation or recipe enqueue. No per-item texture grid is held:
+the guide loads only the selected icon through the existing two-atlas cache.
+Actual 312/312 production-boundary checks and 32/32 real independent scene
+checks passed; the scene exercised actual harvested Maple stock, exact resource
+guide jump and unchanged inventory before/after.

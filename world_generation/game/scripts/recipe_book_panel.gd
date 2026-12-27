@@ -170,6 +170,12 @@ func open_asset_reference(id:String)->bool:
 	if not select_reference(id):return false
 	show();return true
 
+func open_resource_reference(id:String)->bool:
+	if not ready_ui or catalog==null or not catalog.has_resource(id):return false
+	mode.select(0);search.text=id;timer.stop();_filter()
+	if not select_reference(id):return false
+	show();return true
+
 func find_asset_reference(query:String)->int:
 	if not ready_ui:return 0
 	mode.select(2);search.text=query;_filter()

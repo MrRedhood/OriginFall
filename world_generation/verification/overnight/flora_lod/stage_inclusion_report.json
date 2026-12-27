@@ -1,0 +1,19 @@
+{
+  "base_commit": "a84268afc8fb69808cfd650416d1d40f5bfa86f8",
+  "candidate_local_stage_not_committed": true,
+  "exact_asset_pack_bytes_and_hashes_unchanged": true,
+  "asset_packs": 178,
+  "raw_glb_bytes": 320008800,
+  "before_data_bytes": 10937763,
+  "candidate_data_bytes": 10944183,
+  "runtime_policy": {
+    "path": "data/vegetation_lod_policy.json",
+    "sha256": "1ead17daf407ee55859700c5be01e792394bbf59d6fab82828dcf1b318e65350",
+    "bytes": 6420
+  },
+  "runtime_helper": {
+    "path": "game/scripts/vegetation_lod_policy.gd",
+    "sha256": "472cba086cb0b29b43922a1b1f7ed6859beb2ad5faebd470ee23424db3c40aad",
+    "bytes": 1469
+  }
+}

@@ -480,7 +480,7 @@
     "EST-000008_R2_MAIN"
    ],
    "sha256": "505390552bae24129e7f8449ae724baf0a8b2b07e51d4dc967d88334e810d2a7",
-   "verification": "local_frozen_candidate_pending_main"
+   "verification": "local_bytes_exact_git_blob_sha"
   },
   "assets/runtime/energy/Energy_Exterior_001.glb": {
    "git_blob_sha": "bd29a130eddc7b2e8932a8b7b11d7e0cbe9f0922",

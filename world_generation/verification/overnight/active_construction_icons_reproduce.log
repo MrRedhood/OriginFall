@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "source_pack_count": 30,
+  "active_count": 95,
+  "new_icon_count": 95,
+  "preexisting_active_icons_preserved": 0,
+  "preexisting_icon_bindings_untouched": 183,
+  "atlas_size_px": [
+    960,
+    960
+  ],
+  "raw_rgba_bytes": 3686400,
+  "png_bytes": 710567,
+  "atlas_sha256": "ebbe137d8ea403fb00d8127055da548e46a5e499178a7469fe9680105d40fe8d",
+  "unique_tiles": 95,
+  "geometry_source": "actual approved R0 original GLB positions, indices, normals, exact albedo/normal texture or vertex colors, neutral lighting"
+}

@@ -15,8 +15,10 @@ const RESPONSE={
 	"herb":Vector3(.21,1.5,.028),"stiff":Vector3(.013,2.6,.002),
 	"aquatic":Vector3(.13,1.5,.018)
 }
-func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1") -> Mesh:
-	if source==null or lod=="R2":return source
+func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1", geometric_r2:bool=false) -> Mesh:
+	# Baked crosscards remain static. Explicitly audited, same-material
+	# geometric R2 receives the existing exact wind/phenology shader.
+	if source==null or (lod=="R2" and not geometric_r2):return source
 	var mesh=source.duplicate() as Mesh
 	var box: AABB=source.get_aabb()
 	var response: Vector3=RESPONSE.get(binding.kind,RESPONSE.herb)

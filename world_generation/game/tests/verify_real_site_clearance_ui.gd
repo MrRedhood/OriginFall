@@ -48,8 +48,18 @@ func _run()->void:
 	scene._toggle_workshop()
 	var panel=scene.construction_panel
 	ck(panel.visible and panel.select_building_definition("BLD-000001"),"real construction UI selected shelter at exact location")
+	var outline=scene.site_footprint
+	var definition:Dictionary=scene.workshop.construction.definition("BLD-000001")
+	ck(outline.marker.visible and outline.current.orientation_deg==0 and outline.current.width_m==definition.site_width_m and outline.current.depth_m==definition.site_depth_m,"Actual selected quote creates exact unrotated exterior footprint")
+	var first_bounds:AABB=outline.marker.mesh.get_aabb()
+	ck(absf(first_bounds.size.x-float(definition.site_width_m))<.1 and absf(first_bounds.size.z-float(definition.site_depth_m))<.1,"Actual outline geometry uses geographic metre width/depth")
+	var stock_digest:String=JSON.stringify(scene.workshop.production.snapshot()).sha256_text()
 	panel._orientation_picker.select(1);panel._orientation_picker.item_selected.emit(1)
 	ck(panel._orientation_deg==90,"real preview cardinal option selected")
+	var rotated_bounds:AABB=outline.marker.mesh.get_aabb()
+	ck(outline.current.orientation_deg==90 and absf(rotated_bounds.size.x-float(definition.site_depth_m))<.1 and absf(rotated_bounds.size.z-float(definition.site_width_m))<.1,"Actual outline rotation matches assessed non-square footprint")
+	ck(outline.marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==48 and outline.marker.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,"Single bounded outline geometry with no shadow/collision")
+	ck(JSON.stringify(scene.workshop.production.snapshot()).sha256_text()==stock_digest and scene.workshop.construction.instance_count()==0,"Footprint view does not create a building or consume stock")
 	# Enter a genuine partially processed animal tick while the UI is open.
 	# Keep automatic speed at zero, but allow the existing scheduler to finish
 	# this exact tick. No forced mutation of the pending queue or site cache.
@@ -58,11 +68,16 @@ func _run()->void:
 	ck(not scene.living._at_boundary(),"Actual bounded ecology update remains pending")
 	panel.refresh()
 	ck(panel.waiting_for_site_boundary() and panel._place.disabled,"Actual UI waits for authoritative site boundary")
+	ck(outline.current.status=="pending","Pending site never displays a ready/green outline")
 	scene.living.tick_target=next_tick
 	var retry_deadline:=Time.get_ticks_msec()+15000
 	while Time.get_ticks_msec()<retry_deadline and (panel.waiting_for_site_boundary() or not panel._clearance_picker.visible):
 		await create_timer(.05).timeout
 	ck(not panel.waiting_for_site_boundary() and panel._clearance_picker.visible and panel._place.disabled,"Actual UI retries automatically when live boundary is safe; no click or camera change")
+	ck(outline.current.status=="conditional","Real uncleared conditional terrain displays amber outline")
+	var updates_before:int=outline.updates
+	panel.refresh()
+	ck(outline.updates==updates_before,"Identical assessment does not rebuild outline mesh")
 	var deadline:=Time.get_ticks_msec()+15000
 	var assessed:Dictionary={}
 	while Time.get_ticks_msec()<deadline:
@@ -98,6 +113,7 @@ func _run()->void:
 		if adapter._worker!=null and adapter._worker.is_alive():
 			launched=true;break
 	ck(launched,"actual preview starts a new async geography worker before return")
+	panel.hide();ck(not outline.marker.visible and outline.current.is_empty(),"Closing construction panel hides outline and clears stale quote")
 	scene.world_return.emit()
 	await process_frame
 	await process_frame
