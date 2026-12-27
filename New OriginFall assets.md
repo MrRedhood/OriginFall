@@ -529,17 +529,9 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 |---:|---|---|---|---|
 | 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
 | 11 | ⬜ | Irrigation diversion gate | Agricultural onward | Allocates river flow among fields and settlements |
-| 12 | ⬜ | Threshing and winnowing yard | Agricultural onward | Separates harvested grain from straw and chaff |
-| 13 | ⬜ | Orchard nursery | Agricultural onward | Produces saplings and supports perennial crop expansion |
-| 14 | ⬜ | Greenhouse exterior | Early modern onward | Extends crop seasons using controlled temperature and water |
 | 16 | ⬜ | Community food preservation house | Agricultural onward | Dries, smokes or ferments surplus food to prevent waste |
-| 17 | ⬜ | Rotational grazing paddock | Agricultural onward | Controls herd access to pasture and soil recovery |
 | 18 | ⬜ | Livestock watering station | Agricultural onward | Supplies animals without consuming fictitious water |
-| 20 | ⬜ | Shearing and wool sorting yard | Agricultural onward | Harvests and sorts wool for textiles |
-| 21 | ⬜ | Animal quarantine enclosure | Agricultural onward | Reduces contact between sick and healthy herds |
-| 22 | ⬜ | Veterinary field clinic exterior | Early modern onward | Provides species-appropriate treatment and recovery capacity |
 | 23 | ⬜ | Beehive and apiary module | Agricultural onward | Supports pollination and honey/wax production |
-| 24 | ⬜ | Fish hatchery or managed pond | Industrial onward | Raises fish stock with water-quality and feed constraints |
 | 26 | ⬜ | Public bath and washing point | Classical onward | Improves hygiene where clean water and fuel exist |
 | 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
 | 31 | ⬜ | Firefighting water cistern | Agricultural onward | Provides local extinguishing water independent of grid |
@@ -551,7 +543,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 40 | ⬜ | Iron bloomery and charcoal yard | Iron Age onward | Smelts iron ore with charcoal into workable iron |
 | 41 | ⬜ | Blast furnace and steelworks exterior | Industrial onward | Produces high-volume iron and steel from ore and fuel |
 | 42 | ⬜ | Metal scrap sorting yard | Industrial onward | Routes recovered metal back into foundries and steelworks |
-| 43 | ⬜ | Lumber seasoning yard | Agricultural onward | Dries sawmill output before construction and carpentry |
 | 45 | ⬜ | Village water pump and hand well | Agricultural onward | Lifts accessible groundwater for drinking and farming |
 | 46 | ⬜ | Water treatment and distribution works | Industrial onward | Makes water safe to distribute and tracks throughput |
 | 47 | ⬜ | Sewer lift station | Industrial onward | Moves wastewater where gravity drainage is insufficient |
@@ -819,7 +810,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 18 | ⬜ Review → create if missing | Logistics and transport | Pack-animal bridge / narrow ford module | Agricultural onward | Allows animals and carts to traverse suitable streams | INF-000021 partial reuse |
 | 19 | ⬜ Review → create if missing | Logistics and transport | Stable and fodder storage service module | Agricultural onward | Maintains draft animal health, rest, food and vehicle availability | BLD-000577 partial reuse |
 | 26 | ⬜ Review → create if missing | Logistics and transport | Early town refuse collection handcart | Classical onward | Collects waste before motorized sanitation trucks | VEH-000006 modular reuse |
-| 27 | ⬜ Review → create if missing | Logistics and transport | Livestock market pen and inspection gate | Agricultural onward | Allows welfare checks, animal trade and transport assignment | DOM / BLD review |
 
 ### Required functional chain and design rules
 
@@ -847,7 +837,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 7 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Community public notice board | Agricultural onward | Communicates trade, laws, job openings and local events |
 | 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
 | 9 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Open-air produce market stall module | Agricultural onward | Enables direct sale of farm output with distinct seller inventories |
-| 10 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Livestock auction and inspection yard | Agricultural onward | Trades animals with welfare and health checks |
 | 11 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Weighbridge and cargo inspection gate | Industrial onward | Verifies freight mass for taxes, capacity and safe routing |
 | 13 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Fishing harbor ice house | Industrial onward | Preserves catch between unloading and sale |
 | 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
@@ -920,31 +909,10 @@ Removed from active curated creation queue after confirming completed functional
 | # | Category | Candidate | Function and dependency | Status |
 |---:|---|---|---|---|
 | 3 | Crops and seed stocks | Sugarcane nursery and setts storage | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 41 | Farm plots and field facilities | Sugarcane irrigated field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 42 | Farm plots and field facilities | Rice paddy field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 43 | Farm plots and field facilities | Wheat dryland field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 44 | Farm plots and field facilities | Maize row-crop field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 45 | Farm plots and field facilities | Millet and sorghum dryland field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 46 | Farm plots and field facilities | Pulse and legume rotation field | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 47 | Farm plots and field facilities | Mustard and oilseed field | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 48 | Farm plots and field facilities | Vegetable market-garden beds | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 49 | Farm plots and field facilities | Potato ridge field | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 50 | Farm plots and field facilities | Onion and garlic field | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 51 | Farm plots and field facilities | Spice and herb nursery | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 52 | Farm plots and field facilities | Banana plantation module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 53 | Farm plots and field facilities | Coconut grove module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 54 | Farm plots and field facilities | Mango orchard module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 55 | Farm plots and field facilities | Tea estate field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 56 | Farm plots and field facilities | Coffee plantation module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 57 | Farm plots and field facilities | Cocoa plantation module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 58 | Farm plots and field facilities | Olive grove module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 59 | Farm plots and field facilities | Grape vineyard module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 60 | Farm plots and field facilities | Sugar beet field module | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 61 | Farm plots and field facilities | Farm seed storage and treatment shed | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 62 | Farm plots and field facilities | Field irrigation pump and pipe | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 63 | Farm plots and field facilities | Drip irrigation manifold | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 64 | Farm plots and field facilities | Farm compost and manure mixing yard | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 65 | Farm plots and field facilities | Protected vegetable polytunnel | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 66 | Food processing and factories | Sugarcane crushing roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 70 | Food processing and factories | Molasses storage tank | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
@@ -1201,20 +1169,7 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 44 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Down feather bundle | Warm clothing and bedding |
 | 45 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Poultry manure compost stock | Soil fertility with safe treatment |
 | 46 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Egg carton pack | Retail and transport packaging |
-| 47 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey range shelter | Turkey-specific spacious housing |
-| 48 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey breeding and nesting paddock | Turkey egg and breeding cycle |
-| 49 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Quail multi-tier rearing enclosure | Quail housing and egg collection |
-| 50 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Guinea fowl roost and shelter | Flock roost and insect foraging |
-| 51 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Pigeon loft and nesting tower | Pigeon breeding and navigation |
-| 52 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Peafowl aviary and display habitat | Ornamental bird welfare |
-| 53 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Ostrich fenced paddock and shade | Large-bird safe housing |
-| 54 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Emu fenced paddock and shade | Large-bird safe housing |
 | 55 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Waterfowl pond filtration module | Duck and goose water quality |
-| 56 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Mobile pasture poultry tractor coop | Rotational chicken grazing |
-| 57 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Chick brooder heat shelter | Young bird temperature management |
-| 58 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry quarantine isolation pen | Disease containment |
-| 59 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Predator-resistant run and mesh fencing | Protects poultry from predators |
-| 60 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry dust-bath and enrichment station | Natural chicken behavior |
 | 61 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry water trough and nipple line | Safe drinking water |
 | 62 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |
 | 83 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry hatchery exterior | Breeding service with incubation equipment |
@@ -2254,3 +2209,56 @@ Latest checked primary count: **3101**. These checked rows are no longer in the 
 | ✅ Reuse | Enchiladas rojas | PFD-000256 | Same rolled tortilla geometry, sauce color variant; separate recipe. |
 
 Latest checked primary count: **3198**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority husbandry and farm field modules 005–006
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Turkey range shelter | PBL-000092 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Turkey breeding and nesting paddock | PBL-000093 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Quail multi-tier rearing enclosure | PBL-000094 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Guinea fowl roost and shelter | PBL-000095 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Pigeon loft and nesting tower | PBL-000096 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Peafowl aviary and display habitat | PBL-000097 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Ostrich fenced paddock and shade | PBL-000098 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Mobile pasture poultry tractor coop | PBL-000099 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Chick brooder heat shelter | PBL-000100 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Poultry quarantine isolation pen | PBL-000101 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Predator-resistant run and mesh fencing | PBL-000102 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Poultry dust-bath and enrichment station | PBL-000103 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Rotational grazing paddock | PBL-000104 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Shearing and wool sorting yard | PBL-000105 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Veterinary field clinic exterior | PBL-000106 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Livestock market pen and inspection gate | PBL-000107 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Greenhouse exterior | PBL-000108 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Protected vegetable polytunnel | PBL-000109 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Orchard nursery | PBL-000110 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Threshing and winnowing yard | PBL-000111 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Lumber seasoning yard | PBL-000112 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Sugarcane irrigated field module | PBL-000113 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Rice paddy field module | PBL-000114 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Wheat dryland field module | PBL-000115 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Maize row-crop field module | PBL-000116 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Millet and sorghum dryland field module | PBL-000117 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Pulse and legume rotation field | PBL-000118 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Mustard and oilseed field | PBL-000119 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Vegetable market-garden beds | PBL-000120 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Potato ridge field | PBL-000121 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Onion and garlic field | PBL-000122 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Spice and herb nursery | PBL-000123 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Banana plantation module | PBL-000124 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Coconut grove module | PBL-000125 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Mango orchard module | PBL-000126 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Tea estate field module | PBL-000127 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Coffee plantation module | PBL-000128 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Cocoa plantation module | PBL-000129 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Olive grove module | PBL-000130 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Grape vineyard module | PBL-000131 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | Sugar beet field module | PBL-000132 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ Reuse | Emu fenced paddock and shade | PBL-000098 | same large-bird paddock and shade architecture; species-specific simulation separate; avoid duplicate form. |
+| ✅ Reuse | Animal quarantine enclosure | PBL-000101 | same quarantine fenced enclosure exterior; broader animal species scale/conditions require validation. |
+| ✅ Reuse | Fish hatchery or managed pond | BLD-000611 | existing River Fish Hatchery visual is one valid hatchery exterior; pond-specific terrain/module still separate. |
+| ✅ Reuse | Livestock auction and inspection yard | PBL-000107 | same livestock inspection and market pens exterior; gameplay auction distinct. |
+
+Latest checked primary count: **3239**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

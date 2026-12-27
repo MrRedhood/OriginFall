@@ -1,0 +1,347 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000113",
+      "name": "Sugarcane irrigated field module",
+      "triangle_counts": {
+        "MASTER": 1692,
+        "R0": 1332,
+        "R1": 568,
+        "R2": 184
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000114",
+      "name": "Rice paddy field module",
+      "triangle_counts": {
+        "MASTER": 2604,
+        "R0": 2268,
+        "R1": 640,
+        "R2": 304
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000115",
+      "name": "Wheat dryland field module",
+      "triangle_counts": {
+        "MASTER": 3104,
+        "R0": 2328,
+        "R1": 588,
+        "R2": 156
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000116",
+      "name": "Maize row-crop field module",
+      "triangle_counts": {
+        "MASTER": 2196,
+        "R0": 1680,
+        "R1": 700,
+        "R2": 196
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000117",
+      "name": "Millet and sorghum dryland field module",
+      "triangle_counts": {
+        "MASTER": 3104,
+        "R0": 2328,
+        "R1": 588,
+        "R2": 156
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000118",
+      "name": "Pulse and legume rotation field",
+      "triangle_counts": {
+        "MASTER": 1432,
+        "R0": 1104,
+        "R1": 452,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000119",
+      "name": "Mustard and oilseed field",
+      "triangle_counts": {
+        "MASTER": 1732,
+        "R0": 1320,
+        "R1": 588,
+        "R2": 156
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000120",
+      "name": "Vegetable market-garden beds",
+      "triangle_counts": {
+        "MASTER": 1816,
+        "R0": 1404,
+        "R1": 584,
+        "R2": 176
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000121",
+      "name": "Potato ridge field",
+      "triangle_counts": {
+        "MASTER": 1804,
+        "R0": 1392,
+        "R1": 572,
+        "R2": 164
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000122",
+      "name": "Onion and garlic field",
+      "triangle_counts": {
+        "MASTER": 1608,
+        "R0": 1248,
+        "R1": 508,
+        "R2": 148
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000123",
+      "name": "Spice and herb nursery",
+      "triangle_counts": {
+        "MASTER": 1828,
+        "R0": 1416,
+        "R1": 596,
+        "R2": 188
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000124",
+      "name": "Banana plantation module",
+      "triangle_counts": {
+        "MASTER": 744,
+        "R0": 672,
+        "R1": 204,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000125",
+      "name": "Coconut grove module",
+      "triangle_counts": {
+        "MASTER": 600,
+        "R0": 528,
+        "R1": 204,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000126",
+      "name": "Mango orchard module",
+      "triangle_counts": {
+        "MASTER": 1608,
+        "R0": 1320,
+        "R1": 204,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000127",
+      "name": "Tea estate field module",
+      "triangle_counts": {
+        "MASTER": 2448,
+        "R0": 1824,
+        "R1": 572,
+        "R2": 164
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000128",
+      "name": "Coffee plantation module",
+      "triangle_counts": {
+        "MASTER": 2428,
+        "R0": 1980,
+        "R1": 204,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000129",
+      "name": "Cocoa plantation module",
+      "triangle_counts": {
+        "MASTER": 2428,
+        "R0": 1980,
+        "R1": 204,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000130",
+      "name": "Olive grove module",
+      "triangle_counts": {
+        "MASTER": 1464,
+        "R0": 1176,
+        "R1": 204,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000131",
+      "name": "Grape vineyard module",
+      "triangle_counts": {
+        "MASTER": 764,
+        "R0": 764,
+        "R1": 156,
+        "R2": 108
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000132",
+      "name": "Sugar beet field module",
+      "triangle_counts": {
+        "MASTER": 2588,
+        "R0": 1968,
+        "R1": 828,
+        "R2": 228
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 20,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

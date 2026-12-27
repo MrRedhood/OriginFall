@@ -1,0 +1,364 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000092",
+      "name": "Turkey range shelter",
+      "triangle_counts": {
+        "MASTER": 572,
+        "R0": 500,
+        "R1": 260,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        8.2,
+        6.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000093",
+      "name": "Turkey breeding and nesting paddock",
+      "triangle_counts": {
+        "MASTER": 856,
+        "R0": 784,
+        "R1": 448,
+        "R2": 364
+      },
+      "nominal_width_depth_m": [
+        9.3,
+        7.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000094",
+      "name": "Quail multi-tier rearing enclosure",
+      "triangle_counts": {
+        "MASTER": 692,
+        "R0": 620,
+        "R1": 212,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        5.0,
+        4.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000095",
+      "name": "Guinea fowl roost and shelter",
+      "triangle_counts": {
+        "MASTER": 524,
+        "R0": 452,
+        "R1": 260,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        5.5,
+        4.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000096",
+      "name": "Pigeon loft and nesting tower",
+      "triangle_counts": {
+        "MASTER": 260,
+        "R0": 188,
+        "R1": 128,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        3.8,
+        3.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000097",
+      "name": "Peafowl aviary and display habitat",
+      "triangle_counts": {
+        "MASTER": 964,
+        "R0": 892,
+        "R1": 292,
+        "R2": 232
+      },
+      "nominal_width_depth_m": [
+        8.2,
+        6.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000098",
+      "name": "Ostrich fenced paddock and shade",
+      "triangle_counts": {
+        "MASTER": 608,
+        "R0": 536,
+        "R1": 296,
+        "R2": 248
+      },
+      "nominal_width_depth_m": [
+        12.0,
+        10
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000099",
+      "name": "Mobile pasture poultry tractor coop",
+      "triangle_counts": {
+        "MASTER": 816,
+        "R0": 744,
+        "R1": 248,
+        "R2": 236
+      },
+      "nominal_width_depth_m": [
+        4.0,
+        3.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000100",
+      "name": "Chick brooder heat shelter",
+      "triangle_counts": {
+        "MASTER": 236,
+        "R0": 164,
+        "R1": 116,
+        "R2": 44
+      },
+      "nominal_width_depth_m": [
+        4.6,
+        3.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000101",
+      "name": "Poultry quarantine isolation pen",
+      "triangle_counts": {
+        "MASTER": 852,
+        "R0": 780,
+        "R1": 204,
+        "R2": 192
+      },
+      "nominal_width_depth_m": [
+        6.8,
+        5.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000102",
+      "name": "Predator-resistant run and mesh fencing",
+      "triangle_counts": {
+        "MASTER": 904,
+        "R0": 832,
+        "R1": 256,
+        "R2": 232
+      },
+      "nominal_width_depth_m": [
+        7.2,
+        5.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000103",
+      "name": "Poultry dust-bath and enrichment station",
+      "triangle_counts": {
+        "MASTER": 236,
+        "R0": 164,
+        "R1": 92,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        4.9,
+        4.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000104",
+      "name": "Rotational grazing paddock",
+      "triangle_counts": {
+        "MASTER": 908,
+        "R0": 836,
+        "R1": 404,
+        "R2": 368
+      },
+      "nominal_width_depth_m": [
+        12.2,
+        10.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000105",
+      "name": "Shearing and wool sorting yard",
+      "triangle_counts": {
+        "MASTER": 548,
+        "R0": 476,
+        "R1": 284,
+        "R2": 200
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        6.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000106",
+      "name": "Veterinary field clinic exterior",
+      "triangle_counts": {
+        "MASTER": 488,
+        "R0": 416,
+        "R1": 272,
+        "R2": 44
+      },
+      "nominal_width_depth_m": [
+        7.1,
+        5.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000107",
+      "name": "Livestock market pen and inspection gate",
+      "triangle_counts": {
+        "MASTER": 788,
+        "R0": 716,
+        "R1": 380,
+        "R2": 356
+      },
+      "nominal_width_depth_m": [
+        9.8,
+        7.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000108",
+      "name": "Greenhouse exterior",
+      "triangle_counts": {
+        "MASTER": 656,
+        "R0": 584,
+        "R1": 332,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        5.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000109",
+      "name": "Protected vegetable polytunnel",
+      "triangle_counts": {
+        "MASTER": 218,
+        "R0": 146,
+        "R1": 82,
+        "R2": 26
+      },
+      "nominal_width_depth_m": [
+        7.3,
+        4.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000110",
+      "name": "Orchard nursery",
+      "triangle_counts": {
+        "MASTER": 1676,
+        "R0": 1220,
+        "R1": 356,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        8.8,
+        6.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000111",
+      "name": "Threshing and winnowing yard",
+      "triangle_counts": {
+        "MASTER": 424,
+        "R0": 352,
+        "R1": 144,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        8.8,
+        7.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000112",
+      "name": "Lumber seasoning yard",
+      "triangle_counts": {
+        "MASTER": 380,
+        "R0": 308,
+        "R1": 164,
+        "R2": 152
+      },
+      "nominal_width_depth_m": [
+        9.4,
+        7.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 21,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

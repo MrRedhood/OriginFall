@@ -1,0 +1,153 @@
+{
+  "description": "Field-cover geometry is a complete standalone visual tile for strategy/HLOD scale, not independent botanical primaries. Proposed checked plant IDs for future close-camera replacement/composition; none of those source geometry files are embedded or copied into this GLB. Field placement, harvest, irrigation, yield and navigation not integrated.",
+  "rows": [
+    {
+      "id": "PBL-000113",
+      "concept": "Sugarcane irrigated field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000135"
+      ]
+    },
+    {
+      "id": "PBL-000114",
+      "concept": "Rice paddy field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000075"
+      ]
+    },
+    {
+      "id": "PBL-000115",
+      "concept": "Wheat dryland field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000070"
+      ]
+    },
+    {
+      "id": "PBL-000116",
+      "concept": "Maize row-crop field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000078"
+      ]
+    },
+    {
+      "id": "PBL-000117",
+      "concept": "Millet and sorghum dryland field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000076",
+        "PLT-000077"
+      ]
+    },
+    {
+      "id": "PBL-000118",
+      "concept": "Pulse and legume rotation field",
+      "existing_botanical_primary_ids": [
+        "PLT-000083",
+        "PLT-000084"
+      ]
+    },
+    {
+      "id": "PBL-000119",
+      "concept": "Mustard and oilseed field",
+      "existing_botanical_primary_ids": [
+        "CRP-000184"
+      ]
+    },
+    {
+      "id": "PBL-000120",
+      "concept": "Vegetable market-garden beds",
+      "existing_botanical_primary_ids": [
+        "PLT-000098",
+        "PLT-000106",
+        "PLT-000112",
+        "PLT-000115"
+      ]
+    },
+    {
+      "id": "PBL-000121",
+      "concept": "Potato ridge field",
+      "existing_botanical_primary_ids": [
+        "PLT-000094"
+      ]
+    },
+    {
+      "id": "PBL-000122",
+      "concept": "Onion and garlic field",
+      "existing_botanical_primary_ids": [
+        "PLT-000103",
+        "PLT-000104"
+      ]
+    },
+    {
+      "id": "PBL-000123",
+      "concept": "Spice and herb nursery",
+      "existing_botanical_primary_ids": [
+        "PLT-000227",
+        "PLT-000228",
+        "PLT-000233"
+      ]
+    },
+    {
+      "id": "PBL-000124",
+      "concept": "Banana plantation module",
+      "existing_botanical_primary_ids": [
+        "PLT-000124"
+      ]
+    },
+    {
+      "id": "PBL-000125",
+      "concept": "Coconut grove module",
+      "existing_botanical_primary_ids": [
+        "PLT-000035"
+      ]
+    },
+    {
+      "id": "PBL-000126",
+      "concept": "Mango orchard module",
+      "existing_botanical_primary_ids": [
+        "PLT-000130"
+      ]
+    },
+    {
+      "id": "PBL-000127",
+      "concept": "Tea estate field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000134"
+      ]
+    },
+    {
+      "id": "PBL-000128",
+      "concept": "Coffee plantation module",
+      "existing_botanical_primary_ids": [
+        "PLT-000133"
+      ]
+    },
+    {
+      "id": "PBL-000129",
+      "concept": "Cocoa plantation module",
+      "existing_botanical_primary_ids": [
+        "PLT-000132"
+      ]
+    },
+    {
+      "id": "PBL-000130",
+      "concept": "Olive grove module",
+      "existing_botanical_primary_ids": [
+        "PLT-000122"
+      ]
+    },
+    {
+      "id": "PBL-000131",
+      "concept": "Grape vineyard module",
+      "existing_botanical_primary_ids": [
+        "PLT-000128"
+      ]
+    },
+    {
+      "id": "PBL-000132",
+      "concept": "Sugar beet field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000136"
+      ]
+    }
+  ]
+}

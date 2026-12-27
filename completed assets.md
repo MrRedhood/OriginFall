@@ -21,7 +21,7 @@
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
-| Priority buildings | 91 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+| Priority buildings | 132 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
@@ -32,7 +32,7 @@
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
 | Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
-| **TOTAL** | **3198** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3239** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3433,3 +3433,50 @@
 | ✅ | PFD-000298 | Chicken tagine | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
 | ✅ | PFD-000299 | Moroccan couscous | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
 | ✅ | PFD-000300 | Bobotie | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
+
+
+### Priority husbandry and farm field modules 005–006 — 41 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PBL-000092 | Turkey range shelter | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000093 | Turkey breeding and nesting paddock | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000094 | Quail multi-tier rearing enclosure | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000095 | Guinea fowl roost and shelter | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000096 | Pigeon loft and nesting tower | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000097 | Peafowl aviary and display habitat | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000098 | Ostrich fenced paddock and shade | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000099 | Mobile pasture poultry tractor coop | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000100 | Chick brooder heat shelter | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000101 | Poultry quarantine isolation pen | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000102 | Predator-resistant run and mesh fencing | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000103 | Poultry dust-bath and enrichment station | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000104 | Rotational grazing paddock | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000105 | Shearing and wool sorting yard | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000106 | Veterinary field clinic exterior | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000107 | Livestock market pen and inspection gate | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000108 | Greenhouse exterior | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000109 | Protected vegetable polytunnel | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000110 | Orchard nursery | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000111 | Threshing and winnowing yard | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000112 | Lumber seasoning yard | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000113 | Sugarcane irrigated field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000114 | Rice paddy field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000115 | Wheat dryland field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000116 | Maize row-crop field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000117 | Millet and sorghum dryland field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000118 | Pulse and legume rotation field | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000119 | Mustard and oilseed field | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000120 | Vegetable market-garden beds | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000121 | Potato ridge field | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000122 | Onion and garlic field | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000123 | Spice and herb nursery | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000124 | Banana plantation module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000125 | Coconut grove module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000126 | Mango orchard module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000127 | Tea estate field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000128 | Coffee plantation module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000129 | Cocoa plantation module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000130 | Olive grove module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000131 | Grape vineyard module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| ✅ | PBL-000132 | Sugar beet field module | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
