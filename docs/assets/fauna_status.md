@@ -37,6 +37,7 @@ Only actual Blender source and runtime-validated primary assets count. A species
 | ✅ | FAU-000033 | Adult Beaver | 439032 | 1358 | 338 | 7312 | 25 / 15 |
 | ✅ | FAU-000034 | Adult Otter | 414476 | 1361 | 338 | 7312 | 25 / 15 |
 | ✅ | FAU-000035 | Adult Crocodile | 579852 | 1351 | 338 | 7312 | 24 / 15 |
+| ✅ | FAU-000036 | Adult American Alligator | 619180 | 1347 | 338 | 7312 | 24 / 15 |
 - [Master sculpt](../../assets/blender/fauna/African_Elephant_MASTER.blend), [rigged source](../../assets/blender/fauna/African_Elephant_RIGGED.blend), [mobile GLB](../../assets/runtime/fauna/African_Elephant_mobile.glb), [optional close detail GLB](../../assets/runtime/fauna/African_Elephant_HQ.glb).
 - [Actual model comparison](../../assets/qa/african_elephant_contact.jpg), [actual pose test sheet](../../assets/qa/african_elephant_poses.jpg), [map icon](../../assets/runtime/map_icons/African_Elephant_map.png), [validation manifest](../../assets/qa/african_elephant_manifest.json).
 - All 15 named clips imported and moved actual skeleton bones in Godot, 21 joints; normalized weights, zero degenerate triangles and exact triangle totals checked. Near R0 at normal city-camera scale; R1 only at small projected district size. Optional HQ separate from baseline file. Physical Android performance and gameplay behavior not measured.
@@ -193,3 +194,10 @@ Lion Blender source is split losslessly into ordered parts because the repositor
 ## Adult Crocodile
 - [Editable split source](../../assets/blender/fauna/Crocodile_RIGGED.blend.parts.json) · [mobile GLB](../../assets/runtime/fauna/Crocodile_mobile.glb) · [optional HQ](../../assets/runtime/fauna/Crocodile_HQ.glb) · [contact](../../assets/qa/crocodile_contact.jpg) · [source detail](../../assets/qa/crocodile_source_detail.jpg) · [roundtrip](../../assets/qa/crocodile_glb_roundtrip.jpg) · [poses](../../assets/qa/crocodile_poses.jpg) · [map icon](../../assets/runtime/map_icons/Crocodile_map.png) · [validation](../../assets/qa/crocodile_manifest.json). Restore source through assets/authoring/fauna/crocodile/join_blender_source.py.
 - Original adult Nile crocodile natural anatomical skin, narrow V jaw and teeth, scales, tail. Actual 75 jaw and tail samples verified, no distal tail overlap, persistent hinge/root attachment; R0 excessive sampled deformation corrected, 0 >2x max1.915714. Ground and prone terminal poses verified. R1 district only. Actual 24 bones/15 clips, master 579852/HQ 7312/mobile R0 1351/R1 338. Adult representative; other biological variants, gameplay and physical FPS unverified.
+
+
+## FAU-000036 Adult American Alligator — previously started exception
+
+Completed the animal that was underway before the preview interruption, as explicitly authorized. Original broad U-shaped jaw, stouter barrel, smooth/patterned scales, tail and natural coloration distinct from FAU-000035 Nile crocodile. The complete editable Blender source is split losslessly into eight numbered parts; follow [parts manifest](../../assets/blender/fauna/Alligator_RIGGED.blend.parts.json). Actual Blender source reopened, 619,180 master triangles, 7,312 optional HQ, R0 1,347, R1 338, 24 bones and 15 real animation clips. Actual Godot imports both GLBs. 75 jaw/tail pose samples and 14 sampled deformation cases passed checks, maximum deformation ratio 1.8173, no cases over 2x. R0 distance art has minor bake flecks at extreme close-up; use HQ for selective close views. No biological/gameplay or physical-device claims.
+
+[Mobile GLB](../../assets/runtime/fauna/Alligator_mobile.glb) · [HQ GLB](../../assets/runtime/fauna/Alligator_HQ.glb) · [Contact](../../assets/qa/alligator_contact.jpg) · [Close detail](../../assets/qa/alligator_close_detail.jpg) · [QA manifest](../../assets/qa/alligator_manifest.json).

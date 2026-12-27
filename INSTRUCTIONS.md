@@ -904,3 +904,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority natural terrain 002: [docs/assets/priority_terrain_status_002.md](docs/assets/priority_terrain_status_002.md) (new priority queue, 2 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Complete previously underway American alligator: [docs/assets/fauna_status.md](docs/assets/fauna_status.md) (new priority queue, 1 verified primaries). Use named IDs independently and load only the required LOD.

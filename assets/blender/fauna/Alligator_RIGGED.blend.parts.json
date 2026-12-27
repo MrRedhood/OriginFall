@@ -1,0 +1,48 @@
+{
+  "reconstruct_to": "Alligator_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Alligator_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "a6c2442e677c74534981d5aa324f4f89fcff5ada9e47b828714d7b8aa3dba764"
+    },
+    {
+      "path": "Alligator_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "99eed9e6cd2bdf54bfa9d27b9524f54a52b25cf20756721f64da4df3ddec9520"
+    },
+    {
+      "path": "Alligator_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "888a9731e803d5379a460e2760c54ccf79d66946eba99386328357be390218ce"
+    },
+    {
+      "path": "Alligator_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "1a09bb62958fda4e4060563a0b23d858f79fe9ca0b66c1ca449c37f73ded151d"
+    },
+    {
+      "path": "Alligator_RIGGED.blend.part05",
+      "size": 3500000,
+      "sha256": "553286d5cf94a3da8215b198d4633e396706f5726053c90ab916da844a0d0433"
+    },
+    {
+      "path": "Alligator_RIGGED.blend.part06",
+      "size": 3500000,
+      "sha256": "c72d6c717a159d6efc535bf2bad1b103484b1feb55a98ceea1d9bbbb2285dd72"
+    },
+    {
+      "path": "Alligator_RIGGED.blend.part07",
+      "size": 3500000,
+      "sha256": "1e9b26b8d35618710d0285df73e8552e40324c7c559b7e4dcb103c38756cf67e"
+    },
+    {
+      "path": "Alligator_RIGGED.blend.part08",
+      "size": 1429367,
+      "sha256": "e57f42503886957ad3ff97e1b08395068f15857d11476865e8671c62c9e3fe5e"
+    }
+  ],
+  "size": 25929367,
+  "sha256": "8971f15e6162ac00c505935b097b9693933261d4f88f37ca268b6f6acf460b6c",
+  "note": "Lossless transport parts; join and verify before opening."
+}

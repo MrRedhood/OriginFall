@@ -11,7 +11,7 @@
 | Buildings | 1830 | [asset_status.md](docs/assets/asset_status.md) |
 | Crops | 22 | [crop_status.md](docs/assets/crop_status.md) |
 | Energy | 26 | [energy_status.md](docs/assets/energy_status.md) |
-| Animals & wildlife | 35 | [fauna_status.md](docs/assets/fauna_status.md) |
+| Animals & wildlife | 36 | [Complete previously underway American alligator](docs/assets/fauna_status.md) |
 | Flora | 271 | [flora_status.md](docs/assets/flora_status.md) |
 | Food preparation | 34 | [food_status.md](docs/assets/food_status.md) |
 | Household | 30 | [household_status.md](docs/assets/household_status.md) |
@@ -31,7 +31,7 @@
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
 | Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
-| **TOTAL** | **2983** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **2984** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3187,3 +3187,10 @@
 |---|---|---|---|
 | ✅ | TRN-000004 | Rockfall and landslide scar | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 | ✅ | TRN-000005 | Wetland reedbed habitat | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
+
+
+### Complete previously underway American alligator — 1 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | FAU-000036 | Adult American Alligator | [Complete previously underway American alligator](docs/assets/fauna_status.md) |

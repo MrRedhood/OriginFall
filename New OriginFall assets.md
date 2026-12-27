@@ -2213,3 +2213,12 @@ Restored eight unfinished dependency/facility entries that shared a completed ma
 | ✅ | Wetland reedbed habitat | TRN-000005 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 
 Latest checked primary count: **2983**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Complete previously underway American alligator
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Adult American Alligator | FAU-000036 | [Complete previously underway American alligator](docs/assets/fauna_status.md) |
+
+Latest checked primary count: **2984**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
