@@ -1,0 +1,448 @@
+{
+  "tag": "medical_utility",
+  "assets": [
+    {
+      "id": "PMC-000138",
+      "name": "Medicinal herb drying rack",
+      "queue_row": "| 41 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Medicinal herb drying rack | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 1480,
+          "dimensions_m": [
+            1.12,
+            0.68,
+            1.47
+          ]
+        },
+        "R0": {
+          "triangles": 1352,
+          "dimensions_m": [
+            1.12,
+            0.68,
+            1.47
+          ]
+        },
+        "R1": {
+          "triangles": 600,
+          "dimensions_m": [
+            1.12,
+            0.68,
+            1.47
+          ]
+        },
+        "R2": {
+          "triangles": 568,
+          "dimensions_m": [
+            1.12,
+            0.68,
+            1.47
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000139",
+      "name": "Bandage and splint supply kit",
+      "queue_row": "| 43 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Bandage and splint supply kit | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 564,
+          "dimensions_m": [
+            0.57,
+            0.396,
+            0.161
+          ]
+        },
+        "R0": {
+          "triangles": 372,
+          "dimensions_m": [
+            0.57,
+            0.396,
+            0.161
+          ]
+        },
+        "R1": {
+          "triangles": 276,
+          "dimensions_m": [
+            0.57,
+            0.396,
+            0.161
+          ]
+        },
+        "R2": {
+          "triangles": 228,
+          "dimensions_m": [
+            0.57,
+            0.396,
+            0.151
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000140",
+      "name": "Caregiver field medical bag",
+      "queue_row": "| 44 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Caregiver field medical bag | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 600,
+          "dimensions_m": [
+            0.54,
+            0.362,
+            0.595
+          ]
+        },
+        "R0": {
+          "triangles": 312,
+          "dimensions_m": [
+            0.54,
+            0.362,
+            0.595
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "dimensions_m": [
+            0.54,
+            0.362,
+            0.592
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "dimensions_m": [
+            0.54,
+            0.337,
+            0.595
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000141",
+      "name": "Sterilization and boiling equipment",
+      "queue_row": "| 45 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Sterilization and boiling equipment | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 876,
+          "dimensions_m": [
+            0.771,
+            0.603,
+            0.68
+          ]
+        },
+        "R0": {
+          "triangles": 444,
+          "dimensions_m": [
+            0.771,
+            0.603,
+            0.68
+          ]
+        },
+        "R1": {
+          "triangles": 276,
+          "dimensions_m": [
+            0.771,
+            0.603,
+            0.68
+          ]
+        },
+        "R2": {
+          "triangles": 180,
+          "dimensions_m": [
+            0.771,
+            0.578,
+            0.68
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000142",
+      "name": "Surgical and treatment equipment kit",
+      "queue_row": "| 46 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Surgical and treatment equipment kit | Industrial onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 276,
+          "dimensions_m": [
+            0.975,
+            0.46,
+            0.352
+          ]
+        },
+        "R0": {
+          "triangles": 228,
+          "dimensions_m": [
+            0.975,
+            0.46,
+            0.352
+          ]
+        },
+        "R1": {
+          "triangles": 204,
+          "dimensions_m": [
+            0.975,
+            0.46,
+            0.349
+          ]
+        },
+        "R2": {
+          "triangles": 180,
+          "dimensions_m": [
+            0.975,
+            0.46,
+            0.352
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000143",
+      "name": "Vaccine cold-chain storage unit",
+      "queue_row": "| 48 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Vaccine cold-chain storage unit | Modern / digital onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 1344,
+          "dimensions_m": [
+            1.115,
+            0.723,
+            1.39
+          ]
+        },
+        "R0": {
+          "triangles": 576,
+          "dimensions_m": [
+            1.115,
+            0.723,
+            1.39
+          ]
+        },
+        "R1": {
+          "triangles": 192,
+          "dimensions_m": [
+            1.115,
+            0.713,
+            1.39
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "dimensions_m": [
+            1.115,
+            0.713,
+            1.39
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000144",
+      "name": "Medical oxygen supply and storage exterior",
+      "queue_row": "| 49 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Medical oxygen supply and storage exterior | Modern / digital onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 1356,
+          "dimensions_m": [
+            0.88,
+            0.62,
+            1.25
+          ]
+        },
+        "R0": {
+          "triangles": 684,
+          "dimensions_m": [
+            0.88,
+            0.62,
+            1.25
+          ]
+        },
+        "R1": {
+          "triangles": 444,
+          "dimensions_m": [
+            0.88,
+            0.62,
+            1.25
+          ]
+        },
+        "R2": {
+          "triangles": 348,
+          "dimensions_m": [
+            0.88,
+            0.62,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000145",
+      "name": "Medical waste collection container and depot",
+      "queue_row": "| 50 | \u2b1c Missing visual not confirmed \u2014 check then create | Medicine and healthcare | Medical waste collection container and depot | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |",
+      "category": "Medicine and healthcare",
+      "lods": {
+        "MASTER": {
+          "triangles": 156,
+          "dimensions_m": [
+            1.04,
+            0.677,
+            1.29
+          ]
+        },
+        "R0": {
+          "triangles": 156,
+          "dimensions_m": [
+            1.04,
+            0.677,
+            1.29
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "dimensions_m": [
+            1.04,
+            0.677,
+            1.29
+          ]
+        },
+        "R2": {
+          "triangles": 156,
+          "dimensions_m": [
+            1.04,
+            0.677,
+            1.29
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000146",
+      "name": "Power-line pole and underground junction",
+      "queue_row": "| 51 | \u2b1c | Power-line pole and underground junction | Electrical onward | Connects consumers and supports repair/outage gameplay |",
+      "category": "Utility equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 640,
+          "dimensions_m": [
+            1.41,
+            0.75,
+            2.97
+          ]
+        },
+        "R0": {
+          "triangles": 416,
+          "dimensions_m": [
+            1.41,
+            0.75,
+            2.97
+          ]
+        },
+        "R1": {
+          "triangles": 304,
+          "dimensions_m": [
+            1.41,
+            0.75,
+            2.97
+          ]
+        },
+        "R2": {
+          "triangles": 248,
+          "dimensions_m": [
+            1.41,
+            0.75,
+            2.97
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000147",
+      "name": "District battery and microgrid cabinet",
+      "queue_row": "| 52 | \u2b1c | District battery and microgrid cabinet | Modern onward | Balances intermittent generation and local demand |",
+      "category": "Utility equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1368,
+          "dimensions_m": [
+            1.93,
+            0.963,
+            1.47
+          ]
+        },
+        "R0": {
+          "triangles": 648,
+          "dimensions_m": [
+            1.93,
+            0.963,
+            1.47
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.93,
+            0.955,
+            1.47
+          ]
+        },
+        "R2": {
+          "triangles": 216,
+          "dimensions_m": [
+            1.93,
+            0.955,
+            1.47
+          ]
+        }
+      }
+    },
+    {
+      "id": "PMC-000148",
+      "name": "Household waste collection point",
+      "queue_row": "| 57 | \u2b1c | Household waste collection point | Agricultural onward | Aggregates household refuse for collection |",
+      "category": "Utility equipment",
+      "lods": {
+        "MASTER": {
+          "triangles": 1560,
+          "dimensions_m": [
+            1.62,
+            0.94,
+            1.038
+          ]
+        },
+        "R0": {
+          "triangles": 984,
+          "dimensions_m": [
+            1.62,
+            0.94,
+            1.038
+          ]
+        },
+        "R1": {
+          "triangles": 696,
+          "dimensions_m": [
+            1.62,
+            0.94,
+            1.038
+          ]
+        },
+        "R2": {
+          "triangles": 552,
+          "dimensions_m": [
+            1.62,
+            0.94,
+            1.038
+          ]
+        }
+      }
+    }
+  ],
+  "blender_version": "4.3.2",
+  "material": "One shared vertex tint palette, zero external textures",
+  "proof": "Static exterior art; no operational mechanism, engineering dimensions, physics or gameplay"
+}

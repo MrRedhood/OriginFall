@@ -25,7 +25,7 @@
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
-| Machinery and tools | 86 | [Priority machinery supplement 007](docs/assets/priority_machinery_status_007.md) |
+| Machinery and tools | 97 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
 | Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
@@ -33,7 +33,7 @@
 | Animals and wildlife – priority additions | 42 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
-| **TOTAL** | **3278** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3289** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3544,3 +3544,20 @@
 | ✅ | PAN-000040 | Rootsnout boar | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
 | ✅ | PAN-000041 | Bloomtail fox | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
 | ✅ | PAN-000042 | Frostwhisker hare | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
+
+
+### Priority medical and utility props 008 — 11 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PMC-000138 | Medicinal herb drying rack | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000139 | Bandage and splint supply kit | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000140 | Caregiver field medical bag | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000141 | Sterilization and boiling equipment | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000142 | Surgical and treatment equipment kit | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000143 | Vaccine cold-chain storage unit | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000144 | Medical oxygen supply and storage exterior | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000145 | Medical waste collection container and depot | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000146 | Power-line pole and underground junction | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000147 | District battery and microgrid cabinet | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | PMC-000148 | Household waste collection point | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |

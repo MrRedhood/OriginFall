@@ -934,3 +934,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority fictional larger wildlife 005: [docs/assets/priority_fictional_fauna_005.md](docs/assets/priority_fictional_fauna_005.md) (new priority queue, 8 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority medical and utility props 008: [docs/assets/priority_machinery_status_008.md](docs/assets/priority_machinery_status_008.md) (new priority queue, 11 verified primaries). Use named IDs independently and load only the required LOD.

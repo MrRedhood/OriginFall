@@ -528,13 +528,11 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
 | 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
-| 11 | ⬜ | Irrigation diversion gate | Agricultural onward | Allocates river flow among fields and settlements |
 | 16 | ⬜ | Community food preservation house | Agricultural onward | Dries, smokes or ferments surplus food to prevent waste |
 | 18 | ⬜ | Livestock watering station | Agricultural onward | Supplies animals without consuming fictitious water |
 | 23 | ⬜ | Beehive and apiary module | Agricultural onward | Supports pollination and honey/wax production |
 | 26 | ⬜ | Public bath and washing point | Classical onward | Improves hygiene where clean water and fuel exist |
 | 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
-| 31 | ⬜ | Firefighting water cistern | Agricultural onward | Provides local extinguishing water independent of grid |
 | 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
 | 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
 | 36 | ⬜ | Cement clinker works | Industrial onward | Produces clinker from limestone and clay for cement |
@@ -543,19 +541,15 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 40 | ⬜ | Iron bloomery and charcoal yard | Iron Age onward | Smelts iron ore with charcoal into workable iron |
 | 41 | ⬜ | Blast furnace and steelworks exterior | Industrial onward | Produces high-volume iron and steel from ore and fuel |
 | 42 | ⬜ | Metal scrap sorting yard | Industrial onward | Routes recovered metal back into foundries and steelworks |
-| 45 | ⬜ | Village water pump and hand well | Agricultural onward | Lifts accessible groundwater for drinking and farming |
 | 46 | ⬜ | Water treatment and distribution works | Industrial onward | Makes water safe to distribute and tracks throughput |
 | 47 | ⬜ | Sewer lift station | Industrial onward | Moves wastewater where gravity drainage is insufficient |
 | 48 | ⬜ | Wastewater treatment and sludge yard | Industrial onward | Processes sewage before discharge or reuse |
 | 49 | ⬜ | Stormwater retention basin | Agricultural onward | Stores peak runoff and reduces local flooding |
 | 50 | ⬜ | Grid substation and transformer yard | Electrical onward | Steps voltage and routes electricity to consumers |
-| 51 | ⬜ | Power-line pole and underground junction | Electrical onward | Connects consumers and supports repair/outage gameplay |
-| 52 | ⬜ | District battery and microgrid cabinet | Modern onward | Balances intermittent generation and local demand |
 | 53 | ⬜ | Biogas digester with generator | Industrial onward | Converts organic waste into fuel and electricity |
 | 54 | ⬜ | Solar farm inverter and maintenance kiosk | Modern onward | Connects photovoltaic panels to usable electrical supply |
 | 55 | ⬜ | Hydropower intake and penstock | Electrical onward | Delivers water head to turbines and manages flow |
 | 56 | ⬜ | Nuclear cooling and spent-fuel service exterior | Modern onward | Adds essential cooling and waste-management dependencies to nuclear power |
-| 57 | ⬜ | Household waste collection point | Agricultural onward | Aggregates household refuse for collection |
 | 58 | ⬜ | Refuse cart and sorting bay | Classical onward | Enables pre-motorized waste removal and separation |
 | 60 | ⬜ | Recycling and material recovery yard | Industrial onward | Sorts metal, glass, paper and plastics for reuse |
 | 61 | ⬜ | Composting and organics processing site | Agricultural onward | Converts organic waste into soil amendments |
@@ -715,17 +709,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 34 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Medicine and herbal apothecary | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 36 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Building materials supply yard | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 40 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Logistics parcel pickup depot | Industrial onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 41 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medicinal herb drying rack | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 42 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Mortar and pestle medicine preparation set | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 43 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Bandage and splint supply kit | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 44 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Caregiver field medical bag | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 45 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Sterilization and boiling equipment | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 46 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Surgical and treatment equipment kit | Industrial onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 47 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medicine manufacturing workshop exterior | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 48 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Vaccine cold-chain storage unit | Modern / digital onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 49 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medical oxygen supply and storage exterior | Modern / digital onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 50 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medical waste collection container and depot | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 52 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Ambulance and patient transfer vehicle | Industrial onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 53 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic dog primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 54 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic cat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 56 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic sheep primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
@@ -794,7 +778,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Family | Asset / supporting component | Earliest sensible era | Gameplay function / why needed | Existing relationship |
 |---:|---|---|---|---|---|---|
-| 14 | ⬜ Review → create if missing | Logistics and transport | Hand-pushed market produce trolley | Agricultural onward | Small-scale farm-to-market deliveries; use VEH-000006 if equivalent | VEH-000006 reuse candidate |
 | 15 | ⬜ Review → create if missing | Logistics and transport | Two-person hand-pulled heavy freight cart | Agricultural onward | Moves loads too large for wheelbarrow without draft animals | VEH-000006 reuse review |
 | 16 | ⬜ Review → create if missing | Logistics and transport | Animal hitching post and watering stop | Agricultural onward | Safe parking, rest and hydration for draft animals | WTR / BLD existing match review |
 | 18 | ⬜ Review → create if missing | Logistics and transport | Pack-animal bridge / narrow ford module | Agricultural onward | Allows animals and carts to traverse suitable streams | INF-000021 partial reuse |
@@ -827,7 +810,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 7 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Community public notice board | Agricultural onward | Communicates trade, laws, job openings and local events |
 | 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
 | 9 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Open-air produce market stall module | Agricultural onward | Enables direct sale of farm output with distinct seller inventories |
-| 11 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Weighbridge and cargo inspection gate | Industrial onward | Verifies freight mass for taxes, capacity and safe routing |
 | 13 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Fishing harbor ice house | Industrial onward | Preserves catch between unloading and sale |
 | 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
 | 16 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Construction equipment rental yard | Industrial onward | Lets builders share expensive tools and machines |
@@ -945,7 +927,6 @@ Removed from active curated creation queue after confirming completed functional
 | 176 | Livestock and barn support | Mobile livestock transport ramp | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 177 | Livestock and barn support | Livestock watering trough extension | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 178 | Livestock and barn support | Animal identification and handling gate | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 179 | Livestock and barn support | Poultry egg collection and grading equipment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 180 | Livestock and barn support | Apiary honey extraction room exterior | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 
 ### Sugarcane chain — complete example
@@ -2294,3 +2275,30 @@ Latest checked primary count: **3270**. These checked rows are no longer in the 
 | ✅ | Frostwhisker hare | PAN-000042 | [Priority fictional larger wildlife 005](docs/assets/priority_fictional_fauna_005.md) |
 
 Latest checked primary count: **3278**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority medical and utility props 008
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Medicinal herb drying rack | PMC-000138 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Bandage and splint supply kit | PMC-000139 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Caregiver field medical bag | PMC-000140 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Sterilization and boiling equipment | PMC-000141 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Surgical and treatment equipment kit | PMC-000142 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Vaccine cold-chain storage unit | PMC-000143 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Medical oxygen supply and storage exterior | PMC-000144 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Medical waste collection container and depot | PMC-000145 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Power-line pole and underground junction | PMC-000146 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | District battery and microgrid cabinet | PMC-000147 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ | Household waste collection point | PMC-000148 | [Priority medical and utility props 008](docs/assets/priority_machinery_status_008.md) |
+| ✅ Reuse | Mortar and pestle medicine preparation set | FOD-000016 | Existing checked mortar and pestle primary; static medical reuse, no new mesh needed. |
+| ✅ Reuse | Ambulance and patient transfer vehicle | VEH-000070 | Existing checked ambulance patient-transport exterior; no new duplicate vehicle. |
+| ✅ Reuse | Village water pump and hand well | BLD-000033 + HUT-000060 | Checked hand-dug well and manual water lift pump exterior components; composite only, no new mesh. |
+| ✅ Reuse | Irrigation diversion gate | WTR-000085 | Checked sluice-panel visual acts as diversion gate exterior; hydrology and integration remain pending. |
+| ✅ Reuse | Firefighting water cistern | BLD-000080 | Checked water distribution cistern visual; emergency water use is gameplay functionality, no need for new primary unless location-specific silhouette. |
+| ✅ Reuse | Weighbridge and cargo inspection gate | INF-000109 | Checked truck weighbridge platform and adjacent booth; inspection-gate functionality/possible attachment pending. |
+| ✅ Reuse | Hand-pushed market produce trolley | PMC-000008 | Exact checked hand-pushed produce trolley created in priority machinery farm batch. |
+| ✅ Reuse | Poultry egg collection and grading equipment | PMC-000063 + FOD-000053 | Checked egg collection conveyor and egg washing/grading station cover separate exterior components; no duplicate new primary. |
+
+Latest checked primary count: **3289**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
