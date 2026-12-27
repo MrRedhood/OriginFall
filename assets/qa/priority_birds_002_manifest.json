@@ -1,0 +1,146 @@
+{
+  "primary_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000013",
+      "name": "Domestic duck \u2014 drake",
+      "height_scale_m": 0.53,
+      "anatomy": "drake",
+      "triangles": {
+        "MASTER": 6542,
+        "R0": 1042,
+        "R1": 392,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000014",
+      "name": "Domestic goose \u2014 gosling",
+      "height_scale_m": 0.28,
+      "anatomy": "gosling",
+      "triangles": {
+        "MASTER": 6612,
+        "R0": 1110,
+        "R1": 402,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000015",
+      "name": "Domestic quail \u2014 chick",
+      "height_scale_m": 0.08,
+      "anatomy": "quailchick",
+      "triangles": {
+        "MASTER": 6840,
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000016",
+      "name": "Domestic guinea fowl \u2014 keet",
+      "height_scale_m": 0.13,
+      "anatomy": "keet",
+      "triangles": {
+        "MASTER": 6840,
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000017",
+      "name": "Domestic pigeon \u2014 squab",
+      "height_scale_m": 0.15,
+      "anatomy": "squab",
+      "triangles": {
+        "MASTER": 6840,
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000018",
+      "name": "Domestic peafowl \u2014 peahen",
+      "height_scale_m": 0.78,
+      "anatomy": "peahen",
+      "triangles": {
+        "MASTER": 8218,
+        "R0": 1346,
+        "R1": 468,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000019",
+      "name": "Domestic peafowl \u2014 peacock",
+      "height_scale_m": 1.0,
+      "anatomy": "peacock",
+      "triangles": {
+        "MASTER": 13598,
+        "R0": 1662,
+        "R1": 528,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000020",
+      "name": "Domestic ostrich \u2014 adult",
+      "height_scale_m": 2.35,
+      "anatomy": "ostrich",
+      "triangles": {
+        "MASTER": 6708,
+        "R0": 1154,
+        "R1": 388,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000021",
+      "name": "Domestic emu \u2014 adult",
+      "height_scale_m": 1.7,
+      "anatomy": "emu",
+      "triangles": {
+        "MASTER": 6768,
+        "R0": 1214,
+        "R1": 388,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000022",
+      "name": "Domestic Muscovy duck \u2014 adult",
+      "height_scale_m": 0.64,
+      "anatomy": "muscovy",
+      "triangles": {
+        "MASTER": 7324,
+        "R0": 1176,
+        "R1": 414,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "primary_count": 12,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000001",
+      "name": "Domestic chicken \u2014 adult hen",
+      "height_scale_m": 0.46,
+      "anatomy": "hen",
+      "triangles": {
+        "MASTER": 7204,
+        "R0": 1358,
+        "R1": 468,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000002",
+      "name": "Domestic chicken \u2014 rooster",
+      "height_scale_m": 0.6,
+      "anatomy": "rooster",
+      "triangles": {
+        "MASTER": 8052,
+        "R0": 1486,
+        "R1": 512,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000003",
+      "name": "Domestic chicken \u2014 chick",
+      "height_scale_m": 0.16,
+      "anatomy": "chick",
+      "triangles": {
+        "MASTER": 6840,
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000004",
+      "name": "Domestic turkey \u2014 adult hen",
+      "height_scale_m": 0.8,
+      "anatomy": "turkeyhen",
+      "triangles": {
+        "MASTER": 7080,
+        "R0": 1248,
+        "R1": 408,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000005",
+      "name": "Domestic turkey \u2014 adult tom",
+      "height_scale_m": 1.0,
+      "anatomy": "turkeytom",
+      "triangles": {
+        "MASTER": 7280,
+        "R0": 1400,
+        "R1": 528,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000006",
+      "name": "Domestic turkey \u2014 poult",
+      "height_scale_m": 0.25,
+      "anatomy": "poult",
+      "triangles": {
+        "MASTER": 6840,
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000007",
+      "name": "Domestic duck \u2014 female",
+      "height_scale_m": 0.49,
+      "anatomy": "duck",
+      "triangles": {
+        "MASTER": 6532,
+        "R0": 1032,
+        "R1": 366,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000008",
+      "name": "Domestic duck \u2014 duckling",
+      "height_scale_m": 0.18,
+      "anatomy": "duckling",
+      "triangles": {
+        "MASTER": 6610,
+        "R0": 1112,
+        "R1": 402,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000009",
+      "name": "Domestic goose \u2014 female",
+      "height_scale_m": 0.83,
+      "anatomy": "goose",
+      "triangles": {
+        "MASTER": 6532,
+        "R0": 1030,
+        "R1": 366,
+        "R2": 174
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000010",
+      "name": "Domestic quail \u2014 adult",
+      "height_scale_m": 0.21,
+      "anatomy": "quail",
+      "triangles": {
+        "MASTER": 6840,
+        "R0": 1286,
+        "R1": 424,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000011",
+      "name": "Domestic guinea fowl \u2014 adult",
+      "height_scale_m": 0.53,
+      "anatomy": "guinea",
+      "triangles": {
+        "MASTER": 7184,
+        "R0": 1352,
+        "R1": 468,
+        "R2": 148
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    },
+    {
+      "id": "PAN-000012",
+      "name": "Domestic pigeon \u2014 adult",
+      "height_scale_m": 0.32,
+      "anatomy": "pigeon",
+      "triangles": {
+        "MASTER": 7078,
+        "R0": 1246,
+        "R1": 406,
+        "R2": 166
+      },
+      "rig_bones": 10,
+      "articulation": "skinned R0; static reduced LODs; idle/peck clip only; locomotion not implemented"
+    }
+  ]
+}

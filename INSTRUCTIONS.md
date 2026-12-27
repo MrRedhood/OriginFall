@@ -898,3 +898,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority retail buildings 004: [docs/assets/priority_commercial_status_004.md](docs/assets/priority_commercial_status_004.md) (new priority queue, 29 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority domestic poultry 001–002: [docs/assets/priority_birds_status_001_002.md](docs/assets/priority_birds_status_001_002.md) (new priority queue, 22 verified primaries). Use named IDs independently and load only the required LOD.

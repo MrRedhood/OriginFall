@@ -761,11 +761,8 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 56 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic sheep primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 57 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic goat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 58 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic pig primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 59 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic chicken primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 60 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic horse primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 61 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic donkey primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 62 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic duck primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 63 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic goose primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 64 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Honeybee colony and hive visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 65 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild river fish school visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 66 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Pollinating butterfly primary animal model | Bronze / classical onward | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
@@ -1404,30 +1401,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed item | Usage |
 |---:|---|---|---|---|
-| 1 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic chicken — adult hen | Egg laying, brooding, meat, pest control |
-| 2 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic chicken — rooster | Breeding and flock social behavior |
-| 3 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic chicken — chick | Hatching and juvenile growth |
-| 4 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic turkey — adult hen | Eggs, breeding and meat |
-| 5 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic turkey — adult tom | Breeding display and meat |
-| 6 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic turkey — poult | Turkey juvenile growth |
-| 7 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic duck — female | Eggs, meat and aquatic pest control |
-| 8 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic duck — drake | Breeding and aquatic foraging |
-| 9 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic duck — duckling | Juvenile duck lifecycle |
-| 10 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic goose — female | Eggs, grazing and flock alert |
-| 11 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic goose — gander | Breeding and flock defense |
-| 12 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic goose — gosling | Goose juvenile lifecycle |
-| 13 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic quail — adult | Small-space egg and meat production |
-| 14 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic quail — chick | Quail juvenile lifecycle |
-| 15 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic guinea fowl — adult | Tick/insect control, eggs and meat |
-| 16 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic guinea fowl — keet | Guinea fowl juvenile lifecycle |
-| 17 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic pigeon — adult | Messaging where trained, manure and breeding |
-| 18 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic pigeon — squab | Pigeon juvenile lifecycle |
-| 19 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic peafowl — peahen | Breeding and ornamental ecology |
-| 20 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic peafowl — peacock | Courtship display and ornamental ecology |
-| 21 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic ostrich — adult | Large bird farming, eggs and feathers |
-| 22 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic emu — adult | Large bird farming and husbandry |
-| 23 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic Muscovy duck — adult | Waterfowl farming and insect control |
-| 24 | ⬜ Check existing and earlier queue → create only if missing | Bird species and life stages | Domestic bantam chicken — adult | Small breed egg production and ornamental breeding |
 | 25 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Fertile chicken egg | Incubation input |
 | 26 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Table chicken egg | Household and shop food |
 | 27 | ⬜ Check existing and earlier queue → create only if missing | Poultry inputs, products and materials | Duck egg | Cooking and preservation |
@@ -2185,3 +2158,38 @@ Latest checked primary count: **2930**. These checked rows are no longer in the 
 | ✅ Reuse | Shoe repair kiosk exterior | PBL-000080 | Cobbler shop with exterior service bench, same repair use; kiosk form variant could remain future. |
 
 Latest checked primary count: **2959**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority domestic poultry 001–002
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Domestic chicken — adult hen | PAN-000001 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic chicken — rooster | PAN-000002 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic chicken — chick | PAN-000003 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic turkey — adult hen | PAN-000004 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic turkey — adult tom | PAN-000005 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic turkey — poult | PAN-000006 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic duck — female | PAN-000007 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic duck — duckling | PAN-000008 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic goose — female | PAN-000009 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic quail — adult | PAN-000010 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic guinea fowl — adult | PAN-000011 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic pigeon — adult | PAN-000012 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic duck — drake | PAN-000013 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic goose — gosling | PAN-000014 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic quail — chick | PAN-000015 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic guinea fowl — keet | PAN-000016 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic pigeon — squab | PAN-000017 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic peafowl — peahen | PAN-000018 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic peafowl — peacock | PAN-000019 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic ostrich — adult | PAN-000020 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic emu — adult | PAN-000021 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | Domestic Muscovy duck — adult | PAN-000022 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ Reuse | Domestic chicken primary animal model | PAN-000001 | Shared checked adult species representation; biological profile remains pending. |
+| ✅ Reuse | Domestic duck primary animal model | PAN-000007 | Shared checked adult species representation; biological profile remains pending. |
+| ✅ Reuse | Domestic goose primary animal model | PAN-000009 | Shared checked adult species representation; biological profile remains pending. |
+| ✅ Reuse | Domestic goose — gander | PAN-000009 | Visual shared adult goose species base; male biological profile not implemented; gander/hen lack necessary new primary silhouette in current plan. |
+| ✅ Reuse | Domestic bantam chicken — adult | PAN-000001 | Existing hen as species representative variant; bantam smaller breed not new primary; breeding/scale profile remains pending. |
+
+Latest checked primary count: **2981**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

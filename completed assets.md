@@ -30,7 +30,8 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
-| **TOTAL** | **2959** | **Unique primary IDs; LODs/aliases excluded** |
+| Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| **TOTAL** | **2981** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3150,3 +3151,31 @@
 | ✅ | PBL-000089 | Silk and fabric merchant stall | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
 | ✅ | PBL-000090 | Rope and net supply shop | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
 | ✅ | PBL-000091 | Carpet and rug workshop storefront | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
+
+
+### Priority domestic poultry 001–002 — 22 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PAN-000001 | Domestic chicken — adult hen | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000002 | Domestic chicken — rooster | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000003 | Domestic chicken — chick | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000004 | Domestic turkey — adult hen | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000005 | Domestic turkey — adult tom | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000006 | Domestic turkey — poult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000007 | Domestic duck — female | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000008 | Domestic duck — duckling | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000009 | Domestic goose — female | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000010 | Domestic quail — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000011 | Domestic guinea fowl — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000012 | Domestic pigeon — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000013 | Domestic duck — drake | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000014 | Domestic goose — gosling | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000015 | Domestic quail — chick | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000016 | Domestic guinea fowl — keet | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000017 | Domestic pigeon — squab | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000018 | Domestic peafowl — peahen | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000019 | Domestic peafowl — peacock | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000020 | Domestic ostrich — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000021 | Domestic emu — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+| ✅ | PAN-000022 | Domestic Muscovy duck — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
