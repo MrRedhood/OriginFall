@@ -26,7 +26,7 @@
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
 | Machinery and tools | 168 | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
-| Apparel and components | 55 | [Priority wearable and packing supplements 010](docs/assets/priority_wearables_status_010.md) |
+| Apparel and components | 108 | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
@@ -36,7 +36,7 @@
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
-| **TOTAL** | **3810** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3863** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4227,3 +4227,62 @@
 | ✅ | TRN-000018 | Natural salt-flat terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
 | ✅ | TRN-000019 | Natural meteorite impact crater terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
 | ✅ | TRN-000020 | Desert oasis terrain | [Legacy priority natural landscape exteriors 014](docs/assets/legacy_priority_terrain_014.md) |
+
+
+### Legacy priority garments and handmade visual accessories — 53 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | WEA-000108 | Raw hide shoulder wrap | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000109 | Scraped fur winter cloak | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000110 | Hide waist covering | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000111 | Woven grass rain cape | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000112 | Bark fiber cord belt | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000113 | Bone needle sewing kit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000114 | Hide scraping frame | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000115 | Stone awl and punch | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000116 | Fur-lined sleeping mantle | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000117 | Leather water-resistant pouch | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000118 | Early woven loincloth | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000119 | Hemp fiber comb | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000120 | Wool shearing shears | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000121 | Carding comb pair | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000122 | Hand knitting needles | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000123 | Crochet hook | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000124 | Wrapped skirt | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000125 | Wool trousers | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000126 | Cotton dress | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000127 | Leather vest | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000128 | Work overalls | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000129 | Formal robe | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000130 | Tailored jacket | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000131 | Children’s growth-adjustable outfit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000132 | Maternity-adjustable garment | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000133 | Warm knitted sweater | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000134 | Breathable summer outfit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000135 | Insulated parka | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000136 | Modern casual shirt | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000137 | Modern denim-style trousers | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000138 | Modular future dailywear | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000139 | Orthopedic support shoe | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000140 | Wool cap | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000141 | Miner hard helmet | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000142 | Firefighter protective coat | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000143 | Firefighter breathing apparatus | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000144 | Medical protective gown | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000145 | Medical glove | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000146 | Laboratory coat | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000147 | Chemical splash suit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000148 | Waterproof fishing suit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000149 | Cold-weather expedition suit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000150 | Industrial hearing protector | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000151 | Welding face shield | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000152 | Space-rated pressure suit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000153 | Tailor measurement tape | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000154 | Hand sewing needle set | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000155 | Clothing pattern archive | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000156 | Embroidery frame | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000157 | Garment pressing iron | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000158 | Clothing display rack | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000159 | Wearable medical sensor shirt | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
+| ✅ | WEA-000160 | Modular spacesuit repair kit | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |

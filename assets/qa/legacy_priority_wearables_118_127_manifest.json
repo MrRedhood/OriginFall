@@ -1,0 +1,439 @@
+{
+  "batch": "118_127",
+  "asset_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000118",
+      "row": 11,
+      "old_id": "CLT-000016",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Early woven loincloth",
+      "name": "Early woven loincloth",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 276,
+            "verts": 216,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 148,
+            "verts": 120,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 84,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 52,
+            "verts": 48,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000119",
+      "row": 12,
+      "old_id": "CLT-000019",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Hemp fiber comb",
+      "name": "Hemp fiber comb",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 572,
+            "verts": 322,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 336,
+            "verts": 196,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 148,
+            "verts": 92,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 78,
+            "verts": 51,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000120",
+      "row": 13,
+      "old_id": "CLT-000022",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Wool shearing shears",
+      "name": "Wool shearing shears",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 58,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 84,
+            "verts": 48,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 64,
+            "verts": 38,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 54,
+            "verts": 33,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000121",
+      "row": 14,
+      "old_id": "CLT-000024",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Carding comb pair",
+      "name": "Carding comb pair",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2008,
+            "verts": 1132,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1224,
+            "verts": 716,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 376,
+            "verts": 236,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 160,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000122",
+      "row": 15,
+      "old_id": "CLT-000038",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Hand knitting needles",
+      "name": "Hand knitting needles",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 488,
+            "verts": 285,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 368,
+            "verts": 217,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 77,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 100,
+            "verts": 65,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000123",
+      "row": 16,
+      "old_id": "CLT-000039",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Crochet hook",
+      "name": "Crochet hook",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 344,
+            "verts": 207,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 260,
+            "verts": 157,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 64,
+            "verts": 43,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 46,
+            "verts": 32,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000124",
+      "row": 17,
+      "old_id": "CLT-000050",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Wrapped skirt",
+      "name": "Wrapped skirt",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 400,
+            "verts": 240,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 244,
+            "verts": 146,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 128,
+            "verts": 92,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 66,
+            "verts": 51,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000125",
+      "row": 18,
+      "old_id": "CLT-000052",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Wool trousers",
+      "name": "Wool trousers",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 972,
+            "verts": 600,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 556,
+            "verts": 344,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 216,
+            "verts": 144,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000126",
+      "row": 19,
+      "old_id": "CLT-000053",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Cotton dress",
+      "name": "Cotton dress",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 672,
+            "verts": 424,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 392,
+            "verts": 248,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 152,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000127",
+      "row": 20,
+      "old_id": "CLT-000054",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Leather vest",
+      "name": "Leather vest",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 700,
+            "verts": 398,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 460,
+            "verts": 262,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 152,
+            "verts": 90,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 80,
+            "verts": 48,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "5c49c51fffc2cf9110cf2e5c7c5468e2f0d9ebc94b6f51372a1a9abdcee3aa7e",
+  "glb_sha256": "ca10c33753d56dadb5c058290367197c3241dd25d4f76c29569dcec44e6bfb39"
+}

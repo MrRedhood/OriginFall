@@ -1,0 +1,479 @@
+{
+  "batch": "138_147",
+  "asset_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000138",
+      "row": 31,
+      "old_id": "CLT-000068",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Modular future dailywear",
+      "name": "Modular future dailywear",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1972,
+            "verts": 1182,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1268,
+            "verts": 762,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 400,
+            "verts": 258,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 248,
+            "verts": 162,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000139",
+      "row": 32,
+      "old_id": "CLT-000078",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Orthopedic support shoe",
+      "name": "Orthopedic support shoe",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1128,
+            "verts": 636,
+            "preview_offset_x_m": -0.089
+          },
+          "R": {
+            "triangles": 1128,
+            "verts": 636,
+            "preview_offset_x_m": 0.089
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 456,
+            "verts": 256,
+            "preview_offset_x_m": -0.089
+          },
+          "R": {
+            "triangles": 456,
+            "verts": 256,
+            "preview_offset_x_m": 0.089
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.089
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.089
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.089
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.089
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000140",
+      "row": 33,
+      "old_id": "CLT-000081",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Wool cap",
+      "name": "Wool cap",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 452,
+            "verts": 261,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 276,
+            "verts": 161,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 60,
+            "verts": 61,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 40,
+            "verts": 41,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000141",
+      "row": 34,
+      "old_id": "CLT-000088",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Miner hard helmet",
+      "name": "Miner hard helmet",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1124,
+            "verts": 587,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 560,
+            "verts": 297,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 204,
+            "verts": 137,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 85,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000142",
+      "row": 35,
+      "old_id": "CLT-000094",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Firefighter protective coat",
+      "name": "Firefighter protective coat",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1036,
+            "verts": 658,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 684,
+            "verts": 430,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 280,
+            "verts": 190,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000143",
+      "row": 36,
+      "old_id": "CLT-000095",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Firefighter breathing apparatus",
+      "name": "Firefighter breathing apparatus",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2196,
+            "verts": 1256,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 964,
+            "verts": 576,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 444,
+            "verts": 284,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 176,
+            "verts": 102,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000144",
+      "row": 37,
+      "old_id": "CLT-000096",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Medical protective gown",
+      "name": "Medical protective gown",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 680,
+            "verts": 396,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 412,
+            "verts": 242,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 152,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000145",
+      "row": 38,
+      "old_id": "CLT-000097",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Medical glove",
+      "name": "Medical glove",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1656,
+            "verts": 876,
+            "preview_offset_x_m": -0.068
+          },
+          "R": {
+            "triangles": 1656,
+            "verts": 876,
+            "preview_offset_x_m": 0.068
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 640,
+            "verts": 352,
+            "preview_offset_x_m": -0.068
+          },
+          "R": {
+            "triangles": 640,
+            "verts": 352,
+            "preview_offset_x_m": 0.068
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 300,
+            "verts": 174,
+            "preview_offset_x_m": -0.068
+          },
+          "R": {
+            "triangles": 300,
+            "verts": 174,
+            "preview_offset_x_m": 0.068
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 184,
+            "verts": 112,
+            "preview_offset_x_m": -0.068
+          },
+          "R": {
+            "triangles": 184,
+            "verts": 112,
+            "preview_offset_x_m": 0.068
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000146",
+      "row": 39,
+      "old_id": "CLT-000098",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Laboratory coat",
+      "name": "Laboratory coat",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 952,
+            "verts": 550,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 664,
+            "verts": 386,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 232,
+            "verts": 142,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000147",
+      "row": 40,
+      "old_id": "CLT-000099",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Chemical splash suit",
+      "name": "Chemical splash suit",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 4156,
+            "verts": 2378,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 2004,
+            "verts": 1146,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 816,
+            "verts": 554,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 504,
+            "verts": 378,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "6a27b764000f9ed036f7a2c2f294a9fe61c73993dbb4a54d53e7af1eb33eb6d2",
+  "glb_sha256": "ac03bc8eb8439749548cc274a660966f6f93a8c7f1d21aac5910ac0cb7e3d01f"
+}

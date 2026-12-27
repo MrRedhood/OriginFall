@@ -1,0 +1,138 @@
+{
+  "batch": "158_160",
+  "asset_count": 3,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000158",
+      "row": 51,
+      "old_id": "CLT-000118",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Clothing display rack",
+      "name": "Clothing display rack",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 628,
+            "verts": 396,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 408,
+            "verts": 262,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 260,
+            "verts": 176,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 186,
+            "verts": 133,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000159",
+      "row": 52,
+      "old_id": "CLT-000127",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Wearable medical sensor shirt",
+      "name": "Wearable medical sensor shirt",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 708,
+            "verts": 412,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 436,
+            "verts": 256,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 164,
+            "verts": 104,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 116,
+            "verts": 74,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000160",
+      "row": 53,
+      "old_id": "CLT-000133",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Modular spacesuit repair kit",
+      "name": "Modular spacesuit repair kit",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 452,
+            "verts": 244,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 304,
+            "verts": 170,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 70,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 102,
+            "verts": 65,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "7ce1f9cf32099cf9a6da76748d3335976961f824fd52102a72b3b5ea394de5a7",
+  "glb_sha256": "894660c38781a58b65738e90437e8be63a9777e09d1f263fc24224e3dd9ca5b3"
+}

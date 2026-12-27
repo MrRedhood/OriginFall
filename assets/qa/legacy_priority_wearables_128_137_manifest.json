@@ -1,0 +1,439 @@
+{
+  "batch": "128_137",
+  "asset_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000128",
+      "row": 21,
+      "old_id": "CLT-000058",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Work overalls",
+      "name": "Work overalls",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1312,
+            "verts": 792,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 832,
+            "verts": 504,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 320,
+            "verts": 204,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 228,
+            "verts": 146,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000129",
+      "row": 22,
+      "old_id": "CLT-000059",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Formal robe",
+      "name": "Formal robe",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 680,
+            "verts": 396,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 412,
+            "verts": 242,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 152,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000130",
+      "row": 23,
+      "old_id": "CLT-000060",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Tailored jacket",
+      "name": "Tailored jacket",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 880,
+            "verts": 510,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 592,
+            "verts": 346,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 232,
+            "verts": 142,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000131",
+      "row": 24,
+      "old_id": "CLT-000061",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Children\u2019s growth-adjustable outfit",
+      "name": "Children\u2019s growth-adjustable outfit",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1804,
+            "verts": 1082,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1124,
+            "verts": 674,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 400,
+            "verts": 258,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 248,
+            "verts": 162,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000132",
+      "row": 25,
+      "old_id": "CLT-000062",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Maternity-adjustable garment",
+      "name": "Maternity-adjustable garment",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 680,
+            "verts": 396,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 412,
+            "verts": 242,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 152,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000133",
+      "row": 26,
+      "old_id": "CLT-000063",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Warm knitted sweater",
+      "name": "Warm knitted sweater",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 816,
+            "verts": 568,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 432,
+            "verts": 288,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 152,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000134",
+      "row": 27,
+      "old_id": "CLT-000064",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Breathable summer outfit",
+      "name": "Breathable summer outfit",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1572,
+            "verts": 952,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 908,
+            "verts": 552,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 368,
+            "verts": 240,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 248,
+            "verts": 162,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000135",
+      "row": 28,
+      "old_id": "CLT-000065",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Insulated parka",
+      "name": "Insulated parka",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1264,
+            "verts": 700,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 808,
+            "verts": 452,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 328,
+            "verts": 188,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 200,
+            "verts": 116,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000136",
+      "row": 29,
+      "old_id": "CLT-000066",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Modern casual shirt",
+      "name": "Modern casual shirt",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 600,
+            "verts": 352,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 352,
+            "verts": 208,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 152,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 104,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000137",
+      "row": 30,
+      "old_id": "CLT-000067",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Modern denim-style trousers",
+      "name": "Modern denim-style trousers",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1092,
+            "verts": 668,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 652,
+            "verts": 400,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 216,
+            "verts": 144,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "d48f5452d940e7446f817036d6b9b9cb82d068d1233b6b1251ea2586e28596d4",
+  "glb_sha256": "6cdee2d70bb5511b7c79e33d09b5cf25d2d7f2f7b7884e1aa06c4cda28325328"
+}

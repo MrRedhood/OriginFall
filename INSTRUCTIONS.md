@@ -1006,3 +1006,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority natural landscape exteriors 014: [docs/assets/legacy_priority_terrain_014.md](docs/assets/legacy_priority_terrain_014.md) (new priority queue, 15 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority garments and handmade visual accessories: [docs/assets/legacy_priority_wearables_status.md](docs/assets/legacy_priority_wearables_status.md) (new priority queue, 53 verified primaries). Use named IDs independently and load only the required LOD.

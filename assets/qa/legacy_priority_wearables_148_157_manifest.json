@@ -1,0 +1,439 @@
+{
+  "batch": "148_157",
+  "asset_count": 10,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000148",
+      "row": 41,
+      "old_id": "CLT-000101",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Waterproof fishing suit",
+      "name": "Waterproof fishing suit",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2876,
+            "verts": 1694,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1384,
+            "verts": 812,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 504,
+            "verts": 380,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 344,
+            "verts": 288,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000149",
+      "row": 42,
+      "old_id": "CLT-000102",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Cold-weather expedition suit",
+      "name": "Cold-weather expedition suit",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 3892,
+            "verts": 2320,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1948,
+            "verts": 1160,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 792,
+            "verts": 564,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 472,
+            "verts": 360,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000150",
+      "row": 43,
+      "old_id": "CLT-000104",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Industrial hearing protector",
+      "name": "Industrial hearing protector",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1888,
+            "verts": 954,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 772,
+            "verts": 396,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 344,
+            "verts": 182,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 158,
+            "verts": 89,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000151",
+      "row": 44,
+      "old_id": "CLT-000105",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Welding face shield",
+      "name": "Welding face shield",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 820,
+            "verts": 454,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 384,
+            "verts": 220,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 188,
+            "verts": 114,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 114,
+            "verts": 73,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000152",
+      "row": 45,
+      "old_id": "CLT-000106",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Space-rated pressure suit",
+      "name": "Space-rated pressure suit",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 4564,
+            "verts": 2638,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 2212,
+            "verts": 1290,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 816,
+            "verts": 570,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 496,
+            "verts": 386,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000153",
+      "row": 46,
+      "old_id": "CLT-000107",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Tailor measurement tape",
+      "name": "Tailor measurement tape",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 340,
+            "verts": 290,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 228,
+            "verts": 186,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 80,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 56,
+            "verts": 46,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000154",
+      "row": 47,
+      "old_id": "CLT-000109",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Hand sewing needle set",
+      "name": "Hand sewing needle set",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 264,
+            "verts": 148,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 204,
+            "verts": 118,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 68,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 60,
+            "verts": 40,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000155",
+      "row": 48,
+      "old_id": "CLT-000112",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Clothing pattern archive",
+      "name": "Clothing pattern archive",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 208,
+            "verts": 120,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 100,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 88,
+            "verts": 54,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 72,
+            "verts": 46,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000156",
+      "row": 49,
+      "old_id": "CLT-000113",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Embroidery frame",
+      "name": "Embroidery frame",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 936,
+            "verts": 501,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 656,
+            "verts": 353,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 224,
+            "verts": 129,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 164,
+            "verts": 97,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "WEA-000157",
+      "row": 50,
+      "old_id": "CLT-000114",
+      "source": "docs/economy/textiles/originfall_clothing_textiles_personal_equipment_master_plan_001_CLT_000001_000138.md.gz",
+      "source_name": "Garment pressing iron",
+      "name": "Garment pressing iron",
+      "category": "Historical garments, wearable equipment and handcraft props",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 296,
+            "verts": 152,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 180,
+            "verts": 94,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 112,
+            "verts": 60,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 78,
+            "verts": 43,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "58601ec13e89c4437342990371bbecbbf7a821cd154619e6180757c706d503e8",
+  "glb_sha256": "e274ba15d2d34356fadd85c299980ced6b72f05dc5253464137466196cd4d53d"
+}
