@@ -527,10 +527,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
-| 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
-| 16 | ⬜ | Community food preservation house | Agricultural onward | Dries, smokes or ferments surplus food to prevent waste |
-| 18 | ⬜ | Livestock watering station | Agricultural onward | Supplies animals without consuming fictitious water |
-| 26 | ⬜ | Public bath and washing point | Classical onward | Improves hygiene where clean water and fuel exist |
 | 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
 | 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
 | 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
@@ -543,7 +539,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 46 | ⬜ | Water treatment and distribution works | Industrial onward | Makes water safe to distribute and tracks throughput |
 | 47 | ⬜ | Sewer lift station | Industrial onward | Moves wastewater where gravity drainage is insufficient |
 | 48 | ⬜ | Wastewater treatment and sludge yard | Industrial onward | Processes sewage before discharge or reuse |
-| 49 | ⬜ | Stormwater retention basin | Agricultural onward | Stores peak runoff and reduces local flooding |
 | 50 | ⬜ | Grid substation and transformer yard | Electrical onward | Steps voltage and routes electricity to consumers |
 | 53 | ⬜ | Biogas digester with generator | Industrial onward | Converts organic waste into fuel and electricity |
 | 54 | ⬜ | Solar farm inverter and maintenance kiosk | Modern onward | Connects photovoltaic panels to usable electrical supply |
@@ -551,25 +546,15 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 56 | ⬜ | Nuclear cooling and spent-fuel service exterior | Modern onward | Adds essential cooling and waste-management dependencies to nuclear power |
 | 58 | ⬜ | Refuse cart and sorting bay | Classical onward | Enables pre-motorized waste removal and separation |
 | 60 | ⬜ | Recycling and material recovery yard | Industrial onward | Sorts metal, glass, paper and plastics for reuse |
-| 61 | ⬜ | Composting and organics processing site | Agricultural onward | Converts organic waste into soil amendments |
 | 62 | ⬜ | Engineered landfill and leachate treatment exterior | Modern onward | Safely contains residual waste with monitored impacts |
 | 63 | ⬜ | Industrial hazardous-waste holding area | Industrial onward | Separates hazardous streams from ordinary municipal waste |
-| 65 | ⬜ | River ferry landing and mooring | Agricultural onward | Connects settlements across navigable water |
-| 66 | ⬜ | Fishing dock and catch landing | Agricultural onward | Unloads fish into processing and trade |
 | 68 | ⬜ | Roadside caravan rest station | Classical onward | Provides shelter, water and cargo security for trade |
-| 69 | ⬜ | Rail freight siding and loading platform | Industrial onward | Transfers bulk materials between factories and rail |
-| 70 | ⬜ | Bus stop and accessible shelter | Modern onward | Creates public transit access and service coverage |
 | 72 | ⬜ | Intermodal freight transfer terminal | Modern onward | Transfers cargo between road, rail and waterways |
-| 75 | ⬜ | Public market and barter stalls | Agricultural onward | Enables exchange, prices and local commerce |
-| 76 | ⬜ | Merchant warehouse and trading house | Classical onward | Stores traded goods and supports long-distance trade |
 | 85 | ⬜ | Telecommunications exchange and tower | Electrical onward | Supports long-distance communication and modern services |
 | 86 | ⬜ | Seasonal nomadic shelter | Stone Age onward | Supports mobile populations and temporary habitation |
 | 87 | ⬜ | Multi-family courtyard dwelling | Classical onward | Provides higher-density housing with shared services |
-| 88 | ⬜ | Worker housing row | Industrial onward | Houses industrial workforce near jobs |
 | 89 | ⬜ | Apartment block with service connections | Modern onward | Provides dense housing that consumes utilities |
 | 93 | ⬜ | District heating/cooling utility plant | Modern onward | Supplies climate control to dense districts |
-| 96 | ⬜ | Electrical engineering test house | Industrial onward | Supports electrical technology development |
-| 97 | ⬜ | Electronics research building exterior | Modern onward | Unlocks electronics and computing research |
 
 ### Review and production gate
 
@@ -699,15 +684,9 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Category | Creation-review candidate | Earliest sensible age | Why it matters / gameplay use |
 |---:|---|---|---|---|---|
-| 4 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Coal washing and grading plant | Stone / agricultural age onward (where suitable) | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 14 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Rare-earth mineral separation plant | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 16 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Gemstone cutting and grading workshop | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 24 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Barter trading stall | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 30 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Blacksmith tool shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 31 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Carpenter and timber merchant | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 34 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Medicine and herbal apothecary | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 36 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Building materials supply yard | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 40 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Logistics parcel pickup depot | Industrial onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 47 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medicine manufacturing workshop exterior | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 53 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic dog primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 54 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic cat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
@@ -720,8 +699,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 68 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Livestock fodder feeder | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 69 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Animal harness and pack saddle kit | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 70 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Veterinary treatment crate and handling gate | Classical onward | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 71 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Ore crushing and screening mill | Geology always; extraction by technology | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 72 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Iron forge and anvil station | Stone / agricultural age onward (where suitable) | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 | 73 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Steel rolling and fabrication works | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 | 74 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Copper wire drawing works | Bronze / classical onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 | 75 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Fertilizer blending plant | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
@@ -808,7 +785,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 6 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Earthquake-resistant emergency shelter exterior | Modern onward | Provides temporary shelter after structural damage |
 | 7 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Community public notice board | Agricultural onward | Communicates trade, laws, job openings and local events |
 | 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
-| 9 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Open-air produce market stall module | Agricultural onward | Enables direct sale of farm output with distinct seller inventories |
 | 13 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Fishing harbor ice house | Industrial onward | Preserves catch between unloading and sale |
 | 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
 | 16 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Construction equipment rental yard | Industrial onward | Lets builders share expensive tools and machines |
@@ -873,54 +849,27 @@ Removed from active curated creation queue after confirming completed functional
 
 | # | Category | Candidate | Function and dependency | Status |
 |---:|---|---|---|---|
-| 3 | Crops and seed stocks | Sugarcane nursery and setts storage | Planting stock and resource definition; suitable biome, seasons, yield and seed renewal | ⬜ Check existing → create only if missing |
-| 61 | Farm plots and field facilities | Farm seed storage and treatment shed | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 62 | Farm plots and field facilities | Field irrigation pump and pipe | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 63 | Farm plots and field facilities | Drip irrigation manifold | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
-| 64 | Farm plots and field facilities | Farm compost and manure mixing yard | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 66 | Food processing and factories | Sugarcane crushing roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 70 | Food processing and factories | Molasses storage tank | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 74 | Food processing and factories | Rice hulling and polishing mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 75 | Food processing and factories | Wheat flour roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 76 | Food processing and factories | Corn milling and grits plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 77 | Food processing and factories | Pulse cleaning and dal mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 78 | Food processing and factories | Oilseed crushing and edible oil mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 84 | Food processing and factories | Bread bakery and dough mixing line | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 99 | Food shops and food service | Dosa and idli stall | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 118 | Food shops and food service | Mexican taco stand | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 119 | Food shops and food service | African and regional food restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 122 | Food shops and food service | Food truck mobile kitchen | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 124 | Food shops and food service | Cold-chain grocery pickup depot | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 132 | Farm and processing machinery | Animal-drawn crop cart coupling | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 134 | Farm and processing machinery | Ox-drawn crop wagon loading attachment | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 135 | Farm and processing machinery | Horse-drawn field freight hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 139 | Farm and processing machinery | Tractor with agricultural hitch | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 155 | Farm and processing machinery | Food delivery refrigerated van | Performs planting, harvesting, irrigation, transport or processing work with maintenance and technology unlock | ⬜ Check existing → create only if missing |
 | 156 | Livestock and barn support | Cattle barn with feed lane | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 157 | Livestock and barn support | Draft ox resting shelter | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 158 | Livestock and barn support | Horse stable and tack storage | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 159 | Livestock and barn support | Donkey and mule stable | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 160 | Livestock and barn support | Goat shed and climbing enrichment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 161 | Livestock and barn support | Sheep barn and shearing pen | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 162 | Livestock and barn support | Pig shelter and farrowing pen | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 163 | Livestock and barn support | Poultry coop with nesting boxes | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 164 | Livestock and barn support | Duck shelter and pond access | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 165 | Livestock and barn support | Goose shelter and grazing enclosure | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 166 | Livestock and barn support | Buffalo shade and bathing pond | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 167 | Livestock and barn support | Camel shelter and desert watering yard | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 168 | Livestock and barn support | Calf rearing pen | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 169 | Livestock and barn support | Animal quarantine and isolation pen | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 170 | Livestock and barn support | Veterinary medicine storage exterior | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 171 | Livestock and barn support | Milking parlour equipment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 172 | Livestock and barn support | Milk cooling tank and collection point | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 173 | Livestock and barn support | Animal fodder silo and mixing station | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 174 | Livestock and barn support | Hay storage barn | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 175 | Livestock and barn support | Animal manure composting pit | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 176 | Livestock and barn support | Mobile livestock transport ramp | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 177 | Livestock and barn support | Livestock watering trough extension | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 178 | Livestock and barn support | Animal identification and handling gate | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 180 | Livestock and barn support | Apiary honey extraction room exterior | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 
 ### Sugarcane chain — complete example
 
@@ -986,10 +935,8 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 |---:|---|---|---|---|
 | 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
 | 11 | ⬜ Review/create | Fictional draft-animal care and breeding barn | Supports fictional draft species with welfare and food | Aetherhorn / Stonehoof / Dunewalker |
-| 12 | ⬜ Review/create | Fictional aquatic species conservation hatchery | Breeds native aquatic species without overharvest | Glimmerfin / Reefglide |
 | 13 | ⬜ Review/create | Fictional silkwing moth rearing house | Produces silk and supports moth lifecycle | Silkwing |
 | 14 | ⬜ Review/create | Fictional luminous beetle habitat enclosure | Sustainably gathers glow reagents | Lanternback |
-| 15 | ⬜ Review/create | Fictional highland herd shelter | Houses cold/altitude livestock | Mistmane / Crystalhorn |
 
 ### World consistency and asset production gates
 
@@ -1035,16 +982,8 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 39 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Coconut coir collection yard | Collects coconut husks |
 | 40 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Sisal plantation module | Sisal harvest |
 | 41 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Abaca plantation module | Abaca harvest |
-| 42 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Banana fibre plantation | Banana food and fibre outputs |
 | 43 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Pineapple fibre plantation | Pineapple food and leaf fibre |
-| 44 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Sheep shearing paddock | Wool collection with animal welfare |
-| 45 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Cashmere goat husbandry pen | Collects seasonal undercoat |
-| 46 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Angora goat husbandry pen | Mohair collection |
-| 47 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Alpaca husbandry paddock | Alpaca fibre collection |
 | 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |
-| 91 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile wholesale warehouse | Bulk storage and shipping |
-| 92 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Clothing repair and mending kiosk | Repairs used garments |
-| 93 | ⬜ Check completed mesh/ID; create only if missing | Textile products and markets | Textile recycling collection point | Collects used fabric for reuse |
 
 ### Required production chains
 
@@ -1080,20 +1019,10 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | # | Status | Category | Proposed item | Usage |
 |---:|---|---|---|---|
 | 55 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Waterfowl pond filtration module | Duck and goose water quality |
-| 61 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Poultry water trough and nipple line | Safe drinking water |
 | 62 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |
-| 83 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry hatchery exterior | Breeding service with incubation equipment |
-| 84 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Turkey farm market stall | Turkey and turkey egg retail |
-| 85 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Fresh egg market stall | Chicken/duck/quail egg retail |
-| 86 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry butcher counter and storefront | Prepared poultry meat sales |
-| 87 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Roast chicken takeaway shop | Cooked chicken sales |
-| 88 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Turkey roast and deli shop | Cooked turkey sales |
-| 89 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Duck and goose specialty food shop | Regional waterfowl food trade |
-| 90 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Egg-based bakery retail stall | Pastries and egg-based foods |
 | 91 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry cold-chain delivery crate | Refrigerated poultry distribution |
 | 92 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry byproduct feather cleaning line | Cleans feathers for insulation |
 | 93 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Egg powder dehydration equipment | Shelf-stable food processing |
-| 94 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry feed and supply shop | Sells feed, grit and equipment |
 
 ### Poultry production and husbandry chains
 
@@ -1128,8 +1057,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 |---:|---|---|---|---|
 | 56 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk saree wearable | Indian luxury dress |
 | 73 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Suede leather sheet | Soft footwear uppers |
-| 112 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Footwear merchant stall | Sells sandals and shoes |
-| 114 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Bootmaker's workshop exterior | Makes specialized boots |
 
 ### Full production and repair chains
 
@@ -2318,3 +2245,85 @@ Latest checked primary count: **3299**. These checked rows are no longer in the 
 | ✅ Reuse | Sailcloth fabric roll | WEA-000076 | WEA-000076 Cotton canvas roll checked in completed assets.md and docs/assets/priority_wearables_status_005_009.md; same fabric roll silhouette can represent linen, canvas tent and sailcloth stock with material metadata or optional color variant, no extra unique primary. |
 
 Latest checked primary count: **3314**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified visual reuse reconciliation — priority exterior audit
+
+No new primary counts are added here. Existing checked exterior visual models satisfy the art requirement or provide compatible modular components. Actual facility operation, inventory, climate, seating, resource activity, and composite placement await gameplay integration.
+
+| Status | Requested asset | Existing primary ID | Evidence / visual reuse |
+|---|---|---|---|
+| ✅ Reuse | Granary with pest-proof exterior | BLD-000024 | Actual status explicitly says raised legs with rodent baffles. |
+| ✅ Reuse | Community food preservation house | BLD-000025 | Verified smoke-drying hut has exterior drying rack and chimney. Fermentation variations can use PBL-000031; no new building primary. |
+| ✅ Reuse | Livestock watering station | BLD-000059 | Animal watering trough is verified existing visual; use source-specific water equipment as companion. |
+| ✅ Reuse | Public bath and washing point | HUT-000020 | Verified communal bathing pool, companion HUT-000018 stone wash basin; exterior composition, no building interior. |
+| ✅ Reuse | Stormwater retention basin | BLD-000680 | Verified stormwater storage reservoir exterior; no new visual basin primary. |
+| ✅ Reuse | Composting and organics processing site | PBL-000017 | Verified residue composting yard already has bins and piles; general-organics use visually equivalent. |
+| ✅ Reuse | River ferry landing and mooring | INF-000059 | Verified stepped stone quay with bollard-like silhouettes; ferry landing external art use. |
+| ✅ Reuse | Fishing dock and catch landing | INF-000059 | Same verified waterfront quay exterior; BLD-000109 fish cleaning station companion. |
+| ✅ Reuse | Rail freight siding and loading platform | BLD-000766 | Verified rail transfer terminal exterior, optional track INF-000036 stylistic reuse and loading platforms. |
+| ✅ Reuse | Bus stop and accessible shelter | INF-000049 | Verified glazed tram shelter/bench/route sign is suitable stop shelter visual; accessibility validation separate. |
+| ✅ Reuse | Public market and barter stalls | PBL-000008 | Existing produce market/greengrocer stall exterior, combine existing FOD-000094 street-food stall and village store as appropriate. |
+| ✅ Reuse | Merchant warehouse and trading house | BLD-000030 | Verified early trade warehouse, exact building role; trade house alternatives existing BLD-001441. |
+| ✅ Reuse | Worker housing row | BLD-000987 | Verified plains worker housing; place independently in row, other verified biome-specific nodes. |
+| ✅ Reuse | Electrical engineering test house | BLD-000928 | Verified electricity applied research lab exterior; equivalent test-building art. |
+| ✅ Reuse | Electronics research building exterior | BLD-000929 | Verified computing applied research lab exterior; separate electronics research gameplay. |
+| ✅ Reuse | Coal washing and grading plant | BLD-000193 | Existing ore washing station and BLD-000194 mineral separation mill art; process-specific machinery simulation separate. |
+| ✅ Reuse | Gemstone cutting and grading workshop | BLD-000196 | Verified stone polishing workshop exterior; gemstone sorting abstract and modular equipment. |
+| ✅ Reuse | Barter trading stall | FOD-000094 | Verified generic street-food stall art, swap inventory use; existing PBL-000008 stalls also applicable. |
+| ✅ Reuse | Carpenter and timber merchant | BLD-000152 | Verified carpenter's workshop primary exterior, separate timber trade role. |
+| ✅ Reuse | Medicine and herbal apothecary | BLD-000841 | Verified herbal care medical supply facility exterior; remedies supply/store use abstract. |
+| ✅ Reuse | Logistics parcel pickup depot | PBL-000057 | Verified rural postal/courier sorting office exterior, same parcel-distribution function. |
+| ✅ Reuse | Iron forge and anvil station | BLD-000234 | Verified Iron Forging Workshop exterior; exact primary art role. |
+| ✅ Reuse | Draft ox resting shelter | BLD-000571 | Verified cattle animal housing; draft use requires separate gameplay. |
+| ✅ Reuse | Horse stable and tack storage | BLD-000577 | Verified horse animal housing facility exterior; tack props separately registered. |
+| ✅ Reuse | Donkey and mule stable | BLD-000577 | Same equine enclosure visual; different animal needs simulated. |
+| ✅ Reuse | Sheep barn and shearing pen | BLD-000572 | Verified sheep housing and PBL-000105 shearing sorting yard; no new primary. |
+| ✅ Reuse | Pig shelter and farrowing pen | BLD-000554 | Verified pig breeding shelter with BLD-000574 housing alternative. |
+| ✅ Reuse | Poultry coop with nesting boxes | BLD-000056 | Verified poultry coop, plus PMC-000074 actual nest box module; compose. |
+| ✅ Reuse | Duck shelter and pond access | BLD-000576 | Verified duck housing facility, pond module may use water terrain art. |
+| ✅ Reuse | Goose shelter and grazing enclosure | BLD-000576 | Equivalent waterfowl shelter art plus existing PBL-000104 paddock; no new species-specific building primary. |
+| ✅ Reuse | Camel shelter and desert watering yard | BLD-000578 | Verified camel housing facility with existing BLD-000059 animal trough; no duplicate. |
+| ✅ Reuse | Calf rearing pen | BLD-000551 | Verified cattle breeding shelter, calf rearing use separate. |
+| ✅ Reuse | Animal quarantine and isolation pen | PBL-000101 | Verified quarantine fenced facility art; species scale/welfare separate. |
+| ✅ Reuse | Veterinary medicine storage exterior | BLD-000841 | Verified medical supply exterior; vet-specific use separate. |
+| ✅ Reuse | Milk cooling tank and collection point | FOD-000048 | Verified milk cooling station visual; companion BLD-000591 cattle product collection house. |
+| ✅ Reuse | Hay storage barn | BLD-000058 | Verified hay barn; literal same primary asset. |
+| ✅ Reuse | Animal manure composting pit | PBL-000017 | Verified composting site with piles/yard, manure input variation requires no new base exterior. |
+| ✅ Reuse | Livestock watering trough extension | BLD-000059 | Existing animal watering trough modular visual repeated, not a new asset. |
+| ✅ Reuse | Animal identification and handling gate | PBL-000107 | Verified inspection gate and market pens; identification logic separate. |
+| ✅ Reuse | Apiary honey extraction room exterior | BLD-000107 | Verified honey extraction hut exterior; no interior requested. |
+| ✅ Reuse | Fictional aquatic species conservation hatchery | BLD-000611 | Existing river fish hatchery exterior; fictional species management separate. |
+| ✅ Reuse | Fictional highland herd shelter | BLD-000579 | Verified yak animal housing facility suitable alpine herd base. |
+| ✅ Reuse | Banana fibre plantation | PBL-000124 | Verified banana plantation field primary; food/fibre use changes don't require new art. |
+| ✅ Reuse | Sheep shearing paddock | PBL-000105 | Verified shearing/wool sorting yard. |
+| ✅ Reuse | Cashmere goat husbandry pen | BLD-000573 | Verified goat housing facility; cashmere breed product use separate. |
+| ✅ Reuse | Angora goat husbandry pen | BLD-000573 | Same goat housing primary; mohair specialisation is gameplay. |
+| ✅ Reuse | Alpaca husbandry paddock | PBL-000104 | Verified rotational grazing paddock, use livestock welfare rules distinct. |
+| ✅ Reuse | Textile wholesale warehouse | PBL-000072 | Verified wholesale distribution market warehouse exterior can be used as generic bulk trade building. |
+| ✅ Reuse | Clothing repair and mending kiosk | PBL-000088 | Verified tailor and alterations workshop, same repair exterior use. |
+| ✅ Reuse | Textile recycling collection point | PBL-000038 | Verified textile/leather recycling depot, exterior collection-use visual. |
+| ✅ Reuse | Poultry hatchery exterior | BLD-000555 | Verified chicken breeding shelter; companion actual PMC-000056 incubation cabinet. |
+| ✅ Reuse | Turkey farm market stall | PBL-000063 | Verified meat retailer storefront, generic poultry ownership/product data separate. |
+| ✅ Reuse | Fresh egg market stall | PBL-000008 | Verified greengrocer stall with packaged stock display; egg-specific stock can use existing graded egg asset. |
+| ✅ Reuse | Poultry butcher counter and storefront | PBL-000063 | Verified butcher retailer storefront, poultry stock as resource. |
+| ✅ Reuse | Roast chicken takeaway shop | PBL-000004 | Verified takeaway kitchen exterior; menu-specific stock separate. |
+| ✅ Reuse | Turkey roast and deli shop | PBL-000004 | Existing takeaway kitchen exterior/menu role, do not create duplicate cuisine frontage. |
+| ✅ Reuse | Duck and goose specialty food shop | PBL-000063 | Existing meat retailer storefront supports specialty meat stock; no new skin-only variant. |
+| ✅ Reuse | Egg-based bakery retail stall | PBL-000065 | Verified bakery/pastry shop; recipes separate. |
+| ✅ Reuse | Poultry feed and supply shop | PBL-000074 | Verified seed/farm supply shop exterior handles farm inputs. |
+| ✅ Reuse | Footwear merchant stall | PBL-000080 | Existing village cobbler shop art and PBL-000081 footwear retailer; shoe sales separate. |
+| ✅ Reuse | Bootmaker's workshop exterior | PBL-000080 | Verified cobbler service shop with exterior bench; repair/production simulation separate. |
+| ✅ Reuse | Ore crushing and screening mill | BLD-000192 | Verified ore crushing yard plus BLD-000197 gravel screening yard; compose exterior. |
+| ✅ Reuse | Open-air produce market stall module | PBL-000008 | Existing greengrocer exterior stall with produce bins is exact visual archetype. |
+| ✅ Reuse | Corn milling and grits plant | BLD-000316 | Verified maize grinding mill exterior, corn processing use. |
+| ✅ Reuse | Farm compost and manure mixing yard | PBL-000017 | Verified residue composting yard with piles/processing site exterior. |
+| ✅ Reuse | Field irrigation pump and pipe | HUT-000060 | Verified manual water lift pump with WTR-000093 manifold/pipe visuals; exact visual components. |
+| ✅ Reuse | Drip irrigation manifold | WTR-000093 | Verified valve manifold visual. |
+| ✅ Reuse | Dosa and idli stall | PBL-000002 | South Indian tiffin stall food-serving facade, recipe use separate. |
+| ✅ Reuse | Mexican taco stand | FOD-000094 | Verified generic street-food stall exterior; menu data distinct. |
+| ✅ Reuse | Cold-chain grocery pickup depot | PBL-000034 | Verified cold-chain distribution warehouse + pickup function; storefront-scale variant not required if composed. |
+| ✅ Reuse | Farm seed storage and treatment shed | PBL-000074 | Verified farm-supply shop art; storage dedicated building BLD-000024 can compose. |
+| ✅ Reuse | Sugarcane nursery and setts storage | PBL-000110 | Verified nursery art and existing grain/storage shed; sugarcane species linked by PLT-000135. |
+| ✅ Reuse | Poultry water trough and nipple line | BLD-000059 | Verified trough and PMC-000062 poultry water-line filter/pump; compose. |
+
