@@ -144,3 +144,96 @@ The previous conversation reported a historical total of **2,483 primary assets*
 3. Draft an individual gameplay-use-backed asset list for each allocation; remove redundant proposals before creation.
 4. Prioritize foundational terrain, deposits, caves and common tools; phase climate clothing and military technology according to playable eras.
 5. Build and verify only approved missing assets; record real progress against targets.
+
+## Added requirements: education, research, industry and mining
+
+**Scope status:** requested and documented; facility counts pending existing-asset audit and user approval. These additions do not change the existing approved target of 1,170 unique assets. Preserve all existing assets.
+
+### Education facilities
+
+- Primary schools: foundational education and literacy, with teacher and student capacity.
+- Secondary schools: advanced general education and workforce readiness.
+- Vocational schools and trade colleges: practical training in agriculture, mining, construction, manufacturing and maintenance.
+- Colleges: specialized higher education and trained workforce output.
+- Universities: advanced education, scientific research and technology progression.
+- Libraries and archives: knowledge preservation and education access.
+
+Each facility needs staffing, enrollment/capacity, access, operating costs, progression prerequisites and measurable skill or research output. Share building shells where distinct gameplay can be achieved with modular interiors; no cosmetic filler.
+
+### Research laboratories
+
+- Biology and ecology: organisms, crops, biodiversity and environmental research.
+- Medical and pharmaceutical: public health, diagnostics and medicine research.
+- Chemistry: chemical processes and materials.
+- Physics and energy: power systems and applied physics.
+- Materials science and metallurgy: metals, alloys, ceramics and composites.
+- Electronics and computing: circuits, sensors, automation and software.
+- Mechanical engineering and robotics: machinery, manufacturing and automation.
+- Agriculture and soil science: seeds, crop yield, soil and irrigation.
+- Geology and mineral assay: ore identification, surveys and deposit evaluation.
+- Environmental and water science: water quality, pollution and remediation.
+- Aerospace and advanced technology: late-era research and technology unlocks.
+- General teaching laboratory: practical education and entry-level research.
+
+Every lab must have a defined research domain, staff requirements, technology prerequisites, inputs, utility demand and unlocks. Specialized labs may share modular building geometry where appropriate.
+
+### Mills and industrial production facilities
+
+| Facility | Gameplay inputs and outputs |
+|---|---|
+| Sawmill / timber mill | Logs to lumber, beams and chips |
+| Wood drying kiln | Green lumber to seasoned timber |
+| Pulp and paper mill | Wood/fiber to pulp, paper and packaging |
+| Wheat/flour mill | Wheat to flour and bran |
+| Maize mill | Corn to meal and feed |
+| Rice mill | Paddy to rice, husk and bran |
+| Oilseed mill | Oilseeds to oil and meal |
+| Sugar mill | Cane/beet to sugar and by-products |
+| Textile mill | Fibers to yarn and cloth |
+| Feed mill | Grain and by-products to animal feed |
+| Stone crushing and cutting mill | Rock to blocks, gravel and aggregate |
+| Ore crushing and grinding mill | Ore to sized mineral feed |
+| Ore beneficiation plant | Ore feed to concentrate and tailings |
+| Smelter | Concentrates to crude metal |
+| Metal refinery | Crude metal to refined metal |
+| Foundry | Metal to cast parts |
+| Rolling and fabrication mill | Metal to sheet, wire, bar and structural stock |
+| Glass factory | Silica sand, soda ash, limestone and heat to glass |
+| Flat-glass plant | Glass melt to windows and panels |
+| Container-glass plant | Glass melt to bottles and jars |
+| Brickworks and ceramics plant | Clay to bricks, tiles, pipes and ceramics |
+| Cement and lime works | Limestone and clay to cement/lime |
+| Concrete batching plant | Cement, aggregate and water to concrete |
+| Chemical processing plant | Industrial feedstocks to chemicals |
+| Recycling plant | Scrap and waste to reusable materials |
+
+Each plant must have recipes, workers, power, water, storage, transport, maintenance, emissions/waste and a technology tier. Reuse common shells, conveyors, furnaces and processing equipment instead of duplicating them solely to increase asset counts.
+
+### Mining: deposits, extraction sites and downstream uses
+
+| Resource family | Required examples | In-game uses |
+|---|---|---|
+| Precious metals | Gold, silver, platinum-group metals | Jewelry, currency, electronics, catalysts |
+| Ferrous metals | Iron, manganese, chromium | Steel, stainless steel, machinery, construction |
+| Base metals | Copper, zinc, lead, tin, nickel, aluminum from bauxite | Electrical wiring, alloys, coatings, batteries, packaging |
+| Industrial/specialty metals | Titanium, tungsten, molybdenum, vanadium, magnesium, cobalt, lithium | Aerospace, tooling, batteries, machinery |
+| Advanced electronic metals | Gallium, germanium, indium, tantalum, niobium, hafnium, zirconium | Semiconductors, electronics, advanced alloys |
+| Additional commercial metals | Bismuth, antimony, cadmium, mercury and other economically meaningful metals | Specialized manufacturing with appropriate hazard rules |
+| Rare-earth minerals | Neodymium, praseodymium, dysprosium, terbium, cerium, lanthanum and related deposits | Magnets, optics, catalysts and advanced industry |
+| Gemstones | Diamond, ruby, sapphire, emerald and other economically relevant gems | Industrial cutting, optics, luxury trade |
+| Fuels | Coal and other geologically appropriate fuel deposits | Energy, coke and industrial feedstock |
+| Nuclear minerals | Uranium and thorium | Late-era regulated energy/research chains with abstract safety and waste systems |
+| Industrial minerals | Silica/quartz sand, limestone, gypsum, clay, kaolin, salt, potash, phosphate, sulfur, graphite, talc, feldspar, fluorspar | Glass, cement, ceramics, fertilizers, chemicals |
+| Construction rock | Granite, basalt, sandstone, marble, slate, sand, gravel | Buildings, roads, bridges and masonry |
+
+Mining gameplay chain: prospecting, surveying, deposit discovery, claim/access, extraction, haulage, crushing, separation, refining, trade, depletion and rehabilitation. Include distinct surface mines, quarries, underground shafts and portals, galleries, pumps, ventilation, hoists, carts, conveyors, waste rock and tailings only when needed by the corresponding mechanics.
+
+**Resource modeling rule:** represent all commercially relevant metals and mineral types in a data registry, but do not force one separate 3D model per element. Deposits with identical visual and extraction behavior can reuse meshes with distinct resource metadata. Every deposit records geology, grade, reserve, depth, tool/technology requirements, yield, by-products, safety, depletion and environmental effects.
+
+### Target accounting and acceptance
+
+- Keep the approved 200 Rocks & Mineral Deposits target; map these resource types into it without assuming every element needs a new mesh.
+- Keep the approved 550 Tools & Equipment target; mining and industrial tools are allocated there, not counted twice.
+- Education buildings, laboratories, mills, mines and factories are **additional facility requirements**. Their unique-model count is **not yet approved**. Audit the existing 1,830 previously reported building primaries before setting new targets; many facility types may already exist.
+- Every proposed building needs a named in-game function, placement footprint, inputs/outputs, staff, operating cost and tech prerequisite. No filler, unnecessary duplicates or claims of completed integration without evidence.
+- Preserve all previously created models and work only in the private OriginFall repository on main.
