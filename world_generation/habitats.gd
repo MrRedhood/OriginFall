@@ -122,3 +122,42 @@ func flora_eligible(pool:Array,sample:Dictionary,latitude:float)->Array[int]:
 		for n in rule[0]:
 			if n in pool and not n in allowed:allowed.append(n)
 	return allowed
+
+## Supplemental flora revision 1. These are deliberately conservative game
+## envelopes for exact wild catalog species, not universal botanical thresholds.
+## Never change the legacy pool or climate rules above. No cultivated ID.
+## [asset number, provincial IDs, annual min/max, moisture min/max,
+## maximum altitude, minimum annual winter temperature].
+const SUPPLEMENTAL_FLORA_RULES=[
+	[2,[6,23],5.0,24.0,.34,.78,1600.0,-20.0], # Wild pear; edible only
+	[3,[6,23],2.0,25.0,.32,.82,1800.0,-24.0], # Crabapple; wild food
+	[4,[6,23,39],4.0,25.0,.33,.80,1600.0,-22.0], # Blackberry
+	[5,[6,23],1.0,22.0,.38,.80,2000.0,-28.0], # Raspberry
+	[8,[1,6,23,39],2.0,23.0,.35,.78,1800.0,-26.0], # Wild strawberry
+	[11,[6,23,39],-2.0,25.0,.26,.82,2400.0,-28.0], # Rose hip; wild fruit
+	[27,[6],3.0,23.0,.34,.82,1600.0,-22.0], # Hazel; hazelnut
+	[41,[1,2,6,23,39],2.0,24.0,.30,.78,1800.0,-25.0] # Wild dandelion leaf
+]
+const SUPPLEMENTAL_DENSITY:=.12
+const SUPPLEMENTAL_DENSITY_SALT:=433
+const SUPPLEMENTAL_PICK_SALT:=434
+
+static func supplemental_contract()->String:
+	# Stored in revision-1 saves/geography. Future changes need a new pinned
+	# revision, rather than silently changing these historic source identities.
+	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
+
+func supplemental_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	var allowed:Array[int]=[]
+	if sample.get("water","")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity","")!="none":return allowed
+	var cl:Dictionary=sample.get("climate",{})
+	var annual:float=float(cl.get("annual_temperature_c",INF))
+	var winter:=annual-15*absf(sin(latitude))
+	var wet:float=float(sample.get("moisture",INF))
+	var altitude:float=float(sample.get("height",INF))
+	if not is_finite(latitude) or not is_finite(annual) or not is_finite(wet) or not is_finite(altitude) or altitude<0 or absf(latitude)>PI/2:return allowed
+	for rule in SUPPLEMENTAL_FLORA_RULES:
+		if int(sample.get("landform_id",-1)) not in rule[1]:continue
+		if annual<rule[2] or annual>rule[3] or wet<rule[4] or wet>rule[5] or altitude>rule[6] or winter<rule[7]:continue
+		allowed.append(int(rule[0]))
+	return allowed

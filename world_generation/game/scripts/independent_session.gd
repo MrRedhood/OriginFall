@@ -14,6 +14,8 @@ const Loose=preload("res://game/scripts/loose_sources.gd")
 const WaterService=preload("res://game/scripts/local_water_service.gd")
 const SiteClearance=preload("res://game/scripts/site_vegetation_assessment.gd")
 const SCHEMA:=4
+const SUPPLEMENTAL_SCHEMA:=5
+const WorldFlora=preload("res://planet_world.gd")
 const LEGACY_SCHEMA:=3
 const MAX_PAYLOAD:=48000000
 const MAX_ENVELOPE:=MAX_PAYLOAD*2+4096
@@ -223,7 +225,10 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 
 func snapshot(ecology)->Dictionary:
 	if not ensure_gathering(ecology):return {}
-	return {"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
+	var data:Dictionary={"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
+	if world.flora_revision()==WorldFlora.FLORA_SUPPLEMENTAL:
+		data["schema"]=SUPPLEMENTAL_SCHEMA;data["flora_revision"]=WorldFlora.FLORA_SUPPLEMENTAL;data["flora_contract"]=WorldFlora.flora_contract(WorldFlora.FLORA_SUPPLEMENTAL)
+	return data
 
 func _clear_recovery()->void:
 	_recovery_path="";_recovery_previous_hash="";_recovery_current_token=""
@@ -237,7 +242,7 @@ func _whole(value:Variant,lo:int,hi:int)->bool:
 
 ## Bound the nested structure before JSON.parse_string can construct objects.
 ## Quote/escape handling is byte based, so Unicode text cannot affect depth.
-func _bounded_json(text:String,max_bytes:int)->bool:
+static func _bounded_json(text:String,max_bytes:int)->bool:
 	var bytes:PackedByteArray=text.to_utf8_buffer()
 	if bytes.is_empty() or bytes.size()>max_bytes:return false
 	var stack:PackedByteArray=PackedByteArray()
@@ -257,7 +262,9 @@ func _bounded_json(text:String,max_bytes:int)->bool:
 			stack.resize(stack.size()-1)
 	return not quoted and not escaped and stack.is_empty()
 
-func _disk(path:String)->Dictionary:
+## Shared bounded envelope/checksum decoder. Startup metadata inspection and
+## full owner restoration must use the same exact parser and limits.
+static func _read_verified_payload(path:String)->Dictionary:
 	# No temporary file is ever considered a committed save.
 	if not FileAccess.file_exists(path):
 		return {"code":"missing","token":"missing"}
@@ -289,9 +296,38 @@ func _disk(path:String)->Dictionary:
 	envelope.clear();json=JSON.new()
 	if json.parse(payload)!=OK or not json.data is Dictionary:return {"code":"malformed_payload","token":token}
 	var data:Dictionary=json.data
-	if (data.get("schema")!=LEGACY_SCHEMA and data.get("schema")!=SCHEMA):return {"code":"unsupported_schema","token":token}
-	if data.get("world_seed")!=str(world.world_seed) or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash():
-		return {"code":"world_mismatch","token":token}
+	return {"code":"payload","token":token,"data":data}
+
+static func _payload_flora_revision(data:Dictionary,seed:int)->int:
+	if data.get("world_seed")!=str(seed) or data.get("preview_mode")!="independent_manual_workshop":return -1
+	var flora:=WorldFlora.saved_flora_revision(data,seed)
+	if flora==WorldFlora.FLORA_SUPPLEMENTAL:
+		return flora if data.get("schema")==SUPPLEMENTAL_SCHEMA else -1
+	if flora==WorldFlora.FLORA_LEGACY and (data.get("schema")==LEGACY_SCHEMA or data.get("schema")==SCHEMA):return flora
+	return -1
+
+## Called only by the initial worker, before constructing geography, chunks,
+## ecology, site surveys, or exposing any save to full owner validation.
+## Prefer valid checksummed current metadata. A damaged/unreadable current
+## can use previous metadata as a revision hint, never auto-restoring it.
+## The ordinary restore authority still validates full state and checksum.
+static func startup_flora_revision(path:String,seed:int,atlas_hash:String,environment_hash:String)->int:
+	if seed==WorldFlora.SEED:return WorldFlora.FLORA_LEGACY
+	for candidate in [path,path+".prev"]:
+		var read:=_read_verified_payload(candidate)
+		if read.code=="payload" and read.data.get("atlas")==atlas_hash and read.data.get("environment")==environment_hash:
+			var flora:=_payload_flora_revision(read.data,seed)
+			if flora>=0:return flora
+	return WorldFlora.FLORA_LEGACY
+
+func _disk(path:String)->Dictionary:
+	var read:=_read_verified_payload(path)
+	if read.code!="payload":return read
+	var token:String=read.token;var data:Dictionary=read.data
+	if data.get("world_seed")!=str(world.world_seed) or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash():return {"code":"world_mismatch","token":token}
+	var flora:=_payload_flora_revision(data,int(world.world_seed))
+	if flora<0:return {"code":"unsupported_schema","token":token}
+	if flora!=world.flora_revision():return {"code":"world_mismatch","token":token}
 	var validated:=_restore_validated(data)
 	if validated.is_empty():return {"code":"invalid_components","token":token}
 	return {"code":"valid","token":token,"validated":validated}
@@ -322,7 +358,7 @@ func _write_stage(ecology,path:String,view:Dictionary)->bool:
 	return true
 
 func _world_identity()->String:
-	return str(world.world_seed)+":"+world.atlas_hash()+":"+world.environment_hash()+":"+catalog.digest+":"+construction.catalog_fingerprint()
+	return str(world.world_seed)+":"+world.atlas_hash()+":"+world.environment_hash()+":"+str(world.flora_revision())+":"+WorldFlora.flora_contract(world.flora_revision())+":"+catalog.digest+":"+construction.catalog_fingerprint()
 
 func _record_verified(path:String,token:String)->void:
 	_verified_path=path;_verified_token=token;_verified_identity=_world_identity()
@@ -501,7 +537,7 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary)->bool:
 
 func _restore_validated(data:Dictionary)->Dictionary:
 	# Validate all components in fresh owners before changing any live state.
-	if not ready or (data.get("schema")!=LEGACY_SCHEMA and data.get("schema")!=SCHEMA) or data.get("world_seed")!=str(world.world_seed) or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash() or data.get("preview_mode")!="independent_manual_workshop":return {}
+	if not ready or _payload_flora_revision(data,int(world.world_seed))!=world.flora_revision() or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash():return {}
 	if not data.get("ecology") is Dictionary or not data.get("production") is Dictionary or not data.get("construction") is Dictionary or not data.get("gathering") is Dictionary or not data.get("loose") is Dictionary:return {}
 	var view:Dictionary={}
 	if data.has("view"):

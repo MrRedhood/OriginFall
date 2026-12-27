@@ -3,6 +3,8 @@ extends RefCounted
 ## Sparse offline ecology for nonhuman animals only. Rendering and OriginAI
 ## do not own authoritative state. Fixed simulation ticks are 4 seconds.
 const SCHEMA:=1
+const SUPPLEMENTAL_SCHEMA:=2
+const WorldFlora=preload("res://planet_world.gd")
 const TICK_SECONDS:=4
 const DAY_TICKS:=21600
 const TILE_M:=512.0
@@ -342,7 +344,11 @@ func _patch_plant_candidates(t:Vector2i,k:String)->Array:
 				if not str(item.id).begins_with("PLANT:") or not item.has("lat") or seen.has(item.id):continue
 				if _tile_key(item.lat,item.lon)!=k or not plants.profiles.has(item.asset):continue
 				seen[item.id]=true;candidates.append(item)
-	candidates.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	# Keep automatic legacy candidate admission ahead of new sparse
+	# supplemental plants, even when the bounded patch is already full.
+	candidates.sort_custom(func(a,b):
+		var added_a:bool=bool(a.get("supplemental",false));var added_b:bool=bool(b.get("supplemental",false))
+		return not added_a if added_a!=added_b else str(a.id)<str(b.id))
 	return candidates
 
 ## Representative daily growth gates, not a species physiological model.
@@ -988,6 +994,8 @@ func _decode_precision(data:Dictionary,records:Dictionary)->Variant:
 
 func snapshot(include_precision:bool=true)->Dictionary:
 	var result={"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
+	if world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_SUPPLEMENTAL:
+		result["version"]=SUPPLEMENTAL_SCHEMA;result["flora_revision"]=WorldFlora.FLORA_SUPPLEMENTAL;result["flora_contract"]=WorldFlora.flora_contract(WorldFlora.FLORA_SUPPLEMENTAL)
 	if care_totals.nursing_events>0 or care_totals.play_events>0:result["care_version"]=1;result["care_totals"]=care_totals.duplicate(true)
 	var cold:Dictionary=archive.snapshot()
 	if not cold.is_empty():result["archive"]=cold
@@ -1046,16 +1054,8 @@ func _saved_natural_plant_matches(id:String,asset:String,lat:float,lon:float)->b
 	var parts:=id.split(":");var row:=int(parts[2]);var col:=int(parts[3]);var expected_lat:float=exact[0];var expected_lon:float=exact[1]
 
 	var f:Dictionary=world.sample(expected_lat,expected_lon,180)
-	if f.water!="none" or (f.biome==8 and f.get("landform_id",0)!=46):return false
-	var pool:Array=f.get("vegetation_pool",world.POOLS.get(f.biome,[]))
-	if world.environment_revision>0:pool=world.habitat.flora_eligible(pool,f,expected_lat)
-	if pool.is_empty():return false
-	var density:=.22
-	if f.biome in [1,2,3,11]:density=.88 if f.forest_id>0 else .38
-	if f.biome in [6,9,10,13]:density=.10
-	if world.plant_noise(row,col,0,33)>density:return false
-	var pick:=int(world.plant_noise(row,col,0,34)*pool.size())
-	return asset=="PLT-%06d"%int(pool[pick])
+	var choice:int=world.natural_plant_number(row,col,f,expected_lat)
+	return choice!=0 and asset=="PLT-%06d"%absi(choice)
 
 func _validate_plant_ownership(data:Dictionary)->bool:
 	if typeof(data.get("test_mode"))!=TYPE_BOOL or data.test_mode!=test_mode:return false
@@ -1175,7 +1175,10 @@ func _validate_care(data:Dictionary,cold,archived_care:Dictionary,max_day:int)->
 	return sum_food<=totals.food_relief and sum_water<=totals.water_relief and sum_cost_food<=totals.food_cost and sum_cost_water<=totals.water_cost and plays<=totals.play_events
 
 func restore(data:Dictionary)->bool:
-	if int(data.get("version",0))!=SCHEMA or int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
+	var flora:=WorldFlora.saved_flora_revision(data,int(world.world_seed))
+	var current_flora:int=world.flora_revision() if world.has_method("flora_revision") else WorldFlora.FLORA_LEGACY
+	if flora<0 or flora!=current_flora or data.get("version",0)!=(SUPPLEMENTAL_SCHEMA if flora==WorldFlora.FLORA_SUPPLEMENTAL else SCHEMA):return false
+	if int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
 	if not data.get("entities") is Dictionary or not data.get("patches") is Dictionary or data.entities.size()>MAX_ENTITIES or data.patches.size()>MAX_PATCHES:return false
 	if not data.get("pending") is Array or not data.get("plant_locations") is Dictionary or data.plant_locations.size()>MAX_PATCHES*MAX_TOTAL_PLANT_SOURCES:return false
 	if not _validate_plant_ownership(data):return false

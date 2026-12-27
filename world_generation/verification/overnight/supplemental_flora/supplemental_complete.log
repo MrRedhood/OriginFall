@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SUPPLEMENTAL_FLORA_QA checks=2154 failures=0 compared_primary=367 additions=189 sources={ "crabapple": 10, "rose_hip": 10, "hazelnut": 10 } old_fixture=6338a080d6a5f0225a190030aaf27452cd0399d4bf59af40c84ce436ef5e04d6 contract=e4c1e0411855f140fe7649092687843e01a29db42bf87a94a7fada02063e81cc second_seed=987654321

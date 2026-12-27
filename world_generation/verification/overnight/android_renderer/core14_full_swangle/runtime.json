@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "apk_sha256": "ac61dfc1907afa1fa09820cb0a6d1d3923c538ea3887fb4f2b2a028dfbcd0cdf",
+  "source_commit": "ff96f3b9b150e96b4cb6b46a0c6dd6dde308ac37",
+  "api": 24,
+  "device_model": "Android SDK built for x86_64",
+  "device_primary_abi": "x86_64",
+  "abis": "x86_64,x86",
+  "physical_android": false,
+  "emulator_cpu_acceleration": "software_tcg",
+  "gpu_backend_requested": "swangle",
+  "measurement_scope": "3GB API24 x86_64 software emulator, not physical device/FPS",
+  "probe": {
+    "actual_menu": true,
+    "animal_entities": 40,
+    "chunks": 14,
+    "elapsed_ms": 215396,
+    "engine": "4.8-stable (official)",
+    "expected_chunks": 25,
+    "failed_animal_packs": 0,
+    "life_ready": true,
+    "max_chunk_apply_ms": 619,
+    "max_decoration_apply_ms": 249,
+    "missing_packs": 0,
+    "ok": false,
+    "os": "Android",
+    "p95_process_frame_ms": -1.0,
+    "pending_animal_packs": 0,
+    "pending_decorations": 81,
+    "pending_pack_requests": 0,
+    "plant_entities": 1152,
+    "process_frame_samples": 0,
+    "rendered_animals": 8,
+    "renderer": "gl_compatibility",
+    "schema": 1,
+    "settled_ms": -1,
+    "static_memory_bytes": 166845502,
+    "static_memory_peak_bytes": 168659223,
+    "ui_ready": true,
+    "workshop_ready": true,
+    "world_elapsed_ms": 180430,
+    "world_seed": "20261227"
+  },
+  "pss_kib": 253858,
+  "ok": false,
+  "status": "failed",
+  "error": "Exact APK probe did not meet full scene readiness deadline",
+  "driver_lines": [
+    "12-28 02:53:51.964  2628  2649 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))"
+  ],
+  "godot_engine_errors": [],
+  "renderer_link_error_count": 0,
+  "renderer_compile_warning_count": 0,
+  "events": [
+    {
+      "stage": "uninstall_prior_disposable_package",
+      "host_elapsed_s": 3.406
+    },
+    {
+      "stage": "install_exact_apk_begin",
+      "host_elapsed_s": 3.884,
+      "bytes": 319812108
+    },
+    {
+      "stage": "install_exact_apk_success",
+      "host_elapsed_s": 74.841,
+      "package_path": "package:/data/app/com.originfall.preview-1/base.apk"
+    },
+    {
+      "stage": "launcher_started",
+      "host_elapsed_s": 77.127
+    },
+    {
+      "stage": "actual_home",
+      "host_elapsed_s": 113.252,
+      "marker": {
+        "exit": [
+          480,
+          333
+        ],
+        "play": [
+          480,
+          189
+        ],
+        "schema": 1,
+        "settings": [
+          480,
+          261
+        ],
+        "window_px": [
+          960,
+          600
+        ]
+      },
+      "pid": "2628"
+    },
+    {
+      "stage": "actual_play",
+      "host_elapsed_s": 125.852,
+      "marker": {
+        "reference_seed_entered": false,
+        "schema": 1,
+        "seed": [
+          480,
+          336
+        ],
+        "start": [
+          480,
+          405
+        ],
+        "start_enabled": true,
+        "window_px": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "stage": "actual_seed_entered",
+      "host_elapsed_s": 138.8,
+      "marker": {
+        "reference_seed_entered": true,
+        "schema": 1,
+        "seed": [
+          480,
+          336
+        ],
+        "start": [
+          480,
+          405
+        ],
+        "start_enabled": true,
+        "window_px": [
+          960,
+          600
+        ]
+      }
+    },
+    {
+      "stage": "actual_start_new_tap",
+      "host_elapsed_s": 147.1
+    },
+    {
+      "stage": "actual_world_probe",
+      "host_elapsed_s": 328.06,
+      "probe": {
+        "actual_menu": true,
+        "animal_entities": 40,
+        "chunks": 14,
+        "elapsed_ms": 215396,
+        "engine": "4.8-stable (official)",
+        "expected_chunks": 25,
+        "failed_animal_packs": 0,
+        "life_ready": true,
+        "max_chunk_apply_ms": 619,
+        "max_decoration_apply_ms": 249,
+        "missing_packs": 0,
+        "ok": false,
+        "os": "Android",
+        "p95_process_frame_ms": -1.0,
+        "pending_animal_packs": 0,
+        "pending_decorations": 81,
+        "pending_pack_requests": 0,
+        "plant_entities": 1152,
+        "process_frame_samples": 0,
+        "rendered_animals": 8,
+        "renderer": "gl_compatibility",
+        "schema": 1,
+        "settled_ms": -1,
+        "static_memory_bytes": 166845502,
+        "static_memory_peak_bytes": 168659223,
+        "ui_ready": true,
+        "workshop_ready": true,
+        "world_elapsed_ms": 180430,
+        "world_seed": "20261227"
+      }
+    },
+    {
+      "stage": "probe_failed_extra_observation",
+      "host_elapsed_s": 334.851
+    },
+    {
+      "stage": "failure",
+      "host_elapsed_s": 513.44,
+      "error": "Exact APK probe did not meet full scene readiness deadline"
+    }
+  ],
+  "snapshots": [
+    {
+      "stage": "home",
+      "elapsed_s": 113.252,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "screenshot": "home.png"
+    },
+    {
+      "stage": "play",
+      "elapsed_s": 138.8,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "screenshot": "play.png"
+    },
+    {
+      "stage": "waiting-world-1",
+      "elapsed_s": 207.85,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "screenshot": "waiting-world-1.png"
+    },
+    {
+      "stage": "waiting-world-2",
+      "elapsed_s": 274.399,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "screenshot": "waiting-world-2.png"
+    },
+    {
+      "stage": "world-probe",
+      "elapsed_s": 328.061,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "pss_kib": 253858,
+      "screenshot": "world-probe.png"
+    },
+    {
+      "stage": "late-observation-1",
+      "elapsed_s": 394.854,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "pss_kib": 257762,
+      "screenshot": "late-observation-1.png"
+    },
+    {
+      "stage": "late-observation-2",
+      "elapsed_s": 465.918,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "pss_kib": 258386,
+      "screenshot": "late-observation-2.png"
+    },
+    {
+      "stage": "late-observation-3",
+      "elapsed_s": 507.1,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "pss_kib": 259586,
+      "screenshot": "late-observation-3.png"
+    },
+    {
+      "stage": "failure",
+      "elapsed_s": 513.44,
+      "pid": "2628",
+      "window_focus": "mCurrentFocus=Window{b638f5a u0 com.originfall.preview/com.godot.game.GodotAppLauncher}",
+      "pid_observed": "2628",
+      "pss_kib": 259586,
+      "screenshot": "failure.png"
+    }
+  ]
+}

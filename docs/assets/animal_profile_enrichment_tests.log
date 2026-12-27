@@ -1,0 +1,241 @@
+Isolated Godot --headless --editor --import: exit 0. Fixed source snapshot f5eacd5f87bc13e5bcf27c1398428179d20d2985. All actual regression scripts exit 0.
+=== verify_animal_asset_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ANIMAL_ASSET_PROFILE_CHECKS 2331 failures=0 profiles=188 native_candidate_profiles=123 managed=32 dedicated_juvenile=32 parent_care=12 lookup=4082 cache=3
+=== test_lifecycle : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS configure all 144 species and 156 checked models
+PASS no human reproduction map
+PASS real chicken incubation, maturation and age
+PASS real cattle gestation, maturation and age
+PASS real elephant life history
+PASS sea turtle maturity measured in decades
+PASS all species explicitly classified, no compressed calendar
+PASS test fixture config
+PASS hen initial model and adult state
+PASS same-species managed pair eligible
+PASS different managed herds cannot breed
+PASS nutrition gates pair
+PASS start egg-incubation proposal
+PASS due day precisely scheduled
+PASS no premature hatch; gestation feeding cost
+PASS hatch proposal on due day
+PASS bounded chicken clutch
+PASS real chick visual mapping
+PASS saved pending proposal same ID, no repeated food charge
+PASS accepted birth atomically clears pending
+PASS acknowledged birth never repeated
+PASS idempotent repeated acknowledgement
+PASS new chick lifecycle
+PASS juvenile cannot breed
+PASS chick matures to correct adult model
+PASS calf fallback honest, not fake baby art
+PASS mule sterile
+PASS no cross-species pairing
+PASS verified juvenile wild boar model
+PASS unverified juvenile override rejected
+PASS no partner no breeding
+PASS deterministic catch-up and day-by-day replay
+PASS human key rejected
+PASS fixture covers live birth, male brood and cohort
+PASS larger mammal live birth and longer gestation
+PASS bounded cow birth exactly one calf
+PASS cattle newborn fallback explicitly unverified
+PASS elephant gestation spans 669 actual days
+PASS no elephant birth on day before multi-year due date
+PASS elephant birth survives save replay on real due day
+PASS sustained poor condition aborts reproduction with cooldown
+PASS real caller-provided food availability gate
+PASS male-brooding fish uses male carrier role
+PASS male-brooding mode begins
+PASS school is bounded cohort representative
+PASS one bounded cohort baby group, no uncontrolled per-egg spawning
+PASS single cohort representative cannot clone
+PASS single female model does not erase biological male or mislabel art
+PASS malformed saved pending offspring rejected
+PASS population admission can reject event with zero births
+PASS backward time rejected without mutating state
+PASS old age death proposal only, no registry mutation
+PASS old-age event idempotent until root handles
+PASS juvenile survival risk tracked without silent death
+PASS every checked model can initialize and update one day
+PASS public save validator accepts valid and rejects corrupt actor
+ALL 56 lifecycle checks passed
+=== verify_animal_ecology : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIXTURE TICK 1 predator=attack prey=0 carcass=640 feeding=0
+FIXTURE TICK 2 predator=eat prey=0 carcass=623 feeding=1
+FIXTURE TICK 3 predator=eat prey=0 carcass=606 feeding=2
+FIXTURE TICK 4 predator=eat prey=0 carcass=589 feeding=3
+FIXTURE TICK 5 predator=eat prey=0 carcass=572 feeding=4
+FIXTURE TICK 6 predator=eat prey=0 carcass=555 feeding=5
+FIXTURE TICK 7 predator=rest prey=0 carcass=555 feeding=5
+ANIMAL ECOLOGY initial=33 events={ "births": 0, "deaths": 1, "attacks": 1, "feeding": 7, "drinking": 0, "travel": 7 } hash=8c13b08d6c796ee0b388e40abdfa6f1100dfa084e6635ff91e8fbb30fbaad19e FAILURES=0
+=== verify_animal_survival_integrity : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ANIMAL SURVIVAL QA 15 checks failures=0 partial carcass hunger=791 partial managed hunger=798 daily plankton=160
+=== verify_juvenile_expansion : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+JUVENILE EXPANSION 76 checks failures=0 species=156 dedicated_variants=32
+=== verify_juvenile_care : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS actual configured ecology
+PASS only dedicated 12 mother-linked real-mammal variants
+PASS real goat habitat
+PASS actual synthetic parent fixture
+PASS actual lifecycle proposal and committed birth
+PASS actual child born with birth receipt
+PASS verified exact juvenile art and mother lineage
+PASS actual detailed actor update selects nursing and relieves child
+PASS existing parent reserve charged with overhead
+PASS exact aggregate receipt
+PASS same epoch idempotence
+PASS second bounded daily nursing opportunity
+PASS exact child daily cap
+PASS second actual sibling uses only parent remaining cap
+PASS shared per-mother cap
+PASS parent own reserve protected
+PASS forged maternity never transfers resources
+PASS weaning-window exclusion
+PASS distant mother cannot transfer reserve
+PASS actual play opportunity costs energy and water
+PASS play event once per day
+PASS actual care counters save/restore
+PASS malformed child cap rejected atomically
+PASS forged global reserve receipt rejected atomically
+PASS actual disk save/load care exact
+PASS coarse replay setup
+PASS coarse replay setup
+PASS actual daily aggregate nursing deterministic across budgets
+PASS actual daily aggregate entry point performs finite parental care
+PASS archive care setup
+PASS actual terminal mother packed into archive
+PASS archived mother lineage and care receipts retained
+PASS archived deceased mother cannot nurse
+PASS JUV-FAU-000009 actual nurse loaded 
+PASS JUV-FAU-000009 exact native nurse binding
+PASS JUV-FAU-000009 actual evaluated bone motion nurse
+PASS JUV-FAU-000009 actual play loaded 
+PASS JUV-FAU-000009 exact native juvenile_play binding
+PASS JUV-FAU-000009 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000010 actual nurse loaded 
+PASS JUV-FAU-000010 exact native nurse binding
+PASS JUV-FAU-000010 actual evaluated bone motion nurse
+PASS JUV-FAU-000010 actual play loaded 
+PASS JUV-FAU-000010 exact native juvenile_play binding
+PASS JUV-FAU-000010 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000016 actual nurse loaded 
+PASS JUV-FAU-000016 exact native nurse binding
+PASS JUV-FAU-000016 actual evaluated bone motion nurse
+PASS JUV-FAU-000016 actual play loaded 
+PASS JUV-FAU-000016 exact native juvenile_play binding
+PASS JUV-FAU-000016 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000017 actual nurse loaded 
+PASS JUV-FAU-000017 exact native nurse binding
+PASS JUV-FAU-000017 actual evaluated bone motion nurse
+PASS JUV-FAU-000017 actual play loaded 
+PASS JUV-FAU-000017 exact native juvenile_play binding
+PASS JUV-FAU-000017 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000018 actual nurse loaded 
+PASS JUV-FAU-000018 exact native nurse binding
+PASS JUV-FAU-000018 actual evaluated bone motion nurse
+PASS JUV-FAU-000018 actual play loaded 
+PASS JUV-FAU-000018 exact native juvenile_play binding
+PASS JUV-FAU-000018 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000019 actual nurse loaded 
+PASS JUV-FAU-000019 exact native nurse binding
+PASS JUV-FAU-000019 actual evaluated bone motion nurse
+PASS JUV-FAU-000019 actual play loaded 
+PASS JUV-FAU-000019 exact native juvenile_play binding
+PASS JUV-FAU-000019 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000020 actual nurse loaded 
+PASS JUV-FAU-000020 exact native nurse binding
+PASS JUV-FAU-000020 actual evaluated bone motion nurse
+PASS JUV-FAU-000020 actual play loaded 
+PASS JUV-FAU-000020 exact native juvenile_play binding
+PASS JUV-FAU-000020 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000021 actual nurse loaded 
+PASS JUV-FAU-000021 exact native nurse binding
+PASS JUV-FAU-000021 actual evaluated bone motion nurse
+PASS JUV-FAU-000021 actual play loaded 
+PASS JUV-FAU-000021 exact native juvenile_play binding
+PASS JUV-FAU-000021 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000022 actual nurse loaded 
+PASS JUV-FAU-000022 exact native nurse binding
+PASS JUV-FAU-000022 actual evaluated bone motion nurse
+PASS JUV-FAU-000022 actual play loaded 
+PASS JUV-FAU-000022 exact native juvenile_play binding
+PASS JUV-FAU-000022 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000023 actual nurse loaded 
+PASS JUV-FAU-000023 exact native nurse binding
+PASS JUV-FAU-000023 actual evaluated bone motion nurse
+PASS JUV-FAU-000023 actual play loaded 
+PASS JUV-FAU-000023 exact native juvenile_play binding
+PASS JUV-FAU-000023 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000024 actual nurse loaded 
+PASS JUV-FAU-000024 exact native nurse binding
+PASS JUV-FAU-000024 actual evaluated bone motion nurse
+PASS JUV-FAU-000024 actual play loaded 
+PASS JUV-FAU-000024 exact native juvenile_play binding
+PASS JUV-FAU-000024 actual evaluated bone motion juvenile_play
+PASS JUV-FAU-000027 actual nurse loaded 
+PASS JUV-FAU-000027 exact native nurse binding
+PASS JUV-FAU-000027 actual evaluated bone motion nurse
+PASS JUV-FAU-000027 actual play loaded 
+PASS JUV-FAU-000027 exact native juvenile_play binding
+PASS JUV-FAU-000027 actual evaluated bone motion juvenile_play
+JUVENILE_CARE tests=105 failures=0 births=2 totals={ "food_relief": 120, "water_relief": 88, "food_cost": 144, "water_cost": 108, "nursing_events": 3, "play_events": 1 }
+=== verify_animal_water_visual : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AQUATIC_VISUAL_QA summary {"active_after_remove": 0, "actual_policy_models": 29, "checks": 660, "failures": 0, "near_limit": 1, "pack_limit": 2}
+=== verify_living_ecology : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GRAZING PLT-000252 before=12 after=3 actor=eat
+BIRTH DAY=285 biological offspring=1 unique birth events=1
+LIVING ECOLOGY FAILURES=0
+=== verify_living_view_boundary : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVING_BOUNDARY_SELECTED PLANT:20261227:50718058:40507732
+LIVING_VIEW_BOUNDARY checks=195 failures=0 actual_animals=8 world_hash=e6dc81f5fccc95a069b9f553de9e5b22a6ff03bbe5dd960acec1c057af80eb63 legacy_json_bytes=11841 projected_json_bytes=3634
+=== verify_asset_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROFILE_UI PLT-000026 Acorn visible_candidates=523
+PROFILE_CHECKS 8259 failures=0 total=4082 cache_namespaces=3
+=== verify_utility_asset_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+UTILITY_ASSET_PROFILE_CHECKS 1946 failures=0 updated=213 untouched_existing_appliances=10 lookup=4082 cache=3
+=== verify_geology_asset_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GEOLOGY_ASSET_PROFILE_CHECKS 1100 failures=0 updated=137 active_natural_bindings=6 retained_resource_links=1 lookup=4082
+=== verify_food_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FOOD_STOCK_PROFILES_GODOT_PASS 531 profiles; 201 exact resource-backed; 330 explicit no canonical link; 248 exact input/output recipe relations; 4082 search rows; max three profile shards
+=== verify_civilian_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CIVILIAN_PROFILE_GODOT_PASS 338 source-specific profiles; 4 exact host-only station links with 44 catalog recipe references; zero item stock/recipe links; 4082 lookup rows; max 3 shards
+=== verify_new_civilian_art_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+NEW_CIVILIAN_ART_PROFILES checks=190 failures=0 primary=4050.0 variants=32.0 reference_rows=4082
+=== verify_early_stock_profiles : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+EARLY_STOCK_PROFILES checks=100 failures=0 primary=4050.0 variants=32.0
+=== verify_geographic_profile : exit 0 ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GEOGRAPHIC_PROFILE checks=27 failures=0 selected=DEP-00002 seed=20261227

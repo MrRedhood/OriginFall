@@ -23,6 +23,7 @@ var _cache_bounds:Array[float]=[]
 var _cache_rows:Array[Dictionary]=[]
 var _cache_seed:=0
 var _cache_environment_revision:=0
+var _cache_flora_revision:=0
 var valid:=false
 var last_error:=""
 var generation_calls:=0
@@ -57,7 +58,7 @@ func bind(w,e,g,read_guard:Callable=Callable())->bool:
 			last_error="Unverified plant geometry "+str(id);return false
 	if count!=int(data.get("plant_count",0)) or count!=data.models.size():
 		last_error="Incomplete measured vegetation coverage";return false
-	_models=data.models;_max_radius=max_r;_cache_seed=int(world.world_seed);_cache_environment_revision=int(world.environment_revision)
+	_models=data.models;_max_radius=max_r;_cache_seed=int(world.world_seed);_cache_environment_revision=int(world.environment_revision);_cache_flora_revision=int(world.flora_revision())
 	valid=true
 	return true
 
@@ -108,7 +109,7 @@ func _unavailable(reason:String)->Dictionary:
 func _at_boundary(day:int)->bool:
 	if not valid or world==null or ecology==null or gathering==null or ecology.world!=world or ecology.plants==null or gathering.ecology!=ecology or gathering.world!=world:return false
 	if _guard.is_valid() and not bool(_guard.call()):return false
-	return int(world.world_seed)==_cache_seed and int(ecology.tick)/ecology.DAY_TICKS==day and ecology.pending.is_empty() and ecology.fast_day==0 and not ecology.plants.pending and int(ecology.plants.clock)==day and not gathering.production.is_tick_pending()
+	return int(world.world_seed)==_cache_seed and int(world.flora_revision())==_cache_flora_revision and int(ecology.tick)/ecology.DAY_TICKS==day and ecology.pending.is_empty() and ecology.fast_day==0 and not ecology.plants.pending and int(ecology.plants.clock)==day and not gathering.production.is_tick_pending()
 
 func _position_ok(lat:float,lon:float)->bool:
 	return is_finite(lat) and is_finite(lon) and absf(lat)<=PI/2 and lon>=-PI and lon<=PI
@@ -126,7 +127,7 @@ func _circle_rect(east:float,z:float,hw:float,hd:float,radius:float)->bool:
 	return dx*dx+dz*dz<=radius*radius
 
 func _cache_contains(lat:float,lon:float,hw:float,hd:float)->bool:
-	if _cache_view==null or _cache_bounds.size()!=4 or _cache_environment_revision!=int(world.environment_revision):return false
+	if _cache_view==null or _cache_bounds.size()!=4 or _cache_environment_revision!=int(world.environment_revision) or _cache_flora_revision!=int(world.flora_revision()):return false
 	var pos:=_offset(float(_cache_view.anchor_lat),float(_cache_view.anchor_lon),lat,lon)
 	# Conservative extra metre guards tiny local-axis changes when reusing nearby sites.
 	var x:=hw+_max_radius+1.0
@@ -163,11 +164,11 @@ func poll()->bool:
 	return true
 
 func _install_cache(job:Dictionary,result:Dictionary)->bool:
-	if not result.get("ok",false) or world==null or int(world.world_seed)!=int(job.get("seed",0)) or int(world.environment_revision)!=int(job.get("environment_revision",-1)):return false
+	if not result.get("ok",false) or world==null or int(world.world_seed)!=int(job.get("seed",0)) or int(world.environment_revision)!=int(job.get("environment_revision",-1)) or int(world.flora_revision())!=int(job.get("flora_revision",-1)):return false
 	_cache_view=job.view
 	_cache_rows=result.rows
 	_cache_bounds=[int(job.left)*float(World.CHUNK_M),(int(job.right)+1)*float(World.CHUNK_M),int(job.top)*float(World.CHUNK_M),(int(job.bottom)+1)*float(World.CHUNK_M)]
-	_cache_environment_revision=int(job.environment_revision)
+	_cache_environment_revision=int(job.environment_revision);_cache_flora_revision=int(job.flora_revision)
 	generation_calls+=1
 	return true
 
@@ -212,7 +213,7 @@ func _collect_candidates(lat:float,lon:float,hw:float,hd:float)->Dictionary:
 	# Snapshot only: live camera anchor and global world remain unchanged.
 	var view=world.render_snapshot()
 	view.set_anchor(lat,lon)
-	var job:Dictionary={"view":view,"left":left,"right":right,"top":top,"bottom":bottom,"lat":lat,"lon":lon,"hw":hw,"hd":hd,"seed":int(world.world_seed),"environment_revision":int(world.environment_revision)}
+	var job:Dictionary={"view":view,"left":left,"right":right,"top":top,"bottom":bottom,"lat":lat,"lon":lon,"hw":hw,"hd":hd,"seed":int(world.world_seed),"environment_revision":int(world.environment_revision),"flora_revision":int(world.flora_revision())}
 	if _async_generation:
 		_job=job
 		_worker=Thread.new()

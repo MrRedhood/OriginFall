@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SUPPLEMENTAL_FLORA_BENCH {"actual_max_new_rows_per_chunk":27,"chunk_iterations_each":150,"environment":"Linux Godot headless, same physical geography; not render FPS/Android hardware","flora_contract":"e4c1e0411855f140fe7649092687843e01a29db42bf87a94a7fada02063e81cc","new_mean_ms":8.622806666666671,"new_p50_ms":8.369,"new_p95_ms":12.558,"new_rows":3012,"old_mean_ms":9.033500000000002,"old_p50_ms":8.052,"old_p95_ms":13.427,"old_rows":2139,"seed":1234567,"supplementals":873}

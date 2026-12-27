@@ -143,3 +143,27 @@ game-stock units; no fixture credits or simulated test-only source stock.
 Headless run used a real streamed candidate and actual profile dispatch
 (the test reports ray-pick availability separately). No physical Android
 performance claim.
+
+## Implemented first supplemental flora revision (additive follow-up)
+
+Revision 1 is now enabled only when a **new nonreference world is created**.
+Final curated source scope (expanded before first publication): PLT-000002
+Wild pear, PLT-000003 Crabapple, PLT-000004 Blackberry, PLT-000005 Raspberry,
+PLT-000008 Wild strawberry, PLT-000011 Rose hip, PLT-000027 Hazelnut and
+PLT-000041 Dandelion leaf. Each has an exact existing canonical edible gather
+lane, verified in its botany catalog and resource/gather metadata.
+The new rule table is intentionally small, nonfictional, nonsaline dry-land
+temperate habitat only. It adds these eight exact candidates to *formerly
+empty legacy slots*; the original ordered pools, primary density, asset
+mapping, coordinate grid, atlas, environment hashes, resource catalog,
+plant lifecycle and save histories remain unchanged. No cultivated species,
+new wood lane, papyrus/aquatic spawn or fictional stock has been admitted.
+
+All historical counts in this document describe revision 0. Revision 1
+can support **58 terrestrial candidate IDs** (50 historical +8 supplemental);
+211 PLT entries remain outside all terrestrial, marine candidate and
+supplemental rules. The reproducible audit now reports the supplemental
+membership separately. The remaining catalog-wide habitat expansion,
+including papyrus/hazel rod and freshwater aquatic plants, requires further
+reviewed versioned rules and source-owner integration rather than mutation
+of this pinned revision.

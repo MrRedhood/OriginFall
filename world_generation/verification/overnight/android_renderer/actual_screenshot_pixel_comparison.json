@@ -1,0 +1,162 @@
+[
+  {
+    "backend": "swiftshader",
+    "case": "baseline",
+    "size": [
+      960,
+      600
+    ],
+    "terrain_roi": {
+      "bounds": [
+        60,
+        148,
+        470,
+        460
+      ],
+      "pixel_count": 127920,
+      "black_px": 124567,
+      "black_fraction": 0.9737883051907442,
+      "mean_rgb": [
+        4.220012507817386,
+        5.111139774859287,
+        5.478252032520325
+      ]
+    },
+    "lake_roi": {
+      "bounds": [
+        490,
+        110,
+        900,
+        410
+      ],
+      "pixel_count": 123000,
+      "black_px": 123000,
+      "black_fraction": 1.0,
+      "mean_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "backend": "swiftshader",
+    "case": "reduced",
+    "size": [
+      960,
+      600
+    ],
+    "terrain_roi": {
+      "bounds": [
+        60,
+        148,
+        470,
+        460
+      ],
+      "pixel_count": 127920,
+      "black_px": 124540,
+      "black_fraction": 0.9735772357723578,
+      "mean_rgb": [
+        4.2539555972482805,
+        5.152251407129456,
+        5.522279549718574
+      ]
+    },
+    "lake_roi": {
+      "bounds": [
+        490,
+        110,
+        900,
+        410
+      ],
+      "pixel_count": 123000,
+      "black_px": 123000,
+      "black_fraction": 1.0,
+      "mean_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "backend": "swangle",
+    "case": "baseline",
+    "size": [
+      960,
+      600
+    ],
+    "terrain_roi": {
+      "bounds": [
+        60,
+        148,
+        470,
+        460
+      ],
+      "pixel_count": 127920,
+      "black_px": 0,
+      "black_fraction": 0.0,
+      "mean_rgb": [
+        135.2928392745466,
+        168.83529549718574,
+        130.07274859287054
+      ]
+    },
+    "lake_roi": {
+      "bounds": [
+        490,
+        110,
+        900,
+        410
+      ],
+      "pixel_count": 123000,
+      "black_px": 0,
+      "black_fraction": 0.0,
+      "mean_rgb": [
+        84.1430975609756,
+        147.23484552845528,
+        166.5560162601626
+      ]
+    }
+  },
+  {
+    "backend": "swangle",
+    "case": "reduced",
+    "size": [
+      960,
+      600
+    ],
+    "terrain_roi": {
+      "bounds": [
+        60,
+        148,
+        470,
+        460
+      ],
+      "pixel_count": 127920,
+      "black_px": 0,
+      "black_fraction": 0.0,
+      "mean_rgb": [
+        135.30696529080674,
+        168.8428627267042,
+        130.07946372732957
+      ]
+    },
+    "lake_roi": {
+      "bounds": [
+        490,
+        110,
+        900,
+        410
+      ],
+      "pixel_count": 123000,
+      "black_px": 0,
+      "black_fraction": 0.0,
+      "mean_rgb": [
+        84.14062601626016,
+        147.2300406504065,
+        166.551081300813
+      ]
+    }
+  }
+]

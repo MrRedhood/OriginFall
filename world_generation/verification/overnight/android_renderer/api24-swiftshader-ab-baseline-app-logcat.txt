@@ -1,0 +1,175 @@
+12-28 02:39:18.089  3051  3051 I art     : Late-enabling -Xcheck:jni
+12-28 02:39:18.093  3051  3051 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-28 02:39:20.014  3051  3051 W art     : Verification of void org.godotengine.godot.GodotActivity.updatePiPParams(boolean, android.util.Rational) took 200.610ms
+12-28 02:39:20.546  3051  3051 D GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-28 02:39:20.551  3051  3051 D GodotActivity: Launch intent Intent { flg=0x10000000 cmp=com.originfall.glesfixture/com.godot.game.GodotAppLauncher } with parameters []
+12-28 02:39:20.681  3051  3051 V GodotActivity: Creating new Godot fragment instance.
+12-28 02:39:21.112  3051  3051 V Godot   : Initializing Godot plugin registry
+12-28 02:39:21.149  3051  3051 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+12-28 02:39:21.250  3051  3051 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-28 02:39:21.631  3051  3051 V Godot   : Godot native layer initialization completed: true
+12-28 02:39:21.632  3051  3051 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
+12-28 02:39:22.564  3051  3051 V Godot   : Godot native layer setup completed
+12-28 02:39:22.569  3051  3051 V Godot   : OnInitRenderView: GodotFragment{a5b034f} (598a45d4-1f31-4ca8-bce2-b91838dbf3ed id=0x7f07002c)
+12-28 02:39:22.609  3051  3051 D Godot   : Render view should be transparent: false
+12-28 02:39:22.612  3051  3051 W Godot   : The vulkan hardware level does not meet the minimum requirement: 1
+12-28 02:39:22.615  3051  3051 D Godot   : renderingDevice: opengl3 (ProjectSettings)
+12-28 02:39:22.615  3051  3051 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
+12-28 02:39:22.725  3051  3051 V Godot   : OnStart: GodotFragment{a5b034f} (598a45d4-1f31-4ca8-bce2-b91838dbf3ed id=0x7f07002c)
+12-28 02:39:22.756  3051  3051 V Godot   : OnResume: GodotFragment{a5b034f} (598a45d4-1f31-4ca8-bce2-b91838dbf3ed id=0x7f07002c)
+12-28 02:39:22.814  3051  3051 D         : HostConnection::get() New Host Connection established 0x746354476d40, tid 3051
+12-28 02:39:23.193  3051  3074 D         : HostConnection::get() New Host Connection established 0x74636a01b7e0, tid 3074
+12-28 02:39:23.253  3051  3074 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 02:39:23.254  3051  3074 D OpenGLRenderer: Swap behavior 1
+12-28 02:39:23.316  3051  3074 D EGL_emulation: eglCreateContext: 0x74636a035320: maj 3 min 0 rcv 3
+12-28 02:39:23.352  3051  3074 D EGL_emulation: eglMakeCurrent: 0x74636a035320: ver 3 0 (tinfo 0x74636a00c540)
+12-28 02:39:23.400  3051  3074 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-28 02:39:23.406  3051  3074 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-28 02:39:23.550  3051  3073 D         : HostConnection::get() New Host Connection established 0x7463544777c0, tid 3073
+12-28 02:39:23.563  3051  3051 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-28 02:39:23.572  3051  3073 W RegularContextFactory: creating OpenGL ES 3.0 context :
+12-28 02:39:23.615  3051  3073 D EGL_emulation: eglCreateContext: 0x7463544b92c0: maj 3 min 0 rcv 3
+12-28 02:39:23.707  3051  3073 D EGL_emulation: eglMakeCurrent: 0x7463544b92c0: ver 3 0 (tinfo 0x7463544c5340)
+12-28 02:39:23.713  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-28 02:39:23.716  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-28 02:39:23.760  3051  3073 I godot   : Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+12-28 02:39:23.996  3051  3074 D EGL_emulation: eglMakeCurrent: 0x74636a035320: ver 3 0 (tinfo 0x74636a00c540)
+12-28 02:39:25.085  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008a30
+12-28 02:39:25.086  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00009122
+12-28 02:39:25.086  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00009125
+12-28 02:39:25.109  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008073
+12-28 02:39:25.373  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.374  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.375  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.377  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.378  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.380  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.382  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.383  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.384  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.386  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.387  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.389  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.391  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.437  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.452  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.576  3051  3073 I godot   : 1: 
+12-28 02:39:25.576  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:25.576  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:25.576  3051  3073 E godot   : 
+12-28 02:39:25.577  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:25.577  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:25.577  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:25.621  3051  3073 I godot   : 1: 
+12-28 02:39:25.621  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:25.621  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:25.621  3051  3073 E godot   : 
+12-28 02:39:25.621  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:25.621  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:25.621  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:25.694  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.695  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.697  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.701  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:25.703  3051  3073 E godot   : WARNING: shader failed to compile, unable to bind shader.
+12-28 02:39:25.703  3051  3073 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)
+12-28 02:39:25.744  3051  3073 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-28 02:39:25.773  3051  3073 I libOpenSLES: Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-28 02:39:25.788  3051  3073 W AudioTrack: AUDIO_OUTPUT_FLAG_FAST denied by client; transfer 1, track 44100 Hz, output 48000 Hz
+12-28 02:39:25.801  3051  3073 D AudioTrack: Client defaulted notificationFrames to 708 for frameCount 2124
+12-28 02:39:25.821  3051  3073 I godot   : 
+12-28 02:39:32.005  3051  3062 I art     : Background sticky concurrent mark sweep GC freed 29002(2MB) AllocSpace objects, 1(732KB) LOS objects, 63% free, 2MB/6MB, paused 5.870ms total 81.944ms
+12-28 02:39:33.266  3051  3062 I art     : Background partial concurrent mark sweep GC freed 29538(3MB) AllocSpace objects, 4(344KB) LOS objects, 40% free, 2MB/4MB, paused 369us total 159.761ms
+12-28 02:39:34.166  3051  3062 I art     : Background sticky concurrent mark sweep GC freed 7220(992KB) AllocSpace objects, 0(0B) LOS objects, 20% free, 3MB/4MB, paused 10.431ms total 91.395ms
+12-28 02:39:36.438  3051  3073 V Godot   : OnGodotSetupCompleted
+12-28 02:39:37.102  3051  3073 I godot   : GLES_FIXTURE_BEGIN {"actual_seed":20261227,"frame_limit":32,"lake_surfaces":1,"light_limit":8,"os":"Android","renderer":"gl_compatibility","terrain_surfaces":1,"willow_surfaces":2}
+12-28 02:39:37.104  3051  3073 V Godot   : OnGodotMainLoopStarted
+12-28 02:39:37.556  3051  3073 I godot   : 1: 
+12-28 02:39:37.557  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:37.557  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:37.557  3051  3073 E godot   : 
+12-28 02:39:37.557  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:37.557  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:37.564  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:37.647  3051  3073 I godot   : 1: 
+12-28 02:39:37.647  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:37.647  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:37.647  3051  3073 E godot   : 
+12-28 02:39:37.647  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:37.647  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:37.647  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:37.894  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:37.898  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:37.907  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:37.910  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.130  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.135  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.137  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.152  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.153  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.366  3051  3073 I godot   : 1: 
+12-28 02:39:38.367  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:38.367  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:38.367  3051  3073 E godot   : 
+12-28 02:39:38.367  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:38.367  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:38.367  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:38.464  3051  3073 I godot   : 1: 
+12-28 02:39:38.464  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:38.464  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:38.464  3051  3073 E godot   : 
+12-28 02:39:38.464  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:38.465  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:38.465  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:38.800  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.801  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.801  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.801  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.901  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.902  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.902  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.902  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:38.902  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.313  3051  3073 I godot   : 1: 
+12-28 02:39:39.313  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:39.313  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:39.313  3051  3073 E godot   : 
+12-28 02:39:39.313  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:39.313  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:39.313  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:39.398  3051  3073 I godot   : 1: 
+12-28 02:39:39.398  3051  3073 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-28 02:39:39.398  3051  3073 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-28 02:39:39.398  3051  3073 E godot   : 
+12-28 02:39:39.398  3051  3073 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-28 02:39:39.398  3051  3073 E godot   : ERROR: Method/function failed.
+12-28 02:39:39.399  3051  3073 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-28 02:39:39.649  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.650  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.651  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.652  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.812  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.813  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.815  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.817  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:39.818  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:40.557  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:40.557  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:40.558  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:40.562  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:40.563  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:40.565  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.048  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.061  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.063  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.065  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.067  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.069  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.910  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.911  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.912  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.927  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.929  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:42.931  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:44.292  3051  3073 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008741
+12-28 02:39:45.434  3051  3073 I godot   : GLES_FIXTURE_READY {"actual_geometry":true,"camera":"(128.0, 165.0, 205.0)","elapsed_s":1.0,"frames":12}

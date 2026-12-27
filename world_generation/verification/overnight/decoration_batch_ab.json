@@ -1,0 +1,1434 @@
+{
+  "schema": 1,
+  "test": "same frozen scene inputs, only decoration scheduling source change. Actual Godot headless reference world, no physical Android measurement.",
+  "host": {
+    "os": "Linux 6.18.64 x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "online_processors": 9,
+    "godot": "4.8.stable.official.6b1d9928d",
+    "display": "headless dummy",
+    "shared_host": true
+  },
+  "baseline_preview_sha256": "14627287dc7fac907f64db28dc06a55814e99f65440acd2546218d66caafa837",
+  "candidate_preview_sha256": "e899e2c3b47206c88fe1cc74fab12902091e5c8a36559ab2e692b7d7fccf391f",
+  "input_fingerprints_after_trials": {
+    "data": {
+      "files": 30,
+      "bytes": 19637771,
+      "sorted_path_content_sha256": "00cdb70027af404ad0fc3f801fbf771e97134b24c0b0ab3f76d6ed48e15a5cbe",
+      "files_with_mtime_after_baseline": []
+    },
+    "game/data": {
+      "files": 76,
+      "bytes": 7931725,
+      "sorted_path_content_sha256": "434a44c943a38f103c99e2b9fd362ecf4089450f7deee288408cdd8cf885032d",
+      "files_with_mtime_after_baseline": []
+    },
+    "game/scripts": {
+      "files": 79,
+      "bytes": 557507,
+      "sorted_path_content_sha256": "04d68a028287649a377f1709f6d201a528b66a45be1e8f177573ab9fdeb3125c",
+      "files_with_mtime_after_baseline": []
+    },
+    "natural_assets": {
+      "files": 220,
+      "bytes": 109614380,
+      "sorted_path_content_sha256": "49fe3bbd8e3f55e75692cfee5d78debd58b2b285ec6394950df638c6c5cd1f10",
+      "files_with_mtime_after_baseline": []
+    },
+    "animal_assets": {
+      "files": 1198,
+      "bytes": 339074588,
+      "sorted_path_content_sha256": "217036029412c7358ebe83e2d7850c53640987bc560e664647623cadf86f3a7a",
+      "files_with_mtime_after_baseline": []
+    },
+    "game/building_assets": {
+      "files": 172,
+      "bytes": 93543998,
+      "sorted_path_content_sha256": "5fa16e9c7ca65324f946550a9390639cb165cf54675d2e60bd635cf6962b8fdf",
+      "files_with_mtime_after_baseline": []
+    },
+    "game/resource_icons": {
+      "files": 34,
+      "bytes": 3945079,
+      "sorted_path_content_sha256": "c6a1b1f267feb6fb63e899720b6d218c968a66e08a818cd9d1020727fe068578",
+      "files_with_mtime_after_baseline": []
+    },
+    ".godot/imported": {
+      "files": 1650,
+      "bytes": 328460693,
+      "sorted_path_content_sha256": "c8a9b876f18d2fd9c9278c77d030d7b790e33442b8697fa4b4741138e483f80a",
+      "files_with_mtime_after_baseline": []
+    }
+  },
+  "source_inputs_mtime_unchanged_since_snapshot": true,
+  "seed": 20261227,
+  "game_tick": 0,
+  "measurements": {
+    "balanced": {
+      "baseline": {
+        "settled_median_us": 4889530,
+        "world_ready_median_us": 1703552,
+        "chunks_ready_median_us": 2952843,
+        "decoration_call_count_median": 192,
+        "decoration_max_us": 6344,
+        "batched_call_max_us": 0,
+        "batched_call_count": 0,
+        "decoration_p95_median_us": 577,
+        "decoration_p99_median_us": 3936,
+        "decoration_over2ms": 9,
+        "decoration_over8ms": 0,
+        "decoration_over16ms": 0,
+        "preview_process_max_us": 104369,
+        "full_frame_interval_max_us": 205599,
+        "max_pack_tickets": 2,
+        "max_pack_cache": 4,
+        "max_wind_cache": 7
+      },
+      "candidate": {
+        "settled_median_us": 3195894,
+        "world_ready_median_us": 1746897,
+        "chunks_ready_median_us": 3145686,
+        "decoration_call_count_median": 85,
+        "decoration_max_us": 3313,
+        "batched_call_max_us": 1509,
+        "batched_call_count": 166,
+        "decoration_p95_median_us": 696,
+        "decoration_p99_median_us": 3021,
+        "decoration_over2ms": 5,
+        "decoration_over8ms": 0,
+        "decoration_over16ms": 0,
+        "preview_process_max_us": 104370,
+        "full_frame_interval_max_us": 197228,
+        "max_pack_tickets": 2,
+        "max_pack_cache": 4,
+        "max_wind_cache": 7
+      },
+      "settled_reduction_percent": 34.63801224248547,
+      "same_authoritative_hashes": true,
+      "same_visible_groups_and_ids": true,
+      "runs": [
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2955321,
+          "batched_calls": {
+            "calls": 0,
+            "max_us": 0,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "p99_us": 0,
+            "total_us": 0
+          },
+          "chunks_ready_us": 3455531,
+          "decoration_calls": {
+            "calls": 194,
+            "max_us": 6344,
+            "over16ms": 0,
+            "over2ms": 5,
+            "over8ms": 0,
+            "p50_us": 238,
+            "p95_us": 907,
+            "p99_us": 5755,
+            "total_us": 75794
+          },
+          "fps_cap": 60,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 4427,
+              "pack_cache_after": 0,
+              "pack_cache_before": 0,
+              "tickets_after": 2,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 0,
+              "elapsed_us": 4511,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 2421,
+              "pack_cache_after": 2,
+              "pack_cache_before": 2,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 1,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 5755,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 6344,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 2,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 1,
+          "max_single_operation_ms": 5,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 0,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 104369,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 298,
+            "max_us": 104369,
+            "over16ms": 4,
+            "over2ms": 14,
+            "over8ms": 5,
+            "p50_us": 344,
+            "p95_us": 1966,
+            "p99_us": 16732,
+            "total_us": 304003
+          },
+          "process_frame_intervals": {
+            "calls": 299,
+            "max_us": 205599,
+            "over16ms": 275,
+            "over2ms": 294,
+            "over8ms": 294,
+            "p50_us": 16661,
+            "p95_us": 17523,
+            "p99_us": 32691,
+            "total_us": 5259374
+          },
+          "profile": "balanced",
+          "rendered_animals": 8,
+          "settled_us": 5259405,
+          "tick": 0,
+          "variant": "final-balanced-A1",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 2022350
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2300950,
+          "batched_calls": {
+            "calls": 56,
+            "max_us": 659,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 249,
+            "p95_us": 420,
+            "p99_us": 659,
+            "total_us": 15148
+          },
+          "chunks_ready_us": 2900660,
+          "decoration_calls": {
+            "calls": 82,
+            "max_us": 2649,
+            "over16ms": 0,
+            "over2ms": 1,
+            "over8ms": 0,
+            "p50_us": 246,
+            "p95_us": 601,
+            "p99_us": 2649,
+            "total_us": 25566
+          },
+          "fps_cap": 60,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 2649,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            }
+          ],
+          "max_chunk_apply_ms": 2,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 3,
+          "max_single_operation_ms": 2,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 56,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 103398,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 163,
+            "max_us": 103398,
+            "over16ms": 1,
+            "over2ms": 8,
+            "over8ms": 1,
+            "p50_us": 61,
+            "p95_us": 1933,
+            "p99_us": 6644,
+            "total_us": 186689
+          },
+          "process_frame_intervals": {
+            "calls": 164,
+            "max_us": 197228,
+            "over16ms": 159,
+            "over2ms": 161,
+            "over8ms": 161,
+            "p50_us": 16665,
+            "p95_us": 16908,
+            "p99_us": 119345,
+            "total_us": 2967298
+          },
+          "profile": "balanced",
+          "rendered_animals": 8,
+          "settled_us": 2967326,
+          "tick": 0,
+          "variant": "final-balanced-B1",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1617446
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2247160,
+          "batched_calls": {
+            "calls": 0,
+            "max_us": 0,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "p99_us": 0,
+            "total_us": 0
+          },
+          "chunks_ready_us": 2813872,
+          "decoration_calls": {
+            "calls": 192,
+            "max_us": 5796,
+            "over16ms": 0,
+            "over2ms": 2,
+            "over8ms": 0,
+            "p50_us": 249,
+            "p95_us": 577,
+            "p99_us": 2718,
+            "total_us": 62995
+          },
+          "fps_cap": 60,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 2718,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 5796,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 2,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 1,
+          "max_single_operation_ms": 4,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 0,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 89680,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 274,
+            "max_us": 89680,
+            "over16ms": 2,
+            "over2ms": 11,
+            "over8ms": 3,
+            "p50_us": 428,
+            "p95_us": 1880,
+            "p99_us": 8519,
+            "total_us": 262220
+          },
+          "process_frame_intervals": {
+            "calls": 275,
+            "max_us": 126564,
+            "over16ms": 267,
+            "over2ms": 271,
+            "over8ms": 271,
+            "p50_us": 16653,
+            "p95_us": 16990,
+            "p99_us": 33769,
+            "total_us": 4743632
+          },
+          "profile": "balanced",
+          "rendered_animals": 8,
+          "settled_us": 4743641,
+          "tick": 0,
+          "variant": "final-balanced-A2",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1547162
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2580333,
+          "batched_calls": {
+            "calls": 55,
+            "max_us": 1509,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 336,
+            "p95_us": 623,
+            "p99_us": 1509,
+            "total_us": 20769
+          },
+          "chunks_ready_us": 3145686,
+          "decoration_calls": {
+            "calls": 86,
+            "max_us": 3313,
+            "over16ms": 0,
+            "over2ms": 3,
+            "over8ms": 0,
+            "p50_us": 320,
+            "p95_us": 1509,
+            "p99_us": 3313,
+            "total_us": 39277
+          },
+          "fps_cap": 60,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 2916,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 0,
+              "elapsed_us": 2266,
+              "pack_cache_after": 2,
+              "pack_cache_before": 1,
+              "tickets_after": 0,
+              "tickets_before": 1,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 3313,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 29,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 3,
+          "max_single_operation_ms": 2,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 55,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 102154,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 177,
+            "max_us": 102154,
+            "over16ms": 3,
+            "over2ms": 18,
+            "over8ms": 4,
+            "p50_us": 155,
+            "p95_us": 4085,
+            "p99_us": 41184,
+            "total_us": 290343
+          },
+          "process_frame_intervals": {
+            "calls": 178,
+            "max_us": 162818,
+            "over16ms": 160,
+            "over2ms": 173,
+            "over8ms": 172,
+            "p50_us": 16656,
+            "p95_us": 20969,
+            "p99_us": 116748,
+            "total_us": 3195852
+          },
+          "profile": "balanced",
+          "rendered_animals": 8,
+          "settled_us": 3195894,
+          "tick": 0,
+          "variant": "final-balanced-B2",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1746897
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2385886,
+          "batched_calls": {
+            "calls": 0,
+            "max_us": 0,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "p99_us": 0,
+            "total_us": 0
+          },
+          "chunks_ready_us": 2952843,
+          "decoration_calls": {
+            "calls": 191,
+            "max_us": 5677,
+            "over16ms": 0,
+            "over2ms": 2,
+            "over8ms": 0,
+            "p50_us": 253,
+            "p95_us": 529,
+            "p99_us": 3936,
+            "total_us": 62545
+          },
+          "fps_cap": 60,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 3936,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 5677,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 4,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 1,
+          "max_single_operation_ms": 4,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 0,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 98427,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 281,
+            "max_us": 98427,
+            "over16ms": 2,
+            "over2ms": 16,
+            "over8ms": 2,
+            "p50_us": 425,
+            "p95_us": 2051,
+            "p99_us": 7304,
+            "total_us": 280990
+          },
+          "process_frame_intervals": {
+            "calls": 282,
+            "max_us": 139088,
+            "over16ms": 259,
+            "over2ms": 278,
+            "over8ms": 277,
+            "p50_us": 16669,
+            "p95_us": 18180,
+            "p99_us": 36010,
+            "total_us": 4889502
+          },
+          "profile": "balanced",
+          "rendered_animals": 8,
+          "settled_us": 4889530,
+          "tick": 0,
+          "variant": "final-balanced-A3",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1703552
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2737863,
+          "batched_calls": {
+            "calls": 55,
+            "max_us": 912,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 317,
+            "p95_us": 668,
+            "p99_us": 912,
+            "total_us": 18743
+          },
+          "chunks_ready_us": 3168873,
+          "decoration_calls": {
+            "calls": 85,
+            "max_us": 3021,
+            "over16ms": 0,
+            "over2ms": 1,
+            "over8ms": 0,
+            "p50_us": 307,
+            "p95_us": 696,
+            "p99_us": 3021,
+            "total_us": 31387
+          },
+          "fps_cap": 60,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 3021,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            }
+          ],
+          "max_chunk_apply_ms": 2,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 3,
+          "max_single_operation_ms": 2,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 55,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 104370,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 182,
+            "max_us": 104370,
+            "over16ms": 1,
+            "over2ms": 9,
+            "over8ms": 1,
+            "p50_us": 109,
+            "p95_us": 1930,
+            "p99_us": 7929,
+            "total_us": 198569
+          },
+          "process_frame_intervals": {
+            "calls": 183,
+            "max_us": 131144,
+            "over16ms": 164,
+            "over2ms": 180,
+            "over8ms": 180,
+            "p50_us": 16651,
+            "p95_us": 19411,
+            "p99_us": 118228,
+            "total_us": 3218836
+          },
+          "profile": "balanced",
+          "rendered_animals": 8,
+          "settled_us": 3218863,
+          "tick": 0,
+          "variant": "final-balanced-B3",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1819121
+        }
+      ]
+    },
+    "low": {
+      "baseline": {
+        "settled_median_us": 7213968.5,
+        "world_ready_median_us": 1815697.0,
+        "chunks_ready_median_us": 3372915.0,
+        "decoration_call_count_median": 189.0,
+        "decoration_max_us": 35328,
+        "batched_call_max_us": 0,
+        "batched_call_count": 0,
+        "decoration_p95_median_us": 937.0,
+        "decoration_p99_median_us": 5780.0,
+        "decoration_over2ms": 12,
+        "decoration_over8ms": 2,
+        "decoration_over16ms": 1,
+        "preview_process_max_us": 113666,
+        "full_frame_interval_max_us": 184144,
+        "max_pack_tickets": 2,
+        "max_pack_cache": 4,
+        "max_wind_cache": 7
+      },
+      "candidate": {
+        "settled_median_us": 3974568.0,
+        "world_ready_median_us": 1587978.5,
+        "chunks_ready_median_us": 3302006.0,
+        "decoration_call_count_median": 78.0,
+        "decoration_max_us": 8794,
+        "batched_call_max_us": 1016,
+        "batched_call_count": 110,
+        "decoration_p95_median_us": 1999.5,
+        "decoration_p99_median_us": 7117.0,
+        "decoration_over2ms": 7,
+        "decoration_over8ms": 1,
+        "decoration_over16ms": 0,
+        "preview_process_max_us": 149649,
+        "full_frame_interval_max_us": 310500,
+        "max_pack_tickets": 2,
+        "max_pack_cache": 4,
+        "max_wind_cache": 7
+      },
+      "settled_reduction_percent": 44.90455565476894,
+      "same_authoritative_hashes": true,
+      "same_visible_groups_and_ids": true,
+      "runs": [
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2665276,
+          "batched_calls": {
+            "calls": 0,
+            "max_us": 0,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "p99_us": 0,
+            "total_us": 0
+          },
+          "chunks_ready_us": 3322331,
+          "decoration_calls": {
+            "calls": 190,
+            "max_us": 9962,
+            "over16ms": 0,
+            "over2ms": 6,
+            "over8ms": 1,
+            "p50_us": 298,
+            "p95_us": 889,
+            "p99_us": 5949,
+            "total_us": 90497
+          },
+          "fps_cap": 35,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 4149,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 0,
+              "elapsed_us": 2363,
+              "pack_cache_after": 2,
+              "pack_cache_before": 1,
+              "tickets_after": 0,
+              "tickets_before": 1,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 5327,
+              "pack_cache_after": 2,
+              "pack_cache_before": 2,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 1,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 0,
+              "elapsed_us": 3034,
+              "pack_cache_after": 3,
+              "pack_cache_before": 2,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 4,
+              "wind_cache_before": 4
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 5949,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 9962,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 7,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 1,
+          "max_single_operation_ms": 5,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 0,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 113666,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 245,
+            "max_us": 113666,
+            "over16ms": 3,
+            "over2ms": 30,
+            "over8ms": 4,
+            "p50_us": 525,
+            "p95_us": 2827,
+            "p99_us": 23054,
+            "total_us": 360023
+          },
+          "process_frame_intervals": {
+            "calls": 246,
+            "max_us": 134990,
+            "over16ms": 240,
+            "over2ms": 241,
+            "over8ms": 241,
+            "p50_us": 28568,
+            "p95_us": 29308,
+            "p99_us": 54705,
+            "total_us": 7161638
+          },
+          "profile": "low",
+          "rendered_animals": 8,
+          "settled_us": 7161675,
+          "tick": 0,
+          "variant": "final-low-A1",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1750943
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2213042,
+          "batched_calls": {
+            "calls": 55,
+            "max_us": 1016,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 424,
+            "p95_us": 554,
+            "p99_us": 1016,
+            "total_us": 24728
+          },
+          "chunks_ready_us": 3041568,
+          "decoration_calls": {
+            "calls": 78,
+            "max_us": 5440,
+            "over16ms": 0,
+            "over2ms": 4,
+            "over8ms": 0,
+            "p50_us": 421,
+            "p95_us": 2190,
+            "p99_us": 5440,
+            "total_us": 47465
+          },
+          "fps_cap": 35,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 3114,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 0,
+              "elapsed_us": 2190,
+              "pack_cache_after": 2,
+              "pack_cache_before": 1,
+              "tickets_after": 0,
+              "tickets_before": 1,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 5440,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 4966,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 3,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 3,
+          "max_single_operation_ms": 3,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 55,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 144436,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 123,
+            "max_us": 144436,
+            "over16ms": 3,
+            "over2ms": 27,
+            "over8ms": 4,
+            "p50_us": 645,
+            "p95_us": 3125,
+            "p99_us": 32317,
+            "total_us": 313483
+          },
+          "process_frame_intervals": {
+            "calls": 124,
+            "max_us": 196778,
+            "over16ms": 119,
+            "over2ms": 122,
+            "over8ms": 121,
+            "p50_us": 28560,
+            "p95_us": 30739,
+            "p99_us": 130583,
+            "total_us": 3843681
+          },
+          "profile": "low",
+          "rendered_animals": 8,
+          "settled_us": 3843731,
+          "tick": 0,
+          "variant": "final-low-B1",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1528136
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2709193,
+          "batched_calls": {
+            "calls": 0,
+            "max_us": 0,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "p99_us": 0,
+            "total_us": 0
+          },
+          "chunks_ready_us": 3423499,
+          "decoration_calls": {
+            "calls": 188,
+            "max_us": 35328,
+            "over16ms": 1,
+            "over2ms": 6,
+            "over8ms": 1,
+            "p50_us": 247,
+            "p95_us": 985,
+            "p99_us": 5611,
+            "total_us": 111258
+          },
+          "fps_cap": 35,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 5285,
+              "pack_cache_after": 0,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 0,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 0,
+              "elapsed_us": 4512,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 0,
+              "elapsed_us": 2674,
+              "pack_cache_after": 2,
+              "pack_cache_before": 1,
+              "tickets_after": 0,
+              "tickets_before": 1,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 4616,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 5611,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 35328,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 2,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 1,
+          "max_single_operation_ms": 33,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 0,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 0,
+            "decoration_us": 0,
+            "elapsed_us": 104718,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": true
+          },
+          "preview_process_calls": {
+            "calls": 245,
+            "max_us": 104718,
+            "over16ms": 5,
+            "over2ms": 21,
+            "over8ms": 6,
+            "p50_us": 434,
+            "p95_us": 4222,
+            "p99_us": 20680,
+            "total_us": 391493
+          },
+          "process_frame_intervals": {
+            "calls": 246,
+            "max_us": 184144,
+            "over16ms": 240,
+            "over2ms": 242,
+            "over8ms": 241,
+            "p50_us": 28567,
+            "p95_us": 31772,
+            "p99_us": 84017,
+            "total_us": 7266223
+          },
+          "profile": "low",
+          "rendered_animals": 8,
+          "settled_us": 7266262,
+          "tick": 0,
+          "variant": "final-low-A2",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1880451
+        },
+        {
+          "animal_entities": 40,
+          "animals_ready_us": 2504783,
+          "batched_calls": {
+            "calls": 55,
+            "max_us": 918,
+            "over16ms": 0,
+            "over2ms": 0,
+            "over8ms": 0,
+            "p50_us": 386,
+            "p95_us": 694,
+            "p99_us": 918,
+            "total_us": 23261
+          },
+          "chunks_ready_us": 3562444,
+          "decoration_calls": {
+            "calls": 78,
+            "max_us": 8794,
+            "over16ms": 0,
+            "over2ms": 3,
+            "over8ms": 1,
+            "p50_us": 386,
+            "p95_us": 1809,
+            "p99_us": 8794,
+            "total_us": 49735
+          },
+          "fps_cap": 35,
+          "hashes": {
+            "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+            "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+            "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+            "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+            "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+            "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+          },
+          "long_decoration_calls": [
+            {
+              "drained": 0,
+              "elapsed_us": 3690,
+              "pack_cache_after": 1,
+              "pack_cache_before": 0,
+              "tickets_after": 1,
+              "tickets_before": 2,
+              "wind_cache_after": 0,
+              "wind_cache_before": 0
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 8794,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            },
+            {
+              "drained": 1,
+              "elapsed_us": 3714,
+              "pack_cache_after": 4,
+              "pack_cache_before": 4,
+              "tickets_after": 0,
+              "tickets_before": 0,
+              "wind_cache_after": 7,
+              "wind_cache_before": 7
+            }
+          ],
+          "max_chunk_apply_ms": 56,
+          "max_pack_cache": 4,
+          "max_pack_tickets": 2,
+          "max_queue_drain_per_call": 3,
+          "max_single_operation_ms": 3,
+          "max_wind_cache": 7,
+          "multi_drained_calls": 55,
+          "pack_failures": 0,
+          "plant_entities": 1152,
+          "preview_max_context": {
+            "chunks_added": 1,
+            "decoration_us": 8794,
+            "elapsed_us": 149649,
+            "scene_ready": true,
+            "world_worker_after": false,
+            "world_worker_before": false
+          },
+          "preview_process_calls": {
+            "calls": 130,
+            "max_us": 149649,
+            "over16ms": 2,
+            "over2ms": 28,
+            "over8ms": 5,
+            "p50_us": 573,
+            "p95_us": 4718,
+            "p99_us": 99271,
+            "total_us": 399355
+          },
+          "process_frame_intervals": {
+            "calls": 131,
+            "max_us": 310500,
+            "over16ms": 127,
+            "over2ms": 128,
+            "over8ms": 127,
+            "p50_us": 28562,
+            "p95_us": 34090,
+            "p99_us": 132074,
+            "total_us": 4105352
+          },
+          "profile": "low",
+          "rendered_animals": 8,
+          "settled_us": 4105405,
+          "tick": 0,
+          "variant": "final-low-B2",
+          "visible": {
+            "groups": 175,
+            "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+            "instances": 1408,
+            "tiers": {
+              "R1": 1408
+            },
+            "unique_ids": 1408
+          },
+          "world_ready_us": 1647821
+        }
+      ]
+    }
+  },
+  "identical_hashes_in_all_ten_trials": {
+    "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+    "construction": "bfbe5b08276c67d977dda1de5cc5fd34dfd88f45c5fa907074ac504540648611",
+    "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+    "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+    "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+    "stock": "fd5938a2e1c7f4ebe5b003b93d3cd9c5698b3de1852728fb32c50055aacca213"
+  },
+  "identical_visible_in_all_ten_trials": {
+    "groups": 175,
+    "groups_hash": "7a5d7971378ca6fffa7408a703ca2d82a1c8eac6c2d0b2c8ffcf1ca523ffafdf",
+    "instances": 1408,
+    "tiers": {
+      "R1": 1408
+    },
+    "unique_ids": 1408
+  },
+  "regression": {
+    "guard_checks": 20,
+    "failed_ticket_checks": 30,
+    "flora_lod_checks": 4905,
+    "actual_living_preview": "passed, actual tree harvest and two-day progression",
+    "actual_new_seed_preview": "passed, 25 chunks complete, zero missing packs"
+  },
+  "low_outlier_note": "One candidate low run full preview cost 149649us and full wall interval 310500us; the max preview context added one terrain chunk and ran a single existing decoration group (8794us), not a new multi-group call. Max newly batched invocation across all candidate runs 1509us. No claim of overall physical frame time reduction."
+}

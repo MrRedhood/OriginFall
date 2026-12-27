@@ -1,0 +1,85 @@
+{
+  "scope": "actual API24 x86_64 software GPU fixture; screenshot inspection required; not phone test",
+  "results": [
+    {
+      "case": "baseline",
+      "apk_sha256": "89b0fc7ff686f48b610ebba49aef191fed2149c5957890b96643f5a20a56ae60",
+      "api": 24,
+      "emulator": true,
+      "physical_android": false,
+      "package": "com.originfall.glesfixture",
+      "install_s": 23.218,
+      "begin": {
+        "actual_seed": 20261227,
+        "frame_limit": 32,
+        "lake_surfaces": 1,
+        "light_limit": 8,
+        "os": "Android",
+        "renderer": "gl_compatibility",
+        "terrain_surfaces": 1,
+        "willow_surfaces": 2
+      },
+      "ready": {
+        "actual_geometry": true,
+        "camera": "(128.0, 165.0, 205.0)",
+        "elapsed_s": 1.29119833333334,
+        "frames": 12
+      },
+      "elapsed_launch_s": 42.11,
+      "pid": "2593",
+      "driver_lines": [
+        "12-28 02:43:49.161  2593  2615 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))"
+      ],
+      "link_error_count": 0,
+      "uniform_error_count": 0,
+      "compile_warning_count": 0,
+      "other_engine_errors": [],
+      "expected_limits": [
+        8,
+        32
+      ],
+      "effective_limits_match": true,
+      "status": "render_observed_needs_screenshot_review"
+    },
+    {
+      "case": "reduced",
+      "apk_sha256": "c80bd389adea008893256d4f6df1dadf6c000a128fd9e5a82c62d1c7f9fc8e57",
+      "api": 24,
+      "emulator": true,
+      "physical_android": false,
+      "package": "com.originfall.glesfixture.reduced",
+      "install_s": 21.822,
+      "begin": {
+        "actual_seed": 20261227,
+        "frame_limit": 8,
+        "lake_surfaces": 1,
+        "light_limit": 2,
+        "os": "Android",
+        "renderer": "gl_compatibility",
+        "terrain_surfaces": 1,
+        "willow_surfaces": 2
+      },
+      "ready": {
+        "actual_geometry": true,
+        "camera": "(128.0, 165.0, 205.0)",
+        "elapsed_s": 1.05967566666667,
+        "frames": 12
+      },
+      "elapsed_launch_s": 25.05,
+      "pid": "2719",
+      "driver_lines": [
+        "12-28 02:45:07.987  2719  2741 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))"
+      ],
+      "link_error_count": 0,
+      "uniform_error_count": 0,
+      "compile_warning_count": 0,
+      "other_engine_errors": [],
+      "expected_limits": [
+        2,
+        8
+      ],
+      "effective_limits_match": true,
+      "status": "render_observed_needs_screenshot_review"
+    }
+  ]
+}

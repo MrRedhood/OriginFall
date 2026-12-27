@@ -223,7 +223,7 @@ func _ready()->void:
 	new_button.disabled=true
 	label.text="Loading reference planet offline…" if generation_seed==World.SEED else "Generating saved/new 10 trillion km² planet offline…"
 	worker=Thread.new()
-	if worker.start(_prepare_initial_world.bind(generation_seed))!=OK:
+	if worker.start(_prepare_initial_world.bind(generation_seed,requested_restore))!=OK:
 		worker=null;new_button.disabled=false
 		label.text="Could not start world preparation. Return to the menu and try again."
 
@@ -551,7 +551,9 @@ func _process_flora_lod_swap()->bool:
 
 func _process_decorations()->void:
 	# Drop groups from unloaded chunks and stale anchors. At most two engine
-	# background requests; one small instancing group per frame.
+	# background requests; expensive work remains one operation per frame.
+	# Cheap, already-cached ready groups may share a short main-thread window.
+	var frame_start:=Time.get_ticks_usec()
 	for i in range(decoration_queue.size()-1,-1,-1):
 		var q:=decoration_queue[i]
 		if q.revision!=stream_revision or not is_instance_valid(q.holder) or not chunks.has(q.cell) or chunks[q.cell]!=q.holder:decoration_queue.remove_at(i)
@@ -574,26 +576,52 @@ func _process_decorations()->void:
 		pack_cache[file]=found
 		max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
 		return
+	# Loader polling/pack integration remains once per frame. No new work is
+	# attempted after a request, cold mesh preparation, or a flora LOD swap.
+	const MAX_READY_GROUPS:=3
+	const BATCH_WINDOW_USEC:=1800
+	const CHEAP_OPERATION_USEC:=800
+	# Reserve time for a final cheap operation instead of starting it at
+	# the end of the budget. A running mesh operation cannot be interrupted.
+	var latest_start:=frame_start+BATCH_WINDOW_USEC-CHEAP_OPERATION_USEC
+	for operation in range(MAX_READY_GROUPS):
+		if operation>0 and Time.get_ticks_usec()>=latest_start:break
+		var started:=Time.get_ticks_usec()
+		if not _apply_decoration_group(operation>0,latest_start):break
+		if Time.get_ticks_usec()-started>=CHEAP_OPERATION_USEC:break
+
+func _apply_decoration_group(ready_only:bool,latest_start:int)->bool:
+	# Only the first operation may request a pack or perform an LOD swap.
+	if ready_only and not _flora_lod_swaps.is_empty():return false
 	var tried_swap:bool=false
 	if _prefer_flora_swap or decoration_queue.is_empty():
 		tried_swap=true
 		if _process_flora_lod_swap():
-			_prefer_flora_swap=false;return
+			_prefer_flora_swap=false;return false
 	for i in range(decoration_queue.size()):
+		if ready_only and Time.get_ticks_usec()>=latest_start:return false
 		var q:=decoration_queue[i]
 		var id:String=q.id
 		var file:String=binds.get(id,"")
 		if file.is_empty() or pack_failures.has(file):
-			decoration_queue.remove_at(i);_prefer_flora_swap=true;return
+			if ready_only:return false
+			decoration_queue.remove_at(i);_prefer_flora_swap=true;return false
 		var mkey:String=q.get("mesh_name",id+"_R1")
 		var tier:="R1"
 		if q.get("lod_eligible",false):
 			tier=_flora_tier(id,q.cell);mkey=id+"_"+tier
+		# A second/third group may only reuse an already selected mesh and
+		# prepared motion variant. Stop before any first-time cache work.
+		if ready_only and not meshes.has(mkey):
+			if pack_cache.has(file) or (not pack_requests.has(file) and pack_requests.size()<2):return false
+			continue
+		var was_warm:=meshes.has(mkey) and (not vegetation_bindings.has(id) or (wind_cache.has(mkey) and meshes.has(id+"_R1")))
 		var mesh:=_cached_mesh(id,file,mkey)
 		if mesh==null and tier!="R1" and pack_cache.has(file):
 			_flora_lod_missing[mkey]=true;tier="R1";mkey=id+"_R1"
 			mesh=_cached_mesh(id,file,mkey)
 		if mesh!=null:
+			if ready_only and (Time.get_ticks_usec()>=latest_start or q.items.size()>32 or not was_warm):return false
 			var start:=Time.get_ticks_msec()
 			var mm:MultiMesh
 			if vegetation_bindings.has(id):
@@ -621,13 +649,17 @@ func _process_decorations()->void:
 				falling_nodes.append({"node":node,"item":q.items[0],"base":mm.get_instance_transform(0)})
 			decoration_queue.remove_at(i)
 			max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
-			_prefer_flora_swap=true;return
+			_prefer_flora_swap=true;return was_warm
 		if pack_cache.has(file):
+			if ready_only:return false
 			# Checked pack without the needed mesh is a genuine binding error.
-			push_warning("Missing named R1 mesh: "+id+" in "+file);decoration_queue.remove_at(i);_prefer_flora_swap=true;return
-		if _request_decoration_pack(file):
-			_prefer_flora_swap=true;return
-	if not tried_swap and _process_flora_lod_swap():_prefer_flora_swap=false
+			push_warning("Missing named R1 mesh: "+id+" in "+file);decoration_queue.remove_at(i);_prefer_flora_swap=true;return false
+		if ready_only:
+			if not pack_requests.has(file) and pack_requests.size()<2:return false
+		elif _request_decoration_pack(file):
+			_prefer_flora_swap=true;return false
+	if not ready_only and not tried_swap and _process_flora_lod_swap():_prefer_flora_swap=false
+	return false
 
 func _cached_mesh(id:String,file:String,mesh_name:String="")->Mesh:
 	var selected:=mesh_name if not mesh_name.is_empty() else id+"_R1"
@@ -946,16 +978,28 @@ func _start_new()->void:
 	generation_seed=int(Time.get_unix_time_from_system())*1000+int(randi()%1000)
 	new_button.disabled=true;label.text="Generating new 10 trillion km² planet offline…"
 	worker=Thread.new();worker.start(_generate.bind(generation_seed))
-func _prepare_initial_world(seed:int):
-	# Same deterministic World methods as before, no scene/render API used
-	# in the worker. Reference seed uses its packaged verified geography.
+func _prepare_initial_world(seed:int,restore:bool=false):
+	# Determine exact stored flora revision before materializing *anything*.
+	# Reference always uses its historic packaged geography. A new generated
+	# world opts into the appended supplemental layer; legacy restore stays 0.
 	var prepared:=World.new()
-	var loaded:=prepared.load_atlas() if seed==World.SEED else prepared.new_world(seed)
+	var loaded:=false
+	if seed==World.SEED:loaded=prepared.load_atlas()
+	elif restore:
+		# The actual physical atlas/environment is generated first but no
+		# plant or owner is materialized until the exact saved revision is
+		# selected against these verified hashes.
+		var path:="user://originfall_world_%s.json"%seed
+		loaded=prepared.new_world(seed,World.FLORA_LEGACY,_resolve_saved_flora.bind(path))
+	else:loaded=prepared.new_world(seed,World.FLORA_SUPPLEMENTAL)
 	return prepared if loaded else null
+
+func _resolve_saved_flora(seed:int,atlas_hash:String,environment_hash:String,path:String)->int:
+	return IndependentSession.startup_flora_revision(path,seed,atlas_hash,environment_hash)
 
 func _generate(seed:int):
 	var generated:=World.new()
-	if generated.new_world(seed):return generated
+	if generated.new_world(seed,World.FLORA_SUPPLEMENTAL):return generated
 	return null
 func _exit_tree()->void:
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()

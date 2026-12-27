@@ -1,0 +1,141 @@
+{
+  "fixed_main_commit": "53c74090ded401106e1fa1134b546bbfc0adb124",
+  "register_blob": "46c8b8636fb17214ad1cf7ab567b98b719d09062",
+  "source_files": {
+    "world_generation/game/data/asset_profiles/PBL.json": "8e8e34d667724849de96114f670d092dbf8f44c1",
+    "world_generation/game/data/building_definitions.json": "2c1a88ddef99f7b4c8a0ff70ef2c2c2aa00a3d7b",
+    "world_generation/game/data/building_asset_manifest.json": "2b33c4828201b209744ab3426e779301045820cb",
+    "world_generation/data/production_catalog.json": "740458eb6f310a5abbefc1411be23b16324d1242"
+  },
+  "pack_evidence": {
+    "assets/runtime/buildings/priority/Priority_Civic_003.glb": {
+      "glb_git_blob_sha1": "482adce4b8c638b7b24ea8cca88a6ac429f8c86b",
+      "manifest_path": "assets/qa/priority_civic_003_manifest.json",
+      "manifest_git_blob_sha1": "cae64f9c580d04cdba364386748c5d9d20983d5f",
+      "geometry_path": "assets/qa/priority_civic_003_geometry.json",
+      "geometry_git_blob_sha1": "4fdbbdcabe948e3b36e6945382c324a8f5025eb3",
+      "status_path": "docs/assets/priority_commercial_status_003.md",
+      "status_git_blob_sha1": "62770588e6509f857846483820da95bcf381f94d"
+    },
+    "assets/runtime/buildings/priority/Priority_Commercial_001.glb": {
+      "glb_git_blob_sha1": "2b4ecdff043d2b13c6de6fd05e89f705b2855991",
+      "manifest_path": "assets/qa/priority_commercial_001_manifest.json",
+      "manifest_git_blob_sha1": "3ace8a26c1e3b31d548a5dc7e7bd1d1f2f0ca4a8",
+      "geometry_path": "assets/qa/priority_commercial_001_geometry.json",
+      "geometry_git_blob_sha1": "ef7a43d126528898aa37fd5931d8c64911dadfa0",
+      "status_path": "docs/assets/priority_commercial_status_001.md",
+      "status_git_blob_sha1": "b7ade5d9bbd2991aeb97f31086ba39d474f762dc"
+    },
+    "assets/runtime/buildings/priority/Priority_Husbandry_005.glb": {
+      "glb_git_blob_sha1": "0edcf7968bb264bc5f55c59a3ff7818e780113e7",
+      "manifest_path": "assets/qa/priority_husbandry_005_manifest.json",
+      "manifest_git_blob_sha1": "8ecb08e0d26786f129235ad1bb17b90d88b5e1b3",
+      "geometry_path": "assets/qa/priority_husbandry_005_geometry.json",
+      "geometry_git_blob_sha1": "3657f33f47e90c2fcace55efde396412d22e60e1",
+      "status_path": "docs/assets/priority_commercial_status_005_006.md",
+      "status_git_blob_sha1": "981cc5e456d29a63a3da7978eac59eec7d9552e1"
+    },
+    "assets/runtime/buildings/priority/Priority_Industrial_002.glb": {
+      "glb_git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f",
+      "manifest_path": "assets/qa/priority_industrial_002_manifest.json",
+      "manifest_git_blob_sha1": "f510c7aeba9de9942535b815932a0bf031ae5578",
+      "geometry_path": "assets/qa/priority_industrial_002_geometry.json",
+      "geometry_git_blob_sha1": "bf86e0c6c4664322d11d377ed6dbcb05ebccd561",
+      "status_path": "docs/assets/priority_commercial_status_002.md",
+      "status_git_blob_sha1": "bc3af7c346cfdb57ad99616b63038766770a8b91"
+    },
+    "assets/runtime/buildings/priority/Priority_Retail_004.glb": {
+      "glb_git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+      "manifest_path": "assets/qa/priority_retail_004_manifest.json",
+      "manifest_git_blob_sha1": "a4d09f12bc79b26e594420de101ef3cbb8d6676d",
+      "geometry_path": "assets/qa/priority_retail_004_geometry.json",
+      "geometry_git_blob_sha1": "43627653c040c361fee95ed832761aacbbbc53b0",
+      "status_path": "docs/assets/priority_commercial_status_004.md",
+      "status_git_blob_sha1": "d6b49c725f83510d615525baee6b90b1c5642174"
+    },
+    "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb": {
+      "glb_git_blob_sha1": "543835af99d34129a886d665b07b3f3f2554dcce",
+      "manifest_path": "assets/qa/priority_civic_utilities_009_manifest.json",
+      "manifest_git_blob_sha1": "0e65681b758da9150c57f14a7bfb2606bff540ca",
+      "geometry_path": "assets/qa/priority_civic_utilities_009_geometry.json",
+      "geometry_git_blob_sha1": "b05af377bd2fe146c86312dbc17983864745ef72",
+      "status_path": "docs/assets/priority_commercial_status_009_010.md",
+      "status_git_blob_sha1": "d379172e4755c35d9ba30eaf020b087772903ea2"
+    },
+    "assets/runtime/buildings/priority/Priority_Farm_Plots_006.glb": {
+      "glb_git_blob_sha1": "05b05f0a557ab9aec28bed2002f4dc3e66b8b696",
+      "manifest_path": "assets/qa/priority_farm_plots_006_manifest.json",
+      "manifest_git_blob_sha1": "d406e18223bbbd2072be8ef6314e3f6eab7c3eb9",
+      "geometry_path": "assets/qa/priority_farm_plots_006_geometry.json",
+      "geometry_git_blob_sha1": "9a05036d9ba282b6aaa5e92cb263ba0848fd39fe",
+      "status_path": "docs/assets/priority_commercial_status_005_006.md",
+      "status_git_blob_sha1": "981cc5e456d29a63a3da7978eac59eec7d9552e1"
+    },
+    "assets/runtime/buildings/priority/Priority_Resilience_008.glb": {
+      "glb_git_blob_sha1": "56d4233f2a5f8502c1326a3e0256e1ecd4f1b207",
+      "manifest_path": "assets/qa/priority_resilience_008_manifest.json",
+      "manifest_git_blob_sha1": "bedee5571c979afa473dd8fa41412e97d26f4efc",
+      "geometry_path": "assets/qa/priority_resilience_008_geometry.json",
+      "geometry_git_blob_sha1": "205cc7255b080fa190e81caedbe6ed191ac292e6",
+      "status_path": "docs/assets/priority_commercial_status_007_008.md",
+      "status_git_blob_sha1": "77773a1d860db0b862593b1d9f9a52745037bf7c"
+    },
+    "assets/runtime/buildings/priority/Priority_Utilities_007.glb": {
+      "glb_git_blob_sha1": "1b14459500e08e92cf8d976b2150397b08a1c3a7",
+      "manifest_path": "assets/qa/priority_utilities_007_manifest.json",
+      "manifest_git_blob_sha1": "d98a8fc6c6f680b2aeff445b0ea49bf25707fb10",
+      "geometry_path": "assets/qa/priority_utilities_007_geometry.json",
+      "geometry_git_blob_sha1": "7af1afd54cc0f5ad5798d6354d36d87fbaf53e70",
+      "status_path": "docs/assets/priority_commercial_status_007_008.md",
+      "status_git_blob_sha1": "77773a1d860db0b862593b1d9f9a52745037bf7c"
+    },
+    "assets/runtime/buildings/priority/Priority_Fibre_Plots_010.glb": {
+      "glb_git_blob_sha1": "4931aa81aecd851fdc20c604e1e122f089c1711d",
+      "manifest_path": "assets/qa/priority_fibre_plots_010_manifest.json",
+      "manifest_git_blob_sha1": "c8fd40397d1edd95eedee1b45d811c820c6335ac",
+      "geometry_path": "assets/qa/priority_fibre_plots_010_geometry.json",
+      "geometry_git_blob_sha1": "6dfcdf5928ab19a44feb9ade852bb5dd90015d7b",
+      "status_path": "docs/assets/priority_commercial_status_009_010.md",
+      "status_git_blob_sha1": "d379172e4755c35d9ba30eaf020b087772903ea2"
+    }
+  },
+  "checked_primaries": 204,
+  "status_counts": {
+    "exterior_visual": 163,
+    "conditional_station": 10,
+    "field_visual": 29,
+    "blocked_station": 2
+  },
+  "actual_recipe_record_count": 43,
+  "recipe_counts": {
+    "PBL-000020": 6,
+    "PBL-000014": 3,
+    "PBL-000018": 11,
+    "PBL-000023": 1,
+    "PBL-000029": 3,
+    "PBL-000030": 2,
+    "PBL-000024": 3,
+    "PBL-000033": 8,
+    "PBL-000151": 2,
+    "PBL-000157": 1,
+    "PBL-000135": 1,
+    "PBL-000155": 2
+  },
+  "source_queue_note": "Original authoring payload rows retained from the ten prior local batch inputs, corroborated by current exact checked register IDs, names and status references; historical source markdown is not reconstructed from current queue.",
+  "identity_search_index_changes": false,
+  "new_primary_count": 0,
+  "physical_android_fps": "not measured",
+  "actual_godot_regressions": {
+    "verify_priority_building_asset_profiles": "1564 checks; zero failures",
+    "verify_station_expansion": "209 checks; zero failures",
+    "verify_building_view_boundary": "46 checks; zero failures",
+    "verify_asset_profiles": "8259 checks; zero failures, 4082 reference rows, 644 visible candidates, 3 cached namespaces",
+    "verify_food_profiles": "531 profiles, pass",
+    "verify_utility_asset_profiles": "1946 checks; zero failures",
+    "verify_geology_asset_profiles": "1100 checks; zero failures",
+    "verify_animal_asset_profiles": "2331 checks; zero failures",
+    "verify_civilian_profiles": "338 profiles; pass",
+    "verify_new_civilian_art_profiles": "190 checks; zero failures",
+    "verify_early_stock_profiles": "100 checks; zero failures"
+  }
+}

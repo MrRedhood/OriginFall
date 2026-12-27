@@ -1,6 +1,7 @@
 extends SceneTree
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 const World=preload("res://planet_world.gd")
+const Session=preload("res://game/scripts/independent_session.gd")
 var checks:=0
 var failures:=0
 var timings:Dictionary={}
@@ -70,6 +71,8 @@ func _run()->void:
 		if menu.world==null or menu.world.worker!=null or menu.world.workshop==null:quit(1);return
 		var w=menu.world
 		ck(w.world.reference_mode==(seed==World.SEED),label+" correct reference mode")
+		var expected_flora:int=World.FLORA_LEGACY if seed==World.SEED else World.FLORA_SUPPLEMENTAL
+		ck(w.world.flora_revision()==expected_flora,label+" actual new-world selected explicit flora revision before life")
 		ck(w.world.world_seed==seed and w.living.ecology.world==w.world,label+" selected world and ecology own same actual seed")
 		ck(w.workshop.production.inventory_snapshot().is_empty(),label+" no free reference or fixture stock")
 		ck(w.map.texture!=null and w.living.ecology.entities.size()>0 and w.living.plants.plants.size()>0,label+" actual map/entities and plants")
@@ -82,6 +85,8 @@ func _run()->void:
 		ck(expected_ok and expected.atlas_hash()==atlas_hash and expected.environment_hash()==env_hash,label+" original deterministic geography parity")
 		expected=null
 		await _save(menu,seed)
+		var saved:Dictionary=Session._read_verified_payload(menu.storage.save_path(seed))
+		ck(saved.code=="payload" and saved.data.schema==(Session.SCHEMA if expected_flora==0 else Session.SUPPLEMENTAL_SCHEMA) and World.saved_flora_revision(saved.data,seed)==expected_flora,label+" combined world schema and pinned flora metadata")
 		await _return_home(menu)
 		_load_saved(menu,seed)
 		_assert_unmaterialized(menu,label+"_reload")
@@ -91,6 +96,7 @@ func _run()->void:
 		var end:=Time.get_ticks_msec()+30000
 		while reload.workshop_save!="" and Time.get_ticks_msec()<end:await create_timer(.1).timeout
 		ck(reload.world.atlas_hash()==atlas_hash and reload.world.environment_hash()==env_hash,label+" restore preserves exact seed geography")
+		ck(reload.world.flora_revision()==expected_flora,label+" startup restore selects saved flora revision before life/geometry")
 		ck(reload.living.message=="World restored" or reload.workshop.save_status.get("restore_generation")=="current",label+" actual combined saved world restored")
 		await _return_home(menu)
 	menu.queue_free();await process_frame;await process_frame

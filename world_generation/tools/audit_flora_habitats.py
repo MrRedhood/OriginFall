@@ -32,6 +32,10 @@ assert all(row["id"] in plants for row in wild.values())
 rules_text = raw["habitats"].decode().split("const FLORA_RULES=", 1)[1].split("func flora_eligible", 1)[0]
 rules = {int(n) for ids in re.findall(r"\[\[([\d,]+)\]", rules_text) for n in ids.split(",")}
 pool = {i for row in environment for i in row["flora"]}
+supplemental_text = raw["habitats"].decode().split("const SUPPLEMENTAL_FLORA_RULES=", 1)[1].split("const SUPPLEMENTAL_DENSITY", 1)[0]
+supplemental = {int(n) for n in re.findall(r"\[(\d+),\[", supplemental_text)}
+assert supplemental <= wild.keys() and not supplemental & pool
+
 assert pool <= wild.keys() and rules <= wild.keys()
 world = raw["world"].decode()
 marine_text = world.split("func aquatic_vegetation_candidate", 1)[1]
@@ -55,6 +59,7 @@ for number, row in sorted(wild.items()):
         "asset_id": asset_id,
         "name": row["name"],
         "coverage": coverage,
+        "supplemental_revision_1": number in supplemental,
         "provinces": [
             {"id": prov["id"], "name": prov["name"]}
             for prov in environment if number in prov["flora"]
@@ -75,6 +80,9 @@ print(json.dumps({
     "environment_pool_ids": len(pool),
     "terrestrial_rule_ids": len(rules),
     "coverage_counts": dict(counts),
+    "supplemental_revision_1_additions": len(supplemental),
+    "revision_1_possible_terrestrial_ids": len((pool & rules) | supplemental),
+    "plt_without_any_terrestrial_or_marine_or_supplemental_candidate": len(wild.keys() - pool - supplemental),
     "terrestrial_candidates_with_mapped_lanes": sum(bool(r["mapped_lanes"]) and r["coverage"] == "terrestrial_pool_and_rule" for r in rows),
     "stone_age_mapped_plt": len(early),
     "stone_age_mapped_with_terrestrial_candidate": sum(r["coverage"] == "terrestrial_pool_and_rule" for r in early),
