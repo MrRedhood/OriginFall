@@ -1,5 +1,4 @@
 # New OriginFall assets
-| 12 | ⬜ Review/create | Embernickel welding clamp | Holds hot metal components | Embernickel | Industrial repair |
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -528,8 +527,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
-| 5 | ⬜ | Wetland reedbed habitat | Stone Age onward | Supports reeds, wildlife, water filtration and flood buffering |
-| 7 | ⬜ | Rockfall and landslide scar | Stone Age onward | Creates traversability hazards and repair/clearance jobs |
 | 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
 | 11 | ⬜ | Irrigation diversion gate | Agricultural onward | Allocates river flow among fields and settlements |
 | 12 | ⬜ | Threshing and winnowing yard | Agricultural onward | Separates harvested grain from straw and chaff |
@@ -1287,6 +1284,7 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Tool | Work action | Materials | Gameplay skill |
 |---:|---|---|---|---|---|
+| 12 | ⬜ Review/create | Embernickel welding clamp | Holds hot metal components | Embernickel | Industrial repair |
 
 ### Fictional support structures — extraction and husbandry
 
@@ -2205,3 +2203,13 @@ Latest checked primary count: **2981**. These checked rows are no longer in the 
 
 ### Queue reconciliation safety audit — 27 December 2026
 Restored eight unfinished dependency/facility entries that shared a completed material name in a *different* table column. Only match an asset's actual candidate/name column, not inputs/supporting materials; a completed mineral is not itself a completed mine or tool. No checked primary was removed or recounted.
+
+
+## Verified active-queue batch — Priority natural terrain 002
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Rockfall and landslide scar | TRN-000004 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
+| ✅ | Wetland reedbed habitat | TRN-000005 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
+
+Latest checked primary count: **2983**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "TRN-000004",
+    "name": "Rockfall and landslide scar",
+    "queue_row": "| 7 | ⬜ | Rockfall and landslide scar | Stone Age onward | Creates traversability hazards and repair/clearance jobs |",
+    "number": 0
+  },
+  {
+    "id": "TRN-000005",
+    "name": "Wetland reedbed habitat",
+    "queue_row": "| 5 | ⬜ | Wetland reedbed habitat | Stone Age onward | Supports reeds, wildlife, water filtration and flood buffering |",
+    "number": 1
+  }
+]

@@ -19,7 +19,7 @@
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
 | Vehicles | 90 | [vehicle_status.md](docs/assets/vehicle_status.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
-| Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
+| Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
 | Priority buildings | 91 | [Priority retail buildings 004](docs/assets/priority_commercial_status_004.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
@@ -31,7 +31,7 @@
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
 | Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
-| **TOTAL** | **2981** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **2983** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3179,3 +3179,11 @@
 | ✅ | PAN-000020 | Domestic ostrich — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
 | ✅ | PAN-000021 | Domestic emu — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
 | ✅ | PAN-000022 | Domestic Muscovy duck — adult | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
+
+
+### Priority natural terrain 002 — 2 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | TRN-000004 | Rockfall and landslide scar | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
+| ✅ | TRN-000005 | Wetland reedbed habitat | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |

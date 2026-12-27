@@ -1,0 +1,71 @@
+{
+  "asset_count": 2,
+  "assets": [
+    {
+      "id": "TRN-000004",
+      "name": "Rockfall and landslide scar",
+      "queue_row": "| 7 | \u2b1c | Rockfall and landslide scar | Stone Age onward | Creates traversability hazards and repair/clearance jobs |",
+      "number": 0,
+      "lod_triangles": {
+        "MASTER": 11232,
+        "R0": 2304,
+        "R1": 728,
+        "R2": 248
+      },
+      "material_count": 1,
+      "footprint_m": [
+        48,
+        48
+      ],
+      "placement": "48 m terrain patch. Shared coordinate height equations across tiers; tile transition/ground blending/collision and game simulation deferred."
+    },
+    {
+      "id": "TRN-000005",
+      "name": "Wetland reedbed habitat",
+      "queue_row": "| 5 | \u2b1c | Wetland reedbed habitat | Stone Age onward | Supports reeds, wildlife, water filtration and flood buffering |",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 9652,
+        "R0": 2252,
+        "R1": 744,
+        "R2": 168
+      },
+      "material_count": 1,
+      "footprint_m": [
+        48,
+        48
+      ],
+      "placement": "48 m terrain patch. Shared coordinate height equations across tiers; tile transition/ground blending/collision and game simulation deferred."
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "TRN-000004_R0": 2304,
+    "TRN-000004_R1": 728,
+    "TRN-000004_R2": 248,
+    "TRN-000005_R0": 2252,
+    "TRN-000005_R1": 744,
+    "TRN-000005_R2": 168
+  },
+  "source_meshes": 8,
+  "visual_review": "both natural terrain R0 art inspected; scar widened with denser headwall rock/debris; wetland reeds enlarged and concentrated in groups",
+  "geometry_report": "geometry.json",
+  "icons_atlas": {
+    "TRN-000004": [
+      0,
+      0,
+      160,
+      160
+    ],
+    "TRN-000005": [
+      160,
+      0,
+      160,
+      160
+    ]
+  },
+  "physical_android_fps": "not measured",
+  "limitations": "No terrain stitching, navigation, landslide dynamics, hydrology or collision gameplay; natural plants included as integral small scenery components, not new botanical primaries."
+}

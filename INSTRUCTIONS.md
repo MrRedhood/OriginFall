@@ -901,3 +901,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority domestic poultry 001–002: [docs/assets/priority_birds_status_001_002.md](docs/assets/priority_birds_status_001_002.md) (new priority queue, 22 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority natural terrain 002: [docs/assets/priority_terrain_status_002.md](docs/assets/priority_terrain_status_002.md) (new priority queue, 2 verified primaries). Use named IDs independently and load only the required LOD.
