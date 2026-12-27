@@ -266,3 +266,241 @@ Mining gameplay chain: prospecting, surveying, deposit discovery, claim/access, 
 8. Advanced-age content must be consistent with OriginFall's technology tree and lore; speculative features require defined research prerequisites, materials and real gameplay uses.
 9. Crosswalk already-created assets to age and role before planning any new model. **Preserve all existing assets.** Do not inflate the approved numerical targets with cosmetic era variants; propose target changes only after the user approves them.
 10. The acceptance registry must include: `primary_asset_id`, `category`, `age_start`, `age_end` (if relevant), `tech_unlock`, `gameplay_action`, `input_resources`, `output_resources`, `NPC_role`, `visual_distinction`, `existing_asset_match`, `implementation_status`.
+
+## Expanded canonical asset coverage — source-reconciled requirements
+
+### Source crosswalk and scope constraints
+
+Reviewed existing repository sources: `docs/production/START_HERE.md`, `docs/production/system_creation_and_dependencies.md`, `docs/production/asset_creation_and_diversity.md`, `docs/buildings/catalog_register.md`, `docs/research/originfall_technology_research_buildings.md`, `docs/resource.md`, `docs/resource_ecosystem.md`, and `docs/assets/{energy,lighting,vehicle,fauna,water}_status.md`. Also consult `docs/buildings/extended_catalog_manifest.md`, `docs/assets/asset_status.md`, and individual integration records before choosing new primary IDs.
+
+**Existing constraints take precedence:** OriginFall's current authorized artwork is exterior-only, Android-focused, with no explorable building interiors, indoor furniture or decorative indoor-only props. Computers and machinery below may be represented as resource/equipment definitions, external visible equipment, technology unlocks, UI abstractions or future-scoped art rather than unjustified interior models. The user has authorized adding requirements to this plan, **not** gameplay implementation or bulk model generation.
+
+Existing research plans already span prehistoric experimentation through far-future research; building catalogs contain 10,000 drafted IDs, not 10,000 implemented buildings. Resource lists contain planning candidates, not confirmed working recipes. Existing art-status files describe visual primaries and often explicitly **no operational simulation**. Do not count a planning row, inert visual, LOD or variant as an integrated functional asset.
+
+### Construction materials and their full supply chains
+
+| Product | Era-appropriate production chain | Necessary supporting assets / functions |
+
+|---|---|---|
+
+| Stone, rubble, aggregate | Surface collection → hand quarry → mechanized quarry/crusher | Quarry faces, wedges/hammer tools, carts, stockpiles, stone cutter, crusher, hauling |
+
+| Timber, lumber, plywood and engineered wood | Hand axe/saw → pit saw/sawmill → mechanized/automated wood plant | Forest/logging area, felling tools, log transport, sawmill, drying kiln, timber storage, wood products |
+
+| Mudbrick, adobe and fired brick | Hand-molded clay/sun drying → kiln-fired brick → mechanized brickworks | Clay pit, shovels, mixing yard, molds, kiln, drying racks, brick pallets, freight |
+
+| Lime, mortar, plaster and gypsum | Limestone/gypsum extraction → lime kiln/mill → mixing → building supply | Limestone quarry, gypsum mine, fuel, kiln, slaking/mixing station, bags/silos |
+
+| Cement and concrete | Limestone + clay → kiln/clinker → grinding → cement; cement + sand + gravel + water → concrete | Quarries, crushers, cement kiln, grinding mill, silo, mixer, batching plant, concrete delivery |
+
+| Glass and glazing | Silica sand + fluxes → furnace → forming → flat/container/specialty glass | Sand quarry, soda ash/limestone inputs, furnace, glassworks, annealing, panes/bottles, glass transport |
+
+| Iron and steel | Iron ore → extraction/beneficiation → charcoal/coke + furnace → iron → forge/steelworks → stock | Mine, pickaxes/drills, ore carts, crushing mill, smelter, forge, rolling mill, slag handling, steel beams |
+
+| Copper, bronze, brass and other alloys | Copper/tin/zinc mining → smelting/refining → alloying/casting/fabrication | Mines, crucibles/furnaces, molds, foundry, rolling/wire drawing, storage |
+
+| Ceramics, pottery and tiles | Clay → forming → kiln → fired goods | Clay extraction, hand wheel/industrial press, kiln, drying and transport |
+
+| Asphalt and road binders | Stone/aggregate + appropriate bitumen → mixing and paving | Aggregate pit, mixing plant, paving equipment, road construction |
+
+| Insulation, polymers, composites | Era-appropriate fibers/chemicals → processing → building/industrial parts | Fibers, chemicals, machinery, fabrication and waste handling |
+
+| Advanced materials | Rare/strategic inputs → advanced refining and manufacturing → functional materials | Survey, specialty mine, refinery, clean production, recycling and tech unlocks |
+
+Do not create concrete plants in eras lacking cement chemistry or modern glass factories before glass-making technologies. Distinguish building material **resource definitions** from visually distinct reusable **asset primaries**.
+
+### Energy generation, storage and distribution across ages
+
+| Technology | Earliest sensible stage / role | Required dependencies and connections |
+
+|---|---|---|
+
+| Biomass hearth and controlled fire | Stone Age heat, cooking, primitive work | Firewood, charcoal, hearth, fuel transport, smoke/ash management |
+
+| Human/animal power | Early mechanical work | Treadwheel, capstan, harness, shafts and load equipment |
+
+| Waterwheel / watermill | Appropriate early agricultural/mechanical era | Flowing water, millrace/flume, wheel, gearbox, milling/workshop load |
+
+| Historic windmill | Preindustrial mechanical era | Wind exposure, rotor, gearing, grain pump or saw drive |
+
+| Charcoal/coal heat and steam engine | Metallurgical/industrial eras | Fuel extraction, boiler/engine, water supply, chimney, mechanical loads |
+
+| Thermal power station | Industrial/electrical age | Fuel delivery, boiler/turbine/generator, cooling, emissions control, grid connection |
+
+| Hydroelectric turbine and plant | Electrical age | River/reservoir or run-of-river intake, penstock, turbine, generator, spillway, substation |
+
+| Wind turbine / wind farm | Electrical to advanced age | Turbine, tower, controls, grid cable, service access, storage |
+
+| Solar thermal / photovoltaic panels | Appropriate modern eras | Solar panels/collectors, mounts, inverters, battery, distribution network |
+
+| Biogas digester and generator | Agricultural/industrial to modern eras | Manure/organic waste, digester, gas handling, generator, digestate management |
+
+| Biomass and waste-to-energy plant | Industrial/modern eras | Sorted feedstock, furnace/digester, emissions treatment, ash/by-product handling, grid |
+
+| Geothermal generation | Modern or suitable advanced era | Geothermal field, wells, heat exchange, turbine and grid |
+
+| Gas/diesel generator | Appropriate engine age | Fuel source, generator set, exhaust and local distribution |
+
+| Nuclear fission power plant | Advanced industrial/modern era only | Uranium supply chain, licensed-style abstract safety, reactor containment, cooling, grid, spent-fuel management |
+
+| Tidal/wave power | Modern/advanced coastal era | Suitable coast, marine generator, subsea cabling and service |
+
+| Hydrogen/fuel-cell systems | Modern/advanced age | Energy-intensive hydrogen production, storage, fuel cell and safety |
+
+| Fusion or other speculative energy | Advanced/futuristic only if supported by lore | Research unlocks, specialist materials, abstract containment/safety and power distribution |
+
+Grid components: power poles, transmission towers, underground cables, transformers, substations, switchgear, meters, battery banks, microgrids, charging stations, power-line connections to homes/shops/factories and outage/repair states. A solar panel or turbine **does not produce usable electricity** until connected to the relevant grid/storage and simulation rules.
+
+Existing `docs/assets/energy_status.md` reports **26 unique exterior visual primaries** among reviewed profiles; they are not verified operational power systems. Audit and reuse these first.
+
+### Water, sewage, solid waste and utility networks
+
+| System | Required functional assets and network behavior |
+
+|---|---|
+
+| Water capture and supply | Wells, boreholes, rainwater harvesting, reservoirs, intakes, pumps, tanks, treatment, mains, branch pipes, meters, valves and hydrants |
+
+| Potable water treatment | Sedimentation, filtration, disinfection (era-appropriate), treatment works, testing and safe distribution |
+
+| Irrigation and industrial water | Canals, ditches, flumes, pumps, pipes, sprinklers, storage, industrial process water and reuse |
+
+| Sewer and wastewater collection | Household/shop/factory drains, sewer pipes, inspection chambers, manholes, lift stations and outfalls |
+
+| Wastewater treatment | Septic systems where appropriate, municipal sewage treatment, sludge processing, treated effluent reuse/discharge |
+
+| Stormwater and flood management | Gutters, drains, culverts, channels, retention ponds, levees and pumping stations |
+
+| Early sanitation | Composting, latrines, cesspits, ash pits and manually emptied waste collection appropriate to age |
+
+| Solid-waste collection | Bins, carts, hand collectors, collection points, dumpsters, refuse trucks and transfer stations |
+
+| Waste sorting and recovery | Recycling depot, sorting line, scrap yard, composting center and material recovery facility |
+
+| Residual and hazardous waste | Landfill, leachate control, industrial treatment, medical/hazardous waste facilities and safe disposal rules |
+
+| Organic waste and biogas | Composters, digesters, digestate handling and biogas-to-energy link |
+
+| Smart utilities | Advanced sensors, leak detection, monitoring and automation only in appropriate eras |
+
+Utility links must be **real network edges**: source → treatment → storage → distribution → consumer → sewer/wastewater collection → treatment/reuse or discharge. Track flow capacity, losses/leaks, contamination, pressure/grade or simplified equivalents, power dependencies, outages and maintenance. Model exposed pipes, aboveground conduits, pylons, poles, manholes and externally visible junctions; underground/invisible segments can be network data plus low-cost route markers rather than millions of individual meshes.
+
+Era progression: buckets/ditches/latrines → aqueducts/cisterns/stone channels → pumps/pipeworks/sewers → modern treatment and automated networks. Existing `docs/assets/water_status.md` lists **39 original exterior primaries**, not a complete working water network.
+
+### Lighting and signaling by era
+
+| Stage | Assets and real gameplay purpose |
+
+|---|---|
+
+| Stone Age and early settlement | Campfires, branch torches, wall-mounted torches where appropriate, ember carriers, stone/fat lamps, signal fires for night activity and wayfinding |
+
+| Bronze/classical/medieval | Oil lamps, lanterns, braziers, gate lanterns, courtyard lights, wall torches, street lantern posts and harbor beacons |
+
+| Early modern/industrial | Lighthouse towers and lantern modules, gas street lamps, mine safety lamps, industrial task lamps |
+
+| Electrical/modern | Bulbs, wall lights, street lights, floodlights, traffic signals, navigation lights and emergency lights |
+
+| Digital/advanced | Efficient LED/smart street lights, adaptive exterior lighting, illuminated signage and low-cost advanced beacons |
+
+Lights need fuel or electricity, an on/off state, placement, operating cost, maintenance and nighttime visibility/security effect. Lighthouse tower and lantern module may be distinct functional assets. Avoid expensive real-time light sources on baseline Android; use emissive atlases and tightly budget actual lights. `docs/assets/lighting_status.md` already reports **62 unique exterior visual primaries**, not proven electrical/fuel behavior.
+
+### Computing, communications and modern-to-advanced devices
+
+| Technology tier | Gameplay-relevant devices / infrastructure |
+
+|---|---|
+
+| Pre-electronic communications | Notice board, courier relay, semaphore, signal beacon and telegraph when unlocked |
+
+| Electrical/early electronic | Telephone exchange, radio mast, transmitter, receiver and control panels |
+
+| Modern computing | Desktop computer, workstation, laptop, server cabinet, printer, industrial controller, mobile phone, tablet, network switch and communication tower |
+
+| Digital automation | Data center exterior, network cabinet, sensors, automated terminal, robotics control, industrial computing and satellite ground station |
+
+| Advanced computing | High-performance compute facility, quantum computing research center, quantum computer as research-equipment definition, advanced communications and AI-assisted control infrastructure |
+
+Computers and phones need supply chains (silica/glass, copper, metals, plastics, electronics, power), network access where relevant, skilled operators, research unlocks and uses such as research, logistics, communication, governance or automation. **No stone-age computer.** Because current authorized art is exterior-only, indoor desktop/phone/quantum machine meshes are **future-scoped or abstract UI/equipment definitions**, not permission to add indoor furniture or explorable interiors.
+
+### Watercraft and transportation, including public services
+
+| Era family | Gameplay-relevant assets |
+
+|---|---|
+
+| Primitive water travel | Rafts, dugout canoes, reed boats and paddles for fishing, crossing and small cargo |
+
+| Early/classical maritime | Rowboats, sailing boats, river barges, fishing boats, ferries, coastal trade vessels |
+
+| Mechanical/industrial maritime | Steamships, tugboats, cargo barges, dredgers, passenger vessels and harbor cranes |
+
+| Modern maritime | Motorboats, fishing trawlers, ferries, container ships, tankers, rescue boats and port service vessels |
+
+| Advanced maritime | Electric/hybrid ferries, automated cargo vessels and other lore-consistent craft |
+
+| Early land logistics | Sledges, handcarts, wheelbarrows, pack animals, wagons and caravans |
+
+| Industrial land transport | Rail carts, locomotives, freight wagons, early motor vehicles and road service vehicles |
+
+| Modern road and public service | Cars, buses, freight trucks, dump trucks, **garbage collection trucks**, recycling trucks, sewage vacuum trucks, water tankers, ambulances, fire engines, maintenance vans and delivery vehicles |
+
+| Advanced transport | Electric/autonomous public transit, freight vehicles, sanitation fleets and appropriate advanced logistics |
+
+Every vehicle needs a transport role, capacity, route/terrain or waterway compatibility, loading/unloading, propulsion/fuel, maintenance and relevant era. Boat supporting assets include docks, piers, boat ramps, harbors, moorings, navigation beacons and shipyards. Garbage trucks require collection points, routes, crew, transfer/recycling/treatment destination and unloading. Existing `docs/assets/vehicle_status.md` reports **90 civilian exterior primaries**, including watercraft families; avoid duplicates.
+
+### Residential, commercial, civic and industrial building progression
+
+| Building family | Stone-to-advanced progression where sensible | Gameplay purpose |
+
+|---|---|---|
+
+| Housing | Shelter/hut → timber/adobe/stone house → townhouse/apartment → modern high-rise → advanced mega-skyscraper or arcology only with viable structural/utility/tech assumptions | Household capacity, comfort, climate, materials, maintenance, utilities |
+
+| Food commerce | Barter stall/marketplace → bazaar/shop → grocery/restaurant → supermarket/food distribution → advanced automated food retail | Trade, food access, employment and supply chains |
+
+| General commerce | Trade post, workshop storefront, market hall, shops, warehouses, shopping center and advanced commercial tower | Goods exchange, storage, demand and workforce |
+
+| Offices and companies | Merchant guild/trading house → administrative office → industrial company office → corporate campus/headquarters → advanced commercial megastructure | Administration, business coordination, employment and services |
+
+| Agriculture and food industry | Granary, farm shed, livestock pen, wind/water mill, flour mill, cold store, food-processing factory | Production, preservation, storage and distribution |
+
+| Heavy industry | Forge, charcoal kiln, bloomery, blast furnace, foundry, steel mill, metal fabrication plant, advanced automated works | Metal production, machinery, construction materials |
+
+| Building materials | Stone quarry, brickworks, lime kiln, cement works, concrete plant, glassworks, flat-glass plant, advanced materials factory | Construction input chain |
+
+| Utilities and public services | Wells, water towers, pump houses, power stations, substations, treatment works, sanitation depots and waste-processing plants | Utility coverage, safety, reliability |
+
+| Education and research | Apprenticeship shelter, academy, school, college, university, specialist lab, advanced research campus | Skills, discoveries and tech progression |
+
+| Civic and health | Gathering place, council hall, clinic, hospital, public service center, emergency service station | Governance, health, public safety and wellbeing |
+
+| Logistics and ports | Storehouse, caravanserai, stable, dock, harbor, rail depot, distribution center, automated logistics hub | Inventory, freight and route capacity |
+
+| Advanced vertical city | Mixed-use skyscraper, mega-skyscraper, elevated service spine and arcology **only if** density, evacuation, power, water, waste and transport mechanics support them | High-density habitation/commerce with real operating costs |
+
+Residential/commercial/industrial buildings must be distinct in function, occupancy, inputs, outputs, construction materials, utility connections, access and technology tier. Different eras need **meaningful progression**, not decorative skins. The 10,000-ID building manifest is a planning catalog and must be crosschecked against actually modeled primaries.
+
+### Animals, ecology and agricultural support
+
+Reuse existing wildlife and domestication plans from `docs/ecology/` and the animal/resource catalogs. Cover livestock (cattle, sheep, goats, pigs, poultry), pack and draft animals (horses, donkeys, camels, oxen), pets/working animals, wild herbivores/predators, pollinators, fish and aquatic animals **only where ecology, husbandry, food, labor, transport or environmental systems use them**.
+
+Support chains: pasture and fodder → livestock shelter/fencing → water troughs → husbandry tools → milk/wool/eggs/manure → processing and transport; fishing boat → nets/gear → landing/drying/cold storage → market; draft animal → harness/cart → freight; bees/pollinators → orchards/crops → yields.
+
+Age and biome appropriateness matters; no arbitrary universal domestication. Existing `docs/assets/fauna_status.md` reports **35 wildlife primary visual models**, with gameplay behavior and variants still to integrate. Do not mistake species catalog entries for implemented models.
+
+### Dependency-first asset design cards and acceptance
+
+**Example iron chain:** iron-bearing deposit → survey tools → mine/quarry and supports → extraction pick/drill (era-dependent) → haulage cart/truck → crusher/washer → bloomery/blast furnace (era-dependent) → forge/steelworks → metal stock → construction, tools and machinery → scrap collection/recycling. Every link records inputs, outputs, labor, tech unlock, power, transport, waste, hazards and existing-asset match.
+
+**Example glass chain:** silica deposit → quarry/extraction tools → sand transport → soda ash/limestone supply → fuel/power → glass furnace → forming/annealing → windows/bottles → glazing or commercial packaging → glass recycling.
+
+**Example modern home:** construction materials → house/apartment → electric distribution and meter → clean-water pipe and meter → sewer/wastewater or approved local treatment → solid-waste collection route → access road → lighting/communications → residents and operating costs.
+
+**Example advanced mega-skyscraper:** high-strength materials → advanced construction logistics → multi-utility trunk connections → elevators/vertical freight as abstract systems → fire safety → water/waste/energy redundancy → high-density homes/offices → municipal services. Without the full gameplay support chain, keep it planned rather than claim integration.
+
+**Each design card** must specify: canonical ID and source, age range, purpose, visible exterior silhouette, dependencies (assets and resource IDs), build recipe, inputs/outputs, workers/skills, utility and transport sockets, pollution/waste, maintenance, upgrade path, mobile LOD/texture/collision budgets, reusable family, current art status, and separate simulation integration status.
+
+**Count policy:** No new total has been authorized for these additional building/utility/vehicle/electronic families. Retain the six approved category targets totaling 1,170; map ore types into 200 deposits and related tools into 550 equipment slots. Existing building/energy/lighting/water/vehicle/fauna art must be audited before new unique-model targets. Never count planned records, materials, recipes, cosmetic variants, LODs or host compositions as newly built primaries.
+
+**Delivery boundary:** This document update does not build new assets, connect simulation systems or change gameplay code. Existing art and documents remain intact. Only private `MrRedhood/OriginFall` `main` is authorized.
