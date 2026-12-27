@@ -428,3 +428,15 @@ func get_visual_counts() -> Dictionary:
 
 func get_last_error() -> String:
     return _last_error
+
+func inspection_candidates() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    if not is_visible_in_tree():
+        return result
+    for id in _entities:
+        var state: Dictionary = _entities[id]
+        var mesh := state.get("mesh") as MeshInstance3D
+        if not is_instance_valid(mesh) or not mesh.is_visible_in_tree() or mesh.mesh == null:
+            continue
+        result.append({"id":id,"asset":state.get("requested_model_id",state["species_id"]),"adult":state.get("adult_species_id",state["species_id"]),"bounds":mesh.get_aabb(),"transform":mesh.global_transform,"kind":"animal"})
+    return result

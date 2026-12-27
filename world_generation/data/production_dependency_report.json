@@ -1,0 +1,372 @@
+{
+  "recipe_count": 364,
+  "unique_products": 268,
+  "required_external_stock_ids": [
+    "aetherstone",
+    "african_mahogany_log",
+    "alluvial_clay",
+    "aluminum_ingot",
+    "amaranth_grain_seed",
+    "andesite",
+    "anise_seed",
+    "anorthosite_rough_block",
+    "apple_tree_apple",
+    "arabica_coffee_bean",
+    "arkose_rough_block",
+    "arrowroot_rhizome",
+    "ash_log",
+    "atlantic_cod_meat",
+    "atlantic_salmon_meat",
+    "ball_clay",
+    "bamboo_culm",
+    "barley",
+    "basil_leaf",
+    "beech_log",
+    "beef",
+    "birch_log",
+    "black_pepper_peppercorn",
+    "black_rice_grain",
+    "black_walnut_log",
+    "blackberry",
+    "blueberry",
+    "boar_hide",
+    "boar_meat",
+    "bread_wheat",
+    "bread_wheat_grain",
+    "breccia_rough_block",
+    "buckwheat_seed",
+    "cabbage",
+    "cacao_bean",
+    "caraway_seed",
+    "carrot",
+    "cassava_root",
+    "cattle_hide",
+    "cattle_manure",
+    "cayenne_pepper_fruit",
+    "cedar_log",
+    "chamomile_flower",
+    "chanterelle_fresh_biomass",
+    "chert",
+    "chicken_meat",
+    "chickpea_seed",
+    "coast_redwood_log",
+    "cochineal_insect_dried_biomass",
+    "coconut_husk",
+    "common_carp_meat",
+    "conglomerate",
+    "coquina_rough_block",
+    "cotton_boll",
+    "cow_milk",
+    "cowpea_seed",
+    "cucumber",
+    "cumin_seed",
+    "dacite_rough_block",
+    "date_palm_date",
+    "deer_hide",
+    "deer_meat",
+    "diorite",
+    "dolomite_rock",
+    "dulse_frond",
+    "durum_wheat",
+    "durum_wheat_grain",
+    "eastern_white_pine_log",
+    "echomoss",
+    "einkorn_wheat",
+    "einkorn_wheat_grain",
+    "elm_log",
+    "emmer_wheat",
+    "emmer_wheat_grain",
+    "english_oak_log",
+    "european_beech_log",
+    "fava_bean_seed",
+    "fenugreek_seed",
+    "finger_millet_grain",
+    "fir_log",
+    "flax_stalk",
+    "flint",
+    "float_glass",
+    "foxtail_millet_grain",
+    "frostbloom_fiber",
+    "gabbro",
+    "galangal_rhizome",
+    "ginger_rhizome",
+    "gneiss",
+    "goat_hide",
+    "goat_manure",
+    "goat_meat",
+    "goat_milk",
+    "granodiorite_rough_block",
+    "greywacke_rough_block",
+    "groundnut_seed",
+    "halite",
+    "hazel_rod",
+    "hemp_stalk",
+    "holy_basil_leaf",
+    "honey",
+    "hornfels_rough_block",
+    "ignimbrite_rough_block",
+    "jackfruit_tree_jackfruit",
+    "jute_stalk",
+    "kenaf_stalk",
+    "kidney_bean",
+    "kimberlite_rough_block",
+    "king_oyster_mushroom_fresh_biomass",
+    "lac_insect_seedlac",
+    "larch_log",
+    "laterite",
+    "lavender_flower",
+    "lemon_balm_leaf",
+    "lemongrass_leaf",
+    "lentil_seed",
+    "limestone",
+    "lodgepole_pine_log",
+    "lumicrystal",
+    "lupin_seed",
+    "mahogany_log",
+    "maize",
+    "mango_tree_mango",
+    "maple_log",
+    "marble",
+    "migmatite_rough_block",
+    "millet",
+    "mudstone_rough_block",
+    "mutton",
+    "nigella_seed",
+    "nile_tilapia_meat",
+    "nori_laver_blade",
+    "northern_red_oak_log",
+    "oak_branch",
+    "oak_log",
+    "oat_grain",
+    "oats",
+    "oolitic_limestone_rough_block",
+    "oregano_leaf",
+    "oyster_mushroom_fresh_biomass",
+    "paprika_pepper_fruit",
+    "peach_tree_peach",
+    "pear_tree_pear",
+    "pearl_millet_grain",
+    "peppermint_leaf",
+    "peridotite_rough_block",
+    "phyllite_rough_block",
+    "pig_iron",
+    "pine_log",
+    "polyethylene",
+    "poplar_log",
+    "porcini_fresh_biomass",
+    "portland_cement",
+    "proso_millet_grain",
+    "pumice",
+    "quartzite",
+    "quinoa",
+    "quinoa_seed",
+    "radish",
+    "rainbow_trout_meat",
+    "ramie_stalk",
+    "rapeseed_seed",
+    "raspberry",
+    "red_rice_grain",
+    "refined_copper",
+    "rhyolite",
+    "rice",
+    "river_freshwater",
+    "river_gravel",
+    "river_sand",
+    "robusta_coffee_bean",
+    "rosemary_leaf",
+    "rye_grain",
+    "safflower_seed",
+    "sage_leaf",
+    "schist",
+    "scoria",
+    "scots_pine_log",
+    "sea_lettuce_frond",
+    "serpentinite",
+    "sesame_seed",
+    "sessile_oak_log",
+    "sheep_manure",
+    "sheep_milk",
+    "sheep_wool",
+    "sheepskin",
+    "shiitake_fresh_biomass",
+    "silicon_wafer",
+    "silkworm_cocoon",
+    "siltstone_rough_block",
+    "sisal_leaf",
+    "slaked_lime",
+    "soapstone",
+    "sorghum",
+    "sorghum_grain",
+    "sourdough_starter",
+    "soybean_seed",
+    "spearmint_leaf",
+    "spelt_wheat_grain",
+    "spring_water",
+    "spruce_log",
+    "stone_pine_log",
+    "sugar_beet_root",
+    "sugarcane_stalk",
+    "sunflower_seed",
+    "sweet_potato_tuber",
+    "taro_corm",
+    "teak_log",
+    "teff_grain",
+    "thyme_leaf",
+    "tin_ingot",
+    "trachyte_rough_block",
+    "travertine_rough_block",
+    "tufa_rough_block",
+    "tuff",
+    "turmeric_rhizome",
+    "turnip",
+    "urad_bean_seed",
+    "vetiver_root",
+    "wakame_blade",
+    "white_oak_log",
+    "wild_apple",
+    "wild_pear",
+    "wild_rice_grain",
+    "wild_strawberry",
+    "willow_branch",
+    "yam_tuber",
+    "zinc_ingot"
+  ],
+  "external_sources_not_automatically_granted": true,
+  "missing_source_candidates_skipped": [
+    {
+      "recipe": "anorthosite_rough_block",
+      "missing": [
+        "anorthosite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "arkose_rough_block",
+      "missing": [
+        "arkose"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "breccia_rough_block",
+      "missing": [
+        "breccia"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "coquina_rough_block",
+      "missing": [
+        "coquina"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "dacite_rough_block",
+      "missing": [
+        "dacite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "granodiorite_rough_block",
+      "missing": [
+        "granodiorite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "greywacke_rough_block",
+      "missing": [
+        "greywacke"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "hornfels_rough_block",
+      "missing": [
+        "hornfels"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "ignimbrite_rough_block",
+      "missing": [
+        "ignimbrite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "kimberlite_rough_block",
+      "missing": [
+        "kimberlite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "migmatite_rough_block",
+      "missing": [
+        "migmatite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "mudstone_rough_block",
+      "missing": [
+        "mudstone"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "oolitic_limestone_rough_block",
+      "missing": [
+        "oolitic_limestone"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "peridotite_rough_block",
+      "missing": [
+        "peridotite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "phyllite_rough_block",
+      "missing": [
+        "phyllite"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "siltstone_rough_block",
+      "missing": [
+        "siltstone"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "trachyte_rough_block",
+      "missing": [
+        "trachyte"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "travertine_rough_block",
+      "missing": [
+        "travertine"
+      ],
+      "workstation": "BLD-000195"
+    },
+    {
+      "recipe": "tufa_rough_block",
+      "missing": [
+        "tufa"
+      ],
+      "workstation": "BLD-000195"
+    }
+  ],
+  "cycles": [],
+  "uncovered_resource_count": 2100
+}

@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PROFILE_UI PLT-000026 Acorn visible_candidates=1357
+PROFILE_CHECKS 4031 failures=0 total=3966 cache_namespaces=3

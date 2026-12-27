@@ -1,0 +1,309 @@
+class_name OriginFallProduction
+extends RefCounted
+## Local manual-development stock backend; not OriginAI economic authority.
+## Player/UI only uses commands and copied snapshots. Future bridge replaces
+## this backend, never mutates a second simultaneous inventory.
+const Catalog=preload("res://production_catalog.gd")
+const SCHEMA:=1
+const API_VERSION:=1
+const MAX_STOCK:=1000000000
+const MAX_RECEIPTS:=100000
+const MAX_JOBS:=50000
+const MAX_ACTIVE:=2048
+const MAX_WORK:=10000
+var catalog:OriginFallProductionCatalog
+var _inventory:Dictionary={}
+var _external:Dictionary={}
+var _reservations:Dictionary={}
+var _jobs:Dictionary={}
+var _active:Array[String]=[]
+var _station_locks:Dictionary={}
+var _pending_ids:Array[String]=[]
+var clock:int=0
+var _cursor:int=0
+var _pending:bool=false
+var last_error:String=""
+var inventory:Dictionary:
+	get:return inventory_snapshot()
+func _init(read_only_catalog:OriginFallProductionCatalog=null)->void:
+	catalog=read_only_catalog if read_only_catalog!=null else Catalog.new()
+
+func _fail(msg:String)->bool:
+	last_error=msg;return false
+func _ready()->bool:
+	last_error=""
+	return catalog.valid and not _pending
+func _id_ok(id:String)->bool:
+	return not id.is_empty() and id.length()<=160
+func _whole(x:Variant,lo:int,hi:int)->bool:
+	return typeof(x) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(x)) and float(x)==floorf(float(x)) and float(x)>=lo and float(x)<=hi
+func _valid_units(req:Variant,allow_empty:bool=false)->bool:
+	if not req is Dictionary or (req.is_empty() and not allow_empty) or req.size()>2368:return false
+	for id in req:
+		if not id is String or not catalog.has_resource(id) or not _whole(req[id],1,MAX_STOCK):return false
+	return true
+func _normalized(req:Dictionary)->Dictionary:
+	var out:Dictionary={}
+	for id in req:out[id]=int(req[id])
+	return out
+func _receipt_available(id:String)->bool:
+	return _id_ok(id) and not _external.has(id) and not _reservations.has(id) and _external.size()+_reservations.size()<MAX_RECEIPTS
+
+func resource(id:String)->Dictionary:return catalog.resource(id)
+func recipe(id:String)->Dictionary:return catalog.recipe(id)
+func list_recipes(era:String="",workstation:String="")->Array[Dictionary]:return catalog.list_recipes(era,workstation)
+func recipes_for_output(id:String)->Array[Dictionary]:return catalog.recipes_for_output(id)
+func available(id:String)->int:return int(_inventory.get(id,0))
+func inventory_snapshot()->Dictionary:return _inventory.duplicate(true)
+func reservation(id:String)->Dictionary:return _reservations.get(id,{}).duplicate(true)
+func job(id:String)->Dictionary:return _jobs.get(id,{}).duplicate(true)
+func active_jobs()->Array[String]:return _active.duplicate()
+func is_tick_pending()->bool:return _pending
+
+func _credit_fits(req:Dictionary)->bool:
+	for id in req:
+		if available(id)>MAX_STOCK-int(req[id]):return false
+	return true
+func _add(req:Dictionary)->void:
+	for id in req:_inventory[id]=available(id)+int(req[id])
+func _subtract(req:Dictionary)->void:
+	for id in req:
+		var amount:=available(id)-int(req[id])
+		if amount==0:_inventory.erase(id)
+		else:_inventory[id]=amount
+
+func credit_external(id:String,quantity:int,receipt_id:String)->bool:
+	# Internal trust boundary: caller already owned/debited finite upstream stock.
+	# UI never invents receipt IDs to acquire materials.
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if receipt_id.begins_with("production:") or not _receipt_available(receipt_id):return _fail("Duplicate or invalid external receipt")
+	if not catalog.has_resource(id) or quantity<=0 or quantity>MAX_STOCK:return _fail("Unknown resource or invalid stock units")
+	var req:Dictionary={};req[id]=quantity
+	if not _credit_fits(req):return _fail("Stock capacity exceeded")
+	_add(req);_external[receipt_id]={"resource":id,"quantity":quantity,"hour":clock}
+	return true
+
+func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if receipt_id.begins_with("production:"):return _fail("Private production receipt namespace")
+	return _reserve(requirements,receipt_id)
+
+func _reserve(requirements:Dictionary,receipt_id:String)->bool:
+	if not _receipt_available(receipt_id):return _fail("Duplicate or invalid stock receipt")
+	if not _valid_units(requirements):return _fail("Invalid stock requirements")
+	for id in requirements:
+		if available(id)<int(requirements[id]):return _fail("Insufficient "+id)
+	_subtract(requirements)
+	_reservations[receipt_id]={"status":"reserved","requirements":_normalized(requirements),"hour":clock}
+	return true
+
+func consume_reservation(receipt_id:String)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if receipt_id.begins_with("production:"):return _fail("Private production receipt")
+	return _consume(receipt_id)
+func _consume(receipt_id:String)->bool:
+	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
+	_reservations[receipt_id].status="consumed";return true
+
+func release_reservation(receipt_id:String)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if receipt_id.begins_with("production:"):return _fail("Private production receipt")
+	return _release(receipt_id)
+func _release(receipt_id:String)->bool:
+	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
+	var req:Dictionary=_reservations[receipt_id].requirements
+	if not _credit_fits(req):return _fail("No room to release stock; reservation retained")
+	_add(req);_reservations[receipt_id].status="released";return true
+
+func quote(recipe_id:String,workstation:String,techs:Array,era:String,workers:int=1,station_instance:String="")->Dictionary:
+	var r:=recipe(recipe_id);var reasons:Array[String]=[];var missing:Dictionary={}
+	if r.is_empty():return {"ready":false,"reasons":["Unknown recipe"],"missing":{}}
+	if not catalog.era_allows(era,r.era):reasons.append("Requires "+r.era)
+	if r.tech not in techs:reasons.append("Requires "+str(r.tech))
+	if r.workstation!=workstation:reasons.append("Requires "+str(catalog.workstation(r.workstation).get("name",r.workstation)))
+	if workers<1 or workers>int(r.max_workers):reasons.append("Worker count outside supported capacity")
+	var station:=station_instance if not station_instance.is_empty() else workstation
+	if _station_locks.has(station):reasons.append("Workstation occupied")
+	if _pending:reasons.append("Wait until current simulation hour completes")
+	for id in r.inputs:
+		var n:=int(r.inputs[id])-available(id)
+		if n>0:missing[id]=n
+	if not missing.is_empty():reasons.append("Insufficient resources")
+	return {"ready":reasons.is_empty(),"reasons":reasons,"missing":missing,"recipe":r}
+
+func start(recipe_id:String,job_id:String,workstation:String,techs:Array,workers:int=1,era:String="Stone Age",station_instance:String="")->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if not _id_ok(job_id) or job_id.length()>140 or _jobs.has(job_id) or _jobs.size()>=MAX_JOBS or _active.size()>=MAX_ACTIVE:return _fail("Duplicate or invalid job ID or job cap")
+	var q:=quote(recipe_id,workstation,techs,era,workers,station_instance)
+	if not q.ready:return _fail("; ".join(q.reasons))
+	var instance:=station_instance if not station_instance.is_empty() else workstation
+	if not _id_ok(instance):return _fail("Invalid workstation instance")
+	var r:Dictionary=q.recipe
+	var receipt_id:="production:"+job_id
+	if not _reserve(r.inputs,receipt_id):return false
+	_jobs[job_id]={"id":job_id,"recipe_id":recipe_id,"station_type":workstation,"station_instance":instance,"workers":workers,"status":"running","elapsed_hours":0,"labor_done":0,"reservation_id":receipt_id,"started_at":clock,"completed_at":-1,"era":era,"technology":r.tech}
+	_active.insert(_active.bsearch(job_id),job_id);_station_locks[instance]=job_id
+	return true
+
+func set_workers(job_id:String,workers:int)->bool:
+	if not _ready() or not _jobs.has(job_id) or _jobs[job_id].status not in ["running","blocked_output"]:return _fail("Job unavailable")
+	var r:=recipe(_jobs[job_id].recipe_id)
+	if workers<0 or workers>int(r.max_workers):return _fail("Worker count outside supported capacity")
+	_jobs[job_id].workers=workers;return true
+
+func cancel(job_id:String)->bool:
+	if not _ready() or not _jobs.has(job_id) or _jobs[job_id].status not in ["running","blocked_output"]:return _fail("Job unavailable")
+	var j:Dictionary=_jobs[job_id]
+	if not _release(j.reservation_id):return false
+	j.status="cancelled";j.completed_at=clock
+	_active.erase(job_id);_station_locks.erase(j.station_instance)
+	return true
+
+func _work(id:String,at:int)->void:
+	var j:Dictionary=_jobs[id];var r:=recipe(j.recipe_id)
+	if j.workers>0:
+		j.elapsed_hours=mini(int(r.min_hours),int(j.elapsed_hours)+1)
+		j.labor_done=mini(int(r.labor_hours),int(j.labor_done)+int(j.workers))
+	if int(j.elapsed_hours)<int(r.min_hours) or int(j.labor_done)<int(r.labor_hours):return
+	if not _credit_fits(r.outputs):
+		j.status="blocked_output";return
+	if not _consume(j.reservation_id):return
+	_add(r.outputs)
+	j.status="completed";j.completed_at=at
+	_active.erase(id);_station_locks.erase(j.station_instance)
+
+func advance_budget(target_tick:int,budget:int)->Dictionary:
+	if target_tick<clock or target_tick>1000000000 or (_pending and target_tick==clock) or budget<=0:return {"clock":clock,"work":0,"complete":target_tick==clock and not _pending}
+	var work:=0;var cap:=mini(budget,MAX_WORK)
+	while work<cap and (clock<target_tick or _pending):
+		if not _pending:
+			_pending_ids.assign(_active);_cursor=0;_pending=true
+		if _cursor<_pending_ids.size():
+			_work(_pending_ids[_cursor],clock+1);_cursor+=1;work+=1
+		else:
+			clock+=1;_pending=false;_cursor=0;_pending_ids.clear()
+			if _active.is_empty():work+=1
+	if _pending and _cursor==_pending_ids.size():
+		clock+=1;_pending=false;_cursor=0;_pending_ids.clear()
+	return {"clock":clock,"work":work,"complete":clock>=target_tick and not _pending}
+
+func execute_command(command:Dictionary)->Dictionary:
+	# Versioned game-facing command contract, no external stock grants.
+	if command.get("api")!=API_VERSION:return {"ok":false,"error":"Unsupported command version"}
+	var ok:=false
+	match command.get("action"):
+		"start":
+			if command.get("recipe_id") is String and command.get("job_id") is String and command.get("station_type") is String and command.get("station_instance") is String and command.get("techs") is Array and command.get("era") is String and _whole(command.get("workers"),1,100):
+				ok=start(command.recipe_id,command.job_id,command.station_type,command.techs,int(command.workers),command.era,command.station_instance)
+		"cancel":
+			if command.get("job_id") is String:ok=cancel(command.job_id)
+		"workers":
+			if command.get("job_id") is String and _whole(command.get("workers"),0,100):ok=set_workers(command.job_id,int(command.workers))
+		_:return {"ok":false,"error":"Unknown command"}
+	return {"ok":ok,"error":"" if ok else (last_error if not last_error.is_empty() else "Malformed command")}
+
+func station_busy(instance_id:String)->bool:return _station_locks.has(instance_id)
+func reservations_snapshot()->Dictionary:return _reservations.duplicate(true)
+
+func snapshot()->Dictionary:
+	return {"schema":SCHEMA,"api":API_VERSION,"catalog_digest":catalog.digest,"clock_unit":"game_hour","clock":clock,"inventory":_inventory.duplicate(true),"external":_external.duplicate(true),"reservations":_reservations.duplicate(true),"jobs":_jobs.duplicate(true),"pending":_pending,"pending_ids":_pending_ids.duplicate(),"cursor":_cursor}
+
+func _sum_into(total:Dictionary,req:Dictionary,sign_value:int)->void:
+	for id in req:total[id]=int(total.get(id,0))+int(req[id])*sign_value
+
+func _without_zero(rows:Dictionary)->Dictionary:
+	var result:Dictionary={}
+	for k in rows:
+		if int(rows[k])!=0:result[k]=int(rows[k])
+	return result
+
+func audit()->Dictionary:
+	# Independent reconciliation of inventory against immutable typed receipts,
+	# rather than comparing unlike resources as if physical mass.
+	var expected:Dictionary={};var reserved:Dictionary={};var completed_count:=0;var loss:=0
+	for receipt in _external.values():
+		expected[receipt.resource]=int(expected.get(receipt.resource,0))+int(receipt.quantity)
+	for receipt in _reservations.values():
+		if receipt.status in ["reserved","consumed"]:_sum_into(expected,receipt.requirements,-1)
+		if receipt.status=="reserved":_sum_into(reserved,receipt.requirements,1)
+	for j in _jobs.values():
+		if j.status=="completed":
+			var r:=recipe(j.recipe_id)
+			_sum_into(expected,r.outputs,1);loss+=int(r.loss_units);completed_count+=1
+	return {"valid":_without_zero(expected)==_inventory,"expected":_without_zero(expected),"reserved":reserved,"completed_jobs":completed_count,"recipe_stock_loss_units":loss,"unit":"abstract_stock_unit"}
+
+func restore(s:Dictionary)->bool:
+	last_error=""
+	if not catalog.valid or s.get("schema")!=SCHEMA or s.get("api")!=API_VERSION or s.get("catalog_digest")!=catalog.digest or s.get("clock_unit")!="game_hour":return _fail("Incompatible production save contract or catalog")
+	if not _whole(s.get("clock"),0,1000000000) or typeof(s.get("pending"))!=TYPE_BOOL:return _fail("Invalid clock")
+	for key in ["inventory","external","reservations","jobs"]:
+		if not s.get(key) is Dictionary:return _fail("Invalid save map: "+key)
+	if not _valid_units(s.inventory,true) or s.external.size()+s.reservations.size()>MAX_RECEIPTS or s.jobs.size()>MAX_JOBS:return _fail("Invalid stock or record cap")
+	var expected:Dictionary={};var active:Array[String]=[];var locks:Dictionary={};var used_job_receipts:Dictionary={}
+	for id in s.external:
+		var e=s.external[id]
+		if not id is String or not _id_ok(id) or id.begins_with("production:") or s.reservations.has(id) or not e is Dictionary:return _fail("Invalid external receipt")
+		if not e.get("resource") is String or not catalog.has_resource(e.resource) or not _whole(e.get("quantity"),1,MAX_STOCK) or not _whole(e.get("hour"),0,int(s.clock)):return _fail("Invalid external quantity")
+		expected[e.resource]=int(expected.get(e.resource,0))+int(e.quantity)
+	for id in s.reservations:
+		var r=s.reservations[id]
+		if not id is String or not _id_ok(id) or not r is Dictionary or r.get("status") not in ["reserved","consumed","released"] or not _valid_units(r.get("requirements")) or not _whole(r.get("hour"),0,int(s.clock)):return _fail("Invalid reservation")
+		if r.status in ["reserved","consumed"]:_sum_into(expected,r.requirements,-1)
+	var max_completion:int=int(s.clock)+(1 if s.pending else 0)
+	for id in s.jobs:
+		var j=s.jobs[id]
+		if not id is String or not _id_ok(id) or id.length()>140 or not j is Dictionary or j.get("id")!=id or not j.get("recipe_id") is String:return _fail("Invalid job identity")
+		var r:=recipe(j.recipe_id)
+		if r.is_empty() or j.get("station_type")!=r.workstation or not j.get("station_instance") is String or not _id_ok(j.station_instance) or j.get("technology")!=r.tech or not j.get("era") is String or not catalog.era_allows(j.era,r.era):return _fail("Invalid job requirements")
+		if j.get("status") not in ["running","blocked_output","completed","cancelled"] or not _whole(j.get("workers"),0,int(r.max_workers)) or not _whole(j.get("elapsed_hours"),0,int(r.min_hours)) or not _whole(j.get("labor_done"),0,int(r.labor_hours)) or not _whole(j.get("started_at"),0,int(s.clock)) or not _whole(j.get("completed_at"),-1,max_completion):return _fail("Invalid job progress")
+		if int(j.elapsed_hours)>max_completion-int(j.started_at) or int(j.labor_done)>(max_completion-int(j.started_at))*int(r.max_workers):return _fail("Impossible job progress")
+		var receipt_id:String="production:"+str(id)
+		if j.get("reservation_id")!=receipt_id or not s.reservations.has(receipt_id) or used_job_receipts.has(receipt_id):return _fail("Missing job reservation")
+		used_job_receipts[receipt_id]=true
+		var receipt:Dictionary=s.reservations[receipt_id]
+		if _normalized(receipt.requirements)!=_normalized(r.inputs) or int(receipt.hour)!=int(j.started_at):return _fail("Mismatched recipe escrow")
+		if j.status in ["running","blocked_output"]:
+			if receipt.status!="reserved" or j.completed_at!=-1 or locks.has(j.station_instance):return _fail("Invalid active job escrow or lock")
+			if j.status=="blocked_output" and (j.elapsed_hours!=r.min_hours or j.labor_done!=r.labor_hours):return _fail("Invalid blocked production")
+			active.append(id);locks[j.station_instance]=id
+		elif j.status=="completed":
+			if receipt.status!="consumed" or int(j.completed_at)<int(j.started_at) or int(j.completed_at)-int(j.started_at)<int(r.min_hours) or j.elapsed_hours!=r.min_hours or j.labor_done!=r.labor_hours:return _fail("Invalid completed job")
+			_sum_into(expected,r.outputs,1)
+		else:
+			if receipt.status!="released" or int(j.completed_at)<int(j.started_at):return _fail("Invalid cancelled job")
+	for id in s.reservations:
+		if str(id).begins_with("production:") and not used_job_receipts.has(id):return _fail("Orphan production receipt")
+	if active.size()>MAX_ACTIVE:return _fail("Active job limit")
+	active.sort()
+	if not s.get("pending_ids") is Array or not _whole(s.get("cursor"),0,s.pending_ids.size()) or s.pending_ids.size()>MAX_ACTIVE:return _fail("Invalid pending queue")
+	var pending_list:Array=s.pending_ids
+	if s.pending:
+		if pending_list.is_empty() or int(s.cursor)>=pending_list.size():return _fail("Invalid partial hour cursor")
+		var seen:Dictionary={}
+		var previous:=""
+		for i in range(pending_list.size()):
+			var id=pending_list[i]
+			if not id is String or not s.jobs.has(id) or seen.has(id) or (i>0 and id<previous):return _fail("Invalid pending job ordering")
+			if i>=int(s.cursor) and id not in active:return _fail("Inactive unprocessed job")
+			if id not in active and (s.jobs[id].status!="completed" or s.jobs[id].completed_at!=max_completion):return _fail("Invalid completed pending job")
+			seen[id]=true;previous=id
+		for id in active:
+			if not seen.has(id):return _fail("Missing active pending job")
+	else:
+		if not pending_list.is_empty() or s.cursor!=0:return _fail("Unexpected pending work")
+	for id in expected:
+		if int(expected[id])<0 or int(expected[id])>MAX_STOCK:return _fail("Unconserved or overflowing stock")
+	if _without_zero(expected)!=_normalized(s.inventory):return _fail("Stock conservation failed")
+	# Atomic replacement only after all validation and typed normalization.
+	_inventory=_normalized(s.inventory);_external=s.external.duplicate(true);_reservations=s.reservations.duplicate(true);_jobs=s.jobs.duplicate(true)
+	for id in _external:
+		for k in ["quantity","hour"]:_external[id][k]=int(_external[id][k])
+	for id in _reservations:
+		_reservations[id].hour=int(_reservations[id].hour)
+		_reservations[id].requirements=_normalized(_reservations[id].requirements)
+	for id in _jobs:
+		for k in ["workers","elapsed_hours","labor_done","started_at","completed_at"]:_jobs[id][k]=int(_jobs[id][k])
+	_active=active;_station_locks=locks;clock=int(s.clock);_pending=bool(s.pending);_pending_ids.assign(pending_list);_cursor=int(s.cursor)
+	return true
+
+func jobs_snapshot()->Dictionary:return _jobs.duplicate(true)

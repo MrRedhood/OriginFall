@@ -3,6 +3,18 @@ extends Node3D
 const World=preload("res://planet_world.gd")
 const Living=preload("res://game/scripts/living_world.gd")
 const Motion=preload("res://vegetation_motion.gd")
+const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
+const Pick=preload("res://game/scripts/asset_pick.gd")
+const ProductionCatalog=preload("res://production_catalog.gd")
+var profile_catalog
+var profile_panel
+var pointer_start:=Vector2.ZERO
+var pointer_moved:=false
+var touch_index:=-1
+var last_pick_ms:=-1000
+var last_touch_ms:=-1000
+
 var living
 var motion=Motion.new()
 var wind_cache:Dictionary={}
@@ -70,6 +82,8 @@ func _ready()->void:
 	var layer:=CanvasLayer.new();add_child(layer)
 	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;layer.add_child(root)
 	living=Living.new();add_child(living);living.vegetation_changed.connect(_vegetation_changed)
+	profile_catalog=Profiles.new(ProductionCatalog.new())
+	profile_panel=ProfilePanel.new();root.add_child(profile_panel)
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
 	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",Color("#17282b"));label.add_theme_constant_override("outline_size",6);root.add_child(label)
@@ -105,6 +119,7 @@ func _ready()->void:
 
 func _toggle_map()->void:
 	map_open=not map_open;map.visible=map_open
+	if map_open and profile_panel!=null:profile_panel.close_profile()
 
 func _map_click(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
@@ -118,6 +133,7 @@ func _season()->void:
 
 func _jump(lat:float,lon:float)->void:
 	stream_revision+=1
+	if profile_panel!=null:profile_panel.close_profile()
 	for node in chunks.values():node.queue_free()
 	chunks.clear();pending.clear();decoration_queue.clear();chunk_natural.clear();plant_chunks.clear();dirty_chunks.clear();falling_nodes.clear()
 	if living!=null:living.clear_watches()
@@ -294,6 +310,7 @@ func _process_decorations()->void:
 					var item:Dictionary=q.items[j]
 					mm.set_instance_transform(j,Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*item.scale),item.position))
 			var node:=MultiMeshInstance3D.new();node.multimesh=mm;q.holder.add_child(node)
+			node.set_meta("inspect_items",q.items)
 			if q.get("falling",false) and mm.instance_count==1:
 				falling_nodes.append({"node":node,"item":q.items[0],"base":mm.get_instance_transform(0)})
 			decoration_queue.remove_at(i)
@@ -328,18 +345,86 @@ func _collect(n:Node,found:Dictionary)->void:
 			found[nm]=n.mesh
 	for child in n.get_children():_collect(child,found)
 
+func _inspect_candidates()->Array:
+	var candidates:Array=[]
+	for holder in chunks.values():
+		if not is_instance_valid(holder):continue
+		for n in holder.get_children():
+			if not n is MultiMeshInstance3D or n.is_queued_for_deletion() or not n.is_visible_in_tree() or not n.has_meta("inspect_items"):continue
+			var mm:MultiMesh=n.multimesh
+			if mm==null or mm.mesh==null:continue
+			var items:Array=n.get_meta("inspect_items")
+			for i in range(mini(mm.instance_count,items.size())):
+				var xf:Transform3D=n.global_transform*mm.get_instance_transform(i)
+				if absf(xf.basis.determinant())<.0000001:continue
+				var item:Dictionary=items[i]
+				candidates.append({"id":item.id,"asset":item.asset,"kind":"natural","bounds":mm.mesh.get_aabb(),"transform":xf})
+	if living!=null and living.presenter!=null:candidates.append_array(living.presenter.inspection_candidates())
+	if has_method("construction_inspection_candidates"):candidates.append_array(call("construction_inspection_candidates"))
+	return candidates
+
+func inspect_screen(pos:Vector2)->Dictionary:
+	if map_open or camera==null:return {}
+	var hit:=Pick.nearest(camera.project_ray_origin(pos),camera.project_ray_normal(pos),_inspect_candidates())
+	if hit.is_empty():return {}
+	var observed:Dictionary={}
+	var asset:String=hit.asset
+	if hit.kind=="animal":
+		for actor in living.actor_snapshots:
+			if actor.id!=hit.id:continue
+			observed={"Observed life stage":actor.get("life_stage","unknown"),"Activity":actor.get("action","unknown"),"Age (game days)":int(actor.get("age_days",0)),"Health":"%.0f%%"%(actor.get("health",0)/10.0)}
+			if actor.get("represented_count",1)>1:observed["Visible group represents"]=int(actor.represented_count)
+			break
+		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
+	elif hit.kind=="natural":
+		observed["World object"]="Observed exterior at current location"
+		if living!=null and living.focus_job==null and living.plants!=null:
+			var row:Dictionary=living.plants.view(hit.id)
+			if not row.is_empty():
+				observed["Current growth stage"]=row.get("stage","unknown")
+				observed["Remaining edible units"]=int(row.get("edible",0))
+				observed["Remaining wood units"]=int(row.get("wood",0))
+		if str(hit.id).begins_with("DETAIL:"):observed["Availability"]="Decorative terrain; not an authoritative resource stock."
+	return profile_catalog.inspect(asset,hit.id,observed)
+
+func _tap_profile(pos:Vector2)->void:
+	if Time.get_ticks_msec()-last_pick_ms<100:return
+	last_pick_ms=Time.get_ticks_msec()
+	var selected:=inspect_screen(pos)
+	if not selected.is_empty():profile_panel.open_profile(selected)
+
 func _unhandled_input(e:InputEvent)->void:
 	if map_open:return
+	if e is InputEventMouse and e.device==InputEvent.DEVICE_ID_EMULATION and (touch_index>=0 or Time.get_ticks_msec()-last_touch_ms<250):return
 	if e is InputEventMouseButton:
 		if e.button_index==MOUSE_BUTTON_WHEEL_UP:zoom=clampf(zoom*0.88,35,600)
 		elif e.button_index==MOUSE_BUTTON_WHEEL_DOWN:zoom=clampf(zoom*1.12,35,600)
-		elif e.button_index==MOUSE_BUTTON_LEFT:dragging=e.pressed;last_mouse=e.position
+		elif e.button_index==MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				pointer_start=e.position;pointer_moved=false;dragging=true
+			else:
+				if dragging and not pointer_moved and pointer_start.distance_to(e.position)<12:_tap_profile(e.position)
+				dragging=false
+			last_mouse=e.position
+			return
+		else:return
 	elif e is InputEventMouseMotion and dragging:
-		target+=Vector3(-e.relative.x,0,-e.relative.y)*zoom/550
+		if pointer_start.distance_to(e.position)<12 and not pointer_moved:return
+		pointer_moved=true;target+=Vector3(-e.relative.x,0,-e.relative.y)*zoom/550
+	elif e is InputEventScreenTouch:
+		last_touch_ms=Time.get_ticks_msec()
+		if e.pressed and touch_index<0:
+			touch_index=e.index;pointer_start=e.position;pointer_moved=false
+		elif not e.pressed and touch_index==e.index:
+			if not pointer_moved and pointer_start.distance_to(e.position)<12:_tap_profile(e.position)
+			touch_index=-1
+		return
 	elif e is InputEventScreenDrag:
-		target+=Vector3(-e.relative.x,0,-e.relative.y)*zoom/550
+		last_touch_ms=Time.get_ticks_msec()
+		if pointer_start.distance_to(e.position)<12 and not pointer_moved:return
+		pointer_moved=true;target+=Vector3(-e.relative.x,0,-e.relative.y)*zoom/550
 	elif e is InputEventMagnifyGesture:
-		zoom=clampf(zoom/e.factor,35,600)
+		pointer_moved=true;zoom=clampf(zoom/e.factor,35,600)
 	else:return
 	# Rebase before coordinates are large. Global atlas queries remain double precision.
 	if absf(target.x)>10000 or absf(target.z)>10000:

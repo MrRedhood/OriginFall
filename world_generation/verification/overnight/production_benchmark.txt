@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{"audit":true,"budget":64,"calls":4,"create_ms":9.031,"green_firewood":800,"hash":"b550fdca9b75dccc7a62dd49d589d2e284749c962640b33bfbf64efe7fb88016","jobs":100,"load_ms":33.227,"max_ms":11.236,"p50_ms":0.528,"p95_ms":11.236,"save_bytes":39125,"save_ms":11.711,"work_ms":12.415}
+{"audit":true,"budget":64,"calls":32,"create_ms":238.314,"green_firewood":8000,"hash":"0c66c441f3db3da283a973e74deacc026ba830b82e87a29efde1bd425d891b13","jobs":1000,"load_ms":290.53,"max_ms":17.785,"p50_ms":0.603,"p95_ms":8.982,"save_bytes":388327,"save_ms":219.891,"work_ms":82.445}
+{"audit":true,"budget":64,"calls":64,"create_ms":127.675,"green_firewood":16384,"hash":"b17b744317a41c6594371131f62a47ca258303883ace11939ff67117dd558934","jobs":2048,"load_ms":1353.19,"max_ms":12.669,"p50_ms":0.856,"p95_ms":5.722,"save_bytes":794952,"save_ms":225.849,"work_ms":112.082}

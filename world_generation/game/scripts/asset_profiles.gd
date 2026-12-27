@@ -1,0 +1,68 @@
+class_name OriginFallAssetProfiles
+extends RefCounted
+## Read-only visual catalog. A definition ID is not an instance or ownership ID.
+## Load at most three group_ids; do not eagerly load all art or metadata.
+const BASE = "res://game/data/asset_profiles/"
+const CACHE_LIMIT := 3
+var _cache:Dictionary={}
+var _order:Array[String]=[]
+var _index:Dictionary={}
+var production_catalog
+
+func _init(catalog=null)->void:
+	production_catalog=catalog
+	var parsed=JSON.parse_string(FileAccess.get_file_as_string(BASE+"index.json"))
+	if parsed is Dictionary and parsed.get("schema")==1:_index=parsed
+
+func _group(group_id:String)->Dictionary:
+	if not _index.get("counts",{}).has(group_id):return {}
+	if _cache.has(group_id):
+		_order.erase(group_id);_order.append(group_id);return _cache[group_id]
+	var p=BASE+group_id+".json"
+	if not FileAccess.file_exists(p):return {}
+	var doc=JSON.parse_string(FileAccess.get_file_as_string(p))
+	if not doc is Dictionary or doc.get("schema")!=1 or not doc.get("records") is Dictionary:return {}
+	if doc.records.size()!=int(_index.counts[group_id]):return {}
+	while _order.size()>=CACHE_LIMIT:_cache.erase(_order.pop_front())
+	_cache[group_id]=doc.records;_order.append(group_id)
+	return doc.records
+
+func counts()->Dictionary:
+	return _index.duplicate(true)
+
+func cache_count()->int:
+	return _cache.size()
+
+func definition(asset_id:String)->Dictionary:
+	# Namespace is validated against the immutable manifest, so no arbitrary file path.
+	if asset_id.length()>40:return {}
+	var group_id=asset_id.get_slice("-",0)
+	if group_id in _index.get("sharded_namespaces",[]):
+		var number:=asset_id.get_slice("-",1)
+		if not number.is_valid_int() or int(number)<0:return {}
+		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
+	var row:Dictionary=_group(group_id).get(asset_id,{})
+	return row.duplicate(true)
+
+func recipe_lines(resource_id:String)->Array[String]:
+	var result:Array[String]=[]
+	if production_catalog==null or resource_id.is_empty():return result
+	for recipe in production_catalog.recipes_for_output(resource_id):
+		var needs:Array[String]=[]
+		for id in recipe.inputs:
+			var item:Dictionary=production_catalog.resource(id)
+			needs.append("%s × %d"%[item.get("name",id),int(recipe.inputs[id])])
+		var workstation:Dictionary=production_catalog.workstation(recipe.workstation)
+		var tech:Dictionary=production_catalog.technology(recipe.tech)
+		result.append("%s • %s | %s | %s | %d game hours minimum"%[recipe.name,", ".join(needs),workstation.get("name",recipe.workstation),tech.get("name",recipe.tech),int(recipe.min_hours)])
+	return result
+
+func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dictionary:
+	var p:=definition(asset_id)
+	if p.is_empty():return {}
+	p["asset_id"]=asset_id
+	p["instance_id"]=instance_id
+	p["contract"]=1
+	p["observed"]=observed.duplicate(true)
+	p["recipes"]=recipe_lines(p.get("resource_id",""))
+	return p

@@ -18,3 +18,7 @@ Baseline private main: 6d4e3966179523030f5bfd2c68b10fae6f7a8923. Deadline: 06:00
 ## Verification receipts
 
 This ledger starts at the baseline above. All work listed is pending until a later entry links the actual committed code/art and test evidence. At cutoff report completed, partial, blocked, exact primary counts vs variants and limitations.
+
+### Verified progress — asset inspection and production
+- Initial profile registry: 3,946 checked primary IDs + 20 dedicated juvenile visuals = 3,966 records; 1,910 source-specific building/site profiles, 156 base animals and 293 plant/crop lifecycle profiles; 49 lazy groups, <=3 cached. Actual Godot preview click opens Acorn profile. 4,031 checks; no failed checks in the final run. See `world_generation/ASSET_PROFILES.md` and `verification/overnight/asset_profiles.txt`.
+- Independent production: 2,368 canonical resources, 364 exact ID game recipes across all 11 eras, 268 outputs, 228 external leaf inputs, 19 unresolved raw candidates omitted, no dependency cycles. Actual exhaustive recipe fixtures and bounded ledger tests pass. This verified local core is not yet connected to construction or canonical player stock; that work continues. See `world_generation/PRODUCTION.md` and verification receipts. No physical device claim.

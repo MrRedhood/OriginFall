@@ -1,0 +1,61 @@
+class_name OriginFallAssetProfilePanel
+extends PanelContainer
+## Presentation-only; receives immutable inspection snapshots, never takes stock.
+var title_label:Label
+var body:RichTextLabel
+var current:Dictionary={}
+var close_button:Button
+
+func _ready()->void:
+	set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	offset_left=-365;offset_top=142;offset_right=-12;offset_bottom=-12
+	mouse_filter=Control.MOUSE_FILTER_STOP
+	var style:=StyleBoxFlat.new();style.bg_color=Color("#172b2e");style.border_color=Color("#82b5a1");style.set_border_width_all(1);style.set_corner_radius_all(12)
+	style.content_margin_left=14;style.content_margin_right=14;style.content_margin_top=12;style.content_margin_bottom=12
+	add_theme_stylebox_override("panel",style)
+	var box:=VBoxContainer.new();box.add_theme_constant_override("separation",10);add_child(box)
+	var header:=HBoxContainer.new();box.add_child(header)
+	title_label=Label.new();title_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;title_label.add_theme_font_size_override("font_size",21);header.add_child(title_label)
+	close_button=Button.new();close_button.text="Close";close_button.custom_minimum_size=Vector2(62,44);header.add_child(close_button);close_button.pressed.connect(close_profile)
+	body=RichTextLabel.new();body.bbcode_enabled=false;body.scroll_active=true;body.selection_enabled=true;body.size_flags_vertical=Control.SIZE_EXPAND_FILL;body.add_theme_font_size_override("normal_font_size",16);body.add_theme_color_override("default_color",Color("#ecf5ef"));box.add_child(body)
+	hide()
+
+func close_profile()->void:
+	current={};hide()
+
+func _line(lines:Array[String],caption:String,value:Variant)->void:
+	if value==null:return
+	var v:=str(value)
+	if not v.is_empty():lines.append(caption+"\n"+v)
+
+func open_profile(profile:Dictionary)->bool:
+	if profile.is_empty() or title_label==null:return false
+	current=profile.duplicate(true)
+	title_label.text=str(profile.get("name","Unknown asset"))
+	var lines:Array[String]=[]
+	_line(lines,"Category",profile.get("category",""))
+	_line(lines,"Description",profile.get("description",""))
+	_line(lines,"Uses",profile.get("use",""))
+	_line(lines,"Where to find",profile.get("find",""))
+	_line(lines,"How to obtain",profile.get("acquire",""))
+	_line(lines,"Era / technology",profile.get("era",""))
+	_line(lines,"Availability",profile.get("status",""))
+	if profile.has("lifecycle"):
+		var l:Dictionary=profile.lifecycle
+		lines.append("Life cycle (game days)\nMaturity: %d • lifespan: %d • development: %d\n%s | %s"%[int(l.maturity_days),int(l.lifespan_days),int(l.development_days),l.diet,l.timing_status.replace("_"," ")])
+	if profile.has("plant"):
+		var p:Dictionary=profile.plant
+		lines.append("Growth (game days)\nGermination: %d • maturity: %d • lifespan: %d\nPotential yields: edible %d, wood %d, nectar %d (game units)"%[int(p.germination_days),int(p.growth_days),int(p.lifespan_days),int(p.edible),int(p.wood),int(p.nectar)])
+	var observed:Dictionary=profile.get("observed",{})
+	for key in observed:
+		_line(lines,str(key),observed[key])
+	var recipes:Array=profile.get("recipes",[])
+	if not recipes.is_empty():
+		lines.append("Available catalog recipes\n"+ "\n\n".join(recipes))
+	elif profile.has("resource_id"):
+		lines.append("Recipe\nNo implemented production recipe for this resource yet.")
+	lines.append("Asset ID: "+str(profile.asset_id))
+	if not str(profile.get("instance_id","")).is_empty():lines.append("Instance: "+str(profile.instance_id))
+	body.text="\n\n".join(lines)
+	body.scroll_to_line(0)
+	show();return true
