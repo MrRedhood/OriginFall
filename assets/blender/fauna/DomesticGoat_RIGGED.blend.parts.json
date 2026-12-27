@@ -1,0 +1,32 @@
+{
+  "reconstruct_to": "DomesticGoat_RIGGED.blend",
+  "parts": [
+    {
+      "path": "DomesticGoat_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "dcbb33da2c1111e16136cdf4cf2935861fc8b8c7c4ffd13357d43e08ec482ca4"
+    },
+    {
+      "path": "DomesticGoat_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "32a71e8f07694ef1b1220e9bfa9abb9030dc930f3593c950dfb518862bb826cb"
+    },
+    {
+      "path": "DomesticGoat_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "1df4366a8b90aad0b4fa6bd9373bd61dbcefc1289e822455577b8f438afea183"
+    },
+    {
+      "path": "DomesticGoat_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "285fc22883370855c78aa9e779cdf5f6f4ec0c9811bd6824c854fde4778735ae"
+    },
+    {
+      "path": "DomesticGoat_RIGGED.blend.part05",
+      "size": 1157881,
+      "sha256": "b2dd3f79abbac3d4b607c3ad708aa215d009000f2f9907c21cf4e2bbf36374c9"
+    }
+  ],
+  "size": 15157881,
+  "sha256": "26d790b1fc0e8bd7d805c1854f1ff94f0298e09d923f6cfd4484c225de812ecb"
+}

@@ -1,0 +1,32 @@
+{
+  "reconstruct_to": "DomesticDog_RIGGED.blend",
+  "parts": [
+    {
+      "path": "DomesticDog_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "edc93d40789eedb564c359e78cd19e644a042749a42fd3d558095e1ff2805a21"
+    },
+    {
+      "path": "DomesticDog_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "b675e5ae2cba38080eef4bec82c9e3baff4cbd9805ffcc1ab0f052532e2321e0"
+    },
+    {
+      "path": "DomesticDog_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "53e8edc6bfc70b65652510d813c4fe81e2c703458853431ca463b141936a322a"
+    },
+    {
+      "path": "DomesticDog_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "78192649c8427c02d2f67ea73b2962b30ef30ce0e7f3719dca0a7cf208657ad5"
+    },
+    {
+      "path": "DomesticDog_RIGGED.blend.part05",
+      "size": 1008647,
+      "sha256": "55401b13ee06f9ba05a0c6d1f55018fff9f42709c4f7d7a16525f0833f82d744"
+    }
+  ],
+  "size": 15008647,
+  "sha256": "1b73dd1fb211e8dc47ee56702ce03776468d066ced860142a01e3762340745a2"
+}

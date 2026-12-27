@@ -961,3 +961,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority domestic pig and juvenile boar 007: [docs/assets/priority_domestic_pig_007.md](docs/assets/priority_domestic_pig_007.md) (new priority queue, 2 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority domestic dog, cat, sheep and goat 008: [docs/assets/priority_domestic_animals_008.md](docs/assets/priority_domestic_animals_008.md) (new priority queue, 4 verified primaries). Use named IDs independently and load only the required LOD.

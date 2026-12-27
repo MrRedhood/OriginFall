@@ -673,10 +673,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 14 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Rare-earth mineral separation plant | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 30 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Blacksmith tool shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 47 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medicine manufacturing workshop exterior | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 53 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic dog primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 54 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic cat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 56 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic sheep primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 57 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic goat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 64 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Honeybee colony and hive visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 65 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild river fish school visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 76 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Industrial chemical storage tank farm | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
@@ -2375,3 +2371,15 @@ Latest checked primary count: **3383**. These checked rows are no longer in the 
 | ✅ | Wild boar juvenile variant | PAN-000054 | [Priority domestic pig and juvenile boar 007](docs/assets/priority_domestic_pig_007.md) |
 
 Latest checked primary count: **3385**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority domestic dog, cat, sheep and goat 008
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Domestic dog primary animal model | PAN-000049 | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
+| ✅ | Domestic cat primary animal model | PAN-000050 | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
+| ✅ | Domestic sheep primary animal model | PAN-000051 | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
+| ✅ | Domestic goat primary animal model | PAN-000052 | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
+
+Latest checked primary count: **3389**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

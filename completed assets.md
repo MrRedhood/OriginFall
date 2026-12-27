@@ -30,11 +30,11 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
-| Animals and wildlife – priority additions | 50 | [Priority domestic pig and juvenile boar 007](docs/assets/priority_domestic_pig_007.md) |
+| Animals and wildlife – priority additions | 54 | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3385** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3389** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3706,3 +3706,13 @@
 |---|---|---|---|
 | ✅ | PAN-000053 | Domestic pig primary animal model | [Priority domestic pig and juvenile boar 007](docs/assets/priority_domestic_pig_007.md) |
 | ✅ | PAN-000054 | Wild boar juvenile variant | [Priority domestic pig and juvenile boar 007](docs/assets/priority_domestic_pig_007.md) |
+
+
+### Priority domestic dog, cat, sheep and goat 008 — 4 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PAN-000049 | Domestic dog primary animal model | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
+| ✅ | PAN-000050 | Domestic cat primary animal model | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
+| ✅ | PAN-000051 | Domestic sheep primary animal model | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |
+| ✅ | PAN-000052 | Domestic goat primary animal model | [Priority domestic dog, cat, sheep and goat 008](docs/assets/priority_domestic_animals_008.md) |

@@ -1,0 +1,32 @@
+{
+  "reconstruct_to": "Sheep_RIGGED.blend",
+  "parts": [
+    {
+      "path": "Sheep_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "39793ee49a08e81fad16f75c17e63de9efa8880a6975e11b8b7bcc0d6e7b344d"
+    },
+    {
+      "path": "Sheep_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "6e1b1994c4341e92fa6b3c42b4bf6d901bd60d0157ba12ccb5926bf1546facd0"
+    },
+    {
+      "path": "Sheep_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "6a9bd4ae0d12da3fb99263d433a849b61a901393e3a80fe212bd6eb87867cf75"
+    },
+    {
+      "path": "Sheep_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "5270e6416197a58ace060deca1ec8e2d0aa305f554e8badb0410881dfa3cc5a2"
+    },
+    {
+      "path": "Sheep_RIGGED.blend.part05",
+      "size": 2310145,
+      "sha256": "96c7836b946bce3b0fb71cdb8d03b4e30b1fd2cc5be7490776b564daf39a27ba"
+    }
+  ],
+  "size": 16310145,
+  "sha256": "4049dc831cd2f8decd97dc2d4da1d3a784f51156100a42fb72e4fbdafec2e34e"
+}

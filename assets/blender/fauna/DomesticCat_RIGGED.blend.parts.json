@@ -1,0 +1,32 @@
+{
+  "reconstruct_to": "DomesticCat_RIGGED.blend",
+  "parts": [
+    {
+      "path": "DomesticCat_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "61f35f3b0bc5f3e2f7f338fd44e6af4bdb3e7680e984d92aaf17e8ed0bb537f6"
+    },
+    {
+      "path": "DomesticCat_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "7953e87f6f1d83d2cf4f6da8ec59587c5e3f38e6cbf70aa95634c99a5bbdfde2"
+    },
+    {
+      "path": "DomesticCat_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "d51b6074d0d78abf898a8f5f873d16d26ff084b81118ebe6c2af1617fd9f1ed4"
+    },
+    {
+      "path": "DomesticCat_RIGGED.blend.part04",
+      "size": 3500000,
+      "sha256": "d863b30d32cb795ffc5cdb3ec3807083c2a5294c58abfff6a59dbd74dc9d2ca0"
+    },
+    {
+      "path": "DomesticCat_RIGGED.blend.part05",
+      "size": 1984554,
+      "sha256": "3967f08adae9d6dbd09ff2ca0435681a7be006c35324fdd007c75e519e49569f"
+    }
+  ],
+  "size": 15984554,
+  "sha256": "6e5ec075d51a97e024c05b2891735306bb992d39d2209030559efdaed78d769c"
+}

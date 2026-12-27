@@ -1,0 +1,8 @@
+{
+  "key": "sheep",
+  "title": "Sheep",
+  "id": "PAN-000051",
+  "name": "Domestic sheep primary animal model",
+  "cutoff": 0.009,
+  "row": "| 56 | \u2b1c Missing visual not confirmed \u2014 check then create | Animals and husbandry | Domestic sheep primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |"
+}
