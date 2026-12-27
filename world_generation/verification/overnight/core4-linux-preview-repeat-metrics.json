@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "command": [
+    "/workspace/scratch/df75830e3e3b/overnight_android/toolchain_script_test/godot/Godot_v4.8-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "final_core4_stage",
+    "--",
+    "--preview-probe-exit"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 10.290222940002423,
+  "cpu_user_seconds": 8.659824,
+  "cpu_system_seconds": 0.43467,
+  "peak_child_rss_kib": 286812,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu_count": 9,
+  "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result"
+}

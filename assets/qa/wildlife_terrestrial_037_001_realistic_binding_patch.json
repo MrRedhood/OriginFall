@@ -1,0 +1,890 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+  "old_mobile_sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+  "new_mobile_sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001_HQ.glb",
+  "HQ_sha256": "514af7a48f2b5d179f77103adce4af2c59002c36b11336fe943a6a393a25120b",
+  "source": "assets/blender/fauna/Wildlife_Terrestrial_037_001_REALISTIC.blend.parts.json",
+  "source_sha256": "fb6ff1a1e4afb384ec7c76489f3ce1f31db2216e7da124c8df4af3a39fdbe3c8",
+  "affected_ids": [
+    "FAU-000037",
+    "FAU-000038",
+    "FAU-000039",
+    "FAU-000041",
+    "FAU-000042",
+    "FAU-000043",
+    "FAU-000044",
+    "FAU-000045",
+    "FAU-000046",
+    "FAU-000047",
+    "FAU-000048",
+    "FAU-000050",
+    "FAU-000052",
+    "FAU-000053",
+    "FAU-000055",
+    "FAU-000056"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": false,
+  "per_id": {
+    "FAU-000037": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000037_independent_walk",
+        "FAU-000037_independent_run"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000037_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000037_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000037_independent_run"
+        }
+      }
+    },
+    "FAU-000038": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09"
+      ],
+      "added_bones": [
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09"
+      ],
+      "added_native_clips": [
+        "FAU-000038_articulated_slither",
+        "FAU-000038_articulated_escape"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000038_articulated_slither"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000038_articulated_escape"
+        }
+      }
+    },
+    "FAU-000039": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09",
+        "axial_10"
+      ],
+      "added_bones": [
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09",
+        "axial_10"
+      ],
+      "added_native_clips": [
+        "FAU-000039_articulated_slither",
+        "FAU-000039_articulated_escape"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000039_articulated_slither"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000039_articulated_escape"
+        }
+      }
+    },
+    "FAU-000041": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000041_tortoise_crawl",
+        "FAU-000041_tortoise_hurry"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000041_tortoise_crawl"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000041_tortoise_hurry"
+        }
+      }
+    },
+    "FAU-000042": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000042_amphibian_walk",
+        "FAU-000042_hindlimb_bound",
+        "FAU-000042_amphibian_swim"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000042_amphibian_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000042_hindlimb_bound"
+        },
+        "swim": {
+          "kind": "native",
+          "clip": "FAU-000042_amphibian_swim"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000042_hindlimb_bound"
+        }
+      }
+    },
+    "FAU-000043": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000043_independent_walk",
+        "FAU-000043_independent_run",
+        "FAU-000043_amphibian_swim"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000043_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000043_independent_run"
+        },
+        "swim": {
+          "kind": "native",
+          "clip": "FAU-000043_amphibian_swim"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000043_independent_run"
+        }
+      }
+    },
+    "FAU-000044": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000044_independent_walk",
+        "FAU-000044_independent_run"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000044_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000044_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000044_independent_run"
+        }
+      }
+    },
+    "FAU-000045": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000045_independent_walk",
+        "FAU-000045_independent_run"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000045_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000045_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000045_independent_run"
+        }
+      }
+    },
+    "FAU-000046": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000046_independent_walk",
+        "FAU-000046_independent_run"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000046_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000046_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000046_independent_run"
+        }
+      }
+    },
+    "FAU-000047": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000047_independent_walk",
+        "FAU-000047_independent_run"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000047_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000047_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000047_independent_run"
+        }
+      }
+    },
+    "FAU-000048": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000048_independent_walk",
+        "FAU-000048_independent_run"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000048_independent_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000048_independent_run"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000048_independent_run"
+        }
+      }
+    },
+    "FAU-000050": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_elbow_L",
+        "wing_wrist_L",
+        "wing_R",
+        "wing_elbow_R",
+        "wing_wrist_R"
+      ],
+      "added_bones": [
+        "wing_elbow_L",
+        "wing_wrist_L",
+        "wing_elbow_R",
+        "wing_wrist_R"
+      ],
+      "added_native_clips": [
+        "FAU-000050_articulated_wingbeat"
+      ],
+      "action_overrides": {
+        "fly": {
+          "kind": "native",
+          "clip": "FAU-000050_articulated_wingbeat"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000050_articulated_wingbeat"
+        }
+      }
+    },
+    "FAU-000052": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "wing_R",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
+      ],
+      "added_bones": [
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000052_tripod_walk",
+        "FAU-000052_tripod_fast"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000052_tripod_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000052_tripod_fast"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000052_tripod_fast"
+        }
+      }
+    },
+    "FAU-000053": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "wing_R",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
+      ],
+      "added_bones": [
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
+      ],
+      "added_native_clips": [
+        "FAU-000053_tripod_walk",
+        "FAU-000053_tripod_fast"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000053_tripod_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000053_tripod_fast"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000053_tripod_fast"
+        }
+      }
+    },
+    "FAU-000055": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "wing_R",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot",
+        "hindwing_L",
+        "hindwing_R"
+      ],
+      "added_bones": [
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot",
+        "hindwing_L",
+        "hindwing_R"
+      ],
+      "added_native_clips": [
+        "FAU-000055_tripod_walk",
+        "FAU-000055_tripod_fast",
+        "FAU-000055_four_wing_phase_flight"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000055_tripod_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000055_tripod_fast"
+        },
+        "fly": {
+          "kind": "native",
+          "clip": "FAU-000055_four_wing_phase_flight"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000055_tripod_fast"
+        }
+      }
+    },
+    "FAU-000056": {
+      "bones": [
+        "body",
+        "head",
+        "tail",
+        "wing_L",
+        "wing_R",
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07"
+      ],
+      "added_bones": [
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07"
+      ],
+      "added_native_clips": [
+        "FAU-000056_peristaltic_crawl",
+        "FAU-000056_peristaltic_fast"
+      ],
+      "action_overrides": {
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000056_peristaltic_crawl"
+        },
+        "flee": {
+          "kind": "native",
+          "clip": "FAU-000056_peristaltic_fast"
+        }
+      }
+    }
+  },
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0,
+  "optional_HQ_parts_manifest": "assets/runtime/fauna/Wildlife_Terrestrial_037_001_HQ.glb.parts.json",
+  "optional_HQ_direct_path_is_archival": true
+}

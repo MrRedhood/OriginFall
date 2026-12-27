@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import struct
+import subprocess
 
 MAX_SOURCE_BYTES = 360 * 1024**2  # bounded raw staged GLBs, not measured runtime RAM
 MAX_ASSET_PACKS = 220  # 178 projected exact checked packs (current 148 + 18 station + 12 juveniles); allow bounded additions, retain 360 MiB raw cap
@@ -39,6 +40,42 @@ def sha256(path):
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+def git_blob_sha1(path):
+    """Hash exactly the committed regular Git blob, no local git object writes."""
+    h=hashlib.sha1()
+    h.update(f"blob {path.stat().st_size}\0".encode("ascii"))
+    with path.open("rb") as f:
+        for block in iter(lambda:f.read(1<<20),b""):
+            h.update(block)
+    return h.hexdigest()
+
+def verify_git_snapshot(repo_root, commit, files):
+    """Verify worktree paths against the immutable commit's tree metadata."""
+    if not files:
+        raise ValueError("No Git paths to verify")
+    if len(files)>4096:
+        raise ValueError("Too many source files for bounded commit validation")
+    head=subprocess.check_output(["git","-C",str(repo_root),"rev-parse","HEAD"],text=True,timeout=60).strip()
+    if head!=commit:
+        raise ValueError("Git HEAD does not match requested exact source commit")
+    metadata=subprocess.check_output(["git","-C",str(repo_root),"ls-tree","-r","--full-tree","-z",commit,"--",*sorted(files)],timeout=60)
+    expected={}
+    for record in metadata.split(b"\0"):
+        if not record:continue
+        info,raw_path=record.split(b"\t",1)
+        mode,kind,oid=info.decode("ascii").split(" ")
+        path=raw_path.decode("utf-8")
+        if path in expected or kind!="blob" or mode not in ("100644","100755") or not re.fullmatch(r"[a-f0-9]{40}",oid):
+            raise ValueError("Not an ordinary committed source blob: "+path)
+        expected[path]=oid
+    if set(expected)!=set(files):
+        raise ValueError("Missing committed source paths: "+str(sorted(set(files)-set(expected))[:10]))
+    for path in sorted(files):
+        origin=files[path]
+        if origin.is_symlink() or not origin.is_file() or git_blob_sha1(origin)!=expected[path]:
+            raise ValueError("Working source differs from exact Git commit: "+path)
+    return expected
 
 def safe_rel(path):
     # Avoid any expansion or sparse-checkout wildcard injection.
@@ -142,6 +179,7 @@ def source_paths(project):
     if index.get("schema") != 1:
         raise ValueError("Unknown asset profile index version")
     paths.append(Path("game/data/asset_profiles/index.json"))
+    paths.append(Path("game/data/asset_profiles/search_index.json"))
     for shard in sorted(index["counts"]):
         if not re.fullmatch(r"[A-Z0-9_]+", shard):
             raise ValueError("Unsafe asset profile shard key")
@@ -255,19 +293,35 @@ def main():
     if icon_total>MAX_ICON_BYTES:raise ValueError("Icon source budget exceeded")
     if src_total > MAX_SOURCE_BYTES:
         raise ValueError(f"Asset source size exceeds deliberate preview cap: {src_total}")
+    verified_blobs={}
+    if args.source_commit and not args.from_staged:
+        if overrides:
+            raise ValueError("Exact repository build cannot substitute uncommitted export harness files")
+        files={str((project/rel).relative_to(root)):project/rel for rel in paths}
+        files.update({item["repo_path"]:Path(item["_src"]) for item in assets+icons})
+        verified_blobs=verify_git_snapshot(root,args.source_commit,files)
+    report = {"schema": 1, "source_commit":args.source_commit, "source_git_verification":"verified_exact_commit" if verified_blobs else "external_verification_required" if args.source_commit else "local_uncommitted_stage", "verified_git_blob_count":len(verified_blobs), "asset_packs": [], "icon_atlases": [], "runtime_sources": [], "raw_glb_bytes": src_total, "runtime_data_bytes": data_size,"icon_bytes":icon_total}
     dest.mkdir(parents=True)
-    report = {"schema": 1, "source_commit":args.source_commit, "asset_packs": [], "icon_atlases": [], "runtime_sources": [], "raw_glb_bytes": src_total, "runtime_data_bytes": data_size,"icon_bytes":icon_total}
     for rel in paths:
         dst = dest / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(overrides.get(str(rel),project / rel), dst)
-        report["runtime_sources"].append({"path": str(rel), "sha256": sha256(dst), "bytes": dst.stat().st_size})
+        row={"path": str(rel), "sha256": sha256(dst), "bytes": dst.stat().st_size}
+        if verified_blobs:
+            oid=verified_blobs[str((project/rel).relative_to(root))]
+            if git_blob_sha1(dst)!=oid:raise ValueError("Staged runtime source changed: "+str(rel))
+            row["verified_git_blob_sha1"]=oid
+        report["runtime_sources"].append(row)
     for item in assets+icons:
         dst = dest / item["target"]
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(item.pop("_src"), dst)
         if sha256(dst) != item["actual_sha256"]:
             raise ValueError(f"Asset copy failed integrity check: {dst}")
+        if verified_blobs:
+            oid=verified_blobs[item["repo_path"]]
+            if git_blob_sha1(dst)!=oid:raise ValueError("Staged runtime pack changed: "+item["repo_path"])
+            item["verified_git_blob_sha1"]=oid
         report["icon_atlases" if item in icons else "asset_packs"].append(item)
     # Add an observational probe in the export stage only. Actual preview main scene
     # runs unchanged; no auto gameplay, stock grants, remote connection or UI automation.
@@ -292,7 +346,7 @@ def main():
     report["export_project_sha256"] = sha256(config)
     report_path = dest.parent / (dest.name + ".manifest.json")
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("ANDROID_STAGE_OK", len(assets), "exact packs", src_total, "raw GLB bytes", len(paths), "runtime files", data_size, "data bytes",len(icons),"icon atlases",icon_total,"icon bytes")
+    print("ANDROID_STAGE_OK", len(assets), "exact packs", src_total, "raw GLB bytes", len(paths), "runtime files", data_size, "data bytes",len(icons),"icon atlases",icon_total,"icon bytes",len(verified_blobs),"verified Git blobs")
 
 if __name__ == "__main__":
     main()

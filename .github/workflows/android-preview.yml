@@ -110,8 +110,8 @@ jobs:
           import json, pathlib, sys
           text=pathlib.Path(sys.argv[1]).read_text()
           lines=[line.split("ORIGINFALL_PREVIEW_PROBE_RESULT ",1)[1] for line in text.splitlines() if "ORIGINFALL_PREVIEW_PROBE_RESULT " in line]
-          assert len(lines)==1 and "ORIGINFALL_MENU_HOME " in text and "ORIGINFALL_MENU_PLAY " in text
-          report=json.loads(lines[0]); assert report["ok"] and report["actual_menu"] and report["world_seed"]=="20261227" and report["missing_packs"]==0
+          assert len(lines)==1 and "ORIGINFALL_MENU_HOME " in text and "ORIGINFALL_MENU_PLAY " in text and "ORIGINFALL_MENU_RETURN_OK" in text
+          report=json.loads(lines[0]); assert report["ok"] and report["actual_menu"] and report["world_seed"]=="20261227" and report["missing_packs"]==0 and report["pending_animal_packs"]==0 and report["failed_animal_packs"]==0
           assert "SCRIPT ERROR:" not in text and "Parse Error:" not in text
           pathlib.Path(sys.argv[2]).write_text(json.dumps(report,indent=2))
           print("LINUX_ACTUAL_PREVIEW_OK",report["chunks"],report["animal_entities"],report["plant_entities"])

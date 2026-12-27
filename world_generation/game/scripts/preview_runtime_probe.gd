@@ -137,4 +137,23 @@ func _process(_delta:float)->void:
 	var p95:=float(sorted[clampi(ceili(sorted.size()*0.95)-1,0,sorted.size()-1)]) if not sorted.is_empty() else -1.0
 	var report={"schema":1,"ok":ok,"elapsed_ms":now-_started,"world_elapsed_ms":now-_world_started,"world_seed":_world_seed_text,"actual_menu":_has_menu,"settled_ms":_ready_at-_started if _ready_at>=0 else -1,"chunks":chunk_count,"expected_chunks":needed_count,"animal_entities":actor_count,"plant_entities":plant_count,"rendered_animals":rendered,"life_ready":life_ready,"workshop_ready":workshop_ready,"ui_ready":ui_ready,"missing_packs":missing_count,"pending_pack_requests":pending_count,"pending_animal_packs":animal_pending_count,"failed_animal_packs":animal_failed_count,"pending_decorations":decoration_count,"max_chunk_apply_ms":chunk_apply_max_ms,"max_decoration_apply_ms":decoration_apply_max_ms,"process_frame_samples":sorted.size(),"p95_process_frame_ms":p95,"static_memory_bytes":OS.get_static_memory_usage(),"static_memory_peak_bytes":OS.get_static_memory_peak_usage(),"renderer":RenderingServer.get_current_rendering_method(),"engine":str(Engine.get_version_info().get("string","")),"os":OS.get_name()}
 	print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify(report))
-	if _exit_after:get_tree().quit(0 if ok else 1)
+	if _exit_after:call_deferred("_finish_headless",ok,active,scene)
+
+func _finish_headless(ok:bool,controller:Node,scene:Node)->void:
+	# Exercise the ordinary menu-return lifetime instead of destroying the
+	# entire scene tree while RenderServer/threaded resource work is unwinding.
+	if ok and _has_menu and is_instance_valid(controller) and is_instance_valid(scene):
+		var menu_button=_p(scene,"menu_button")
+		var dialog=_p(scene,"leave_dialog")
+		if menu_button is Button and dialog is ConfirmationDialog:
+			menu_button.pressed.emit()
+			await get_tree().process_frame
+			if dialog.visible:dialog.confirmed.emit()
+			await get_tree().process_frame
+			await get_tree().process_frame
+			if _p(controller,"world")!=null:
+				print("ORIGINFALL_MENU_RETURN_ERROR")
+				get_tree().quit(1)
+				return
+			print("ORIGINFALL_MENU_RETURN_OK")
+	get_tree().quit(0 if ok else 1)

@@ -1,0 +1,1444 @@
+{
+  "blender": "4.3.2",
+  "primary_count": 16,
+  "canonical_ids_unchanged": true,
+  "canonical_original_rig_rest_preserved": true,
+  "added_gait_joints_and_native_actions": {
+    "FAU-000037": {
+      "native_clips": [
+        "FAU-000037_independent_walk",
+        "FAU-000037_independent_run"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000037_independent_walk",
+        "run": "FAU-000037_independent_run",
+        "flee": "FAU-000037_independent_run"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000038": {
+      "native_clips": [
+        "FAU-000038_articulated_slither",
+        "FAU-000038_articulated_escape"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000038_articulated_slither",
+        "flee": "FAU-000038_articulated_escape"
+      },
+      "added_bones": [
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09"
+      ]
+    },
+    "FAU-000039": {
+      "native_clips": [
+        "FAU-000039_articulated_slither",
+        "FAU-000039_articulated_escape"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000039_articulated_slither",
+        "flee": "FAU-000039_articulated_escape"
+      },
+      "added_bones": [
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09",
+        "axial_10"
+      ]
+    },
+    "FAU-000041": {
+      "native_clips": [
+        "FAU-000041_tortoise_crawl",
+        "FAU-000041_tortoise_hurry"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000041_tortoise_crawl",
+        "flee": "FAU-000041_tortoise_hurry"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000042": {
+      "native_clips": [
+        "FAU-000042_amphibian_walk",
+        "FAU-000042_hindlimb_bound",
+        "FAU-000042_amphibian_swim"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000042_amphibian_walk",
+        "run": "FAU-000042_hindlimb_bound",
+        "swim": "FAU-000042_amphibian_swim",
+        "flee": "FAU-000042_hindlimb_bound"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000043": {
+      "native_clips": [
+        "FAU-000043_independent_walk",
+        "FAU-000043_independent_run",
+        "FAU-000043_amphibian_swim"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000043_independent_walk",
+        "run": "FAU-000043_independent_run",
+        "swim": "FAU-000043_amphibian_swim",
+        "flee": "FAU-000043_independent_run"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000044": {
+      "native_clips": [
+        "FAU-000044_independent_walk",
+        "FAU-000044_independent_run"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000044_independent_walk",
+        "run": "FAU-000044_independent_run",
+        "flee": "FAU-000044_independent_run"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000045": {
+      "native_clips": [
+        "FAU-000045_independent_walk",
+        "FAU-000045_independent_run"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000045_independent_walk",
+        "run": "FAU-000045_independent_run",
+        "flee": "FAU-000045_independent_run"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000046": {
+      "native_clips": [
+        "FAU-000046_independent_walk",
+        "FAU-000046_independent_run"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000046_independent_walk",
+        "run": "FAU-000046_independent_run",
+        "flee": "FAU-000046_independent_run"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000047": {
+      "native_clips": [
+        "FAU-000047_independent_walk",
+        "FAU-000047_independent_run"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000047_independent_walk",
+        "run": "FAU-000047_independent_run",
+        "flee": "FAU-000047_independent_run"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000048": {
+      "native_clips": [
+        "FAU-000048_independent_walk",
+        "FAU-000048_independent_run"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000048_independent_walk",
+        "run": "FAU-000048_independent_run",
+        "flee": "FAU-000048_independent_run"
+      },
+      "added_bones": [
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
+      ]
+    },
+    "FAU-000050": {
+      "native_clips": [
+        "FAU-000050_articulated_wingbeat"
+      ],
+      "action_mapping": {
+        "fly": "FAU-000050_articulated_wingbeat",
+        "flee": "FAU-000050_articulated_wingbeat"
+      },
+      "added_bones": [
+        "wing_elbow_L",
+        "wing_wrist_L",
+        "wing_elbow_R",
+        "wing_wrist_R"
+      ]
+    },
+    "FAU-000052": {
+      "native_clips": [
+        "FAU-000052_tripod_walk",
+        "FAU-000052_tripod_fast"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000052_tripod_walk",
+        "run": "FAU-000052_tripod_fast",
+        "flee": "FAU-000052_tripod_fast"
+      },
+      "added_bones": [
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
+      ]
+    },
+    "FAU-000053": {
+      "native_clips": [
+        "FAU-000053_tripod_walk",
+        "FAU-000053_tripod_fast"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000053_tripod_walk",
+        "run": "FAU-000053_tripod_fast",
+        "flee": "FAU-000053_tripod_fast"
+      },
+      "added_bones": [
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
+      ]
+    },
+    "FAU-000055": {
+      "native_clips": [
+        "FAU-000055_tripod_walk",
+        "FAU-000055_tripod_fast",
+        "FAU-000055_four_wing_phase_flight"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000055_tripod_walk",
+        "run": "FAU-000055_tripod_fast",
+        "fly": "FAU-000055_four_wing_phase_flight",
+        "flee": "FAU-000055_tripod_fast"
+      },
+      "added_bones": [
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot",
+        "hindwing_L",
+        "hindwing_R"
+      ]
+    },
+    "FAU-000056": {
+      "native_clips": [
+        "FAU-000056_peristaltic_crawl",
+        "FAU-000056_peristaltic_fast"
+      ],
+      "action_mapping": {
+        "walk": "FAU-000056_peristaltic_crawl",
+        "flee": "FAU-000056_peristaltic_fast"
+      },
+      "added_bones": [
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "FAU-000037",
+      "name": "Komodo dragon",
+      "profile": "komodo",
+      "representative_length_scale_m": 1.55,
+      "triangles": {
+        "MASTER": 34512,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000037_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000037_behavior",
+        "FAU-000037_independent_walk",
+        "FAU-000037_independent_run"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000037_independent_walk",
+          "FAU-000037_independent_run"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000037_independent_walk",
+          "run": "FAU-000037_independent_run",
+          "flee": "FAU-000037_independent_run"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000038",
+      "name": "Python",
+      "profile": "python",
+      "representative_length_scale_m": 1.1,
+      "triangles": {
+        "MASTER": 12468,
+        "HQ": 4644,
+        "R0": 1400,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000038_rig",
+      "bones": 15,
+      "native_clips": [
+        "FAU-000038_behavior",
+        "FAU-000038_articulated_slither",
+        "FAU-000038_articulated_escape"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000038_articulated_slither",
+          "FAU-000038_articulated_escape"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000038_articulated_slither",
+          "flee": "FAU-000038_articulated_escape"
+        },
+        "added_bones": [
+          "axial_00",
+          "axial_01",
+          "axial_02",
+          "axial_03",
+          "axial_04",
+          "axial_05",
+          "axial_06",
+          "axial_07",
+          "axial_08",
+          "axial_09"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000039",
+      "name": "Cobra",
+      "profile": "cobra",
+      "representative_length_scale_m": 0.78,
+      "triangles": {
+        "MASTER": 13548,
+        "HQ": 5004,
+        "R0": 1496,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000039_rig",
+      "bones": 16,
+      "native_clips": [
+        "FAU-000039_behavior",
+        "FAU-000039_articulated_slither",
+        "FAU-000039_articulated_escape"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000039_articulated_slither",
+          "FAU-000039_articulated_escape"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000039_articulated_slither",
+          "flee": "FAU-000039_articulated_escape"
+        },
+        "added_bones": [
+          "axial_00",
+          "axial_01",
+          "axial_02",
+          "axial_03",
+          "axial_04",
+          "axial_05",
+          "axial_06",
+          "axial_07",
+          "axial_08",
+          "axial_09",
+          "axial_10"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000041",
+      "name": "Tortoise",
+      "profile": "tortoise",
+      "representative_length_scale_m": 0.48,
+      "triangles": {
+        "MASTER": 39372,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000041_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000041_behavior",
+        "FAU-000041_tortoise_crawl",
+        "FAU-000041_tortoise_hurry"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000041_tortoise_crawl",
+          "FAU-000041_tortoise_hurry"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000041_tortoise_crawl",
+          "flee": "FAU-000041_tortoise_hurry"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000042",
+      "name": "Frog",
+      "profile": "frog",
+      "representative_length_scale_m": 0.12,
+      "triangles": {
+        "MASTER": 29248,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000042_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000042_behavior",
+        "FAU-000042_amphibian_walk",
+        "FAU-000042_hindlimb_bound",
+        "FAU-000042_amphibian_swim"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000042_amphibian_walk",
+          "FAU-000042_hindlimb_bound",
+          "FAU-000042_amphibian_swim"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000042_amphibian_walk",
+          "run": "FAU-000042_hindlimb_bound",
+          "swim": "FAU-000042_amphibian_swim",
+          "flee": "FAU-000042_hindlimb_bound"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000043",
+      "name": "Salamander",
+      "profile": "salamander",
+      "representative_length_scale_m": 0.2,
+      "triangles": {
+        "MASTER": 31432,
+        "HQ": 8448,
+        "R0": 1489,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000043_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000043_behavior",
+        "FAU-000043_independent_walk",
+        "FAU-000043_independent_run",
+        "FAU-000043_amphibian_swim"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000043_independent_walk",
+          "FAU-000043_independent_run",
+          "FAU-000043_amphibian_swim"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000043_independent_walk",
+          "run": "FAU-000043_independent_run",
+          "swim": "FAU-000043_amphibian_swim",
+          "flee": "FAU-000043_independent_run"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000044",
+      "name": "Hedgehog",
+      "profile": "hedgehog",
+      "representative_length_scale_m": 0.25,
+      "triangles": {
+        "MASTER": 56168,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000044_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000044_behavior",
+        "FAU-000044_independent_walk",
+        "FAU-000044_independent_run"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000044_independent_walk",
+          "FAU-000044_independent_run"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000044_independent_walk",
+          "run": "FAU-000044_independent_run",
+          "flee": "FAU-000044_independent_run"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000045",
+      "name": "Porcupine",
+      "profile": "porcupine",
+      "representative_length_scale_m": 0.66,
+      "triangles": {
+        "MASTER": 50816,
+        "HQ": 8449,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000045_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000045_behavior",
+        "FAU-000045_independent_walk",
+        "FAU-000045_independent_run"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000045_independent_walk",
+          "FAU-000045_independent_run"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000045_independent_walk",
+          "run": "FAU-000045_independent_run",
+          "flee": "FAU-000045_independent_run"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000046",
+      "name": "Mole",
+      "profile": "mole",
+      "representative_length_scale_m": 0.16,
+      "triangles": {
+        "MASTER": 32752,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000046_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000046_behavior",
+        "FAU-000046_independent_walk",
+        "FAU-000046_independent_run"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000046_independent_walk",
+          "FAU-000046_independent_run"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000046_independent_walk",
+          "run": "FAU-000046_independent_run",
+          "flee": "FAU-000046_independent_run"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000047",
+      "name": "Squirrel",
+      "profile": "squirrel",
+      "representative_length_scale_m": 0.28,
+      "triangles": {
+        "MASTER": 38288,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000047_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000047_behavior",
+        "FAU-000047_independent_walk",
+        "FAU-000047_independent_run"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000047_independent_walk",
+          "FAU-000047_independent_run"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000047_independent_walk",
+          "run": "FAU-000047_independent_run",
+          "flee": "FAU-000047_independent_run"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000048",
+      "name": "Rat",
+      "profile": "rat",
+      "representative_length_scale_m": 0.25,
+      "triangles": {
+        "MASTER": 34472,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000048_rig",
+      "bones": 17,
+      "native_clips": [
+        "FAU-000048_behavior",
+        "FAU-000048_independent_walk",
+        "FAU-000048_independent_run"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000048_independent_walk",
+          "FAU-000048_independent_run"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000048_independent_walk",
+          "run": "FAU-000048_independent_run",
+          "flee": "FAU-000048_independent_run"
+        },
+        "added_bones": [
+          "limb_front_L_upper",
+          "limb_front_L_lower",
+          "limb_front_L_foot",
+          "limb_hind_L_upper",
+          "limb_hind_L_lower",
+          "limb_hind_L_foot",
+          "limb_front_R_upper",
+          "limb_front_R_lower",
+          "limb_front_R_foot",
+          "limb_hind_R_upper",
+          "limb_hind_R_lower",
+          "limb_hind_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000050",
+      "name": "Bat",
+      "profile": "bat",
+      "representative_length_scale_m": 0.26,
+      "triangles": {
+        "MASTER": 27800,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000050_rig",
+      "bones": 9,
+      "native_clips": [
+        "FAU-000050_behavior",
+        "FAU-000050_articulated_wingbeat"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000050_articulated_wingbeat"
+        ],
+        "action_mapping": {
+          "fly": "FAU-000050_articulated_wingbeat",
+          "flee": "FAU-000050_articulated_wingbeat"
+        },
+        "added_bones": [
+          "wing_elbow_L",
+          "wing_wrist_L",
+          "wing_elbow_R",
+          "wing_wrist_R"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000052",
+      "name": "Ant",
+      "profile": "ant",
+      "representative_length_scale_m": 0.009,
+      "triangles": {
+        "MASTER": 16380,
+        "HQ": 7096,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000052_rig",
+      "bones": 23,
+      "native_clips": [
+        "FAU-000052_behavior",
+        "FAU-000052_tripod_walk",
+        "FAU-000052_tripod_fast"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000052_tripod_walk",
+          "FAU-000052_tripod_fast"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000052_tripod_walk",
+          "run": "FAU-000052_tripod_fast",
+          "flee": "FAU-000052_tripod_fast"
+        },
+        "added_bones": [
+          "limb_leg_0_L_upper",
+          "limb_leg_0_L_lower",
+          "limb_leg_0_L_foot",
+          "limb_leg_1_L_upper",
+          "limb_leg_1_L_lower",
+          "limb_leg_1_L_foot",
+          "limb_leg_2_L_upper",
+          "limb_leg_2_L_lower",
+          "limb_leg_2_L_foot",
+          "limb_leg_0_R_upper",
+          "limb_leg_0_R_lower",
+          "limb_leg_0_R_foot",
+          "limb_leg_1_R_upper",
+          "limb_leg_1_R_lower",
+          "limb_leg_1_R_foot",
+          "limb_leg_2_R_upper",
+          "limb_leg_2_R_lower",
+          "limb_leg_2_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000053",
+      "name": "Termite",
+      "profile": "termite",
+      "representative_length_scale_m": 0.0065,
+      "triangles": {
+        "MASTER": 16092,
+        "HQ": 7096,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000053_rig",
+      "bones": 23,
+      "native_clips": [
+        "FAU-000053_behavior",
+        "FAU-000053_tripod_walk",
+        "FAU-000053_tripod_fast"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000053_tripod_walk",
+          "FAU-000053_tripod_fast"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000053_tripod_walk",
+          "run": "FAU-000053_tripod_fast",
+          "flee": "FAU-000053_tripod_fast"
+        },
+        "added_bones": [
+          "limb_leg_0_L_upper",
+          "limb_leg_0_L_lower",
+          "limb_leg_0_L_foot",
+          "limb_leg_1_L_upper",
+          "limb_leg_1_L_lower",
+          "limb_leg_1_L_foot",
+          "limb_leg_2_L_upper",
+          "limb_leg_2_L_lower",
+          "limb_leg_2_L_foot",
+          "limb_leg_0_R_upper",
+          "limb_leg_0_R_lower",
+          "limb_leg_0_R_foot",
+          "limb_leg_1_R_upper",
+          "limb_leg_1_R_lower",
+          "limb_leg_1_R_foot",
+          "limb_leg_2_R_upper",
+          "limb_leg_2_R_lower",
+          "limb_leg_2_R_foot"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000055",
+      "name": "Dragonfly",
+      "profile": "dragonfly",
+      "representative_length_scale_m": 0.075,
+      "triangles": {
+        "MASTER": 18120,
+        "HQ": 7624,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000055_rig",
+      "bones": 25,
+      "native_clips": [
+        "FAU-000055_behavior",
+        "FAU-000055_tripod_walk",
+        "FAU-000055_tripod_fast",
+        "FAU-000055_four_wing_phase_flight"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000055_tripod_walk",
+          "FAU-000055_tripod_fast",
+          "FAU-000055_four_wing_phase_flight"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000055_tripod_walk",
+          "run": "FAU-000055_tripod_fast",
+          "fly": "FAU-000055_four_wing_phase_flight",
+          "flee": "FAU-000055_tripod_fast"
+        },
+        "added_bones": [
+          "limb_leg_0_L_upper",
+          "limb_leg_0_L_lower",
+          "limb_leg_0_L_foot",
+          "limb_leg_1_L_upper",
+          "limb_leg_1_L_lower",
+          "limb_leg_1_L_foot",
+          "limb_leg_2_L_upper",
+          "limb_leg_2_L_lower",
+          "limb_leg_2_L_foot",
+          "limb_leg_0_R_upper",
+          "limb_leg_0_R_lower",
+          "limb_leg_0_R_foot",
+          "limb_leg_1_R_upper",
+          "limb_leg_1_R_lower",
+          "limb_leg_1_R_foot",
+          "limb_leg_2_R_upper",
+          "limb_leg_2_R_lower",
+          "limb_leg_2_R_foot",
+          "hindwing_L",
+          "hindwing_R"
+        ]
+      }
+    },
+    {
+      "id": "FAU-000056",
+      "name": "Earthworm",
+      "profile": "worm",
+      "representative_length_scale_m": 0.14,
+      "triangles": {
+        "MASTER": 8748,
+        "HQ": 2940,
+        "R0": 800,
+        "R1": 340,
+        "R2": 144
+      },
+      "rig": "FAU-000056_rig",
+      "bones": 13,
+      "native_clips": [
+        "FAU-000056_behavior",
+        "FAU-000056_peristaltic_crawl",
+        "FAU-000056_peristaltic_fast"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings.",
+      "rig_upgrade": {
+        "native_clips": [
+          "FAU-000056_peristaltic_crawl",
+          "FAU-000056_peristaltic_fast"
+        ],
+        "action_mapping": {
+          "walk": "FAU-000056_peristaltic_crawl",
+          "flee": "FAU-000056_peristaltic_fast"
+        },
+        "added_bones": [
+          "axial_00",
+          "axial_01",
+          "axial_02",
+          "axial_03",
+          "axial_04",
+          "axial_05",
+          "axial_06",
+          "axial_07"
+        ]
+      }
+    }
+  ],
+  "geometry_validation": {
+    "mobile_sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
+    "hq_sha256": "514af7a48f2b5d179f77103adce4af2c59002c36b11336fe943a6a393a25120b",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 16,
+      "meshes": 80,
+      "packed_images": 4,
+      "detail": {
+        "FAU-000037": {
+          "triangles": {
+            "MASTER": 34512,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 174
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000037_behavior",
+            "FAU-000037_independent_walk",
+            "FAU-000037_independent_run"
+          ]
+        },
+        "FAU-000038": {
+          "triangles": {
+            "MASTER": 12468,
+            "HQ": 4644,
+            "R0": 1400,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 15,
+          "native_nla_tracks": [
+            "FAU-000038_behavior",
+            "FAU-000038_articulated_slither",
+            "FAU-000038_articulated_escape"
+          ]
+        },
+        "FAU-000039": {
+          "triangles": {
+            "MASTER": 13548,
+            "HQ": 5004,
+            "R0": 1496,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 16,
+          "native_nla_tracks": [
+            "FAU-000039_behavior",
+            "FAU-000039_articulated_slither",
+            "FAU-000039_articulated_escape"
+          ]
+        },
+        "FAU-000041": {
+          "triangles": {
+            "MASTER": 39372,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 173
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000041_behavior",
+            "FAU-000041_tortoise_crawl",
+            "FAU-000041_tortoise_hurry"
+          ]
+        },
+        "FAU-000042": {
+          "triangles": {
+            "MASTER": 29248,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 453,
+            "R2": 174
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000042_behavior",
+            "FAU-000042_amphibian_walk",
+            "FAU-000042_hindlimb_bound",
+            "FAU-000042_amphibian_swim"
+          ]
+        },
+        "FAU-000043": {
+          "triangles": {
+            "MASTER": 31432,
+            "HQ": 8448,
+            "R0": 1489,
+            "R1": 456,
+            "R2": 174
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000043_behavior",
+            "FAU-000043_independent_walk",
+            "FAU-000043_independent_run",
+            "FAU-000043_amphibian_swim"
+          ]
+        },
+        "FAU-000044": {
+          "triangles": {
+            "MASTER": 56168,
+            "HQ": 8448,
+            "R0": 1412,
+            "R1": 432,
+            "R2": 165
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000044_behavior",
+            "FAU-000044_independent_walk",
+            "FAU-000044_independent_run"
+          ]
+        },
+        "FAU-000045": {
+          "triangles": {
+            "MASTER": 50816,
+            "HQ": 8441,
+            "R0": 1490,
+            "R1": 436,
+            "R2": 166
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000045_behavior",
+            "FAU-000045_independent_walk",
+            "FAU-000045_independent_run"
+          ]
+        },
+        "FAU-000046": {
+          "triangles": {
+            "MASTER": 32752,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 174
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000046_behavior",
+            "FAU-000046_independent_walk",
+            "FAU-000046_independent_run"
+          ]
+        },
+        "FAU-000047": {
+          "triangles": {
+            "MASTER": 38288,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 171
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000047_behavior",
+            "FAU-000047_independent_walk",
+            "FAU-000047_independent_run"
+          ]
+        },
+        "FAU-000048": {
+          "triangles": {
+            "MASTER": 34472,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 174
+          },
+          "bones": 17,
+          "native_nla_tracks": [
+            "FAU-000048_behavior",
+            "FAU-000048_independent_walk",
+            "FAU-000048_independent_run"
+          ]
+        },
+        "FAU-000050": {
+          "triangles": {
+            "MASTER": 27800,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 174
+          },
+          "bones": 9,
+          "native_nla_tracks": [
+            "FAU-000050_behavior",
+            "FAU-000050_articulated_wingbeat"
+          ]
+        },
+        "FAU-000052": {
+          "triangles": {
+            "MASTER": 16380,
+            "HQ": 7096,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 23,
+          "native_nla_tracks": [
+            "FAU-000052_behavior",
+            "FAU-000052_tripod_walk",
+            "FAU-000052_tripod_fast"
+          ]
+        },
+        "FAU-000053": {
+          "triangles": {
+            "MASTER": 16092,
+            "HQ": 7096,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 180
+          },
+          "bones": 23,
+          "native_nla_tracks": [
+            "FAU-000053_behavior",
+            "FAU-000053_tripod_walk",
+            "FAU-000053_tripod_fast"
+          ]
+        },
+        "FAU-000055": {
+          "triangles": {
+            "MASTER": 18120,
+            "HQ": 7624,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 178
+          },
+          "bones": 25,
+          "native_nla_tracks": [
+            "FAU-000055_behavior",
+            "FAU-000055_tripod_walk",
+            "FAU-000055_tripod_fast",
+            "FAU-000055_four_wing_phase_flight"
+          ]
+        },
+        "FAU-000056": {
+          "triangles": {
+            "MASTER": 8748,
+            "HQ": 2940,
+            "R0": 800,
+            "R1": 340,
+            "R2": 144
+          },
+          "bones": 13,
+          "native_nla_tracks": [
+            "FAU-000056_behavior",
+            "FAU-000056_peristaltic_crawl",
+            "FAU-000056_peristaltic_fast"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 450,
+    "max_stretch": 1.7999886255229636,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 268,
+    "fallbacks": 84,
+    "worst_near_edge_stretch_ratio": 1.7767660979057,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

@@ -1,0 +1,484 @@
+{
+  "blender": "4.3.2",
+  "primary_count": 14,
+  "canonical_ids_unchanged": true,
+  "canonical_rig_rest_and_native_tracks_unchanged": true,
+  "assets": [
+    {
+      "id": "FAU-000057",
+      "name": "Vulture",
+      "profile": "vulture",
+      "adult_scale_m": 0.82,
+      "triangles": {
+        "MASTER": 146376,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000057_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000057_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000058",
+      "name": "Eagle",
+      "profile": "eagle",
+      "adult_scale_m": 0.77,
+      "triangles": {
+        "MASTER": 140908,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000058_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000058_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000059",
+      "name": "Falcon",
+      "profile": "falcon",
+      "adult_scale_m": 0.46,
+      "triangles": {
+        "MASTER": 120888,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000059_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000059_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000060",
+      "name": "Owl",
+      "profile": "owl",
+      "adult_scale_m": 0.47,
+      "triangles": {
+        "MASTER": 142320,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000060_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000060_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000061",
+      "name": "Raven",
+      "profile": "raven",
+      "adult_scale_m": 0.53,
+      "triangles": {
+        "MASTER": 132220,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000061_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000061_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000063",
+      "name": "Parrot",
+      "profile": "parrot",
+      "adult_scale_m": 0.39,
+      "triangles": {
+        "MASTER": 126920,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000063_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000063_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000064",
+      "name": "Toucan",
+      "profile": "toucan",
+      "adult_scale_m": 0.5,
+      "triangles": {
+        "MASTER": 130984,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000064_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000064_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000065",
+      "name": "Hummingbird",
+      "profile": "hummingbird",
+      "adult_scale_m": 0.095,
+      "triangles": {
+        "MASTER": 99492,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000065_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000065_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000066",
+      "name": "Woodpecker",
+      "profile": "woodpecker",
+      "adult_scale_m": 0.24,
+      "triangles": {
+        "MASTER": 119840,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000066_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000066_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000067",
+      "name": "Swan",
+      "profile": "swan",
+      "adult_scale_m": 1.05,
+      "triangles": {
+        "MASTER": 146664,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000067_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000067_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000070",
+      "name": "Flamingo",
+      "profile": "flamingo",
+      "adult_scale_m": 1.1,
+      "triangles": {
+        "MASTER": 114548,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000070_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000070_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000071",
+      "name": "Pelican",
+      "profile": "pelican",
+      "adult_scale_m": 1.03,
+      "triangles": {
+        "MASTER": 146292,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000071_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000071_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000072",
+      "name": "Seagull",
+      "profile": "seagull",
+      "adult_scale_m": 0.46,
+      "triangles": {
+        "MASTER": 128376,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000072_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000072_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    },
+    {
+      "id": "FAU-000074",
+      "name": "Penguin",
+      "profile": "penguin",
+      "adult_scale_m": 0.71,
+      "triangles": {
+        "MASTER": 65072,
+        "HQ": 8092,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000074_rig",
+      "bones": 10,
+      "native_clips": [
+        "FAU-000074_idle_peck"
+      ],
+      "geometry_detail": "Continuous sculpted axial torso/neck/head; tapered overlapping individually modeled wing coverts and tail feathers, real beak proportions, feet and subtle embedded eyes; species-specific natural color atlas."
+    }
+  ],
+  "geometry_validation": {
+    "mobile_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+    "hq_sha256": "e17278785ba5d472ad1bbcc511c5908448e0ccd5eb80be2eba29e65ba25e749e",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 14,
+      "meshes": 70,
+      "packed_images": 4,
+      "detail": {
+        "FAU-000057": {
+          "triangles": {
+            "MASTER": 146376,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000057_idle_peck"
+          ]
+        },
+        "FAU-000058": {
+          "triangles": {
+            "MASTER": 140908,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000058_idle_peck"
+          ]
+        },
+        "FAU-000059": {
+          "triangles": {
+            "MASTER": 120888,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000059_idle_peck"
+          ]
+        },
+        "FAU-000060": {
+          "triangles": {
+            "MASTER": 142320,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000060_idle_peck"
+          ]
+        },
+        "FAU-000061": {
+          "triangles": {
+            "MASTER": 132220,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000061_idle_peck"
+          ]
+        },
+        "FAU-000063": {
+          "triangles": {
+            "MASTER": 126920,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000063_idle_peck"
+          ]
+        },
+        "FAU-000064": {
+          "triangles": {
+            "MASTER": 130984,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000064_idle_peck"
+          ]
+        },
+        "FAU-000065": {
+          "triangles": {
+            "MASTER": 99492,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000065_idle_peck"
+          ]
+        },
+        "FAU-000066": {
+          "triangles": {
+            "MASTER": 119840,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000066_idle_peck"
+          ]
+        },
+        "FAU-000067": {
+          "triangles": {
+            "MASTER": 146664,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000067_idle_peck"
+          ]
+        },
+        "FAU-000070": {
+          "triangles": {
+            "MASTER": 114548,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000070_idle_peck"
+          ]
+        },
+        "FAU-000071": {
+          "triangles": {
+            "MASTER": 146292,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000071_idle_peck"
+          ]
+        },
+        "FAU-000072": {
+          "triangles": {
+            "MASTER": 128376,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000072_idle_peck"
+          ]
+        },
+        "FAU-000074": {
+          "triangles": {
+            "MASTER": 65072,
+            "HQ": 8092,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 10,
+          "native_nla_tracks": [
+            "FAU-000074_idle_peck"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 126,
+    "max_stretch": 1.2197932757225858,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 288,
+    "fallbacks": 20,
+    "worst_near_edge_stretch_ratio": 1.82791281688001,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

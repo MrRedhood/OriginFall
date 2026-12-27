@@ -40,7 +40,7 @@ The export-only observational probe logs the real menu controls and the state of
 
 Private CI runs Android API24 and API30 x86_64 hosted emulators with 3 GB assigned RAM and software GPU rendering. It actually installs the APK, taps Play, types reference seed 20261227, taps Start New, waits for the settled world and writes screenshots/logcat and process PSS. API30 additionally attempts both ARM split APKs on a translated runtime only when the emulator advertises the requested ABI; unsupported translation is explicitly reported, never claimed as a pass. Desktop headless timing and emulator frames are not physical-phone FPS. Required native emulator tests must fail the workflow on a real runtime error.
 
-Local build host lacks a usable KVM/emulator runtime. Static Android build verification is distinct from installation and physical-device testing; CI and actual phone results remain separate evidence.
+Local build host lacks KVM hardware acceleration. An official software-TCG API24 x86_64 emulator booted with 3 GB assigned RAM after about 5m08s, but the initial 251.5 MB APK install exceeded 180 seconds in the software emulator and did not complete. Static APK verification, emulator guest boot, actual app install/render and physical-device testing are distinct evidence.
 
 ## Primary sources
 
@@ -58,7 +58,7 @@ Frozen source/art baseline: private main commit `399b3d87fbf63a9d34d474a7fbc6c25
 - 128 distinct runtime GLB files (227,999,892 source bytes), 8 icon atlases, 68 raw runtime JSON/GZIP files. This is a runtime pack count, not the number of unique individual assets.
 - Actual 376 generated texture files were reimported to ETC2; source GLB hashes unchanged. All-texture RGBA8 with mips equivalent 994,398,228 bytes versus conservative ETC2 block upper bound 248,613,504 bytes, actual compressed .ctex file total 168,017,792 bytes. All 376 actual ETC2 files verified in each APK.
 - Actual headless menu-to-world smoke: 25/25 chunks, 40 animals, 1,152 plants, 8 rendered animals, zero missing/pending packs/decorations, actual workshop and UI ready; seed 20261227. First run settled 20.433 seconds; peak host process RSS 252,748 KiB. Repeat verbose run settled 13.772 seconds with peak RSS 251,864 KiB. Process-frame p95 77/76 ms; **not phone FPS**. One initial shutdown warning (three leaked ObjectDB instances) did not recur in verbose repeat, so leak-free operation is not established.
-- Build host official Godot4.8 Linux x86_64, OpenJDK21, pinned Android tools. CI uses JDK17. Actual local Android installation/execution was not possible because usable emulator acceleration/services were unavailable; this is static APK verification, not physical phone validation.
+- Build host official Godot4.8 Linux x86_64, OpenJDK21, pinned Android tools. CI uses JDK17. Actual local Android API24 emulator guest boot passed using software TCG (no KVM). Initial APK installation exceeded 180 seconds; no successful app launch/render result yet. This remains static APK verification, not physical phone validation.
 
 | Exact ABI | APK bytes | SHA256 |
 |---|---:|---|
@@ -67,3 +67,21 @@ Frozen source/art baseline: private main commit `399b3d87fbf63a9d34d474a7fbc6c25
 | x86_64 | 251,545,369 | `67c45eb941ca8d7232f57eb5cbbe74b1f30f668dbd8a72b9555554eefc60b709` |
 
 Expanded checked manifests were also scanned: 148 current GLBs after replacing shared adult animal packs with 32 individual overrides, plus 18 new registered station packs -> 166, 281,895,668 projected raw bytes from actual station manifest and existing hash-verified assets. Twelve additional juveniles project 178 exact packs. Cap increased from 180 to 220 after this measured inventory, retaining 360 MiB raw GLB, 24 MiB runtime data, 8 MiB icon and per-APK size ceilings. The expanded set needs a fresh actual import/export and runtime CI; the above APKs are only the earlier frozen baseline.
+
+Additional independent regression: incremental vegetation watch projection on 25×64 real plants reduced 20,800 repeated visual-stage reads to 1,600, preserving authoritative plant stock. Repeated stream-out removed all derived projection rows while preserving the actual 1,601 plants and active accepted tree-fall journal. The normal menu-return headless exit path was tested three times with zero ObjectDB leak warnings; the earlier immediate whole-tree exit warning was not hidden. These are desktop QA results, not device FPS guarantees.
+
+## Core4 exact-commit local Android build (latest verified local APK set)
+
+Private main `4a4df24d8a06f1bff9060573b32d92d083d8048d`, tree `f75029fbdfb9299f66d772379cbd421b39a81649`: independently verified **295/295** exact original Git blobs (121 runtime source/data, 166 GLB packs, 8 icons) against immutable Git tree metadata before importing. Zero mismatches. 281,895,668 raw GLB bytes and 10,584,783 data bytes. Actual imports exit0; 455 generated ETC2 textures verified, original art unchanged; all-catalog theoretical RGBA8+mips equivalent 1,165,665,536 bytes compared with conservative ETC2 block estimate 291,432,464 bytes, actual compressed .ctex storage 189,431,380 bytes. Not device memory or FPS measurements.
+
+Actual Linux main-menu-to-reference-world repeat passed: 25/25 chunks, 40 simulated animal entities, 1,152 plants, 8 rendered animals, zero missing/pending natural and animal packs, workshop/UI ready. Click-to-result 8.731 seconds, total wall 10.290 seconds, peak Linux child process RSS 286,812 KiB measured using exact wait4 child resource usage. Headless process p95 23 ms; not device frame rate. The tested snapshot includes existing low-end graphics profile settings, expanded production/building catalog and vegetation projection fix.
+
+| exact ABI | Actual signed APK bytes | SHA256 |
+|---|---:|---|
+| arm64-v8a | 286,086,790 | `cd6a71bdeb8bd5107b1275d81dd35336ef9ecfd06ab03864dd9da9adfdde244d` |
+| armeabi-v7a | 289,019,530 | `638acba3c161d382c6f040ccf3030d1c2e8e879df8a229a7b18a19c1cca605b0` |
+| x86_64 | 288,036,480 | `d5076e49cb3103fabdd0448af43d8ffbf37b4c61841e1b4a77ed35321bcf8ac8` |
+
+All three actual APK static gates passed: exact ABI, API24 minimum/36 target, GLES3 Compatibility, 166 original GLB remaps, 8 icon remaps, 75 raw runtime data paths, 455 actual ETC2 texture files, ZIP integrity, 16 KiB alignment, and Android v2/v3 signatures verified for API24+ (v1 not needed). Disposable debug signing only. These exact build artifacts are kept out of the repository.
+
+Hosted [run 52158561602](https://github.com/MrRedhood/OriginFall/actions/runs/52158561602) failed before any execution step: build job completed in 1 second with zero steps, logs returned BlobNotFound and downstream runtime was skipped. GitHub check reports one annotation not exposed through the authorized connector; the available browser was not signed into private GitHub. No root cause is claimed without that annotation. No tests are weakened. Official public GitHub status reported Actions operational at check time; account-specific runner or quota issues remain possible but unverified.

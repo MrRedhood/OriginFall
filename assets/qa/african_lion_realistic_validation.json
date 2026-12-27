@@ -1,0 +1,75 @@
+{
+  "id": "FAU-000003",
+  "name": "African_Lion",
+  "canonical_rig_rest_unchanged": true,
+  "original_native_clip_names_unchanged": true,
+  "triangles": {
+    "MASTER": 450076,
+    "HQ": 7091,
+    "R0": 1205,
+    "R1": 411
+  },
+  "native_clips": [
+    "alert",
+    "death",
+    "drink",
+    "groom",
+    "hurt",
+    "idle",
+    "pounce",
+    "rest",
+    "rise",
+    "roar_pose",
+    "run",
+    "social_rub",
+    "stalk",
+    "trot",
+    "walk"
+  ],
+  "source_reopened": {
+    "blender": "4.3.2",
+    "id_count": 1,
+    "meshes": 4,
+    "packed_images": 8,
+    "detail": {
+      "FAU-000003": {
+        "triangles": {
+          "MASTER": 450076,
+          "HQ": 7091,
+          "R0": 1205,
+          "R1": 411
+        },
+        "bones": 23,
+        "native_nla_tracks": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "stalk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "social_rub",
+          "roar_pose",
+          "pounce",
+          "hurt",
+          "death"
+        ]
+      }
+    }
+  },
+  "native_pose_checks": 135,
+  "native_max_edge_stretch": 1.9308424978988228,
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 18,
+    "fallbacks": 4,
+    "worst_near_edge_stretch_ratio": 1.92959833323732,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "visual_evidence": "Actual GLB roundtrip R0/R1/HQ renders; reviewed before/after contact. Anatomic improvements to source silhouette and facial skin geometry, refined natural coat material. City-scale adult art, no claim of physical Android FPS or close photorealism.",
+  "primary_count_delta": 0
+}

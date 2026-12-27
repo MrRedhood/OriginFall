@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Giant_Panda_mobile.glb",
+  "old_mobile_sha256": "5610083efd41d5390eec8ce90a32333e4b47be6792c68bcf94a159c6051a9f58",
+  "new_mobile_sha256": "89399d1c7cb158e3ba424aa44ab2e286df9b5078afc871de3d7ca8c2d6f753fc",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Giant_Panda_HQ.glb",
+  "HQ_sha256": "a9bbc424f6a726354c46116ba6be5f2105898374b3a9bef8681178b11d20c75a",
+  "source": "assets/blender/fauna/Giant_Panda_REALISTIC.blend.parts.json",
+  "source_sha256": "9c0da27041f60c4459b978082ef7d2922ff4c9133731c155662de9bf5fa54912",
+  "affected_ids": [
+    "FAU-000010"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

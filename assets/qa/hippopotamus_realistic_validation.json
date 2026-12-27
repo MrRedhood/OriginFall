@@ -1,0 +1,75 @@
+{
+  "id": "FAU-000018",
+  "name": "Hippopotamus",
+  "canonical_rig_rest_unchanged": true,
+  "original_native_clip_names_unchanged": true,
+  "triangles": {
+    "MASTER": 291304,
+    "HQ": 7862,
+    "R0": 1448,
+    "R1": 356
+  },
+  "native_clips": [
+    "alert",
+    "bottom_walk",
+    "death",
+    "drink",
+    "graze_walk",
+    "hurt",
+    "idle",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "surface_bob",
+    "trot",
+    "walk",
+    "yawn_display"
+  ],
+  "source_reopened": {
+    "blender": "4.3.2",
+    "id_count": 1,
+    "meshes": 4,
+    "packed_images": 8,
+    "detail": {
+      "FAU-000018": {
+        "triangles": {
+          "MASTER": 291304,
+          "HQ": 7862,
+          "R0": 1448,
+          "R1": 356
+        },
+        "bones": 24,
+        "native_nla_tracks": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "graze_walk",
+          "alert",
+          "drink",
+          "bottom_walk",
+          "rest",
+          "rise",
+          "yawn_display",
+          "listen",
+          "surface_bob",
+          "hurt",
+          "death"
+        ]
+      }
+    }
+  },
+  "native_pose_checks": 135,
+  "native_max_edge_stretch": 1.965190735903387,
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 20,
+    "fallbacks": 2,
+    "worst_near_edge_stretch_ratio": 1.8081161745805,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "visual_evidence": "Actual GLB roundtrip R0/R1/HQ renders; reviewed before/after contact. Anatomic improvements to source silhouette and facial skin geometry, refined natural coat material. City-scale adult art, no claim of physical Android FPS or close photorealism.",
+  "primary_count_delta": 0
+}

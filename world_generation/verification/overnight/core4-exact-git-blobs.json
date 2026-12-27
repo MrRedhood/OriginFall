@@ -1,0 +1,2664 @@
+{
+  "commit": "4a4df24d8a06f1bff9060573b32d92d083d8048d",
+  "tree": "f75029fbdfb9299f66d772379cbd421b39a81649",
+  "treeCalls": 19,
+  "checked": 295,
+  "matched": 295,
+  "results": [
+    {
+      "path": "world_generation/data/environment_profiles.json",
+      "target": "data/environment_profiles.json",
+      "sha1": "1887fae7c6b00ba9c8754257b8cf9140652ddf8e",
+      "sha256": "239d528f8f8d3d8d2403692e0146caaabadec75eddab54f3027e876d05cfc9bf",
+      "remote": "1887fae7c6b00ba9c8754257b8cf9140652ddf8e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/data/gather_bindings.json",
+      "target": "data/gather_bindings.json",
+      "sha1": "760bafab74b666dbdf5219b87dd1fad74dcf61b3",
+      "sha256": "24faed53819e091a8e455b16e58a0967b9ae79fc80723e360064a392054b8191",
+      "remote": "760bafab74b666dbdf5219b87dd1fad74dcf61b3",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/data/natural_asset_bindings.json",
+      "target": "data/natural_asset_bindings.json",
+      "sha1": "c6bde9ac980aac1f43323cb4715c889270c46744",
+      "sha256": "35d2e2e5a4d5cb1768d9f7fa571ed7b40ad607a647b666b726877eb093d7c227",
+      "remote": "c6bde9ac980aac1f43323cb4715c889270c46744",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/data/planet_atlas.bin.gz",
+      "target": "data/planet_atlas.bin.gz",
+      "sha1": "6ec617dfc7322ed252d35b10e30f77312cd1b3b1",
+      "sha256": "2729ebc5b0f5003746757759c9adf2e9eb24ea756ba05fe0358ffba5f62a8335",
+      "remote": "6ec617dfc7322ed252d35b10e30f77312cd1b3b1",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/data/plant_ecology_profiles.json",
+      "target": "data/plant_ecology_profiles.json",
+      "sha1": "1a72d22723adab455eda371478631b39acff7108",
+      "sha256": "63829754e1b42c761fc3b88b2b4c60c2688f2967be7747006b1cb919d75d1950",
+      "remote": "1a72d22723adab455eda371478631b39acff7108",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/data/production_catalog.json",
+      "target": "data/production_catalog.json",
+      "sha1": "e81b6ebdf786757db2ccfb41d37093e35d1dacbf",
+      "sha256": "389a5a40d7d250843e6fe6a47c209342ffcc2e9e1e731e5b4bb63aa296cddafb",
+      "remote": "e81b6ebdf786757db2ccfb41d37093e35d1dacbf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/data/production_compatibility.json",
+      "target": "data/production_compatibility.json",
+      "sha1": "774cf4611e74151ad11e92ce5a042d180b17cc3d",
+      "sha256": "263b43c98341cb5e4462f6984209dd8fbdf68761d92483fecb7a94efd58fbd8e",
+      "remote": "774cf4611e74151ad11e92ce5a042d180b17cc3d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/data/vegetation_motion_bindings.json",
+      "target": "data/vegetation_motion_bindings.json",
+      "sha1": "54b59fcdbb2fba5bd631fa0f4af3b597e02c229c",
+      "sha256": "e8df63f198c09548750bf8a8eb4aec750e0196a2f717edc8d3be1349ae88f7af",
+      "remote": "54b59fcdbb2fba5bd631fa0f4af3b597e02c229c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/export_presets.cfg",
+      "target": "export_presets.cfg",
+      "sha1": "706a69bb41b718776401a9c95b965dba9a6baece",
+      "sha256": "f6545801a0d49e4642a62295c33ef2fe295006c62507da40889db02338159171",
+      "remote": "706a69bb41b718776401a9c95b965dba9a6baece",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/animal_animation_bindings.json",
+      "target": "game/data/animal_animation_bindings.json",
+      "sha1": "d1d6a827a7ab16295c870d32fda1b79279326311",
+      "sha256": "2d8015c12bfde261cce426611e2b93c0360e49ee37128c9339f29ea555b495bb",
+      "remote": "d1d6a827a7ab16295c870d32fda1b79279326311",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/animal_lifecycle_profiles.json",
+      "target": "game/data/animal_lifecycle_profiles.json",
+      "sha1": "108281c588a3b6da48e47bc4aca3b95e2a00fa78",
+      "sha256": "2c7636c81b1d8a53b5508da787ee9d9a5dca92af3dc85ce657df38e52a403f42",
+      "remote": "108281c588a3b6da48e47bc4aca3b95e2a00fa78",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/animal_motion_library.json",
+      "target": "game/data/animal_motion_library.json",
+      "sha1": "336039b173096fec5c7c484a29ec5a60f41db68f",
+      "sha256": "e50b13cd7675e00f65bfc702fddf53582b3b88c69e78f6baea655a741f560698",
+      "remote": "336039b173096fec5c7c484a29ec5a60f41db68f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/animal_species.json",
+      "target": "game/data/animal_species.json",
+      "sha1": "a2e0623f11c58f4b123b9d34d37f89d2cad32169",
+      "sha256": "0a1582c8db9401d9362cab0f596e5bde25edee84a483a369127cbc156084b1f2",
+      "remote": "a2e0623f11c58f4b123b9d34d37f89d2cad32169",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/APE.json",
+      "target": "game/data/asset_profiles/APE.json",
+      "sha1": "abf6b00c642ed040881df90e66eeba1eb32d621d",
+      "sha256": "69bd0989d9a9da6e92f21e8e867d4ecbbfdbe3fc6602243f3b144720aa2f85f3",
+      "remote": "abf6b00c642ed040881df90e66eeba1eb32d621d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_0.json",
+      "target": "game/data/asset_profiles/BLD_0.json",
+      "sha1": "8312dbd31590340587c7fa73e6b07ed017a108ed",
+      "sha256": "ace49a181f2b9e096569b1e278ed05a823d2b26c87c154f27533ac04eb8c77f1",
+      "remote": "8312dbd31590340587c7fa73e6b07ed017a108ed",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_1.json",
+      "target": "game/data/asset_profiles/BLD_1.json",
+      "sha1": "ea12bf0535de51d0974e2ede313475299211e308",
+      "sha256": "b817d2b072df5c26d23c5e3eb30d1d46e22e97a6790e69caecbaaadb16d03e7e",
+      "remote": "ea12bf0535de51d0974e2ede313475299211e308",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_10.json",
+      "target": "game/data/asset_profiles/BLD_10.json",
+      "sha1": "d9b2c00ae4d0c2dc1a398ec3805f846ab60d1908",
+      "sha256": "0c8704575aa92fd9e2d3c332f1367b68ae358622ad7283c5e8067055a640fd4b",
+      "remote": "d9b2c00ae4d0c2dc1a398ec3805f846ab60d1908",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_11.json",
+      "target": "game/data/asset_profiles/BLD_11.json",
+      "sha1": "7224586836319a0d9cae59c53c712436ca20ee70",
+      "sha256": "4544bfade51120c183e9558e50667792b7951bf56cf2d9731fa8f31fa290f5cc",
+      "remote": "7224586836319a0d9cae59c53c712436ca20ee70",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_12.json",
+      "target": "game/data/asset_profiles/BLD_12.json",
+      "sha1": "77f9206d12a853095172715c8f40606cf1d6d9f3",
+      "sha256": "731c7d52eeabaf19e713bc2ba3ddbe8bcddd43e3fbd9c4516eb6323a703dd830",
+      "remote": "77f9206d12a853095172715c8f40606cf1d6d9f3",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_13.json",
+      "target": "game/data/asset_profiles/BLD_13.json",
+      "sha1": "574099beccbba7f67c4038920feb95e070a1820f",
+      "sha256": "6008b3fa0a4def0022ed2aa0749e0843cee6249dabf16aed3ea202b49ae9355b",
+      "remote": "574099beccbba7f67c4038920feb95e070a1820f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_14.json",
+      "target": "game/data/asset_profiles/BLD_14.json",
+      "sha1": "9d82b597d119e67288987ffd49b558304fcf29d6",
+      "sha256": "c23a234b2f2b23531de274f0366fe527d5748bfade9a5e0e5211bf29d047a0fc",
+      "remote": "9d82b597d119e67288987ffd49b558304fcf29d6",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_2.json",
+      "target": "game/data/asset_profiles/BLD_2.json",
+      "sha1": "a8438fd705f1da93f2ca02444d89f363313712da",
+      "sha256": "c3bbd256ea62b7288fda513407a8519552f69d0a6be85dce86e6b165eff7e3b2",
+      "remote": "a8438fd705f1da93f2ca02444d89f363313712da",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_20.json",
+      "target": "game/data/asset_profiles/BLD_20.json",
+      "sha1": "b020213227dc22454b228dd31858fae2c169fe94",
+      "sha256": "ffe14530c3e68f0b7aee68d311dbc1aa6fe88423e0b5b3b6c4cc974083ccab28",
+      "remote": "b020213227dc22454b228dd31858fae2c169fe94",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_25.json",
+      "target": "game/data/asset_profiles/BLD_25.json",
+      "sha1": "f297a8014e15a2a9c827f8b3b719aad04b8073bf",
+      "sha256": "2d9a42ba9b376bae4c753f1c4dbe0ca1d29b8e4a44e826259c8caced37187f1b",
+      "remote": "f297a8014e15a2a9c827f8b3b719aad04b8073bf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_26.json",
+      "target": "game/data/asset_profiles/BLD_26.json",
+      "sha1": "525c7cd0131f1f472c5d498df8d45bb5860509c3",
+      "sha256": "33b067bfcb16acb557749ecf46db582827b74dd4d8f01308d15cdbedb7fafb8c",
+      "remote": "525c7cd0131f1f472c5d498df8d45bb5860509c3",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_27.json",
+      "target": "game/data/asset_profiles/BLD_27.json",
+      "sha1": "c23517428f10b4c1ac5fb4b4dd73a9e66bdd6957",
+      "sha256": "6f31e40d396c2173bb12388302451a7b8ac4768e3f26494b52260ecc4a2034b9",
+      "remote": "c23517428f10b4c1ac5fb4b4dd73a9e66bdd6957",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_3.json",
+      "target": "game/data/asset_profiles/BLD_3.json",
+      "sha1": "d1c211867756ae4f815023ad08e48ec800663e6d",
+      "sha256": "b3b337843104726ce121657ae03c5a4b3fa66d5a5cbb7df0d5d44e4a2366e5fb",
+      "remote": "d1c211867756ae4f815023ad08e48ec800663e6d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_4.json",
+      "target": "game/data/asset_profiles/BLD_4.json",
+      "sha1": "3a58e32c1d8d8b20d43d1192a4c7ff21d274cad7",
+      "sha256": "bee431df616d0cb625853c9096614378dfeccb4a0a8250d42db555f0e9277e09",
+      "remote": "3a58e32c1d8d8b20d43d1192a4c7ff21d274cad7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_43.json",
+      "target": "game/data/asset_profiles/BLD_43.json",
+      "sha1": "5e7267d9f2fb962b025aa6d63a621188ff30e793",
+      "sha256": "f4c5a0d327f4186bd04205dfb038d5fb923ba05044a676028ae8690a70ce0702",
+      "remote": "5e7267d9f2fb962b025aa6d63a621188ff30e793",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_44.json",
+      "target": "game/data/asset_profiles/BLD_44.json",
+      "sha1": "bf0797aa4f6f55536419ab2ac3952d8d905802d4",
+      "sha256": "049237362e03ee73c6f2627eb0d95b493d0c8a4933d46ba8aa5927ff43c1e3fd",
+      "remote": "bf0797aa4f6f55536419ab2ac3952d8d905802d4",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_45.json",
+      "target": "game/data/asset_profiles/BLD_45.json",
+      "sha1": "d5165efe0389bf1f25294e2aa297d78f1d0325ef",
+      "sha256": "ba504d867f6ec668b744676688a258ffa48c360cd92ca0877dd5a72e66a07c55",
+      "remote": "d5165efe0389bf1f25294e2aa297d78f1d0325ef",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_46.json",
+      "target": "game/data/asset_profiles/BLD_46.json",
+      "sha1": "c72e5382ae9fa670b205fe23e5aa8ae86cfb104c",
+      "sha256": "4465af99184e92e6535936667b384f9cc9eee3ae4e05f0883c4c7e55bf100695",
+      "remote": "c72e5382ae9fa670b205fe23e5aa8ae86cfb104c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_47.json",
+      "target": "game/data/asset_profiles/BLD_47.json",
+      "sha1": "fca3c7a86bf8921c5946b36d403f8b86a3323dc1",
+      "sha256": "a343b6a75b2758f54961d447d9999fbed4ebdce28731d859216ad9fa5051b2cb",
+      "remote": "fca3c7a86bf8921c5946b36d403f8b86a3323dc1",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_48.json",
+      "target": "game/data/asset_profiles/BLD_48.json",
+      "sha1": "0484fa6aa9d92bd81bafe10305bf8f9b37799802",
+      "sha256": "682d6c43bd2d6eddd05801ad65149ee38b23df82fe5828a23c78d2234e132cb6",
+      "remote": "0484fa6aa9d92bd81bafe10305bf8f9b37799802",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_49.json",
+      "target": "game/data/asset_profiles/BLD_49.json",
+      "sha1": "80c46933d0e695e086d07ee5d4103681b88f1b98",
+      "sha256": "a3e70412a9d3b61e10c409c873faeb2a7816062c2b2b6b2a73640c8f7ae4bb6f",
+      "remote": "80c46933d0e695e086d07ee5d4103681b88f1b98",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_5.json",
+      "target": "game/data/asset_profiles/BLD_5.json",
+      "sha1": "f58fb4334d1472b6e60933becd9598c93de8a754",
+      "sha256": "6d9891c32d3240b70f59e5b10eab06dcf5ff56a881a6b5c87673183837b872c3",
+      "remote": "f58fb4334d1472b6e60933becd9598c93de8a754",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_50.json",
+      "target": "game/data/asset_profiles/BLD_50.json",
+      "sha1": "1999534d456b0725fb035e7414f299bd564d1496",
+      "sha256": "40aade24fc3c66bb0f499f02c486ad93a6afe33bc91481354b1f97ceaaa0fc82",
+      "remote": "1999534d456b0725fb035e7414f299bd564d1496",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_51.json",
+      "target": "game/data/asset_profiles/BLD_51.json",
+      "sha1": "bdec33878b648c5786b608a3b56155f505026771",
+      "sha256": "a4779b34628c7037e7112a61cee9db78a3b0b1bfefd0d18363f7d87b4b7b8658",
+      "remote": "bdec33878b648c5786b608a3b56155f505026771",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_52.json",
+      "target": "game/data/asset_profiles/BLD_52.json",
+      "sha1": "48f82c370f5c8e73f02019e5634d337117a14c77",
+      "sha256": "b75dd9a5921caffb76c9e34275bd00d86972db60776b66d35a58ff9d2bd0905a",
+      "remote": "48f82c370f5c8e73f02019e5634d337117a14c77",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_53.json",
+      "target": "game/data/asset_profiles/BLD_53.json",
+      "sha1": "50736b699ecf84a1c3bfa9d96e4b7b4e1611f903",
+      "sha256": "cf1bfd2a7bb189a06d7794682b3915e4d62191c96faac2826eda0e5936a095ec",
+      "remote": "50736b699ecf84a1c3bfa9d96e4b7b4e1611f903",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_54.json",
+      "target": "game/data/asset_profiles/BLD_54.json",
+      "sha1": "a5cb8f0d4c8c711b4cedddb54df78886e647d318",
+      "sha256": "97dcaaa5c77547be8a45e2966123b8fb966599c7642d99c409a8a2f5439a2b3f",
+      "remote": "a5cb8f0d4c8c711b4cedddb54df78886e647d318",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_55.json",
+      "target": "game/data/asset_profiles/BLD_55.json",
+      "sha1": "151b6833251e36a342b50d7068da8c36131ca1c8",
+      "sha256": "9421776348b60765be651f8ac12d7a749c892c92a4cbb9923c9dc32d777f03bc",
+      "remote": "151b6833251e36a342b50d7068da8c36131ca1c8",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_56.json",
+      "target": "game/data/asset_profiles/BLD_56.json",
+      "sha1": "bf753a55e95215b41048c1a25a53c495e0fe4391",
+      "sha256": "e91578f81a5b3adf209e04b41103d8acebc6bb169c8db52525cd8bf3aaa52e4b",
+      "remote": "bf753a55e95215b41048c1a25a53c495e0fe4391",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_6.json",
+      "target": "game/data/asset_profiles/BLD_6.json",
+      "sha1": "f4bbecde9d8b824ab651e726d29cb56c66b18089",
+      "sha256": "196b7a6f2599e0f95d63c5c62bf5d806ba4ea0dfec979fa0a553eae2c39c5eef",
+      "remote": "f4bbecde9d8b824ab651e726d29cb56c66b18089",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_7.json",
+      "target": "game/data/asset_profiles/BLD_7.json",
+      "sha1": "868d3f2529beeffec5d749ecd98c6087e03ff315",
+      "sha256": "3cd2e324e1459bacdeaeb7b319f8b1efcb319f7d1cc2442065751fbe101396a4",
+      "remote": "868d3f2529beeffec5d749ecd98c6087e03ff315",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_8.json",
+      "target": "game/data/asset_profiles/BLD_8.json",
+      "sha1": "6102332bc6c89a4e303ad05a799f7bdec47ebf7c",
+      "sha256": "b795d0f8cb3d43ca6e4e4455b8dca85f9d951ad2d27c2a1b3eb405b0d6b342ff",
+      "remote": "6102332bc6c89a4e303ad05a799f7bdec47ebf7c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/BLD_9.json",
+      "target": "game/data/asset_profiles/BLD_9.json",
+      "sha1": "ffd77006a516021cdb791207fcb80e3f92a71d94",
+      "sha256": "d85accfc81583e7771ec1bb7a794e98f551383898d67bf9dac9ec95b8e3066a8",
+      "remote": "ffd77006a516021cdb791207fcb80e3f92a71d94",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/CRP.json",
+      "target": "game/data/asset_profiles/CRP.json",
+      "sha1": "99508e1ff44f8a649b6a0e2b1306acc93d392595",
+      "sha256": "ae4668f487f8a9147a07a643b61183a633f20bd420c09d07c449ddd6d332070d",
+      "remote": "99508e1ff44f8a649b6a0e2b1306acc93d392595",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/ENG.json",
+      "target": "game/data/asset_profiles/ENG.json",
+      "sha1": "ac63b9b5b741f320b1d6e3ad06493a60045ffdef",
+      "sha256": "57bfdce107c8920e3196e513781b416dfdf83b62592c6b8d38537fd306c27bf4",
+      "remote": "ac63b9b5b741f320b1d6e3ad06493a60045ffdef",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/FAU.json",
+      "target": "game/data/asset_profiles/FAU.json",
+      "sha1": "3d75d3808dadd9294d8c8071e0defbcb7ae0362c",
+      "sha256": "2bd85172e498ada70a933b7b8ec2953e9cd2228d44204237878d6570aa8b33fe",
+      "remote": "3d75d3808dadd9294d8c8071e0defbcb7ae0362c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/FOD.json",
+      "target": "game/data/asset_profiles/FOD.json",
+      "sha1": "10231be614af1f7c3006fd564062e8746fdea9a9",
+      "sha256": "b950c7267f225127432830c8b0096325245821be6e31020d7ddfc78839be34de",
+      "remote": "10231be614af1f7c3006fd564062e8746fdea9a9",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/HUT.json",
+      "target": "game/data/asset_profiles/HUT.json",
+      "sha1": "70216ac5c401404ebbba13d09f3390e39fc719eb",
+      "sha256": "b5479e945af48c9d2734b02e493c6d0bbef9277c70113ed972aaf3e7dc3ddafa",
+      "remote": "70216ac5c401404ebbba13d09f3390e39fc719eb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/INF.json",
+      "target": "game/data/asset_profiles/INF.json",
+      "sha1": "fc00a820e458eda6ffb0febc072acdff0adb3817",
+      "sha256": "83d91f5c39f141cc8846c73b638e4e093118e40b746cf321ed457ff0c0f22e1a",
+      "remote": "fc00a820e458eda6ffb0febc072acdff0adb3817",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/JUV.json",
+      "target": "game/data/asset_profiles/JUV.json",
+      "sha1": "ae16dd371041d35fd811113055d31170fa927cec",
+      "sha256": "268e9a86e9d5723a61b20612b32e25d6c5d9137f79160e015455df9cde8a9be1",
+      "remote": "ae16dd371041d35fd811113055d31170fa927cec",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/LGT.json",
+      "target": "game/data/asset_profiles/LGT.json",
+      "sha1": "799cacb691670d9ec98330771901e0b2155afd33",
+      "sha256": "c0049844605b3f2a5940c43cfffb4887959ebb8d300da67f6c4f050062d4e393",
+      "remote": "799cacb691670d9ec98330771901e0b2155afd33",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PAN.json",
+      "target": "game/data/asset_profiles/PAN.json",
+      "sha1": "7820251106f86d39e7556e9b1baddfe0318bd943",
+      "sha256": "d3a0090d65ec87ea67ae905bca63c41502012d40096a7d09482b7c6888a3e826",
+      "remote": "7820251106f86d39e7556e9b1baddfe0318bd943",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PBL.json",
+      "target": "game/data/asset_profiles/PBL.json",
+      "sha1": "8e8e34d667724849de96114f670d092dbf8f44c1",
+      "sha256": "fb71856a72e12d8c7d71df292995c3c92c0bedcdb988ce0e1bf87f907d5c5bf6",
+      "remote": "8e8e34d667724849de96114f670d092dbf8f44c1",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PFD.json",
+      "target": "game/data/asset_profiles/PFD.json",
+      "sha1": "d32413d80f599578f819d6f1403ee2ef5c872b02",
+      "sha256": "827b56e3986ae135cc9ec07e390d4896b8ee226cfbc1c5ef2515fb89859ffa34",
+      "remote": "d32413d80f599578f819d6f1403ee2ef5c872b02",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PFS.json",
+      "target": "game/data/asset_profiles/PFS.json",
+      "sha1": "99c462e2350371093c22fca377febccdebdbbd84",
+      "sha256": "013ae22fbca8f825a98a4cae1d666bb11312d8be08ecd838be767b33af17d9d2",
+      "remote": "99c462e2350371093c22fca377febccdebdbbd84",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PLT.json",
+      "target": "game/data/asset_profiles/PLT.json",
+      "sha1": "83ab5e538c4f2cb3fc435562d3458b439ea44afb",
+      "sha256": "895062d688363f727a5a08ef85c66a4e96e13818f76f30afbaabca05dd0ff758",
+      "remote": "83ab5e538c4f2cb3fc435562d3458b439ea44afb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PMC.json",
+      "target": "game/data/asset_profiles/PMC.json",
+      "sha1": "850dbf1296cee5c25ede86e485e1b689f5b7f3f7",
+      "sha256": "b05bb938a0b457463b95facf1e45f96546608165efff1da6eda0075b6ee51142",
+      "remote": "850dbf1296cee5c25ede86e485e1b689f5b7f3f7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PRS.json",
+      "target": "game/data/asset_profiles/PRS.json",
+      "sha1": "cb1f8e82911577b82775835cff72737474a7073f",
+      "sha256": "eb40aee04cb209338c743be680d3356705db923135959dc4a9e4b6383728b7dd",
+      "remote": "cb1f8e82911577b82775835cff72737474a7073f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PST.json",
+      "target": "game/data/asset_profiles/PST.json",
+      "sha1": "88f0b0885c7baa0f664118bda04de590edf5c55f",
+      "sha256": "efd7ec4670d2ff7bdbe0354fe5c27fd76df76ebc5cece52e8e11257feeba0ba7",
+      "remote": "88f0b0885c7baa0f664118bda04de590edf5c55f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PTE.json",
+      "target": "game/data/asset_profiles/PTE.json",
+      "sha1": "7f09a692f22cd121ab8a707d9a295e5b2f652b74",
+      "sha256": "0cb457d5eff8bff079cab7260190c7720356f17d3a4964a6d68c679512011232",
+      "remote": "7f09a692f22cd121ab8a707d9a295e5b2f652b74",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/PVT.json",
+      "target": "game/data/asset_profiles/PVT.json",
+      "sha1": "af7682bbd356fedfe90e4ae001e18169bdf2d18c",
+      "sha256": "7497a216aafb87d7826c58d01671e51e16bacd3b97981c2495ea4575c3376cb7",
+      "remote": "af7682bbd356fedfe90e4ae001e18169bdf2d18c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/TRN.json",
+      "target": "game/data/asset_profiles/TRN.json",
+      "sha1": "e63f935eb0bdc2c043dc2e8ebcbb5d92d0230221",
+      "sha256": "59828cb8ce315bd025e0ba1aa1c688b722971b35e7923cb35b32cf8ea15b5b35",
+      "remote": "e63f935eb0bdc2c043dc2e8ebcbb5d92d0230221",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/VEH.json",
+      "target": "game/data/asset_profiles/VEH.json",
+      "sha1": "32cb3137da3eb71d7c0ea32d9288ce28ba8b4bc7",
+      "sha256": "da38a76c677a3e6537c0612d88513efcce13f1a42a1483605b3aaf701b0bf6b0",
+      "remote": "32cb3137da3eb71d7c0ea32d9288ce28ba8b4bc7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/WEA.json",
+      "target": "game/data/asset_profiles/WEA.json",
+      "sha1": "eb7e968dc722f3b5bef2a7419418fb8ca0bf590b",
+      "sha256": "34772e0e1ea1111fbd7c50b9d2b7d2e7f44e1b3d34ac736a4910f42792a02de9",
+      "remote": "eb7e968dc722f3b5bef2a7419418fb8ca0bf590b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/WTR.json",
+      "target": "game/data/asset_profiles/WTR.json",
+      "sha1": "e4848a55ffdf6642c7fa7268221a68b328fd90c5",
+      "sha256": "40ecb2cc5f79f2efa464c1290c786481241793e431406d805054446d0ec62361",
+      "remote": "e4848a55ffdf6642c7fa7268221a68b328fd90c5",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/asset_profiles/index.json",
+      "target": "game/data/asset_profiles/index.json",
+      "sha1": "361d33a4440bae5c9f8efe7df6ad3c217767840d",
+      "sha256": "c920abbb27609d6fb7b5cc303e54fddb8ee0435d747819534c1bfa571b4b1d58",
+      "remote": "361d33a4440bae5c9f8efe7df6ad3c217767840d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/building_asset_manifest.json",
+      "target": "game/data/building_asset_manifest.json",
+      "sha1": "2b33c4828201b209744ab3426e779301045820cb",
+      "sha256": "ac41267fe123191ba77070e21655988b24bf5d8bb2dd96a7ff212ea83def8f98",
+      "remote": "2b33c4828201b209744ab3426e779301045820cb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/building_definitions.json",
+      "target": "game/data/building_definitions.json",
+      "sha1": "2c1a88ddef99f7b4c8a0ff70ef2c2c2aa00a3d7b",
+      "sha256": "cfa8f09f2966073b5bd5c16a934b7750ef0bf7bf05a6d4733c48cd3d793242d3",
+      "remote": "2c1a88ddef99f7b4c8a0ff70ef2c2c2aa00a3d7b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/juvenile_growth_scales.json",
+      "target": "game/data/juvenile_growth_scales.json",
+      "sha1": "7084d13ac004e588aa02165f92a2989ac148953b",
+      "sha256": "9970288eef6c2ec8551527541571a4f3fb29b80e6da867f4db4511ea7348138a",
+      "remote": "7084d13ac004e588aa02165f92a2989ac148953b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/juvenile_model_bindings.json",
+      "target": "game/data/juvenile_model_bindings.json",
+      "sha1": "5bcacfa12711149a624e2a4ed7ad96ac4a58a0d0",
+      "sha256": "b74b5a205900a08a8845904e540ce6cef7c694f34f7eae52c216d2a5bdd67195",
+      "remote": "5bcacfa12711149a624e2a4ed7ad96ac4a58a0d0",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/juvenile_motion_library.json",
+      "target": "game/data/juvenile_motion_library.json",
+      "sha1": "17c63cb89b853b5e1c4bbb8ac3c539da5668e87e",
+      "sha256": "c8338525f3f4e9e053ac4c49f4a4855174903ecda78cee8ed1b584a3262c70e9",
+      "remote": "17c63cb89b853b5e1c4bbb8ac3c539da5668e87e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/data/resource_icon_bindings.json",
+      "target": "game/data/resource_icon_bindings.json",
+      "sha1": "97d37776ed12a22e175d777fbb77e37016e12712",
+      "sha256": "ef8be405b440530bd06209ebf194860a71e0f58d9c2ed029649c662d9389142e",
+      "remote": "97d37776ed12a22e175d777fbb77e37016e12712",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/animal_animation_presenter.gd",
+      "target": "game/scripts/animal_animation_presenter.gd",
+      "sha1": "5098567a2ef40fc61ee9400821e2ea725b3d16b9",
+      "sha256": "347d6241f1b8b15ea83308d24196b3d9ad21d9106cde599a3b740f0b23d77a3e",
+      "remote": "5098567a2ef40fc61ee9400821e2ea725b3d16b9",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/animal_animation_presenter.tscn",
+      "target": "game/scripts/animal_animation_presenter.tscn",
+      "sha1": "51542dcef8ce71bd803628f28c85cb83751de89e",
+      "sha256": "258fc823fdbf0d7969a0a8c01088fd16092bfe37fc79c4d01aded5a72de7cca8",
+      "remote": "51542dcef8ce71bd803628f28c85cb83751de89e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/animal_ecology.gd",
+      "target": "game/scripts/animal_ecology.gd",
+      "sha1": "fed30a67eeb1dc348eddbd8168a802a1690ae2a0",
+      "sha256": "ac8453253c8b2cafc61d968385e32be224630dfb95b79b6e3a79e1dd3a7d403c",
+      "remote": "fed30a67eeb1dc348eddbd8168a802a1690ae2a0",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/animal_lifecycle.gd",
+      "target": "game/scripts/animal_lifecycle.gd",
+      "sha1": "c1577d7fe6be399d5edfaf1a6ae75d013fde4576",
+      "sha256": "78b25bf230c1a173e9d765757c2f4d4add4e09d469a96978139abf03e375f20d",
+      "remote": "c1577d7fe6be399d5edfaf1a6ae75d013fde4576",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/asset_pick.gd",
+      "target": "game/scripts/asset_pick.gd",
+      "sha1": "d66becad3bbaec1d17475e8d2d67219dcbfa7fe1",
+      "sha256": "3fef817b8dea63b3cf3243f5fb17a335874e974d048ec287e685aebb92a5af17",
+      "remote": "d66becad3bbaec1d17475e8d2d67219dcbfa7fe1",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/asset_profile_panel.gd",
+      "target": "game/scripts/asset_profile_panel.gd",
+      "sha1": "caf14f4d5142d7eb73afa454e5dc4fbcdfaff807",
+      "sha256": "6ce6e50a4a319b26566f71a255cdcef6c3f8d4aabd9f1bf3d10b94567a2c65f8",
+      "remote": "caf14f4d5142d7eb73afa454e5dc4fbcdfaff807",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/asset_profiles.gd",
+      "target": "game/scripts/asset_profiles.gd",
+      "sha1": "54accdcc81a67ef47118fde2c31233394bebc827",
+      "sha256": "2d9bc2506d070fa1557428a2c337a8f55ad914221e128cf38d72d0c8963fc469",
+      "remote": "54accdcc81a67ef47118fde2c31233394bebc827",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/building_construction.gd",
+      "target": "game/scripts/building_construction.gd",
+      "sha1": "a69cfd5e2fa9dcde10e6aa69b9277c92ca464d6e",
+      "sha256": "61d2256f1ec71f1efe82ce187446f8420e8444a785c8729ae40aabd3ca6ee39b",
+      "remote": "a69cfd5e2fa9dcde10e6aa69b9277c92ca464d6e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/building_presenter.gd",
+      "target": "game/scripts/building_presenter.gd",
+      "sha1": "a03c0135862b8c04340c1551523f5ce3630dd248",
+      "sha256": "d73aa6c608b5e8ec0e957a133c14a5a5aca15381f15e00b6d17fd7ca10e88b66",
+      "remote": "a03c0135862b8c04340c1551523f5ce3630dd248",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/construction_panel.gd",
+      "target": "game/scripts/construction_panel.gd",
+      "sha1": "f3741595d40e4e3d55226b32d13a6071d133a8c5",
+      "sha256": "fcccfa7b1b5d8c61c997dd13335d1389e17ac075b7ec3ab279bd3fdf74cf5684",
+      "remote": "f3741595d40e4e3d55226b32d13a6071d133a8c5",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/independent_session.gd",
+      "target": "game/scripts/independent_session.gd",
+      "sha1": "fc7133aeb0585ffc5ccf163e6fd58c3afbb29728",
+      "sha256": "2bc26ac795b0c871dd5264227a5c893c77b635c9b3d1fab540734e383c43ebe7",
+      "remote": "fc7133aeb0585ffc5ccf163e6fd58c3afbb29728",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/living_world.gd",
+      "target": "game/scripts/living_world.gd",
+      "sha1": "8114ff2a03ac326462ead63f3a3b278ce0de7b34",
+      "sha256": "daf0d67c75f5d4972dbad423647435f35c5550716f75c9bdb42cbff48f0fdb7a",
+      "remote": "8114ff2a03ac326462ead63f3a3b278ce0de7b34",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/loose_sources.gd",
+      "target": "game/scripts/loose_sources.gd",
+      "sha1": "b961c88d3a2b711e0e4230e9bc9c1577ea3ff44f",
+      "sha256": "5aa8e3bb5a3fbcbe89ad65b8d4aab9268205e97934899dbf2017f90f1722e96c",
+      "remote": "b961c88d3a2b711e0e4230e9bc9c1577ea3ff44f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/natural_gathering.gd",
+      "target": "game/scripts/natural_gathering.gd",
+      "sha1": "9e8328a9b98c8683de0d37e150111de5c2869476",
+      "sha256": "993cacba6e042657a0f774307f45dcbbdb54bcafeafee2e23831462b002a7a46",
+      "remote": "9e8328a9b98c8683de0d37e150111de5c2869476",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/nearby_gather_panel.gd",
+      "target": "game/scripts/nearby_gather_panel.gd",
+      "sha1": "ab546a2709423d55254e29bf869713a40f44a9eb",
+      "sha256": "fdeea598a7386e746024c3d820c0fd713a03800801b1b8c2389c28ffaca3be06",
+      "remote": "ab546a2709423d55254e29bf869713a40f44a9eb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/planet_atlas_panel.gd",
+      "target": "game/scripts/planet_atlas_panel.gd",
+      "sha1": "02558f1b44899612d7bca924d7db3dd7135395dc",
+      "sha256": "13b38eb9ea19ba025f40ffb6b88fe64c91a90e8a57cca8ae94b7f3ed10e5d727",
+      "remote": "02558f1b44899612d7bca924d7db3dd7135395dc",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/preview_quality_panel.gd",
+      "target": "game/scripts/preview_quality_panel.gd",
+      "sha1": "9b680722a2ca20c4d85198b47b4e49b032221dea",
+      "sha256": "964f16fd1fcbd6008202b130a98cf1f16342d2bcfc4708933121744a07b796ce",
+      "remote": "9b680722a2ca20c4d85198b47b4e49b032221dea",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/preview_quality_profiles.gd",
+      "target": "game/scripts/preview_quality_profiles.gd",
+      "sha1": "b213fb9b593245a5cf3bad042f2bfc4b4284c11c",
+      "sha256": "bca4b0a33ba2b99443c6ab4af3388aa52003b210671269f44b0d961feb3de76a",
+      "remote": "b213fb9b593245a5cf3bad042f2bfc4b4284c11c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/preview_runtime_probe.gd",
+      "target": "game/scripts/preview_runtime_probe.gd",
+      "sha1": "421561ff281f4792c4c132c11fbf963a893d319d",
+      "sha256": "15e14e1208be2d9d93e6651036d9f8ea6a837e46cab78ccd4b8f4ca2af054485",
+      "remote": "421561ff281f4792c4c132c11fbf963a893d319d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/recipe_book_panel.gd",
+      "target": "game/scripts/recipe_book_panel.gd",
+      "sha1": "8509e7a797e9194d2518676ee77648a70a131a87",
+      "sha256": "b0702a6610f027a8bdf569abbd6b543302aba4fd177b9cf107f4f1905f3e6c51",
+      "remote": "8509e7a797e9194d2518676ee77648a70a131a87",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/resource_visuals.gd",
+      "target": "game/scripts/resource_visuals.gd",
+      "sha1": "86663e321dd477cd4af908a8c301af4ce9f74a71",
+      "sha256": "96f7a17578ca40d74e24a0b96cd9be8d6f07a355a5f4f5edbea9dfeb64952129",
+      "remote": "86663e321dd477cd4af908a8c301af4ce9f74a71",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/scripts/solar_presentation.gd",
+      "target": "game/scripts/solar_presentation.gd",
+      "sha1": "ac2d3fb863e7d001baba132611fd66ed19b24f35",
+      "sha256": "58c535dfdd26ebb0e8745a95b9601939eb2bb537d999076ddb46a5a762d960bb",
+      "remote": "ac2d3fb863e7d001baba132611fd66ed19b24f35",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/main_menu.gd",
+      "target": "game/ui/main_menu.gd",
+      "sha1": "8c5241a0c57c28bf0170d766daae37f2baa8be9b",
+      "sha256": "b58e575ff7d535e5d0de91e7e3bbf9b47967695c0ef668342ae5d9b9e7f745bf",
+      "remote": "8c5241a0c57c28bf0170d766daae37f2baa8be9b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/main_menu.tscn",
+      "target": "game/ui/main_menu.tscn",
+      "sha1": "ac4458a9416f70f711aebcfd0532e214c4f49fa7",
+      "sha256": "47468aa893f8e13dae303074c180ab7384477551c3cd5f803f5e58b90c9db954",
+      "remote": "ac4458a9416f70f711aebcfd0532e214c4f49fa7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/menu_storage.gd",
+      "target": "game/ui/menu_storage.gd",
+      "sha1": "092857e3ae385759697a55f5c23c77f100903394",
+      "sha256": "30240eea4029d97155489ebe348a90e5012caeb4ecf2f5ccfc98fc5aa058d62c",
+      "remote": "092857e3ae385759697a55f5c23c77f100903394",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/preview_icon.svg",
+      "target": "game/ui/preview_icon.svg",
+      "sha1": "a77790b6f21482058057aefba18ac7c756ff1670",
+      "sha256": "b4c2b18ea6ac0f79b7d4e36f5561fdcbdc6d5fde1f7fdd260bd176729808c6bd",
+      "remote": "a77790b6f21482058057aefba18ac7c756ff1670",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/preview_icon_background.svg",
+      "target": "game/ui/preview_icon_background.svg",
+      "sha1": "05fbdeb938b6ab355ecc704bcad8d76cf009506f",
+      "sha256": "7165c89d62fd41fd084594f370a8a731d5c257d1df8b33a549913f26365f5e38",
+      "remote": "05fbdeb938b6ab355ecc704bcad8d76cf009506f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/preview_icon_foreground.svg",
+      "target": "game/ui/preview_icon_foreground.svg",
+      "sha1": "e6f44b098fa75133b9be379136bebf3a92415bb2",
+      "sha256": "23e41b23b5e447207bcaa9da1b8b13ad916d1c92e083a490b123e33ace0ea1cb",
+      "remote": "e6f44b098fa75133b9be379136bebf3a92415bb2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/world_menu_controller.gd",
+      "target": "game/ui/world_menu_controller.gd",
+      "sha1": "6eb6e6f86701be920c5d6b341a948119bbfe9e77",
+      "sha256": "945939e01f9cdf88af7fe8ed8fc258cb46740972fe1198959efdc870ad3c23a4",
+      "remote": "6eb6e6f86701be920c5d6b341a948119bbfe9e77",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/game/ui/world_menu_controller.tscn",
+      "target": "game/ui/world_menu_controller.tscn",
+      "sha1": "ceb5b0a1ea749c7dfa2d97a7db42a850f17be055",
+      "sha256": "ab00fe83ecb0cd784009d796505ae5093c8a18afb7c4aae8f8986d78cfa314f1",
+      "remote": "ceb5b0a1ea749c7dfa2d97a7db42a850f17be055",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/habitats.gd",
+      "target": "habitats.gd",
+      "sha1": "67545dbda8c98a05fb989d8076b4f447a19767bf",
+      "sha256": "86917d6222692c9580647625c0cde5889dc8bcebf90533a15ada1ff9e5225daf",
+      "remote": "67545dbda8c98a05fb989d8076b4f447a19767bf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/planet_atlas_catalog.gd",
+      "target": "planet_atlas_catalog.gd",
+      "sha1": "20f19fca6ca85e5ce74f50bc863cf4bfe23b1f92",
+      "sha256": "1eb5da370da143e2a9f20503684f9c1ea3b3d231d9191ddbb68fc874a47648d9",
+      "remote": "20f19fca6ca85e5ce74f50bc863cf4bfe23b1f92",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/planet_environment.gd",
+      "target": "planet_environment.gd",
+      "sha1": "bd8dfc3c238fdb1e704c13fa76dd01576d9cea0e",
+      "sha256": "7b5d9c0938dace07c39ab5bab4c942668dbe6aea0c898325b6a477b3a0e8e668",
+      "remote": "bd8dfc3c238fdb1e704c13fa76dd01576d9cea0e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/planet_features.gd",
+      "target": "planet_features.gd",
+      "sha1": "aaf4afa40af0a1ed9dc06dca47067e2028ba1652",
+      "sha256": "536699d69cddc5249e2eb55b5269f99cac509d2973a3e332fdcc97f70ac67a30",
+      "remote": "aaf4afa40af0a1ed9dc06dca47067e2028ba1652",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/planet_preview.gd",
+      "target": "planet_preview.gd",
+      "sha1": "6edc8e6af2da21c04cf7b7747e9a9e50fa00aada",
+      "sha256": "9235a42eac535ddc9cafd5aabffaf589f29b69d4e0dff2231cfdaf7e6ccea1dd",
+      "remote": "6edc8e6af2da21c04cf7b7747e9a9e50fa00aada",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/planet_preview.tscn",
+      "target": "planet_preview.tscn",
+      "sha1": "7a15381428a33b2a8987d292e91681106e63a282",
+      "sha256": "3ab3a161e6cae463bc4092462a61a38eef722c47c6de06070f5ac27937b8efa7",
+      "remote": "7a15381428a33b2a8987d292e91681106e63a282",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/planet_world.gd",
+      "target": "planet_world.gd",
+      "sha1": "bbac47e9a0da4c710f97ae7b5bf8471336c8747f",
+      "sha256": "6f8f82687b4fc43fb7b319a69dce7ba9dae529a0ffd651e91cbf4a9e31f64ff2",
+      "remote": "bbac47e9a0da4c710f97ae7b5bf8471336c8747f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/plant_ecology.gd",
+      "target": "plant_ecology.gd",
+      "sha1": "0f396d289394fc7a911e446a699337e7314f14dd",
+      "sha256": "0bc6b519df03096f8d032ec839925b08c9057d448b496da0cbc9c8b318dd483e",
+      "remote": "0f396d289394fc7a911e446a699337e7314f14dd",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/production_catalog.gd",
+      "target": "production_catalog.gd",
+      "sha1": "6443e2c6c4ba1dfbe91a49102509fa5b0f554a9a",
+      "sha256": "d4b6a97f0deb5fc2c10e5cd67255cb1e781dc8ce2ab3f55de8a1103482670dd2",
+      "remote": "6443e2c6c4ba1dfbe91a49102509fa5b0f554a9a",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/production_engine.gd",
+      "target": "production_engine.gd",
+      "sha1": "5560107b2eb5c32cdab7e051edfd5977125797cb",
+      "sha256": "385d90ad5ba95a1349fff3fd948553faba872462f2a3a1cd5702df3879f1103d",
+      "remote": "5560107b2eb5c32cdab7e051edfd5977125797cb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/project.godot",
+      "target": "project.godot",
+      "sha1": "db6dfb2f64fd9682cc9597f607ca82aa86b2eb66",
+      "sha256": "77a948cf09e034b1371f07c0f1b072a0a8336d7301dfd7c53108cb45f4835ed5",
+      "remote": "db6dfb2f64fd9682cc9597f607ca82aa86b2eb66",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/seeded_atlas.gd",
+      "target": "seeded_atlas.gd",
+      "sha1": "19dd0920ece3fe3bae61638a66dd5d815ce2e448",
+      "sha256": "ac4103173775c372f74404988b4eafbea96e72679332c0dc69231486c0f2e4c5",
+      "remote": "19dd0920ece3fe3bae61638a66dd5d815ce2e448",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/vegetation_motion.gd",
+      "target": "vegetation_motion.gd",
+      "sha1": "eb7ae2d5f2ee15b165c08515b0e3d92ea918f70e",
+      "sha256": "1e6cf9a89843314cc091ef2b7c2237f19f084572b15bc7e71700a6bfc6e9cdab",
+      "remote": "eb7ae2d5f2ee15b165c08515b0e3d92ea918f70e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/vegetation_state.gd",
+      "target": "vegetation_state.gd",
+      "sha1": "c51cfbddab19f2dd564a873efff2b17b6e951b9e",
+      "sha256": "1008e12146a1b2271a687095c91fc753cbc9e332f2681da4e92d06c79843ba55",
+      "remote": "c51cfbddab19f2dd564a873efff2b17b6e951b9e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "world_generation/vegetation_wind.gdshader",
+      "target": "vegetation_wind.gdshader",
+      "sha1": "9d2896d541d4cbd32d79509164245c3d8c466eeb",
+      "sha256": "0d3cee1f267efbd691d7c4a9610672c60aa5dc2ff7eb735b63e3ffbf1b774df2",
+      "remote": "9d2896d541d4cbd32d79509164245c3d8c466eeb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/African_Elephant_juvenile.glb",
+      "target": "animal_assets/African_Elephant_juvenile.glb",
+      "sha1": "9c20ac43744390ee18054e77c320c04e5e564484",
+      "sha256": "5aa8cc11e93c67475bca1f10f7a94ddb81f43bd2bf5fe41edc978c873058f4d9",
+      "remote": "9c20ac43744390ee18054e77c320c04e5e564484",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/African_Lion_juvenile.glb",
+      "target": "animal_assets/African_Lion_juvenile.glb",
+      "sha1": "72d8aadaabe6ecdf98cb86422d1915ea67fd1246",
+      "sha256": "76616b277de61509c89cf4c2682807923c0f3315e50fef576ca3baa295416966",
+      "remote": "72d8aadaabe6ecdf98cb86422d1915ea67fd1246",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Asian_Elephant_juvenile.glb",
+      "target": "animal_assets/Asian_Elephant_juvenile.glb",
+      "sha1": "3abd37b55c398903408134f5bb8d2b5ec79e7ced",
+      "sha256": "a109bc88b9e2ac0e1fa5aad959cd9d561f28f96dca77ba0c2b02dae46044cb81",
+      "remote": "3abd37b55c398903408134f5bb8d2b5ec79e7ced",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Bengal_Tiger_juvenile.glb",
+      "target": "animal_assets/Bengal_Tiger_juvenile.glb",
+      "sha1": "79276ffd43d26f6b29cfabf695208a74c6d6067c",
+      "sha256": "c70921437f739a8acb6afd1ecce24adadb9f4c3b5e1889aa4c930a916a348ca2",
+      "remote": "79276ffd43d26f6b29cfabf695208a74c6d6067c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",
+      "target": "animal_assets/Brown_Bear_juvenile.glb",
+      "sha1": "d1c021f0c9369acefa6379c65cbfeeb556f71dc0",
+      "sha256": "9b76dfeea6967e11c21ca2d4bfc3623be590120aba95775f2c7e61c97d73cb3b",
+      "remote": "d1c021f0c9369acefa6379c65cbfeeb556f71dc0",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Deer_juvenile.glb",
+      "target": "animal_assets/Deer_juvenile.glb",
+      "sha1": "9f5b0a538a885a6165eea3e2208a2c4633f39cdf",
+      "sha256": "659f785d34be6f99dcdda46aca251a7d2ba211614f100de7850447681ea3a796",
+      "remote": "9f5b0a538a885a6165eea3e2208a2c4633f39cdf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Giraffe_juvenile.glb",
+      "target": "animal_assets/Giraffe_juvenile.glb",
+      "sha1": "3dd10b750d351a7b98377585d56c404c601513be",
+      "sha256": "d0a3aa3d6567e18ab9fe5855562687215ce9b9fa5e8938824335e601c5f92630",
+      "remote": "3dd10b750d351a7b98377585d56c404c601513be",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb",
+      "target": "animal_assets/Grey_Wolf_juvenile.glb",
+      "sha1": "94d751172d69063f126e7fd45af9dd33b79bb578",
+      "sha256": "a36745d93c507a86c7adcf799ea9e949e9247be630cbca18be5f0a71bac31ddc",
+      "remote": "94d751172d69063f126e7fd45af9dd33b79bb578",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb",
+      "target": "animal_assets/Red_Fox_juvenile.glb",
+      "sha1": "c519b063ba0b8e668404bacea8d7665fca0a751b",
+      "sha256": "6414ff462c5cc1815cc8e0ae0383468d7e13455f17df643db20b0f77fdfa657e",
+      "remote": "c519b063ba0b8e668404bacea8d7665fca0a751b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Reindeer_juvenile.glb",
+      "target": "animal_assets/Reindeer_juvenile.glb",
+      "sha1": "e3ff958e19de3f5388d11e76da4a85a2a9e7fbbf",
+      "sha256": "e4930444c9399e35550b7f417f2a0179736671bff9f3a8b94cbd021494c5d330",
+      "remote": "e3ff958e19de3f5388d11e76da4a85a2a9e7fbbf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Zebra_juvenile.glb",
+      "target": "animal_assets/Zebra_juvenile.glb",
+      "sha1": "65d7dc9f6b237861bf0766dbd53b1f8e45393354",
+      "sha256": "eb70826853af64318e16680fe58bdf17d176fb4d4e935b7432e2ec61ef186092",
+      "remote": "65d7dc9f6b237861bf0766dbd53b1f8e45393354",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/African_Elephant_mobile.glb",
+      "target": "animal_assets/African_Elephant_mobile.glb",
+      "sha1": "f646e72531a1f5f406e47b9e0eb59e898d33c7e9",
+      "sha256": "df828173f1291909cd6f7a11ba48d9ab83fc65ca00a32574bab1755765d5616f",
+      "remote": "f646e72531a1f5f406e47b9e0eb59e898d33c7e9",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/African_Leopard_mobile.glb",
+      "target": "animal_assets/African_Leopard_mobile.glb",
+      "sha1": "4295bb5d4321a2f42465b32563a389950059c0cc",
+      "sha256": "3a2571b4f95ef09ffdd8dd50d2c204324b17c28e9948ea09f238a51614de48d9",
+      "remote": "4295bb5d4321a2f42465b32563a389950059c0cc",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/African_Lion_mobile.glb",
+      "target": "animal_assets/African_Lion_mobile.glb",
+      "sha1": "766818d22c66d40f85dda31a8cdb2ac5a6d51aad",
+      "sha256": "7f2b060fa5060da926cc3847c2a58211731559aa678c07e64184ef351480c17a",
+      "remote": "766818d22c66d40f85dda31a8cdb2ac5a6d51aad",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Alligator_mobile.glb",
+      "target": "animal_assets/Alligator_mobile.glb",
+      "sha1": "52fb3dd7e6cf06d2cd3c90cb59bbaad4f954525b",
+      "sha256": "d641a51f7fa49552e15dc3cfef311db23dda96675c2f0cc268c73eeef79a26cb",
+      "remote": "52fb3dd7e6cf06d2cd3c90cb59bbaad4f954525b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Asian_Elephant_mobile.glb",
+      "target": "animal_assets/Asian_Elephant_mobile.glb",
+      "sha1": "b3f0e4a98705747a9c5b17bebe42e8854b60a29b",
+      "sha256": "2e5f7b53be941f6f8beca1f4934c54ff86bbccf29c606cd468eedd3aae0e6724",
+      "remote": "b3f0e4a98705747a9c5b17bebe42e8854b60a29b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Baboon_mobile.glb",
+      "target": "animal_assets/Baboon_mobile.glb",
+      "sha1": "ba4303de0a54d6f346f7f2d8a67780f9a3c1ae06",
+      "sha256": "e8c1c9db75d3497f5395474992c75bbeaaa2ff6ffc15eadd19df71232147eb8f",
+      "remote": "ba4303de0a54d6f346f7f2d8a67780f9a3c1ae06",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Beaver_mobile.glb",
+      "target": "animal_assets/Beaver_mobile.glb",
+      "sha1": "f1f3be6dced79d70e84a14611296a2d3939c9037",
+      "sha256": "9caa510de6bd25c722d74882701c5fe71bb5086abb63a5ffecef175a34eea32d",
+      "remote": "f1f3be6dced79d70e84a14611296a2d3939c9037",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Bengal_Tiger_mobile.glb",
+      "target": "animal_assets/Bengal_Tiger_mobile.glb",
+      "sha1": "d3368e0dd9d71f15f7d523df5353855018f171d3",
+      "sha256": "baf00f71ab85f6edb3633ad85a6435e73f6223b91d7201cef3eeb9103649f8b2",
+      "remote": "d3368e0dd9d71f15f7d523df5353855018f171d3",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Brown_Bear_mobile.glb",
+      "target": "animal_assets/Brown_Bear_mobile.glb",
+      "sha1": "5ec983a6332b169c6e76f8ef9813e9f0b6fcb488",
+      "sha256": "808ae2f1287886d30c577ba23a28b4cf5a2f3a08680deacb07ed3070e0d4993f",
+      "remote": "5ec983a6332b169c6e76f8ef9813e9f0b6fcb488",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/BuffaloCalf_mobile.glb",
+      "target": "animal_assets/BuffaloCalf_mobile.glb",
+      "sha1": "b672e5f674fdd6ad08aec7cb90b2304322bc26c9",
+      "sha256": "f443cb6ee85d4b9182f4880a454b6464bcaf9e26bbbc01541b9516e5686d72e1",
+      "remote": "b672e5f674fdd6ad08aec7cb90b2304322bc26c9",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Camel_mobile.glb",
+      "target": "animal_assets/Camel_mobile.glb",
+      "sha1": "c99e8d9336a26058f875069765b3fd6dc3933781",
+      "sha256": "0c141ceffbbf10524f9ca8f12753f21d061f4fd33c45ee4b415786bd0a33745e",
+      "remote": "c99e8d9336a26058f875069765b3fd6dc3933781",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/CapeBuffalo_mobile.glb",
+      "target": "animal_assets/CapeBuffalo_mobile.glb",
+      "sha1": "bd360c380772c15475da448632183b3566fee5b5",
+      "sha256": "0b0703af9f1c2be95004e6aa10bcef273f878608e7e262967f6697e1ddc0405f",
+      "remote": "bd360c380772c15475da448632183b3566fee5b5",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/CattleCalf_mobile.glb",
+      "target": "animal_assets/CattleCalf_mobile.glb",
+      "sha1": "bf5ffbafd5764c2c27d240ee7015626a61bd1c07",
+      "sha256": "aeec427b8a42afe1f0cd37de7c0d3687729455c5d3b79d00b210dfdea7d7c97a",
+      "remote": "bf5ffbafd5764c2c27d240ee7015626a61bd1c07",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Cattle_Refined_mobile.glb",
+      "target": "animal_assets/Cattle_Refined_mobile.glb",
+      "sha1": "616f66228b09c6b77578df5bb48d22ff4220a27f",
+      "sha256": "5c980fb1d1925627f799b771b2b82229ae71c368c74f740f5abac51ef687f8a6",
+      "remote": "616f66228b09c6b77578df5bb48d22ff4220a27f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Chimpanzee_mobile.glb",
+      "target": "animal_assets/Chimpanzee_mobile.glb",
+      "sha1": "ef4f2da7d2d857a62789890f0292087b459c534f",
+      "sha256": "8b76689a6fbfbe725b670bc3e6a027e571dc516d5badaceff8514a2a790c387d",
+      "remote": "ef4f2da7d2d857a62789890f0292087b459c534f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Crocodile_mobile.glb",
+      "target": "animal_assets/Crocodile_mobile.glb",
+      "sha1": "6fc3dd3ff224b1a1ef7fb97064aa32d4b318b3e0",
+      "sha256": "2ccdc4e2c12f191696276c91a0da038b4c64dafac5c24a6a037434e957bea3ff",
+      "remote": "6fc3dd3ff224b1a1ef7fb97064aa32d4b318b3e0",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Deer_mobile.glb",
+      "target": "animal_assets/Deer_mobile.glb",
+      "sha1": "bb499dc52266ac1fe2d1b2fe781fe1fa53073405",
+      "sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d",
+      "remote": "bb499dc52266ac1fe2d1b2fe781fe1fa53073405",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+      "target": "animal_assets/DomesticCat_Refined_mobile.glb",
+      "sha1": "95e9836179d93b94b9206a82535d182e964bdb64",
+      "sha256": "ec04ab24902fecb2f0af07d2ebde1baf7e755ac50ed7009d6e43218a135edc6d",
+      "remote": "95e9836179d93b94b9206a82535d182e964bdb64",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/DomesticDog_Refined_mobile.glb",
+      "target": "animal_assets/DomesticDog_Refined_mobile.glb",
+      "sha1": "d6e073e4ff8dca6e6b1006729311e380b8d453dd",
+      "sha256": "8d485b25e40a5ec39fc11cc96ea5992d5ee4de91fd391b9cb7f3f2efb17cdebd",
+      "remote": "d6e073e4ff8dca6e6b1006729311e380b8d453dd",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/DomesticGoat_Refined_mobile.glb",
+      "target": "animal_assets/DomesticGoat_Refined_mobile.glb",
+      "sha1": "7757920a0dc6adbad87ba9ae86ec0a75fc39787f",
+      "sha256": "0444528d8002a18fe309c6f19cfdd969256afa0bca53f3d116eead60aab1c0ea",
+      "remote": "7757920a0dc6adbad87ba9ae86ec0a75fc39787f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/DonkeyFoal_mobile.glb",
+      "target": "animal_assets/DonkeyFoal_mobile.glb",
+      "sha1": "1703ab12d82c2941a6a12c64fa348af12b7a8794",
+      "sha256": "2e479e84dd871612048d10e772a067e909a5a6ecad1f195c369915eb2d36f3a4",
+      "remote": "1703ab12d82c2941a6a12c64fa348af12b7a8794",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
+      "target": "animal_assets/Donkey_Refined_mobile.glb",
+      "sha1": "571fbdd043c850e40290e8b5d99a0c0b1b3668e5",
+      "sha256": "3b17d876c3d8bde291d91eef0657128fa03fc0f59f7d7dcfeb2f8ed0e850ff7c",
+      "remote": "571fbdd043c850e40290e8b5d99a0c0b1b3668e5",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Dromedary_mobile.glb",
+      "target": "animal_assets/Dromedary_mobile.glb",
+      "sha1": "1b5ea174a66a4f3fd23cd296ed38e3bfb14ee11a",
+      "sha256": "1c9e9150b1df57e337d06cb930f8236d6d169ceee789d41823c257dce64f5bb6",
+      "remote": "1b5ea174a66a4f3fd23cd296ed38e3bfb14ee11a",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Foal_mobile.glb",
+      "target": "animal_assets/Foal_mobile.glb",
+      "sha1": "cf894cf23affa27880d2d2094ead37ed12a0a413",
+      "sha256": "c41b8297f5268a97ec9d5c8e31adb0b8a341f0f03a9d487b9b4d5c3317517188",
+      "remote": "cf894cf23affa27880d2d2094ead37ed12a0a413",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Giant_Panda_mobile.glb",
+      "target": "animal_assets/Giant_Panda_mobile.glb",
+      "sha1": "9790ed989de268f24c7c21c732e0365d8e9c4361",
+      "sha256": "5610083efd41d5390eec8ce90a32333e4b47be6792c68bcf94a159c6051a9f58",
+      "remote": "9790ed989de268f24c7c21c732e0365d8e9c4361",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Giraffe_mobile.glb",
+      "target": "animal_assets/Giraffe_mobile.glb",
+      "sha1": "fdce84f181c3d54df967c4ddff9f9ef25f040ab6",
+      "sha256": "019e0a2bfc2855ecb85185c5935dffbe6e0155210638e0d4e37b35a346c4f746",
+      "remote": "fdce84f181c3d54df967c4ddff9f9ef25f040ab6",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/GoatKid_mobile.glb",
+      "target": "animal_assets/GoatKid_mobile.glb",
+      "sha1": "176e0aea07a77b2b7f0e04e0350d548e55541092",
+      "sha256": "4e988597d62c2b393bdc661033e583b36c11c964fd0d2a354c0a802fc620841b",
+      "remote": "176e0aea07a77b2b7f0e04e0350d548e55541092",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Gorilla_mobile.glb",
+      "target": "animal_assets/Gorilla_mobile.glb",
+      "sha1": "f54f1a8f2e965a507633e05ef64251d31e2835de",
+      "sha256": "649da51b1e2057f200d296e3797e96fc7947d3c3dc7e65f291e637ef00479852",
+      "remote": "f54f1a8f2e965a507633e05ef64251d31e2835de",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Grey_Wolf_mobile.glb",
+      "target": "animal_assets/Grey_Wolf_mobile.glb",
+      "sha1": "73e57b3e2fdc1490fe804c079986050e61d930ad",
+      "sha256": "af831f02567f9f4e2adc27976f12046c93f1733ef2699dbe28c013db5c8fa6de",
+      "remote": "73e57b3e2fdc1490fe804c079986050e61d930ad",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Hare_mobile.glb",
+      "target": "animal_assets/Hare_mobile.glb",
+      "sha1": "018cfa4e8a8f5d8d60ee48e6b55c947ef2a454ac",
+      "sha256": "4d7cc975554d450c413bc9e1bcf5a04ac2186dbb65237222b6f932b29e60a8e7",
+      "remote": "018cfa4e8a8f5d8d60ee48e6b55c947ef2a454ac",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Hippopotamus_mobile.glb",
+      "target": "animal_assets/Hippopotamus_mobile.glb",
+      "sha1": "644b683ac02467d9017d337a24484cd96eabaca0",
+      "sha256": "cdadeee26c6ed16fd3bb7f2ee13366c11010a0292eaed6fc9e401e37b0badd68",
+      "remote": "644b683ac02467d9017d337a24484cd96eabaca0",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Horse_Refined_mobile.glb",
+      "target": "animal_assets/Horse_Refined_mobile.glb",
+      "sha1": "b9a6ca65b8335709fcdc8b95f70c59b537495c55",
+      "sha256": "ff20eaa191bc40feed484f8651a6c4310f9b7f7013d3e0801e5b7e3ae1e24d85",
+      "remote": "b9a6ca65b8335709fcdc8b95f70c59b537495c55",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Ibex_mobile.glb",
+      "target": "animal_assets/Ibex_mobile.glb",
+      "sha1": "5900fc3d944c5e95ec7432f42d1e803f189297af",
+      "sha256": "e3923342fcdbb58943c51c149ac000ec16c98b347a8348ce761e55f53916cc2c",
+      "remote": "5900fc3d944c5e95ec7432f42d1e803f189297af",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/JuvenileBoar_mobile.glb",
+      "target": "animal_assets/JuvenileBoar_mobile.glb",
+      "sha1": "3e9cedaa45fedec70e8bd8a498006d4f4173ab3c",
+      "sha256": "58ab0fd4fab7e5c417ee257b6aafcae9eecb59a37e0c058ce314c96c1c429219",
+      "remote": "3e9cedaa45fedec70e8bd8a498006d4f4173ab3c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Kitten_mobile.glb",
+      "target": "animal_assets/Kitten_mobile.glb",
+      "sha1": "67704e666b6ac3e9146cd2f0a00726c930115011",
+      "sha256": "659ba4c4b5baa4a6ea3a05d58e6079edec4c3f6f274ab2ed81aca0ac5fb357c8",
+      "remote": "67704e666b6ac3e9146cd2f0a00726c930115011",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Lamb_mobile.glb",
+      "target": "animal_assets/Lamb_mobile.glb",
+      "sha1": "7dddb5fd4085fa3981a45f6a1cf42caaabe3ebb7",
+      "sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7",
+      "remote": "7dddb5fd4085fa3981a45f6a1cf42caaabe3ebb7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Lynx_mobile.glb",
+      "target": "animal_assets/Lynx_mobile.glb",
+      "sha1": "7277aa855d9dc47aae68f0571f23b65a6efe8bcf",
+      "sha256": "d0a10ac31142d6c87305f523c92a36b860088a792bd15ce8b4ea230c3f3d7422",
+      "remote": "7277aa855d9dc47aae68f0571f23b65a6efe8bcf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Moose_mobile.glb",
+      "target": "animal_assets/Moose_mobile.glb",
+      "sha1": "dab6dfcb9ef413cddedd41622a5a1b266bcf9d6e",
+      "sha256": "cdf78500983daed1e06a6a42d422d97b18274558f7752ac03bab5ab7c8303dbb",
+      "remote": "dab6dfcb9ef413cddedd41622a5a1b266bcf9d6e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/MountainGoat_mobile.glb",
+      "target": "animal_assets/MountainGoat_mobile.glb",
+      "sha1": "c7d5a8b8e2e6859e9dc1117fa723b4a809f53590",
+      "sha256": "f2c78a32198245d19e6b927ff1518e06fa8b12387f35c669a7f6aac586818bcb",
+      "remote": "c7d5a8b8e2e6859e9dc1117fa723b4a809f53590",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Mule_Refined_mobile.glb",
+      "target": "animal_assets/Mule_Refined_mobile.glb",
+      "sha1": "3e7ff2ec890a4ec57598119ef02a6827b98c60ca",
+      "sha256": "fa9406ad62ce9514fbb825bc99a123c57a14f0414a83aa249c572760ccdbc4c1",
+      "remote": "3e7ff2ec890a4ec57598119ef02a6827b98c60ca",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Otter_mobile.glb",
+      "target": "animal_assets/Otter_mobile.glb",
+      "sha1": "a053b5ed2a114c5b2372f4591bac1523afeb0dae",
+      "sha256": "821cd0d75076439cb5215a8544e97e72bff6d0fe9e8719f3b38bb1e03f78050c",
+      "remote": "a053b5ed2a114c5b2372f4591bac1523afeb0dae",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000001_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000001_Refined_mobile.glb",
+      "sha1": "631bfb0ef13d880a829c496f0bd64a8490c9d53b",
+      "sha256": "0c9026818ab2f6d255230cf59eec2224ae5de33463737a9999c690f480ee4c19",
+      "remote": "631bfb0ef13d880a829c496f0bd64a8490c9d53b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000002_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000002_Refined_mobile.glb",
+      "sha1": "c3f558edf15056ce96f27c6f0d93cb965fe38a55",
+      "sha256": "ced6979d3fd45cc4f6b825127fa24f7b01d5bb2eaa9a89b60e7c2367a6672549",
+      "remote": "c3f558edf15056ce96f27c6f0d93cb965fe38a55",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000003_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000003_Refined_mobile.glb",
+      "sha1": "1ebc1414ea7bc673e3957a77a575a49a01f5d173",
+      "sha256": "db5f54c181622c7b6367ac1b0ad43b026f2fedc783bd8ad20f187c427abcbfef",
+      "remote": "1ebc1414ea7bc673e3957a77a575a49a01f5d173",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000004_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000004_Refined_mobile.glb",
+      "sha1": "c0c82b2bcbaa177168569e1606e7ca3e136a75e6",
+      "sha256": "dd9617d35f85547a758c558ed6c02a4bf20984b410dc222a74038d81100c5860",
+      "remote": "c0c82b2bcbaa177168569e1606e7ca3e136a75e6",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000005_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000005_Refined_mobile.glb",
+      "sha1": "4dfb9301ba7156c12a177751de3cc77098d626fb",
+      "sha256": "949b5add4bf117c0e157ca23dd0d42d43e279c0cbb9c21ead7743f4395f439d9",
+      "remote": "4dfb9301ba7156c12a177751de3cc77098d626fb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000006_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000006_Refined_mobile.glb",
+      "sha1": "ca53b85b5a06abaec8c3a1699199f258d3ba2da8",
+      "sha256": "a29b0c1a0a907d27f8711afd83319c16a10bed43e4b083898b2e4754d63a0371",
+      "remote": "ca53b85b5a06abaec8c3a1699199f258d3ba2da8",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000007_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000007_Refined_mobile.glb",
+      "sha1": "a54cb4ee6c1fbc253276c13cec377bd08cbf873b",
+      "sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5",
+      "remote": "a54cb4ee6c1fbc253276c13cec377bd08cbf873b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000008_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000008_Refined_mobile.glb",
+      "sha1": "44131486a4d8328b132ab93934cebb21620a45d6",
+      "sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4",
+      "remote": "44131486a4d8328b132ab93934cebb21620a45d6",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000009_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000009_Refined_mobile.glb",
+      "sha1": "1efa9dcb69a8841e03abfc7701266d77f7fd60a5",
+      "sha256": "da913295044d6d75b12dacf10a3dc3555024ef4c838aeb2e3d06ed30cd68fca6",
+      "remote": "1efa9dcb69a8841e03abfc7701266d77f7fd60a5",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000010_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000010_Refined_mobile.glb",
+      "sha1": "b67a9f60f558ec8b5bf0273553e467c24a05fa58",
+      "sha256": "9911963b05c8f6fc74b7cec09a721ed73689730c3118c83deb1f0ad319326507",
+      "remote": "b67a9f60f558ec8b5bf0273553e467c24a05fa58",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000011_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000011_Refined_mobile.glb",
+      "sha1": "bf901009e702e3e193f8e7de0ae942c30caa47de",
+      "sha256": "d4310763a2d8c0cbd219b0026d3b669b7993275b596c8648f10708f7cc15d4dd",
+      "remote": "bf901009e702e3e193f8e7de0ae942c30caa47de",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000012_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000012_Refined_mobile.glb",
+      "sha1": "1258d5f3a7a5187c84d6ef107459347d125e735f",
+      "sha256": "f0f7a058433675e294e2ee0bd9de12150b766b19356792023b122c9190aa0241",
+      "remote": "1258d5f3a7a5187c84d6ef107459347d125e735f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000013_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000013_Refined_mobile.glb",
+      "sha1": "1d674e34b73a82967665e71b2b9870e9b2a966d0",
+      "sha256": "fd32fca00bd0bbdd1c45223b2eb3f286adf046188ee38046fec2230c553d0b85",
+      "remote": "1d674e34b73a82967665e71b2b9870e9b2a966d0",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000014_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000014_Refined_mobile.glb",
+      "sha1": "a0610f8ec5c3803558a73b8a3a233ebf96f35f90",
+      "sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e",
+      "remote": "a0610f8ec5c3803558a73b8a3a233ebf96f35f90",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000015_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000015_Refined_mobile.glb",
+      "sha1": "c26f980c943527eeb42dbb83525f7e5b0db7a27a",
+      "sha256": "8e3ed43d8e715b022e855b332de98d4689b2a87be6e4d7b725260a566215afdd",
+      "remote": "c26f980c943527eeb42dbb83525f7e5b0db7a27a",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000016_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000016_Refined_mobile.glb",
+      "sha1": "ec645b3e68947c9792edb4cc90e20dcee9c8e360",
+      "sha256": "3b5dd5200196be674172766b9e898897726e2e9ee675fe639486096da71aa219",
+      "remote": "ec645b3e68947c9792edb4cc90e20dcee9c8e360",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000017_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000017_Refined_mobile.glb",
+      "sha1": "1bf0b668398112afd80bb49cad9f62161f6fa1e4",
+      "sha256": "e9c4943b1c63e1fbf7f324371411cb481309f030132bce67b03ab0cc88b2bfa4",
+      "remote": "1bf0b668398112afd80bb49cad9f62161f6fa1e4",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000018_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000018_Refined_mobile.glb",
+      "sha1": "f333e3f2d703229905e7a300fa47542a6f6ad30e",
+      "sha256": "074806b8c66086d9056c9492a41890a2fc4f446959fa720ce751fa2b8a5842e5",
+      "remote": "f333e3f2d703229905e7a300fa47542a6f6ad30e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000019_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000019_Refined_mobile.glb",
+      "sha1": "ab3b1bf6823d2483eb5d2aa985ab9417adcc92fa",
+      "sha256": "578414cc0bb32157890432a70cb4c2c3b653a5ffeb1d1de5890cd75ffb6be884",
+      "remote": "ab3b1bf6823d2483eb5d2aa985ab9417adcc92fa",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000020_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000020_Refined_mobile.glb",
+      "sha1": "f6c656b51bae2f5c6e0e5073a602a3b4086ab8d8",
+      "sha256": "058c8abded70dd0329d0cd2e57e9ff8223c7624bd21d91b4a36e6ba1ce8c4174",
+      "remote": "f6c656b51bae2f5c6e0e5073a602a3b4086ab8d8",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000021_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000021_Refined_mobile.glb",
+      "sha1": "5aca35fef3817e65b4ebd53639c1be69cc9df247",
+      "sha256": "b23fdf2cab9667aeb2c4ae94eebd35d6982a02aea6bed97371e22b5fefd93975",
+      "remote": "5aca35fef3817e65b4ebd53639c1be69cc9df247",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000022_Refined_mobile.glb",
+      "target": "animal_assets/PAN-000022_Refined_mobile.glb",
+      "sha1": "216911aba726081eaffd7154534b928af308eb60",
+      "sha256": "ca9af05c708177ea2c5e3898c2ce6523978996566eaa8c39ec13ff8125e2c4a4",
+      "remote": "216911aba726081eaffd7154534b928af308eb60",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Pig_Refined_mobile.glb",
+      "target": "animal_assets/Pig_Refined_mobile.glb",
+      "sha1": "d56b2cbdf6979e2a3be56ebaf55296ac2745ffdc",
+      "sha256": "8dc9369b7220097ba1cd08f7663aef9ab9cfbed16b49cd2f37974e56e1aa0733",
+      "remote": "d56b2cbdf6979e2a3be56ebaf55296ac2745ffdc",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Piglet_mobile.glb",
+      "target": "animal_assets/Piglet_mobile.glb",
+      "sha1": "c7ae447d24f88e48540602634f969f701f6b8bcd",
+      "sha256": "1c02bc74058354b5db0313fc3fb5783761309209e290843172049a1b45aab1e4",
+      "remote": "c7ae447d24f88e48540602634f969f701f6b8bcd",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Polar_Bear_mobile.glb",
+      "target": "animal_assets/Polar_Bear_mobile.glb",
+      "sha1": "ae6f1c2b1b8fe2a60dad4d73c541884c00d7ff6f",
+      "sha256": "dd5b6b317e0abc5f66df2a68760ddd6a7402217b32eca86f94b89fa210965f38",
+      "remote": "ae6f1c2b1b8fe2a60dad4d73c541884c00d7ff6f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "target": "animal_assets/Priority_Ecology_001.glb",
+      "sha1": "145a00eeb88d7eae1f14d14bf4c3fb6e8b35a6f3",
+      "sha256": "e0e97749ff1a7d3e91d251c52a26b9eb6ae6bc9a04bdf172f740559001313be0",
+      "remote": "145a00eeb88d7eae1f14d14bf4c3fb6e8b35a6f3",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Priority_Ecology_Final.glb",
+      "target": "animal_assets/Priority_Ecology_Final.glb",
+      "sha1": "9e422eb978e93a8037d1c960f8d9bd8bdac644ed",
+      "sha256": "871d69c4891c84697c7663188757f621300509433fb7a9ea461d7810d0a2487e",
+      "remote": "9e422eb978e93a8037d1c960f8d9bd8bdac644ed",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Priority_Fictional_Birds_Final.glb",
+      "target": "animal_assets/Priority_Fictional_Birds_Final.glb",
+      "sha1": "b35d23548336ab545ee33f37aff283e9aef7a703",
+      "sha256": "e59f415ca1d5051361848acc9020cb40bd1175aa93a12a6017488fa179bf15e2",
+      "remote": "b35d23548336ab545ee33f37aff283e9aef7a703",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "target": "animal_assets/Priority_Fictional_Grazers_001.glb",
+      "sha1": "1d9c3e2df980f16b4d1abdd7871ca5e3457213ae",
+      "sha256": "f7800472c2941994eb04ed0d4850fa8bb74e525e3a83c48cfeb0f49db1557d2e",
+      "remote": "1d9c3e2df980f16b4d1abdd7871ca5e3457213ae",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Priority_Fictional_Grazers_Final.glb",
+      "target": "animal_assets/Priority_Fictional_Grazers_Final.glb",
+      "sha1": "7e474e1a033b6adc50f8e45181537c60609c69cf",
+      "sha256": "aa9fd8c15ada13331b0bbad9805a00b51d2740f4f957c37946a93f4c45beee81",
+      "remote": "7e474e1a033b6adc50f8e45181537c60609c69cf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "target": "animal_assets/Priority_Wetland_001.glb",
+      "sha1": "7227bd4bce19f5f9283e20cb0d5f8a3dc94a276d",
+      "sha256": "a6c5349c6c6ee9c589100ede44ced7e07fc8e17ceb157e18c202402ea44f8de6",
+      "remote": "7227bd4bce19f5f9283e20cb0d5f8a3dc94a276d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Puppy_mobile.glb",
+      "target": "animal_assets/Puppy_mobile.glb",
+      "sha1": "026aa2e636ac565c4b0c144a73296f36f51882be",
+      "sha256": "c6fe2122363fc8d2e736034e2403ef3d871a3b45d996e0262f9573c05485f73d",
+      "remote": "026aa2e636ac565c4b0c144a73296f36f51882be",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Rabbit_mobile.glb",
+      "target": "animal_assets/Rabbit_mobile.glb",
+      "sha1": "8c68cdf9f5314d550557c60958ed3cb188cc1290",
+      "sha256": "d6dd03244ec6d668f0a8c00b1865e1fb69a78cdc6bc8f6fa6f6e59be8a60f25d",
+      "remote": "8c68cdf9f5314d550557c60958ed3cb188cc1290",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Red_Fox_mobile.glb",
+      "target": "animal_assets/Red_Fox_mobile.glb",
+      "sha1": "69cbdeda363e699436c208674a7ca46b3bcfa0e9",
+      "sha256": "272b332dec16d3dfdb1448360f02ed56539fd9f9a5179acce0cd63f8e0f13714",
+      "remote": "69cbdeda363e699436c208674a7ca46b3bcfa0e9",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Reindeer_mobile.glb",
+      "target": "animal_assets/Reindeer_mobile.glb",
+      "sha1": "c3758566fa691a25cf542a970c859f61bc67580c",
+      "sha256": "cda57b16fa6a51aa1b647ee857e4595287f75e407d4c69be2096df6d96ee1284",
+      "remote": "c3758566fa691a25cf542a970c859f61bc67580c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Rhinoceros_mobile.glb",
+      "target": "animal_assets/Rhinoceros_mobile.glb",
+      "sha1": "09f0be5ed1a7033188d2877da358873a16be6061",
+      "sha256": "d7c10f57c69b76aa8eed7d9a448f936ead738963ee68e506021b6f6d87610fc1",
+      "remote": "09f0be5ed1a7033188d2877da358873a16be6061",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Sheep_Refined_mobile.glb",
+      "target": "animal_assets/Sheep_Refined_mobile.glb",
+      "sha1": "90d2a826c880bf7277ead895b13298f4ddf65871",
+      "sha256": "ac1f578d13d500d4d88e33f8d102cd963ff9aa5896fd1a3aa0fce65fdbb2f4f8",
+      "remote": "90d2a826c880bf7277ead895b13298f4ddf65871",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/SnowLeopard_mobile.glb",
+      "target": "animal_assets/SnowLeopard_mobile.glb",
+      "sha1": "c1a44bff3adb0eba9eebf0392d3d686711badb65",
+      "sha256": "7fd40dbea5fb7aa0e279bdbbb12ac751b8efd7fcc6057377d8a6dee0a5d8b4a7",
+      "remote": "c1a44bff3adb0eba9eebf0392d3d686711badb65",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/WaterBuffalo_Refined_mobile.glb",
+      "target": "animal_assets/WaterBuffalo_Refined_mobile.glb",
+      "sha1": "a971b16ed285e7573963d22befe808cb547998c2",
+      "sha256": "1dd2da0c15c0bcac54c5b20340b5e7a760e25c9a1e4a684714f42c8ccf1f74cf",
+      "remote": "a971b16ed285e7573963d22befe808cb547998c2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/WildBoar_mobile.glb",
+      "target": "animal_assets/WildBoar_mobile.glb",
+      "sha1": "c2a1f7f7e8378c1b50cd63bc32db39b6938d46e2",
+      "sha256": "2056006994d997c8a8d6c2bc85748912eaa065bc0371a8400d5fc6ae1098a63e",
+      "remote": "c2a1f7f7e8378c1b50cd63bc32db39b6938d46e2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Wildebeest_mobile.glb",
+      "target": "animal_assets/Wildebeest_mobile.glb",
+      "sha1": "b4ed6c4900b8dc8f1a7e5fc64c4c7d672a494c25",
+      "sha256": "732663cb345cfefb21aedbb6692f662a3d8d3e35fb8bcfce5f6dde7fd3b571a0",
+      "remote": "b4ed6c4900b8dc8f1a7e5fc64c4c7d672a494c25",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+      "target": "animal_assets/Wildlife_Aquatic_002.glb",
+      "sha1": "957524d718a3170062736ada85a00f707e76368c",
+      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "remote": "957524d718a3170062736ada85a00f707e76368c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
+      "target": "animal_assets/Wildlife_Aquatic_003.glb",
+      "sha1": "ec23956ac8b2dde431d06b35de9b06f4dcecc820",
+      "sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+      "remote": "ec23956ac8b2dde431d06b35de9b06f4dcecc820",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+      "target": "animal_assets/Wildlife_Aquatic_037_001.glb",
+      "sha1": "0130a4422c914de3cc07c3b263c5ff2f6f46466b",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+      "remote": "0130a4422c914de3cc07c3b263c5ff2f6f46466b",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+      "target": "animal_assets/Wildlife_Avian_001.glb",
+      "sha1": "f8a15073fadbb17fb86f21ed085132daafb33aaf",
+      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "remote": "f8a15073fadbb17fb86f21ed085132daafb33aaf",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+      "target": "animal_assets/Wildlife_Terrestrial_037_001.glb",
+      "sha1": "b4fd469fdd0e95cd1270f83964bfe77b383938c6",
+      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "remote": "b4fd469fdd0e95cd1270f83964bfe77b383938c6",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Yak_mobile.glb",
+      "target": "animal_assets/Yak_mobile.glb",
+      "sha1": "57476cb35b401c1ed27d0974b4ddb1c51939ddd7",
+      "sha256": "edfa89527381dee418ae9910d4fb0c603cfd78a82abc91b2d54eb7676bb2e587",
+      "remote": "57476cb35b401c1ed27d0974b4ddb1c51939ddd7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/fauna/Zebra_mobile.glb",
+      "target": "animal_assets/Zebra_mobile.glb",
+      "sha1": "2dde79352af10383e77f924138aab6c036d87889",
+      "sha256": "523064bb23c9ca5710cca8d9a4d9e8bac48d9e514794d76bf4147d80e6963e37",
+      "remote": "2dde79352af10383e77f924138aab6c036d87889",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "target": "game/building_assets/Animal_Processing_009.glb",
+      "sha1": "ae8f31526d6a1cbb02f44ee5d2b3d9e0e3625d42",
+      "sha256": "894e82090ae4591fbd17df055f99ab6264e839f03494d65086620a5ff8ccd2a0",
+      "remote": "ae8f31526d6a1cbb02f44ee5d2b3d9e0e3625d42",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "target": "game/building_assets/Applied_Research_Laboratories_093.glb",
+      "sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a",
+      "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+      "remote": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "target": "game/building_assets/Aquatic_Catch_Processing_Houses_064.glb",
+      "sha1": "1861a28cc1053451868f996c50d4bfd7f3ede7a2",
+      "sha256": "2c45380562b34ebc764ff53b520160a01503245275183b213a995651e201c754",
+      "remote": "1861a28cc1053451868f996c50d4bfd7f3ede7a2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "target": "game/building_assets/Casting_Foundries_023.glb",
+      "sha1": "51d0d882b96ed3d0fd7849d5a58e42c654ac5b6a",
+      "sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027",
+      "remote": "51d0d882b96ed3d0fd7849d5a58e42c654ac5b6a",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "target": "game/building_assets/Crop_Baking_Houses_034.glb",
+      "sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8",
+      "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+      "remote": "fbae3e362397044b279dd41b2c760a6d534da4b8",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "target": "game/building_assets/Crop_Food_Packaging_Works_035.glb",
+      "sha1": "0fedbeaa8b7992e22b9d2e2fba83b8ab25c1ac43",
+      "sha256": "1aee814c29589f8b371a10410ec392d3323858abfe302942538f26b385f42afa",
+      "remote": "0fedbeaa8b7992e22b9d2e2fba83b8ab25c1ac43",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "target": "game/building_assets/Crop_Grinding_Mills_032.glb",
+      "sha1": "fde33be2818c172a63d11787cf5430264a1f0f30",
+      "sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "remote": "fde33be2818c172a63d11787cf5430264a1f0f30",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "target": "game/building_assets/Dairy_Food_011.glb",
+      "sha1": "4e2b0cff3284e933aa2791e20870fc68ec679ec2",
+      "sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079",
+      "remote": "4e2b0cff3284e933aa2791e20870fc68ec679ec2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "target": "game/building_assets/Early_Fishing_007.glb",
+      "sha1": "c04aadd21f7ad69af57616b2916e8e5a8cd10847",
+      "sha256": "eba83cb8df5d87e5d7f050c79ab827b48e62800fc2c2c014557aedbb8f4be617",
+      "remote": "c04aadd21f7ad69af57616b2916e8e5a8cd10847",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "target": "game/building_assets/Early_Housing_002.glb",
+      "sha1": "a512ac3581af5170524d23de9c86918b7fa4d829",
+      "sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "remote": "a512ac3581af5170524d23de9c86918b7fa4d829",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Early_Water_008.glb",
+      "target": "game/building_assets/Early_Water_008.glb",
+      "sha1": "00d89e8695c7c8abcd51b840cc8a3b1c650790e1",
+      "sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+      "remote": "00d89e8695c7c8abcd51b840cc8a3b1c650790e1",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "target": "game/building_assets/Fiber_Preparation_Houses_041.glb",
+      "sha1": "7a8ff0d531e1f52403499308a54135154a3d9055",
+      "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+      "remote": "7a8ff0d531e1f52403499308a54135154a3d9055",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "target": "game/building_assets/Forging_Workshops_024.glb",
+      "sha1": "d928f94c3eccb959af3bf11158f97e3cd4ce97ea",
+      "sha256": "8b4aa7e47d442ff3dfe42b4efc025e4f5dd7aae81fe849bdd5c4d4580a702e74",
+      "remote": "d928f94c3eccb959af3bf11158f97e3cd4ce97ea",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "target": "game/building_assets/Hide_Textiles_010.glb",
+      "sha1": "2784c453fdffbff33755c67d78421e9ac173840d",
+      "sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd",
+      "remote": "2784c453fdffbff33755c67d78421e9ac173840d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "target": "game/building_assets/Kiln_Complexes_027.glb",
+      "sha1": "0828e178ebb91f5ce0a7f5ab6a896ca30613af79",
+      "sha256": "1ff94b19ead9279b49efcf0d8ff6ca0e8ace79aeb428b2b3a1a8b953fe2f4237",
+      "remote": "0828e178ebb91f5ce0a7f5ab6a896ca30613af79",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "target": "game/building_assets/Masonry_Works_030.glb",
+      "sha1": "6c3dc792fe4da335af8fdd10aaeedab960fe78ca",
+      "sha256": "1bcddf320caeb2fbdf190fbdeae703077b965fed47e022e5b6619eeb0c666ee8",
+      "remote": "6c3dc792fe4da335af8fdd10aaeedab960fe78ca",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "target": "game/building_assets/Metal_Finishing_025.glb",
+      "sha1": "03695f2645f54dc4bb954218c8c073c5078b8470",
+      "sha256": "f360898aa7123dfc78b269de6917c72766f8fa61b8e6f1ff27c1dbcd72a1e388",
+      "remote": "03695f2645f54dc4bb954218c8c073c5078b8470",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "target": "game/building_assets/Mineral_Workshops_020.glb",
+      "sha1": "f073bd175fbc9da2a878d46bff4f41060380c93f",
+      "sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+      "remote": "f073bd175fbc9da2a878d46bff4f41060380c93f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "target": "game/building_assets/Plant_Processing_012.glb",
+      "sha1": "831894e1cf287ebdd75bd18c234f2630d5552bda",
+      "sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "remote": "831894e1cf287ebdd75bd18c234f2630d5552bda",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "target": "game/building_assets/Primitive_Shelters_001.glb",
+      "sha1": "f613e5833ae5ab097c67a7723c9a8703c6561c92",
+      "sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "remote": "f613e5833ae5ab097c67a7723c9a8703c6561c92",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "target": "game/building_assets/Priority_Industrial_002.glb",
+      "sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f",
+      "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "remote": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "target": "game/building_assets/Priority_Utilities_007.glb",
+      "sha1": "1b14459500e08e92cf8d976b2150397b08a1c3a7",
+      "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "remote": "1b14459500e08e92cf8d976b2150397b08a1c3a7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "target": "game/building_assets/Settlement_Infrastructure_004.glb",
+      "sha1": "f284523b438ad60cbb1ec83a792b5112e16be238",
+      "sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "remote": "f284523b438ad60cbb1ec83a792b5112e16be238",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "target": "game/building_assets/Spinning_Workshops_042.glb",
+      "sha1": "46a9a1963ee23797d1108d7390c1e29308030329",
+      "sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78",
+      "remote": "46a9a1963ee23797d1108d7390c1e29308030329",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "target": "game/building_assets/Storage_Preservation_003.glb",
+      "sha1": "f93ad948973548bc7d78c8abe5cd9f13fadbffa7",
+      "sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "remote": "f93ad948973548bc7d78c8abe5cd9f13fadbffa7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "target": "game/building_assets/Tile_Workshops_029.glb",
+      "sha1": "8a8301049d3f22b767a05e43a9a173c636d58de6",
+      "sha256": "254e1b5502de428e35c4a6d11ec68fbe86337d64a021c737921afbf77beed702",
+      "remote": "8a8301049d3f22b767a05e43a9a173c636d58de6",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "target": "game/building_assets/Timber_Sawmills_014.glb",
+      "sha1": "59605a76c8bf17db6aa38eae729d7731dd65f518",
+      "sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814",
+      "remote": "59605a76c8bf17db6aa38eae729d7731dd65f518",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "target": "game/building_assets/Water_Treatment_Works_067.glb",
+      "sha1": "3ec0b4d7b2035bf3449c5baf97db14aa7553f881",
+      "sha256": "f3323d62518d192fbe753c4724aaae9841867ff55b36dae5576cc661ac8255a9",
+      "remote": "3ec0b4d7b2035bf3449c5baf97db14aa7553f881",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "target": "game/building_assets/Weaving_Halls_043.glb",
+      "sha1": "a4201853ce925006d78c6d37c4119761319d8063",
+      "sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d",
+      "remote": "a4201853ce925006d78c6d37c4119761319d8063",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "target": "game/building_assets/Woodcraft_Manufacturing_016.glb",
+      "sha1": "ef368c51bef93bc33170b31b7a88faff5c004083",
+      "sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d",
+      "remote": "ef368c51bef93bc33170b31b7a88faff5c004083",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Aquatic_Woodland_Flora_018.glb",
+      "target": "natural_assets/Aquatic_Woodland_Flora_018.glb",
+      "sha1": "012d093c113e523a6b77574a540a2f5211df865c",
+      "sha256": "905fea5c7d528ca3045b8008784300c3640f96a5d79c52b9d2d3eca211e66e3c",
+      "remote": "012d093c113e523a6b77574a540a2f5211df865c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb",
+      "target": "natural_assets/Botanical_Herbs_Flora_006.glb",
+      "sha1": "e2af4238cd5c93e0232b427b82b72a184723c338",
+      "sha256": "243a2ed9dbc5ea29feb5ab55ae76d7eb38f051c49d8a2f0bf71d6f5eeee5a8e3",
+      "remote": "e2af4238cd5c93e0232b427b82b72a184723c338",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Cereal_Field_Flora_008.glb",
+      "target": "natural_assets/Cereal_Field_Flora_008.glb",
+      "sha1": "47ffe9d56f894740d34f941af6fcf79a0c78976d",
+      "sha256": "87121c18ad6db15ab6e5ff79f112ebfeee6d62e76fefef664ba0d08bd7ba868a",
+      "remote": "47ffe9d56f894740d34f941af6fcf79a0c78976d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Culinary_Herb_Vegetable_Flora_022.glb",
+      "target": "natural_assets/Culinary_Herb_Vegetable_Flora_022.glb",
+      "sha1": "ce457eacf4f2443156a851cfb5af69553a0611c0",
+      "sha256": "44a162d4a668281e090ca56929434bd02cf2f95df9b9bb5400c5648eff25023d",
+      "remote": "ce457eacf4f2443156a851cfb5af69553a0611c0",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb",
+      "target": "natural_assets/Energy_Aquatic_Flora_024.glb",
+      "sha1": "b4d64210cf7d5723b97a9739305e4cd125e6edca",
+      "sha256": "76d2377e97c25df7a69a804f83f2af7532d957ae2749378ce189fd779153688a",
+      "remote": "b4d64210cf7d5723b97a9739305e4cd125e6edca",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb",
+      "target": "natural_assets/Fern_Tundra_Moonleaf_Flora_026.glb",
+      "sha1": "6240f13f6419064d4ad0b2e7467ce4b698b1d7fe",
+      "sha256": "f72cb90c602646e0dcb76c55b86ecfd5cd9f0e347e820cad4e96883daa7ad0e0",
+      "remote": "6240f13f6419064d4ad0b2e7467ce4b698b1d7fe",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb",
+      "target": "natural_assets/Fiber_Woodland_Flora_015.glb",
+      "sha1": "514464e63679af7cb0611b5241fea32add0d64fc",
+      "sha256": "351f229eb37ec79cc60f91327994bfd423e6ce3ec8893a5b1cc86c5547314ea6",
+      "remote": "514464e63679af7cb0611b5241fea32add0d64fc",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb",
+      "target": "natural_assets/Fictional_Biome_Flora_027.glb",
+      "sha1": "094d0202cb2f5d1f36af1d08c77ff50b3b8fc268",
+      "sha256": "5aa29a8e7b535512bd1ba081206e41b488208aaf97a9b870d2a1ea58e0d8ef5c",
+      "remote": "094d0202cb2f5d1f36af1d08c77ff50b3b8fc268",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Field_Forage_Vegetable_Flora_023.glb",
+      "target": "natural_assets/Field_Forage_Vegetable_Flora_023.glb",
+      "sha1": "4b532a1a34b788fdc6482c791d55b66078ff6645",
+      "sha256": "aacf49a9cf14e9265939dd3a6644c733483dd957ff9aa0883e4cf4b38e4f8e00",
+      "remote": "4b532a1a34b788fdc6482c791d55b66078ff6645",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb",
+      "target": "natural_assets/Forest_Coastal_Ornamental_Flora_019.glb",
+      "sha1": "1760314ac6e71e104824e0525f569b44c1b45952",
+      "sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539",
+      "remote": "1760314ac6e71e104824e0525f569b44c1b45952",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Legume_Amaranth_Flora_009.glb",
+      "target": "natural_assets/Legume_Amaranth_Flora_009.glb",
+      "sha1": "2fd50e441f1a8d78302f3352752726462d8e075d",
+      "sha256": "1cdc4100c2fb539b81c5268877de3a71c40ded828623d21927f6c1a7d754d046",
+      "remote": "2fd50e441f1a8d78302f3352752726462d8e075d",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Medicinal_Grains_Flora_007.glb",
+      "target": "natural_assets/Medicinal_Grains_Flora_007.glb",
+      "sha1": "a46cec02d83c30f6e57131f5dd1fb45d26c4c8d2",
+      "sha256": "aee7c60412d6ea516f211968458b1810ffb35e34cf19611e15b282974a6ac6d0",
+      "remote": "a46cec02d83c30f6e57131f5dd1fb45d26c4c8d2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb",
+      "target": "natural_assets/Mediterranean_Tropical_Flora_013.glb",
+      "sha1": "7fae538fd94c76494419246902df3550a8b91571",
+      "sha256": "8b0837b7f31ea4f041008660bd2c5ca5e02ecfc2647a791589ab6b0c85eb1018",
+      "remote": "7fae538fd94c76494419246902df3550a8b91571",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Nut_Trees_Flora_004.glb",
+      "target": "natural_assets/Nut_Trees_Flora_004.glb",
+      "sha1": "71589fbd00f334fa17d14009c36c505df6450b10",
+      "sha256": "dd57a1c9bc6977239bfc33930af63864269919438bd0e1ba9047e35d22586c9e",
+      "remote": "71589fbd00f334fa17d14009c36c505df6450b10",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Orchard_And_Vegetable_Flora_012.glb",
+      "target": "natural_assets/Orchard_And_Vegetable_Flora_012.glb",
+      "sha1": "7fd854053c5c665e4d50db2a75318520878cd122",
+      "sha256": "b5fa1368ec6c93ef30c4ab55b3de6225acbc0048c4eaaeb0fbd9d5278b9c3543",
+      "remote": "7fd854053c5c665e4d50db2a75318520878cd122",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Plantation_Fiber_Flora_014.glb",
+      "target": "natural_assets/Plantation_Fiber_Flora_014.glb",
+      "sha1": "ca432c984691170f52b5bc2ca4b0a6ebb129878e",
+      "sha256": "3012019b2af67f1e2f9c7c4f8fcb3486238790e69a82f3f036ac7d11d230af0a",
+      "remote": "ca432c984691170f52b5bc2ca4b0a6ebb129878e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Roots_And_Pulses_Flora_010.glb",
+      "target": "natural_assets/Roots_And_Pulses_Flora_010.glb",
+      "sha1": "85ae0799b7b9c19912408d3d026a6fc4d3799b29",
+      "sha256": "b34f93807705d178ad77285aeeffd0fcf54664e34e41071e62ca1f7163b1545e",
+      "remote": "85ae0799b7b9c19912408d3d026a6fc4d3799b29",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Spice_Coastal_Herb_Flora_021.glb",
+      "target": "natural_assets/Spice_Coastal_Herb_Flora_021.glb",
+      "sha1": "80848c00b540635487be272e7deb572dca3c7836",
+      "sha256": "0e1c4f1ddd9f31b44c01370e064422d1bb3f54c58b1aa17b963ed100e77ed5b7",
+      "remote": "80848c00b540635487be272e7deb572dca3c7836",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Timber_Palm_Flora_016.glb",
+      "target": "natural_assets/Timber_Palm_Flora_016.glb",
+      "sha1": "8616a6840ec0f5d85dd241c38f97f8c664aca5fe",
+      "sha256": "d778cb2340c02cd08469dc1da3d1d108c2c639d24fa8d9a2423b82c4081c5a7e",
+      "remote": "8616a6840ec0f5d85dd241c38f97f8c664aca5fe",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Tropical_Arid_Shrub_Flora_020.glb",
+      "target": "natural_assets/Tropical_Arid_Shrub_Flora_020.glb",
+      "sha1": "f412262b09629159378d2bd4f0adf0a2127adfee",
+      "sha256": "f075b0cba1f7c6a9f19d4e228656522114477027c1f16bed9994a2459cc9e416",
+      "remote": "f412262b09629159378d2bd4f0adf0a2127adfee",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Vegetable_Garden_Flora_011.glb",
+      "target": "natural_assets/Vegetable_Garden_Flora_011.glb",
+      "sha1": "326804a180efe8e69feccaa97626aab2b4fe61a7",
+      "sha256": "e8d67d487bcf50599f9c8f03946af30c7f8fc2d140facb7a8c8cc51c18fcfba1",
+      "remote": "326804a180efe8e69feccaa97626aab2b4fe61a7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+      "target": "natural_assets/Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+      "sha1": "611eb703c0516fb90cbe0cd4f3d009699c1f142e",
+      "sha256": "3e82ba54b3a8e5bd37506996bc748dd4327d0630f801ff80599df09947999ccd",
+      "remote": "611eb703c0516fb90cbe0cd4f3d009699c1f142e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Wetland_Marine_Flora_017.glb",
+      "target": "natural_assets/Wetland_Marine_Flora_017.glb",
+      "sha1": "5072cdd0fbf8998202c0532b5025ba80ac175c0e",
+      "sha256": "9981498dfebf696718d799d2a111df09b1a42e8ad43f6c8d1c41feea23d63f45",
+      "remote": "5072cdd0fbf8998202c0532b5025ba80ac175c0e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Wild_Fruits_Flora_001.glb",
+      "target": "natural_assets/Wild_Fruits_Flora_001.glb",
+      "sha1": "6891ae4f6acc5245eb06a85939ebc4fffb9320be",
+      "sha256": "06d54470a8f32189140e5ca617639195a8fbc36b7256dd8b6fd168863990cd51",
+      "remote": "6891ae4f6acc5245eb06a85939ebc4fffb9320be",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Wild_Fruits_Flora_002.glb",
+      "target": "natural_assets/Wild_Fruits_Flora_002.glb",
+      "sha1": "14bcd6f768e388245c25e1512e1fa0af2c692056",
+      "sha256": "c61f62e2da6280cd32b07be63613481604edaa24814e464d5bc60b23155d2e35",
+      "remote": "14bcd6f768e388245c25e1512e1fa0af2c692056",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb",
+      "target": "natural_assets/Wild_Fruits_Flora_003.glb",
+      "sha1": "c46e8673a80e8e721caa908f93975f30786b0483",
+      "sha256": "560617a0830facd1474e17d86d8f55e7074675f45a4cc5c3406b0677004a9626",
+      "remote": "c46e8673a80e8e721caa908f93975f30786b0483",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/flora/Wild_Herbs_Flora_005.glb",
+      "target": "natural_assets/Wild_Herbs_Flora_005.glb",
+      "sha1": "f6e14194ee0339a797fbca8b61ab35ea9e8b0d29",
+      "sha256": "0757e40ead92f33737d400830bcafc69430c5eb02e7811018a412a8e74890e4d",
+      "remote": "f6e14194ee0339a797fbca8b61ab35ea9e8b0d29",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/crops/Crop_Field_Orchard_001.glb",
+      "target": "natural_assets/Crop_Field_Orchard_001.glb",
+      "sha1": "8e657e9850db01c85783152794378c24fcba4689",
+      "sha256": "5f501a2500372815a73fe21edb0c5c3d3cf44be03bc9e5451dc39c6f4a2a4060",
+      "remote": "8e657e9850db01c85783152794378c24fcba4689",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/crops/Crop_Oilseed_Orchard_Forage_002.glb",
+      "target": "natural_assets/Crop_Oilseed_Orchard_Forage_002.glb",
+      "sha1": "2f235eb2a9365ac9d617ecf613b75afcd5a7d3c6",
+      "sha256": "dbe424f08659b7d7739eb0b35c70f678b07b281833d54564e5c5b04b5548f354",
+      "remote": "2f235eb2a9365ac9d617ecf613b75afcd5a7d3c6",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/resources/Gravemica_Cave_Exterior.glb",
+      "target": "natural_assets/Gravemica_Cave_Exterior.glb",
+      "sha1": "ae2c71a74ee5a0e08404dc0980f9564cdba0cf97",
+      "sha256": "3c13812551188e5e128569eebae6e14319eec882a9b270e3071e25426a877e1a",
+      "remote": "ae2c71a74ee5a0e08404dc0980f9564cdba0cf97",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/resources/Legacy_Minerals_Gems_012.glb",
+      "target": "natural_assets/Legacy_Minerals_Gems_012.glb",
+      "sha1": "4f4fb937ed6e39be33562f5dae557caac73d6cad",
+      "sha256": "fa1dd9e6f7089b4b3909d08d5d5341e34f16af294506961cd968bec6f3c5d25b",
+      "remote": "4f4fb937ed6e39be33562f5dae557caac73d6cad",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/resources/Legacy_Ores_011.glb",
+      "target": "natural_assets/Legacy_Ores_011.glb",
+      "sha1": "f97c29c17036616eca355c33facf6c1c8ceded07",
+      "sha256": "d4d843c880af048aad876eb805048fce39d9e54aacaf02ea373c56c23c7e7dcc",
+      "remote": "f97c29c17036616eca355c33facf6c1c8ceded07",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/resources/Legacy_Rocks_010.glb",
+      "target": "natural_assets/Legacy_Rocks_010.glb",
+      "sha1": "32bb05f3a650dc4ccd8eef230f5bd7f829aceea2",
+      "sha256": "c9092aae3f8c7f906c3bd6eb4a0d8ba74a70f503b75e757b61820a2b72168314",
+      "remote": "32bb05f3a650dc4ccd8eef230f5bd7f829aceea2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/resources/Priority_Resources_Geology_001.glb",
+      "target": "natural_assets/Priority_Resources_Geology_001.glb",
+      "sha1": "ce26527be1c9954755fa075ba3b7bfdd7eafdac2",
+      "sha256": "53cbe7cd6f5107469345352909ebd797cdbb1b3400bf5e2d6cc47845cde77a5e",
+      "remote": "ce26527be1c9954755fa075ba3b7bfdd7eafdac2",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/resources/Priority_Resources_Minerals_007.glb",
+      "target": "natural_assets/Priority_Resources_Minerals_007.glb",
+      "sha1": "dab979508e0b5d6e8626e5e2de24d95fca086deb",
+      "sha256": "ce4dd25b7fcd75b824d5c6d0c48229f3ae68d13fe5ac4b714a97d1cda6522d55",
+      "remote": "dab979508e0b5d6e8626e5e2de24d95fca086deb",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb",
+      "target": "natural_assets/Legacy_Natural_Terrain_014.glb",
+      "sha1": "c2ad3e23d07c9f3772a67b7bfc1a59dba4af3796",
+      "sha256": "59835f1ab8608d03f2ce63e3f8bab4e7b2aaf500d33fd5471658ab2758ee4c07",
+      "remote": "c2ad3e23d07c9f3772a67b7bfc1a59dba4af3796",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/Refined_Metal_Stock_Material_Variants.png",
+      "target": "game/resource_icons/Refined_Metal_Stock_Material_Variants.png",
+      "sha1": "60ebbfab26e3e1a157cc7a416b444d0cea56443e",
+      "sha256": "ae92e05b09a14db62d51e5edbb6678477d20ca8a6989d6d50b501b4e00ba31a0",
+      "remote": "60ebbfab26e3e1a157cc7a416b444d0cea56443e",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/advanced/advanced_civilian_stock_001_009_icons.png",
+      "target": "game/resource_icons/advanced_civilian_stock_001_009_icons.png",
+      "sha1": "3e8db484aa94bbd02e3487115d43f97d0c231de7",
+      "sha256": "6faec87d8659cb2c5e363c4b5c10af34e956af217276a53ff9a665519bde5c72",
+      "remote": "3e8db484aa94bbd02e3487115d43f97d0c231de7",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/advanced/advanced_civilian_stock_010_017_icons.png",
+      "target": "game/resource_icons/advanced_civilian_stock_010_017_icons.png",
+      "sha1": "29fe40458c7715b4698f1b201cc993968ec16f78",
+      "sha256": "7344ea758e20975c6f54825829ca61e0088dc46cca722293e03661a9fcee2b1e",
+      "remote": "29fe40458c7715b4698f1b201cc993968ec16f78",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/advanced/advanced_civilian_stock_018_026_icons.png",
+      "target": "game/resource_icons/advanced_civilian_stock_018_026_icons.png",
+      "sha1": "7d1fe68462bb20127ac0e0d3628988b2f2145875",
+      "sha256": "e679f041c8cc3a27460adde703f43713e4d71a23b0ec01a6cd73375351ff124f",
+      "remote": "7d1fe68462bb20127ac0e0d3628988b2f2145875",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/advanced/advanced_civilian_stock_027_033_icons.png",
+      "target": "game/resource_icons/advanced_civilian_stock_027_033_icons.png",
+      "sha1": "968ced60b785f1e4b4054ee7a0ce00ffea8f0b61",
+      "sha256": "32761f0c8abeb31ff2703639d269624d2c423b862eefc7d61c8598e3a3871c81",
+      "remote": "968ced60b785f1e4b4054ee7a0ce00ffea8f0b61",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/advanced/advanced_civilian_stock_034_041_icons.png",
+      "target": "game/resource_icons/advanced_civilian_stock_034_041_icons.png",
+      "sha1": "9dbe1e6a7af5a5f42569f1f59ef5a99159c660bc",
+      "sha256": "ca2f05f3139994f046845f038c9f60ac5bc08faef31abfd978a1536fa2d8f47a",
+      "remote": "9dbe1e6a7af5a5f42569f1f59ef5a99159c660bc",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/advanced/advanced_civilian_stock_042_045_icons.png",
+      "target": "game/resource_icons/advanced_civilian_stock_042_045_icons.png",
+      "sha1": "3768a624b64b234bbef17bd85ab217a30ba0399c",
+      "sha256": "ab111ff2dac5874a9ac39e1325b9bf5678ea915d9446e0789ef4744c21fce05a",
+      "remote": "3768a624b64b234bbef17bd85ab217a30ba0399c",
+      "mode": "100644",
+      "match": true
+    },
+    {
+      "path": "assets/icons/advanced/advanced_civilian_stock_046_049_icons.png",
+      "target": "game/resource_icons/advanced_civilian_stock_046_049_icons.png",
+      "sha1": "e2f88cfda90e2794ba692947a1d82c44f1178c2c",
+      "sha256": "9a8292b62c98ada1a817c958697587a6604a6b23c62ad0e85e55c97777dd9b1d",
+      "remote": "e2f88cfda90e2794ba692947a1d82c44f1178c2c",
+      "mode": "100644",
+      "match": true
+    }
+  ]
+}

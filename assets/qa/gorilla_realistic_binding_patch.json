@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Gorilla_mobile.glb",
+  "old_mobile_sha256": "649da51b1e2057f200d296e3797e96fc7947d3c3dc7e65f291e637ef00479852",
+  "new_mobile_sha256": "562e9528b1a98865583471ae50ed4522d4917c1d0fe8cdb1a19d9de97a20c54a",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Gorilla_HQ.glb",
+  "HQ_sha256": "704b82ff947ee84a918af14b79b8aac306e99265d4bb1eba1f6ac4712ac30a72",
+  "source": "assets/blender/fauna/Gorilla_REALISTIC.blend.parts.json",
+  "source_sha256": "0f8c4f208bded1a22e4592b38ac6362b68da00c2864045684a21517913da1bc7",
+  "affected_ids": [
+    "FAU-000011"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

@@ -5,6 +5,8 @@ extends PanelContainer
 const PAGE_SIZE:=50
 var catalog
 var construction_catalog
+var asset_catalog
+const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 var mode:OptionButton
 var search:LineEdit
 var list:ItemList
@@ -14,6 +16,8 @@ var prev:Button
 var next:Button
 var _all_resources:Array[Dictionary]=[]
 var _all_recipes:Array[Dictionary]=[]
+var _all_assets:Array[Dictionary]=[]
+var _asset_rows_loaded:=false
 var _filtered:Array[Dictionary]=[]
 var _page:=0
 var timer:Timer
@@ -41,9 +45,9 @@ func _ready()->void:
 	skin.content_margin_left=12;skin.content_margin_right=12;skin.content_margin_top=10;skin.content_margin_bottom=10;add_theme_stylebox_override("panel",skin)
 	var col:=VBoxContainer.new();col.add_theme_constant_override("separation",6);add_child(col)
 	var header:=HBoxContainer.new();col.add_child(header)
-	var title:=Label.new();title.text="Resource & recipe guide";title.add_theme_font_size_override("font_size",21);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(title)
+	var title:=Label.new();title.text="World reference guide";title.add_theme_font_size_override("font_size",21);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(title)
 	var close:=Button.new();close.text="Close";close.custom_minimum_size=Vector2(60,42);header.add_child(close);close.pressed.connect(hide)
-	mode=OptionButton.new();mode.add_item("Resources");mode.add_item("Recipes");mode.custom_minimum_size=Vector2(0,42);col.add_child(mode);mode.item_selected.connect(func(_i):_filter())
+	mode=OptionButton.new();mode.add_item("Resources");mode.add_item("Recipes");mode.add_item("Assets");mode.custom_minimum_size=Vector2(0,42);col.add_child(mode);mode.item_selected.connect(func(_i):_filter())
 	search=LineEdit.new();search.placeholder_text="Search names, eras or IDs";search.custom_minimum_size=Vector2(0,40);col.add_child(search)
 	timer=Timer.new();timer.one_shot=true;timer.wait_time=.16;add_child(timer);timer.timeout.connect(_filter)
 	search.text_changed.connect(func(_value):timer.start())
@@ -59,12 +63,17 @@ func _ready()->void:
 func _filter()->void:
 	if not ready_ui:return
 	var needle:=search.text.strip_edges().to_lower();_filtered.clear()
-	for r in (_all_resources if mode.selected==0 else _all_recipes):
+	if mode.selected==2 and not _asset_rows_loaded and asset_catalog!=null:
+		_asset_rows_loaded=true
+		for row in asset_catalog.reference_rows():
+			_all_assets.append({"id":row[0],"name":row[1],"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
+	var rows:Array[Dictionary]=_all_assets if mode.selected==2 else (_all_resources if mode.selected==0 else _all_recipes)
+	for r in rows:
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
 	_page=0;_render_page()
 
 func _render_page()->void:
-	list.clear();selected_id="";icon.hide();detail.text="Choose a resource or recipe to inspect. Locked content remains a reference only."
+	list.clear();selected_id="";icon.hide();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
 	var pages:=maxi(1,ceili(float(_filtered.size())/PAGE_SIZE))
 	_page=clampi(_page,0,pages-1)
 	for i in range(_page*PAGE_SIZE,mini(_filtered.size(),(_page+1)*PAGE_SIZE)):
@@ -89,7 +98,14 @@ func _recipe_details(r:Dictionary)->String:
 func _selected(i:int)->void:
 	if i<0 or i>=list.item_count:return
 	selected_id=str(list.get_item_metadata(i))
-	if mode.selected==1:
+	if mode.selected==2:
+		var profile:Dictionary=asset_catalog.inspect(selected_id) if asset_catalog!=null else {}
+		if profile.is_empty():detail.text="Asset reference unavailable";icon.hide();return
+		detail.text=ProfilePanel.profile_text(profile)
+		icon.texture=visuals.asset_icon(selected_id)
+		if icon.texture==null:icon.texture=visuals.resource_icon(str(profile.get("resource_id","")))
+		icon.visible=icon.texture!=null
+	elif mode.selected==1:
 		var recipe:Dictionary=catalog.recipe(selected_id)
 		detail.text=_recipe_details(recipe)
 		icon.texture=null
@@ -122,3 +138,8 @@ func select_reference(id:String)->bool:
 		if str(list.get_item_metadata(i))==id:
 			list.select(i);_selected(i);return true
 	return false
+
+func find_asset_reference(query:String)->int:
+	if not ready_ui:return 0
+	mode.select(2);search.text=query;_filter()
+	return _filtered.size()

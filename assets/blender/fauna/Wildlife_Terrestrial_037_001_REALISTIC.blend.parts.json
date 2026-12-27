@@ -1,0 +1,47 @@
+{
+  "reconstruct_to": "Wildlife_Terrestrial_037_001_REALISTIC.blend",
+  "size": 24571759,
+  "sha256": "fb6ff1a1e4afb384ec7c76489f3ce1f31db2216e7da124c8df4af3a39fdbe3c8",
+  "parts": [
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "2e423ca082539ab0397220ccf2825b833fb6b330d0f86f64a6be83c8deee8871"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "9371ffc80cec20bdea50f3f27aaef247e4caf6586422b1462bcd79e1c2c4e850"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "8c7dd90f0d1f34e52d7b1ac44f34f0cc53b2db1739b222adb2463ed144cf9f3f"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part04",
+      "size": 3400000,
+      "sha256": "51183ec55961f85c49e876a007274fdb6503e336ba2d9dee784c90a0722ef781"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part05",
+      "size": 3400000,
+      "sha256": "b64103329c0af659edc4f51c362ca36c602624655b9a8866d177a3471b8a91bd"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part06",
+      "size": 3400000,
+      "sha256": "74a8043456ee876f2d9e146414c8006f1b97cf0badbd7d9da991754b6e68932d"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part07",
+      "size": 3400000,
+      "sha256": "1c37cde348a35dd3d2a89e86261d1bc42f366b08efd4a06f3fdcc9d336f06eb1"
+    },
+    {
+      "path": "Wildlife_Terrestrial_037_001_REALISTIC.blend.part08",
+      "size": 771759,
+      "sha256": "1e343a6ce7ad1058f463c011d5bde65f9032c1ee2aa78eb57d91fd82194d3ef1"
+    }
+  ]
+}

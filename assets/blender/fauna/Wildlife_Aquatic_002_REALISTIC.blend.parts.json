@@ -1,0 +1,47 @@
+{
+  "reconstruct_to": "Wildlife_Aquatic_002_REALISTIC.blend",
+  "size": 25295692,
+  "sha256": "7f1293f0a2fb29884219c2b48abd9033e7a7efa6acb94364bd50a909119ad82d",
+  "parts": [
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "5b3c19f7709e6990f0d0f6adcb1e275259e53fe05e773e7a8d4e6144cf5e99e2"
+    },
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "604b3603e60c8c190344c021c910d4afc9025e2de1d1d8b86b08f27d0c2be32f"
+    },
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "f3fdbf03987447f8d23752b01a62a1728869c0c2addaf54822903bcd06013f68"
+    },
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part04",
+      "size": 3400000,
+      "sha256": "14c763219f5ba72f9988c91347da5bb7855ab44c88576b16e0385aac48ef69c3"
+    },
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part05",
+      "size": 3400000,
+      "sha256": "57d6bc717882ddc519ed1c0f965acdb00215e763713641b69835f8b2c12c53ec"
+    },
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part06",
+      "size": 3400000,
+      "sha256": "a84b17094770118c9c3a47a3e8eed6517380d22b9cc5306b2a85b3a181185174"
+    },
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part07",
+      "size": 3400000,
+      "sha256": "e0ef535bc37190720e56df12b47775d7791148be8e1180fed1325ef5d364e55f"
+    },
+    {
+      "path": "Wildlife_Aquatic_002_REALISTIC.blend.part08",
+      "size": 1495692,
+      "sha256": "2bc788945a4b7149c9ea3d97c6093132c3c0a81118cc43faa2140c1e652b3042"
+    }
+  ]
+}

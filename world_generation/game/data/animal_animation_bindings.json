@@ -272,7 +272,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "7f2b060fa5060da926cc3847c2a58211731559aa678c07e64184ef351480c17a",
+      "sha256": "f3fe4d968960da4b262168c52d68e22d740cc3c2a6c0ead164a1c8cc6c6a6c37",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -328,7 +328,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000004": {
       "species_id": "FAU-000004",
@@ -1053,7 +1053,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "5610083efd41d5390eec8ce90a32333e4b47be6792c68bcf94a159c6051a9f58",
+      "sha256": "89399d1c7cb158e3ba424aa44ab2e286df9b5078afc871de3d7ca8c2d6f753fc",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -1109,7 +1109,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000011": {
       "species_id": "FAU-000011",
@@ -1165,7 +1165,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "649da51b1e2057f200d296e3797e96fc7947d3c3dc7e65f291e637ef00479852",
+      "sha256": "562e9528b1a98865583471ae50ed4522d4917c1d0fe8cdb1a19d9de97a20c54a",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -1221,7 +1221,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000012": {
       "species_id": "FAU-000012",
@@ -1958,7 +1958,7 @@
         "death"
       ],
       "profile": "large",
-      "sha256": "cdadeee26c6ed16fd3bb7f2ee13366c11010a0292eaed6fc9e401e37b0badd68",
+      "sha256": "9c6e6601e6037a79b5ae66e248662b739641cad6c7c35554481d7419437555d4",
       "yaw_offset_radians": 0,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -2018,7 +2018,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "existing articulated native rig + authored missing action overlays"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000019": {
       "species_id": "FAU-000019",
@@ -4088,13 +4088,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000037_behavior"
+        "FAU-000037_behavior",
+        "FAU-000037_independent_walk",
+        "FAU-000037_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4115,8 +4129,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000037_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -4127,12 +4141,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000037_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000037_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -4150,7 +4164,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000038": {
       "species_id": "FAU-000038",
@@ -4168,13 +4182,25 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09"
       ],
       "native_clips": [
-        "FAU-000038_behavior"
+        "FAU-000038_behavior",
+        "FAU-000038_articulated_slither",
+        "FAU-000038_articulated_escape"
       ],
       "profile": "serpentine",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4195,8 +4221,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000038_articulated_escape"
         },
         "idle": {
           "kind": "native",
@@ -4207,8 +4233,8 @@
           "clip": "rest"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000038_articulated_slither"
         }
       },
       "unsupported_fallback": {
@@ -4226,7 +4252,7 @@
         "rest",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000039": {
       "species_id": "FAU-000039",
@@ -4244,13 +4270,26 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07",
+        "axial_08",
+        "axial_09",
+        "axial_10"
       ],
       "native_clips": [
-        "FAU-000039_behavior"
+        "FAU-000039_behavior",
+        "FAU-000039_articulated_slither",
+        "FAU-000039_articulated_escape"
       ],
       "profile": "serpentine",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4271,8 +4310,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000039_articulated_escape"
         },
         "idle": {
           "kind": "native",
@@ -4283,8 +4322,8 @@
           "clip": "rest"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000039_articulated_slither"
         }
       },
       "unsupported_fallback": {
@@ -4302,7 +4341,7 @@
         "rest",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000041": {
       "species_id": "FAU-000041",
@@ -4320,13 +4359,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000041_behavior"
+        "FAU-000041_behavior",
+        "FAU-000041_tortoise_crawl",
+        "FAU-000041_tortoise_hurry"
       ],
       "profile": "turtle",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4343,8 +4396,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000041_tortoise_hurry"
         },
         "idle": {
           "kind": "native",
@@ -4355,8 +4408,8 @@
           "clip": "rest"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000041_tortoise_crawl"
         }
       },
       "unsupported_fallback": {
@@ -4374,7 +4427,7 @@
         "rest",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000042": {
       "species_id": "FAU-000042",
@@ -4392,13 +4445,28 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000042_behavior"
+        "FAU-000042_behavior",
+        "FAU-000042_amphibian_walk",
+        "FAU-000042_hindlimb_bound",
+        "FAU-000042_amphibian_swim"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4419,8 +4487,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000042_hindlimb_bound"
         },
         "idle": {
           "kind": "native",
@@ -4431,16 +4499,16 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000042_hindlimb_bound"
         },
         "swim": {
-          "kind": "authored",
-          "clip": "swim"
+          "kind": "native",
+          "clip": "FAU-000042_amphibian_swim"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000042_amphibian_walk"
         }
       },
       "unsupported_fallback": {
@@ -4458,7 +4526,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000043": {
       "species_id": "FAU-000043",
@@ -4476,13 +4544,28 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000043_behavior"
+        "FAU-000043_behavior",
+        "FAU-000043_independent_walk",
+        "FAU-000043_independent_run",
+        "FAU-000043_amphibian_swim"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4503,8 +4586,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000043_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -4515,16 +4598,16 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000043_independent_run"
         },
         "swim": {
-          "kind": "authored",
-          "clip": "swim"
+          "kind": "native",
+          "clip": "FAU-000043_amphibian_swim"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000043_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -4542,7 +4625,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000044": {
       "species_id": "FAU-000044",
@@ -4560,13 +4643,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000044_behavior"
+        "FAU-000044_behavior",
+        "FAU-000044_independent_walk",
+        "FAU-000044_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4583,8 +4680,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000044_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -4595,12 +4692,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000044_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000044_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -4618,7 +4715,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000045": {
       "species_id": "FAU-000045",
@@ -4636,13 +4733,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000045_behavior"
+        "FAU-000045_behavior",
+        "FAU-000045_independent_walk",
+        "FAU-000045_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4663,8 +4774,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000045_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -4675,12 +4786,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000045_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000045_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -4698,7 +4809,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000046": {
       "species_id": "FAU-000046",
@@ -4716,13 +4827,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000046_behavior"
+        "FAU-000046_behavior",
+        "FAU-000046_independent_walk",
+        "FAU-000046_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4739,8 +4864,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000046_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -4751,12 +4876,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000046_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000046_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -4774,7 +4899,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000047": {
       "species_id": "FAU-000047",
@@ -4792,13 +4917,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000047_behavior"
+        "FAU-000047_behavior",
+        "FAU-000047_independent_walk",
+        "FAU-000047_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4815,8 +4954,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000047_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -4827,12 +4966,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000047_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000047_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -4850,7 +4989,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000048": {
       "species_id": "FAU-000048",
@@ -4868,13 +5007,27 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_front_L_upper",
+        "limb_front_L_lower",
+        "limb_front_L_foot",
+        "limb_hind_L_upper",
+        "limb_hind_L_lower",
+        "limb_hind_L_foot",
+        "wing_R",
+        "limb_front_R_upper",
+        "limb_front_R_lower",
+        "limb_front_R_foot",
+        "limb_hind_R_upper",
+        "limb_hind_R_lower",
+        "limb_hind_R_foot"
       ],
       "native_clips": [
-        "FAU-000048_behavior"
+        "FAU-000048_behavior",
+        "FAU-000048_independent_walk",
+        "FAU-000048_independent_run"
       ],
       "profile": "small_land",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4891,8 +5044,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000048_independent_run"
         },
         "idle": {
           "kind": "native",
@@ -4903,12 +5056,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000048_independent_run"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000048_independent_walk"
         }
       },
       "unsupported_fallback": {
@@ -4926,7 +5079,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000050": {
       "species_id": "FAU-000050",
@@ -4944,13 +5097,18 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_elbow_L",
+        "wing_wrist_L",
+        "wing_R",
+        "wing_elbow_R",
+        "wing_wrist_R"
       ],
       "native_clips": [
-        "FAU-000050_behavior"
+        "FAU-000050_behavior",
+        "FAU-000050_articulated_wingbeat"
       ],
       "profile": "flyer",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -4967,12 +5125,12 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000050_articulated_wingbeat"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
+          "kind": "native",
+          "clip": "FAU-000050_articulated_wingbeat"
         },
         "idle": {
           "kind": "native",
@@ -5002,7 +5160,7 @@
         "rest",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000052": {
       "species_id": "FAU-000052",
@@ -5020,13 +5178,33 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "wing_R",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
       ],
       "native_clips": [
-        "FAU-000052_behavior"
+        "FAU-000052_behavior",
+        "FAU-000052_tripod_walk",
+        "FAU-000052_tripod_fast"
       ],
       "profile": "insect",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5047,8 +5225,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000052_tripod_fast"
         },
         "idle": {
           "kind": "native",
@@ -5059,12 +5237,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000052_tripod_fast"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000052_tripod_walk"
         }
       },
       "unsupported_fallback": {
@@ -5082,7 +5260,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000053": {
       "species_id": "FAU-000053",
@@ -5100,13 +5278,33 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "wing_R",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot"
       ],
       "native_clips": [
-        "FAU-000053_behavior"
+        "FAU-000053_behavior",
+        "FAU-000053_tripod_walk",
+        "FAU-000053_tripod_fast"
       ],
       "profile": "insect",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5127,8 +5325,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000053_tripod_fast"
         },
         "idle": {
           "kind": "native",
@@ -5139,12 +5337,12 @@
           "clip": "rest"
         },
         "run": {
-          "kind": "authored",
-          "clip": "run"
+          "kind": "native",
+          "clip": "FAU-000053_tripod_fast"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000053_tripod_walk"
         }
       },
       "unsupported_fallback": {
@@ -5162,7 +5360,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000055": {
       "species_id": "FAU-000055",
@@ -5180,13 +5378,36 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "limb_leg_0_L_upper",
+        "limb_leg_0_L_lower",
+        "limb_leg_0_L_foot",
+        "limb_leg_1_L_upper",
+        "limb_leg_1_L_lower",
+        "limb_leg_1_L_foot",
+        "limb_leg_2_L_upper",
+        "limb_leg_2_L_lower",
+        "limb_leg_2_L_foot",
+        "wing_R",
+        "limb_leg_0_R_upper",
+        "limb_leg_0_R_lower",
+        "limb_leg_0_R_foot",
+        "limb_leg_1_R_upper",
+        "limb_leg_1_R_lower",
+        "limb_leg_1_R_foot",
+        "limb_leg_2_R_upper",
+        "limb_leg_2_R_lower",
+        "limb_leg_2_R_foot",
+        "hindwing_L",
+        "hindwing_R"
       ],
       "native_clips": [
-        "FAU-000055_behavior"
+        "FAU-000055_behavior",
+        "FAU-000055_tripod_walk",
+        "FAU-000055_tripod_fast",
+        "FAU-000055_four_wing_phase_flight"
       ],
       "profile": "flyer",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5199,12 +5420,12 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000055_tripod_fast"
         },
         "fly": {
-          "kind": "authored",
-          "clip": "fly"
+          "kind": "native",
+          "clip": "FAU-000055_four_wing_phase_flight"
         },
         "idle": {
           "kind": "native",
@@ -5213,11 +5434,17 @@
         "rest": {
           "kind": "authored",
           "clip": "rest"
+        },
+        "walk": {
+          "kind": "native",
+          "clip": "FAU-000055_tripod_walk"
+        },
+        "run": {
+          "kind": "native",
+          "clip": "FAU-000055_tripod_fast"
         }
       },
       "unsupported_fallback": {
-        "walk": "fly",
-        "run": "fly",
         "drink": "rest",
         "attack": "idle",
         "swim": "idle"
@@ -5228,9 +5455,11 @@
         "flee",
         "fly",
         "idle",
-        "rest"
+        "rest",
+        "run",
+        "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000056": {
       "species_id": "FAU-000056",
@@ -5248,13 +5477,23 @@
         "head",
         "tail",
         "wing_L",
-        "wing_R"
+        "wing_R",
+        "axial_00",
+        "axial_01",
+        "axial_02",
+        "axial_03",
+        "axial_04",
+        "axial_05",
+        "axial_06",
+        "axial_07"
       ],
       "native_clips": [
-        "FAU-000056_behavior"
+        "FAU-000056_behavior",
+        "FAU-000056_peristaltic_crawl",
+        "FAU-000056_peristaltic_fast"
       ],
       "profile": "serpentine",
-      "sha256": "e613a9518b029e77ea39a5e401024bde2bc370d0d7bdb3d671b76d64aebafa89",
+      "sha256": "c54e19e3a55bf186f12f9fa66114bdf143959b44a21192327000348c28fae757",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5271,8 +5510,8 @@
           "clip": "eat"
         },
         "flee": {
-          "kind": "authored",
-          "clip": "flee"
+          "kind": "native",
+          "clip": "FAU-000056_peristaltic_fast"
         },
         "idle": {
           "kind": "native",
@@ -5283,8 +5522,8 @@
           "clip": "rest"
         },
         "walk": {
-          "kind": "authored",
-          "clip": "walk"
+          "kind": "native",
+          "clip": "FAU-000056_peristaltic_crawl"
         }
       },
       "unsupported_fallback": {
@@ -5302,7 +5541,7 @@
         "rest",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000057": {
       "species_id": "FAU-000057",
@@ -5331,7 +5570,7 @@
         "FAU-000057_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5391,7 +5630,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000058": {
       "species_id": "FAU-000058",
@@ -5420,7 +5659,7 @@
         "FAU-000058_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5480,7 +5719,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000059": {
       "species_id": "FAU-000059",
@@ -5509,7 +5748,7 @@
         "FAU-000059_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5569,7 +5808,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000060": {
       "species_id": "FAU-000060",
@@ -5598,7 +5837,7 @@
         "FAU-000060_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5658,7 +5897,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000061": {
       "species_id": "FAU-000061",
@@ -5687,7 +5926,7 @@
         "FAU-000061_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5747,7 +5986,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000063": {
       "species_id": "FAU-000063",
@@ -5776,7 +6015,7 @@
         "FAU-000063_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5836,7 +6075,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000064": {
       "species_id": "FAU-000064",
@@ -5865,7 +6104,7 @@
         "FAU-000064_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -5925,7 +6164,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000065": {
       "species_id": "FAU-000065",
@@ -5954,7 +6193,7 @@
         "FAU-000065_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -6014,7 +6253,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000066": {
       "species_id": "FAU-000066",
@@ -6043,7 +6282,7 @@
         "FAU-000066_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -6103,7 +6342,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000067": {
       "species_id": "FAU-000067",
@@ -6132,7 +6371,7 @@
         "FAU-000067_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -6195,7 +6434,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000070": {
       "species_id": "FAU-000070",
@@ -6224,7 +6463,7 @@
         "FAU-000070_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -6287,7 +6526,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000071": {
       "species_id": "FAU-000071",
@@ -6316,7 +6555,7 @@
         "FAU-000071_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -6379,7 +6618,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000072": {
       "species_id": "FAU-000072",
@@ -6408,7 +6647,7 @@
         "FAU-000072_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -6471,7 +6710,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000074": {
       "species_id": "FAU-000074",
@@ -6500,7 +6739,7 @@
         "FAU-000074_idle_peck"
       ],
       "profile": "bird",
-      "sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -6560,7 +6799,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000081": {
       "species_id": "FAU-000081",
@@ -7304,7 +7543,7 @@
         "FAU-000092_behavior"
       ],
       "profile": "swimmer",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7352,7 +7591,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000093": {
       "species_id": "FAU-000093",
@@ -7376,7 +7615,7 @@
         "FAU-000093_behavior"
       ],
       "profile": "swimmer",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7424,7 +7663,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000095": {
       "species_id": "FAU-000095",
@@ -7448,7 +7687,7 @@
         "FAU-000095_behavior"
       ],
       "profile": "swimmer",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7496,7 +7735,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000096": {
       "species_id": "FAU-000096",
@@ -7520,7 +7759,7 @@
         "FAU-000096_behavior"
       ],
       "profile": "swimmer",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7568,7 +7807,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000098": {
       "species_id": "FAU-000098",
@@ -7592,7 +7831,7 @@
         "FAU-000098_behavior"
       ],
       "profile": "swimmer",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7640,7 +7879,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000099": {
       "species_id": "FAU-000099",
@@ -7664,7 +7903,7 @@
         "FAU-000099_behavior"
       ],
       "profile": "swimmer",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7712,7 +7951,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000100": {
       "species_id": "FAU-000100",
@@ -7736,7 +7975,7 @@
         "FAU-000100_behavior"
       ],
       "profile": "swimmer",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7784,7 +8023,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000104": {
       "species_id": "FAU-000104",
@@ -7808,7 +8047,7 @@
         "FAU-000104_behavior"
       ],
       "profile": "aquatic_invertebrate",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7856,7 +8095,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000105": {
       "species_id": "FAU-000105",
@@ -7880,7 +8119,7 @@
         "FAU-000105_behavior"
       ],
       "profile": "aquatic_invertebrate",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7928,7 +8167,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000107": {
       "species_id": "FAU-000107",
@@ -7952,7 +8191,7 @@
         "FAU-000107_behavior"
       ],
       "profile": "aquatic_invertebrate",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -7996,7 +8235,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000108": {
       "species_id": "FAU-000108",
@@ -8020,7 +8259,7 @@
         "FAU-000108_behavior"
       ],
       "profile": "turtle",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -8072,7 +8311,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000109": {
       "species_id": "FAU-000109",
@@ -8264,7 +8503,7 @@
         "FAU-000112_behavior"
       ],
       "profile": "crustacean",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -8316,7 +8555,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000113": {
       "species_id": "FAU-000113",
@@ -8340,7 +8579,7 @@
         "FAU-000113_behavior"
       ],
       "profile": "crustacean",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -8392,7 +8631,7 @@
         "run",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000114": {
       "species_id": "FAU-000114",
@@ -8416,7 +8655,7 @@
         "FAU-000114_behavior"
       ],
       "profile": "crustacean",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -8472,7 +8711,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000116": {
       "species_id": "FAU-000116",
@@ -8496,7 +8735,7 @@
         "FAU-000116_behavior"
       ],
       "profile": "aquatic_invertebrate",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -8540,7 +8779,7 @@
         "rest",
         "swim"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000123": {
       "species_id": "FAU-000123",
@@ -8564,7 +8803,7 @@
         "FAU-000123_behavior"
       ],
       "profile": "small_land",
-      "sha256": "09287a9a311813df9115eca89c4ae47a5785599034aa711bf38b4d4af359b3b2",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
       "yaw_offset_radians": -1.5707963267948966,
       "source_source": "actual GLB skin and animation names",
       "actions": {
@@ -8620,7 +8859,7 @@
         "swim",
         "walk"
       ],
-      "motion_fidelity": "coarse in-place skeletal gesture; existing mobile rig anatomical limits retained"
+      "motion_fidelity": "Revised native rig and checked compatible authored gesture overlays; not motion capture."
     },
     "FAU-000124": {
       "species_id": "FAU-000124",

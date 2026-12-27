@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Hippopotamus_mobile.glb",
+  "old_mobile_sha256": "cdadeee26c6ed16fd3bb7f2ee13366c11010a0292eaed6fc9e401e37b0badd68",
+  "new_mobile_sha256": "9c6e6601e6037a79b5ae66e248662b739641cad6c7c35554481d7419437555d4",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Hippopotamus_HQ.glb",
+  "HQ_sha256": "40896c59449853c63c31c1a3155d8a03e2b70544d0a499f99ebe2bacbea40c96",
+  "source": "assets/blender/fauna/Hippopotamus_REALISTIC.blend.parts.json",
+  "source_sha256": "5bd330d8d777827a174079d1b642f74fb6b990f81f35de9b6db8b99210aad558",
+  "affected_ids": [
+    "FAU-000018"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

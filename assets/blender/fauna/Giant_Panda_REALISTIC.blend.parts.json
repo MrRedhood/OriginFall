@@ -1,0 +1,32 @@
+{
+  "reconstruct_to": "Giant_Panda_REALISTIC.blend",
+  "size": 14267704,
+  "sha256": "9c0da27041f60c4459b978082ef7d2922ff4c9133731c155662de9bf5fa54912",
+  "parts": [
+    {
+      "path": "Giant_Panda_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "4d4365881277f45ef865ada5bba4157894eae68c3948c62fdb45aeb7b385c47e"
+    },
+    {
+      "path": "Giant_Panda_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "ef65de99b23279d27bae0f39a468b49a7836cb84569c778ccb043aa21207eb8f"
+    },
+    {
+      "path": "Giant_Panda_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "2873f611c8ceb343c76b9dd499edf6313dc51523b1590d6224a005ed4621a9b7"
+    },
+    {
+      "path": "Giant_Panda_REALISTIC.blend.part04",
+      "size": 3400000,
+      "sha256": "a885733eff66c36ad82495156fb8a7b89beb1828a56a8c024f5f9ec31f457d51"
+    },
+    {
+      "path": "Giant_Panda_REALISTIC.blend.part05",
+      "size": 667704,
+      "sha256": "e080f723a1c0c811e9896ac502430ab1b9e80b5713c71054f2c4b2cf6d2ed88c"
+    }
+  ]
+}

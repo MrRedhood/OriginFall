@@ -152,8 +152,8 @@ func _ready()->void:
 	recipe_book=RecipeBook.new();root.add_child(recipe_book)
 	recipe_book.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	recipe_book.offset_left=-430;recipe_book.offset_right=-12;recipe_book.offset_top=142;recipe_book.offset_bottom=-12
-	recipe_book.bind(profile_catalog.production_catalog);recipe_book.construction_catalog=workshop.construction if workshop!=null and workshop.ready else null
-	var guide:=Button.new();guide.text="Recipe guide";guide.position=Vector2(158,144);guide.custom_minimum_size=Vector2(125,40);root.add_child(guide);guide.pressed.connect(_toggle_recipe_book)
+	recipe_book.asset_catalog=profile_catalog;recipe_book.bind(profile_catalog.production_catalog);recipe_book.construction_catalog=workshop.construction if workshop!=null and workshop.ready else null
+	var guide:=Button.new();guide.text="World guide";guide.position=Vector2(158,144);guide.custom_minimum_size=Vector2(125,40);root.add_child(guide);guide.pressed.connect(_toggle_recipe_book)
 	gather_panel=GatherPanel.new();root.add_child(gather_panel)
 	gather_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	gather_panel.offset_left=-420;gather_panel.offset_right=-12;gather_panel.offset_top=142;gather_panel.offset_bottom=-12

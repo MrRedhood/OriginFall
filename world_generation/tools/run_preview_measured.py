@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
-import resource
+import signal
 import subprocess
 import sys
 import time
@@ -24,13 +24,25 @@ def main():
     start=time.monotonic()
     timed_out=False
     with a.log.open("wb") as out:
-        try:
-            result=subprocess.run(cmd,stdout=out,stderr=subprocess.STDOUT,timeout=a.timeout,check=False)
-            code=result.returncode
-        except subprocess.TimeoutExpired:
-            timed_out=True;code=124
-    r=resource.getrusage(resource.RUSAGE_CHILDREN)
-    report={"schema":1,"command":[str(c) for c in cmd],"exit_code":code,"timed_out":timed_out,"wall_seconds":time.monotonic()-start,"cpu_user_seconds":r.ru_utime,"cpu_system_seconds":r.ru_stime,"peak_child_rss_kib":r.ru_maxrss,"platform":platform.platform(),"machine":platform.machine(),"cpu_count":os.cpu_count(),"measurement_scope":"Linux child process; headless measurements are NOT a physical phone FPS result"}
+        proc=subprocess.Popen(cmd,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
+        # wait4 reports the exact child's usage, not cumulative RUSAGE_CHILDREN
+        # inherited by a shell that execs the final command in a sequence.
+        deadline=start+a.timeout
+        while True:
+            waited,status,r=os.wait4(proc.pid,os.WNOHANG)
+            if waited==proc.pid:
+                proc.returncode=os.waitstatus_to_exitcode(status)
+                code=proc.returncode
+                break
+            if time.monotonic()>=deadline:
+                timed_out=True
+                try: os.killpg(proc.pid,signal.SIGKILL)
+                except ProcessLookupError: pass
+                _,status,r=os.wait4(proc.pid,0)
+                proc.returncode=os.waitstatus_to_exitcode(status);code=124
+                break
+            time.sleep(0.05)
+    report={"schema":1,"command":[str(c) for c in cmd],"exit_code":code,"timed_out":timed_out,"wall_seconds":time.monotonic()-start,"cpu_user_seconds":r.ru_utime,"cpu_system_seconds":r.ru_stime,"peak_child_rss_kib":r.ru_maxrss,"platform":platform.platform(),"machine":platform.machine(),"cpu_count":os.cpu_count(),"measurement_scope":"Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result"}
     a.report.write_text(json.dumps(report,indent=2))
     print(json.dumps(report))
     sys.exit(code)

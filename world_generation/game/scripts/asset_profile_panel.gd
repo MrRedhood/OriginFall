@@ -29,7 +29,7 @@ func _ready()->void:
 func close_profile()->void:
 	current={};action_dispatch=Callable();hide()
 
-func _line(lines:Array[String],caption:String,value:Variant)->void:
+static func _line(lines:Array[String],caption:String,value:Variant)->void:
 	if value==null:return
 	var v:=str(value)
 	if not v.is_empty():lines.append(caption+"\n"+v)
@@ -48,6 +48,11 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 	icon.texture=visuals.asset_icon(str(profile.get("asset_id","")))
 	if icon.texture==null:icon.texture=visuals.resource_icon(str(profile.get("resource_id","")))
 	icon.visible=icon.texture!=null
+	body.text=profile_text(profile)
+	body.scroll_to_line(0)
+	show();return true
+
+static func profile_text(profile:Dictionary)->String:
 	var lines:Array[String]=[]
 	_line(lines,"Category",profile.get("category",""))
 	_line(lines,"Description",profile.get("description",""))
@@ -76,6 +81,4 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 		lines.append("Recipe\nNo implemented production recipe for this resource yet.")
 	lines.append("Asset ID: "+str(profile.asset_id))
 	if not str(profile.get("instance_id","")).is_empty():lines.append("Instance: "+str(profile.instance_id))
-	body.text="\n\n".join(lines)
-	body.scroll_to_line(0)
-	show();return true
+	return "\n\n".join(lines)

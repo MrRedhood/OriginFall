@@ -10,6 +10,8 @@ var _index:Dictionary={}
 var production_catalog
 var construction_catalog
 var _gather_bindings:Dictionary={}
+var _reference_index:Array=[]
+var _reference_index_loaded:=false
 
 func _init(catalog=null)->void:
 	production_catalog=catalog
@@ -91,3 +93,26 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	p["used_in"]=uses.slice(0,30)
 	p["linked_resources"]=linked
 	return p
+
+func reference_rows()->Array:
+	# The compact lookup is loaded only on opening the asset reference.
+	# Rich definitions remain in the existing three-shard LRU.
+	if _reference_index_loaded:return _reference_index.duplicate(true)
+	_reference_index_loaded=true
+	var file_path:=BASE+"search_index.json"
+	if not FileAccess.file_exists(file_path):return []
+	var f:=FileAccess.open(file_path,FileAccess.READ)
+	if f==null or f.get_length()>1048576:return []
+	var doc:Variant=JSON.parse_string(f.get_as_text())
+	if not doc is Dictionary or doc.get("schema")!=1 or not doc.get("rows") is Array:return []
+	var expected:=int(_index.get("primary_count",0))+int(_index.get("age_variant_count",0))
+	if doc.rows.size()!=expected or expected>20000:return []
+	var seen:Dictionary={}
+	for row in doc.rows:
+		if not row is Array or row.size()!=4:return []
+		for value in row:
+			if not value is String or value.length()>300:return []
+		if row[0].is_empty() or row[0].length()>40 or row[1].is_empty() or row[2].is_empty() or seen.has(row[0]):return []
+		seen[row[0]]=true
+	_reference_index=doc.rows
+	return _reference_index.duplicate(true)

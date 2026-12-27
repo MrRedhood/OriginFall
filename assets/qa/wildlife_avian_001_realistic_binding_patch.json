@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "revision": "realistic_wild_adult",
+  "runtime_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+  "old_mobile_sha256": "d8ccb7b8cdb01b649c20a957e0ced3762bb7860e344bbe0bc48c12f7b3d9548d",
+  "new_mobile_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+  "optional_HQ_runtime_path": "assets/runtime/fauna/Wildlife_Avian_001_HQ.glb",
+  "HQ_sha256": "e17278785ba5d472ad1bbcc511c5908448e0ccd5eb80be2eba29e65ba25e749e",
+  "source": "assets/blender/fauna/Wildlife_Avian_001_REALISTIC.blend.parts.json",
+  "source_sha256": "aabb5190e84fe341b2cfc9eb28a8b6ed99976a8358c772c2d7b8328eb33a8343",
+  "affected_ids": [
+    "FAU-000057",
+    "FAU-000058",
+    "FAU-000059",
+    "FAU-000060",
+    "FAU-000061",
+    "FAU-000063",
+    "FAU-000064",
+    "FAU-000065",
+    "FAU-000066",
+    "FAU-000067",
+    "FAU-000070",
+    "FAU-000071",
+    "FAU-000072",
+    "FAU-000074"
+  ],
+  "canonical_bind_rest_unchanged": true,
+  "native_clip_names_unchanged": true,
+  "per_id": {},
+  "motion_library_compatible": true,
+  "verified_actual_Godot": true,
+  "primary_count_delta": 0
+}

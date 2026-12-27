@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.009422518180598,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.0294070190289486,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.0473810079401211,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.0519357140899561,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.0437733147699142,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.0258728769053393,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.008062925430229,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000092",
+    "clip": "FAU-000092_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.012069019675254821,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.009422461447487,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0294069374981336,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0473807816058527,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0519353747207218,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0437727173570173,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0258732596585314,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0080622571951936,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000093",
+    "clip": "FAU-000093_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.005776986926794052,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.0094225701604596,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.0294072863069779,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.0473809929655042,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.051935774006359,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.04377316227776,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.025873365027762,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.008062939911,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000095",
+    "clip": "FAU-000095_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.004350713789463043,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0094224855820872,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0294068977519935,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0473804637021775,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0519353337553699,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.04377292819834,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0258727914787444,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0080621891221175,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000096",
+    "clip": "FAU-000096_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.006238715127110481,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.000007528589595,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0000051744999094,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0000062332450141,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0000078153206173,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0000041181946564,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0000060301175404,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0000061546591914,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000098",
+    "clip": "FAU-000098_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.012285028249025344,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0000063131854566,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0000083184624495,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0000076023945306,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0000084621735166,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.000008929262414,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0000076020883775,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0000071059537532,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000099",
+    "clip": "FAU-000099_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.000898805286269635,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0094227672101779,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0294069844460403,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0473810809200204,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0519354485511045,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0437735213533073,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0258730624193333,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0080627038653778,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000100",
+    "clip": "FAU-000100_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.0005918267648667097,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.008112206242108,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0268700612832047,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0454391258250486,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0503865531406644,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0415888701969183,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0234042995277028,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0069112931365738,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000104",
+    "clip": "FAU-000104_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.0061229333281517025,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.012745166958645,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.0395503593014357,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.063412954548956,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.0694252194277862,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.0586410834015443,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.03483149706061,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.0109097036371626,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000105",
+    "clip": "FAU-000105_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.00659369520843029,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.000003978199686,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.0000049836394813,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.0000039226313606,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.000002857864344,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.00000401843991,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.000003199725123,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.0000053037297316,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000107",
+    "clip": "FAU-000107_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.0023107381258159875,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.0162380288939783,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.050501912785168,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.0811352402455365,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.088872407484101,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.0750005894227574,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.0444591774068015,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.0138968681512661,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000108",
+    "clip": "FAU-000108_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.006916562989354134,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.0174222255598704,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.0558645482377826,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.0919887336139824,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.1013532331537677,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.0846293852650855,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.048927954230765,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.014878013752855,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000112",
+    "clip": "FAU-000112_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.0015865660272538662,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.0092689100956551,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.0289688340103138,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.046729264481563,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.051267564257786,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.0431614918709022,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.025481387196712,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.0079297132806215,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000113",
+    "clip": "FAU-000113_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.003727918267250061,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.0076477948887728,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.023816931483513,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.0383004073070807,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.0419619665423934,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.0353976511182819,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.0209623059444295,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.006544690316939,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000114",
+    "clip": "FAU-000114_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.0010651195049285887,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.000001125941688,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.0000013467366387,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.000001209854243,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.000000923256927,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.0000009570281772,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.0000011115563456,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.0000009351455295,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000116",
+    "clip": "FAU-000116_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.0017445338889956474,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 1,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 4,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0079001256525013,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 7,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0248371486675707,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 10,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0402668209595463,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 12,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0442044989777075,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 15,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.037155546146995,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 18,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0218247052928566,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 21,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0067560805706308,
+    "over_2x": 0
+  },
+  {
+    "id": "FAU-000123",
+    "clip": "FAU-000123_behavior",
+    "frame": 24,
+    "edge_cutoff_m": 0.002165032401680946,
+    "peak_ratio": 1.0,
+    "over_2x": 0
+  }
+]

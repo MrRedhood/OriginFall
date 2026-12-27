@@ -21,6 +21,16 @@ func _run()->void:
 			check(not r.is_empty() and not str(r.name).is_empty() and not str(r.description).is_empty() and not str(r.use).is_empty() and not str(r.find).is_empty() and not str(r.acquire).is_empty(),"Profile fields "+id)
 			total+=1
 	check(total==int(counts.primary_count)+int(counts.age_variant_count) and p.cache_count()<=3,"All profiles available at bounded cache")
+	var cache_before:int=p.cache_count()
+	var rows:Array=p.reference_rows()
+	check(rows.size()==total and p.cache_count()==cache_before,"Compact asset reference includes all IDs without loading shards")
+	var seen:Dictionary={}
+	for row in rows:
+		var d:Dictionary=p.definition(row[0]);seen[row[0]]=true
+		check(d.get("name")==row[1] and d.get("category")==row[2],"Reference matches exact asset "+row[0])
+	check(seen.size()==total and p.cache_count()<=3,"Reference unique and rich cache bounded")
+	rows[0][1]="forged"
+	check(p.reference_rows()[0][1]!="forged","Reference returns isolated copy")
 	check(p.definition("../../secret").is_empty(),"Invalid ID rejection")
 	check(p.definition("BLD-000001").find.contains("slope"),"Specific original site, not generic")
 	check(p.definition("FAU-000001").lifecycle.development_days==669,"Elephant calendar")
@@ -56,6 +66,17 @@ func _run()->void:
 		print("PROFILE_UI ",found.asset_id," ",found.name," visible_candidates=",candidates.size())
 		scene.profile_panel.close_profile()
 		check(not scene.profile_panel.visible,"Close profile")
+	var guide=scene.recipe_book
+	var digest_before:String=JSON.stringify(scene.workshop.production.snapshot()).sha256_text() if scene.workshop!=null and scene.workshop.ready else ""
+	check(guide.find_asset_reference("BLD-000001")==1,"Exact asset ID search")
+	check(guide.select_reference("BLD-000001") and guide.detail.text.contains("Where to find") and guide.detail.text.contains("slope") and not guide.detail.text.contains("Instance:"),"Actual guide uses same reference profile")
+	check(guide.find_asset_reference("")==total and guide.list.item_count==guide.PAGE_SIZE,"All assets bounded first page")
+	guide.next.emit_signal("pressed")
+	check(guide.list.item_count==guide.PAGE_SIZE and guide.page_label.text.begins_with("2 /"),"Asset paging")
+	check(guide.find_asset_reference("NONEXISTENT-ABC-XYZ")==0 and guide.list.item_count==0,"Missing reference empty")
+	check(guide.find_reference("flatbread",false)>0,"Resource mode preserved")
+	check(guide.find_reference("flatbread",true)>0,"Recipe mode preserved")
+	check(digest_before.is_empty() or digest_before==JSON.stringify(scene.workshop.production.snapshot()).sha256_text(),"Asset reference does not mutate production")
 	scene.queue_free()
 	await process_frame
 	await process_frame

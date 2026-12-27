@@ -1,0 +1,565 @@
+{
+  "blender": "4.3.2",
+  "primary_count": 16,
+  "canonical_ids_unchanged": true,
+  "canonical_rig_rest_and_native_tracks_unchanged": true,
+  "assets": [
+    {
+      "id": "FAU-000092",
+      "name": "Tuna",
+      "profile": "tuna",
+      "representative_length_scale_m": 1.45,
+      "triangles": {
+        "MASTER": 31252,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000092_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000092_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000093",
+      "name": "Salmon",
+      "profile": "salmon",
+      "representative_length_scale_m": 0.72,
+      "triangles": {
+        "MASTER": 27652,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000093_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000093_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000095",
+      "name": "Carp",
+      "profile": "carp",
+      "representative_length_scale_m": 0.5,
+      "triangles": {
+        "MASTER": 28132,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000095_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000095_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000096",
+      "name": "Catfish",
+      "profile": "catfish",
+      "representative_length_scale_m": 0.63,
+      "triangles": {
+        "MASTER": 27832,
+        "HQ": 8448,
+        "R0": 1491,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000096_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000096_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000098",
+      "name": "Electric eel",
+      "profile": "eel",
+      "representative_length_scale_m": 1.4,
+      "triangles": {
+        "MASTER": 23548,
+        "HQ": 7648,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000098_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000098_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000099",
+      "name": "Seahorse",
+      "profile": "seahorse",
+      "representative_length_scale_m": 0.15,
+      "triangles": {
+        "MASTER": 19336,
+        "HQ": 8300,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000099_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000099_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000100",
+      "name": "Clownfish",
+      "profile": "clown",
+      "representative_length_scale_m": 0.095,
+      "triangles": {
+        "MASTER": 28132,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000100_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000100_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000104",
+      "name": "Octopus",
+      "profile": "octopus",
+      "representative_length_scale_m": 0.78,
+      "triangles": {
+        "MASTER": 32892,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000104_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000104_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000105",
+      "name": "Squid",
+      "profile": "squid",
+      "representative_length_scale_m": 0.61,
+      "triangles": {
+        "MASTER": 54880,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000105_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000105_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000107",
+      "name": "Jellyfish",
+      "profile": "jelly",
+      "representative_length_scale_m": 0.39,
+      "triangles": {
+        "MASTER": 19936,
+        "HQ": 6432,
+        "R0": 1491,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000107_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000107_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000108",
+      "name": "Sea turtle",
+      "profile": "seaturtle",
+      "representative_length_scale_m": 0.9,
+      "triangles": {
+        "MASTER": 32604,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000108_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000108_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000112",
+      "name": "Crab",
+      "profile": "crab",
+      "representative_length_scale_m": 0.22,
+      "triangles": {
+        "MASTER": 38084,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 180
+      },
+      "rig": "FAU-000112_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000112_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000113",
+      "name": "Lobster",
+      "profile": "lobster",
+      "representative_length_scale_m": 0.35,
+      "triangles": {
+        "MASTER": 32384,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000113_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000113_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000114",
+      "name": "Shrimp",
+      "profile": "shrimp",
+      "representative_length_scale_m": 0.1,
+      "triangles": {
+        "MASTER": 22976,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000114_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000114_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000116",
+      "name": "Starfish",
+      "profile": "starfish",
+      "representative_length_scale_m": 0.26,
+      "triangles": {
+        "MASTER": 25560,
+        "HQ": 7260,
+        "R0": 1320,
+        "R1": 340,
+        "R2": 120
+      },
+      "rig": "FAU-000116_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000116_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    },
+    {
+      "id": "FAU-000123",
+      "name": "Axolotl",
+      "profile": "axolotl",
+      "representative_length_scale_m": 0.24,
+      "triangles": {
+        "MASTER": 39360,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000123_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000123_behavior"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Original continuous species-specific profiles, true forked fins/appendages, segmented armor, sculpted sucker rows, anatomically sized eyes and gill/mouth details. Dedicated translucent jellyfish bell material."
+    }
+  ],
+  "final_visual_refinement": "Continuous irregular radial starfish body, carapace ridge/speckle refinement; retained prior canonical rigs and native clips.",
+  "geometry_validation": {
+    "mobile_sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
+    "hq_sha256": "8ce4853c2b4730ac971081dcc69a2297a2d03fcf2940a6d5f1cbc71120741a6f",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 16,
+      "meshes": 80,
+      "packed_images": 4,
+      "detail": {
+        "FAU-000092": {
+          "triangles": {
+            "MASTER": 31252,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000092_behavior"
+          ]
+        },
+        "FAU-000093": {
+          "triangles": {
+            "MASTER": 27652,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000093_behavior"
+          ]
+        },
+        "FAU-000095": {
+          "triangles": {
+            "MASTER": 28132,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000095_behavior"
+          ]
+        },
+        "FAU-000096": {
+          "triangles": {
+            "MASTER": 27832,
+            "HQ": 8448,
+            "R0": 1491,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000096_behavior"
+          ]
+        },
+        "FAU-000098": {
+          "triangles": {
+            "MASTER": 23548,
+            "HQ": 7648,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000098_behavior"
+          ]
+        },
+        "FAU-000099": {
+          "triangles": {
+            "MASTER": 19336,
+            "HQ": 8300,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000099_behavior"
+          ]
+        },
+        "FAU-000100": {
+          "triangles": {
+            "MASTER": 28132,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000100_behavior"
+          ]
+        },
+        "FAU-000104": {
+          "triangles": {
+            "MASTER": 32892,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000104_behavior"
+          ]
+        },
+        "FAU-000105": {
+          "triangles": {
+            "MASTER": 54880,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000105_behavior"
+          ]
+        },
+        "FAU-000107": {
+          "triangles": {
+            "MASTER": 19936,
+            "HQ": 6432,
+            "R0": 1491,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000107_behavior"
+          ]
+        },
+        "FAU-000108": {
+          "triangles": {
+            "MASTER": 32604,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000108_behavior"
+          ]
+        },
+        "FAU-000112": {
+          "triangles": {
+            "MASTER": 38084,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 180
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000112_behavior"
+          ]
+        },
+        "FAU-000113": {
+          "triangles": {
+            "MASTER": 32384,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000113_behavior"
+          ]
+        },
+        "FAU-000114": {
+          "triangles": {
+            "MASTER": 22976,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000114_behavior"
+          ]
+        },
+        "FAU-000116": {
+          "triangles": {
+            "MASTER": 25560,
+            "HQ": 7260,
+            "R0": 1320,
+            "R1": 340,
+            "R2": 120
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000116_behavior"
+          ]
+        },
+        "FAU-000123": {
+          "triangles": {
+            "MASTER": 39360,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000123_behavior"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 144,
+    "max_stretch": 1.1013532331537677,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 234,
+    "fallbacks": 118,
+    "worst_near_edge_stretch_ratio": 1.84783523991594,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

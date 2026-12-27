@@ -1,0 +1,97 @@
+{
+  "reconstruct_to": "Wildlife_Avian_001_REALISTIC.blend",
+  "size": 57912175,
+  "sha256": "aabb5190e84fe341b2cfc9eb28a8b6ed99976a8358c772c2d7b8328eb33a8343",
+  "parts": [
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "9b3ea798291b5a85a6571fc8e7eaa4bbbfa91408138a7e1b0906064b5443935c"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "f37d03cb538586242584a299547b2e641a37645517bb3ff1ec62e9257c5639c6"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "984d1c98d3ce124140ab29ec526cca2732293559e7a3e4ae0a5fd09cad5c7993"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part04",
+      "size": 3400000,
+      "sha256": "1c9f215033a540d6c9ea43409c40645ac7a5408e9b696f3ea75227fe90d7203d"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part05",
+      "size": 3400000,
+      "sha256": "5eedf4275a913b12e5f8eee909a39151951d14b733282ca5dfea86071aed082f"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part06",
+      "size": 3400000,
+      "sha256": "ad8b111df5395454a431b3b7e7a32ae2faab0076dc7f7d8660f7c1aa633f95c3"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part07",
+      "size": 3400000,
+      "sha256": "0545d62cf2454e9f6ebbb865e32d0be060c4929470e6822719479dacbd635309"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part08",
+      "size": 3400000,
+      "sha256": "8faab7d770aa571db8369fd5b551126967d666fa4444108999a5afa0cdd95a8c"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part09",
+      "size": 3400000,
+      "sha256": "73ec1b02fe6e0ff24026760ebdcef4a88d33df8da709faf2fb4e288f67d094fb"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part10",
+      "size": 3400000,
+      "sha256": "37e334c4e75806470ec15874191c7989b74db47b69c631bbb59f2bdd2753786d"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part11",
+      "size": 3400000,
+      "sha256": "6121ba731ac4db96d484b639745d6dbfa8f4a3b58ec12903158357e5aad6bece"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part12",
+      "size": 3400000,
+      "sha256": "0f496fdc5a22af05ade027dc2ef79f0cb5f06068c6fdf99e8fea424733f2c5c7"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part13",
+      "size": 3400000,
+      "sha256": "d2d0a1632b08c0ad61da5cff09507800595be681cfdddf215546d800253f56ff"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part14",
+      "size": 3400000,
+      "sha256": "0e6e4f7ca9432c2c9c182186fd3561a2d863a80bf740f7f40eb6f529acf8958e"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part15",
+      "size": 3400000,
+      "sha256": "bc170f30a3761a8a6ac0755fc73da59f00774d81f4956ea995e7453d66de99dc"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part16",
+      "size": 3400000,
+      "sha256": "1117a422d13d1e8f0bc560cb0067fbc74b306bc6fa819b6fa90bb619521276fc"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part17",
+      "size": 3400000,
+      "sha256": "6cf9b295a102a24aaf776733b1f47ab6f9912c7aa68000bb5f25cb91e1cde290"
+    },
+    {
+      "path": "Wildlife_Avian_001_REALISTIC.blend.part18",
+      "size": 112175,
+      "sha256": "6be6178bcf756e738e68d65a28ecabc2c02f5a4b97999084512dd3a6c955f11a"
+    }
+  ]
+}

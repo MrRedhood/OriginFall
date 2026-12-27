@@ -1,0 +1,32 @@
+{
+  "reconstruct_to": "Hippopotamus_REALISTIC.blend",
+  "size": 15523953,
+  "sha256": "5bd330d8d777827a174079d1b642f74fb6b990f81f35de9b6db8b99210aad558",
+  "parts": [
+    {
+      "path": "Hippopotamus_REALISTIC.blend.part01",
+      "size": 3400000,
+      "sha256": "d5f1be814e438ef6ced43a96a0801e1b944677b78379475b79d111e58b816e29"
+    },
+    {
+      "path": "Hippopotamus_REALISTIC.blend.part02",
+      "size": 3400000,
+      "sha256": "83be817ba1671f3fe2b81b0a9e18e136f4df5e060371eda94418ef7d069ce082"
+    },
+    {
+      "path": "Hippopotamus_REALISTIC.blend.part03",
+      "size": 3400000,
+      "sha256": "e5da3c1e681a542cf80646f5fc196edce4f75eb38ec5f9004067ab24255d98d6"
+    },
+    {
+      "path": "Hippopotamus_REALISTIC.blend.part04",
+      "size": 3400000,
+      "sha256": "a004f8adc820ba49d7780b66f549f5a355abbc1b20cc7d0cf7e0bd8a7a8aa004"
+    },
+    {
+      "path": "Hippopotamus_REALISTIC.blend.part05",
+      "size": 1923953,
+      "sha256": "31862640c90a2e8d9170ac257daa1b45c643354c434e3243180a9b52abde2397"
+    }
+  ]
+}

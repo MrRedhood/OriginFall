@@ -1,0 +1,23 @@
+{
+  "profile_checks": 8145,
+  "failures": 0,
+  "primary_count": 4011,
+  "age_variants": 20,
+  "profiles": 4031,
+  "reference_index_bytes": 337295,
+  "profile_cache_max": 3,
+  "actual_animal_motion_checks": 1371,
+  "actual_animal_fallbacks": 345,
+  "animal_failures": 0,
+  "juvenile_motion_checks": 160,
+  "juvenile_fallbacks": 60,
+  "juvenile_failures": 0,
+  "actual_independent_scene_checks": 28,
+  "actual_menu_checks": 9,
+  "actual_recovery_ui_checks": 11,
+  "local_stage_packs": 166,
+  "local_stage_raw_glb_bytes": 288695868,
+  "local_stage_runtime_data_bytes": 10722300,
+  "actionlint_exit": 0,
+  "physical_android_performance_verified": false
+}
