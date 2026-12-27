@@ -565,7 +565,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 41 | ⬜ | Blast furnace and steelworks exterior | Industrial onward | Produces high-volume iron and steel from ore and fuel |
 | 42 | ⬜ | Metal scrap sorting yard | Industrial onward | Routes recovered metal back into foundries and steelworks |
 | 43 | ⬜ | Lumber seasoning yard | Agricultural onward | Dries sawmill output before construction and carpentry |
-| 44 | ⬜ | Industrial maintenance workshop | Industrial onward | Repairs production equipment and prevents capacity loss |
 | 45 | ⬜ | Village water pump and hand well | Agricultural onward | Lifts accessible groundwater for drinking and farming |
 | 46 | ⬜ | Water treatment and distribution works | Industrial onward | Makes water safe to distribute and tracks throughput |
 | 47 | ⬜ | Sewer lift station | Industrial onward | Moves wastewater where gravity drainage is insufficient |
@@ -597,7 +596,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 75 | ⬜ | Public market and barter stalls | Agricultural onward | Enables exchange, prices and local commerce |
 | 76 | ⬜ | Merchant warehouse and trading house | Classical onward | Stores traded goods and supports long-distance trade |
 | 77 | ⬜ | Public records and archive building | Classical onward | Preserves governance, property and research records |
-| 78 | ⬜ | Apprenticeship workshop | Stone Age onward | Transfers practical skills without anachronistic formal schools |
 | 79 | ⬜ | Schoolhouse with exterior yard | Classical onward | Provides foundational education to eligible citizens |
 | 80 | ⬜ | Technical college campus exterior | Industrial onward | Trains specialist industrial and engineering workers |
 | 81 | ⬜ | University research campus exterior | Medieval onward | Hosts advanced learning and organized research |
@@ -631,11 +629,11 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 6. Source documents are planning references and may include superseded assumptions. Follow the latest canon, exterior-only and Android baseline requirements. No game implementation is authorized by this document edit.
 
 
-## Cross-check against `completed assets.md` — 93 remaining curated concepts
+## Cross-check against `completed assets.md` — 91 remaining curated concepts
 
 **Audit:** 27 December 2026. Compared the 101 curated candidate names and functions against all **2,483 checked primary ID/name rows** in `completed assets.md`. Matches below indicate a **created visual** (not functional gameplay). A partial match may cover only one module or one step in the proposed asset's chain. An unconfirmed match means no sufficiently direct checked equivalent was identified in this name/function review; it does **not** prove no usable existing asset or shared module exists. Recheck canonical source records and geometry before producing duplicates.
 
-**Result after cleanup:** 8 confirmed existing visuals removed from the active creation table and cross-check table; 11 partial/reusable concepts retained for missing-component review; 82 concepts without confirmed direct completed visuals retained. **93 active curated entries remain.**
+**Result after cleanup:** 8 confirmed existing visuals removed from the active creation table and cross-check table; 9 partial/reusable concepts retained for missing-component review; 82 concepts without confirmed direct completed visuals retained. **91 active curated entries remain.**
 
 | # | Candidate | Audit classification | Checked existing primary / next action |
 |---:|---|---|---|
@@ -709,7 +707,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 75 | Public market and barter stalls | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 76 | Merchant warehouse and trading house | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 77 | Public records and archive building | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
-| 78 | Apprenticeship workshop | PARTIAL / REUSE | BLD-000861 — Literacy Apprenticeship Workshop |
 | 79 | Schoolhouse with exterior yard | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 80 | Technical college campus exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
 | 81 | University research campus exterior | NOT CONFIRMED | Check existing building/utility catalogs, then create only if still missing |
@@ -959,7 +956,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 ### Counts and no-duplication rules
 
 - This document has **1,170 approved target slots** in six original categories, not 1,170 individually enumerated asset names. Do not add the approved allocation to candidate-row totals as if each slot were a separately listed model.
-- The document currently contains **93 + 82 + 28 + 32 = 235 individually enumerated creation-review concept rows** from four curated batches. Some concepts overlap across batches or with existing assets; this is a raw planning-entry count, **not 243 verified missing unique models**.
+- The document currently contains **91 + 82 + 28 + 32 = 233 individually enumerated creation-review concept rows** from four curated batches. Some concepts overlap across batches or with existing assets; this is a raw planning-entry count, **not 243 verified missing unique models**.
 - The original 101-row audit classified 8 directly reusable (now removed from the active queue), 11 partially reusable and 82 unconfirmed. The other queues also contain shared-module and duplicate possibilities; deduplicate before setting final creation counts.
 - `completed assets.md` still contains **2,483 checked primary visual assets** at the time of this audit; no new artwork is created or completed by this planning update.
 - Prioritize high-value missing dependency links, especially transport, medicine, minerals, shops, animal meshes, emergency services, water, energy and maintenance. No ornamental filler.
@@ -980,4 +977,16 @@ The following **8 checked existing primary visuals** were removed from the **act
 | Shipbuilding and repair slipway | INF-000063 | Shipbuilding slipway — broad inclined masonry shoreline ramp with twin external wooden-looking track strips |
 | Mineral assay and geology lab exterior | BLD-000199 | Mineral Assay Laboratory |
 
-**Active individually named creation-review entries after this cleanup: 235** (93 curated + 82 mineral/commerce/medicine/animal/manufacturing + 28 draft transport + 32 resilience/trade/ecology/maintenance). These are **not yet a deduplicated unique-mesh count**; 11 curated partial matches and other possible cross-batch overlaps still require asset-level review. Original **1,170 approved category slots** are allocations, not 1,170 individually named missing models.
+**Active individually named creation-review entries after this cleanup: 233** (91 curated + 82 mineral/commerce/medicine/animal/manufacturing + 28 draft transport + 32 resilience/trade/ecology/maintenance). These are **not yet a deduplicated unique-mesh count**; 9 curated partial matches and other possible cross-batch overlaps still require asset-level review. Original **1,170 approved category slots** are allocations, not 1,170 individually named missing models.
+
+
+### Second completed-asset cleanup — 27 December 2026
+
+Removed from active curated creation queue after confirming completed functional-family equivalents:
+
+| Removed generic candidate | Existing checked asset examples | Reason |
+|---|---|---|
+| Industrial maintenance workshop | `BLD-000771` Footpath Maintenance Workshop; `BLD-000772` Pack Animal Maintenance Workshop; `BLD-000773` Cart Maintenance Workshop | Existing maintenance-workshop family covers the generic visual need; a truly distinct specialized industrial workshop must be separately justified. |
+| Apprenticeship workshop | `BLD-000861` Literacy Apprenticeship Workshop; `BLD-000862` Numeracy Apprenticeship Workshop | Existing apprenticeship-workshop family already provides distinct checked visual primaries. |
+
+**Updated active named queue: 233 entries** = 91 curated + 82 minerals/commerce/animals/medicine/manufacturing + 28 draft-animal transportation + 32 resilience/trade/ecology/maintenance. Existing horse/cattle barns do **not** prove animal meshes exist; a sedan's passenger 'greenhouse' does **not** satisfy a crop greenhouse; a metal mine is not automatically a coal mine. Keep those candidates pending direct geometry checks.
