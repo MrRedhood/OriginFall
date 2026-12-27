@@ -943,3 +943,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority resources and habitat supplements 007–009: [docs/assets/priority_resources_status_007_009.md](docs/assets/priority_resources_status_007_009.md) (new priority queue, 15 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority utilities, industry and community exteriors 007–008: [docs/assets/priority_commercial_status_007_008.md](docs/assets/priority_commercial_status_007_008.md) (new priority queue, 36 verified primaries). Use named IDs independently and load only the required LOD.

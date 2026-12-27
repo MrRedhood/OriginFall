@@ -21,7 +21,7 @@
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
-| Priority buildings | 132 | [Priority husbandry and farm field modules 005–006](docs/assets/priority_commercial_status_005_006.md) |
+| Priority buildings | 168 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3314** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3350** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3599,3 +3599,45 @@
 | ✅ | PRS-000114 | Fish ladder and river passage module | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | ✅ | PRS-000115 | Water-quality sampling station | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
 | ✅ | PRS-000116 | Beehive and apiary module | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
+
+
+### Priority utilities, industry and community exteriors 007–008 — 36 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PBL-000134 | Fire watch and response station | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000135 | Cement clinker works | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000136 | Concrete batching yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000137 | Glass furnace and annealing house | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000138 | Blast furnace and steelworks exterior | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000139 | Metal scrap sorting yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000140 | Biogas digester with generator | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000141 | Recycling and material recovery yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000142 | Engineered landfill and leachate treatment exterior | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000143 | Industrial hazardous-waste holding area | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000144 | Roadside caravan rest station | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000145 | Telecommunications exchange and tower | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000146 | Apartment block with service connections | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000147 | District heating/cooling utility plant | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000148 | Building materials supply yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000151 | Steel rolling and fabrication works | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000152 | Copper wire drawing works | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000153 | Fertilizer blending plant | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000154 | Glass bottle and container factory | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000155 | Flat glass sheet factory | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000156 | Reinforced concrete component yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000157 | Electronic circuit board assembly factory | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000158 | Battery cell manufacturing plant | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000159 | Emergency food and water distribution depot | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000160 | Earthquake-resistant emergency shelter exterior | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000161 | Community public notice board | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000162 | Fishing harbor ice house | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000163 | Construction equipment rental yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000164 | Forest ranger patrol outpost | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000168 | Public charging and device repair kiosk | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000169 | Advanced disaster-resistant microgrid shelter | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000170 | Animal fodder silo and mixing station | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000171 | Fictional silkwing moth rearing house | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000172 | Fictional luminous beetle habitat enclosure | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000173 | Coconut coir collection yard | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | PBL-000174 | Waterfowl pond filtration module | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |

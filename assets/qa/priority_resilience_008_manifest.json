@@ -1,0 +1,228 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000159",
+      "name": "Emergency food and water distribution depot",
+      "triangle_counts": {
+        "MASTER": 320,
+        "R0": 272,
+        "R1": 224,
+        "R2": 152
+      },
+      "nominal_width_depth_m": [
+        10.4,
+        8.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000160",
+      "name": "Earthquake-resistant emergency shelter exterior",
+      "triangle_counts": {
+        "MASTER": 204,
+        "R0": 156,
+        "R1": 156,
+        "R2": 120
+      },
+      "nominal_width_depth_m": [
+        9.1,
+        7.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000161",
+      "name": "Community public notice board",
+      "triangle_counts": {
+        "MASTER": 176,
+        "R0": 128,
+        "R1": 80,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        2.8,
+        1.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000162",
+      "name": "Fishing harbor ice house",
+      "triangle_counts": {
+        "MASTER": 212,
+        "R0": 164,
+        "R1": 116,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        6.7,
+        5.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000163",
+      "name": "Construction equipment rental yard",
+      "triangle_counts": {
+        "MASTER": 428,
+        "R0": 380,
+        "R1": 284,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        11.4,
+        9.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000164",
+      "name": "Forest ranger patrol outpost",
+      "triangle_counts": {
+        "MASTER": 256,
+        "R0": 208,
+        "R1": 208,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        5.9,
+        5.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000168",
+      "name": "Public charging and device repair kiosk",
+      "triangle_counts": {
+        "MASTER": 180,
+        "R0": 132,
+        "R1": 132,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        4.9,
+        3.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000169",
+      "name": "Advanced disaster-resistant microgrid shelter",
+      "triangle_counts": {
+        "MASTER": 160,
+        "R0": 112,
+        "R1": 112,
+        "R2": 76
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        6.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000170",
+      "name": "Animal fodder silo and mixing station",
+      "triangle_counts": {
+        "MASTER": 284,
+        "R0": 236,
+        "R1": 148,
+        "R2": 124
+      },
+      "nominal_width_depth_m": [
+        9.1,
+        7.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000171",
+      "name": "Fictional silkwing moth rearing house",
+      "triangle_counts": {
+        "MASTER": 260,
+        "R0": 212,
+        "R1": 92,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        7.2,
+        5.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000172",
+      "name": "Fictional luminous beetle habitat enclosure",
+      "triangle_counts": {
+        "MASTER": 140,
+        "R0": 92,
+        "R1": 92,
+        "R2": 44
+      },
+      "nominal_width_depth_m": [
+        6.5,
+        5.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000173",
+      "name": "Coconut coir collection yard",
+      "triangle_counts": {
+        "MASTER": 312,
+        "R0": 264,
+        "R1": 184,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        8.9,
+        6.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000174",
+      "name": "Waterfowl pond filtration module",
+      "triangle_counts": {
+        "MASTER": 188,
+        "R0": 140,
+        "R1": 140,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        8.8,
+        6.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 13,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

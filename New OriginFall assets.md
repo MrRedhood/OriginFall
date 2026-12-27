@@ -527,34 +527,20 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
-| 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
 | 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
 | 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
-| 36 | ⬜ | Cement clinker works | Industrial onward | Produces clinker from limestone and clay for cement |
-| 37 | ⬜ | Concrete batching yard | Industrial onward | Combines cement, aggregate and water into construction concrete |
-| 39 | ⬜ | Glass furnace and annealing house | Classical onward | Turns suitable sand/fluxes into usable glass products |
 | 40 | ⬜ | Iron bloomery and charcoal yard | Iron Age onward | Smelts iron ore with charcoal into workable iron |
-| 41 | ⬜ | Blast furnace and steelworks exterior | Industrial onward | Produces high-volume iron and steel from ore and fuel |
-| 42 | ⬜ | Metal scrap sorting yard | Industrial onward | Routes recovered metal back into foundries and steelworks |
 | 46 | ⬜ | Water treatment and distribution works | Industrial onward | Makes water safe to distribute and tracks throughput |
 | 47 | ⬜ | Sewer lift station | Industrial onward | Moves wastewater where gravity drainage is insufficient |
 | 48 | ⬜ | Wastewater treatment and sludge yard | Industrial onward | Processes sewage before discharge or reuse |
 | 50 | ⬜ | Grid substation and transformer yard | Electrical onward | Steps voltage and routes electricity to consumers |
-| 53 | ⬜ | Biogas digester with generator | Industrial onward | Converts organic waste into fuel and electricity |
 | 54 | ⬜ | Solar farm inverter and maintenance kiosk | Modern onward | Connects photovoltaic panels to usable electrical supply |
 | 55 | ⬜ | Hydropower intake and penstock | Electrical onward | Delivers water head to turbines and manages flow |
 | 56 | ⬜ | Nuclear cooling and spent-fuel service exterior | Modern onward | Adds essential cooling and waste-management dependencies to nuclear power |
 | 58 | ⬜ | Refuse cart and sorting bay | Classical onward | Enables pre-motorized waste removal and separation |
-| 60 | ⬜ | Recycling and material recovery yard | Industrial onward | Sorts metal, glass, paper and plastics for reuse |
-| 62 | ⬜ | Engineered landfill and leachate treatment exterior | Modern onward | Safely contains residual waste with monitored impacts |
-| 63 | ⬜ | Industrial hazardous-waste holding area | Industrial onward | Separates hazardous streams from ordinary municipal waste |
-| 68 | ⬜ | Roadside caravan rest station | Classical onward | Provides shelter, water and cargo security for trade |
 | 72 | ⬜ | Intermodal freight transfer terminal | Modern onward | Transfers cargo between road, rail and waterways |
-| 85 | ⬜ | Telecommunications exchange and tower | Electrical onward | Supports long-distance communication and modern services |
 | 86 | ⬜ | Seasonal nomadic shelter | Stone Age onward | Supports mobile populations and temporary habitation |
 | 87 | ⬜ | Multi-family courtyard dwelling | Classical onward | Provides higher-density housing with shared services |
-| 89 | ⬜ | Apartment block with service connections | Modern onward | Provides dense housing that consumes utilities |
-| 93 | ⬜ | District heating/cooling utility plant | Modern onward | Supplies climate control to dense districts |
 
 ### Review and production gate
 
@@ -686,7 +672,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 |---:|---|---|---|---|---|
 | 14 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Rare-earth mineral separation plant | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 30 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Blacksmith tool shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 36 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Building materials supply yard | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 47 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medicine manufacturing workshop exterior | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 53 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic dog primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 54 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic cat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
@@ -699,16 +684,8 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 68 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Livestock fodder feeder | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 69 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Animal harness and pack saddle kit | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 70 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Veterinary treatment crate and handling gate | Classical onward | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 73 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Steel rolling and fabrication works | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 74 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Copper wire drawing works | Bronze / classical onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 75 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Fertilizer blending plant | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 | 76 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Industrial chemical storage tank farm | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 77 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Glass bottle and container factory | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 78 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Flat glass sheet factory | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 | 79 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Brick kiln and clay mixer | Bronze / classical onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 80 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Reinforced concrete component yard | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 81 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Electronic circuit board assembly factory | Modern / digital onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 82 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Battery cell manufacturing plant | Modern / digital onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 
 ### Existing completed visuals identified in this audit — reuse, do not recreate
 
@@ -779,21 +756,13 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 |---:|---|---|---|---|---|
 | 1 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Civic election and public assembly plaza | Classical onward | Supports public gatherings, political participation and civic events |
 | 2 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Disaster evacuation assembly point | Agricultural onward | Provides destination and capacity for flood, fire and earthquake evacuations |
-| 3 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Emergency food and water distribution depot | Agricultural onward | Distributes stored essentials during drought, siege and disasters |
 | 4 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Flood early-warning siren and gauge post | Industrial onward | Warns downstream settlements when water thresholds are exceeded |
 | 5 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Wildfire lookout and firebreak access gate | Agricultural onward | Detects fire and connects crews to forest firebreaks |
-| 6 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Earthquake-resistant emergency shelter exterior | Modern onward | Provides temporary shelter after structural damage |
-| 7 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Community public notice board | Agricultural onward | Communicates trade, laws, job openings and local events |
 | 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
-| 13 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Fishing harbor ice house | Industrial onward | Preserves catch between unloading and sale |
 | 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
-| 16 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Construction equipment rental yard | Industrial onward | Lets builders share expensive tools and machines |
-| 18 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Forest ranger patrol outpost | Industrial onward | Supports fire prevention, habitat protection and anti-poaching patrols |
 | 26 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Water pipe repair trench and valve access module | Industrial onward | Allows isolation and repair of damaged distribution lines |
 | 27 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Electric utility line repair truck | Modern onward | Restores power networks after storms and faults |
 | 28 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Telecom maintenance van | Digital onward | Repairs communication infrastructure and outages |
-| 29 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Public charging and device repair kiosk | Digital onward | Supports portable electronics and citizen access |
-| 32 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Advanced disaster-resistant microgrid shelter | Advanced onward | Maintains essential services during major grid failures |
 
 ### Counts and no-duplication rules
 
@@ -868,7 +837,6 @@ Removed from active curated creation queue after confirming completed functional
 | 160 | Livestock and barn support | Goat shed and climbing enrichment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 166 | Livestock and barn support | Buffalo shade and bathing pond | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 171 | Livestock and barn support | Milking parlour equipment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 173 | Livestock and barn support | Animal fodder silo and mixing station | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 | 176 | Livestock and barn support | Mobile livestock transport ramp | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 
 ### Sugarcane chain — complete example
@@ -935,8 +903,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 |---:|---|---|---|---|
 | 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
 | 11 | ⬜ Review/create | Fictional draft-animal care and breeding barn | Supports fictional draft species with welfare and food | Aetherhorn / Stonehoof / Dunewalker |
-| 13 | ⬜ Review/create | Fictional silkwing moth rearing house | Produces silk and supports moth lifecycle | Silkwing |
-| 14 | ⬜ Review/create | Fictional luminous beetle habitat enclosure | Sustainably gathers glow reagents | Lanternback |
 
 ### World consistency and asset production gates
 
@@ -979,7 +945,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 36 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Industrial hemp fibre field module | Hemp harvest under applicable world rules |
 | 37 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Ramie cultivation plot | Ramie fibre harvest |
 | 38 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Nettle fibre cultivation plot | Nettle fibre harvest |
-| 39 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Coconut coir collection yard | Collects coconut husks |
 | 40 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Sisal plantation module | Sisal harvest |
 | 41 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Abaca plantation module | Abaca harvest |
 | 43 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Pineapple fibre plantation | Pineapple food and leaf fibre |
@@ -1018,7 +983,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed item | Usage |
 |---:|---|---|---|---|
-| 55 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Waterfowl pond filtration module | Duck and goose water quality |
 | 62 | ⬜ Check existing and earlier queue → create only if missing | Distinct housing and welfare facilities | Turkey handling and veterinary chute | Humane bird handling |
 | 91 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry cold-chain delivery crate | Refrigerated poultry distribution |
 | 92 | ⬜ Check existing and earlier queue → create only if missing | Food processing, shops and trade | Poultry byproduct feather cleaning line | Cleans feathers for insulation |
@@ -2327,3 +2291,47 @@ No new primary counts are added here. Existing checked exterior visual models sa
 | ✅ Reuse | Sugarcane nursery and setts storage | PBL-000110 | Verified nursery art and existing grain/storage shed; sugarcane species linked by PLT-000135. |
 | ✅ Reuse | Poultry water trough and nipple line | BLD-000059 | Verified trough and PMC-000062 poultry water-line filter/pump; compose. |
 
+
+
+## Verified active-queue batch — Priority utilities, industry and community exteriors 007–008
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Fire watch and response station | PBL-000134 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Cement clinker works | PBL-000135 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Concrete batching yard | PBL-000136 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Glass furnace and annealing house | PBL-000137 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Blast furnace and steelworks exterior | PBL-000138 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Metal scrap sorting yard | PBL-000139 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Biogas digester with generator | PBL-000140 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Recycling and material recovery yard | PBL-000141 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Engineered landfill and leachate treatment exterior | PBL-000142 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Industrial hazardous-waste holding area | PBL-000143 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Roadside caravan rest station | PBL-000144 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Telecommunications exchange and tower | PBL-000145 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Apartment block with service connections | PBL-000146 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | District heating/cooling utility plant | PBL-000147 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Building materials supply yard | PBL-000148 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Steel rolling and fabrication works | PBL-000151 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Copper wire drawing works | PBL-000152 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Fertilizer blending plant | PBL-000153 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Glass bottle and container factory | PBL-000154 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Flat glass sheet factory | PBL-000155 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Reinforced concrete component yard | PBL-000156 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Electronic circuit board assembly factory | PBL-000157 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Battery cell manufacturing plant | PBL-000158 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Emergency food and water distribution depot | PBL-000159 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Earthquake-resistant emergency shelter exterior | PBL-000160 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Community public notice board | PBL-000161 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Fishing harbor ice house | PBL-000162 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Construction equipment rental yard | PBL-000163 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Forest ranger patrol outpost | PBL-000164 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Public charging and device repair kiosk | PBL-000168 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Advanced disaster-resistant microgrid shelter | PBL-000169 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Animal fodder silo and mixing station | PBL-000170 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Fictional silkwing moth rearing house | PBL-000171 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Fictional luminous beetle habitat enclosure | PBL-000172 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Coconut coir collection yard | PBL-000173 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| ✅ | Waterfowl pond filtration module | PBL-000174 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+
+Latest checked primary count: **3350**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
