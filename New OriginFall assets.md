@@ -1916,3 +1916,158 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 - **New named planning entries: 1000.**
 - Original approved category allocation: **1,170 slots**; combined slots and entries: **2170**. Neither number is a verified unique missing 3D-model count.
 - Checked completed primary visuals at audit: **2,483**; unchanged.
+
+
+## Boots, shoes, clothing and wearable equipment — expanded creation-review catalog
+
+**Added 125 individually named footwear, apparel, components, machinery and retail concepts.** The original approved `Footwear | 20` allocation is an earlier target category, **not proof that any of these 40 footwear entries are newly approved unique meshes**. Existing checked leather buildings (`BLD-000091` Hide Scraping Shelter, `BLD-000092` Hide Curing Shed, `BLD-000093` Primitive Tannery, `BLD-000094` Vegetable Tannery, `BLD-000095` Leatherworking Workshop) and `PLT-000165` Rubber tree must be reused. Earlier silk/cotton/wool textile facilities also remain reusable. No footwear model was confirmed checked in the completed tracker by this text-level audit.
+
+| # | Status | Category | Proposed asset or resource | Usage |
+|---:|---|---|---|---|
+| 1 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Barefoot wrap and footcloth | Early foot protection |
+| 2 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Woven grass sandals | Warm climate basic footwear |
+| 3 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Bark sandals | Forest survival footwear |
+| 4 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather thong sandals | Early durable sandals |
+| 5 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Wooden clogs | Mud and workshop protection |
+| 6 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather moccasins | Flexible travel shoes |
+| 7 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather ankle boots | Everyday travel |
+| 8 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Leather knee-high boots | Cold and wet travel |
+| 9 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fur-lined winter boots | Cold-climate insulation |
+| 10 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Sheepskin snow boots | Extreme winter protection |
+| 11 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Rainproof rubber boots | Mud and flooded terrain |
+| 12 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Farm work boots | Field work and manure protection |
+| 13 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Steel-toe safety boots | Industrial foot protection |
+| 14 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Mining safety boots | Rock and underground work |
+| 15 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fire-resistant forge boots | Foundry and furnace work |
+| 16 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Non-slip kitchen shoes | Food preparation safety |
+| 17 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Medical work clogs | Hospital hygiene |
+| 18 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Riding boots | Horse and draft animal riding |
+| 19 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Desert travel boots | Sand and heat protection |
+| 20 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Mountain hiking boots | Rock and elevation travel |
+| 21 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Climbing approach shoes | Technical climbing |
+| 22 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Military marching boots | Long-distance load carriage |
+| 23 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Combat boots | Combat and rough terrain |
+| 24 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Urban leather dress shoes | Formal social clothing |
+| 25 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Canvas sneakers | Everyday mobility |
+| 26 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Running shoes | Athletic movement |
+| 27 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Sports cleats | Field sport traction |
+| 28 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Dance slippers | Performance and festivals |
+| 29 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Children's shoes | Juvenile clothing |
+| 30 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Infant soft booties | Infant foot protection |
+| 31 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Ceremonial embroidered jutti | Indian ceremonial and everyday wear |
+| 32 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Kolhapuri leather chappals | Indian warm-climate footwear |
+| 33 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Peshawari sandals | Regional open footwear |
+| 34 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Rubber flip-flops | Affordable warm-climate footwear |
+| 35 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fishing wading boots | Shallow-water fishing |
+| 36 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Insulated electrician boots | Electrical workplace safety |
+| 37 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Chemical-resistant industrial boots | Industrial spill protection |
+| 38 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Hazardous-weather rescue boots | Disaster response |
+| 39 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Astronaut-style pressure boots | Futuristic environment suit component |
+| 40 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fictional Aetherite light-load boots | Late-era low-mass protective footwear; finite material performance |
+| 41 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cotton socks | Comfort and hygiene |
+| 42 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Wool thermal socks | Cold protection |
+| 43 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk stockings | Luxury clothing |
+| 44 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Compression work socks | Long-shift comfort |
+| 45 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather belt | Clothing fastening |
+| 46 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Canvas utility belt | Tool carrying |
+| 47 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather work gloves | Hand protection |
+| 48 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Heat-resistant forge gloves | Industrial safety |
+| 49 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cold-weather mittens | Winter protection |
+| 50 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Waterproof raincoat | Rain protection |
+| 51 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Wool winter coat | Cold protection |
+| 52 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cotton tunic | Everyday clothing |
+| 53 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Linen shirt | Warm-climate clothing |
+| 54 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk kurta | Indian dress and trade |
+| 55 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cotton saree | Indian dress and trade |
+| 56 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk saree wearable | Indian luxury dress |
+| 57 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Dhoti garment | Indian traditional clothing |
+| 58 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Salwar kameez set | Regional clothing |
+| 59 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Headscarf and shawl | Sun/cold protection |
+| 60 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Turban wrap | Head protection and culture |
+| 61 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Straw sunhat | Fieldwork shade |
+| 62 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather brimmed hat | Outdoor travel |
+| 63 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Rain poncho | Wet-weather protection |
+| 64 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Apron and tool pockets | Workshop safety |
+| 65 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | High-visibility vest | Roadwork safety |
+| 66 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Protective hard hat | Construction safety |
+| 67 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Protective goggles | Eye safety |
+| 68 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Respirator face mask | Dust protection |
+| 69 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Backpack and shoulder straps | Personal carrying |
+| 70 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Leather satchel | Merchant and courier carrying |
+| 71 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Tanned leather sheet | Boot uppers and belts |
+| 72 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Rawhide strip bundle | Early straps and ties |
+| 73 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Suede leather sheet | Soft footwear uppers |
+| 74 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Wool felt roll | Liners and slippers |
+| 75 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Fur lining bundle | Insulated boots |
+| 76 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Cotton canvas roll | Sneakers and work shoes |
+| 77 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Jute woven sheet | Footwear lining and packaging |
+| 78 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Natural rubber latex stock | Waterproof soles |
+| 79 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Vulcanized rubber sole blank | Durable soles |
+| 80 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Wooden sole blank | Clogs |
+| 81 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Cork footbed sheet | Light cushioning |
+| 82 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Leather insole blank | Comfort and repair |
+| 83 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Shoe lace spool | Fastening |
+| 84 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Metal eyelet and hook set | Boot fastening |
+| 85 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Shoe buckle and strap set | Closure and decoration |
+| 86 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Sewing thread spool | Garment and shoe assembly |
+| 87 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Industrial adhesive container | Bonding and repair |
+| 88 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Protective toe-cap insert | Safety boots |
+| 89 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Tread outsole mould | Traction patterns |
+| 90 | ⬜ Check earlier queue and completed primary before creation | Materials and components | Shoe polish and wax tin | Care and waterproofing |
+| 91 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Cobbler's wooden shoe last | Shapes footwear |
+| 92 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather cutting knife | Cuts uppers |
+| 93 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe awl and stitching needle | Hand-stitched assembly |
+| 94 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Sole stitching bench machine | Shoe construction |
+| 95 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather skiving machine | Thins leather edges |
+| 96 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear pattern cutting press | Mass production |
+| 97 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe upper sewing machine | Stitches uppers |
+| 98 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Sole bonding and pressing machine | Attaches soles |
+| 99 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Rubber sole vulcanizing press | Cures rubber soles |
+| 100 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Boot waterproof seam sealer | Waterproofing |
+| 101 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Leather dyeing and finishing station equipment | Colors and finishes leather |
+| 102 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe size measuring gauge | Fit and sizing |
+| 103 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Cobbler repair bench | Footwear repair |
+| 104 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Boot drying rack | Wet-weather care |
+| 105 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Shoe cleaning and polishing stand | Maintenance |
+| 106 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear quality flex-test machine | Durability testing |
+| 107 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Orthopedic insole shaping machine | Specialized fit |
+| 108 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Protective boot impact tester | Safety certification |
+| 109 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Textile shoe knitting machine | Knitted uppers |
+| 110 | ⬜ Check earlier queue and completed primary before creation | Workshops machinery and tools | Footwear recycling shredder | Material recovery |
+| 111 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Village cobbler shop exterior | Makes and repairs shoes |
+| 112 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Footwear merchant stall | Sells sandals and shoes |
+| 113 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Modern shoe retail storefront | Sells modern footwear |
+| 114 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Bootmaker's workshop exterior | Makes specialized boots |
+| 115 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Industrial footwear factory exterior | Mass shoe production |
+| 116 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Rubber tapping and collection shed | Latex collection |
+| 117 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Rubber processing factory exterior | Rubber feedstock |
+| 118 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Leather goods merchant shop | Sells leather products |
+| 119 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Clothing and footwear department store | Broad retail |
+| 120 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Shoe repair kiosk exterior | Repairs worn shoes |
+| 121 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Protective workwear supply shop | Industrial safety retail |
+| 122 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Winter clothing outfitter shop | Cold-weather retail |
+| 123 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Travel and hiking equipment shop | Adventure retail |
+| 124 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Tailor and alterations workshop | Fits and repairs clothing |
+| 125 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Textile and leather recycling depot | Collects used apparel |
+
+### Full production and repair chains
+
+- **Leather boots:** animal husbandry → hides → checked curing/tannery/leatherworking buildings → leather cutting → upper stitching → sole shaping/attachment → boot fitting → cobbler/retail → wear and repair → recycling.
+- **Rubber boots:** rubber tree plantation → latex tapping → rubber processing/vulcanization → waterproof sole/upper forming → assembly → retail and repair. Track water, energy and industrial byproducts.
+- **Canvas/silk/wool footwear and clothing:** fibre crops or animal fibre → existing spinning/weaving/dyeing buildings → textile roll → cutting/stitching/knitting → products → shop → reuse and recycling.
+- **Safety boots:** leather/textile/rubber + metal toe caps + protective materials → quality tests → workwear supply → reduced injury risk only where equipment is maintained and correctly worn.
+
+### Gameplay and mobile-art rules
+
+1. Wearables require clothing slots, fit/body size, weather protection, comfort, durability, repair, crafting ingredients, technology era and culturally appropriate availability. Avoid treating decorative clothing as invulnerable armor.
+2. Footwear models should be attachable left/right paired meshes or modular wearable variants compatible with NPC rigs; use shared geometry, recolors and material atlases to avoid 40 unnecessarily separate high-poly models.
+3. Resources, stores, tools and wearable designs are separate planning entities; not every row requires its own primary Blender asset. Preserve exterior-only building art and Android 7 / 3GB constraints.
+4. Compare against the completed tracker, original clothing/footwear allocations and earlier textile/food/fictional queues before authorizing new mesh creation; no automatic `✅`.
+
+### Planning counts after footwear expansion
+
+- Previously named planning entries: **1,000**.
+- Added footwear/apparel concepts: **125**.
+- **New named planning entries: 1125.**
+- Original category allocation: **1,170 slots**; combined slots and entries: **2295** (not unique missing 3D models).
+- Completed checked primary visuals: **2,483**, unchanged.
