@@ -1,0 +1,353 @@
+{
+  "batch": "010_017",
+  "asset_count": 8,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "APE-000010",
+      "row": 10,
+      "old_id": "electric_motor",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Electric motor",
+      "name": "Electric motor closed component stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1176,
+            "verts": 622,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 560,
+            "verts": 314,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 324,
+            "verts": 186,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 98,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000011",
+      "row": 11,
+      "old_id": "solar_cell",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Solar cell",
+      "name": "Solar cell stock plate tray",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1644,
+            "verts": 852,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 780,
+            "verts": 420,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 300,
+            "verts": 168,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 104,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000012",
+      "row": 12,
+      "old_id": "led_emitter",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "LED emitter",
+      "name": "LED emitter package stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 4816,
+            "verts": 2490,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 952,
+            "verts": 526,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 348,
+            "verts": 192,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 82,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000013",
+      "row": 13,
+      "old_id": "optical_fiber",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Optical fiber",
+      "name": "Optical fiber protective spool",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1152,
+            "verts": 912,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 474,
+            "verts": 375,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 264,
+            "verts": 202,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 82,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000014",
+      "row": 14,
+      "old_id": "microprocessor",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Microprocessor",
+      "name": "Microprocessor package stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2656,
+            "verts": 1486,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1136,
+            "verts": 674,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 492,
+            "verts": 296,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 94,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000015",
+      "row": 15,
+      "old_id": "space_grade_aluminum_panel",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Space-grade aluminum panel",
+      "name": "Space-grade aluminum panel stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1208,
+            "verts": 626,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 572,
+            "verts": 308,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 224,
+            "verts": 130,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 68,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000016",
+      "row": 16,
+      "old_id": "radiation_shielding_panel",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Radiation shielding panel",
+      "name": "Radiation shielding panel stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 996,
+            "verts": 518,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 564,
+            "verts": 302,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 156,
+            "verts": 88,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 132,
+            "verts": 76,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000017",
+      "row": 17,
+      "old_id": "life_support_filter",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Life-support filter",
+      "name": "Life-support filter cartridge stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1656,
+            "verts": 878,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 792,
+            "verts": 446,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 428,
+            "verts": 244,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 68,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "b686384fbef3260b38ab7a72ced56481fc41a08aea517f755ada99ac781e212e",
+  "glb_sha256": "6be8c8ee8c4cf4dfea0846a4a0a84e69fd7e36f8779fbb31c37a247b76ad478d"
+}

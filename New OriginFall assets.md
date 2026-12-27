@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (27 December 2026): 3,946 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (27 December 2026): 3,979 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -3118,3 +3118,42 @@ Canonically checked BLD-000038 already represented a 100 m packed-earth dirt roa
 | ✅ age variant | JUV-PAN-000051 | PAN-000051 | Domestic sheep lamb | [assets/runtime/fauna/Lamb_mobile.glb](assets/runtime/fauna/Lamb_mobile.glb) |
 | ✅ age variant | JUV-PAN-000052 | PAN-000052 | Domestic goat kid | [assets/runtime/fauna/GoatKid_mobile.glb](assets/runtime/fauna/GoatKid_mobile.glb) |
 | ✅ age variant | JUV-PAN-000053 | PAN-000053 | Domestic piglet | [assets/runtime/fauna/Piglet_mobile.glb](assets/runtime/fauna/Piglet_mobile.glb) |
+
+
+## Overnight verified modern/advanced civilian stock — 33 new primaries
+
+| Status | Primary ID | Asset | Evidence |
+|---|---|---|---|
+| ✅ | APE-000001 | Copper wire stock spool | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000002 | Insulated cable utility drum | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000003 | Transformer core lamination stock | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000004 | Silicon wafer cassette stock | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000005 | Silicon transistor package stock | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000006 | Printed circuit board stock | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000007 | Capacitor package stock | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000008 | Resistor package stock | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000009 | Lithium-ion battery cell stock | [verified art](docs/assets/advanced_civilian_stock_001_009_status.md) |
+| ✅ | APE-000010 | Electric motor closed component stock | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000011 | Solar cell stock plate tray | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000012 | LED emitter package stock | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000013 | Optical fiber protective spool | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000014 | Microprocessor package stock | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000015 | Space-grade aluminum panel stock | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000016 | Radiation shielding panel stock | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000017 | Life-support filter cartridge stock | [verified art](docs/assets/advanced_civilian_stock_010_017_status.md) |
+| ✅ | APE-000018 | Polyethylene pellet stock | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000019 | Fictional Voidglass finished stock | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000020 | Fictional Xenofiber woven stock | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000021 | Synthetic rubber flexible sheet stock | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000022 | Industrial lubricant sealed jug stock | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000023 | Antiseptic solution bottle pack | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000024 | Generic medicine blister and carton stock | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000025 | Generic injection medication vial tray | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000026 | Diagnostic reagent sealed bottle rack | [verified art](docs/assets/advanced_civilian_stock_018_026_status.md) |
+| ✅ | APE-000027 | Copper pipe-fitting stock group | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
+| ✅ | APE-000028 | Steel bearing race stock stack | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
+| ✅ | APE-000029 | Steel gear blank stock | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
+| ✅ | APE-000030 | Aluminium heat sink blank stock | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
+| ✅ | APE-000031 | Copper electrical busbar stock | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
+| ✅ | APE-000032 | Steel composite panel stock | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |
+| ✅ | APE-000033 | Copper fastening hardware tray | [verified art](docs/assets/advanced_civilian_stock_027_033_status.md) |

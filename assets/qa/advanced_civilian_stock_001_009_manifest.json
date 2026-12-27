@@ -1,0 +1,396 @@
+{
+  "batch": "001_009",
+  "asset_count": 9,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "APE-000001",
+      "row": 1,
+      "old_id": "copper_wire",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Copper wire",
+      "name": "Copper wire stock spool",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1368,
+            "verts": 1158,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 532,
+            "verts": 454,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 186,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000002",
+      "row": 2,
+      "old_id": "insulated_cable",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Insulated cable",
+      "name": "Insulated cable utility drum",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1248,
+            "verts": 1006,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 544,
+            "verts": 434,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 186,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 66,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000003",
+      "row": 3,
+      "old_id": "transformer_core",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Transformer core",
+      "name": "Transformer core lamination stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 528,
+            "verts": 352,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 336,
+            "verts": 224,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 112,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 120,
+            "verts": 80,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000004",
+      "row": 4,
+      "old_id": "silicon_wafer",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Silicon wafer",
+      "name": "Silicon wafer cassette stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1356,
+            "verts": 706,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 396,
+            "verts": 220,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 220,
+            "verts": 128,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 108,
+            "verts": 68,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000005",
+      "row": 5,
+      "old_id": "silicon_transistor",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Silicon transistor",
+      "name": "Silicon transistor package stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2688,
+            "verts": 1426,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 912,
+            "verts": 508,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 348,
+            "verts": 200,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 78,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000006",
+      "row": 6,
+      "old_id": "printed_circuit_board",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Printed circuit board",
+      "name": "Printed circuit board stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2104,
+            "verts": 1104,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1096,
+            "verts": 600,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 396,
+            "verts": 216,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 288,
+            "verts": 156,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000007",
+      "row": 7,
+      "old_id": "capacitor",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Capacitor",
+      "name": "Capacitor package stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 3136,
+            "verts": 1890,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 952,
+            "verts": 586,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 380,
+            "verts": 208,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 82,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000008",
+      "row": 8,
+      "old_id": "resistor",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Resistor",
+      "name": "Resistor package stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 5344,
+            "verts": 4042,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1192,
+            "verts": 886,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 348,
+            "verts": 200,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 54,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000009",
+      "row": 9,
+      "old_id": "lithium_ion_battery_cell",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Lithium-ion battery cell",
+      "name": "Lithium-ion battery cell stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 5296,
+            "verts": 3070,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1288,
+            "verts": 766,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 540,
+            "verts": 296,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 110,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "50264f0d334332803f095bebb1b7a7469e49c17d02e44b9f20eb69a0d0f25f8f",
+  "glb_sha256": "b3997bb2474e16391b93a640896db9ecaaa351abb63f93726b6361b1183ad75b"
+}

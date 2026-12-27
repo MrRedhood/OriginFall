@@ -4074,7 +4074,7 @@
     },
     "FAU-000037": {
       "species_id": "FAU-000037",
-      "name": "Komodo dragon \u2014 real adult wildlife visual",
+      "name": "Komodo dragon — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000037_R0",
@@ -4154,7 +4154,7 @@
     },
     "FAU-000038": {
       "species_id": "FAU-000038",
-      "name": "Python \u2014 real adult wildlife visual",
+      "name": "Python — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000038_R0",
@@ -4230,7 +4230,7 @@
     },
     "FAU-000039": {
       "species_id": "FAU-000039",
-      "name": "Cobra \u2014 real adult wildlife visual",
+      "name": "Cobra — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000039_R0",
@@ -4306,7 +4306,7 @@
     },
     "FAU-000041": {
       "species_id": "FAU-000041",
-      "name": "Tortoise \u2014 real adult wildlife visual",
+      "name": "Tortoise — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000041_R0",
@@ -4378,7 +4378,7 @@
     },
     "FAU-000042": {
       "species_id": "FAU-000042",
-      "name": "Frog \u2014 real adult wildlife visual",
+      "name": "Frog — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000042_R0",
@@ -4462,7 +4462,7 @@
     },
     "FAU-000043": {
       "species_id": "FAU-000043",
-      "name": "Salamander \u2014 real adult wildlife visual",
+      "name": "Salamander — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000043_R0",
@@ -4546,7 +4546,7 @@
     },
     "FAU-000044": {
       "species_id": "FAU-000044",
-      "name": "Hedgehog \u2014 real adult wildlife visual",
+      "name": "Hedgehog — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000044_R0",
@@ -4622,7 +4622,7 @@
     },
     "FAU-000045": {
       "species_id": "FAU-000045",
-      "name": "Porcupine \u2014 real adult wildlife visual",
+      "name": "Porcupine — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000045_R0",
@@ -4702,7 +4702,7 @@
     },
     "FAU-000046": {
       "species_id": "FAU-000046",
-      "name": "Mole \u2014 real adult wildlife visual",
+      "name": "Mole — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000046_R0",
@@ -4778,7 +4778,7 @@
     },
     "FAU-000047": {
       "species_id": "FAU-000047",
-      "name": "Squirrel \u2014 real adult wildlife visual",
+      "name": "Squirrel — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000047_R0",
@@ -4854,7 +4854,7 @@
     },
     "FAU-000048": {
       "species_id": "FAU-000048",
-      "name": "Rat \u2014 real adult wildlife visual",
+      "name": "Rat — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000048_R0",
@@ -4930,7 +4930,7 @@
     },
     "FAU-000050": {
       "species_id": "FAU-000050",
-      "name": "Bat \u2014 real adult wildlife visual",
+      "name": "Bat — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000050_R0",
@@ -5006,7 +5006,7 @@
     },
     "FAU-000052": {
       "species_id": "FAU-000052",
-      "name": "Ant \u2014 real adult wildlife visual",
+      "name": "Ant — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000052_R0",
@@ -5086,7 +5086,7 @@
     },
     "FAU-000053": {
       "species_id": "FAU-000053",
-      "name": "Termite \u2014 real adult wildlife visual",
+      "name": "Termite — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000053_R0",
@@ -5166,7 +5166,7 @@
     },
     "FAU-000055": {
       "species_id": "FAU-000055",
-      "name": "Dragonfly \u2014 real adult wildlife visual",
+      "name": "Dragonfly — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000055_R0",
@@ -5234,7 +5234,7 @@
     },
     "FAU-000056": {
       "species_id": "FAU-000056",
-      "name": "Earthworm \u2014 real adult wildlife visual",
+      "name": "Earthworm — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
       "mesh": "FAU-000056_R0",
@@ -5306,7 +5306,7 @@
     },
     "FAU-000057": {
       "species_id": "FAU-000057",
-      "name": "Vulture \u2014 real adult wildlife visual",
+      "name": "Vulture — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000057_R0",
@@ -5395,7 +5395,7 @@
     },
     "FAU-000058": {
       "species_id": "FAU-000058",
-      "name": "Eagle \u2014 real adult wildlife visual",
+      "name": "Eagle — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000058_R0",
@@ -5484,7 +5484,7 @@
     },
     "FAU-000059": {
       "species_id": "FAU-000059",
-      "name": "Falcon \u2014 real adult wildlife visual",
+      "name": "Falcon — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000059_R0",
@@ -5573,7 +5573,7 @@
     },
     "FAU-000060": {
       "species_id": "FAU-000060",
-      "name": "Owl \u2014 real adult wildlife visual",
+      "name": "Owl — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000060_R0",
@@ -5662,7 +5662,7 @@
     },
     "FAU-000061": {
       "species_id": "FAU-000061",
-      "name": "Raven \u2014 real adult wildlife visual",
+      "name": "Raven — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000061_R0",
@@ -5751,7 +5751,7 @@
     },
     "FAU-000063": {
       "species_id": "FAU-000063",
-      "name": "Parrot \u2014 real adult wildlife visual",
+      "name": "Parrot — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000063_R0",
@@ -5840,7 +5840,7 @@
     },
     "FAU-000064": {
       "species_id": "FAU-000064",
-      "name": "Toucan \u2014 real adult wildlife visual",
+      "name": "Toucan — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000064_R0",
@@ -5929,7 +5929,7 @@
     },
     "FAU-000065": {
       "species_id": "FAU-000065",
-      "name": "Hummingbird \u2014 real adult wildlife visual",
+      "name": "Hummingbird — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000065_R0",
@@ -6018,7 +6018,7 @@
     },
     "FAU-000066": {
       "species_id": "FAU-000066",
-      "name": "Woodpecker \u2014 real adult wildlife visual",
+      "name": "Woodpecker — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000066_R0",
@@ -6107,7 +6107,7 @@
     },
     "FAU-000067": {
       "species_id": "FAU-000067",
-      "name": "Swan \u2014 real adult wildlife visual",
+      "name": "Swan — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000067_R0",
@@ -6199,7 +6199,7 @@
     },
     "FAU-000070": {
       "species_id": "FAU-000070",
-      "name": "Flamingo \u2014 real adult wildlife visual",
+      "name": "Flamingo — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000070_R0",
@@ -6291,7 +6291,7 @@
     },
     "FAU-000071": {
       "species_id": "FAU-000071",
-      "name": "Pelican \u2014 real adult wildlife visual",
+      "name": "Pelican — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000071_R0",
@@ -6383,7 +6383,7 @@
     },
     "FAU-000072": {
       "species_id": "FAU-000072",
-      "name": "Seagull \u2014 real adult wildlife visual",
+      "name": "Seagull — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000072_R0",
@@ -6475,7 +6475,7 @@
     },
     "FAU-000074": {
       "species_id": "FAU-000074",
-      "name": "Penguin \u2014 real adult wildlife visual",
+      "name": "Penguin — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Avian_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "mesh": "FAU-000074_R0",
@@ -6564,7 +6564,7 @@
     },
     "FAU-000081": {
       "species_id": "FAU-000081",
-      "name": "Dolphin \u2014 real adult wildlife visual",
+      "name": "Dolphin — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000081_R0",
@@ -6584,9 +6584,9 @@
         "FAU-000081_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -6636,7 +6636,7 @@
     },
     "FAU-000082": {
       "species_id": "FAU-000082",
-      "name": "Orca \u2014 real adult wildlife visual",
+      "name": "Orca — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000082_R0",
@@ -6656,9 +6656,9 @@
         "FAU-000082_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -6708,7 +6708,7 @@
     },
     "FAU-000083": {
       "species_id": "FAU-000083",
-      "name": "Blue whale \u2014 real adult wildlife visual",
+      "name": "Blue whale — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000083_R0",
@@ -6728,9 +6728,9 @@
         "FAU-000083_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -6780,7 +6780,7 @@
     },
     "FAU-000084": {
       "species_id": "FAU-000084",
-      "name": "Humpback whale \u2014 real adult wildlife visual",
+      "name": "Humpback whale — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000084_R0",
@@ -6800,9 +6800,9 @@
         "FAU-000084_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -6852,7 +6852,7 @@
     },
     "FAU-000085": {
       "species_id": "FAU-000085",
-      "name": "Sperm whale \u2014 real adult wildlife visual",
+      "name": "Sperm whale — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000085_R0",
@@ -6872,9 +6872,9 @@
         "FAU-000085_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -6924,7 +6924,7 @@
     },
     "FAU-000086": {
       "species_id": "FAU-000086",
-      "name": "Great white shark \u2014 real adult wildlife visual",
+      "name": "Great white shark — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000086_R0",
@@ -6944,9 +6944,9 @@
         "FAU-000086_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -6996,7 +6996,7 @@
     },
     "FAU-000088": {
       "species_id": "FAU-000088",
-      "name": "Hammerhead shark \u2014 real adult wildlife visual",
+      "name": "Hammerhead shark — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000088_R0",
@@ -7016,9 +7016,9 @@
         "FAU-000088_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -7068,7 +7068,7 @@
     },
     "FAU-000089": {
       "species_id": "FAU-000089",
-      "name": "Whale shark \u2014 real adult wildlife visual",
+      "name": "Whale shark — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000089_R0",
@@ -7088,9 +7088,9 @@
         "FAU-000089_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -7140,7 +7140,7 @@
     },
     "FAU-000090": {
       "species_id": "FAU-000090",
-      "name": "Manta ray \u2014 real adult wildlife visual",
+      "name": "Manta ray — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000090_R0",
@@ -7160,9 +7160,9 @@
         "FAU-000090_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -7212,7 +7212,7 @@
     },
     "FAU-000091": {
       "species_id": "FAU-000091",
-      "name": "Stingray \u2014 real adult wildlife visual",
+      "name": "Stingray — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_037_001.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
       "mesh": "FAU-000091_R0",
@@ -7232,9 +7232,9 @@
         "FAU-000091_swim_gesture"
       ],
       "profile": "swimmer",
-      "sha256": "83fa77e019f9811a9d5970ef0d29ec0a06e4b1cf34445091dcba205e7ff25a7c",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
       "yaw_offset_radians": -1.5707963267948966,
-      "source_source": "actual GLB skin and animation names",
+      "source_source": "assets/blender/fauna/Wildlife_Aquatic_037_001_REALISTIC.blend.parts.json",
       "actions": {
         "attack": {
           "kind": "authored",
@@ -7284,7 +7284,7 @@
     },
     "FAU-000092": {
       "species_id": "FAU-000092",
-      "name": "Tuna \u2014 real adult wildlife visual",
+      "name": "Tuna — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000092_R0",
@@ -7356,7 +7356,7 @@
     },
     "FAU-000093": {
       "species_id": "FAU-000093",
-      "name": "Salmon \u2014 real adult wildlife visual",
+      "name": "Salmon — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000093_R0",
@@ -7428,7 +7428,7 @@
     },
     "FAU-000095": {
       "species_id": "FAU-000095",
-      "name": "Carp \u2014 real adult wildlife visual",
+      "name": "Carp — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000095_R0",
@@ -7500,7 +7500,7 @@
     },
     "FAU-000096": {
       "species_id": "FAU-000096",
-      "name": "Catfish \u2014 real adult wildlife visual",
+      "name": "Catfish — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000096_R0",
@@ -7572,7 +7572,7 @@
     },
     "FAU-000098": {
       "species_id": "FAU-000098",
-      "name": "Electric eel \u2014 real adult wildlife visual",
+      "name": "Electric eel — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000098_R0",
@@ -7644,7 +7644,7 @@
     },
     "FAU-000099": {
       "species_id": "FAU-000099",
-      "name": "Seahorse \u2014 real adult wildlife visual",
+      "name": "Seahorse — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000099_R0",
@@ -7716,7 +7716,7 @@
     },
     "FAU-000100": {
       "species_id": "FAU-000100",
-      "name": "Clownfish \u2014 real adult wildlife visual",
+      "name": "Clownfish — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000100_R0",
@@ -7788,7 +7788,7 @@
     },
     "FAU-000104": {
       "species_id": "FAU-000104",
-      "name": "Octopus \u2014 real adult wildlife visual",
+      "name": "Octopus — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000104_R0",
@@ -7860,7 +7860,7 @@
     },
     "FAU-000105": {
       "species_id": "FAU-000105",
-      "name": "Squid \u2014 real adult wildlife visual",
+      "name": "Squid — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000105_R0",
@@ -7932,7 +7932,7 @@
     },
     "FAU-000107": {
       "species_id": "FAU-000107",
-      "name": "Jellyfish \u2014 real adult wildlife visual",
+      "name": "Jellyfish — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000107_R0",
@@ -8000,7 +8000,7 @@
     },
     "FAU-000108": {
       "species_id": "FAU-000108",
-      "name": "Sea turtle \u2014 real adult wildlife visual",
+      "name": "Sea turtle — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000108_R0",
@@ -8076,7 +8076,7 @@
     },
     "FAU-000109": {
       "species_id": "FAU-000109",
-      "name": "Seal \u2014 real adult wildlife visual",
+      "name": "Seal — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_003.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
       "mesh": "FAU-000109_R0",
@@ -8160,7 +8160,7 @@
     },
     "FAU-000111": {
       "species_id": "FAU-000111",
-      "name": "Walrus \u2014 real adult wildlife visual",
+      "name": "Walrus — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_003.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
       "mesh": "FAU-000111_R0",
@@ -8244,7 +8244,7 @@
     },
     "FAU-000112": {
       "species_id": "FAU-000112",
-      "name": "Crab \u2014 real adult wildlife visual",
+      "name": "Crab — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000112_R0",
@@ -8320,7 +8320,7 @@
     },
     "FAU-000113": {
       "species_id": "FAU-000113",
-      "name": "Lobster \u2014 real adult wildlife visual",
+      "name": "Lobster — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000113_R0",
@@ -8396,7 +8396,7 @@
     },
     "FAU-000114": {
       "species_id": "FAU-000114",
-      "name": "Shrimp \u2014 real adult wildlife visual",
+      "name": "Shrimp — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000114_R0",
@@ -8476,7 +8476,7 @@
     },
     "FAU-000116": {
       "species_id": "FAU-000116",
-      "name": "Starfish \u2014 real adult wildlife visual",
+      "name": "Starfish — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000116_R0",
@@ -8544,7 +8544,7 @@
     },
     "FAU-000123": {
       "species_id": "FAU-000123",
-      "name": "Axolotl \u2014 real adult wildlife visual",
+      "name": "Axolotl — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_002.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "mesh": "FAU-000123_R0",
@@ -8624,7 +8624,7 @@
     },
     "FAU-000124": {
       "species_id": "FAU-000124",
-      "name": "Manatee \u2014 real adult wildlife visual",
+      "name": "Manatee — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_003.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
       "mesh": "FAU-000124_R0",
@@ -8692,7 +8692,7 @@
     },
     "FAU-000125": {
       "species_id": "FAU-000125",
-      "name": "Platypus \u2014 real adult wildlife visual",
+      "name": "Platypus — real adult wildlife visual",
       "path": "res://animal_assets/Wildlife_Aquatic_003.glb",
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
       "mesh": "FAU-000125_R0",
@@ -8776,7 +8776,7 @@
     },
     "PAN-000001": {
       "species_id": "PAN-000001",
-      "name": "Domestic chicken \u2014 adult hen",
+      "name": "Domestic chicken — adult hen",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000001_R0",
@@ -8861,7 +8861,7 @@
     },
     "PAN-000002": {
       "species_id": "PAN-000002",
-      "name": "Domestic chicken \u2014 rooster",
+      "name": "Domestic chicken — rooster",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000002_R0",
@@ -8946,7 +8946,7 @@
     },
     "PAN-000003": {
       "species_id": "PAN-000003",
-      "name": "Domestic chicken \u2014 chick",
+      "name": "Domestic chicken — chick",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000003_R0",
@@ -9031,7 +9031,7 @@
     },
     "PAN-000004": {
       "species_id": "PAN-000004",
-      "name": "Domestic turkey \u2014 adult hen",
+      "name": "Domestic turkey — adult hen",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000004_R0",
@@ -9116,7 +9116,7 @@
     },
     "PAN-000005": {
       "species_id": "PAN-000005",
-      "name": "Domestic turkey \u2014 adult tom",
+      "name": "Domestic turkey — adult tom",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000005_R0",
@@ -9201,7 +9201,7 @@
     },
     "PAN-000006": {
       "species_id": "PAN-000006",
-      "name": "Domestic turkey \u2014 poult",
+      "name": "Domestic turkey — poult",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000006_R0",
@@ -9286,7 +9286,7 @@
     },
     "PAN-000007": {
       "species_id": "PAN-000007",
-      "name": "Domestic duck \u2014 female",
+      "name": "Domestic duck — female",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000007_R0",
@@ -9378,7 +9378,7 @@
     },
     "PAN-000008": {
       "species_id": "PAN-000008",
-      "name": "Domestic duck \u2014 duckling",
+      "name": "Domestic duck — duckling",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000008_R0",
@@ -9467,7 +9467,7 @@
     },
     "PAN-000009": {
       "species_id": "PAN-000009",
-      "name": "Domestic goose \u2014 female",
+      "name": "Domestic goose — female",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000009_R0",
@@ -9559,7 +9559,7 @@
     },
     "PAN-000010": {
       "species_id": "PAN-000010",
-      "name": "Domestic quail \u2014 adult",
+      "name": "Domestic quail — adult",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000010_R0",
@@ -9648,7 +9648,7 @@
     },
     "PAN-000011": {
       "species_id": "PAN-000011",
-      "name": "Domestic guinea fowl \u2014 adult",
+      "name": "Domestic guinea fowl — adult",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000011_R0",
@@ -9737,7 +9737,7 @@
     },
     "PAN-000012": {
       "species_id": "PAN-000012",
-      "name": "Domestic pigeon \u2014 adult",
+      "name": "Domestic pigeon — adult",
       "path": "res://animal_assets/Priority_Birds_001.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_001.glb",
       "mesh": "PAN-000012_R0",
@@ -9826,7 +9826,7 @@
     },
     "PAN-000013": {
       "species_id": "PAN-000013",
-      "name": "Domestic duck \u2014 drake",
+      "name": "Domestic duck — drake",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000013_R0",
@@ -9918,7 +9918,7 @@
     },
     "PAN-000014": {
       "species_id": "PAN-000014",
-      "name": "Domestic goose \u2014 gosling",
+      "name": "Domestic goose — gosling",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000014_R0",
@@ -10007,7 +10007,7 @@
     },
     "PAN-000015": {
       "species_id": "PAN-000015",
-      "name": "Domestic quail \u2014 chick",
+      "name": "Domestic quail — chick",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000015_R0",
@@ -10092,7 +10092,7 @@
     },
     "PAN-000016": {
       "species_id": "PAN-000016",
-      "name": "Domestic guinea fowl \u2014 keet",
+      "name": "Domestic guinea fowl — keet",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000016_R0",
@@ -10177,7 +10177,7 @@
     },
     "PAN-000017": {
       "species_id": "PAN-000017",
-      "name": "Domestic pigeon \u2014 squab",
+      "name": "Domestic pigeon — squab",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000017_R0",
@@ -10262,7 +10262,7 @@
     },
     "PAN-000018": {
       "species_id": "PAN-000018",
-      "name": "Domestic peafowl \u2014 peahen",
+      "name": "Domestic peafowl — peahen",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000018_R0",
@@ -10351,7 +10351,7 @@
     },
     "PAN-000019": {
       "species_id": "PAN-000019",
-      "name": "Domestic peafowl \u2014 peacock",
+      "name": "Domestic peafowl — peacock",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000019_R0",
@@ -10440,7 +10440,7 @@
     },
     "PAN-000020": {
       "species_id": "PAN-000020",
-      "name": "Domestic ostrich \u2014 adult",
+      "name": "Domestic ostrich — adult",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000020_R0",
@@ -10525,7 +10525,7 @@
     },
     "PAN-000021": {
       "species_id": "PAN-000021",
-      "name": "Domestic emu \u2014 adult",
+      "name": "Domestic emu — adult",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000021_R0",
@@ -10610,7 +10610,7 @@
     },
     "PAN-000022": {
       "species_id": "PAN-000022",
-      "name": "Domestic Muscovy duck \u2014 adult",
+      "name": "Domestic Muscovy duck — adult",
       "path": "res://animal_assets/Priority_Birds_002.glb",
       "repository_path": "assets/runtime/fauna/Priority_Birds_002.glb",
       "mesh": "PAN-000022_R0",
@@ -10702,7 +10702,7 @@
     },
     "PAN-000023": {
       "species_id": "PAN-000023",
-      "name": "Domestic horse \u2014 rigged adult",
+      "name": "Domestic horse — rigged adult",
       "path": "res://animal_assets/Horse_mobile.glb",
       "repository_path": "assets/runtime/fauna/Horse_mobile.glb",
       "mesh": "PAN-000023_R0",
@@ -10815,7 +10815,7 @@
     },
     "PAN-000024": {
       "species_id": "PAN-000024",
-      "name": "Domestic donkey \u2014 rigged adult",
+      "name": "Domestic donkey — rigged adult",
       "path": "res://animal_assets/Donkey_mobile.glb",
       "repository_path": "assets/runtime/fauna/Donkey_mobile.glb",
       "mesh": "PAN-000024_R0",
@@ -10928,7 +10928,7 @@
     },
     "PAN-000025": {
       "species_id": "PAN-000025",
-      "name": "Mule \u2014 rigged adult hybrid",
+      "name": "Mule — rigged adult hybrid",
       "path": "res://animal_assets/Mule_mobile.glb",
       "repository_path": "assets/runtime/fauna/Mule_mobile.glb",
       "mesh": "PAN-000025_R0",
@@ -11041,7 +11041,7 @@
     },
     "PAN-000026": {
       "species_id": "PAN-000026",
-      "name": "Domestic cattle / draft ox \u2014 rigged adult",
+      "name": "Domestic cattle / draft ox — rigged adult",
       "path": "res://animal_assets/Cattle_mobile.glb",
       "repository_path": "assets/runtime/fauna/Cattle_mobile.glb",
       "mesh": "PAN-000026_R0",
@@ -11154,7 +11154,7 @@
     },
     "PAN-000027": {
       "species_id": "PAN-000027",
-      "name": "Draft buffalo \u2014 rigged adult where appropriate",
+      "name": "Draft buffalo — rigged adult where appropriate",
       "path": "res://animal_assets/WaterBuffalo_mobile.glb",
       "repository_path": "assets/runtime/fauna/WaterBuffalo_mobile.glb",
       "mesh": "PAN-000027_R0",

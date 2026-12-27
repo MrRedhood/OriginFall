@@ -1,0 +1,366 @@
+{
+  "blender": "4.3.2",
+  "primary_count": 10,
+  "canonical_ids_unchanged": true,
+  "canonical_rig_rest_and_native_tracks_unchanged": true,
+  "assets": [
+    {
+      "id": "FAU-000081",
+      "name": "Dolphin",
+      "profile": "dolphin",
+      "representative_length_scale_m": 2.6,
+      "triangles": {
+        "MASTER": 28740,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000081_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000081_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000082",
+      "name": "Orca",
+      "profile": "orca",
+      "representative_length_scale_m": 6.7,
+      "triangles": {
+        "MASTER": 28740,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000082_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000082_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000083",
+      "name": "Blue whale",
+      "profile": "blue",
+      "representative_length_scale_m": 23.0,
+      "triangles": {
+        "MASTER": 28500,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000083_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000083_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000084",
+      "name": "Humpback whale",
+      "profile": "hump",
+      "representative_length_scale_m": 13.0,
+      "triangles": {
+        "MASTER": 31484,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000084_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000084_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000085",
+      "name": "Sperm whale",
+      "profile": "sperm",
+      "representative_length_scale_m": 14.0,
+      "triangles": {
+        "MASTER": 34668,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000085_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000085_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000086",
+      "name": "Great white shark",
+      "profile": "white",
+      "representative_length_scale_m": 4.6,
+      "triangles": {
+        "MASTER": 30520,
+        "HQ": 8448,
+        "R0": 1390,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000086_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000086_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000088",
+      "name": "Hammerhead shark",
+      "profile": "hammer",
+      "representative_length_scale_m": 3.6,
+      "triangles": {
+        "MASTER": 33400,
+        "HQ": 8448,
+        "R0": 1391,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000088_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000088_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000089",
+      "name": "Whale shark",
+      "profile": "whaleshark",
+      "representative_length_scale_m": 9.0,
+      "triangles": {
+        "MASTER": 30520,
+        "HQ": 8448,
+        "R0": 1490,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000089_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000089_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000090",
+      "name": "Manta ray",
+      "profile": "manta",
+      "representative_length_scale_m": 3.5,
+      "triangles": {
+        "MASTER": 19264,
+        "HQ": 6064,
+        "R0": 1492,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000090_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000090_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    },
+    {
+      "id": "FAU-000091",
+      "name": "Stingray",
+      "profile": "stingray",
+      "representative_length_scale_m": 1.35,
+      "triangles": {
+        "MASTER": 16038,
+        "HQ": 5094,
+        "R0": 1278,
+        "R1": 456,
+        "R2": 182
+      },
+      "rig": "FAU-000091_rig",
+      "bones": 5,
+      "native_clips": [
+        "FAU-000091_swim_gesture"
+      ],
+      "skin_materials": "Shared original 1024x1024 albedo/normal mobile; optional 2048x2048 albedo/normal HQ/source",
+      "geometry_detail": "Continuous closed axial body with species-distinct profile, sculpted foil fins, anatomically sized eyes and subtle mouth/gill features; ray continuous rounded disc with smoothly weighted wings."
+    }
+  ],
+  "geometry_validation": {
+    "mobile_sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+    "hq_sha256": "af1f1d33b09f56b41a9414fcfa2164c9f2bd7b86d53d4f96dbad9db565c29e21",
+    "canonical_bind_rest_unchanged": true,
+    "zero_degenerate": true,
+    "reopened_source": {
+      "blender": "4.3.2",
+      "id_count": 10,
+      "meshes": 50,
+      "packed_images": 4,
+      "detail": {
+        "FAU-000081": {
+          "triangles": {
+            "MASTER": 28740,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000081_swim_gesture"
+          ]
+        },
+        "FAU-000082": {
+          "triangles": {
+            "MASTER": 28740,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000082_swim_gesture"
+          ]
+        },
+        "FAU-000083": {
+          "triangles": {
+            "MASTER": 28500,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000083_swim_gesture"
+          ]
+        },
+        "FAU-000084": {
+          "triangles": {
+            "MASTER": 31484,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000084_swim_gesture"
+          ]
+        },
+        "FAU-000085": {
+          "triangles": {
+            "MASTER": 34668,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000085_swim_gesture"
+          ]
+        },
+        "FAU-000086": {
+          "triangles": {
+            "MASTER": 30520,
+            "HQ": 8448,
+            "R0": 1390,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000086_swim_gesture"
+          ]
+        },
+        "FAU-000088": {
+          "triangles": {
+            "MASTER": 33400,
+            "HQ": 8448,
+            "R0": 1391,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000088_swim_gesture"
+          ]
+        },
+        "FAU-000089": {
+          "triangles": {
+            "MASTER": 30520,
+            "HQ": 8448,
+            "R0": 1490,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000089_swim_gesture"
+          ]
+        },
+        "FAU-000090": {
+          "triangles": {
+            "MASTER": 19264,
+            "HQ": 6064,
+            "R0": 1492,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000090_swim_gesture"
+          ]
+        },
+        "FAU-000091": {
+          "triangles": {
+            "MASTER": 16038,
+            "HQ": 5094,
+            "R0": 1278,
+            "R1": 456,
+            "R2": 182
+          },
+          "bones": 5,
+          "native_nla_tracks": [
+            "FAU-000091_swim_gesture"
+          ]
+        }
+      }
+    }
+  },
+  "actual_pose_qa": {
+    "samples": 90,
+    "max_stretch": 1.1188840056030114,
+    "over_2x": 0
+  },
+  "actual_godot": {
+    "actual_godot": "4.8-stable (official)",
+    "supported_motion_tests": 140,
+    "fallbacks": 80,
+    "worst_near_edge_stretch_ratio": 1.27752634949377,
+    "near_over_2x_observations": 0,
+    "failures": []
+  },
+  "limits": "Realistic original anatomical exterior improved; individual species art only. Actual pose and Godot surface-motion checks, no physics/physical Android FPS guarantee. HQ optional; base model count unchanged."
+}

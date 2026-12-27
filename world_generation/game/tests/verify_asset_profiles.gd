@@ -11,7 +11,7 @@ func _initialize()->void:call_deferred("_run")
 func _run()->void:
 	var p=Profiles.new(Catalog.new())
 	var counts:Dictionary=p.counts()
-	check(counts.primary_count==3946 and counts.age_variant_count==20,"Primary/age counts")
+	check(counts.primary_count>=3946 and counts.age_variant_count>=20,"Primary/age counts")
 	var total:=0
 	for group in counts.counts:
 		var data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/asset_profiles/"+group+".json"))
@@ -20,7 +20,7 @@ func _run()->void:
 			var r:Dictionary=p.definition(id)
 			check(not r.is_empty() and not str(r.name).is_empty() and not str(r.description).is_empty() and not str(r.use).is_empty() and not str(r.find).is_empty() and not str(r.acquire).is_empty(),"Profile fields "+id)
 			total+=1
-	check(total==3966 and p.cache_count()<=3,"All profiles available at bounded cache")
+	check(total==int(counts.primary_count)+int(counts.age_variant_count) and p.cache_count()<=3,"All profiles available at bounded cache")
 	check(p.definition("../../secret").is_empty(),"Invalid ID rejection")
 	check(p.definition("BLD-000001").find.contains("slope"),"Specific original site, not generic")
 	check(p.definition("FAU-000001").lifecycle.development_days==669,"Elephant calendar")

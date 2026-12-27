@@ -1,0 +1,310 @@
+{
+  "batch": "027_033",
+  "asset_count": 7,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "APE-000027",
+      "row": 27,
+      "old_id": "resource-name:Copper metal fittings",
+      "source": "docs/resource.md",
+      "source_name": "Copper metal fittings",
+      "name": "Copper pipe-fitting stock group",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 864,
+            "verts": 444,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 370,
+            "verts": 197,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 272,
+            "verts": 148,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 174,
+            "verts": 99,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000028",
+      "row": 28,
+      "old_id": "resource-name:Steel bearing race",
+      "source": "docs/resource.md",
+      "source_name": "Steel bearing race",
+      "name": "Steel bearing race stock stack",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1512,
+            "verts": 792,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 588,
+            "verts": 308,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 240,
+            "verts": 120,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 144,
+            "verts": 72,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000029",
+      "row": 29,
+      "old_id": "resource-name:Steel gear blank",
+      "source": "docs/resource.md",
+      "source_name": "Steel gear blank",
+      "name": "Steel gear blank stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1056,
+            "verts": 528,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 592,
+            "verts": 296,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 272,
+            "verts": 136,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 176,
+            "verts": 88,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000030",
+      "row": 30,
+      "old_id": "resource-name:Aluminium heat sink blank",
+      "source": "docs/resource.md",
+      "source_name": "Aluminium heat sink blank",
+      "name": "Aluminium heat sink blank stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 400,
+            "verts": 226,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 220,
+            "verts": 130,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 108,
+            "verts": 64,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 84,
+            "verts": 50,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000031",
+      "row": 31,
+      "old_id": "resource-name:Copper electrical busbar",
+      "source": "docs/resource.md",
+      "source_name": "Copper electrical busbar",
+      "name": "Copper electrical busbar stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2176,
+            "verts": 1112,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 896,
+            "verts": 472,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 280,
+            "verts": 152,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 52,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000032",
+      "row": 32,
+      "old_id": "resource-name:Steel composite panel",
+      "source": "docs/resource.md",
+      "source_name": "Steel composite panel",
+      "name": "Steel composite panel stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 928,
+            "verts": 490,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 472,
+            "verts": 262,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 224,
+            "verts": 132,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 100,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000033",
+      "row": 33,
+      "old_id": "resource-name:Copper metal bolts",
+      "source": "docs/resource.md",
+      "source_name": "Copper metal bolts",
+      "name": "Copper fastening hardware tray",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2764,
+            "verts": 1404,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1124,
+            "verts": 584,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 376,
+            "verts": 202,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 216,
+            "verts": 118,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "482aa68f24c9e87c7a6bb5f24cb2ceb32f98550abd7ee6c11064490030ab6a76",
+  "glb_sha256": "fcb75a8c43e1f3931d3b98f6b49c90bae2acb9b51d92d121da5a036b4f6efc66"
+}

@@ -1,0 +1,396 @@
+{
+  "batch": "018_026",
+  "asset_count": 9,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "APE-000018",
+      "row": 18,
+      "old_id": "polyethylene",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Polyethylene",
+      "name": "Polyethylene pellet stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2168,
+            "verts": 1144,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 872,
+            "verts": 476,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 268,
+            "verts": 156,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 160,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000019",
+      "row": 19,
+      "old_id": "voidglass",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Voidglass",
+      "name": "Fictional Voidglass finished stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 108,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 108,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 132,
+            "verts": 76,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 96,
+            "verts": 56,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000020",
+      "row": 20,
+      "old_id": "xenofiber",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Xenofiber",
+      "name": "Fictional Xenofiber woven stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2096,
+            "verts": 1087,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 770,
+            "verts": 424,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 208,
+            "verts": 117,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 92,
+            "verts": 55,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000021",
+      "row": 21,
+      "old_id": "synthetic_rubber",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Synthetic rubber",
+      "name": "Synthetic rubber flexible sheet stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 2160,
+            "verts": 1229,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 378,
+            "verts": 250,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 140,
+            "verts": 94,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 60,
+            "verts": 46,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000022",
+      "row": 22,
+      "old_id": "industrial_lubricant",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Industrial lubricant",
+      "name": "Industrial lubricant sealed jug stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1156,
+            "verts": 596,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 524,
+            "verts": 280,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 328,
+            "verts": 182,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 252,
+            "verts": 144,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000023",
+      "row": 23,
+      "old_id": "antiseptic_solution",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Antiseptic solution",
+      "name": "Antiseptic solution bottle pack",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1768,
+            "verts": 1012,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 700,
+            "verts": 412,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 480,
+            "verts": 290,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 300,
+            "verts": 188,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000024",
+      "row": 24,
+      "old_id": "penicillin",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Penicillin",
+      "name": "Generic medicine blister and carton stock",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 1976,
+            "verts": 1012,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 696,
+            "verts": 372,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 288,
+            "verts": 160,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 168,
+            "verts": 96,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000025",
+      "row": 25,
+      "old_id": "insulin",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Insulin",
+      "name": "Generic injection medication vial tray",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 4288,
+            "verts": 2482,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1288,
+            "verts": 766,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 620,
+            "verts": 376,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 192,
+            "verts": 110,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    },
+    {
+      "id": "APE-000026",
+      "row": 26,
+      "old_id": "diagnostic_reagent",
+      "source": "docs/resource_catalog_cumulative_001_004.md",
+      "source_name": "Diagnostic reagent",
+      "name": "Diagnostic reagent sealed bottle rack",
+      "category": "Advanced civilian material and support prop stock",
+      "tiers": {
+        "MASTER": {
+          "MAIN": {
+            "triangles": 3060,
+            "verts": 1788,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R0": {
+          "MAIN": {
+            "triangles": 1212,
+            "verts": 732,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R1": {
+          "MAIN": {
+            "triangles": 596,
+            "verts": 368,
+            "preview_offset_x_m": 0
+          }
+        },
+        "R2": {
+          "MAIN": {
+            "triangles": 204,
+            "verts": 132,
+            "preview_offset_x_m": 0
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "functional_integration": "unverified",
+      "asset_placement": "independent named LOD nodes; only one tier selected; paired parts separate; art-only"
+    }
+  ],
+  "blend_sha256": "8d5b6fa92956077133ca5b248669baf6da5aa48b1df34f94b3a3cea5d5988286",
+  "glb_sha256": "2c1ea14bcdd728c290c0a4601a94bf464c3c80e5d2b381cdaf87c8fa4af3bf63"
+}
