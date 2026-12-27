@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1330.** 7980 named runtime meshes, plus 1330 transparent map icons (all 1330 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1530.** 9180 named runtime meshes, plus 1530 transparent map icons (all 1530 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 35. Combined primary asset count: 1983.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 35. Combined primary asset count: 2183.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2550,6 +2550,346 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Stone_Desert_Dwellings_133.blend) · [Runtime GLB](../../assets/runtime/buildings/Stone_Desert_Dwellings_133.glb) · [Actual intact sheet](../../assets/qa/stone_desert_dwellings_133_contact.jpg) · [Condition sheet](../../assets/qa/stone_desert_dwellings_133_states.jpg) · [Distance LOD sheet](../../assets/qa/stone_desert_dwellings_133_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Stone_Desert_Dwellings_133_map.png) · [QA manifest](../../assets/qa/stone_desert_dwellings_133_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Stone homes with offset side chambers and contrasting lintels. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
 
+## ✅ Created primary exterior shells (Batch 134: Earth-Sheltered Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001331 | Hot Sand Desert Earth-Sheltered House | 876 | 396 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001332 | Rocky Desert Earth-Sheltered House | 622 | 238 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001333 | Cold Desert Earth-Sheltered House | 646 | 262 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001334 | Salt Desert Earth-Sheltered House | 876 | 396 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001335 | Oasis Margin Earth-Sheltered House | 498 | 234 | 90 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001336 | Wadi Terrace Earth-Sheltered House | 868 | 364 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001337 | Semi-Arid Steppe Earth-Sheltered House | 654 | 294 | 138 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001338 | High Plateau Earth-Sheltered House | 622 | 238 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001339 | Coastal Arid Earth-Sheltered House | 900 | 420 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001340 | Desert Mountain Earth-Sheltered House | 498 | 234 | 90 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Earth-Sheltered_Houses_134.blend) · [Runtime GLB](../../assets/runtime/buildings/Earth-Sheltered_Houses_134.glb) · [Actual intact sheet](../../assets/qa/earth-sheltered_houses_134_contact.jpg) · [Condition sheet](../../assets/qa/earth-sheltered_houses_134_states.jpg) · [Distance LOD sheet](../../assets/qa/earth-sheltered_houses_134_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Earth-Sheltered_Houses_134_map.png) · [QA manifest](../../assets/qa/earth-sheltered_houses_134_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Stepped earthen side walls and roof caps. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 135: Nomadic Seasonal Residences)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001341 | Hot Sand Desert Nomadic Seasonal Residence | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001342 | Rocky Desert Nomadic Seasonal Residence | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001343 | Cold Desert Nomadic Seasonal Residence | 506 | 176 | 51 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001344 | Salt Desert Nomadic Seasonal Residence | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001345 | Oasis Margin Nomadic Seasonal Residence | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001346 | Wadi Terrace Nomadic Seasonal Residence | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001347 | Semi-Arid Steppe Nomadic Seasonal Residence | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001348 | High Plateau Nomadic Seasonal Residence | 614 | 284 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001349 | Coastal Arid Nomadic Seasonal Residence | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001350 | Desert Mountain Nomadic Seasonal Residence | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Nomadic_Seasonal_Residences_135.blend) · [Runtime GLB](../../assets/runtime/buildings/Nomadic_Seasonal_Residences_135.glb) · [Actual intact sheet](../../assets/qa/nomadic_seasonal_residences_135_contact.jpg) · [Condition sheet](../../assets/qa/nomadic_seasonal_residences_135_states.jpg) · [Distance LOD sheet](../../assets/qa/nomadic_seasonal_residences_135_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Nomadic_Seasonal_Residences_135_map.png) · [QA manifest](../../assets/qa/nomadic_seasonal_residences_135_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Round fabric shelters, tension cords and vestibules. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 136: Alpine Stone Cottages)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001351 | Granite Highlands Alpine Stone Cottage | 674 | 234 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001352 | Limestone Ridge Alpine Stone Cottage | 646 | 266 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001353 | Alpine Meadow Alpine Stone Cottage | 488 | 168 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001354 | Subalpine Forest Alpine Stone Cottage | 644 | 228 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001355 | Permafrost Mountain Alpine Stone Cottage | 512 | 192 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001356 | Rainy Highland Alpine Stone Cottage | 670 | 290 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001357 | Seismic Mountain Alpine Stone Cottage | 644 | 228 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001358 | Volcanic Highland Alpine Stone Cottage | 512 | 192 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001359 | Windy Pass Alpine Stone Cottage | 698 | 258 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001360 | Steep Terrace Alpine Stone Cottage | 670 | 290 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Alpine_Stone_Cottages_136.blend) · [Runtime GLB](../../assets/runtime/buildings/Alpine_Stone_Cottages_136.glb) · [Actual intact sheet](../../assets/qa/alpine_stone_cottages_136_contact.jpg) · [Condition sheet](../../assets/qa/alpine_stone_cottages_136_states.jpg) · [Distance LOD sheet](../../assets/qa/alpine_stone_cottages_136_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Alpine_Stone_Cottages_136_map.png) · [QA manifest](../../assets/qa/alpine_stone_cottages_136_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Stone plinths, tiled ridge and chimney. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 137: Terraced Hillside Homes)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001361 | Granite Highlands Terraced Hillside Home | 1060 | 496 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001362 | Limestone Ridge Terraced Hillside Home | 1152 | 468 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001363 | Alpine Meadow Terraced Hillside Home | 1226 | 518 | 198 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001364 | Subalpine Forest Terraced Hillside Home | 974 | 434 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001365 | Permafrost Mountain Terraced Hillside Home | 1060 | 496 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001366 | Rainy Highland Terraced Hillside Home | 1152 | 468 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001367 | Seismic Mountain Terraced Hillside Home | 1030 | 490 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001368 | Volcanic Highland Terraced Hillside Home | 1170 | 462 | 166 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001369 | Windy Pass Terraced Hillside Home | 1084 | 520 | 180 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001370 | Steep Terrace Terraced Hillside Home | 1028 | 464 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Terraced_Hillside_Homes_137.blend) · [Runtime GLB](../../assets/runtime/buildings/Terraced_Hillside_Homes_137.glb) · [Actual intact sheet](../../assets/qa/terraced_hillside_homes_137_contact.jpg) · [Condition sheet](../../assets/qa/terraced_hillside_homes_137_states.jpg) · [Distance LOD sheet](../../assets/qa/terraced_hillside_homes_137_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Terraced_Hillside_Homes_137_map.png) · [QA manifest](../../assets/qa/terraced_hillside_homes_137_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Split levels, stepped roofs and lower wing. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 138: Snow-Shedding Lodges)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001371 | Granite Highlands Snow-Shedding Lodge | 746 | 258 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001372 | Limestone Ridge Snow-Shedding Lodge | 718 | 290 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001373 | Alpine Meadow Snow-Shedding Lodge | 560 | 192 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001374 | Subalpine Forest Snow-Shedding Lodge | 692 | 228 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001375 | Permafrost Mountain Snow-Shedding Lodge | 560 | 192 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001376 | Rainy Highland Snow-Shedding Lodge | 718 | 290 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001377 | Seismic Mountain Snow-Shedding Lodge | 692 | 228 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001378 | Volcanic Highland Snow-Shedding Lodge | 560 | 192 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001379 | Windy Pass Snow-Shedding Lodge | 746 | 258 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001380 | Steep Terrace Snow-Shedding Lodge | 718 | 290 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Snow-Shedding_Lodges_138.blend) · [Runtime GLB](../../assets/runtime/buildings/Snow-Shedding_Lodges_138.glb) · [Actual intact sheet](../../assets/qa/snow-shedding_lodges_138_contact.jpg) · [Condition sheet](../../assets/qa/snow-shedding_lodges_138_states.jpg) · [Distance LOD sheet](../../assets/qa/snow-shedding_lodges_138_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Snow-Shedding_Lodges_138_map.png) · [QA manifest](../../assets/qa/snow-shedding_lodges_138_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Steep ridge, deep hall and timber posts. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 139: Cliff Anchored Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001381 | Granite Highlands Cliff Anchored House | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001382 | Limestone Ridge Cliff Anchored House | 1134 | 486 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001383 | Alpine Meadow Cliff Anchored House | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001384 | Subalpine Forest Cliff Anchored House | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001385 | Permafrost Mountain Cliff Anchored House | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001386 | Rainy Highland Cliff Anchored House | 1134 | 486 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001387 | Seismic Mountain Cliff Anchored House | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001388 | Volcanic Highland Cliff Anchored House | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001389 | Windy Pass Cliff Anchored House | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001390 | Steep Terrace Cliff Anchored House | 1134 | 486 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Cliff_Anchored_Houses_139.blend) · [Runtime GLB](../../assets/runtime/buildings/Cliff_Anchored_Houses_139.glb) · [Actual intact sheet](../../assets/qa/cliff_anchored_houses_139_contact.jpg) · [Condition sheet](../../assets/qa/cliff_anchored_houses_139_states.jpg) · [Distance LOD sheet](../../assets/qa/cliff_anchored_houses_139_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Cliff_Anchored_Houses_139_map.png) · [QA manifest](../../assets/qa/cliff_anchored_houses_139_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Braced cantilever gallery and high stair. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 140: Highland Communal Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001391 | Granite Highlands Highland Communal House | 1060 | 392 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001392 | Limestone Ridge Highland Communal House | 842 | 294 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001393 | Alpine Meadow Highland Communal House | 874 | 326 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001394 | Subalpine Forest Highland Communal House | 974 | 330 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001395 | Permafrost Mountain Highland Communal House | 874 | 326 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001396 | Rainy Highland Highland Communal House | 842 | 294 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001397 | Seismic Mountain Highland Communal House | 1006 | 362 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001398 | Volcanic Highland Highland Communal House | 842 | 294 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001399 | Windy Pass Highland Communal House | 1060 | 392 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001400 | Steep Terrace Highland Communal House | 842 | 294 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Highland_Communal_Houses_140.blend) · [Runtime GLB](../../assets/runtime/buildings/Highland_Communal_Houses_140.glb) · [Actual intact sheet](../../assets/qa/highland_communal_houses_140_contact.jpg) · [Condition sheet](../../assets/qa/highland_communal_houses_140_states.jpg) · [Distance LOD sheet](../../assets/qa/highland_communal_houses_140_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Highland_Communal_Houses_140_map.png) · [QA manifest](../../assets/qa/highland_communal_houses_140_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Wide assembly hall, end bay and hearth stack. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 141: Riverbank Cottages)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001401 | Braided River Riverbank Cottage | 710 | 270 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001402 | Meandering River Riverbank Cottage | 892 | 392 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001403 | Tropical Delta Riverbank Cottage | 678 | 286 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001404 | Temperate Delta Riverbank Cottage | 680 | 264 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001405 | Seasonal Floodplain Riverbank Cottage | 734 | 294 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001406 | High Sediment River Riverbank Cottage | 892 | 392 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001407 | Cold River Riverbank Cottage | 704 | 288 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001408 | Reed-Fringed Bank Riverbank Cottage | 654 | 262 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001409 | Urban Canal Riverbank Cottage | 758 | 318 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001410 | Mountain River Riverbank Cottage | 892 | 392 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Riverbank_Cottages_141.blend) · [Runtime GLB](../../assets/runtime/buildings/Riverbank_Cottages_141.glb) · [Actual intact sheet](../../assets/qa/riverbank_cottages_141_contact.jpg) · [Condition sheet](../../assets/qa/riverbank_cottages_141_states.jpg) · [Distance LOD sheet](../../assets/qa/riverbank_cottages_141_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Riverbank_Cottages_141_map.png) · [QA manifest](../../assets/qa/riverbank_cottages_141_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Compact entry porch and landing. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 142: Floodplain Stilt Homes)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001411 | Braided River Floodplain Stilt Home | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001412 | Meandering River Floodplain Stilt Home | 1164 | 492 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001413 | Tropical Delta Floodplain Stilt Home | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001414 | Temperate Delta Floodplain Stilt Home | 928 | 340 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001415 | Seasonal Floodplain Floodplain Stilt Home | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001416 | High Sediment River Floodplain Stilt Home | 1164 | 492 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001417 | Cold River Floodplain Stilt Home | 1008 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001418 | Reed-Fringed Bank Floodplain Stilt Home | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001419 | Urban Canal Floodplain Stilt Home | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001420 | Mountain River Floodplain Stilt Home | 1244 | 524 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Floodplain_Stilt_Homes_142.blend) · [Runtime GLB](../../assets/runtime/buildings/Floodplain_Stilt_Homes_142.glb) · [Actual intact sheet](../../assets/qa/floodplain_stilt_homes_142_contact.jpg) · [Condition sheet](../../assets/qa/floodplain_stilt_homes_142_states.jpg) · [Distance LOD sheet](../../assets/qa/floodplain_stilt_homes_142_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Floodplain_Stilt_Homes_142_map.png) · [QA manifest](../../assets/qa/floodplain_stilt_homes_142_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. High flood deck with stairs and rails. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 143: Delta Cluster Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001421 | Braided River Delta Cluster House | 1196 | 524 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001422 | Meandering River Delta Cluster House | 978 | 426 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001423 | Tropical Delta Delta Cluster House | 1034 | 482 | 184 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001424 | Temperate Delta Delta Cluster House | 1110 | 462 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001425 | Seasonal Floodplain Delta Cluster House | 1010 | 458 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001426 | High Sediment River Delta Cluster House | 978 | 426 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001427 | Cold River Delta Cluster House | 1246 | 550 | 240 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001428 | Reed-Fringed Bank Delta Cluster House | 978 | 426 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001429 | Urban Canal Delta Cluster House | 1220 | 548 | 220 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001430 | Mountain River Delta Cluster House | 1058 | 458 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Delta_Cluster_Houses_143.blend) · [Runtime GLB](../../assets/runtime/buildings/Delta_Cluster_Houses_143.glb) · [Actual intact sheet](../../assets/qa/delta_cluster_houses_143_contact.jpg) · [Condition sheet](../../assets/qa/delta_cluster_houses_143_states.jpg) · [Distance LOD sheet](../../assets/qa/delta_cluster_houses_143_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Delta_Cluster_Houses_143_map.png) · [QA manifest](../../assets/qa/delta_cluster_houses_143_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Joined pile-supported rooms. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 144: Canal-Side Residences)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001431 | Braided River Canal-Side Residence | 894 | 390 | 142 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001432 | Meandering River Canal-Side Residence | 1052 | 488 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001433 | Tropical Delta Canal-Side Residence | 888 | 376 | 148 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001434 | Temperate Delta Canal-Side Residence | 894 | 390 | 142 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001435 | Seasonal Floodplain Canal-Side Residence | 894 | 390 | 142 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001436 | High Sediment River Canal-Side Residence | 1052 | 488 | 174 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001437 | Cold River Canal-Side Residence | 968 | 408 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001438 | Reed-Fringed Bank Canal-Side Residence | 864 | 352 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001439 | Urban Canal Canal-Side Residence | 918 | 414 | 154 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001440 | Mountain River Canal-Side Residence | 1102 | 482 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Canal-Side_Residences_144.blend) · [Runtime GLB](../../assets/runtime/buildings/Canal-Side_Residences_144.glb) · [Actual intact sheet](../../assets/qa/canal-side_residences_144_contact.jpg) · [Condition sheet](../../assets/qa/canal-side_residences_144_states.jpg) · [Distance LOD sheet](../../assets/qa/canal-side_residences_144_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Canal-Side_Residences_144_map.png) · [QA manifest](../../assets/qa/canal-side_residences_144_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Upper gable, covered gallery and jetty. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 145: River Trading Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001441 | Braided River River Trading House | 934 | 338 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001442 | Meandering River River Trading House | 902 | 306 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001443 | Tropical Delta River Trading House | 878 | 330 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001444 | Temperate Delta River Trading House | 902 | 306 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001445 | Seasonal Floodplain River Trading House | 958 | 362 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001446 | High Sediment River River Trading House | 926 | 330 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001447 | Cold River River Trading House | 958 | 362 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001448 | Reed-Fringed Bank River Trading House | 822 | 274 | 120 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001449 | Urban Canal River Trading House | 982 | 386 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001450 | Mountain River River Trading House | 926 | 330 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/River_Trading_Houses_145.blend) · [Runtime GLB](../../assets/runtime/buildings/River_Trading_Houses_145.glb) · [Actual intact sheet](../../assets/qa/river_trading_houses_145_contact.jpg) · [Condition sheet](../../assets/qa/river_trading_houses_145_states.jpg) · [Distance LOD sheet](../../assets/qa/river_trading_houses_145_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/River_Trading_Houses_145_map.png) · [QA manifest](../../assets/qa/river_trading_houses_145_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Twin counters and low store wing. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 146: Lakeshore Cabins)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001451 | Freshwater Lake Lakeshore Cabin | 734 | 294 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001452 | Alkaline Lake Lakeshore Cabin | 706 | 326 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001453 | Glacial Lake Lakeshore Cabin | 548 | 228 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001454 | Crater Lake Lakeshore Cabin | 680 | 264 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001455 | Shallow Marsh Lakeshore Cabin | 492 | 220 | 72 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001456 | Deep Marsh Lakeshore Cabin | 650 | 318 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001457 | Reedbed Lakeshore Cabin | 600 | 232 | 108 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001458 | Peat Bog Lakeshore Cabin | 548 | 228 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001459 | Seasonal Lake Lakeshore Cabin | 734 | 294 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001460 | Tropical Lake Lakeshore Cabin | 626 | 294 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Lakeshore_Cabins_146.blend) · [Runtime GLB](../../assets/runtime/buildings/Lakeshore_Cabins_146.glb) · [Actual intact sheet](../../assets/qa/lakeshore_cabins_146_contact.jpg) · [Condition sheet](../../assets/qa/lakeshore_cabins_146_states.jpg) · [Distance LOD sheet](../../assets/qa/lakeshore_cabins_146_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Lakeshore_Cabins_146_map.png) · [QA manifest](../../assets/qa/lakeshore_cabins_146_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Hearth stack and offset landing. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 147: Lake Stilt Homes)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001461 | Freshwater Lake Lake Stilt Home | 1062 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001462 | Alkaline Lake Lake Stilt Home | 1244 | 524 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001463 | Glacial Lake Lake Stilt Home | 1062 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001464 | Crater Lake Lake Stilt Home | 1008 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001465 | Shallow Marsh Lake Stilt Home | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001466 | Deep Marsh Lake Stilt Home | 1164 | 492 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001467 | Reedbed Lake Stilt Home | 928 | 340 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001468 | Peat Bog Lake Stilt Home | 1062 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001469 | Seasonal Lake Lake Stilt Home | 1062 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001470 | Tropical Lake Lake Stilt Home | 1164 | 492 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Lake_Stilt_Homes_147.blend) · [Runtime GLB](../../assets/runtime/buildings/Lake_Stilt_Homes_147.glb) · [Actual intact sheet](../../assets/qa/lake_stilt_homes_147_contact.jpg) · [Condition sheet](../../assets/qa/lake_stilt_homes_147_states.jpg) · [Distance LOD sheet](../../assets/qa/lake_stilt_homes_147_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Lake_Stilt_Homes_147_map.png) · [QA manifest](../../assets/qa/lake_stilt_homes_147_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Raised lakeside gallery and steps. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 148: Marsh Reed Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001471 | Freshwater Lake Marsh Reed House | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001472 | Alkaline Lake Marsh Reed House | 978 | 426 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001473 | Glacial Lake Marsh Reed House | 876 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001474 | Crater Lake Marsh Reed House | 1008 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001475 | Shallow Marsh Marsh Reed House | 796 | 304 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001476 | Deep Marsh Marsh Reed House | 978 | 426 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001477 | Reedbed Marsh Reed House | 928 | 340 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001478 | Peat Bog Marsh Reed House | 796 | 304 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001479 | Seasonal Lake Marsh Reed House | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001480 | Tropical Lake Marsh Reed House | 978 | 426 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Marsh_Reed_Houses_148.blend) · [Runtime GLB](../../assets/runtime/buildings/Marsh_Reed_Houses_148.glb) · [Actual intact sheet](../../assets/qa/marsh_reed_houses_148_contact.jpg) · [Condition sheet](../../assets/qa/marsh_reed_houses_148_states.jpg) · [Distance LOD sheet](../../assets/qa/marsh_reed_houses_148_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Marsh_Reed_Houses_148_map.png) · [QA manifest](../../assets/qa/marsh_reed_houses_148_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Low piles and reed hip roof. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 149: Floating Mooring Homes)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001481 | Freshwater Lake Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001482 | Alkaline Lake Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001483 | Glacial Lake Floating Mooring Home | 968 | 312 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001484 | Crater Lake Floating Mooring Home | 968 | 312 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001485 | Shallow Marsh Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001486 | Deep Marsh Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001487 | Reedbed Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001488 | Peat Bog Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001489 | Seasonal Lake Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001490 | Tropical Lake Floating Mooring Home | 888 | 280 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Floating_Mooring_Homes_149.blend) · [Runtime GLB](../../assets/runtime/buildings/Floating_Mooring_Homes_149.glb) · [Actual intact sheet](../../assets/qa/floating_mooring_homes_149_contact.jpg) · [Condition sheet](../../assets/qa/floating_mooring_homes_149_states.jpg) · [Distance LOD sheet](../../assets/qa/floating_mooring_homes_149_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Floating_Mooring_Homes_149_map.png) · [QA manifest](../../assets/qa/floating_mooring_homes_149_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Pontoon deck and mooring landing. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 150: Peatland Raised Cottages)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001491 | Freshwater Lake Peatland Raised Cottage | 1062 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001492 | Alkaline Lake Peatland Raised Cottage | 1244 | 524 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001493 | Glacial Lake Peatland Raised Cottage | 1086 | 426 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001494 | Crater Lake Peatland Raised Cottage | 1008 | 372 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001495 | Shallow Marsh Peatland Raised Cottage | 982 | 370 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001496 | Deep Marsh Peatland Raised Cottage | 1164 | 492 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001497 | Reedbed Peatland Raised Cottage | 952 | 364 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001498 | Peat Bog Peatland Raised Cottage | 1062 | 402 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001499 | Seasonal Lake Peatland Raised Cottage | 1086 | 426 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001500 | Tropical Lake Peatland Raised Cottage | 1164 | 492 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Peatland_Raised_Cottages_150.blend) · [Runtime GLB](../../assets/runtime/buildings/Peatland_Raised_Cottages_150.glb) · [Actual intact sheet](../../assets/qa/peatland_raised_cottages_150_contact.jpg) · [Condition sheet](../../assets/qa/peatland_raised_cottages_150_states.jpg) · [Distance LOD sheet](../../assets/qa/peatland_raised_cottages_150_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Peatland_Raised_Cottages_150_map.png) · [QA manifest](../../assets/qa/peatland_raised_cottages_150_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Short pile base and covered entrance. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 151: Pastoral Grass Huts)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001501 | Temperate Prairie Pastoral Grass Hut | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001502 | Eurasian Steppe Pastoral Grass Hut | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001503 | Savanna Pastoral Grass Hut | 506 | 176 | 51 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001504 | Flooded Grassland Pastoral Grass Hut | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001505 | Dry Grassland Pastoral Grass Hut | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001506 | Loess Plain Pastoral Grass Hut | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001507 | Alluvial Plain Pastoral Grass Hut | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001508 | High Grassland Pastoral Grass Hut | 614 | 284 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001509 | Cold Steppe Pastoral Grass Hut | 638 | 212 | 87 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001510 | Monsoon Plain Pastoral Grass Hut | 746 | 320 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Pastoral_Grass_Huts_151.blend) · [Runtime GLB](../../assets/runtime/buildings/Pastoral_Grass_Huts_151.glb) · [Actual intact sheet](../../assets/qa/pastoral_grass_huts_151_contact.jpg) · [Condition sheet](../../assets/qa/pastoral_grass_huts_151_states.jpg) · [Distance LOD sheet](../../assets/qa/pastoral_grass_huts_151_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Pastoral_Grass_Huts_151_map.png) · [QA manifest](../../assets/qa/pastoral_grass_huts_151_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Round reed walls with conical thatch. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 152: Earth Block Cottages)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001511 | Temperate Prairie Earth Block Cottage | 846 | 342 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001512 | Eurasian Steppe Earth Block Cottage | 818 | 374 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001513 | Savanna Earth Block Cottage | 702 | 294 | 106 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001514 | Flooded Grassland Earth Block Cottage | 816 | 336 | 116 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001515 | Dry Grassland Earth Block Cottage | 660 | 276 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001516 | Loess Plain Earth Block Cottage | 818 | 374 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001517 | Alluvial Plain Earth Block Cottage | 816 | 336 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001518 | High Grassland Earth Block Cottage | 678 | 270 | 94 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001519 | Cold Steppe Earth Block Cottage | 870 | 366 | 128 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001520 | Monsoon Plain Earth Block Cottage | 818 | 374 | 112 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Earth_Block_Cottages_152.blend) · [Runtime GLB](../../assets/runtime/buildings/Earth_Block_Cottages_152.glb) · [Actual intact sheet](../../assets/qa/earth_block_cottages_152_contact.jpg) · [Condition sheet](../../assets/qa/earth_block_cottages_152_states.jpg) · [Distance LOD sheet](../../assets/qa/earth_block_cottages_152_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Earth_Block_Cottages_152_map.png) · [QA manifest](../../assets/qa/earth_block_cottages_152_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Block walls and offset upper room. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 153: Steppe Longhouses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001521 | Temperate Prairie Steppe Longhouse | 1012 | 344 | 160 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001522 | Eurasian Steppe Steppe Longhouse | 794 | 246 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001523 | Savanna Steppe Longhouse | 850 | 302 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001524 | Flooded Grassland Steppe Longhouse | 950 | 306 | 140 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001525 | Dry Grassland Steppe Longhouse | 826 | 278 | 124 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001526 | Loess Plain Steppe Longhouse | 794 | 246 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001527 | Alluvial Plain Steppe Longhouse | 982 | 338 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001528 | High Grassland Steppe Longhouse | 794 | 246 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001529 | Cold Steppe Steppe Longhouse | 1036 | 368 | 172 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001530 | Monsoon Plain Steppe Longhouse | 794 | 246 | 104 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Steppe_Longhouses_153.blend) · [Runtime GLB](../../assets/runtime/buildings/Steppe_Longhouses_153.glb) · [Actual intact sheet](../../assets/qa/steppe_longhouses_153_contact.jpg) · [Condition sheet](../../assets/qa/steppe_longhouses_153_states.jpg) · [Distance LOD sheet](../../assets/qa/steppe_longhouses_153_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Steppe_Longhouses_153_map.png) · [QA manifest](../../assets/qa/steppe_longhouses_153_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Long low ridge and annex. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001331 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001531 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.

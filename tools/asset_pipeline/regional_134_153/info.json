@@ -1,0 +1,322 @@
+{
+  "134": [
+    "Earth-Sheltered_Houses_134",
+    [
+      "Hot Sand Desert Earth-Sheltered House",
+      "Rocky Desert Earth-Sheltered House",
+      "Cold Desert Earth-Sheltered House",
+      "Salt Desert Earth-Sheltered House",
+      "Oasis Margin Earth-Sheltered House",
+      "Wadi Terrace Earth-Sheltered House",
+      "Semi-Arid Steppe Earth-Sheltered House",
+      "High Plateau Earth-Sheltered House",
+      "Coastal Arid Earth-Sheltered House",
+      "Desert Mountain Earth-Sheltered House"
+    ],
+    "Stepped earthen side walls and roof caps"
+  ],
+  "135": [
+    "Nomadic_Seasonal_Residences_135",
+    [
+      "Hot Sand Desert Nomadic Seasonal Residence",
+      "Rocky Desert Nomadic Seasonal Residence",
+      "Cold Desert Nomadic Seasonal Residence",
+      "Salt Desert Nomadic Seasonal Residence",
+      "Oasis Margin Nomadic Seasonal Residence",
+      "Wadi Terrace Nomadic Seasonal Residence",
+      "Semi-Arid Steppe Nomadic Seasonal Residence",
+      "High Plateau Nomadic Seasonal Residence",
+      "Coastal Arid Nomadic Seasonal Residence",
+      "Desert Mountain Nomadic Seasonal Residence"
+    ],
+    "Round fabric shelters, tension cords and vestibules"
+  ],
+  "136": [
+    "Alpine_Stone_Cottages_136",
+    [
+      "Granite Highlands Alpine Stone Cottage",
+      "Limestone Ridge Alpine Stone Cottage",
+      "Alpine Meadow Alpine Stone Cottage",
+      "Subalpine Forest Alpine Stone Cottage",
+      "Permafrost Mountain Alpine Stone Cottage",
+      "Rainy Highland Alpine Stone Cottage",
+      "Seismic Mountain Alpine Stone Cottage",
+      "Volcanic Highland Alpine Stone Cottage",
+      "Windy Pass Alpine Stone Cottage",
+      "Steep Terrace Alpine Stone Cottage"
+    ],
+    "Stone plinths, tiled ridge and chimney"
+  ],
+  "137": [
+    "Terraced_Hillside_Homes_137",
+    [
+      "Granite Highlands Terraced Hillside Home",
+      "Limestone Ridge Terraced Hillside Home",
+      "Alpine Meadow Terraced Hillside Home",
+      "Subalpine Forest Terraced Hillside Home",
+      "Permafrost Mountain Terraced Hillside Home",
+      "Rainy Highland Terraced Hillside Home",
+      "Seismic Mountain Terraced Hillside Home",
+      "Volcanic Highland Terraced Hillside Home",
+      "Windy Pass Terraced Hillside Home",
+      "Steep Terrace Terraced Hillside Home"
+    ],
+    "Split levels, stepped roofs and lower wing"
+  ],
+  "138": [
+    "Snow-Shedding_Lodges_138",
+    [
+      "Granite Highlands Snow-Shedding Lodge",
+      "Limestone Ridge Snow-Shedding Lodge",
+      "Alpine Meadow Snow-Shedding Lodge",
+      "Subalpine Forest Snow-Shedding Lodge",
+      "Permafrost Mountain Snow-Shedding Lodge",
+      "Rainy Highland Snow-Shedding Lodge",
+      "Seismic Mountain Snow-Shedding Lodge",
+      "Volcanic Highland Snow-Shedding Lodge",
+      "Windy Pass Snow-Shedding Lodge",
+      "Steep Terrace Snow-Shedding Lodge"
+    ],
+    "Steep ridge, deep hall and timber posts"
+  ],
+  "139": [
+    "Cliff_Anchored_Houses_139",
+    [
+      "Granite Highlands Cliff Anchored House",
+      "Limestone Ridge Cliff Anchored House",
+      "Alpine Meadow Cliff Anchored House",
+      "Subalpine Forest Cliff Anchored House",
+      "Permafrost Mountain Cliff Anchored House",
+      "Rainy Highland Cliff Anchored House",
+      "Seismic Mountain Cliff Anchored House",
+      "Volcanic Highland Cliff Anchored House",
+      "Windy Pass Cliff Anchored House",
+      "Steep Terrace Cliff Anchored House"
+    ],
+    "Braced cantilever gallery and high stair"
+  ],
+  "140": [
+    "Highland_Communal_Houses_140",
+    [
+      "Granite Highlands Highland Communal House",
+      "Limestone Ridge Highland Communal House",
+      "Alpine Meadow Highland Communal House",
+      "Subalpine Forest Highland Communal House",
+      "Permafrost Mountain Highland Communal House",
+      "Rainy Highland Highland Communal House",
+      "Seismic Mountain Highland Communal House",
+      "Volcanic Highland Highland Communal House",
+      "Windy Pass Highland Communal House",
+      "Steep Terrace Highland Communal House"
+    ],
+    "Wide assembly hall, end bay and hearth stack"
+  ],
+  "141": [
+    "Riverbank_Cottages_141",
+    [
+      "Braided River Riverbank Cottage",
+      "Meandering River Riverbank Cottage",
+      "Tropical Delta Riverbank Cottage",
+      "Temperate Delta Riverbank Cottage",
+      "Seasonal Floodplain Riverbank Cottage",
+      "High Sediment River Riverbank Cottage",
+      "Cold River Riverbank Cottage",
+      "Reed-Fringed Bank Riverbank Cottage",
+      "Urban Canal Riverbank Cottage",
+      "Mountain River Riverbank Cottage"
+    ],
+    "Compact entry porch and landing"
+  ],
+  "142": [
+    "Floodplain_Stilt_Homes_142",
+    [
+      "Braided River Floodplain Stilt Home",
+      "Meandering River Floodplain Stilt Home",
+      "Tropical Delta Floodplain Stilt Home",
+      "Temperate Delta Floodplain Stilt Home",
+      "Seasonal Floodplain Floodplain Stilt Home",
+      "High Sediment River Floodplain Stilt Home",
+      "Cold River Floodplain Stilt Home",
+      "Reed-Fringed Bank Floodplain Stilt Home",
+      "Urban Canal Floodplain Stilt Home",
+      "Mountain River Floodplain Stilt Home"
+    ],
+    "High flood deck with stairs and rails"
+  ],
+  "143": [
+    "Delta_Cluster_Houses_143",
+    [
+      "Braided River Delta Cluster House",
+      "Meandering River Delta Cluster House",
+      "Tropical Delta Delta Cluster House",
+      "Temperate Delta Delta Cluster House",
+      "Seasonal Floodplain Delta Cluster House",
+      "High Sediment River Delta Cluster House",
+      "Cold River Delta Cluster House",
+      "Reed-Fringed Bank Delta Cluster House",
+      "Urban Canal Delta Cluster House",
+      "Mountain River Delta Cluster House"
+    ],
+    "Joined pile-supported rooms"
+  ],
+  "144": [
+    "Canal-Side_Residences_144",
+    [
+      "Braided River Canal-Side Residence",
+      "Meandering River Canal-Side Residence",
+      "Tropical Delta Canal-Side Residence",
+      "Temperate Delta Canal-Side Residence",
+      "Seasonal Floodplain Canal-Side Residence",
+      "High Sediment River Canal-Side Residence",
+      "Cold River Canal-Side Residence",
+      "Reed-Fringed Bank Canal-Side Residence",
+      "Urban Canal Canal-Side Residence",
+      "Mountain River Canal-Side Residence"
+    ],
+    "Upper gable, covered gallery and jetty"
+  ],
+  "145": [
+    "River_Trading_Houses_145",
+    [
+      "Braided River River Trading House",
+      "Meandering River River Trading House",
+      "Tropical Delta River Trading House",
+      "Temperate Delta River Trading House",
+      "Seasonal Floodplain River Trading House",
+      "High Sediment River River Trading House",
+      "Cold River River Trading House",
+      "Reed-Fringed Bank River Trading House",
+      "Urban Canal River Trading House",
+      "Mountain River River Trading House"
+    ],
+    "Twin counters and low store wing"
+  ],
+  "146": [
+    "Lakeshore_Cabins_146",
+    [
+      "Freshwater Lake Lakeshore Cabin",
+      "Alkaline Lake Lakeshore Cabin",
+      "Glacial Lake Lakeshore Cabin",
+      "Crater Lake Lakeshore Cabin",
+      "Shallow Marsh Lakeshore Cabin",
+      "Deep Marsh Lakeshore Cabin",
+      "Reedbed Lakeshore Cabin",
+      "Peat Bog Lakeshore Cabin",
+      "Seasonal Lake Lakeshore Cabin",
+      "Tropical Lake Lakeshore Cabin"
+    ],
+    "Hearth stack and offset landing"
+  ],
+  "147": [
+    "Lake_Stilt_Homes_147",
+    [
+      "Freshwater Lake Lake Stilt Home",
+      "Alkaline Lake Lake Stilt Home",
+      "Glacial Lake Lake Stilt Home",
+      "Crater Lake Lake Stilt Home",
+      "Shallow Marsh Lake Stilt Home",
+      "Deep Marsh Lake Stilt Home",
+      "Reedbed Lake Stilt Home",
+      "Peat Bog Lake Stilt Home",
+      "Seasonal Lake Lake Stilt Home",
+      "Tropical Lake Lake Stilt Home"
+    ],
+    "Raised lakeside gallery and steps"
+  ],
+  "148": [
+    "Marsh_Reed_Houses_148",
+    [
+      "Freshwater Lake Marsh Reed House",
+      "Alkaline Lake Marsh Reed House",
+      "Glacial Lake Marsh Reed House",
+      "Crater Lake Marsh Reed House",
+      "Shallow Marsh Marsh Reed House",
+      "Deep Marsh Marsh Reed House",
+      "Reedbed Marsh Reed House",
+      "Peat Bog Marsh Reed House",
+      "Seasonal Lake Marsh Reed House",
+      "Tropical Lake Marsh Reed House"
+    ],
+    "Low piles and reed hip roof"
+  ],
+  "149": [
+    "Floating_Mooring_Homes_149",
+    [
+      "Freshwater Lake Floating Mooring Home",
+      "Alkaline Lake Floating Mooring Home",
+      "Glacial Lake Floating Mooring Home",
+      "Crater Lake Floating Mooring Home",
+      "Shallow Marsh Floating Mooring Home",
+      "Deep Marsh Floating Mooring Home",
+      "Reedbed Floating Mooring Home",
+      "Peat Bog Floating Mooring Home",
+      "Seasonal Lake Floating Mooring Home",
+      "Tropical Lake Floating Mooring Home"
+    ],
+    "Pontoon deck and mooring landing"
+  ],
+  "150": [
+    "Peatland_Raised_Cottages_150",
+    [
+      "Freshwater Lake Peatland Raised Cottage",
+      "Alkaline Lake Peatland Raised Cottage",
+      "Glacial Lake Peatland Raised Cottage",
+      "Crater Lake Peatland Raised Cottage",
+      "Shallow Marsh Peatland Raised Cottage",
+      "Deep Marsh Peatland Raised Cottage",
+      "Reedbed Peatland Raised Cottage",
+      "Peat Bog Peatland Raised Cottage",
+      "Seasonal Lake Peatland Raised Cottage",
+      "Tropical Lake Peatland Raised Cottage"
+    ],
+    "Short pile base and covered entrance"
+  ],
+  "151": [
+    "Pastoral_Grass_Huts_151",
+    [
+      "Temperate Prairie Pastoral Grass Hut",
+      "Eurasian Steppe Pastoral Grass Hut",
+      "Savanna Pastoral Grass Hut",
+      "Flooded Grassland Pastoral Grass Hut",
+      "Dry Grassland Pastoral Grass Hut",
+      "Loess Plain Pastoral Grass Hut",
+      "Alluvial Plain Pastoral Grass Hut",
+      "High Grassland Pastoral Grass Hut",
+      "Cold Steppe Pastoral Grass Hut",
+      "Monsoon Plain Pastoral Grass Hut"
+    ],
+    "Round reed walls with conical thatch"
+  ],
+  "152": [
+    "Earth_Block_Cottages_152",
+    [
+      "Temperate Prairie Earth Block Cottage",
+      "Eurasian Steppe Earth Block Cottage",
+      "Savanna Earth Block Cottage",
+      "Flooded Grassland Earth Block Cottage",
+      "Dry Grassland Earth Block Cottage",
+      "Loess Plain Earth Block Cottage",
+      "Alluvial Plain Earth Block Cottage",
+      "High Grassland Earth Block Cottage",
+      "Cold Steppe Earth Block Cottage",
+      "Monsoon Plain Earth Block Cottage"
+    ],
+    "Block walls and offset upper room"
+  ],
+  "153": [
+    "Steppe_Longhouses_153",
+    [
+      "Temperate Prairie Steppe Longhouse",
+      "Eurasian Steppe Steppe Longhouse",
+      "Savanna Steppe Longhouse",
+      "Flooded Grassland Steppe Longhouse",
+      "Dry Grassland Steppe Longhouse",
+      "Loess Plain Steppe Longhouse",
+      "Alluvial Plain Steppe Longhouse",
+      "High Grassland Steppe Longhouse",
+      "Cold Steppe Steppe Longhouse",
+      "Monsoon Plain Steppe Longhouse"
+    ],
+    "Long low ridge and annex"
+  ]
+}

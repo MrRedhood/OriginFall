@@ -1,0 +1,1574 @@
+{
+  "pack": "Highland_Communal_Houses_140",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001391",
+      "name": "Granite Highlands Highland Communal House",
+      "geometry_signature": "Granite Highlands Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001391 Granite Highlands Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001391_MASTER",
+          "triangles": 1552,
+          "vertices": 3104
+        },
+        "R0": {
+          "object": "BLD-001391_R0",
+          "triangles": 1060,
+          "vertices": 2120
+        },
+        "R1": {
+          "object": "BLD-001391_R1",
+          "triangles": 392,
+          "vertices": 784
+        },
+        "R2": {
+          "object": "BLD-001391_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001391_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001391_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001391_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1060,
+          "vertices": 2120,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            7.965000152587891,
+            7.130000114440918,
+            4.550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ba879e0d12647f7d5c463e831a7de309f58c4bcfd8a5129e480887cc51a78de"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 784,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            7.965000152587891,
+            7.130000114440918,
+            4.550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91f53d7763a500ddce206176f970a21dac9f73ae00e7a1bec42c23bfed83ba0d"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            7.965000152587891,
+            7.050000190734863,
+            4.451000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c17fda91122123371c1ea0fc47927430ecda61611f90b05793bd804b76ade6df"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -5.714364051818848,
+            0.0,
+            -3.0647456645965576
+          ],
+          "max_meters": [
+            7.87893009185791,
+            3.951218366622925,
+            4.2795000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76e6a66328d9da024048a70dbe6da3809d91e24f3a675b9bf4265553004e93c8"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 766,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -3.1500000953674316
+          ],
+          "max_meters": [
+            7.965000152587891,
+            7.130000114440918,
+            4.550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ed2ad678828e9adcd0048ad90ce14c224971bdf0bd190a122d0342a08a30dea"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.614999771118164,
+            0.0,
+            -2.9700000286102295
+          ],
+          "max_meters": [
+            5.614999771118164,
+            0.9399999976158142,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f25682909dbb126ba26fbb41d5ef680dd0adc035247b7edc0ea5efaf1383666"
+        }
+      }
+    },
+    {
+      "id": "BLD-001392",
+      "name": "Limestone Ridge Highland Communal House",
+      "geometry_signature": "Limestone Ridge Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001392 Limestone Ridge Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001392_MASTER",
+          "triangles": 1334,
+          "vertices": 2670
+        },
+        "R0": {
+          "object": "BLD-001392_R0",
+          "triangles": 842,
+          "vertices": 1686
+        },
+        "R1": {
+          "object": "BLD-001392_R1",
+          "triangles": 294,
+          "vertices": 590
+        },
+        "R2": {
+          "object": "BLD-001392_R2",
+          "triangles": 116,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001392_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001392_damaged",
+          "triangles": 309
+        },
+        "ruined": {
+          "object": "BLD-001392_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 842,
+          "vertices": 1686,
+          "materials": 1,
+          "min_meters": [
+            -8.520000457763672,
+            0.0,
+            -3.510000228881836
+          ],
+          "max_meters": [
+            6.139999866485596,
+            7.604000091552734,
+            4.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8420f87b158d5f40d50777c924ef331586eb38274e8287e3b2df7aec6f5755cc"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -8.520000457763672,
+            0.0,
+            -3.510000228881836
+          ],
+          "max_meters": [
+            6.139999866485596,
+            7.604000091552734,
+            4.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dbf245f7f29cbcaa2d6ca6f3bb90ec46be2911f3da60223793bd8a6a8f94f29c"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -8.520000457763672,
+            0.0,
+            -3.509999990463257
+          ],
+          "max_meters": [
+            6.139999866485596,
+            7.52400016784668,
+            3.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73994b68444d0b6492bdef48012141c627cf755ee8490aae44ea57f9c163e206"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -8.469364166259766,
+            0.0,
+            -3.424745559692383
+          ],
+          "max_meters": [
+            6.053930282592773,
+            4.295218467712402,
+            3.53969407081604
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36bd66bbe40f77387196b9edb6b5a53c0dec85b15fd5365a100c1767bdb2857e"
+        },
+        "damaged": {
+          "triangles": 309,
+          "vertices": 621,
+          "materials": 1,
+          "min_meters": [
+            -8.520000457763672,
+            0.0,
+            -3.510000228881836
+          ],
+          "max_meters": [
+            6.139999866485596,
+            7.604000091552734,
+            4.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5ab1664c20c261c63324e49c0b035efb56886d4f6f65624561d1889fa1519d1"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.960000038146973,
+            0.0,
+            -3.3299999237060547
+          ],
+          "max_meters": [
+            5.960000038146973,
+            0.8299999833106995,
+            3.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "10201077d2bea3bcc15a1ad9e17a4ce1a3b3320303b7f89541f35d818b329fd3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001393",
+      "name": "Alpine Meadow Highland Communal House",
+      "geometry_signature": "Alpine Meadow Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001393 Alpine Meadow Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001393_MASTER",
+          "triangles": 1366,
+          "vertices": 2732
+        },
+        "R0": {
+          "object": "BLD-001393_R0",
+          "triangles": 874,
+          "vertices": 1748
+        },
+        "R1": {
+          "object": "BLD-001393_R1",
+          "triangles": 326,
+          "vertices": 652
+        },
+        "R2": {
+          "object": "BLD-001393_R2",
+          "triangles": 136,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001393_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001393_damaged",
+          "triangles": 330
+        },
+        "ruined": {
+          "object": "BLD-001393_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 874,
+          "vertices": 1748,
+          "materials": 1,
+          "min_meters": [
+            -8.984999656677246,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            6.335000038146973,
+            7.007999897003174,
+            4.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0865a14629fb6cdd5d7befbe2473795f137f31b4591eec62d54d61ced8ad282"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 652,
+          "materials": 1,
+          "min_meters": [
+            -8.984999656677246,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            6.335000038146973,
+            7.007999897003174,
+            4.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a75c62b467a4660db52c98337e59e20663ee6b2881d87f89ec389a6a0a87b4d8"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -8.984999656677246,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            6.335000038146973,
+            6.927999973297119,
+            3.5250000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8afdbc576d09feba7fa302c5770b5bd13eae0d0b2d2f517b2fc1d918182dfcb"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -8.904364585876465,
+            0.0,
+            -3.1397457122802734
+          ],
+          "max_meters": [
+            6.24893045425415,
+            4.089218616485596,
+            3.1473941802978516
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "004705fdfd74e268da074d44087f1c8ef1d4e6a9dcf7f90628f1da8832bc9618"
+        },
+        "damaged": {
+          "triangles": 330,
+          "vertices": 664,
+          "materials": 1,
+          "min_meters": [
+            -8.984999656677246,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            6.335000038146973,
+            7.007999897003174,
+            4.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f19da9f2e08339f6be3c1bcb546027710c30b32eb7d8f49dd21143c61ae4a511"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.15500020980835,
+            0.0,
+            -3.0450000762939453
+          ],
+          "max_meters": [
+            6.15500020980835,
+            0.9399999976158142,
+            3.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "261bd362b7dd49c4e1b7bc3c9cfa3aa21daf5e7a5fddae48d9286425f047b2b8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001394",
+      "name": "Subalpine Forest Highland Communal House",
+      "geometry_signature": "Subalpine Forest Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001394 Subalpine Forest Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001394_MASTER",
+          "triangles": 1466,
+          "vertices": 2934
+        },
+        "R0": {
+          "object": "BLD-001394_R0",
+          "triangles": 974,
+          "vertices": 1950
+        },
+        "R1": {
+          "object": "BLD-001394_R1",
+          "triangles": 330,
+          "vertices": 662
+        },
+        "R2": {
+          "object": "BLD-001394_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001394_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001394_damaged",
+          "triangles": 345
+        },
+        "ruined": {
+          "object": "BLD-001394_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 974,
+          "vertices": 1950,
+          "materials": 1,
+          "min_meters": [
+            -5.71999979019165,
+            0.0,
+            -3.4700000286102295
+          ],
+          "max_meters": [
+            8.579999923706055,
+            7.48199987411499,
+            4.860000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3463c6f4bf3360f456dd17d8c3049c689a72413bda116eeb02f0e9169f63fa84"
+        },
+        "R1": {
+          "triangles": 330,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -5.71999979019165,
+            0.0,
+            -3.4700002670288086
+          ],
+          "max_meters": [
+            8.579999923706055,
+            7.48199987411499,
+            4.770999908447266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3c3ad29449b66d7b6e3fb1dc54229c78f2b265da27ab5af3768f5e35af5360e1"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -5.71999979019165,
+            0.0,
+            -3.4700000286102295
+          ],
+          "max_meters": [
+            8.579999923706055,
+            7.4019999504089355,
+            4.770999908447266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a20451025f63fd18dd4d081fd5bd093684459482f664ce3eb4a25fe9c2f05a05"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -5.639364242553711,
+            0.0,
+            -3.3847455978393555
+          ],
+          "max_meters": [
+            8.523930549621582,
+            4.433218479156494,
+            4.5995001792907715
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9df5582a10a396aaa7b10f76538beaca995c2f9ee613a565922e1d2ce61be30"
+        },
+        "damaged": {
+          "triangles": 345,
+          "vertices": 693,
+          "materials": 1,
+          "min_meters": [
+            -5.71999979019165,
+            0.0,
+            -3.4700002670288086
+          ],
+          "max_meters": [
+            8.579999923706055,
+            7.48199987411499,
+            4.770999908447266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4539bb60192ee23828d8939713ed91d3a6526ab57663e15f60846285956a21c3"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.539999961853027,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            5.539999961853027,
+            0.8299999833106995,
+            3.2899999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b176323968491749a0b50ecbaccc81043783e8f3860c575ce039050d70ccd153"
+        }
+      }
+    },
+    {
+      "id": "BLD-001395",
+      "name": "Permafrost Mountain Highland Communal House",
+      "geometry_signature": "Permafrost Mountain Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001395 Permafrost Mountain Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001395_MASTER",
+          "triangles": 1366,
+          "vertices": 2732
+        },
+        "R0": {
+          "object": "BLD-001395_R0",
+          "triangles": 874,
+          "vertices": 1748
+        },
+        "R1": {
+          "object": "BLD-001395_R1",
+          "triangles": 326,
+          "vertices": 652
+        },
+        "R2": {
+          "object": "BLD-001395_R2",
+          "triangles": 136,
+          "vertices": 272
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001395_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001395_damaged",
+          "triangles": 330
+        },
+        "ruined": {
+          "object": "BLD-001395_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 874,
+          "vertices": 1748,
+          "materials": 1,
+          "min_meters": [
+            -8.225000381469727,
+            0.0,
+            -3.3550000190734863
+          ],
+          "max_meters": [
+            6.054999828338623,
+            7.926000118255615,
+            4.315000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7545dce25d006dc59e76cc0939ff8d40a4ed548b2ba73dfebf2587cf048a7785"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 652,
+          "materials": 1,
+          "min_meters": [
+            -8.225000381469727,
+            0.0,
+            -3.3550000190734863
+          ],
+          "max_meters": [
+            6.054999828338623,
+            7.926000118255615,
+            4.315000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc051efe51ad2dcb895424e8e22115dfc3597ac7d439a79f9609d150ba522061"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 272,
+          "materials": 1,
+          "min_meters": [
+            -8.225000381469727,
+            0.0,
+            -3.3550000190734863
+          ],
+          "max_meters": [
+            6.054999828338623,
+            7.8460001945495605,
+            3.6549999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9637f105dfcd3ea90e9911b1a5ec8a8a941edd0eed30a8de655b5553f9e53da"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -8.144364356994629,
+            0.0,
+            -3.2697455883026123
+          ],
+          "max_meters": [
+            5.968930244445801,
+            4.2272186279296875,
+            3.2773940563201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58a2ffa81768c926c3947627a9048681e0b1acfdf7608b88ddfae5b04f03965e"
+        },
+        "damaged": {
+          "triangles": 330,
+          "vertices": 664,
+          "materials": 1,
+          "min_meters": [
+            -8.225000381469727,
+            0.0,
+            -3.3550000190734863
+          ],
+          "max_meters": [
+            6.054999828338623,
+            7.926000118255615,
+            4.315000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d8827ce90b9b304dbcf4466e0b4b68771347bfc90201f47e179314a80c4d989"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.875,
+            0.0,
+            -3.174999952316284
+          ],
+          "max_meters": [
+            5.875,
+            0.9399999976158142,
+            3.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbcdc9c67449531b86bc08b25dc8c49b532101cc84ed6e4ea6413af8a0b318b5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001396",
+      "name": "Rainy Highland Highland Communal House",
+      "geometry_signature": "Rainy Highland Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001396 Rainy Highland Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001396_MASTER",
+          "triangles": 1334,
+          "vertices": 2670
+        },
+        "R0": {
+          "object": "BLD-001396_R0",
+          "triangles": 842,
+          "vertices": 1686
+        },
+        "R1": {
+          "object": "BLD-001396_R1",
+          "triangles": 294,
+          "vertices": 590
+        },
+        "R2": {
+          "object": "BLD-001396_R2",
+          "triangles": 116,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001396_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001396_damaged",
+          "triangles": 309
+        },
+        "ruined": {
+          "object": "BLD-001396_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 842,
+          "vertices": 1686,
+          "materials": 1,
+          "min_meters": [
+            -6.224999904632568,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            8.604999542236328,
+            7.329999923706055,
+            4.085000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d4fbe541d8abb8bacdd6e954ad81da5f0553a8ab46594c41eee7abe87550586"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -6.224999904632568,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            8.604999542236328,
+            7.329999923706055,
+            4.085000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92deefd426f8082ef8247455d1936972697e5497a923d9c35f6e6e88fae99894"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -6.224999904632568,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            8.604999542236328,
+            7.25,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "59e79f8305cbd278186ccfd84b23bee90756993e3d064fbd4c7ff24a491ff637"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -6.144364356994629,
+            0.0,
+            -3.039745569229126
+          ],
+          "max_meters": [
+            8.548930168151855,
+            4.021218776702881,
+            3.227843999862671
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d02b5fee9aeccd15083885fde6d04ad8f8b75d2e03786bd874661262b180d23"
+        },
+        "damaged": {
+          "triangles": 309,
+          "vertices": 621,
+          "materials": 1,
+          "min_meters": [
+            -6.224999904632568,
+            0.0,
+            -3.125
+          ],
+          "max_meters": [
+            8.604999542236328,
+            7.329999923706055,
+            4.085000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebd9a850cd3deba62d2afaf6197b97949dc5c80fd6f187d98a86ef16ea9c5c8d"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.045000076293945,
+            0.0,
+            -2.944999933242798
+          ],
+          "max_meters": [
+            6.045000076293945,
+            0.8299999833106995,
+            2.944999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42a92b1bfc874679b14b04fc056e20bea9bcd7904611f926995a2f50d40da074"
+        }
+      }
+    },
+    {
+      "id": "BLD-001397",
+      "name": "Seismic Mountain Highland Communal House",
+      "geometry_signature": "Seismic Mountain Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001397 Seismic Mountain Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001397_MASTER",
+          "triangles": 1498,
+          "vertices": 2996
+        },
+        "R0": {
+          "object": "BLD-001397_R0",
+          "triangles": 1006,
+          "vertices": 2012
+        },
+        "R1": {
+          "object": "BLD-001397_R1",
+          "triangles": 362,
+          "vertices": 724
+        },
+        "R2": {
+          "object": "BLD-001397_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001397_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001397_damaged",
+          "triangles": 366
+        },
+        "ruined": {
+          "object": "BLD-001397_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1006,
+          "vertices": 2012,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -3.575000286102295
+          ],
+          "max_meters": [
+            8.520000457763672,
+            7.283999919891357,
+            4.965000152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e38e84db9344362a773354327a31df62036ae6e5694084d1a01fe96c5796f19e"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 724,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -3.575000047683716
+          ],
+          "max_meters": [
+            8.520000457763672,
+            7.283999919891357,
+            4.875999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f86c989b4c2c5f95f7b47b811e9887a8da12aa45efe970c87b9c539ec4392115"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -3.575000047683716
+          ],
+          "max_meters": [
+            8.520000457763672,
+            7.203999996185303,
+            4.875999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0840c0f1b1982748ccfaab3f1063db24499668bf6d44fcb2667edbab4f711fac"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -5.789364337921143,
+            0.0,
+            -3.489745616912842
+          ],
+          "max_meters": [
+            8.433930397033691,
+            4.365218639373779,
+            4.704500198364258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "604b368e5114426a014fae11e49b115943f355f035d50f0c6d3de3593847a3e2"
+        },
+        "damaged": {
+          "triangles": 366,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -3.575000047683716
+          ],
+          "max_meters": [
+            8.520000457763672,
+            7.283999919891357,
+            4.875999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c1be168b8c95c67707a6b0b060e6a233760617d47fc68968c04a8ce67c44a96"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.690000057220459,
+            0.0,
+            -3.3949999809265137
+          ],
+          "max_meters": [
+            5.690000057220459,
+            0.9399999976158142,
+            3.3949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "558564ab730e51546c7acaf276a0e9a955c62fa1ff6f5734a6abf2270c189c9e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001398",
+      "name": "Volcanic Highland Highland Communal House",
+      "geometry_signature": "Volcanic Highland Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001398 Volcanic Highland Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001398_MASTER",
+          "triangles": 1334,
+          "vertices": 2670
+        },
+        "R0": {
+          "object": "BLD-001398_R0",
+          "triangles": 842,
+          "vertices": 1686
+        },
+        "R1": {
+          "object": "BLD-001398_R1",
+          "triangles": 294,
+          "vertices": 590
+        },
+        "R2": {
+          "object": "BLD-001398_R2",
+          "triangles": 116,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001398_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001398_damaged",
+          "triangles": 309
+        },
+        "ruined": {
+          "object": "BLD-001398_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 842,
+          "vertices": 1686,
+          "materials": 1,
+          "min_meters": [
+            -9.255000114440918,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            6.394999980926514,
+            7.728000164031982,
+            4.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4fd69aa8f5e2ebc5109f30e193a79c7c6cdd357f6aa0e4763ec17fba80a21c7"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -9.255000114440918,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            6.394999980926514,
+            7.728000164031982,
+            4.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46fa5342b0a91d4f8b24dc8a2558ca9341bb773cf64b8da19590a46febd2d872"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -9.255000114440918,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            6.394999980926514,
+            7.6479997634887695,
+            3.5899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85d1485722345eefd04f02634e7d70563281e07a0c466116d5af8e04b7461fe0"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -9.204364776611328,
+            0.0,
+            -3.2047455310821533
+          ],
+          "max_meters": [
+            6.308930397033691,
+            4.1592183113098145,
+            3.3614940643310547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f8b988183ea3807ba68eba3858e43205667d5de38a2da4321d96b8bb4bc6ee0"
+        },
+        "damaged": {
+          "triangles": 309,
+          "vertices": 621,
+          "materials": 1,
+          "min_meters": [
+            -9.255000114440918,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            6.394999980926514,
+            7.728000164031982,
+            4.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47de419af8ab0e07d4db24b215a6d69f06457df7bea191bf2bb56868b4897f99"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.215000152587891,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            6.215000152587891,
+            0.8299999833106995,
+            3.109999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4097a6c968d7601a4b39bfacf38533c59a55e2534781599c077f6aa260c3d2c4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001399",
+      "name": "Windy Pass Highland Communal House",
+      "geometry_signature": "Windy Pass Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001399 Windy Pass Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001399_MASTER",
+          "triangles": 1552,
+          "vertices": 3104
+        },
+        "R0": {
+          "object": "BLD-001399_R0",
+          "triangles": 1060,
+          "vertices": 2120
+        },
+        "R1": {
+          "object": "BLD-001399_R1",
+          "triangles": 392,
+          "vertices": 784
+        },
+        "R2": {
+          "object": "BLD-001399_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001399_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001399_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001399_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1060,
+          "vertices": 2120,
+          "materials": 1,
+          "min_meters": [
+            -7.820000171661377,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            5.650000095367432,
+            7.682000160217285,
+            4.585000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "248d0082d4ee5080f735bc89a1afd9baaf80e8aafe03e27ee56bfbd048bbc9f4"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 784,
+          "materials": 1,
+          "min_meters": [
+            -7.820000171661377,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            5.650000095367432,
+            7.682000160217285,
+            4.585000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29d6c01afc57c0173e94512ae78ab5640b17b883c7b5187f275987a830a6fe95"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -7.820000171661377,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            5.650000095367432,
+            7.6020002365112305,
+            4.486000061035156
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "94f5ccea1015ac2346dd858c114935512f19539b1a2b499203593d775d7445f4"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -7.739364147186279,
+            0.0,
+            -3.099745750427246
+          ],
+          "max_meters": [
+            5.563930034637451,
+            4.503218650817871,
+            4.314499855041504
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc5c89cd187b663eb0fb7f1437a18c274df5cb2938241c6243a65881cc8fa924"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 766,
+          "materials": 1,
+          "min_meters": [
+            -7.820000171661377,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            5.650000095367432,
+            7.682000160217285,
+            4.585000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92cea24634bf4b03256bc006bf0de471b3006e9e45b34b857a5eb28c8bf98f39"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.46999979019165,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            5.46999979019165,
+            0.9399999976158142,
+            3.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9e8ba74dfbe8dde53fc47f3638531af4135dfa52f719546a080436752d12c9d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001400",
+      "name": "Steep Terrace Highland Communal House",
+      "geometry_signature": "Steep Terrace Highland Communal House / Wide assembly hall, end bay and hearth stack",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001400 Steep Terrace Highland Communal House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001400_MASTER",
+          "triangles": 1334,
+          "vertices": 2670
+        },
+        "R0": {
+          "object": "BLD-001400_R0",
+          "triangles": 842,
+          "vertices": 1686
+        },
+        "R1": {
+          "object": "BLD-001400_R1",
+          "triangles": 294,
+          "vertices": 590
+        },
+        "R2": {
+          "object": "BLD-001400_R2",
+          "triangles": 116,
+          "vertices": 234
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001400_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001400_damaged",
+          "triangles": 309
+        },
+        "ruined": {
+          "object": "BLD-001400_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 842,
+          "vertices": 1686,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -3.4149999618530273
+          ],
+          "max_meters": [
+            8.380000114440918,
+            8.505999565124512,
+            4.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7e8497a191b67643cb965a6e42d3c0a0ee98d04318e50138687804185a1c223"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 590,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -3.4149999618530273
+          ],
+          "max_meters": [
+            8.380000114440918,
+            8.505999565124512,
+            4.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab03ad646279d0af1bb0cdf727e3768a62d2a4df4d7b6385ee89e8ac193aa5df"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 234,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -3.4149999618530273
+          ],
+          "max_meters": [
+            8.380000114440918,
+            8.425999641418457,
+            3.7149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b778670a7c8a30d9c6a3a2e1bb9a39dc0e37dcbe42c35b8c1b358089a84c1de"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -5.9193644523620605,
+            0.0,
+            -3.3297455310821533
+          ],
+          "max_meters": [
+            8.323929786682129,
+            4.677218437194824,
+            3.4627439975738525
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9629e7536b88b1275ecb47c5397cde1a04928353937e4d19dc5383f06a882db1"
+        },
+        "damaged": {
+          "triangles": 309,
+          "vertices": 621,
+          "materials": 1,
+          "min_meters": [
+            -6.0,
+            0.0,
+            -3.4149999618530273
+          ],
+          "max_meters": [
+            8.380000114440918,
+            8.505999565124512,
+            4.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f823d482b3d63699588e513d014476814f5befc6a6d76c44979f3bac1ade4719"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.820000171661377,
+            0.0,
+            -3.234999895095825
+          ],
+          "max_meters": [
+            5.820000171661377,
+            0.8299999833106995,
+            3.234999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c00ef0e549fb67e242823dc84a4cd10f01a3b664a7295ca2710ccac2ef2a4c1d"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Highland_Communal_Houses_140_map.png",
+    "rects_pixels": {
+      "BLD-001391": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001392": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001393": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001394": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001395": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001396": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001397": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001398": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001399": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001400": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001391",
+      "BLD-001400"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

@@ -1,0 +1,1574 @@
+{
+  "pack": "River_Trading_Houses_145",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001441",
+      "name": "Braided River River Trading House",
+      "geometry_signature": "Braided River River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001441 Braided River River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001441_MASTER",
+          "triangles": 1426,
+          "vertices": 2852
+        },
+        "R0": {
+          "object": "BLD-001441_R0",
+          "triangles": 934,
+          "vertices": 1868
+        },
+        "R1": {
+          "object": "BLD-001441_R1",
+          "triangles": 338,
+          "vertices": 676
+        },
+        "R2": {
+          "object": "BLD-001441_R2",
+          "triangles": 160,
+          "vertices": 320
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001441_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001441_damaged",
+          "triangles": 342
+        },
+        "ruined": {
+          "object": "BLD-001441_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 934,
+          "vertices": 1868,
+          "materials": 1,
+          "min_meters": [
+            -4.349999904632568,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            6.519999980926514,
+            5.850983619689941,
+            4.045000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a11c85e5bc90af65c5ba980f3dd8638b8104e8de8da0fb301cdfde6f3e01837f"
+        },
+        "R1": {
+          "triangles": 338,
+          "vertices": 676,
+          "materials": 1,
+          "min_meters": [
+            -4.349999904632568,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            6.519999980926514,
+            5.844052791595459,
+            3.9560000896453857
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7698507de6f721c786c2ab7a27a0ff25261997f01ae3682114bfec6c2910b60a"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 320,
+          "materials": 1,
+          "min_meters": [
+            -4.349999904632568,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            6.519999980926514,
+            5.860743999481201,
+            3.9560000896453857
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0221e3262d7a97f12545acff2b9c43a486c8a296a076088dc3bc0cd2e7d8e385"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.269364356994629,
+            0.0,
+            -2.5697455406188965
+          ],
+          "max_meters": [
+            6.433930397033691,
+            3.6012184619903564,
+            3.7844998836517334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b670cb9c19a2223235d39679316594625ae2c2af1883db797de0661921bd56cc"
+        },
+        "damaged": {
+          "triangles": 342,
+          "vertices": 688,
+          "materials": 1,
+          "min_meters": [
+            -4.349999904632568,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            6.519999980926514,
+            5.749994277954102,
+            3.9560000896453857
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb0c97fbc40fdf7ca4ab159c5b0811272b54a1c38887b417bfe7e3d09b3f945e"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.170000076293945,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            4.170000076293945,
+            0.9399999976158142,
+            2.4749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14ae6a1699a06af245165fb188ca3c36c919a1751ad9bd8590af3fe8743d67c8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001442",
+      "name": "Meandering River River Trading House",
+      "geometry_signature": "Meandering River River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001442 Meandering River River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001442_MASTER",
+          "triangles": 1394,
+          "vertices": 2790
+        },
+        "R0": {
+          "object": "BLD-001442_R0",
+          "triangles": 902,
+          "vertices": 1806
+        },
+        "R1": {
+          "object": "BLD-001442_R1",
+          "triangles": 306,
+          "vertices": 614
+        },
+        "R2": {
+          "object": "BLD-001442_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001442_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001442_damaged",
+          "triangles": 321
+        },
+        "ruined": {
+          "object": "BLD-001442_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 902,
+          "vertices": 1806,
+          "materials": 1,
+          "min_meters": [
+            -7.074999809265137,
+            0.0,
+            -3.015000104904175
+          ],
+          "max_meters": [
+            4.695000171661377,
+            6.324983596801758,
+            4.40500020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a458db80bfbb9af63c7f07135609813e53154a24689ecd7dc0dc34465dc88537"
+        },
+        "R1": {
+          "triangles": 306,
+          "vertices": 614,
+          "materials": 1,
+          "min_meters": [
+            -7.074999809265137,
+            0.0,
+            -3.015000343322754
+          ],
+          "max_meters": [
+            4.695000171661377,
+            6.318052768707275,
+            4.315999984741211
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a35e4ec66fe9e5791eacabf1a8d191bfccd08387f164c08325a7e5f087aa236a"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -7.074999809265137,
+            0.0,
+            -3.015000104904175
+          ],
+          "max_meters": [
+            4.695000171661377,
+            6.334743976593018,
+            4.315999984741211
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f1b7716a49aac4348f0c02a00e3618a1dc9252d3562a3dc308e89e0283583d28"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -7.024364471435547,
+            0.0,
+            -2.929745674133301
+          ],
+          "max_meters": [
+            4.6089301109313965,
+            3.945218563079834,
+            4.144499778747559
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97ac82ad16ee6f736d3686434597f949b22763ee91192732629711d9567e48b9"
+        },
+        "damaged": {
+          "triangles": 321,
+          "vertices": 645,
+          "materials": 1,
+          "min_meters": [
+            -7.074999809265137,
+            0.0,
+            -3.015000343322754
+          ],
+          "max_meters": [
+            4.695000171661377,
+            6.223994255065918,
+            4.315999984741211
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7dcd5d84cf6bd5644e8dad56641cc90dcf87cfd109aa13ea136b85bf3257a4f1"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.514999866485596,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            4.514999866485596,
+            0.8299999833106995,
+            2.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa792ddefdb512ff0e32b1c916e70a19fa76ce0dbef09e83ed58f5a0252e22e7"
+        }
+      }
+    },
+    {
+      "id": "BLD-001443",
+      "name": "Tropical Delta River Trading House",
+      "geometry_signature": "Tropical Delta River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001443 Tropical Delta River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001443_MASTER",
+          "triangles": 1370,
+          "vertices": 2742
+        },
+        "R0": {
+          "object": "BLD-001443_R0",
+          "triangles": 878,
+          "vertices": 1758
+        },
+        "R1": {
+          "object": "BLD-001443_R1",
+          "triangles": 330,
+          "vertices": 662
+        },
+        "R2": {
+          "object": "BLD-001443_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001443_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001443_damaged",
+          "triangles": 345
+        },
+        "ruined": {
+          "object": "BLD-001443_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 878,
+          "vertices": 1758,
+          "materials": 1,
+          "min_meters": [
+            -7.539999961853027,
+            0.0,
+            -2.700000047683716
+          ],
+          "max_meters": [
+            4.881999969482422,
+            6.297999858856201,
+            4.119999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b67cc487ca0473b88b1297fbc07c069c98b9c5195e01ae5ec24dc822c04092d"
+        },
+        "R1": {
+          "triangles": 330,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -7.539999961853027,
+            0.0,
+            -2.700000047683716
+          ],
+          "max_meters": [
+            4.860000133514404,
+            6.297999858856201,
+            4.031000137329102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7274c1aa1510f33608a45100bbc6de8eae749cb0d688b7d48ab99325c906696"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -7.539999961853027,
+            0.0,
+            -2.700000047683716
+          ],
+          "max_meters": [
+            4.860000133514404,
+            6.2179999351501465,
+            4.031000137329102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4af6380d1ab62f8d494f24a43b71dc2749190e7adb111f5bb04330d6dfc31ec"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -7.459364414215088,
+            0.0,
+            -2.6447455883026123
+          ],
+          "max_meters": [
+            4.803930282592773,
+            3.7392184734344482,
+            3.859499931335449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6c1caefe24214b3533ede6e7dbeae1dc5a6a531448f53f5c3da4b09a178d454"
+        },
+        "damaged": {
+          "triangles": 345,
+          "vertices": 693,
+          "materials": 1,
+          "min_meters": [
+            -7.539999961853027,
+            0.0,
+            -2.700000047683716
+          ],
+          "max_meters": [
+            4.860000133514404,
+            6.297999858856201,
+            4.031000137329102
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b93e180f69f085d1f10cab37fc9fcc11fe0a7c5d5a47d4ccf4f6608809bbc731"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.710000038146973,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            4.710000038146973,
+            0.9399999976158142,
+            2.549999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cee583168dfe03b1a4138bde9282fd3a87cf9f408840f17874a44fb569bf7250"
+        }
+      }
+    },
+    {
+      "id": "BLD-001444",
+      "name": "Temperate Delta River Trading House",
+      "geometry_signature": "Temperate Delta River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001444 Temperate Delta River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001444_MASTER",
+          "triangles": 1394,
+          "vertices": 2790
+        },
+        "R0": {
+          "object": "BLD-001444_R0",
+          "triangles": 902,
+          "vertices": 1806
+        },
+        "R1": {
+          "object": "BLD-001444_R1",
+          "triangles": 306,
+          "vertices": 614
+        },
+        "R2": {
+          "object": "BLD-001444_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001444_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001444_damaged",
+          "triangles": 321
+        },
+        "ruined": {
+          "object": "BLD-001444_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 902,
+          "vertices": 1806,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            7.135000228881836,
+            6.202983379364014,
+            4.364999771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a5d7debe58a4813d1074a8e496c34ca39a5e5a45d2d3395ce1f47f7e65649bb"
+        },
+        "R1": {
+          "triangles": 306,
+          "vertices": 614,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            7.135000228881836,
+            6.196052551269531,
+            4.276000022888184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e5fac852bf0f2cd9e106618077ba603e63878c085771594651c0c2d80130bbe"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            7.135000228881836,
+            6.212743759155273,
+            4.276000022888184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c5f6b28716c8b9e64e47d54c1cac9a1054130c4da28728fbbea168340b0cee6"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.194364070892334,
+            0.0,
+            -2.8897457122802734
+          ],
+          "max_meters": [
+            7.078930377960205,
+            4.083218574523926,
+            4.104499816894531
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64e9605ee131047578c882c95b70cf28dbda005f507a50f2270ee93d95805261"
+        },
+        "damaged": {
+          "triangles": 321,
+          "vertices": 645,
+          "materials": 1,
+          "min_meters": [
+            -4.275000095367432,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            7.135000228881836,
+            6.101994514465332,
+            4.276000022888184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d3a6060cf138db3ca5c7a169b248e25986f4479ac729559a3a648855c3b0ecd"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.09499979019165,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            4.09499979019165,
+            0.8299999833106995,
+            2.7950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54ccc5400ad69017b006631a4dc6a7003e59984be4850078e9a1c412970c2a82"
+        }
+      }
+    },
+    {
+      "id": "BLD-001445",
+      "name": "Seasonal Floodplain River Trading House",
+      "geometry_signature": "Seasonal Floodplain River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001445 Seasonal Floodplain River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001445_MASTER",
+          "triangles": 1450,
+          "vertices": 2900
+        },
+        "R0": {
+          "object": "BLD-001445_R0",
+          "triangles": 958,
+          "vertices": 1916
+        },
+        "R1": {
+          "object": "BLD-001445_R1",
+          "triangles": 362,
+          "vertices": 724
+        },
+        "R2": {
+          "object": "BLD-001445_R2",
+          "triangles": 160,
+          "vertices": 320
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001445_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001445_damaged",
+          "triangles": 366
+        },
+        "ruined": {
+          "object": "BLD-001445_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 958,
+          "vertices": 1916,
+          "materials": 1,
+          "min_meters": [
+            -6.78000020980835,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            4.610000133514404,
+            6.216983318328857,
+            4.25
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d57e8e791bc851a0f08707a92012999ce01b2c4106e682b1e289cafb64960145"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 724,
+          "materials": 1,
+          "min_meters": [
+            -6.78000020980835,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            4.610000133514404,
+            6.210052490234375,
+            4.160999774932861
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "276e73f58fc2b9fd11c733d12444c16c737554a1e544ac1bfd3b2adbb62d33b8"
+        },
+        "R2": {
+          "triangles": 160,
+          "vertices": 320,
+          "materials": 1,
+          "min_meters": [
+            -6.78000020980835,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            4.610000133514404,
+            6.226743698120117,
+            4.160999774932861
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b0c953d7736b3f5644a61031739ab724c1ebc3d9e642ed3363aecf46d06ab8cd"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.699364185333252,
+            0.0,
+            -2.7747457027435303
+          ],
+          "max_meters": [
+            4.523930072784424,
+            3.9672183990478516,
+            3.989500045776367
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c137192abd7097ac7baa054981ede6a6251c9631154f95031d1420a57939159"
+        },
+        "damaged": {
+          "triangles": 366,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -6.78000020980835,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            4.610000133514404,
+            6.115994453430176,
+            4.160999774932861
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9761c0e003ceaf7e2995a75f1021fad4f66540c6a76e1943cbc5a3fd013007d2"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.429999828338623,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            4.429999828338623,
+            0.9399999976158142,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99d49b232691189bf28403def4cb95e29e807a92da32f8a51c2e6871c4f1ef2c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001446",
+      "name": "High Sediment River River Trading House",
+      "geometry_signature": "High Sediment River River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001446 High Sediment River River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001446_MASTER",
+          "triangles": 1418,
+          "vertices": 2838
+        },
+        "R0": {
+          "object": "BLD-001446_R0",
+          "triangles": 926,
+          "vertices": 1854
+        },
+        "R1": {
+          "object": "BLD-001446_R1",
+          "triangles": 330,
+          "vertices": 662
+        },
+        "R2": {
+          "object": "BLD-001446_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001446_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001446_damaged",
+          "triangles": 345
+        },
+        "ruined": {
+          "object": "BLD-001446_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 926,
+          "vertices": 1854,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            7.159999847412109,
+            6.140983581542969,
+            4.019999980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "843510d468271ec2ed1981d88ff821034acd841791276bebf2abdf67a66e8bf3"
+        },
+        "R1": {
+          "triangles": 330,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            7.159999847412109,
+            6.134052753448486,
+            3.930999994277954
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "813027af18ac99d4d313a0e548e325fba10e5bd4a7c5f992fc7535a80a8693ac"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            7.159999847412109,
+            6.1507439613342285,
+            3.930999994277954
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcd2f1eb18fadd8dd766043062ee8e9aaa9dda546277d6a33aff49b10dc2820b"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.699364185333252,
+            0.0,
+            -2.544745683670044
+          ],
+          "max_meters": [
+            7.1039299964904785,
+            3.761218547821045,
+            3.759500026702881
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de8b61cfc026770ad2a04c847bb2245b59bd2f020023258be3786fbc394b282f"
+        },
+        "damaged": {
+          "triangles": 345,
+          "vertices": 693,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            7.159999847412109,
+            6.039994716644287,
+            3.930999994277954
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d390e2a07e3f28534efc20fc28fe981684768d0ebcb885831f828645f6452ceb"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.599999904632568,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            4.599999904632568,
+            0.8299999833106995,
+            2.450000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26f510e86adc17d5ab45b61a8813c3127ee005e901b53e34dbb2aff89600b878"
+        }
+      }
+    },
+    {
+      "id": "BLD-001447",
+      "name": "Cold River River Trading House",
+      "geometry_signature": "Cold River River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001447 Cold River River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001447_MASTER",
+          "triangles": 1450,
+          "vertices": 2900
+        },
+        "R0": {
+          "object": "BLD-001447_R0",
+          "triangles": 958,
+          "vertices": 1916
+        },
+        "R1": {
+          "object": "BLD-001447_R1",
+          "triangles": 362,
+          "vertices": 724
+        },
+        "R2": {
+          "object": "BLD-001447_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001447_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001447_damaged",
+          "triangles": 366
+        },
+        "ruined": {
+          "object": "BLD-001447_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 958,
+          "vertices": 1916,
+          "materials": 1,
+          "min_meters": [
+            -4.425000190734863,
+            0.0,
+            -3.0799999237060547
+          ],
+          "max_meters": [
+            7.074999809265137,
+            7.27400016784668,
+            4.46999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b144d807849ebab19599a60d9c4092eecfa7ac809d8d9ce6392987c17917e6d"
+        },
+        "R1": {
+          "triangles": 362,
+          "vertices": 724,
+          "materials": 1,
+          "min_meters": [
+            -4.425000190734863,
+            0.0,
+            -3.0799999237060547
+          ],
+          "max_meters": [
+            7.074999809265137,
+            7.27400016784668,
+            4.38100004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5ce733b7262fd8721c8bd423d0f8af21d9732e369a5a9d2a5532905c4fda322"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -4.425000190734863,
+            0.0,
+            -3.0799999237060547
+          ],
+          "max_meters": [
+            7.074999809265137,
+            7.193999767303467,
+            4.38100004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e05c037f744e5ea7fb0c51e6237c7ce4f9be8cf966b94c6715686a54aed9489a"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.344364166259766,
+            0.0,
+            -2.9947457313537598
+          ],
+          "max_meters": [
+            6.9889302253723145,
+            4.015218734741211,
+            4.209499835968018
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8115aeb359637df45a4e6e7c04355da504b347d6d87121781843e29d6f18b41c"
+        },
+        "damaged": {
+          "triangles": 366,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -4.425000190734863,
+            0.0,
+            -3.0799999237060547
+          ],
+          "max_meters": [
+            7.074999809265137,
+            7.27400016784668,
+            4.38100004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a664a8b49de331f397ccff0855fbc1f6b14445f01fa3eeb6b23e2266ef21969"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.244999885559082,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            4.244999885559082,
+            0.9399999976158142,
+            2.9000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a116e8f422fd37ecbc3d6d315f97633b60612bf26ea0f791825ae0675b0119bc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001448",
+      "name": "Reed-Fringed Bank River Trading House",
+      "geometry_signature": "Reed-Fringed Bank River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001448 Reed-Fringed Bank River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001448_MASTER",
+          "triangles": 1314,
+          "vertices": 2632
+        },
+        "R0": {
+          "object": "BLD-001448_R0",
+          "triangles": 822,
+          "vertices": 1648
+        },
+        "R1": {
+          "object": "BLD-001448_R1",
+          "triangles": 274,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001448_R2",
+          "triangles": 120,
+          "vertices": 244
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001448_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001448_damaged",
+          "triangles": 300
+        },
+        "ruined": {
+          "object": "BLD-001448_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 822,
+          "vertices": 1648,
+          "materials": 1,
+          "min_meters": [
+            -7.809999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            4.941999912261963,
+            5.812982559204102,
+            4.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03df2ac08e59171cedf39439c5d036dbd66b6f1ed60cfe0ab1ab469935eb6780"
+        },
+        "R1": {
+          "triangles": 274,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -7.809999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            4.920000076293945,
+            5.811323642730713,
+            4.0960001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c54e6f41491beb1de23975f5fe3f2319df3d42a7623897728cb53672132cdc6"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 244,
+          "materials": 1,
+          "min_meters": [
+            -7.809999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            4.920000076293945,
+            5.811323642730713,
+            4.0960001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a9ef357fecdcdb5901d26df5e42cc9972fccf84884736ba33f9619921e417e5"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -7.759364128112793,
+            0.0,
+            -2.7097456455230713
+          ],
+          "max_meters": [
+            4.8639302253723145,
+            3.809218406677246,
+            3.924499988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7548edfe8a34040cd7497d69817000ce86a00c7cb9e2df5c123c9cb291a7061"
+        },
+        "damaged": {
+          "triangles": 300,
+          "vertices": 602,
+          "materials": 1,
+          "min_meters": [
+            -7.809999942779541,
+            0.0,
+            -2.765000104904175
+          ],
+          "max_meters": [
+            4.920000076293945,
+            5.811323642730713,
+            4.0960001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce025e969765f6418fa2700ad553df86542e67366fb1f179c41364eccd65e0d8"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.769999980926514,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            4.769999980926514,
+            0.8299999833106995,
+            2.615000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "badbd2945cf9171d6bbb0852e1563c18016e3bc4ad6d002a442789ea58b9ccd3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001449",
+      "name": "Urban Canal River Trading House",
+      "geometry_signature": "Urban Canal River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001449 Urban Canal River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001449_MASTER",
+          "triangles": 1474,
+          "vertices": 2948
+        },
+        "R0": {
+          "object": "BLD-001449_R0",
+          "triangles": 982,
+          "vertices": 1964
+        },
+        "R1": {
+          "object": "BLD-001449_R1",
+          "triangles": 386,
+          "vertices": 772
+        },
+        "R2": {
+          "object": "BLD-001449_R2",
+          "triangles": 172,
+          "vertices": 344
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001449_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001449_damaged",
+          "triangles": 390
+        },
+        "ruined": {
+          "object": "BLD-001449_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1964,
+          "materials": 1,
+          "min_meters": [
+            -6.375,
+            0.0,
+            -2.690000057220459
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.9720001220703125,
+            4.079999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d2340562b814ed616cd52b56b5f18ad36d49b4e5890a575db868321c477adfd"
+        },
+        "R1": {
+          "triangles": 386,
+          "vertices": 772,
+          "materials": 1,
+          "min_meters": [
+            -6.375,
+            0.0,
+            -2.690000057220459
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.9720001220703125,
+            3.990999937057495
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6e1528c3b75b9122fc63ec49ef0df5b1c4baa638ef3dda80855b977ee51fddf"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 344,
+          "materials": 1,
+          "min_meters": [
+            -6.375,
+            0.0,
+            -2.690000057220459
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.892000198364258,
+            3.990999937057495
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df6df8d8a211efa9b3f95ccb055a1da4319388572823efaee6a768ec2f47020b"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -6.2943644523620605,
+            0.0,
+            -2.604745626449585
+          ],
+          "max_meters": [
+            4.118930339813232,
+            4.1532182693481445,
+            3.819499969482422
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b71abf4573d3eb7cfd742840260cddfdd460ee75d93af0eb9a5bc3d47f12d27"
+        },
+        "damaged": {
+          "triangles": 390,
+          "vertices": 784,
+          "materials": 1,
+          "min_meters": [
+            -6.375,
+            0.0,
+            -2.690000057220459
+          ],
+          "max_meters": [
+            4.204999923706055,
+            6.9720001220703125,
+            3.990999937057495
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2dd0e6ba388a7e6a7fbb62108107835e2942186b16bf33a0d5bf1c07d7244a3"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.025000095367432,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            4.025000095367432,
+            0.9399999976158142,
+            2.509999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07bf13975e33290bad7ef70bdd70e8c22279e715f42a3b3e50613beaa37712c1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001450",
+      "name": "Mountain River River Trading House",
+      "geometry_signature": "Mountain River River Trading House / Twin counters and low store wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001450 Mountain River River Trading House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001450_MASTER",
+          "triangles": 1418,
+          "vertices": 2838
+        },
+        "R0": {
+          "object": "BLD-001450_R0",
+          "triangles": 926,
+          "vertices": 1854
+        },
+        "R1": {
+          "object": "BLD-001450_R1",
+          "triangles": 330,
+          "vertices": 662
+        },
+        "R2": {
+          "object": "BLD-001450_R2",
+          "triangles": 140,
+          "vertices": 282
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001450_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001450_damaged",
+          "triangles": 345
+        },
+        "ruined": {
+          "object": "BLD-001450_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 926,
+          "vertices": 1854,
+          "materials": 1,
+          "min_meters": [
+            -4.554999828338623,
+            0.0,
+            -2.9200000762939453
+          ],
+          "max_meters": [
+            6.934999942779541,
+            7.026983737945557,
+            4.309999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "818448ee2388ee24564adec07a08f2bba9942945a19ccad9114e038425870a4c"
+        },
+        "R1": {
+          "triangles": 330,
+          "vertices": 662,
+          "materials": 1,
+          "min_meters": [
+            -4.554999828338623,
+            0.0,
+            -2.9200000762939453
+          ],
+          "max_meters": [
+            6.934999942779541,
+            7.020052909851074,
+            4.2210001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47da035dc1ac8d6066d1f97ffaeacf262f6a9ec56ace208e142419a8ff24d2d1"
+        },
+        "R2": {
+          "triangles": 140,
+          "vertices": 282,
+          "materials": 1,
+          "min_meters": [
+            -4.554999828338623,
+            0.0,
+            -2.9200000762939453
+          ],
+          "max_meters": [
+            6.934999942779541,
+            7.036744117736816,
+            4.2210001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1962127211d0fdb7c86efb9f8d53eba7404f146105e5708770de6a6bb1fed768"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.474364280700684,
+            0.0,
+            -2.8347456455230713
+          ],
+          "max_meters": [
+            6.87893009185791,
+            3.947218418121338,
+            4.049499988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b54ece064661b21c0b2f12e0a6f08bad9ff4ce578dc6c7f8ef9fdd03e44db5e"
+        },
+        "damaged": {
+          "triangles": 345,
+          "vertices": 693,
+          "materials": 1,
+          "min_meters": [
+            -4.554999828338623,
+            0.0,
+            -2.9200000762939453
+          ],
+          "max_meters": [
+            6.934999942779541,
+            6.925994396209717,
+            4.2210001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "779521936c803c60cfbd3c769f01c7e2b22f098cdfde91b45eb643042b6db94a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.375,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            4.375,
+            0.8299999833106995,
+            2.740000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d404b5bf410f0f7707a4e5ad373e20c3c0530d632bd3edd0aa7661d9e4fdfcc"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "River_Trading_Houses_145_map.png",
+    "rects_pixels": {
+      "BLD-001441": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001442": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001443": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001444": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001445": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001446": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001447": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001448": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001449": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001450": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001441",
+      "BLD-001450"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

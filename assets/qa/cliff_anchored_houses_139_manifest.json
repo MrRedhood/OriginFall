@@ -1,0 +1,1574 @@
+{
+  "pack": "Cliff_Anchored_Houses_139",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001381",
+      "name": "Granite Highlands Cliff Anchored House",
+      "geometry_signature": "Granite Highlands Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001381 Granite Highlands Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001381_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001381_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001381_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001381_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001381_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001381_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001381_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.4000000953674316,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            3.4000000953674316,
+            7.53000020980835,
+            4.992499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d39c3737dbce6726f34858a41bee1b98d2555be151dd7dbbb3c1a3356a0acf61"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -3.4000000953674316,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            3.4000000953674316,
+            7.53000020980835,
+            4.992499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91ddca2ae9475fc8ae2f6e97af0ef4fb31c4d030de0e7d84eec065158386cdf4"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.4000000953674316,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            3.4000000953674316,
+            7.449999809265137,
+            4.992499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41bdd8b06930c8a5925d3d8f6910c5f7b892fb0a6724e71d821876599c876b43"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.4000000953674316,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            3.4000000953674316,
+            4.961218357086182,
+            3.390000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "23bcbbf1c14e58103860626b5ac79a8c849c147865357cc5c18019c0a8d8041a"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -3.4000000953674316,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            3.4000000953674316,
+            7.53000020980835,
+            4.992499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa6ed0bf832da4b8540411ce3b23ead0aa0c61b47c19110d366967b55f344d3a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.890000104904175,
+            0.0,
+            -1.9700000286102295
+          ],
+          "max_meters": [
+            2.890000104904175,
+            0.9399999976158142,
+            1.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6fc6e0305f1fcf5a05d33efefa103e4ae298bb29f13a994a840a856a01e685f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001382",
+      "name": "Limestone Ridge Cliff Anchored House",
+      "geometry_signature": "Limestone Ridge Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001382 Limestone Ridge Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001382_MASTER",
+          "triangles": 1506,
+          "vertices": 3008
+        },
+        "R0": {
+          "object": "BLD-001382_R0",
+          "triangles": 1134,
+          "vertices": 2264
+        },
+        "R1": {
+          "object": "BLD-001382_R1",
+          "triangles": 486,
+          "vertices": 976
+        },
+        "R2": {
+          "object": "BLD-001382_R2",
+          "triangles": 200,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001382_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001382_damaged",
+          "triangles": 512
+        },
+        "ruined": {
+          "object": "BLD-001382_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1134,
+          "vertices": 2264,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -2.6500000953674316
+          ],
+          "max_meters": [
+            3.744999885559082,
+            8.003999710083008,
+            5.352499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e9e13bf83af5f3d0794436485b5504b074c1b02d3b69d78ee9aa08a2146b350"
+        },
+        "R1": {
+          "triangles": 486,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -2.6500000953674316
+          ],
+          "max_meters": [
+            3.744999885559082,
+            8.003999710083008,
+            5.352499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2c46ef17af346ad36bdfb29ad72bf964cb5832ea2e2d428f7a5146418005f7ff"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -2.6500000953674316
+          ],
+          "max_meters": [
+            3.744999885559082,
+            7.923999786376953,
+            5.352499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a589e69e226d77073d9e7fc80be611d1214951106db9fbfe7f6733bbeeb0c5b1"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -5.744364261627197,
+            0.0,
+            -2.6500000953674316
+          ],
+          "max_meters": [
+            3.744999885559082,
+            5.305218696594238,
+            3.75
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "28b4a6f5ea2b51dd938b134de7c0e15714776c007da1945834418c2b001e4272"
+        },
+        "damaged": {
+          "triangles": 512,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -5.795000076293945,
+            0.0,
+            -2.6500000953674316
+          ],
+          "max_meters": [
+            3.744999885559082,
+            8.003999710083008,
+            5.352499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fcf227a69fec012c23c1076e73666361a9d388b1b463dfe9bc238b26cad1c7b"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.234999895095825,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.234999895095825,
+            0.8299999833106995,
+            2.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac115b9be8b836eebe7af5e85533bc6af17507952d9e294a8721a5bdb60903dc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001383",
+      "name": "Alpine Meadow Cliff Anchored House",
+      "geometry_signature": "Alpine Meadow Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001383 Alpine Meadow Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001383_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001383_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001383_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001383_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001383_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001383_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001383_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.940000057220459,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            3.940000057220459,
+            7.4079999923706055,
+            5.067500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a12e41b2e8cccc1241143873242b014f870172f65f0fe281cee76f12d8e998d9"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -3.940000057220459,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            3.940000057220459,
+            7.4079999923706055,
+            5.067500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3460b3c3f3a5b8d60dbdfd43a24c63e3e25cbac85235d8d57c32d9f9a7405e8"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.940000057220459,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            3.940000057220459,
+            7.328000068664551,
+            5.067500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "406e137d8e97cea72b6220687eca06a87d654de0c49f1a506414935df3efeccc"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.940000057220459,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            3.940000057220459,
+            5.099218368530273,
+            3.4649999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c479d3173199740ed2091f97ad3a7692dc0507fae6b12ed7794eeb338f1083c0"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -3.940000057220459,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            3.940000057220459,
+            7.4079999923706055,
+            5.067500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7db91a2cff7cfeff74df477c05bfa7593198accd9001a652f631ae171c0b9fc"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.430000066757202,
+            0.0,
+            -2.0450000762939453
+          ],
+          "max_meters": [
+            3.430000066757202,
+            0.9399999976158142,
+            2.0450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "804edba50f4e0b2c841b7360638224a83aedb304d30e8be35d777d0a724b29d5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001384",
+      "name": "Subalpine Forest Cliff Anchored House",
+      "geometry_signature": "Subalpine Forest Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001384 Subalpine Forest Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001384_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001384_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001384_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001384_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001384_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001384_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001384_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.325000047683716,
+            7.881999969482422,
+            5.3125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d99713276ab24738ea82395206fa503ea80450adc24b252b2f95314cef6e4384"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.325000047683716,
+            7.881999969482422,
+            5.3125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "be864f7c69ebced6de74df045f958f3e711438d5c2aedf6657dd98c92c3100e4"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.325000047683716,
+            7.802000045776367,
+            5.3125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd4c8448564f4fe1014276295484f0f41bc129d74f69659486497ad7bdd26d4d"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.325000047683716,
+            5.44321870803833,
+            3.7100000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6cf22194511b645da8acd506d32271efd4498f6f880373ffa6dabe6a6449a698"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -3.325000047683716,
+            0.0,
+            -2.609999895095825
+          ],
+          "max_meters": [
+            3.325000047683716,
+            7.881999969482422,
+            5.3125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12ba246d555b6fd1fcc5a1293c901f778b0eaa0f141c9997b51f6df5b7b66782"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.815000057220459,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            2.815000057220459,
+            0.8299999833106995,
+            2.2899999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5400638f1dbda43fd115aea01fe596d7a74384135b3d5d9ce190e0c71ce2c4a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001385",
+      "name": "Permafrost Mountain Cliff Anchored House",
+      "geometry_signature": "Permafrost Mountain Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001385 Permafrost Mountain Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001385_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001385_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001385_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001385_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001385_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001385_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001385_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.6600000858306885,
+            8.326000213623047,
+            5.197500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69916551b8ce3bdccbaf8a944ec417cb7f48476e49c0d7a55b8fa52139540b3f"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.6600000858306885,
+            8.326000213623047,
+            5.197500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "74c9be40033f3b3d7a4033cd4f91544deb43f020edbe31218668980f127d2431"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.6600000858306885,
+            8.246000289916992,
+            5.197500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "014f90710aa0ba1efe5a9f3bc7663748043541ca1616303c3b3ab9d84951b2fd"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.6600000858306885,
+            5.237218379974365,
+            3.5950000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d05b01a68d04643deda7a441360c96c28fd7b9161b0174f67b29e172c716297"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -3.6600000858306885,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            3.6600000858306885,
+            8.326000213623047,
+            5.197500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7dfe46b55a6a88881c429f4a9ff4c5ba35e0960c2b86e7beddaae3f9cd4ba43"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.174999952316284
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            0.9399999976158142,
+            2.174999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05a88e665a811968f040e8cf0d4d2a1c0744c2f8e164aee72286d8aa65c0792f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001386",
+      "name": "Rainy Highland Cliff Anchored House",
+      "geometry_signature": "Rainy Highland Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001386 Rainy Highland Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001386_MASTER",
+          "triangles": 1506,
+          "vertices": 3008
+        },
+        "R0": {
+          "object": "BLD-001386_R0",
+          "triangles": 1134,
+          "vertices": 2264
+        },
+        "R1": {
+          "object": "BLD-001386_R1",
+          "triangles": 486,
+          "vertices": 976
+        },
+        "R2": {
+          "object": "BLD-001386_R2",
+          "triangles": 200,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001386_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001386_damaged",
+          "triangles": 512
+        },
+        "ruined": {
+          "object": "BLD-001386_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1134,
+          "vertices": 2264,
+          "materials": 1,
+          "min_meters": [
+            -3.8299999237060547,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.880000114440918,
+            7.730000019073486,
+            4.96750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db7ede19822802209431c95db6adb5b7ef6c6fe8d8c0a4e41c3a1baf94bfdbbd"
+        },
+        "R1": {
+          "triangles": 486,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -3.8299999237060547,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.880000114440918,
+            7.730000019073486,
+            4.96750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a890cd21e3a32ea674a59a9373fb2e361b401026afe7c9c59be52cdf71f896d"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -3.8299999237060547,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.880000114440918,
+            7.650000095367432,
+            4.96750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2f30bd299380f0d61ffcccf48d2c1fbd2362a389fed11061d64fc7a0e751c71"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.8299999237060547,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.823930263519287,
+            5.031218528747559,
+            3.365000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b10af88d47a4676f88bba7002938c9286c79d9592c0b7a2c4ec56912e1b8fc4c"
+        },
+        "damaged": {
+          "triangles": 512,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -3.8299999237060547,
+            0.0,
+            -2.265000104904175
+          ],
+          "max_meters": [
+            5.880000114440918,
+            7.730000019073486,
+            4.96750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92f1d8cedf1d51a217d2fd4e76de27ad13b8a2cd3fafbd9200420a706068a233"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.319999933242798,
+            0.0,
+            -1.9450000524520874
+          ],
+          "max_meters": [
+            3.319999933242798,
+            0.8299999833106995,
+            1.9450000524520874
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d6d7372abcc74ce1d7d0fe680bda90c5f948927c890fc19bb6c2e802b1ce6e02"
+        }
+      }
+    },
+    {
+      "id": "BLD-001387",
+      "name": "Seismic Mountain Cliff Anchored House",
+      "geometry_signature": "Seismic Mountain Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001387 Seismic Mountain Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001387_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001387_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001387_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001387_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001387_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001387_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001387_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.4749999046325684,
+            0.0,
+            -2.7149999141693115
+          ],
+          "max_meters": [
+            3.4749999046325684,
+            7.684000015258789,
+            5.417500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "64f253c3d6c6bd982d2d8f6392252a4a05f11a8de0401c6024824ecc2150e177"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -3.4749999046325684,
+            0.0,
+            -2.7149999141693115
+          ],
+          "max_meters": [
+            3.4749999046325684,
+            7.684000015258789,
+            5.417500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c86db3f8863ccde59de7e4c7fdbea1ddbd8efd1e6720e6c9d6d8d338a53cf98"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.4749999046325684,
+            0.0,
+            -2.7149999141693115
+          ],
+          "max_meters": [
+            3.4749999046325684,
+            7.604000091552734,
+            5.417500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c6c051e05326b649bae4ee121253d7d3f20fbe7c90c78ea664e05a6fa30a7eb"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.4749999046325684,
+            0.0,
+            -2.7149999141693115
+          ],
+          "max_meters": [
+            3.4749999046325684,
+            5.375218391418457,
+            3.815000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b58faf3686fe7618ba29f3db43e5937b33a887f68282d7cb9dc6d67631038236"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -3.4749999046325684,
+            0.0,
+            -2.7149999141693115
+          ],
+          "max_meters": [
+            3.4749999046325684,
+            7.684000015258789,
+            5.417500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d452a0a00352ca480dd5c62f21e171b308b24094301a184163dff57f59cf7eb0"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.9649999141693115,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            2.9649999141693115,
+            0.9399999976158142,
+            2.3949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "801bf80a4e7771a476bf24ce12d7a0c78522c9a83009b4c2f8a36af40bd25ba4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001388",
+      "name": "Volcanic Highland Cliff Anchored House",
+      "geometry_signature": "Volcanic Highland Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001388 Volcanic Highland Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001388_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001388_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001388_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001388_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001388_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001388_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001388_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -4.0,
+            0.0,
+            -2.430000066757202
+          ],
+          "max_meters": [
+            4.0,
+            8.128000259399414,
+            5.132500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c77a008239fe9ea726438ff9c2f49cc67879f2937ac38a8cffe4804c04b42dd6"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -4.0,
+            0.0,
+            -2.430000066757202
+          ],
+          "max_meters": [
+            4.0,
+            8.128000259399414,
+            5.132500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6ef683860d78bd2248658b54c88397ced32d0bfe3c5321201623e85e5568ba6"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -4.0,
+            0.0,
+            -2.430000066757202
+          ],
+          "max_meters": [
+            4.0,
+            8.04800033569336,
+            5.132500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6428eddeb2e59bba9d5b8f47c3a93e293a1bed4a5f8991ef39f9613d7872f659"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -4.0,
+            0.0,
+            -2.430000066757202
+          ],
+          "max_meters": [
+            4.0,
+            5.16921854019165,
+            3.5299999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70b3857d72539e0c43f09e6b8716f95549b230d290e089e35d34ed490ad1c49e"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -4.0,
+            0.0,
+            -2.430000066757202
+          ],
+          "max_meters": [
+            4.0,
+            8.128000259399414,
+            5.132500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3eda567a4c0889caebe7d5cac1f31807867c2802da9d46b011892029ad9bb5a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.490000009536743,
+            0.0,
+            -2.109999895095825
+          ],
+          "max_meters": [
+            3.490000009536743,
+            0.8299999833106995,
+            2.109999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ba4239c5033a4c0d0e3d9868e5f8fa69654a72dc79dda3a144d5b8c408277c4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001389",
+      "name": "Windy Pass Cliff Anchored House",
+      "geometry_signature": "Windy Pass Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001389 Windy Pass Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001389_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001389_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001389_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001389_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001389_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001389_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001389_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            3.255000114440918,
+            8.081999778747559,
+            5.027500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc66ad31a600794fa529bbe04a1986709d9a2129a13812c9f546d7d45d4d7f03"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            3.255000114440918,
+            8.081999778747559,
+            5.027500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73b52bbfd7c3376a28c099a59a0060fbac68a331dd1bdf1f0adb84c0190927bd"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            3.255000114440918,
+            8.001999855041504,
+            5.027500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3f8a762e5c417f25ef331ea7dd993b67c9a0b4b08b511446ae5c0efc7c0c6d2"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            3.255000114440918,
+            5.513218402862549,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "158531c785a88f3833a088e1b2051fd02e8bf21daff2d826da876d05a9823176"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            3.255000114440918,
+            8.081999778747559,
+            5.027500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f2a7bb87c138326c9e0e819a2eb0f244e5fd131ed7ed9914ee6bc0ddca6667c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.744999885559082,
+            0.0,
+            -2.005000114440918
+          ],
+          "max_meters": [
+            2.744999885559082,
+            0.9399999976158142,
+            2.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d605fd332de8648b1df1de8ff8dff1f605493af2d997fce179e96c4c41ddb79d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001390",
+      "name": "Steep Terrace Cliff Anchored House",
+      "geometry_signature": "Steep Terrace Cliff Anchored House / Braced cantilever gallery and high stair",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001390 Steep Terrace Cliff Anchored House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001390_MASTER",
+          "triangles": 1506,
+          "vertices": 3008
+        },
+        "R0": {
+          "object": "BLD-001390_R0",
+          "triangles": 1134,
+          "vertices": 2264
+        },
+        "R1": {
+          "object": "BLD-001390_R1",
+          "triangles": 486,
+          "vertices": 976
+        },
+        "R2": {
+          "object": "BLD-001390_R2",
+          "triangles": 200,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001390_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001390_damaged",
+          "triangles": 512
+        },
+        "ruined": {
+          "object": "BLD-001390_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1134,
+          "vertices": 2264,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.65500020980835,
+            8.906000137329102,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3b27b5a0edcf9dee6a4464ae8893de9608db4f357ae55524d26da2a57a13ce9"
+        },
+        "R1": {
+          "triangles": 486,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.65500020980835,
+            8.906000137329102,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27515f82a2475496b95b012bb3980a11a6a0383097e39cd74d3a1b7fa0d186d6"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.65500020980835,
+            8.826000213623047,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1b5aa473bac10beb98691df1b6f819ab5e9774659d2b9c5293addf7ed87afd3"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.598930358886719,
+            5.68721866607666,
+            3.6549999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "388c04f0e15665a36fae435f7478825059d47738f32043d0fff10b46e1dd509d"
+        },
+        "damaged": {
+          "triangles": 512,
+          "vertices": 1026,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.65500020980835,
+            8.906000137329102,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "951764cc5c10b84e0dea0bcc05288e114a053ef4e62272479358a0978055be33"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.0950000286102295,
+            0.0,
+            -2.234999895095825
+          ],
+          "max_meters": [
+            3.0950000286102295,
+            0.8299999833106995,
+            2.234999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d1465b4d2ea498445b7b7f239e59cfbb80af1dd1a18c70d60a7c652e4ea9fcd"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Cliff_Anchored_Houses_139_map.png",
+    "rects_pixels": {
+      "BLD-001381": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001382": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001383": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001384": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001385": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001386": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001387": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001388": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001389": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001390": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001381",
+      "BLD-001390"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

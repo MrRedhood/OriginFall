@@ -1,0 +1,1574 @@
+{
+  "pack": "Terraced_Hillside_Homes_137",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001361",
+      "name": "Granite Highlands Terraced Hillside Home",
+      "geometry_signature": "Granite Highlands Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001361 Granite Highlands Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001361_MASTER",
+          "triangles": 1552,
+          "vertices": 3104
+        },
+        "R0": {
+          "object": "BLD-001361_R0",
+          "triangles": 1060,
+          "vertices": 2120
+        },
+        "R1": {
+          "object": "BLD-001361_R1",
+          "triangles": 496,
+          "vertices": 992
+        },
+        "R2": {
+          "object": "BLD-001361_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001361_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001361_damaged",
+          "triangles": 512
+        },
+        "ruined": {
+          "object": "BLD-001361_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1060,
+          "vertices": 2120,
+          "materials": 1,
+          "min_meters": [
+            -3.8849000930786133,
+            0.0,
+            -2.397599935531616
+          ],
+          "max_meters": [
+            6.014999866485596,
+            5.84499979019165,
+            3.799999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5b634f5acbd153a02920d2dd4cae05e57a250dd3526dbad21cb4c8e547862d6"
+        },
+        "R1": {
+          "triangles": 496,
+          "vertices": 992,
+          "materials": 1,
+          "min_meters": [
+            -3.8849000930786133,
+            0.0,
+            -2.397599935531616
+          ],
+          "max_meters": [
+            6.014999866485596,
+            5.84499979019165,
+            3.799999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66b9c0ef0d292bc271d0dfd9867b97e6d4f2b89ca01e5bd5a0ade7c211fcc29d"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.8849000930786133,
+            0.0,
+            -2.397599935531616
+          ],
+          "max_meters": [
+            6.014999866485596,
+            5.699999809265137,
+            3.7009999752044678
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4302492939b556bceeddd2b393e09427c1daa6b3564109597387f68fe22a9613"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -3.764364242553711,
+            0.0,
+            -2.3147456645965576
+          ],
+          "max_meters": [
+            5.928930282592773,
+            5.611218452453613,
+            3.5295000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd38d9d09bf84eec32d300fb7cc64db3e3fd7982a659e5be2160f53c929def23"
+        },
+        "damaged": {
+          "triangles": 512,
+          "vertices": 1028,
+          "materials": 1,
+          "min_meters": [
+            -3.7300000190734863,
+            0.0,
+            -2.397599935531616
+          ],
+          "max_meters": [
+            6.014999866485596,
+            5.84499979019165,
+            3.799999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85bfee8afbb7fbd71ed50b93a9ac3a3ff9a27a5d7c876fe841b1ff2774ece6e1"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.6649999618530273,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            3.6649999618530273,
+            0.9399999976158142,
+            2.2200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90ade2d3de03bef6843829c7a6aa718a359b7cf28a111448823e75ed03590761"
+        }
+      }
+    },
+    {
+      "id": "BLD-001362",
+      "name": "Limestone Ridge Terraced Hillside Home",
+      "geometry_signature": "Limestone Ridge Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001362 Limestone Ridge Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001362_MASTER",
+          "triangles": 1764,
+          "vertices": 3530
+        },
+        "R0": {
+          "object": "BLD-001362_R0",
+          "triangles": 1152,
+          "vertices": 2306
+        },
+        "R1": {
+          "object": "BLD-001362_R1",
+          "triangles": 468,
+          "vertices": 938
+        },
+        "R2": {
+          "object": "BLD-001362_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001362_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001362_damaged",
+          "triangles": 495
+        },
+        "ruined": {
+          "object": "BLD-001362_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1152,
+          "vertices": 2306,
+          "materials": 1,
+          "min_meters": [
+            -6.570000171661377,
+            0.0,
+            -2.786400079727173
+          ],
+          "max_meters": [
+            4.2505998611450195,
+            6.189000129699707,
+            4.159999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a11431bca8b51f83f38660fb13f4bb89d7971d2a1900892db66f03c31226ca6"
+        },
+        "R1": {
+          "triangles": 468,
+          "vertices": 938,
+          "materials": 1,
+          "min_meters": [
+            -6.570000171661377,
+            0.0,
+            -2.786400079727173
+          ],
+          "max_meters": [
+            4.2505998611450195,
+            6.189000129699707,
+            4.159999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a01b5094aaf692ec73e26aad5436f133894fbf4d5f66368c5ae1411352a5c052"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -6.570000171661377,
+            0.0,
+            -2.786400079727173
+          ],
+          "max_meters": [
+            4.2505998611450195,
+            6.044000148773193,
+            4.060999870300293
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a372966649eaecade5c4280469254d57b2ba3ca71947a0702a3caebae7adfb4"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -6.519364356994629,
+            0.0,
+            -2.674745559692383
+          ],
+          "max_meters": [
+            4.103930473327637,
+            5.955218315124512,
+            3.8894999027252197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb80851291cf46fae1d3ceea29848ef2d9cf870348878db98242011903f3cbe3"
+        },
+        "damaged": {
+          "triangles": 495,
+          "vertices": 993,
+          "materials": 1,
+          "min_meters": [
+            -6.570000171661377,
+            0.0,
+            -2.786400079727173
+          ],
+          "max_meters": [
+            4.074999809265137,
+            6.189000129699707,
+            4.159999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6becf33ecd7d1492d1365a1747607b92e252818012224efeb476a04078192ac4"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.010000228881836,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            4.010000228881836,
+            0.8299999833106995,
+            2.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "788684037fbe06ce1c3d06ef45ff662304b917c9a4ecf2621a179e06fe59c530"
+        }
+      }
+    },
+    {
+      "id": "BLD-001363",
+      "name": "Alpine Meadow Terraced Hillside Home",
+      "geometry_signature": "Alpine Meadow Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001363 Alpine Meadow Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001363_MASTER",
+          "triangles": 1838,
+          "vertices": 3676
+        },
+        "R0": {
+          "object": "BLD-001363_R0",
+          "triangles": 1226,
+          "vertices": 2452
+        },
+        "R1": {
+          "object": "BLD-001363_R1",
+          "triangles": 518,
+          "vertices": 1036
+        },
+        "R2": {
+          "object": "BLD-001363_R2",
+          "triangles": 198,
+          "vertices": 396
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001363_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001363_damaged",
+          "triangles": 518
+        },
+        "ruined": {
+          "object": "BLD-001363_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1226,
+          "vertices": 2452,
+          "materials": 1,
+          "min_meters": [
+            -7.034999847412109,
+            0.0,
+            -2.478600025177002
+          ],
+          "max_meters": [
+            4.457300186157227,
+            6.875005722045898,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1fcc55f0ce4a7a01a9504c87a2b9bcdf535314ddfafba08d6d4f179453ad986"
+        },
+        "R1": {
+          "triangles": 518,
+          "vertices": 1036,
+          "materials": 1,
+          "min_meters": [
+            -7.034999847412109,
+            0.0,
+            -2.478600025177002
+          ],
+          "max_meters": [
+            4.457300186157227,
+            6.862052917480469,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1dcc6fba20bb6e15e7c7371d5f18f7083bf3391382a50170dd219600ef56e133"
+        },
+        "R2": {
+          "triangles": 198,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -7.034999847412109,
+            0.0,
+            -2.478600025177002
+          ],
+          "max_meters": [
+            4.457300186157227,
+            6.878744125366211,
+            3.7760000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7150ee40db25a69322f2dc1b4ec6adf7f3ba6ae9491be3416623bb5d8d6f92c1"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -6.95436429977417,
+            0.0,
+            -2.3897457122802734
+          ],
+          "max_meters": [
+            4.2989301681518555,
+            5.749218463897705,
+            3.6045000553131104
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01e129bdd8e720a04da5b3cf3fc89394890c8ce6d3d753dde6a702a197c31440"
+        },
+        "damaged": {
+          "triangles": 518,
+          "vertices": 1042,
+          "materials": 1,
+          "min_meters": [
+            -7.034999847412109,
+            0.0,
+            -2.478600025177002
+          ],
+          "max_meters": [
+            4.269999980926514,
+            6.767994403839111,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a21b7d818d51fbf0539f27294ef2822191dea38cebdea62e0742cfcd13d64857"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.204999923706055,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            4.204999923706055,
+            0.9399999976158142,
+            2.2950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05fd319579956fac53c639bf2606df16440adc7a5ed9c549524ea90736c65590"
+        }
+      }
+    },
+    {
+      "id": "BLD-001364",
+      "name": "Subalpine Forest Terraced Hillside Home",
+      "geometry_signature": "Subalpine Forest Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001364 Subalpine Forest Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001364_MASTER",
+          "triangles": 1466,
+          "vertices": 2934
+        },
+        "R0": {
+          "object": "BLD-001364_R0",
+          "triangles": 974,
+          "vertices": 1950
+        },
+        "R1": {
+          "object": "BLD-001364_R1",
+          "triangles": 434,
+          "vertices": 870
+        },
+        "R2": {
+          "object": "BLD-001364_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001364_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001364_damaged",
+          "triangles": 477
+        },
+        "ruined": {
+          "object": "BLD-001364_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 974,
+          "vertices": 1950,
+          "materials": 1,
+          "min_meters": [
+            -3.8053998947143555,
+            0.0,
+            -2.7432000637054443
+          ],
+          "max_meters": [
+            6.630000114440918,
+            6.327000141143799,
+            4.110000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7965897fb3765059480c88e0594b44c0cf66c5859e898e76890d612392f7f3e5"
+        },
+        "R1": {
+          "triangles": 434,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -3.8053998947143555,
+            0.0,
+            -2.7432000637054443
+          ],
+          "max_meters": [
+            6.630000114440918,
+            6.327000141143799,
+            4.020999908447266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e260fe44fc3e51b0a1d326a823596065876b55761c850a88c2a4ba90912581cf"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -3.8053998947143555,
+            0.0,
+            -2.7432000637054443
+          ],
+          "max_meters": [
+            6.630000114440918,
+            6.182000160217285,
+            4.020999908447266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85aecddfc8f1f956d6a50b13a6c47727ceb9777f074ae9ba6d37d70b2c304468"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -3.689364194869995,
+            0.0,
+            -2.6347455978393555
+          ],
+          "max_meters": [
+            6.573930263519287,
+            6.0932183265686035,
+            3.8494999408721924
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88e1716406a34ad582f3b90087fb9d30bfd7ae0c20a301cf4df504db4e79cbf1"
+        },
+        "damaged": {
+          "triangles": 477,
+          "vertices": 955,
+          "materials": 1,
+          "min_meters": [
+            -3.6549999713897705,
+            0.0,
+            -2.7432000637054443
+          ],
+          "max_meters": [
+            6.630000114440918,
+            6.327000141143799,
+            4.020999908447266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1f10b04283b4dfc498fac8250940a565c4ac3d52cea7ad78f397ec8a758097b"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.5899999141693115,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.5899999141693115,
+            0.8299999833106995,
+            2.5399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6fb8470842066e033f6242ad824b3bc5eff6c43577d9e27b3a85c73daa36845"
+        }
+      }
+    },
+    {
+      "id": "BLD-001365",
+      "name": "Permafrost Mountain Terraced Hillside Home",
+      "geometry_signature": "Permafrost Mountain Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001365 Permafrost Mountain Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001365_MASTER",
+          "triangles": 1552,
+          "vertices": 3104
+        },
+        "R0": {
+          "object": "BLD-001365_R0",
+          "triangles": 1060,
+          "vertices": 2120
+        },
+        "R1": {
+          "object": "BLD-001365_R1",
+          "triangles": 496,
+          "vertices": 992
+        },
+        "R2": {
+          "object": "BLD-001365_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001365_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001365_damaged",
+          "triangles": 512
+        },
+        "ruined": {
+          "object": "BLD-001365_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1060,
+          "vertices": 2120,
+          "materials": 1,
+          "min_meters": [
+            -6.275000095367432,
+            0.0,
+            -2.61899995803833
+          ],
+          "max_meters": [
+            4.1605000495910645,
+            6.120999813079834,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bc184b04ed98dd5a24bacc6e8fc380ea6fd4652e972a8eca0b79d345e19cdb42"
+        },
+        "R1": {
+          "triangles": 496,
+          "vertices": 992,
+          "materials": 1,
+          "min_meters": [
+            -6.275000095367432,
+            0.0,
+            -2.61899995803833
+          ],
+          "max_meters": [
+            4.1605000495910645,
+            6.120999813079834,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "181c31168c373f735e4294cc2a29ce304366504ecf2806f331da2174137bdef9"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -6.275000095367432,
+            0.0,
+            -2.61899995803833
+          ],
+          "max_meters": [
+            4.1605000495910645,
+            5.97599983215332,
+            3.9059998989105225
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf6e910bf2ec093e0ab069844e976fbfb0c18d9b7d6dd4c218c420851282802b"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -6.194364547729492,
+            0.0,
+            -2.5197455883026123
+          ],
+          "max_meters": [
+            4.018929958343506,
+            5.887218475341797,
+            3.734499931335449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fac2a87fa926296b5fc462b61ec2ec9e39af8d7bccebf5e853cdef4456116c98"
+        },
+        "damaged": {
+          "triangles": 512,
+          "vertices": 1028,
+          "materials": 1,
+          "min_meters": [
+            -6.275000095367432,
+            0.0,
+            -2.61899995803833
+          ],
+          "max_meters": [
+            3.990000009536743,
+            6.120999813079834,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a97e6e5b089716cc878ed38eec16bb925c97c73b6b3aab954cd1b10209eb6974"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.924999952316284,
+            0.0,
+            -2.424999952316284
+          ],
+          "max_meters": [
+            3.924999952316284,
+            0.9399999976158142,
+            2.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f50710bedff6923327051cc6eb7ded9c63a5938a38603e08f10dcd1d19fa1ca"
+        }
+      }
+    },
+    {
+      "id": "BLD-001366",
+      "name": "Rainy Highland Terraced Hillside Home",
+      "geometry_signature": "Rainy Highland Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001366 Rainy Highland Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001366_MASTER",
+          "triangles": 1764,
+          "vertices": 3530
+        },
+        "R0": {
+          "object": "BLD-001366_R0",
+          "triangles": 1152,
+          "vertices": 2306
+        },
+        "R1": {
+          "object": "BLD-001366_R1",
+          "triangles": 468,
+          "vertices": 938
+        },
+        "R2": {
+          "object": "BLD-001366_R2",
+          "triangles": 152,
+          "vertices": 306
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001366_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001366_damaged",
+          "triangles": 495
+        },
+        "ruined": {
+          "object": "BLD-001366_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1152,
+          "vertices": 2306,
+          "materials": 1,
+          "min_meters": [
+            -4.340700149536133,
+            0.0,
+            -2.3705999851226807
+          ],
+          "max_meters": [
+            6.65500020980835,
+            5.914999961853027,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "560ea24752435d3fe59b056a8e4b58cf8c6f63f78e7a2da91f31caf2ed2fd726"
+        },
+        "R1": {
+          "triangles": 468,
+          "vertices": 938,
+          "materials": 1,
+          "min_meters": [
+            -4.340700149536133,
+            0.0,
+            -2.3705999851226807
+          ],
+          "max_meters": [
+            6.65500020980835,
+            5.914999961853027,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81040ae105b90c383443d2cb401122df6df37f5a778e3342a90ec00a30aee550"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 306,
+          "materials": 1,
+          "min_meters": [
+            -4.340700149536133,
+            0.0,
+            -2.3705999851226807
+          ],
+          "max_meters": [
+            6.65500020980835,
+            5.769999980926514,
+            3.6760001182556152
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e418de96c7a0f53b737d1c2ee2e248276aaf60901080c008bfddf4c9780207c"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -4.194364070892334,
+            0.0,
+            -2.289745569229126
+          ],
+          "max_meters": [
+            6.598930358886719,
+            5.68121862411499,
+            3.504499912261963
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa07da77aceadb0a423ffa74c64d050ab622e491a510c2feb92cb2235f98a924"
+        },
+        "damaged": {
+          "triangles": 495,
+          "vertices": 993,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -2.3705999851226807
+          ],
+          "max_meters": [
+            6.65500020980835,
+            5.914999961853027,
+            3.7750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ed6075257552e4bc7194b0a51a8625195a3dbbc7e245a7b9c41b04268929981"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.09499979019165,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            4.09499979019165,
+            0.8299999833106995,
+            2.194999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b1e308a45449e587b4425d9eea5b21e63cb6cebe1f264d21a74ea8f3c7492e4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001367",
+      "name": "Seismic Mountain Terraced Hillside Home",
+      "geometry_signature": "Seismic Mountain Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001367 Seismic Mountain Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001367_MASTER",
+          "triangles": 1522,
+          "vertices": 3044
+        },
+        "R0": {
+          "object": "BLD-001367_R0",
+          "triangles": 1030,
+          "vertices": 2060
+        },
+        "R1": {
+          "object": "BLD-001367_R1",
+          "triangles": 490,
+          "vertices": 980
+        },
+        "R2": {
+          "object": "BLD-001367_R2",
+          "triangles": 180,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001367_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001367_damaged",
+          "triangles": 522
+        },
+        "ruined": {
+          "object": "BLD-001367_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1030,
+          "vertices": 2060,
+          "materials": 1,
+          "min_meters": [
+            -3.964400053024292,
+            0.0,
+            -2.856600046157837
+          ],
+          "max_meters": [
+            6.570000171661377,
+            6.258999824523926,
+            4.215000152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "543f9d1888e8115134daf3103ee9cb68b64acb4db14f932c37b07c59117a2bad"
+        },
+        "R1": {
+          "triangles": 490,
+          "vertices": 980,
+          "materials": 1,
+          "min_meters": [
+            -3.964400053024292,
+            0.0,
+            -2.856600046157837
+          ],
+          "max_meters": [
+            6.570000171661377,
+            6.258999824523926,
+            4.125999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "176aa68251c97cdc9af097e4d720ad89a98311bb54e7c6f707c24cfec54db82d"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -3.964400053024292,
+            0.0,
+            -2.856600046157837
+          ],
+          "max_meters": [
+            6.570000171661377,
+            6.113999843597412,
+            4.125999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e8e17d81eeda8adb0c18abb903c455aeb89b37205a2d528d5f9909cbd237ee8"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -3.8393642902374268,
+            0.0,
+            -2.739745616912842
+          ],
+          "max_meters": [
+            6.4839301109313965,
+            6.025218486785889,
+            3.9544999599456787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "534473ca294a159d825a031d790192b5bf8774bc44d57531125f8498197ab620"
+        },
+        "damaged": {
+          "triangles": 522,
+          "vertices": 1046,
+          "materials": 1,
+          "min_meters": [
+            -3.805000066757202,
+            0.0,
+            -2.856600046157837
+          ],
+          "max_meters": [
+            6.570000171661377,
+            6.258999824523926,
+            4.125999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9bd3a500519eb811c12de0bcef29b0e969fba0fe8893cf8ab03901c34e982358"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.740000009536743,
+            0.0,
+            -2.6449999809265137
+          ],
+          "max_meters": [
+            3.740000009536743,
+            0.9399999976158142,
+            2.6449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99026ca4202e3d11f736b8f4ebbc39b799737c617e7e0167579a257d0a7ada3a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001368",
+      "name": "Volcanic Highland Terraced Hillside Home",
+      "geometry_signature": "Volcanic Highland Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001368 Volcanic Highland Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001368_MASTER",
+          "triangles": 1782,
+          "vertices": 3566
+        },
+        "R0": {
+          "object": "BLD-001368_R0",
+          "triangles": 1170,
+          "vertices": 2342
+        },
+        "R1": {
+          "object": "BLD-001368_R1",
+          "triangles": 462,
+          "vertices": 926
+        },
+        "R2": {
+          "object": "BLD-001368_R2",
+          "triangles": 166,
+          "vertices": 334
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001368_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001368_damaged",
+          "triangles": 473
+        },
+        "ruined": {
+          "object": "BLD-001368_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1170,
+          "vertices": 2342,
+          "materials": 1,
+          "min_meters": [
+            -7.304999828338623,
+            0.0,
+            -2.548799991607666
+          ],
+          "max_meters": [
+            4.520899772644043,
+            6.945005416870117,
+            3.940000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a8bc5b6bfb95be0209317979a38e43aebbf048463e60f2e05e589b792d8d0393"
+        },
+        "R1": {
+          "triangles": 462,
+          "vertices": 926,
+          "materials": 1,
+          "min_meters": [
+            -7.304999828338623,
+            0.0,
+            -2.548799991607666
+          ],
+          "max_meters": [
+            4.520899772644043,
+            6.9320526123046875,
+            3.940000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c3f9e7755b6c882e5507c1bfdf918ada241ad523bf5e0e803b43c60c3b48714"
+        },
+        "R2": {
+          "triangles": 166,
+          "vertices": 334,
+          "materials": 1,
+          "min_meters": [
+            -7.304999828338623,
+            0.0,
+            -2.548799991607666
+          ],
+          "max_meters": [
+            4.520899772644043,
+            6.94874382019043,
+            3.8410000801086426
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9411e2d6da6f1a72dd3e1b77f325e4ced3f99de3fa10ffca0cc566635506719"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -7.254364490509033,
+            0.0,
+            -2.4547455310821533
+          ],
+          "max_meters": [
+            4.3589301109313965,
+            5.819218635559082,
+            3.6695001125335693
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7719a1b455b96919add36f475daebfebdc89d3094691ed69702031259f69a0a"
+        },
+        "damaged": {
+          "triangles": 473,
+          "vertices": 951,
+          "materials": 1,
+          "min_meters": [
+            -7.304999828338623,
+            0.0,
+            -2.548799991607666
+          ],
+          "max_meters": [
+            4.329999923706055,
+            6.837994575500488,
+            3.940000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fef1a206be028ec8f860761d847909f04544139683704af95e9649ae2bfe99fc"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.264999866485596,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            4.264999866485596,
+            0.8299999833106995,
+            2.359999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2908bee98d0308e6c5fc75e2e2f3d5ed2a462ad79cf14556130d814cae750237"
+        }
+      }
+    },
+    {
+      "id": "BLD-001369",
+      "name": "Windy Pass Terraced Hillside Home",
+      "geometry_signature": "Windy Pass Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001369 Windy Pass Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001369_MASTER",
+          "triangles": 1576,
+          "vertices": 3152
+        },
+        "R0": {
+          "object": "BLD-001369_R0",
+          "triangles": 1084,
+          "vertices": 2168
+        },
+        "R1": {
+          "object": "BLD-001369_R1",
+          "triangles": 520,
+          "vertices": 1040
+        },
+        "R2": {
+          "object": "BLD-001369_R2",
+          "triangles": 180,
+          "vertices": 360
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001369_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001369_damaged",
+          "triangles": 536
+        },
+        "ruined": {
+          "object": "BLD-001369_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1084,
+          "vertices": 2168,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -2.4354000091552734
+          ],
+          "max_meters": [
+            3.7311999797821045,
+            6.396999835968018,
+            3.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f3a5e48cf30a1b1c754abb342762362e458f11ffa21a763d9f78cbc1eeffa16c"
+        },
+        "R1": {
+          "triangles": 520,
+          "vertices": 1040,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -2.4354000091552734
+          ],
+          "max_meters": [
+            3.7311999797821045,
+            6.396999835968018,
+            3.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81a07e3c6acddee72754777e888dab96db5e12fb5235847ded8dbcc218637161"
+        },
+        "R2": {
+          "triangles": 180,
+          "vertices": 360,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -2.4354000091552734
+          ],
+          "max_meters": [
+            3.7311999797821045,
+            6.251999855041504,
+            3.7360000610351562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "faa8d638dd235f17e9f5dae46ac99ff0572a0032a4bbcc49a042ee0e14b21c49"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -5.789364337921143,
+            0.0,
+            -2.349745750427246
+          ],
+          "max_meters": [
+            3.6139302253723145,
+            6.1632184982299805,
+            3.564500093460083
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3f6385c420dccf3f728bdd7545f5147bc9c3ea069094a391c7fefc58c0fbfdf"
+        },
+        "damaged": {
+          "triangles": 536,
+          "vertices": 1076,
+          "materials": 1,
+          "min_meters": [
+            -5.869999885559082,
+            0.0,
+            -2.4354000091552734
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            6.396999835968018,
+            3.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af3578cb64d8af75663501de821feabc7cafe33ea80650b8ba0875a7a3fa406f"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.255000114440918
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            0.9399999976158142,
+            2.255000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d04291508675829dd1a832baf2437421333a6e9db4189b8daebed3dc56cf4f17"
+        }
+      }
+    },
+    {
+      "id": "BLD-001370",
+      "name": "Steep Terrace Terraced Hillside Home",
+      "geometry_signature": "Steep Terrace Terraced Hillside Home / Split levels, stepped roofs and lower wing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001370 Steep Terrace Terraced Hillside Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001370_MASTER",
+          "triangles": 1520,
+          "vertices": 3042
+        },
+        "R0": {
+          "object": "BLD-001370_R0",
+          "triangles": 1028,
+          "vertices": 2058
+        },
+        "R1": {
+          "object": "BLD-001370_R1",
+          "triangles": 464,
+          "vertices": 930
+        },
+        "R2": {
+          "object": "BLD-001370_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001370_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001370_damaged",
+          "triangles": 491
+        },
+        "ruined": {
+          "object": "BLD-001370_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1028,
+          "vertices": 2058,
+          "materials": 1,
+          "min_meters": [
+            -4.102200031280518,
+            0.0,
+            -2.683799982070923
+          ],
+          "max_meters": [
+            6.429999828338623,
+            6.571000099182129,
+            4.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f152d16eb6d432da271496d3ce7c35d32519b91519a177495b0130029cf3d535"
+        },
+        "R1": {
+          "triangles": 464,
+          "vertices": 930,
+          "materials": 1,
+          "min_meters": [
+            -4.102200031280518,
+            0.0,
+            -2.683799982070923
+          ],
+          "max_meters": [
+            6.429999828338623,
+            6.571000099182129,
+            4.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ae492922eb68cb2edf380542acae8d3ce2e970a774acec01afc8bddf6b1a949"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -4.102200031280518,
+            0.0,
+            -2.683799982070923
+          ],
+          "max_meters": [
+            6.429999828338623,
+            6.426000118255615,
+            3.9660000801086426
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "931eda1a6d9bb4e2d80346eeb9171fc460453f7d01626de40f40a4a04a7feb19"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -3.9693641662597656,
+            0.0,
+            -2.5797455310821533
+          ],
+          "max_meters": [
+            6.373929977416992,
+            6.337218284606934,
+            3.7945001125335693
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ddfda41ff996ea4d3679fc8f8de9427f213e2b06246a528cc918c6b4d1025776"
+        },
+        "damaged": {
+          "triangles": 491,
+          "vertices": 985,
+          "materials": 1,
+          "min_meters": [
+            -3.934999942779541,
+            0.0,
+            -2.683799982070923
+          ],
+          "max_meters": [
+            6.429999828338623,
+            6.571000099182129,
+            4.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df4870e6ae80e7969f40f5570f9befedbce37ec4e47c667e0b41edcf0b4f4b4c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.869999885559082,
+            0.0,
+            -2.484999895095825
+          ],
+          "max_meters": [
+            3.869999885559082,
+            0.8299999833106995,
+            2.484999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "338d599f2ec24e8516313642392dddf68741fd6c3833077a4a93012c8d2807b6"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Terraced_Hillside_Homes_137_map.png",
+    "rects_pixels": {
+      "BLD-001361": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001362": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001363": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001364": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001365": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001366": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001367": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001368": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001369": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001370": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001361",
+      "BLD-001370"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

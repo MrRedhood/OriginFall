@@ -1,0 +1,1574 @@
+{
+  "pack": "Lake_Stilt_Homes_147",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001461",
+      "name": "Freshwater Lake Lake Stilt Home",
+      "geometry_signature": "Freshwater Lake Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001461 Freshwater Lake Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001461_MASTER",
+          "triangles": 1374,
+          "vertices": 2740
+        },
+        "R0": {
+          "object": "BLD-001461_R0",
+          "triangles": 1062,
+          "vertices": 2116
+        },
+        "R1": {
+          "object": "BLD-001461_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001461_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001461_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001461_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001461_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1062,
+          "vertices": 2116,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            3.180000066757202,
+            6.550983428955078,
+            5.117499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d6691bfaeb6674b78aa90c33ff309bd846f6ea107cd5fc4193b0aababde8222"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            3.180000066757202,
+            6.544052600860596,
+            5.117499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fc0b5301df7db02ee1309d18daad28547cdd3b551d6cb6410e4ac6b7904f063"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            3.180000066757202,
+            6.560743808746338,
+            5.117499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea3be26680d9d16b0cb72ff47e3545d25edb8a969cd4a06d69868505a06b78f6"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            3.180000066757202,
+            4.361218452453613,
+            3.515000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "337dc91a91c23bc120271ec16bf689c4588121bb2195b37115fbee117d674032"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            3.180000066757202,
+            6.4499945640563965,
+            5.117499828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee839ba208d75f1ca79214c2c649c728c58b20b6984347db2a504189414b16b4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2026000022888184,
+            0.0,
+            -1.7122000455856323
+          ],
+          "max_meters": [
+            2.5126304626464844,
+            0.9998000264167786,
+            1.7122000455856323
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ec3e28cf92b206add26e7f99da8bc70edbc356abe93e35c9edf6affec31b582"
+        }
+      }
+    },
+    {
+      "id": "BLD-001462",
+      "name": "Alkaline Lake Lake Stilt Home",
+      "geometry_signature": "Alkaline Lake Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001462 Alkaline Lake Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001462_MASTER",
+          "triangles": 1616,
+          "vertices": 3226
+        },
+        "R0": {
+          "object": "BLD-001462_R0",
+          "triangles": 1244,
+          "vertices": 2482
+        },
+        "R1": {
+          "object": "BLD-001462_R1",
+          "triangles": 524,
+          "vertices": 1050
+        },
+        "R2": {
+          "object": "BLD-001462_R2",
+          "triangles": 208,
+          "vertices": 418
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001462_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001462_damaged",
+          "triangles": 523
+        },
+        "ruined": {
+          "object": "BLD-001462_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1244,
+          "vertices": 2482,
+          "materials": 1,
+          "min_meters": [
+            -5.574999809265137,
+            0.0,
+            -2.7750000953674316
+          ],
+          "max_meters": [
+            3.5250000953674316,
+            7.0249834060668945,
+            5.477499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab2d772d7136a1e614d19943b06411bd9627c17b087f8071c6251787402d28dc"
+        },
+        "R1": {
+          "triangles": 524,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -5.574999809265137,
+            0.0,
+            -2.7750000953674316
+          ],
+          "max_meters": [
+            3.5250000953674316,
+            7.018052577972412,
+            5.477499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7aebab3877c39ca6e19bdbb21b3d3a6447e87946bc1787ce84de04a71b03a4ae"
+        },
+        "R2": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -5.574999809265137,
+            0.0,
+            -2.7750000953674316
+          ],
+          "max_meters": [
+            3.5250000953674316,
+            7.034743785858154,
+            5.477499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "847df8120cffebe663a70a70277b16458265d1fdcb0d8b1d3951e9604ed29158"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -5.524364471435547,
+            0.0,
+            -2.7750000953674316
+          ],
+          "max_meters": [
+            3.5250000953674316,
+            4.705218315124512,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2cf9514a5c42237248e90770ae50bfd882e9c5f4422f25e3e05d19b80b0cdd2"
+        },
+        "damaged": {
+          "triangles": 523,
+          "vertices": 1051,
+          "materials": 1,
+          "min_meters": [
+            -5.574999809265137,
+            0.0,
+            -2.7750000953674316
+          ],
+          "max_meters": [
+            3.5250000953674316,
+            6.923994541168213,
+            5.477499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61932f16ad2ef8d945d0d4c9a340d376f555102d15985dd8e7ec6c880613c769"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.4716999530792236,
+            0.0,
+            -1.98580002784729
+          ],
+          "max_meters": [
+            2.863116979598999,
+            1.005679965019226,
+            1.98580002784729
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c64eb6cde348b6b38c4a358257a0332f1d39684260cce4f377c136cc953fb903"
+        }
+      }
+    },
+    {
+      "id": "BLD-001463",
+      "name": "Glacial Lake Lake Stilt Home",
+      "geometry_signature": "Glacial Lake Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001463 Glacial Lake Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001463_MASTER",
+          "triangles": 1374,
+          "vertices": 2740
+        },
+        "R0": {
+          "object": "BLD-001463_R0",
+          "triangles": 1062,
+          "vertices": 2116
+        },
+        "R1": {
+          "object": "BLD-001463_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001463_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001463_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001463_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001463_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1062,
+          "vertices": 2116,
+          "materials": 1,
+          "min_meters": [
+            -3.7200000286102295,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            7.128983497619629,
+            5.192500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91361dfe6db348dbdb7951c1b4675ac9e8cf75a9819061323fcf481c3aff0395"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.7200000286102295,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            7.1220526695251465,
+            5.192500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc9051087dad716be6f4e60bd2b14cb537fbf39218dd98154adf6faec21061ef"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.7200000286102295,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            7.138743877410889,
+            5.192500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c0b291105992c72c74b3459dcc517f9ab202cf73f4d954e8eaf14ff45350dec"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.7200000286102295,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            4.499218463897705,
+            3.5899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "063be8e81638df62aaf35f2078087cd54a9d1bf75d51f17242bbfd804de6bb22"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.7200000286102295,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            7.027994632720947,
+            5.192500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1c8d36a897d532b4d4f34e3a8cf967d436cdc42636f21ee6a8ab09e0cd5127e"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.623800039291382,
+            0.0,
+            -1.7691999673843384
+          ],
+          "max_meters": [
+            2.866523504257202,
+            1.0115599632263184,
+            1.7691999673843384
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "14e4d562653ee4355361c4b51cbfe52a5f59ce5b34b5acb668804bb6eba1b275"
+        }
+      }
+    },
+    {
+      "id": "BLD-001464",
+      "name": "Crater Lake Lake Stilt Home",
+      "geometry_signature": "Crater Lake Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001464 Crater Lake Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001464_MASTER",
+          "triangles": 1320,
+          "vertices": 2632
+        },
+        "R0": {
+          "object": "BLD-001464_R0",
+          "triangles": 1008,
+          "vertices": 2008
+        },
+        "R1": {
+          "object": "BLD-001464_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001464_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001464_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001464_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001464_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1008,
+          "vertices": 2008,
+          "materials": 1,
+          "min_meters": [
+            -3.1050000190734863,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            7.602983474731445,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7afc3790056c25630a4327b99c480967271b51ace0c2871acf29ca80d106c1ad"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.1050000190734863,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            7.596052646636963,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00756d43ac40a0a80cf5e853a3ea9a2085a0769c115e726370652facffb8fc61"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.1050000190734863,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            7.612743854522705,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef9ca6c904b3cc3658873c9038d432b1604ac6e489cb8a1fdbf31d2aa78d47dc"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.1050000190734863,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            4.8432183265686035,
+            3.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26ec931f0401e862fdaa5fec36c3440e644ce1256088b2e0dbc0d789c21f093c"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -3.1050000190734863,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.1050000190734863,
+            7.501994609832764,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8e31f25ec7d33eb80e6a1a1bfbc5f5e74d1d3d79f38719df53d303e6e522afb"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.1440999507904053,
+            0.0,
+            -1.955399990081787
+          ],
+          "max_meters": [
+            2.5951740741729736,
+            1.0174399614334106,
+            1.955399990081787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7645bafcab4a74a5298358de494e67391644616b1fd3a327e927c7037594ac30"
+        }
+      }
+    },
+    {
+      "id": "BLD-001465",
+      "name": "Shallow Marsh Lake Stilt Home",
+      "geometry_signature": "Shallow Marsh Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001465 Shallow Marsh Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001465_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001465_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001465_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001465_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001465_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001465_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001465_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            3.440000057220459,
+            7.099362373352051,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5faa811c7f5af7aa1b18d9da6df5932bc535a53338b01e3a1e2fd6c62179eecb"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            3.440000057220459,
+            7.0966362953186035,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "591f21607bc4e5f0cd360d8ec9548b474d1a3717593f49fdd1e7697f957e8e86"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            3.440000057220459,
+            7.0966362953186035,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fedc970123dbf4deec97592ece94559b004e839028da0dc5ce4b984f96c49485"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            3.440000057220459,
+            5.027218341827393,
+            3.7200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7c15421881eb8fff06274daf2b5dfca18f618c0af780f8fc8d1bfe328639281"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            3.440000057220459,
+            7.0966362953186035,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "77812f84986f44713d7ad2cec85d608ce0b48ce3910c0bd313851c463c4fabe0"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.405400037765503,
+            0.0,
+            -1.8680000305175781
+          ],
+          "max_meters": [
+            2.750338077545166,
+            1.187119960784912,
+            1.8680000305175781
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7da8b7e7684fb0a76d0ff0f51f9d7339040f269a5a528c0208d601a103f8f895"
+        }
+      }
+    },
+    {
+      "id": "BLD-001466",
+      "name": "Deep Marsh Lake Stilt Home",
+      "geometry_signature": "Deep Marsh Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001466 Deep Marsh Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001466_MASTER",
+          "triangles": 1536,
+          "vertices": 3068
+        },
+        "R0": {
+          "object": "BLD-001466_R0",
+          "triangles": 1164,
+          "vertices": 2324
+        },
+        "R1": {
+          "object": "BLD-001466_R1",
+          "triangles": 492,
+          "vertices": 988
+        },
+        "R2": {
+          "object": "BLD-001466_R2",
+          "triangles": 188,
+          "vertices": 380
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001466_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001466_damaged",
+          "triangles": 502
+        },
+        "ruined": {
+          "object": "BLD-001466_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1164,
+          "vertices": 2324,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.659999847412109,
+            7.024533271789551,
+            5.09250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40184998926d9f7db0790b1e91f9d11bdaa7e906cd79b06159f43741a27f5a16"
+        },
+        "R1": {
+          "triangles": 492,
+          "vertices": 988,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.659999847412109,
+            7.021528720855713,
+            5.09250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b94a320a094f2f9247224aef9205d7fa911041308a6215396491c97a2609993"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 380,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.659999847412109,
+            7.0198211669921875,
+            5.09250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36fc0ceed68542ae54502929797ca4128148a4cd148d1f23490639070a24395a"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.6039299964904785,
+            4.821218490600586,
+            3.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f42d6919147657e96b2a518fa4f0e12abeca68554abd4eeffb1590e304ed7fd7"
+        },
+        "damaged": {
+          "triangles": 502,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.390000104904175
+          ],
+          "max_meters": [
+            5.659999847412109,
+            7.0198211669921875,
+            5.09250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "668d4512431d384ac8a8f48956f6611eed214afd0aa074a5ec60370f6c81fdef"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5380001068115234,
+            0.0,
+            -1.6931999921798706
+          ],
+          "max_meters": [
+            2.7606661319732666,
+            1.1929999589920044,
+            1.6931999921798706
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00a2e344bbf77a81442b09e011c1655a092ee06c1416bd1bd217d20657f03d50"
+        }
+      }
+    },
+    {
+      "id": "BLD-001467",
+      "name": "Reedbed Lake Stilt Home",
+      "geometry_signature": "Reedbed Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001467 Reedbed Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001467_MASTER",
+          "triangles": 1240,
+          "vertices": 2474
+        },
+        "R0": {
+          "object": "BLD-001467_R0",
+          "triangles": 928,
+          "vertices": 1850
+        },
+        "R1": {
+          "object": "BLD-001467_R1",
+          "triangles": 340,
+          "vertices": 682
+        },
+        "R2": {
+          "object": "BLD-001467_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001467_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001467_damaged",
+          "triangles": 359
+        },
+        "ruined": {
+          "object": "BLD-001467_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 928,
+          "vertices": 1850,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.255000114440918,
+            6.587750434875488,
+            5.542500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83348329f99806ee9c248ba21036d5fd32fef46a6621ac26848f870b1d12cb26"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 682,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.255000114440918,
+            6.5869646072387695,
+            5.542500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0cb4b63a51235bf8fa39d4cbaaf2eb3c820a98274ba3c4429a838c44090caa6f"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.255000114440918,
+            6.5869646072387695,
+            5.542500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48f5479b9913a25848b9d85b04d0a5f5497892426197dbb9153c56047e32a3b1"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.255000114440918,
+            4.775218486785889,
+            3.940000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78e7311dd2c2c6e092e8f12e3756e276ffa15624f37aaa4cc5a757a4022190e1"
+        },
+        "damaged": {
+          "triangles": 359,
+          "vertices": 719,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.255000114440918,
+            6.5869646072387695,
+            5.542500019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "33ba482592fa10c3a75cee40e3e430716d2cefa64f00829e370f8b95b1b01cc4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2611000537872314,
+            0.0,
+            -2.0352001190185547
+          ],
+          "max_meters": [
+            2.7270243167877197,
+            1.0350799560546875,
+            2.0352001190185547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2763ff36de5655fe77c78e91c9c940dd54aaf7b1c8ec8b6a6881992a819a5fcd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001468",
+      "name": "Peat Bog Lake Stilt Home",
+      "geometry_signature": "Peat Bog Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001468 Peat Bog Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001468_MASTER",
+          "triangles": 1374,
+          "vertices": 2740
+        },
+        "R0": {
+          "object": "BLD-001468_R0",
+          "triangles": 1062,
+          "vertices": 2116
+        },
+        "R1": {
+          "object": "BLD-001468_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001468_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001468_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001468_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001468_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1062,
+          "vertices": 2116,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.7799999713897705,
+            6.628983497619629,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fce81c5c9846a9cedb98f33f74b9a927efeb56b88ec4ae9ecc1a569809980bef"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.7799999713897705,
+            6.6220526695251465,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de64d5f1ef3d6b0fb5556a1e08bace57d39e3ddda7ec4d69b787af9e460729f1"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.7799999713897705,
+            6.638743877410889,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "232e3417c6c3117e945d82fbe424ae031c3d27bd8654d19e37a128025c2d5930"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.7799999713897705,
+            4.569218635559082,
+            3.6549999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "beb7439c7dffa1d7d35a24b3be18d2394cb5b9d199c2038e1c4bd589066a0274"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            3.7799999713897705,
+            6.527994632720947,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26f3d883acb97b2a9b0806cdbe80829c4408cf56ac54278bf5d72d89e7d2b292"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.670599937438965,
+            0.0,
+            -1.818600058555603
+          ],
+          "max_meters": [
+            2.9284307956695557,
+            1.0409599542617798,
+            1.818600058555603
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdd934af8e5be22ec30f40818bbe1c3944ac42935ee7292287bd1cc107a94757"
+        }
+      }
+    },
+    {
+      "id": "BLD-001469",
+      "name": "Seasonal Lake Lake Stilt Home",
+      "geometry_signature": "Seasonal Lake Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001469 Seasonal Lake Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001469_MASTER",
+          "triangles": 1374,
+          "vertices": 2740
+        },
+        "R0": {
+          "object": "BLD-001469_R0",
+          "triangles": 1062,
+          "vertices": 2116
+        },
+        "R1": {
+          "object": "BLD-001469_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001469_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001469_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001469_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001469_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1062,
+          "vertices": 2116,
+          "materials": 1,
+          "min_meters": [
+            -3.0350000858306885,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            7.102983474731445,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfc0f11daee386f8a02d2b0e3d29933aa0a0abc9ced33a4c783c44ecfec934cc"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.0350000858306885,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            7.096052646636963,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8e81eb36b9fd83d191ed147295fc5cfe090afc0ed793aa0e84fa76599f2f0bd"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.0350000858306885,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            7.112743854522705,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "241c39f3c16b5890995ee147ebb73e9176a4ebc9478f4d046b49e5eaac7ade53"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.0350000858306885,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            4.9132184982299805,
+            3.549999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "99ed69e533b967e81d4bd4519e98bf868774e7b0fe4da8f26bc5ebdfdee65078"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.0350000858306885,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.0350000858306885,
+            7.001994609832764,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0afd97d186a652fe4c41a21780f71d4fc9735b671694f0f4b9a11b1847abe991"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.0894999504089355,
+            0.0,
+            -1.738800048828125
+          ],
+          "max_meters": [
+            2.4395806789398193,
+            1.046839952468872,
+            1.738800048828125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "30aba3de6e72c3a47b9bcdf879dedb83f8350e483a3c0582c9f6dfdd0599af0d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001470",
+      "name": "Tropical Lake Lake Stilt Home",
+      "geometry_signature": "Tropical Lake Lake Stilt Home / Raised lakeside gallery and steps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001470 Tropical Lake Lake Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001470_MASTER",
+          "triangles": 1536,
+          "vertices": 3068
+        },
+        "R0": {
+          "object": "BLD-001470_R0",
+          "triangles": 1164,
+          "vertices": 2324
+        },
+        "R1": {
+          "object": "BLD-001470_R1",
+          "triangles": 492,
+          "vertices": 988
+        },
+        "R2": {
+          "object": "BLD-001470_R2",
+          "triangles": 188,
+          "vertices": 380
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001470_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001470_damaged",
+          "triangles": 502
+        },
+        "ruined": {
+          "object": "BLD-001470_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1164,
+          "vertices": 2324,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            5.434999942779541,
+            6.910082817077637,
+            5.382500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "134874335cf7def9f33e36a744537d69d95535145204d90e88700c111faa6d5c"
+        },
+        "R1": {
+          "triangles": 492,
+          "vertices": 988,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            5.434999942779541,
+            6.908851623535156,
+            5.382500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a4a0d8ac7f677b2572281dec459ad2215c61b176f9e6f3e8494e31be4e98167"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 380,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            5.434999942779541,
+            6.908851623535156,
+            5.382500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6ab4891245db4094aaa0b00313d1cf593706459aece5cd812cbaa517ce3d0e2"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            5.37893009185791,
+            4.707218647003174,
+            3.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "699109838df431d0912ffb15efb89e235f9cb88141bf0a92dce0eb9ff54326c8"
+        },
+        "damaged": {
+          "triangles": 502,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -3.384999990463257,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            5.434999942779541,
+            6.908851623535156,
+            5.382500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "021c34830490ea3f2f1867d70b1e180d80361f9becaac9ccf341e875e517ccc1"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.362499952316284,
+            0.0,
+            -1.913599967956543
+          ],
+          "max_meters": [
+            2.7412524223327637,
+            1.0527199506759644,
+            1.913599967956543
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fcd2ce963421ea5cb3edfa76dd32cc31327fbf575f65db4eaad242434891adef"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Lake_Stilt_Homes_147_map.png",
+    "rects_pixels": {
+      "BLD-001461": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001462": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001463": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001464": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001465": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001466": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001467": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001468": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001469": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001470": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001461",
+      "BLD-001470"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

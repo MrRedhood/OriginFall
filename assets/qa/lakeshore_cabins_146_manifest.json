@@ -1,0 +1,1574 @@
+{
+  "pack": "Lakeshore_Cabins_146",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001451",
+      "name": "Freshwater Lake Lakeshore Cabin",
+      "geometry_signature": "Freshwater Lake Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001451 Freshwater Lake Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001451_MASTER",
+          "triangles": 1046,
+          "vertices": 2092
+        },
+        "R0": {
+          "object": "BLD-001451_R0",
+          "triangles": 734,
+          "vertices": 1468
+        },
+        "R1": {
+          "object": "BLD-001451_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001451_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001451_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001451_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001451_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 734,
+          "vertices": 1468,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            2.5850000381469727,
+            5.949999809265137,
+            5.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba47d0faa9ab940a2ae41692c41e0765f1c1dafc661b80833c5ea30601080181"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            2.5850000381469727,
+            5.949999809265137,
+            5.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a123d5a8190353d9b7c0c139498292fb064d106e8be329de4eadea66e3baf129"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            2.5850000381469727,
+            5.869999885559082,
+            5.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f59c535e7f554d97aec08def04747ccb30e281cb4943a4a21625c06efe9a6f1"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.504364252090454,
+            0.0,
+            -2.3147456645965576
+          ],
+          "max_meters": [
+            2.4989302158355713,
+            3.011218547821045,
+            3.5295000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d9b72b1d3bbb21ad363ea388d100ea0ec18b2e01a96b384182e339f2e3d4339"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.5850000381469727,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            2.5850000381469727,
+            5.949999809265137,
+            5.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdc77e23d567b2811dad69e11d6996732eca6a56d3690a8fafad2ec5a0b3206a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.4049999713897705,
+            0.0,
+            -2.2200000286102295
+          ],
+          "max_meters": [
+            2.4049999713897705,
+            0.9399999976158142,
+            2.2200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0bfb311c6930b1795470c2c2184cfefcfbc0f15f498bae73d28778606fbf7833"
+        }
+      }
+    },
+    {
+      "id": "BLD-001452",
+      "name": "Alkaline Lake Lakeshore Cabin",
+      "geometry_signature": "Alkaline Lake Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001452 Alkaline Lake Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001452_MASTER",
+          "triangles": 1078,
+          "vertices": 2158
+        },
+        "R0": {
+          "object": "BLD-001452_R0",
+          "triangles": 706,
+          "vertices": 1414
+        },
+        "R1": {
+          "object": "BLD-001452_R1",
+          "triangles": 326,
+          "vertices": 654
+        },
+        "R2": {
+          "object": "BLD-001452_R2",
+          "triangles": 124,
+          "vertices": 250
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001452_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001452_damaged",
+          "triangles": 341
+        },
+        "ruined": {
+          "object": "BLD-001452_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 706,
+          "vertices": 1414,
+          "materials": 1,
+          "min_meters": [
+            -5.309999942779541,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.423999786376953,
+            6.170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e680542180a890a515a3e1b11f038b7ec6da90f06bca8cd308d90ad558a6fcb"
+        },
+        "R1": {
+          "triangles": 326,
+          "vertices": 654,
+          "materials": 1,
+          "min_meters": [
+            -5.309999942779541,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.423999786376953,
+            6.170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "813ea45245376cb5f5f9e9d36d451190c92b481d408001b663396ff78aa368e7"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 250,
+          "materials": 1,
+          "min_meters": [
+            -5.309999942779541,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.343999862670898,
+            6.170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4cf3fbf401daf47f182069e0a5c68522e6c5d8593b5c15cd4f04ec1d77254ad1"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -5.259364128112793,
+            0.0,
+            -2.674745559692383
+          ],
+          "max_meters": [
+            2.843930244445801,
+            3.3552184104919434,
+            2.9321939945220947
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58bf567187bbd125c49a0f092724321866eea869b0c4df5c226571b0ac705b15"
+        },
+        "damaged": {
+          "triangles": 341,
+          "vertices": 685,
+          "materials": 1,
+          "min_meters": [
+            -5.309999942779541,
+            0.0,
+            -2.759999990463257
+          ],
+          "max_meters": [
+            2.930000066757202,
+            6.423999786376953,
+            6.170000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "94209a641fd52784710236179d6912770a3dc0e6d3548fdb5fd26987b251da10"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.75,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            2.753938674926758,
+            0.8299999833106995,
+            2.5799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "011ebd97551d64725522abd5b02a63f0d542b7697b0be10d4a407c32ca226e77"
+        }
+      }
+    },
+    {
+      "id": "BLD-001453",
+      "name": "Glacial Lake Lakeshore Cabin",
+      "geometry_signature": "Glacial Lake Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001453 Glacial Lake Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001453_MASTER",
+          "triangles": 860,
+          "vertices": 1720
+        },
+        "R0": {
+          "object": "BLD-001453_R0",
+          "triangles": 548,
+          "vertices": 1096
+        },
+        "R1": {
+          "object": "BLD-001453_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001453_R2",
+          "triangles": 92,
+          "vertices": 184
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001453_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001453_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001453_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 548,
+          "vertices": 1096,
+          "materials": 1,
+          "min_meters": [
+            -3.125,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.125,
+            6.5279998779296875,
+            5.885000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cce3d6ed9988a5dee8a1575cfe9b89f8c3d74efe6c0188a076655badf0870bc3"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.125,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.125,
+            6.5279998779296875,
+            5.885000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a70f426a90601aa12441406186654a31cf0d582bc4b0299947815716f326fcb"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 184,
+          "materials": 1,
+          "min_meters": [
+            -3.125,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.125,
+            6.447999954223633,
+            5.885000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2dac9f62790b4fa5696e971f2e2f38b1644d45c932c4f05c1193f7a3de8f1268"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.0443642139434814,
+            0.0,
+            -2.3897457122802734
+          ],
+          "max_meters": [
+            3.0389301776885986,
+            3.1492185592651367,
+            2.3973941802978516
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebf18346bcc1a3567295b3bcb747dd35872b7fa24c88721bb75b16e2e13d3310"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -3.125,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            3.125,
+            6.5279998779296875,
+            5.885000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b5704d3492fc486ad508d75a9c2e5dda49efe080d83a54a150e5559a9df3bcc"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.944999933242798,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            2.944999933242798,
+            0.9399999976158142,
+            2.2950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d6d8f30ed1fcf1408ba5faba23b84faa2a6cd0f4a353702358b919eec694b21"
+        }
+      }
+    },
+    {
+      "id": "BLD-001454",
+      "name": "Crater Lake Lakeshore Cabin",
+      "geometry_signature": "Crater Lake Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001454 Crater Lake Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001454_MASTER",
+          "triangles": 992,
+          "vertices": 1984
+        },
+        "R0": {
+          "object": "BLD-001454_R0",
+          "triangles": 680,
+          "vertices": 1360
+        },
+        "R1": {
+          "object": "BLD-001454_R1",
+          "triangles": 264,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-001454_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001454_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001454_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001454_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 680,
+          "vertices": 1360,
+          "materials": 1,
+          "min_meters": [
+            -2.509999990463257,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            2.509999990463257,
+            7.001999855041504,
+            6.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7747af2da2194733409c59a2a7520d50e17f475f7ae1f9cf8c98feb57a321b7e"
+        },
+        "R1": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -2.509999990463257,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            2.509999990463257,
+            7.001999855041504,
+            6.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9d1c7aebb9b30c5bfc50f270b2e6d4734f9c4627f7df626329b8523da2b9cf5f"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -2.509999990463257,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            2.509999990463257,
+            6.921999931335449,
+            6.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "df8c6550d33d77cc55664185ba25e523e886d75a1912fc83189aba9e6ee5a352"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.4293642044067383,
+            0.0,
+            -2.6347455978393555
+          ],
+          "max_meters": [
+            2.4239301681518555,
+            3.493218421936035,
+            3.8494999408721924
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac62f07d149dc260d4b4fe749fd7b3b4d1e3c2aaa99111ca358676ddac9a5913"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -2.509999990463257,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            2.509999990463257,
+            7.001999855041504,
+            6.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e5f49d8bb25e357efa3d1a77dc4432fdcf65873fb0526abca4d985d910d748f5"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.3299999237060547,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            2.4859957695007324,
+            0.8299999833106995,
+            2.5399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b21ab0dfb8dd1d85f0e417c07bb537cb49da1b685eed2ffa8237d5c732db7f2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001455",
+      "name": "Shallow Marsh Lakeshore Cabin",
+      "geometry_signature": "Shallow Marsh Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001455 Shallow Marsh Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001455_MASTER",
+          "triangles": 804,
+          "vertices": 1610
+        },
+        "R0": {
+          "object": "BLD-001455_R0",
+          "triangles": 492,
+          "vertices": 986
+        },
+        "R1": {
+          "object": "BLD-001455_R1",
+          "triangles": 220,
+          "vertices": 442
+        },
+        "R2": {
+          "object": "BLD-001455_R2",
+          "triangles": 72,
+          "vertices": 146
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001455_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001455_damaged",
+          "triangles": 239
+        },
+        "ruined": {
+          "object": "BLD-001455_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 492,
+          "vertices": 986,
+          "materials": 1,
+          "min_meters": [
+            -2.815000057220459,
+            0.0,
+            -2.575000047683716
+          ],
+          "max_meters": [
+            2.8369998931884766,
+            6.315999984741211,
+            6.014999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a04dff272cbfda5e5df9d0cc5e1f6a5d78ae752efdee8c88f62dcae0c0eaca02"
+        },
+        "R1": {
+          "triangles": 220,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -2.815000057220459,
+            0.0,
+            -2.575000047683716
+          ],
+          "max_meters": [
+            2.815000057220459,
+            6.315999984741211,
+            6.014999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf04b9aa9abca5bb749a9ef4a3a836843525e0d76c00f9797549c149f06bd966"
+        },
+        "R2": {
+          "triangles": 72,
+          "vertices": 146,
+          "materials": 1,
+          "min_meters": [
+            -2.815000057220459,
+            0.0,
+            -2.575000047683716
+          ],
+          "max_meters": [
+            2.815000057220459,
+            6.236000061035156,
+            6.014999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cad48b8d43c38a94d7a41c37166dcfcbaad4ea72ff5cfe6b0d29150990dca400"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -2.764364242553711,
+            0.0,
+            -2.5197455883026123
+          ],
+          "max_meters": [
+            2.758930206298828,
+            3.37721848487854,
+            2.5273940563201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21411fc9e4bd0933cc093d96baed23da2d447c5bebb1df7f9b190ac5e8e5d60c"
+        },
+        "damaged": {
+          "triangles": 239,
+          "vertices": 479,
+          "materials": 1,
+          "min_meters": [
+            -2.815000057220459,
+            0.0,
+            -2.575000047683716
+          ],
+          "max_meters": [
+            2.815000057220459,
+            6.315999984741211,
+            6.014999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7166454e0f520e276740e590c8023a11889d6c55db3ed96b9cec66b17872c665"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.6649999618530273,
+            0.0,
+            -2.424999952316284
+          ],
+          "max_meters": [
+            2.6649999618530273,
+            0.9399999976158142,
+            2.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e390a22dc2a3e5a858b90b527fdbd2b0dc264d8ea6159a095dd6a182817066d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001456",
+      "name": "Deep Marsh Lakeshore Cabin",
+      "geometry_signature": "Deep Marsh Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001456 Deep Marsh Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001456_MASTER",
+          "triangles": 1022,
+          "vertices": 2048
+        },
+        "R0": {
+          "object": "BLD-001456_R0",
+          "triangles": 650,
+          "vertices": 1304
+        },
+        "R1": {
+          "object": "BLD-001456_R1",
+          "triangles": 318,
+          "vertices": 640
+        },
+        "R2": {
+          "object": "BLD-001456_R2",
+          "triangles": 104,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001456_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001456_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001456_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 650,
+          "vertices": 1304,
+          "materials": 1,
+          "min_meters": [
+            -2.984999895095825,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            5.394999980926514,
+            6.239999771118164,
+            5.784999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ad9666573bc4bd7330de604bd3390a402bd10b5d7a11aa0a18bcf641e64d401"
+        },
+        "R1": {
+          "triangles": 318,
+          "vertices": 640,
+          "materials": 1,
+          "min_meters": [
+            -2.984999895095825,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            5.394999980926514,
+            6.239999771118164,
+            5.784999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68be9051c255a8fff7c2b8ea5953bff7bd579650a8497e12190d723e3746e933"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -2.984999895095825,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            5.394999980926514,
+            6.159999847412109,
+            5.784999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e50357a133e9c6ab23415e721faa3ed990d1c20e38e25f66e3b46fd9b23c31a9"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -2.9343643188476562,
+            0.0,
+            -2.289745569229126
+          ],
+          "max_meters": [
+            5.338930130004883,
+            3.1712183952331543,
+            2.6203441619873047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd87f5a6a37d87868353c79c5853483340cb2f1d60161d5e260aa3f69547a03e"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -2.984999895095825,
+            0.0,
+            -2.3450000286102295
+          ],
+          "max_meters": [
+            5.394999980926514,
+            6.239999771118164,
+            5.784999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f21581313f3f1648539751de6cd57dcbfa1f2836b568b24b60352c59dc1750c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.8350000381469727,
+            0.0,
+            -2.194999933242798
+          ],
+          "max_meters": [
+            2.8350000381469727,
+            0.8299999833106995,
+            2.194999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c97c860bf8cfd71bde5d666e27df422c1ea38282c2d62048bf34300f8aadc506"
+        }
+      }
+    },
+    {
+      "id": "BLD-001457",
+      "name": "Reedbed Lakeshore Cabin",
+      "geometry_signature": "Reedbed Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001457 Reedbed Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001457_MASTER",
+          "triangles": 912,
+          "vertices": 1826
+        },
+        "R0": {
+          "object": "BLD-001457_R0",
+          "triangles": 600,
+          "vertices": 1202
+        },
+        "R1": {
+          "object": "BLD-001457_R1",
+          "triangles": 232,
+          "vertices": 466
+        },
+        "R2": {
+          "object": "BLD-001457_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001457_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001457_damaged",
+          "triangles": 251
+        },
+        "ruined": {
+          "object": "BLD-001457_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 600,
+          "vertices": 1202,
+          "materials": 1,
+          "min_meters": [
+            -2.630000114440918,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.6519999504089355,
+            6.104000091552734,
+            6.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3ae6a0319dd8ca46e3a0d62e188a61cf8658b9750ee6cd19783986c42943d1b"
+        },
+        "R1": {
+          "triangles": 232,
+          "vertices": 466,
+          "materials": 1,
+          "min_meters": [
+            -2.630000114440918,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.630000114440918,
+            6.104000091552734,
+            6.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50ff25b32679fa096c7f9d901b6ff1f21c985326db3898f817122153c6ae6784"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -2.630000114440918,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.630000114440918,
+            6.02400016784668,
+            6.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "646f0c9fd74e386372b4db92b7c1918850b678288fe0860de211a25ed5554b1c"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.57936429977417,
+            0.0,
+            -2.739745616912842
+          ],
+          "max_meters": [
+            2.573930263519287,
+            3.4252185821533203,
+            3.9544999599456787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2866b45530211a69f683969afd9116b63f7b650afd878bcbfdfabe9aa8042a66"
+        },
+        "damaged": {
+          "triangles": 251,
+          "vertices": 503,
+          "materials": 1,
+          "min_meters": [
+            -2.630000114440918,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.630000114440918,
+            6.104000091552734,
+            6.235000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "361aa4be34857b40f4cee37db93edd8ea83b6f1438f9e32b1858bff03c66715d"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.4800000190734863,
+            0.0,
+            -2.6449999809265137
+          ],
+          "max_meters": [
+            2.6178460121154785,
+            0.9399999976158142,
+            2.6449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7aaa77193de1284f3c49fe8a5e13e314cd07ade325fa500b190fb7c5de26550"
+        }
+      }
+    },
+    {
+      "id": "BLD-001458",
+      "name": "Peat Bog Lakeshore Cabin",
+      "geometry_signature": "Peat Bog Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001458 Peat Bog Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001458_MASTER",
+          "triangles": 860,
+          "vertices": 1720
+        },
+        "R0": {
+          "object": "BLD-001458_R0",
+          "triangles": 548,
+          "vertices": 1096
+        },
+        "R1": {
+          "object": "BLD-001458_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001458_R2",
+          "triangles": 92,
+          "vertices": 184
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001458_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001458_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001458_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 548,
+          "vertices": 1096,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.184999942779541,
+            6.0279998779296875,
+            5.949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0f028cbd094e09f6ffa15e865374a2c35ad0e28dcf63b90ec80edbaebfeec534"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.184999942779541,
+            6.0279998779296875,
+            5.949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c276c67561b99447d3305883d6361339604fd7f2ca02874cbdec3ff1990ebc7c"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 184,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.184999942779541,
+            5.947999954223633,
+            5.949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c26273224c347d02a9eb7b74602dd4ce783a0bf55893a0605c7e7e0107ffd3c"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.1043643951416016,
+            0.0,
+            -2.4547455310821533
+          ],
+          "max_meters": [
+            3.0989303588867188,
+            3.2192184925079346,
+            2.4623939990997314
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3784fc7443b60c0d8da57d2c061b2aa68f95d98d55df94c0e95186c0d0091007"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            3.184999942779541,
+            6.0279998779296875,
+            5.949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ab21c714b00e5550d043c734c670d326f096ad30700d6e30a0609744835f689"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.005000114440918,
+            0.0,
+            -2.359999895095825
+          ],
+          "max_meters": [
+            3.005000114440918,
+            0.8299999833106995,
+            2.359999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af01e39f002498882aa0e657e5b248fd6cd12b853f7a9008d6ae225fe6cf7bbb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001459",
+      "name": "Seasonal Lake Lakeshore Cabin",
+      "geometry_signature": "Seasonal Lake Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001459 Seasonal Lake Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001459_MASTER",
+          "triangles": 1046,
+          "vertices": 2092
+        },
+        "R0": {
+          "object": "BLD-001459_R0",
+          "triangles": 734,
+          "vertices": 1468
+        },
+        "R1": {
+          "object": "BLD-001459_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001459_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001459_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001459_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001459_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 734,
+          "vertices": 1468,
+          "materials": 1,
+          "min_meters": [
+            -2.440000057220459,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.440000057220459,
+            6.501999855041504,
+            5.84499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c954dfcafbbf6b26294cedad41eaa7fd8bafa1dbcd865506cc090191c73ddc25"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -2.440000057220459,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.440000057220459,
+            6.501999855041504,
+            5.84499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5237fa83579423ac89766cff0999041790a4864c0a4f95d1ac1fd42eb90b872c"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -2.440000057220459,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.440000057220459,
+            6.421999931335449,
+            5.84499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0004dfe32f12a539ca3159075baab3a99690b19af68f4499f7c3eab865fdddc9"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.3593642711639404,
+            0.0,
+            -2.349745750427246
+          ],
+          "max_meters": [
+            2.3539302349090576,
+            3.563218355178833,
+            3.564500093460083
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4d01f031d96989caa800609164f4a59deb9fe788cb9b38099421b68799ac13c"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.440000057220459,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            2.440000057220459,
+            6.501999855041504,
+            5.84499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f16e2c6907496f895622f23155315e0b08c5472b136da55d85613af4ccd4f87b"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.259999990463257,
+            0.0,
+            -2.255000114440918
+          ],
+          "max_meters": [
+            2.330402374267578,
+            0.9399999976158142,
+            2.255000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef5609ae8d9f08c6a49e7e0090dbfae133dc8d2f4d9ae683aab78cd81d9ed8cc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001460",
+      "name": "Tropical Lake Lakeshore Cabin",
+      "geometry_signature": "Tropical Lake Lakeshore Cabin / Hearth stack and offset landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001460 Tropical Lake Lakeshore Cabin",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001460_MASTER",
+          "triangles": 998,
+          "vertices": 2000
+        },
+        "R0": {
+          "object": "BLD-001460_R0",
+          "triangles": 626,
+          "vertices": 1256
+        },
+        "R1": {
+          "object": "BLD-001460_R1",
+          "triangles": 294,
+          "vertices": 592
+        },
+        "R2": {
+          "object": "BLD-001460_R2",
+          "triangles": 104,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001460_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001460_damaged",
+          "triangles": 320
+        },
+        "ruined": {
+          "object": "BLD-001460_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 626,
+          "vertices": 1256,
+          "materials": 1,
+          "min_meters": [
+            -2.759999990463257,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            5.170000076293945,
+            6.426000118255615,
+            6.074999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0a277c4a8e76ec7943e302493bb583d2f37ecf50c2a50787d7e1953ab4d196d"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 592,
+          "materials": 1,
+          "min_meters": [
+            -2.759999990463257,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            5.170000076293945,
+            6.426000118255615,
+            6.074999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b1e21e72bebd0116cb468ea82f11850c2fd93d1155e9739b26600a05235d94b5"
+        },
+        "R2": {
+          "triangles": 104,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -2.759999990463257,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            5.170000076293945,
+            6.3460001945495605,
+            6.074999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b803259cd959ac1494ebb87191d5c97e74ae67b038bab1de2702a7a8319dc77a"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -2.709364175796509,
+            0.0,
+            -2.5797455310821533
+          ],
+          "max_meters": [
+            5.1139302253723145,
+            3.3572185039520264,
+            2.8552441596984863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b55775d0bf114a2ecafd72c09141c1ebd35d02cb227b8620115d3da321653c0d"
+        },
+        "damaged": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -2.759999990463257,
+            0.0,
+            -2.634999990463257
+          ],
+          "max_meters": [
+            5.170000076293945,
+            6.426000118255615,
+            6.074999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2cb1ccd3ebb9a7ea05223d49853cba975452ed2d2ab3208528c5ee1b0f7cd662"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.609999895095825,
+            0.0,
+            -2.484999895095825
+          ],
+          "max_meters": [
+            2.6320741176605225,
+            0.8299999833106995,
+            2.484999895095825
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7c0a57ddb7298725e77be12cd551c2ddeea0ca4b739fe0af31de804deeaacaf"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Lakeshore_Cabins_146_map.png",
+    "rects_pixels": {
+      "BLD-001451": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001452": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001453": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001454": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001455": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001456": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001457": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001458": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001459": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001460": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001451",
+      "BLD-001460"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

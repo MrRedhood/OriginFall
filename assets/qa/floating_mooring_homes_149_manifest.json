@@ -1,0 +1,1574 @@
+{
+  "pack": "Floating_Mooring_Homes_149",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001481",
+      "name": "Freshwater Lake Floating Mooring Home",
+      "geometry_signature": "Freshwater Lake Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001481 Freshwater Lake Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001481_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001481_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001481_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001481_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001481_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001481_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001481_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.559999942779541,
+            4.522056579589844,
+            6.025000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff7c0bd2309e65b7bd8686542955b7e03c840c02a17124ee4ce7ffd149a01bf8"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.865000009536743
+          ],
+          "max_meters": [
+            3.559999942779541,
+            4.522056579589844,
+            6.025000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b25d61b9b1918b5e7732cd3f385ac9da0cc6ba87edf42ced0b34513b9e8cfaf"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.865000009536743
+          ],
+          "max_meters": [
+            3.559999942779541,
+            4.519600868225098,
+            6.025000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2799a36980cd17b670308d1ae7f2070e9c758f1464f88622cda37f46666f145d"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.865000009536743
+          ],
+          "max_meters": [
+            3.559999942779541,
+            2.881218433380127,
+            3.865000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d204c1a4a6e49771d3427e7bcde15fad98815487421aad28fd8051238aeb6932"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.559999942779541,
+            0.0,
+            -2.865000009536743
+          ],
+          "max_meters": [
+            3.559999942779541,
+            4.519600868225098,
+            6.025000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecda125f330d2ad68b06bbdeeba6980f2258b3d856413e63d81c53ebf65e2ecd"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.4444000720977783,
+            0.0,
+            -1.9706000089645386
+          ],
+          "max_meters": [
+            2.8341455459594727,
+            0.5126000046730042,
+            1.9706000089645386
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2a0adef5b7234e2fdf3fa41053ea7732f88ead4f70631b2defdd148f5fcb33b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001482",
+      "name": "Alkaline Lake Floating Mooring Home",
+      "geometry_signature": "Alkaline Lake Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001482 Alkaline Lake Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001482_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001482_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001482_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001482_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001482_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001482_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001482_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.9049999713897705,
+            0.0,
+            -3.259999990463257
+          ],
+          "max_meters": [
+            3.9049999713897705,
+            4.997976779937744,
+            6.385000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9262efc1678b6ed2a066dfdea6c34c015b00ee88efe155e209f62f87f91bd8b"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.9049999713897705,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            3.9049999713897705,
+            4.995920658111572,
+            6.385000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a279ff1ab9c0c626fde684349811de14ea1bc1a2189fc13ec7f40a6388443083"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.9049999713897705,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            3.9049999713897705,
+            4.994779109954834,
+            6.385000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "207b7759a78b16a9850c7dc52f6a8bffd55c5bda3c73d1b492b281501d7e2f25"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.9049999713897705,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            3.9049999713897705,
+            3.2252185344696045,
+            4.224999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ca43c8df9b11602e1e7604e96c3ae21c166c28f715837fc718aca6b076b414a"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.9049999713897705,
+            0.0,
+            -3.2249999046325684
+          ],
+          "max_meters": [
+            3.9049999713897705,
+            4.994779109954834,
+            6.385000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "411bce97c88af79b8a6d66ce303b64cb53efd3078ed762fc36f505160a7e4fae"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.7135000228881836,
+            0.0,
+            -2.2441999912261963
+          ],
+          "max_meters": [
+            3.1846320629119873,
+            0.5184800028800964,
+            2.2441999912261963
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "204ea0aed73b6c75c9a15d4b1366335feabd4502ab831fb842875cbee06cdbfc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001483",
+      "name": "Glacial Lake Floating Mooring Home",
+      "geometry_signature": "Glacial Lake Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001483 Glacial Lake Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001483_MASTER",
+          "triangles": 1280,
+          "vertices": 2560
+        },
+        "R0": {
+          "object": "BLD-001483_R0",
+          "triangles": 968,
+          "vertices": 1936
+        },
+        "R1": {
+          "object": "BLD-001483_R1",
+          "triangles": 312,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-001483_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001483_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001483_damaged",
+          "triangles": 320
+        },
+        "ruined": {
+          "object": "BLD-001483_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 968,
+          "vertices": 1936,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            4.099999904632568,
+            5.2189836502075195,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5072e351d3629c281c5200551699178ba6a248fbd91fd5eb5bd85900112a4a33"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            4.099999904632568,
+            5.212052822113037,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00ebee817ff050e61359c5753365e17c915e0f74febe5b545fa97cd18af196fa"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            4.099999904632568,
+            5.228744029998779,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b541ba7f1e9258dbd1ec8203e23e4a748218c447ede767f348ee72c5148444ce"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            4.099999904632568,
+            3.0192184448242188,
+            3.940000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7333849aa1b53064f759fa2afaa2931c8c184f0d1731a2f116025c40b6c545f5"
+        },
+        "damaged": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -4.099999904632568,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            4.099999904632568,
+            5.11799430847168,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8978eaeac5ed39439b4ef298b4bd899e40f23503c6f6af86eb97736e201fc5b8"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.865600109100342,
+            0.0,
+            -2.027600049972534
+          ],
+          "max_meters": [
+            3.1880385875701904,
+            0.5243600010871887,
+            2.027600049972534
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb4d480a8f1540d0f886a93a0d16c31dc60ea53426f215dd892f9056b2a3c918"
+        }
+      }
+    },
+    {
+      "id": "BLD-001484",
+      "name": "Crater Lake Floating Mooring Home",
+      "geometry_signature": "Crater Lake Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001484 Crater Lake Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001484_MASTER",
+          "triangles": 1280,
+          "vertices": 2560
+        },
+        "R0": {
+          "object": "BLD-001484_R0",
+          "triangles": 968,
+          "vertices": 1936
+        },
+        "R1": {
+          "object": "BLD-001484_R1",
+          "triangles": 312,
+          "vertices": 624
+        },
+        "R2": {
+          "object": "BLD-001484_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001484_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001484_damaged",
+          "triangles": 320
+        },
+        "ruined": {
+          "object": "BLD-001484_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 968,
+          "vertices": 1936,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -3.2200000286102295
+          ],
+          "max_meters": [
+            3.484999895095825,
+            5.692983627319336,
+            6.34499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "210ce8e4b438aaf48ac7dd806e1e66252127591b24c5feae2ee4e077aabfd5a3"
+        },
+        "R1": {
+          "triangles": 312,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            3.484999895095825,
+            5.6860527992248535,
+            6.34499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eebd0ba2048708e88a14afa93f851ba1ba3b789ff33c5d67b159f414d515faf9"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            3.484999895095825,
+            5.702744007110596,
+            6.34499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "177b4dbe61193bc188894ce255b90c780fc273d36b5f5a3dcdc559cf39706e7e"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            3.484999895095825,
+            3.3632185459136963,
+            4.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1832750c73e5c3384871b4594c2a2ee54cd84a94f17c4858b97eeac4560f938a"
+        },
+        "damaged": {
+          "triangles": 320,
+          "vertices": 642,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -3.184999942779541
+          ],
+          "max_meters": [
+            3.484999895095825,
+            5.591994285583496,
+            6.34499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "11c92a214992f76277b26ce4379a1662c92feb544ec8dfa008a3da6b1cc9a1aa"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.3859000205993652,
+            0.0,
+            -2.2137999534606934
+          ],
+          "max_meters": [
+            2.916689157485962,
+            0.530239999294281,
+            2.2137999534606934
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c51f426f30bc8675188431e08d9ce81a0c636ce84cc6502ef7b23efb6d277aff"
+        }
+      }
+    },
+    {
+      "id": "BLD-001485",
+      "name": "Shallow Marsh Floating Mooring Home",
+      "geometry_signature": "Shallow Marsh Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001485 Shallow Marsh Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001485_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001485_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001485_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001485_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001485_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001485_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001485_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -3.1050000190734863
+          ],
+          "max_meters": [
+            3.819999933242798,
+            4.890224456787109,
+            6.230000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b3612561f52492ec7d8caee53fdc104dcf57fac113f27bfdec3673ec3c1c8cd"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -3.069999933242798
+          ],
+          "max_meters": [
+            3.819999933242798,
+            4.889444351196289,
+            6.230000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42e17311de4730572c018a319ed24afec16b64780cb42be9376c66ff4e4683d4"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -3.069999933242798
+          ],
+          "max_meters": [
+            3.819999933242798,
+            4.883295059204102,
+            6.230000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc2af34b1599ab562fe647b9302e743c2f05ef42f71239a9e47f2125309a3a45"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -3.069999933242798
+          ],
+          "max_meters": [
+            3.819999933242798,
+            3.247218370437622,
+            4.070000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70f13945c1658e316130a8aa572d4a970206246bce081e37fc601a67842283b9"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.819999933242798,
+            0.0,
+            -3.069999933242798
+          ],
+          "max_meters": [
+            3.819999933242798,
+            4.883295059204102,
+            6.230000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8b8b9be52412f60770e43b6a1e40305f85f5c94db45f60fe35e5497c0b93ad69"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.647200107574463,
+            0.0,
+            -2.1263999938964844
+          ],
+          "max_meters": [
+            3.0718531608581543,
+            0.5739200115203857,
+            2.1263999938964844
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "372db70acbbab4078bd6318e2923d662d036e955b3bd5157cbe8a6c1808cf3eb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001486",
+      "name": "Deep Marsh Floating Mooring Home",
+      "geometry_signature": "Deep Marsh Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001486 Deep Marsh Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001486_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001486_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001486_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001486_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001486_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001486_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001486_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.875
+          ],
+          "max_meters": [
+            3.990000009536743,
+            4.814032077789307,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e2de19a6254c3e9f968a6079bc3e6a5e8336971b2fa70e01c7b8865025efa4a5"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.990000009536743,
+            4.814032077789307,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "932a3dbe73260f7b3fab3612cd107c27593e74dd8b77c428f5d5201b5ea0ccd2"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.990000009536743,
+            4.814032077789307,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9bc69b1353414d748b0d09edb6e78c4906d8cd2d63245c935ae6560ea5c3b8b6"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.990000009536743,
+            3.0412185192108154,
+            3.8399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2f566973f5d80a64aff5c1b6677eed5710bedcd9462f80db8e0b760b9d5e9c3"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.990000009536743,
+            0.0,
+            -2.8399999141693115
+          ],
+          "max_meters": [
+            3.990000009536743,
+            4.814032077789307,
+            6.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6bb9c6dba03f745121c03d3a585ba093e03d513076a3a4fb753b8750cb4bdb73"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.7797999382019043,
+            0.0,
+            -1.9515999555587769
+          ],
+          "max_meters": [
+            3.082181215286255,
+            0.579800009727478,
+            1.9515999555587769
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47415acaa1014eaf79f2b2457833d917eee7fc25ff308b490a98a4e1e8041bcb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001487",
+      "name": "Reedbed Floating Mooring Home",
+      "geometry_signature": "Reedbed Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001487 Reedbed Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001487_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001487_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001487_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001487_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001487_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001487_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001487_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -3.325000047683716
+          ],
+          "max_meters": [
+            3.634999990463257,
+            4.677663326263428,
+            6.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f9ef52f60ced16d8d9bca2b145e5de2899b18f72850a49065afe4bfab6f8b60"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            3.634999990463257,
+            4.677663326263428,
+            6.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd770b583bdf50fc5a4518af1b140a461ccc11013d523e84b698a1d36ef6a411"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            3.634999990463257,
+            4.676908493041992,
+            6.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "69821ebda0f8d5846b8fb34ec7b7befa7949920d5e010c84680d84657a877eb8"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            3.634999990463257,
+            3.2952184677124023,
+            4.289999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec73950d93ec7aecb783b620c7991dc9da9f76dbedb616a37482c64cb5479fa7"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -3.2899999618530273
+          ],
+          "max_meters": [
+            3.634999990463257,
+            4.676908493041992,
+            6.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "868a68c275e5764ec688f817119fbbc0898df71f61b859bbc878f83f1cc83f1d"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5028998851776123,
+            0.0,
+            -2.293600082397461
+          ],
+          "max_meters": [
+            3.048539400100708,
+            0.5478799939155579,
+            2.293600082397461
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80945b39557d410823881b97ce7d2e1e8bd9436a6e44c430cf1badcef49bcce0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001488",
+      "name": "Peat Bog Floating Mooring Home",
+      "geometry_signature": "Peat Bog Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001488 Peat Bog Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001488_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001488_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001488_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001488_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001488_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001488_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001488_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.0399999618530273
+          ],
+          "max_meters": [
+            4.159999847412109,
+            4.602133750915527,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6149744a025fc830894db5ba963726fd034d6ead7d62abf977fa08656b9b644e"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            4.159999847412109,
+            4.602133750915527,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a5143b026a18a2f9af39d683a142a5b8562f5a1949278446f2798f7091cf4360"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            4.159999847412109,
+            4.596080780029297,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e036b91486ecde2a6cf8a19b4339728d77a7a5adff598d9c57e6f9216db0278f"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            4.159999847412109,
+            3.0892183780670166,
+            4.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "70363d1cf3f8dc829b111060cd0963413804fd76ec9ed4fa70c9fdbcbc52ad3a"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -4.159999847412109,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            4.159999847412109,
+            4.596080780029297,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b20d0d17ec5f4468c2032fa6451898867ccfc38c2842b9e0496b603a0864df83"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.912400007247925,
+            0.0,
+            -2.0769999027252197
+          ],
+          "max_meters": [
+            3.249945878982544,
+            0.5537599921226501,
+            2.0769999027252197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "29dd2d218c83d7af719a45eb2b8a7aedfac7e1470cc80b58acbc6ac2823783e9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001489",
+      "name": "Seasonal Lake Floating Mooring Home",
+      "geometry_signature": "Seasonal Lake Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001489 Seasonal Lake Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001489_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001489_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001489_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001489_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001489_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001489_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001489_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.4149999618530273,
+            0.0,
+            -2.934999942779541
+          ],
+          "max_meters": [
+            3.4149999618530273,
+            5.07423210144043,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b09a551e23e8f34f8553b39e3746377ad37f2c1b07ac11c5d04ae2e40b92fb50"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.4149999618530273,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.4149999618530273,
+            5.07423210144043,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d6647cf7bb382a307183083610dc247803bb84d61a3f6c5f1edded57f5c151a9"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.4149999618530273,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.4149999618530273,
+            5.07423210144043,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d0a43466cc96a8d215f3dc4d28792ad30ae79463e8abeaf6ce2f04754dc23c7"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.4149999618530273,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.4149999618530273,
+            3.433218479156494,
+            3.9000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "766c691fa731e40da06665b846214eebf6a68cff58085b64b169277c658e5fe6"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.4149999618530273,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.4149999618530273,
+            5.07423210144043,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa4e0bc9b2df8ce48ab41c0050ed54020b250b843307db8dd0d39d5f58a29fb1"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.3313000202178955,
+            0.0,
+            -1.9972000122070312
+          ],
+          "max_meters": [
+            2.7610955238342285,
+            0.5596399903297424,
+            1.9972000122070312
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c711fbc179eda579373358c98bc0e15e214c4c7062995d3a318c602d478e9ca"
+        }
+      }
+    },
+    {
+      "id": "BLD-001490",
+      "name": "Tropical Lake Floating Mooring Home",
+      "geometry_signature": "Tropical Lake Floating Mooring Home / Pontoon deck and mooring landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001490 Tropical Lake Floating Mooring Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001490_MASTER",
+          "triangles": 1200,
+          "vertices": 2402
+        },
+        "R0": {
+          "object": "BLD-001490_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001490_R1",
+          "triangles": 280,
+          "vertices": 562
+        },
+        "R2": {
+          "object": "BLD-001490_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001490_frame",
+          "triangles": 240
+        },
+        "damaged": {
+          "object": "BLD-001490_damaged",
+          "triangles": 299
+        },
+        "ruined": {
+          "object": "BLD-001490_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.765000104904175,
+            0.0,
+            -3.1649999618530273
+          ],
+          "max_meters": [
+            3.765000104904175,
+            4.9979777336120605,
+            6.289999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f01c45a3694d40bf1fef094c737aad80a03aad7be79dca430fc4a3315a85d0a"
+        },
+        "R1": {
+          "triangles": 280,
+          "vertices": 562,
+          "materials": 1,
+          "min_meters": [
+            -3.765000104904175,
+            0.0,
+            -3.130000114440918
+          ],
+          "max_meters": [
+            3.765000104904175,
+            4.988898754119873,
+            6.289999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00b031f790f6debec0fe4dcbb63202dcf008b413c011f9f46d665991833405ed"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.765000104904175,
+            0.0,
+            -3.130000114440918
+          ],
+          "max_meters": [
+            3.765000104904175,
+            4.988898754119873,
+            6.289999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "979884cb97a9aa1bca6d6b09be20331d0ad816c3295fbb475785ac4f7f296929"
+        },
+        "frame": {
+          "triangles": 240,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -3.765000104904175,
+            0.0,
+            -3.130000114440918
+          ],
+          "max_meters": [
+            3.765000104904175,
+            3.2272183895111084,
+            4.130000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aee5e0b545a4fb2e7e0c964303f2feec081f43c8141522e8fa916b5acf6605cd"
+        },
+        "damaged": {
+          "triangles": 299,
+          "vertices": 599,
+          "materials": 1,
+          "min_meters": [
+            -3.765000104904175,
+            0.0,
+            -3.130000114440918
+          ],
+          "max_meters": [
+            3.765000104904175,
+            4.988898754119873,
+            6.289999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2706a00603bbfd8083dfeebadc53b24fe37f001e8bd48330a531aa341d1f990c"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.604300022125244,
+            0.0,
+            -2.171999931335449
+          ],
+          "max_meters": [
+            3.062767505645752,
+            0.5655199885368347,
+            2.171999931335449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a3700d1ac73630ba7376f1ad7561b166a6258608cc6021d5a4a3b454ef0440f"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Floating_Mooring_Homes_149_map.png",
+    "rects_pixels": {
+      "BLD-001481": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001482": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001483": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001484": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001485": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001486": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001487": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001488": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001489": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001490": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001481",
+      "BLD-001490"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

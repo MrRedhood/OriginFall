@@ -1,0 +1,1574 @@
+{
+  "pack": "Pastoral_Grass_Huts_151",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001501",
+      "name": "Temperate Prairie Pastoral Grass Hut",
+      "geometry_signature": "Temperate Prairie Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001501 Temperate Prairie Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001501_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001501_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001501_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001501_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001501_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001501_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001501_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -2.8197076320648193,
+            0.0,
+            -2.8198530673980713
+          ],
+          "max_meters": [
+            2.822230339050293,
+            4.849999904632568,
+            3.5820910930633545
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4e07b9e609b6addc956e63812129e3221762bba61f1c9f21623d8eb088ab87c"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.420109987258911,
+            0.0,
+            -2.301661491394043
+          ],
+          "max_meters": [
+            2.420109987258911,
+            4.389999866485596,
+            3.4929909706115723
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fd41c415cc4d9185e5aca82b1054328bd48e0aa4d3b9e841e647125e7ed66cf0"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.18044376373291,
+            0.0,
+            -2.3594326972961426
+          ],
+          "max_meters": [
+            2.420109987258911,
+            4.389999866485596,
+            3.4929909706115723
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e7c3193eb691862b0005848e6690b9898675ef06a61a8a7e53cc0657dd404d8f"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.165790557861328,
+            0.0,
+            -2.162912130355835
+          ],
+          "max_meters": [
+            2.1683402061462402,
+            2.0799999237060547,
+            3.3203909397125244
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d537a76b5ba4c655353acfa931208235e02d5e7401b85fe458c0e9cda1cb16e"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.420109987258911,
+            0.0,
+            -2.301661491394043
+          ],
+          "max_meters": [
+            2.420109987258911,
+            4.389999866485596,
+            3.4929909706115723
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0824c375a3ae835733b753618a0e6a5018c19268855910e1068ebbbd69e0d38"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.8710999488830566,
+            0.0,
+            -1.7311999797821045
+          ],
+          "max_meters": [
+            2.267594814300537,
+            0.3614000082015991,
+            1.7311999797821045
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4087fd7d04408091a93406f41cc279fe5a16cae6e2da600f7f64a83f0fd1de6d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001502",
+      "name": "Eurasian Steppe Pastoral Grass Hut",
+      "geometry_signature": "Eurasian Steppe Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001502 Eurasian Steppe Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001502_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001502_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001502_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001502_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001502_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001502_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001502_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -6.0878005027771,
+            0.0,
+            -3.243494749069214
+          ],
+          "max_meters": [
+            3.2433578968048096,
+            5.309999942779541,
+            3.8897619247436523
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e0bd017791a0b72eb21c09da9074a109c2f4e88ff4322f5b637b00f333e331f"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -6.0878005027771,
+            0.0,
+            -2.6553688049316406
+          ],
+          "max_meters": [
+            2.792020082473755,
+            4.849999904632568,
+            3.800662040710449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c0fc767e5acf69285f53022c7006068e3effc9f7d73c0322a25c96c19876496f"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -5.941257476806641,
+            0.0,
+            -2.722018241882324
+          ],
+          "max_meters": [
+            2.792020082473755,
+            4.849999904632568,
+            3.800662040710449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "77ab4dac093ffaeecc305c36f30311b434c148e1373bfc79d92f65f8ad66eb62"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -5.674290657043457,
+            0.0,
+            -2.497030019760132
+          ],
+          "max_meters": [
+            2.4966351985931396,
+            2.4100000858306885,
+            3.6280620098114014
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ee9f640a13c7d355daedef1a481da06563e4f573e46ddcd91e2e32f61a01e7f"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -6.0878005027771,
+            0.0,
+            -2.6553688049316406
+          ],
+          "max_meters": [
+            2.792020082473755,
+            4.849999904632568,
+            3.800662040710449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "17eef6c2970c883587c1d60e6e7a5eace65afc265cdcf8f968a21c9e8bf75f52"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.140199899673462,
+            0.0,
+            -2.0048000812530518
+          ],
+          "max_meters": [
+            2.6180813312530518,
+            0.3672800064086914,
+            2.0048000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2e71e5e4f34dbfeac8cd798791d429e2df70e06425eae71686c73e808caa57c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001503",
+      "name": "Savanna Pastoral Grass Hut",
+      "geometry_signature": "Savanna Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001503 Savanna Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001503_MASTER",
+          "triangles": 506,
+          "vertices": 1028
+        },
+        "R0": {
+          "object": "BLD-001503_R0",
+          "triangles": 506,
+          "vertices": 1028
+        },
+        "R1": {
+          "object": "BLD-001503_R1",
+          "triangles": 176,
+          "vertices": 362
+        },
+        "R2": {
+          "object": "BLD-001503_R2",
+          "triangles": 51,
+          "vertices": 109
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001503_frame",
+          "triangles": 108
+        },
+        "damaged": {
+          "object": "BLD-001503_damaged",
+          "triangles": 170
+        },
+        "ruined": {
+          "object": "BLD-001503_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 506,
+          "vertices": 1028,
+          "materials": 1,
+          "min_meters": [
+            -3.4865353107452393,
+            0.0,
+            -3.483595609664917
+          ],
+          "max_meters": [
+            3.489213466644287,
+            4.699999809265137,
+            3.4877564907073975
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afc63bbfa49c7b87c6b734d175954c9533092bbcc567f014ad2180815da6ae2c"
+        },
+        "R1": {
+          "triangles": 176,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -3.002229928970337,
+            0.0,
+            -2.855290412902832
+          ],
+          "max_meters": [
+            3.002229928970337,
+            4.239999771118164,
+            2.855290412902832
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "092a891f20ba3f8c4b4631692b1a9d122d0fd899836fe6120c19b7ced688351a"
+        },
+        "R2": {
+          "triangles": 51,
+          "vertices": 109,
+          "materials": 1,
+          "min_meters": [
+            -2.704915761947632,
+            0.0,
+            -2.926957845687866
+          ],
+          "max_meters": [
+            3.002229928970337,
+            4.239999771118164,
+            2.926957845687866
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0484cc0568025492ea8ffdae015fcd30bbe677740a57b6e4102ad4892302166b"
+        },
+        "frame": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.6791186332702637,
+            0.0,
+            -2.681015968322754
+          ],
+          "max_meters": [
+            2.6787590980529785,
+            2.190000057220459,
+            2.6830034255981445
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8335f01512e25608133f804d8ef4576829bd205d3537fa723e29ca47e077e26"
+        },
+        "damaged": {
+          "triangles": 170,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -3.002229928970337,
+            0.0,
+            -2.855290412902832
+          ],
+          "max_meters": [
+            3.002229928970337,
+            4.239999771118164,
+            2.855290412902832
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3e2b7b6e3d3c5f174266312838c55b9541736c0fbc864515a0925590d794d96"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.29229998588562,
+            0.0,
+            -1.7882000207901
+          ],
+          "max_meters": [
+            2.621487855911255,
+            0.3731600046157837,
+            1.7882000207901
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2dc7b0427602112f32bf5ef884c4ac689778cce0bbbac3e4367ad89434fdc393"
+        }
+      }
+    },
+    {
+      "id": "BLD-001504",
+      "name": "Flooded Grassland Pastoral Grass Hut",
+      "geometry_signature": "Flooded Grassland Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001504 Flooded Grassland Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001504_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001504_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001504_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001504_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001504_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001504_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001504_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -2.729674816131592,
+            0.0,
+            -2.7288777828216553
+          ],
+          "max_meters": [
+            5.168697834014893,
+            5.159999847412109,
+            3.5152060985565186
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a55b866c8857f0da3e2e9a234da605a2ac8b685b9bfa28f7bdb1f87cdae592b"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.3392601013183594,
+            0.0,
+            -2.2247684001922607
+          ],
+          "max_meters": [
+            5.168697834014893,
+            4.699999809265137,
+            3.4261059761047363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08057ce5cb489359c99e2bcb0e262bb9810e092779532e2e1d296f82c1a269cf"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -2.107600450515747,
+            0.0,
+            -2.2806098461151123
+          ],
+          "max_meters": [
+            5.168697834014893,
+            4.699999809265137,
+            3.4261059761047363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "44a00bc1ee0fa157663eeea97ead0d96fbe22cbba8d70f3673dd8517949dc904"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -2.09018611907959,
+            0.0,
+            -2.0943245887756348
+          ],
+          "max_meters": [
+            5.030820369720459,
+            2.5199999809265137,
+            3.2535059452056885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "caa514f98890edb48490e54b9935994dcdf15d94ca3cdbbd32746157e03fb593"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -2.3392601013183594,
+            0.0,
+            -2.2247684001922607
+          ],
+          "max_meters": [
+            5.168697834014893,
+            4.699999809265137,
+            3.4261059761047363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b2412051740485318eb2802d282ef41ec42b4ca3d8325fac2e24cbd9b0c27d6"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.812600016593933,
+            0.0,
+            -1.9744000434875488
+          ],
+          "max_meters": [
+            2.3501384258270264,
+            0.5134400129318237,
+            1.9744000434875488
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71a089ad6b64875443eadd1b3b414983740633dadec8e1747a44067897b001f6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001505",
+      "name": "Dry Grassland Pastoral Grass Hut",
+      "geometry_signature": "Dry Grassland Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001505 Dry Grassland Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001505_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001505_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001505_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001505_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001505_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001505_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001505_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -3.1429522037506104,
+            0.0,
+            -3.145357370376587
+          ],
+          "max_meters": [
+            3.136129856109619,
+            5.070000171661377,
+            3.8139588832855225
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39d74d808f3222ba327c1ed6041f346657d040010ef82a2b07a1ea4a9b6b4e22"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.700390100479126,
+            0.0,
+            -2.568223476409912
+          ],
+          "max_meters": [
+            2.700390100479126,
+            4.610000133514404,
+            3.7248589992523193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed40dbd6501b02311ae0cdb3507d28fdb01b952eaef834c53fcd60197996b916"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.4329674243927,
+            0.0,
+            -2.632685661315918
+          ],
+          "max_meters": [
+            2.700390100479126,
+            4.610000133514404,
+            3.7248589992523193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08ca5e28a81af480f8a19edfb71175cab18359231d6b2f089ec186595ed84d8f"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.4176025390625,
+            0.0,
+            -2.4122204780578613
+          ],
+          "max_meters": [
+            2.4075357913970947,
+            2.299999952316284,
+            3.5522589683532715
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6d5ce0d7f951cee97603cb53d7ee73290a951f9ebab3a399cf9f8cdaf7874463"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.700390100479126,
+            0.0,
+            -2.568223476409912
+          ],
+          "max_meters": [
+            2.700390100479126,
+            4.610000133514404,
+            3.7248589992523193
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d602b52528be23d0dd86756217b1a38a7a2e6c64f395f9300163edcbd4a42b90"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.073899984359741,
+            0.0,
+            -1.8869999647140503
+          ],
+          "max_meters": [
+            2.5053024291992188,
+            0.38492000102996826,
+            1.8869999647140503
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7e4feaed835ab27e2eebde6c5add5b27de25743b389c3244f0b461f3474b32c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001506",
+      "name": "Loess Plain Pastoral Grass Hut",
+      "geometry_signature": "Loess Plain Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001506 Loess Plain Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001506_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001506_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001506_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001506_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001506_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001506_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001506_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -3.347691774368286,
+            0.0,
+            -3.3541314601898193
+          ],
+          "max_meters": [
+            6.273809432983398,
+            4.980000019073486,
+            3.9655649662017822
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e40b8356c0cb7762ecb917e492ae12bb153544ca6f99fa303edd09f574b9cff"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.883650064468384,
+            0.0,
+            -2.742514133453369
+          ],
+          "max_meters": [
+            6.273809432983398,
+            4.519999980926514,
+            3.876465082168579
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb6770daedf6af838290b7ed97773c39280d00825a92404e394263da41853fef"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -2.598078966140747,
+            0.0,
+            -2.8113508224487305
+          ],
+          "max_meters": [
+            6.273809432983398,
+            4.519999980926514,
+            3.876465082168579
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d4b0922377808d17c7e39cf7d99215f786b0635bef552a59570e7c29620e9cf"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -2.576572895050049,
+            0.0,
+            -2.576555013656616
+          ],
+          "max_meters": [
+            6.088718414306641,
+            2.0799999237060547,
+            3.7038650512695312
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad63c859b3cbf362805d528bbf963e75e9d80bd7997fdb0d3731a883ceea5268"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -2.883650064468384,
+            0.0,
+            -2.742514133453369
+          ],
+          "max_meters": [
+            6.273809432983398,
+            4.519999980926514,
+            3.876465082168579
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8431170939cee0445ce60ee132d247f2acad1d7efc4d61471922ba8ce975ea71"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2065000534057617,
+            0.0,
+            -1.7122000455856323
+          ],
+          "max_meters": [
+            2.5156304836273193,
+            0.39079999923706055,
+            1.7122000455856323
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6df85799372a9e163e66d28deaa8d86b4f521d7b13828b0549fdd6ee3038f3b1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001507",
+      "name": "Alluvial Plain Pastoral Grass Hut",
+      "geometry_signature": "Alluvial Plain Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001507 Alluvial Plain Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001507_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001507_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001507_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001507_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001507_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001507_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001507_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -2.9156854152679443,
+            0.0,
+            -2.9096219539642334
+          ],
+          "max_meters": [
+            2.9169561862945557,
+            4.920000076293945,
+            3.6489760875701904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6ecfcb599826e8cd7c5793f9b11d2fe4ead975613b5d5fdf9b8a1616468410bd"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.500960111618042,
+            0.0,
+            -2.378554344177246
+          ],
+          "max_meters": [
+            2.500960111618042,
+            4.460000038146973,
+            3.559875965118408
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "198522d3122eaf8e21f5117e448369fe35e827c3038bd37c597a9faf06305b9b"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.2532870769500732,
+            0.0,
+            -2.438255786895752
+          ],
+          "max_meters": [
+            2.500960111618042,
+            4.460000038146973,
+            3.559875965118408
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b51e7d4855af459b0d41e14e25605d7c2c2d4d5cc8eb9752c7628871253e9f0"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.2361578941345215,
+            0.0,
+            -2.241934299468994
+          ],
+          "max_meters": [
+            2.242246627807617,
+            2.4100000858306885,
+            3.3872759342193604
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65491800646d05de54d85854f1620e9220ebf004d1660a78c118d82a11ed2d7e"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.500960111618042,
+            0.0,
+            -2.378554344177246
+          ],
+          "max_meters": [
+            2.500960111618042,
+            4.460000038146973,
+            3.559875965118408
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b98b59f70809fc8d20961f3579b2ffb3644e4a9f66dd98b176482a3d255cc417"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.9296000003814697,
+            0.0,
+            -2.0541999340057373
+          ],
+          "max_meters": [
+            2.4819886684417725,
+            0.39667999744415283,
+            2.0541999340057373
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "babbf11a1a13cf9c59be15cbb1d2c0ae69691c7a5aa04ca4b4b131bd200bb453"
+        }
+      }
+    },
+    {
+      "id": "BLD-001508",
+      "name": "High Grassland Pastoral Grass Hut",
+      "geometry_signature": "High Grassland Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001508 High Grassland Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001508_MASTER",
+          "triangles": 614,
+          "vertices": 1254
+        },
+        "R0": {
+          "object": "BLD-001508_R0",
+          "triangles": 614,
+          "vertices": 1254
+        },
+        "R1": {
+          "object": "BLD-001508_R1",
+          "triangles": 284,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001508_R2",
+          "triangles": 88,
+          "vertices": 190
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001508_frame",
+          "triangles": 168
+        },
+        "damaged": {
+          "object": "BLD-001508_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001508_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 614,
+          "vertices": 1254,
+          "materials": 1,
+          "min_meters": [
+            -6.645827293395996,
+            0.0,
+            -3.562269926071167
+          ],
+          "max_meters": [
+            3.5649540424346924,
+            5.369999885559082,
+            3.5642595291137695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6bae1125e17f985f09fb5956ad8d54538abaf4f8d28cad8173c4f90cf40f8f5"
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -6.645827293395996,
+            0.0,
+            -2.916804790496826
+          ],
+          "max_meters": [
+            3.0669100284576416,
+            4.909999847412109,
+            2.916804790496826
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "152ee5994ef43239fa87419d2ef839404c81fb1941cbf43417aab9e7c096c8d3"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 190,
+          "materials": 1,
+          "min_meters": [
+            -6.484856128692627,
+            0.0,
+            -2.990016222000122
+          ],
+          "max_meters": [
+            3.0669100284576416,
+            4.909999847412109,
+            2.990016222000122
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "430158cdc5611ad4699ba9ae82ca20374f1f793da0ba9bd9d2061965c506e6f1"
+        },
+        "frame": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -6.185205459594727,
+            0.0,
+            -2.7363035678863525
+          ],
+          "max_meters": [
+            2.7401397228240967,
+            2.190000057220459,
+            2.7364206314086914
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "43e4c9752b58b8a124b0b1dea5fb64d709cd3e637c8004b5af41799a2aae8a05"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 560,
+          "materials": 1,
+          "min_meters": [
+            -6.645827293395996,
+            0.0,
+            -2.916804790496826
+          ],
+          "max_meters": [
+            3.0669100284576416,
+            4.909999847412109,
+            2.916804790496826
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f275797bb8d1dc972d32444c3742b719a35ad73f85786f183342be715da1db43"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.339099884033203,
+            0.0,
+            -1.8375999927520752
+          ],
+          "max_meters": [
+            2.6833951473236084,
+            0.4025599956512451,
+            1.8375999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d515e3dd2f86f2946d2bca366cffa94c86359f8c84f2f1da8181911b8d3c78c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001509",
+      "name": "Cold Steppe Pastoral Grass Hut",
+      "geometry_signature": "Cold Steppe Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001509 Cold Steppe Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001509_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001509_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001509_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001509_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001509_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001509_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001509_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -2.641585350036621,
+            0.0,
+            -2.6400625705718994
+          ],
+          "max_meters": [
+            2.6418731212615967,
+            5.829999923706055,
+            3.45278000831604
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c4974d1f9ee4ca16ad75727a0bc70430492cbf5630c5bcf6c686ae19deee877"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.2637999057769775,
+            0.0,
+            -2.1530017852783203
+          ],
+          "max_meters": [
+            2.2637999057769775,
+            5.369999885559082,
+            3.363679885864258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a76a119bd3a134fb374805ca19a7ff1d766f5f824263096e633b4685be7e448a"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.0396132469177246,
+            0.0,
+            -2.2070417404174805
+          ],
+          "max_meters": [
+            2.2637999057769775,
+            5.369999885559082,
+            3.363679885864258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f33219ee80ad0f8e087be21319955529a9243b8dd4d9b200a2b8e8b1ea0624d5"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.032042980194092,
+            0.0,
+            -2.0280845165252686
+          ],
+          "max_meters": [
+            2.0247581005096436,
+            2.5199999809265137,
+            3.191080093383789
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7a652dbe2402c0d7e13a3c9a9575e80d687eab9f41f8b54765beacb1389db82"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.2637999057769775,
+            0.0,
+            -2.1530017852783203
+          ],
+          "max_meters": [
+            2.2637999057769775,
+            5.369999885559082,
+            3.363679885864258
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2ba04fc231f9e6f4a192910b471fec4a3537738d38f4e73fe8d2527a447ebf3"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.7580000162124634,
+            0.0,
+            -1.7577999830245972
+          ],
+          "max_meters": [
+            2.194544792175293,
+            0.4084399938583374,
+            1.7577999830245972
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7122661fab1869ca7b38100b9063c9c53d8a1cf1006b91dc8d7c00b7c3bff14"
+        }
+      }
+    },
+    {
+      "id": "BLD-001510",
+      "name": "Monsoon Plain Pastoral Grass Hut",
+      "geometry_signature": "Monsoon Plain Pastoral Grass Hut / Round reed walls with conical thatch",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001510 Monsoon Plain Pastoral Grass Hut",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001510_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001510_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001510_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001510_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001510_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001510_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001510_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -3.072641134262085,
+            0.0,
+            -3.075592279434204
+          ],
+          "max_meters": [
+            5.78143310546875,
+            5.199999809265137,
+            3.7649099826812744
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d27d3afcff8d7c12a00e795fd7821347cb24ca18299494733ad4bd58f97ef51f"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.6410999298095703,
+            0.0,
+            -2.5118353366851807
+          ],
+          "max_meters": [
+            5.78143310546875,
+            4.739999771118164,
+            3.6758100986480713
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "94baaaf7f219eb0fc515482de78e63ffb43ff5ade08130ab76cd06ef49ef1eee"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -2.3795487880706787,
+            0.0,
+            -2.5748820304870605
+          ],
+          "max_meters": [
+            5.78143310546875,
+            4.739999771118164,
+            3.6758100986480713
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d19a1a1755e99c5344e9ea84bec527573dbc8819b0e6d3cf8ecf6819cb7edc1f"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -2.3581550121307373,
+            0.0,
+            -2.3611490726470947
+          ],
+          "max_meters": [
+            5.617377758026123,
+            2.299999952316284,
+            3.5032100677490234
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5bd489239c06db9ec94116b5b6763c828ad017117ee2aee74547e8a845a041e6"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -2.6410999298095703,
+            0.0,
+            -2.5118353366851807
+          ],
+          "max_meters": [
+            5.78143310546875,
+            4.739999771118164,
+            3.6758100986480713
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5745cc373cfcd588d01beae5946051ca4736a2454f3444d87b3ee7263ade552d"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.0309998989105225,
+            0.0,
+            -1.9326000213623047
+          ],
+          "max_meters": [
+            2.4962167739868164,
+            0.4143199920654297,
+            1.9326000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83a5f31781479cd6df9df08df4e91ac65080232e381844accec9abbbdb4abe20"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Pastoral_Grass_Huts_151_map.png",
+    "rects_pixels": {
+      "BLD-001501": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001502": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001503": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001504": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001505": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001506": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001507": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001508": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001509": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001510": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001501",
+      "BLD-001510"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

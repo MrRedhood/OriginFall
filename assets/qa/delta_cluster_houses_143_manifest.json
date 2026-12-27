@@ -1,0 +1,1574 @@
+{
+  "pack": "Delta_Cluster_Houses_143",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001421",
+      "name": "Braided River Delta Cluster House",
+      "geometry_signature": "Braided River Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001421 Braided River Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001421_MASTER",
+          "triangles": 1568,
+          "vertices": 3130
+        },
+        "R0": {
+          "object": "BLD-001421_R0",
+          "triangles": 1196,
+          "vertices": 2386
+        },
+        "R1": {
+          "object": "BLD-001421_R1",
+          "triangles": 524,
+          "vertices": 1050
+        },
+        "R2": {
+          "object": "BLD-001421_R2",
+          "triangles": 208,
+          "vertices": 418
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001421_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001421_damaged",
+          "triangles": 523
+        },
+        "ruined": {
+          "object": "BLD-001421_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1196,
+          "vertices": 2386,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            5.525000095367432,
+            5.814193248748779,
+            5.232500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "169de993f8c2a2e4ff5ccef8f305f46ed64e6ff6c699fa056c01d02275fbaeba"
+        },
+        "R1": {
+          "triangles": 524,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            5.525000095367432,
+            5.804139137268066,
+            5.232500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6bcf047a4fb2bbdcb306581190d61444f81b97d7102a641faf509d871338f3b"
+        },
+        "R2": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            5.525000095367432,
+            5.804139137268066,
+            5.232500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92ffd81f6e08fe12c96962b77beafa3166d34ec2c7ac8f61ad5f09a4ce2da197"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            5.438930034637451,
+            3.881218433380127,
+            3.630000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "be5dc7e927fb740589fbf6c0b7a656d58e821a8dd27c8436e481ae45314741eb"
+        },
+        "damaged": {
+          "triangles": 523,
+          "vertices": 1051,
+          "materials": 1,
+          "min_meters": [
+            -3.684999942779541,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            5.525000095367432,
+            5.804139137268066,
+            5.232500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e1029eea96cbe5b9b4b66b990309075a667f07fd3d1cb05e13556f6d495fa74"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5964999198913574,
+            0.0,
+            -1.7996000051498413
+          ],
+          "max_meters": [
+            2.861466407775879,
+            0.8276000022888184,
+            1.7996000051498413
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bde126b66b732045676e02be826b2c32dd59f44f7fc6bbf728e2c1e851912143"
+        }
+      }
+    },
+    {
+      "id": "BLD-001422",
+      "name": "Meandering River Delta Cluster House",
+      "geometry_signature": "Meandering River Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001422 Meandering River Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001422_MASTER",
+          "triangles": 1350,
+          "vertices": 2696
+        },
+        "R0": {
+          "object": "BLD-001422_R0",
+          "triangles": 978,
+          "vertices": 1952
+        },
+        "R1": {
+          "object": "BLD-001422_R1",
+          "triangles": 426,
+          "vertices": 856
+        },
+        "R2": {
+          "object": "BLD-001422_R2",
+          "triangles": 152,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001422_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001422_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-001422_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 978,
+          "vertices": 1952,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.890000104904175
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.288286209106445,
+            5.59250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff59f718178df05fa6fb14ef1fa074736c03fc3408f4f98dfd321777275a18c1"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 856,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.890000104904175
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.288286209106445,
+            5.59250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "715b62ff59dc8296e6753d86f0d41180b7431b5913a33aedd67e7741dc24b6bc"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.890000104904175
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.288286209106445,
+            5.59250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fe53d8fd9a1049b3c5a15e53200fa7b5c7e6e354a7962f09c34260c93534f82"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -6.029364109039307,
+            0.0,
+            -2.890000104904175
+          ],
+          "max_meters": [
+            4.03000020980835,
+            4.225218296051025,
+            3.990000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f1cd50938126c2b77cbb32493241e71d52c5a819154cdad572edfbcc1eb5e35"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.890000104904175
+          ],
+          "max_meters": [
+            4.03000020980835,
+            6.288286209106445,
+            5.59250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03c654a54269e9900a56ba00eec1a03e2693742f2e30419ce27ba50917cec9b6"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.865600109100342,
+            0.0,
+            -2.073199987411499
+          ],
+          "max_meters": [
+            3.2119529247283936,
+            0.8334800004959106,
+            2.073199987411499
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e32bc472e705754ea0fcf900d45fc7d45ec18e8db227b7a101b81751e4e587b6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001423",
+      "name": "Tropical Delta Delta Cluster House",
+      "geometry_signature": "Tropical Delta Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001423 Tropical Delta Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001423_MASTER",
+          "triangles": 1406,
+          "vertices": 2806
+        },
+        "R0": {
+          "object": "BLD-001423_R0",
+          "triangles": 1034,
+          "vertices": 2062
+        },
+        "R1": {
+          "object": "BLD-001423_R1",
+          "triangles": 482,
+          "vertices": 966
+        },
+        "R2": {
+          "object": "BLD-001423_R2",
+          "triangles": 184,
+          "vertices": 370
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001423_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001423_damaged",
+          "triangles": 497
+        },
+        "ruined": {
+          "object": "BLD-001423_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1034,
+          "vertices": 2062,
+          "materials": 1,
+          "min_meters": [
+            -6.545000076293945,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.224999904632568,
+            6.377999782562256,
+            5.307499885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a9e5ad03f7676d6ddc55f86ee3611f541dcb68dea51496fd137a1ea64d56fa22"
+        },
+        "R1": {
+          "triangles": 482,
+          "vertices": 966,
+          "materials": 1,
+          "min_meters": [
+            -6.545000076293945,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.224999904632568,
+            6.377999782562256,
+            5.307499885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f2555e2d00d2f34293fe7ce2142dddaaae46d8b25d5f48edfd57db555af1599"
+        },
+        "R2": {
+          "triangles": 184,
+          "vertices": 370,
+          "materials": 1,
+          "min_meters": [
+            -6.545000076293945,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.224999904632568,
+            6.297999858856201,
+            5.307499885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c394d00ebadaf633be8f954b40f65fbca0f6006733ffc752bb3c38fdd160457"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -6.464364528656006,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.224999904632568,
+            4.019218444824219,
+            3.7049999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7943da6600250383d312ab09dedfba47940846e04b111cbe471b3eac1a3fa96"
+        },
+        "damaged": {
+          "triangles": 497,
+          "vertices": 997,
+          "materials": 1,
+          "min_meters": [
+            -6.545000076293945,
+            0.0,
+            -2.6050000190734863
+          ],
+          "max_meters": [
+            4.224999904632568,
+            6.377999782562256,
+            5.307499885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b7041629138f15148e664c7499c3af1fec2408fd6cc76b2b85edb551d84151f"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.017699956893921,
+            0.0,
+            -1.856600046157837
+          ],
+          "max_meters": [
+            3.2153594493865967,
+            0.8393599987030029,
+            1.856600046157837
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8c83c894566768bd58ea5a3d6f61abadb33232e76706f498b1acd95ddf03c9fe"
+        }
+      }
+    },
+    {
+      "id": "BLD-001424",
+      "name": "Temperate Delta Delta Cluster House",
+      "geometry_signature": "Temperate Delta Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001424 Temperate Delta Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001424_MASTER",
+          "triangles": 1482,
+          "vertices": 2960
+        },
+        "R0": {
+          "object": "BLD-001424_R0",
+          "triangles": 1110,
+          "vertices": 2216
+        },
+        "R1": {
+          "object": "BLD-001424_R1",
+          "triangles": 462,
+          "vertices": 928
+        },
+        "R2": {
+          "object": "BLD-001424_R2",
+          "triangles": 188,
+          "vertices": 380
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001424_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001424_damaged",
+          "triangles": 488
+        },
+        "ruined": {
+          "object": "BLD-001424_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1110,
+          "vertices": 2216,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.8499999046325684
+          ],
+          "max_meters": [
+            6.139999866485596,
+            6.16474723815918,
+            5.552499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "94b601785e5196e0fe395ce63052e953613c7fbaea929129e311d1a2b97e1daa"
+        },
+        "R1": {
+          "triangles": 462,
+          "vertices": 928,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.8499999046325684
+          ],
+          "max_meters": [
+            6.139999866485596,
+            6.16173791885376,
+            5.552499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9c97a9f6020074b26c58dfab6da57cb4816249f28aab6f0b5489792d65746c8"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 380,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.8499999046325684
+          ],
+          "max_meters": [
+            6.139999866485596,
+            6.16173791885376,
+            5.552499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d156d08a1c91e2a1fdc988ea8eb0b2d5ac5a5d5cf85f04ce293b388eda5c3560"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.8499999046325684
+          ],
+          "max_meters": [
+            6.083930015563965,
+            4.363218307495117,
+            3.950000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba394c6f5ef5d59cfbecf4cd2add689f32a26aa0343a2d5c0bbb70620547b121"
+        },
+        "damaged": {
+          "triangles": 488,
+          "vertices": 978,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.8499999046325684
+          ],
+          "max_meters": [
+            6.139999866485596,
+            6.16173791885376,
+            5.552499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aacdbdd8c27685763477687e1b94836e323db856c320b7dfcd0edcc2f09e348b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5380001068115234,
+            0.0,
+            -2.042799949645996
+          ],
+          "max_meters": [
+            2.944010019302368,
+            0.8452399969100952,
+            2.042799949645996
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09c4ef8ef5cd7540bf1c1385235038f2f2ffdc979a7a87481ebcabbe151f0ead"
+        }
+      }
+    },
+    {
+      "id": "BLD-001425",
+      "name": "Seasonal Floodplain Delta Cluster House",
+      "geometry_signature": "Seasonal Floodplain Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001425 Seasonal Floodplain Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001425_MASTER",
+          "triangles": 1382,
+          "vertices": 2758
+        },
+        "R0": {
+          "object": "BLD-001425_R0",
+          "triangles": 1010,
+          "vertices": 2014
+        },
+        "R1": {
+          "object": "BLD-001425_R1",
+          "triangles": 458,
+          "vertices": 918
+        },
+        "R2": {
+          "object": "BLD-001425_R2",
+          "triangles": 172,
+          "vertices": 346
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001425_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001425_damaged",
+          "triangles": 473
+        },
+        "ruined": {
+          "object": "BLD-001425_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1010,
+          "vertices": 2014,
+          "materials": 1,
+          "min_meters": [
+            -5.784999847412109,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.480679512023926,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f95eb8a71ec8c4adebd2debb9f4fcf2467e03f47a2299c4bd1d406ec4455244c"
+        },
+        "R1": {
+          "triangles": 458,
+          "vertices": 918,
+          "materials": 1,
+          "min_meters": [
+            -5.784999847412109,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.480679512023926,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdf3e570e706f5dfa30939e48c011ee4264212e85e6a3de22a36b8d087164841"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -5.784999847412109,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.476874828338623,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18ebf5158536b49ef1d2bddc68b76a17ae80da5dcd96d420c44a8e7543c4f936"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -5.70436429977417,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.944999933242798,
+            4.547218322753906,
+            3.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02e8aac1bfd261a311b4ca97cb34c9d88a40f1509912183aa1628a28d450225c"
+        },
+        "damaged": {
+          "triangles": 473,
+          "vertices": 949,
+          "materials": 1,
+          "min_meters": [
+            -5.784999847412109,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.944999933242798,
+            6.476874828338623,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "383129c44acb048babffa0d06e9a2486a1fd0f56344674df8d413aa14ec2e651"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.799299955368042,
+            0.0,
+            -1.955399990081787
+          ],
+          "max_meters": [
+            3.0991740226745605,
+            1.0149199962615967,
+            1.955399990081787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47011cc7153bea301142ed81b523c73302cecb515f633e45c963df380b831556"
+        }
+      }
+    },
+    {
+      "id": "BLD-001426",
+      "name": "High Sediment River Delta Cluster House",
+      "geometry_signature": "High Sediment River Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001426 High Sediment River Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001426_MASTER",
+          "triangles": 1350,
+          "vertices": 2696
+        },
+        "R0": {
+          "object": "BLD-001426_R0",
+          "triangles": 978,
+          "vertices": 1952
+        },
+        "R1": {
+          "object": "BLD-001426_R1",
+          "triangles": 426,
+          "vertices": 856
+        },
+        "R2": {
+          "object": "BLD-001426_R2",
+          "triangles": 152,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001426_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001426_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-001426_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 978,
+          "vertices": 1952,
+          "materials": 1,
+          "min_meters": [
+            -4.114999771118164,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            6.164999961853027,
+            6.404420852661133,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b91736831217caf1d9d19f3eadc67641d31ea34798ffe83a8066d027a314086"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 856,
+          "materials": 1,
+          "min_meters": [
+            -4.114999771118164,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            6.164999961853027,
+            6.403466701507568,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "603c657ccef98fde5ce7e55744add69b2c0ff6a048d55566cea3af1c88178e7c"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -4.114999771118164,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            6.164999961853027,
+            6.400854110717773,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "426c2799459e6d1e37a79cd42c03b972a3c8de1afb63138ade50b431def82233"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -4.114999771118164,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            6.1089301109313965,
+            4.3412184715271,
+            3.6050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd443dac14adb1489685e88a189a4d186b2e6ff07a0654b8034b1b7f47df25f7"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -4.114999771118164,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            6.164999961853027,
+            6.400854110717773,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f33ba83afd58521b8fd95a76b89769ddf2aa64fd9f039a6f18d50815f1c5bc4e"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.9319000244140625,
+            0.0,
+            -1.7805999517440796
+          ],
+          "max_meters": [
+            3.109502077102661,
+            1.020799994468689,
+            1.7805999517440796
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4aad345f2039b887244b953399c05eabb28553bd22eae47a668334a7ecfde30"
+        }
+      }
+    },
+    {
+      "id": "BLD-001427",
+      "name": "Cold River Delta Cluster House",
+      "geometry_signature": "Cold River Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001427 Cold River Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001427_MASTER",
+          "triangles": 1618,
+          "vertices": 3228
+        },
+        "R0": {
+          "object": "BLD-001427_R0",
+          "triangles": 1246,
+          "vertices": 2484
+        },
+        "R1": {
+          "object": "BLD-001427_R1",
+          "triangles": 550,
+          "vertices": 1100
+        },
+        "R2": {
+          "object": "BLD-001427_R2",
+          "triangles": 240,
+          "vertices": 480
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001427_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001427_damaged",
+          "triangles": 554
+        },
+        "ruined": {
+          "object": "BLD-001427_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1246,
+          "vertices": 2484,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            6.079999923706055,
+            7.354000091552734,
+            5.65749979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5c5f5b4c44e30bc17af6795e9b4fd9e6ad61564f5132abaa6b7166df4b361a34"
+        },
+        "R1": {
+          "triangles": 550,
+          "vertices": 1100,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            6.079999923706055,
+            7.354000091552734,
+            5.65749979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee512d1bca70526c6c1cb1690a1d53ab7f050e5369583d76346863a4646b0d3b"
+        },
+        "R2": {
+          "triangles": 240,
+          "vertices": 480,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            6.079999923706055,
+            7.27400016784668,
+            5.65749979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "00cd38b6c68e74f10f8fd23f118079aab02c2e6a305c6164f0f17388e639074f"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            5.993930339813232,
+            4.295218467712402,
+            4.054999828338623
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "74eef9a66f351c3ffefa28566f00e6a802b6106839bb7770e10b2717e9230220"
+        },
+        "damaged": {
+          "triangles": 554,
+          "vertices": 1112,
+          "materials": 1,
+          "min_meters": [
+            -3.759999990463257,
+            0.0,
+            -2.9549999237060547
+          ],
+          "max_meters": [
+            6.079999923706055,
+            7.354000091552734,
+            5.65749979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bdbd5383380ab48550c4bace5da5e5465fc5224187ffd6e906e0bc7d3478d3ed"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.6549999713897705,
+            0.0,
+            -2.1226000785827637
+          ],
+          "max_meters": [
+            3.0758602619171143,
+            0.8628799915313721,
+            2.1226000785827637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "951cd5a23da1f4c4004a515db86af181c5523799b27813d093e7cd834829feb2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001428",
+      "name": "Reed-Fringed Bank Delta Cluster House",
+      "geometry_signature": "Reed-Fringed Bank Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001428 Reed-Fringed Bank Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001428_MASTER",
+          "triangles": 1350,
+          "vertices": 2696
+        },
+        "R0": {
+          "object": "BLD-001428_R0",
+          "triangles": 978,
+          "vertices": 1952
+        },
+        "R1": {
+          "object": "BLD-001428_R1",
+          "triangles": 426,
+          "vertices": 856
+        },
+        "R2": {
+          "object": "BLD-001428_R2",
+          "triangles": 152,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001428_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001428_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-001428_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 978,
+          "vertices": 1952,
+          "materials": 1,
+          "min_meters": [
+            -6.815000057220459,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.284999847412109,
+            5.8917341232299805,
+            5.372499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ce2d29dd23f5890d848cd22bfef653411faa3cbdd89ed3919d1ea1c899afb88"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 856,
+          "materials": 1,
+          "min_meters": [
+            -6.815000057220459,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.284999847412109,
+            5.8917341232299805,
+            5.372499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de1a0b716f53c4a94b6e35a84f9ef4b82bb7f397675fe503e19bd16e34cd3d3f"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -6.815000057220459,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.284999847412109,
+            5.8917341232299805,
+            5.372499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c80d7ca898793e8595e9c43eb05c47b961b1a7c0f7ff80d8dca76867a1a30260"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -6.764364242553711,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.284999847412109,
+            4.089218616485596,
+            3.7699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee835072fe84d44b4e69aa36d7340131f459900b85a2771169c6cd2fa9c5f0dd"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -6.815000057220459,
+            0.0,
+            -2.6700000762939453
+          ],
+          "max_meters": [
+            4.284999847412109,
+            5.8917341232299805,
+            5.372499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1eb534ae44fec4aebcbf22bd346be97bd8f34b60d0a394ecaa3b7eb1eff25cfd"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -3.064500093460083,
+            0.0,
+            -1.906000018119812
+          ],
+          "max_meters": [
+            3.27726674079895,
+            0.8687599897384644,
+            1.906000018119812
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "be23af8966b666dcc0c0e8eaf1cfa00230640bc7aa6f5cf524dafa53f83a0479"
+        }
+      }
+    },
+    {
+      "id": "BLD-001429",
+      "name": "Urban Canal Delta Cluster House",
+      "geometry_signature": "Urban Canal Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001429 Urban Canal Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001429_MASTER",
+          "triangles": 1592,
+          "vertices": 3178
+        },
+        "R0": {
+          "object": "BLD-001429_R0",
+          "triangles": 1220,
+          "vertices": 2434
+        },
+        "R1": {
+          "object": "BLD-001429_R1",
+          "triangles": 548,
+          "vertices": 1098
+        },
+        "R2": {
+          "object": "BLD-001429_R2",
+          "triangles": 220,
+          "vertices": 442
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001429_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001429_damaged",
+          "triangles": 547
+        },
+        "ruined": {
+          "object": "BLD-001429_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1220,
+          "vertices": 2434,
+          "materials": 1,
+          "min_meters": [
+            -5.380000114440918,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            7.052000045776367,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ded7f906949061445752fdd7c690e66d0328dbb06f44a05d7bfe82ba6b0f6ff2"
+        },
+        "R1": {
+          "triangles": 548,
+          "vertices": 1098,
+          "materials": 1,
+          "min_meters": [
+            -5.380000114440918,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            7.052000045776367,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "123b33dcee159f5fb9e1688e5596c144ed6d8cc5bcc8a6429401a5ce4a2de3d5"
+        },
+        "R2": {
+          "triangles": 220,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -5.380000114440918,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            6.9720001220703125,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4816fb3394811ef2ada5548503dcaaa1ab1cc7968469405111264833c444fe18"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -5.29936408996582,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            4.433218479156494,
+            3.6649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b640d11b925fe6d912d659f76bef8805d1f571e479f0446238901d5f0ba32fe4"
+        },
+        "damaged": {
+          "triangles": 547,
+          "vertices": 1099,
+          "materials": 1,
+          "min_meters": [
+            -5.380000114440918,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            3.5399999618530273,
+            7.052000045776367,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a9c8355d0ee9cceafd9e2a8158dd8f834e0ec7b02ae86dae5ec0254fda41c5b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.4834001064300537,
+            0.0,
+            -1.826200008392334
+          ],
+          "max_meters": [
+            2.788416624069214,
+            0.8746399879455566,
+            1.826200008392334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7df64de2aff1d9877dd4d216b513c07c859052b6d2cb45c7933e9394a5bfbdca"
+        }
+      }
+    },
+    {
+      "id": "BLD-001430",
+      "name": "Mountain River Delta Cluster House",
+      "geometry_signature": "Mountain River Delta Cluster House / Joined pile-supported rooms",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001430 Mountain River Delta Cluster House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001430_MASTER",
+          "triangles": 1430,
+          "vertices": 2854
+        },
+        "R0": {
+          "object": "BLD-001430_R0",
+          "triangles": 1058,
+          "vertices": 2110
+        },
+        "R1": {
+          "object": "BLD-001430_R1",
+          "triangles": 458,
+          "vertices": 918
+        },
+        "R2": {
+          "object": "BLD-001430_R2",
+          "triangles": 172,
+          "vertices": 346
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001430_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001430_damaged",
+          "triangles": 473
+        },
+        "ruined": {
+          "object": "BLD-001430_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1058,
+          "vertices": 2110,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            5.940000057220459,
+            7.106983661651611,
+            5.497499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd0ec64b3258c58b3437c96f631eab08b59a4ebce90cfdd489b9637d8a8c9a8b"
+        },
+        "R1": {
+          "triangles": 458,
+          "vertices": 918,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            5.940000057220459,
+            7.100052833557129,
+            5.497499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12924992a3e69520a41171b50b15d00ef9d36a75570007ca535b079b21b44fc4"
+        },
+        "R2": {
+          "triangles": 172,
+          "vertices": 346,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            5.940000057220459,
+            7.116744041442871,
+            5.497499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "707069b288d5cf53251bc4c97b70dcb11a73d76174905bfea776765bf72e2127"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            5.883930206298828,
+            4.2272186279296875,
+            3.8949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d55d2021d3c3b6676c23a4e8f4f2643ded0ea7e509eece5640e8d417697e0ef1"
+        },
+        "damaged": {
+          "triangles": 473,
+          "vertices": 949,
+          "materials": 1,
+          "min_meters": [
+            -3.890000104904175,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            5.940000057220459,
+            7.0059943199157715,
+            5.497499942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "499a1bca9d03e6a10b4ff80bdb4aae49e2a958805dd8fc054d44681a5c52ba54"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.7564001083374023,
+            0.0,
+            -2.000999927520752
+          ],
+          "max_meters": [
+            3.090088367462158,
+            0.8805199861526489,
+            2.000999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3b7479e291872fab24ac70d106bcde55f297a5ad3e00c6056132517c0358f89d"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Delta_Cluster_Houses_143_map.png",
+    "rects_pixels": {
+      "BLD-001421": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001422": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001423": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001424": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001425": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001426": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001427": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001428": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001429": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001430": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001421",
+      "BLD-001430"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

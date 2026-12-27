@@ -1,0 +1,1574 @@
+{
+  "pack": "Riverbank_Cottages_141",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001401",
+      "name": "Braided River Riverbank Cottage",
+      "geometry_signature": "Braided River Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001401 Braided River Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001401_MASTER",
+          "triangles": 1022,
+          "vertices": 2044
+        },
+        "R0": {
+          "object": "BLD-001401_R0",
+          "triangles": 710,
+          "vertices": 1420
+        },
+        "R1": {
+          "object": "BLD-001401_R1",
+          "triangles": 270,
+          "vertices": 540
+        },
+        "R2": {
+          "object": "BLD-001401_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001401_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001401_damaged",
+          "triangles": 262
+        },
+        "ruined": {
+          "object": "BLD-001401_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 710,
+          "vertices": 1420,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            4.980983734130859,
+            5.53000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb4d6aeca1e3fdd78db58b1edef9d3545bfbb918c4120191f5ce1c28701720bb"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            4.974052906036377,
+            5.53000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a969d084e480c6d9d68b2630a557710fc519aeac5590f510ee82737a8f1979e8"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            4.990744113922119,
+            5.53000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eea11c05e67c2cb2f50beb87a18d2ff5c91412db170fa5a7e2db878119800583"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.629364252090454,
+            0.0,
+            -2.034745693206787
+          ],
+          "max_meters": [
+            2.6239302158355713,
+            3.0412185192108154,
+            3.249500036239624
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "736d59bbd3c9e67727412983f3d03ccea0db9346dea7d04cc51477bf0a095e5b"
+        },
+        "damaged": {
+          "triangles": 262,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -2.7100000381469727,
+            0.0,
+            -2.119999885559082
+          ],
+          "max_meters": [
+            2.7100000381469727,
+            4.8799943923950195,
+            5.53000020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8266027a8c814205c381ce3d3e4af04e9a4b95cf5fdfbb78cb9b16089774e196"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.5299999713897705,
+            0.0,
+            -1.940000057220459
+          ],
+          "max_meters": [
+            2.5299999713897705,
+            0.9399999976158142,
+            1.940000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c05e0650319b00d0b3ba17b23c875ed69fbc1282f12bc28b57d1d0bc2324b9f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001402",
+      "name": "Meandering River Riverbank Cottage",
+      "geometry_signature": "Meandering River Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001402 Meandering River Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001402_MASTER",
+          "triangles": 1264,
+          "vertices": 2530
+        },
+        "R0": {
+          "object": "BLD-001402_R0",
+          "triangles": 892,
+          "vertices": 1786
+        },
+        "R1": {
+          "object": "BLD-001402_R1",
+          "triangles": 392,
+          "vertices": 786
+        },
+        "R2": {
+          "object": "BLD-001402_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001402_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001402_damaged",
+          "triangles": 391
+        },
+        "ruined": {
+          "object": "BLD-001402_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 892,
+          "vertices": 1786,
+          "materials": 1,
+          "min_meters": [
+            -5.434999942779541,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.055000066757202,
+            5.454983711242676,
+            5.889999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ce5f896afb6475dd2055399d24bb36b40cb1f2f7638024d938b61e19b28e987"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 786,
+          "materials": 1,
+          "min_meters": [
+            -5.434999942779541,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.055000066757202,
+            5.448052883148193,
+            5.889999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ece1e8adb1d1b98b39d6440ed6084262f88e359a9b5b5c4e464916ce53d10167"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -5.434999942779541,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.055000066757202,
+            5.4647440910339355,
+            5.889999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45ed5b50258540e3bedd80eaf70526f08ec848a4d1ad62625e20d2a35711c28a"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -5.384364128112793,
+            0.0,
+            -2.3947455883026123
+          ],
+          "max_meters": [
+            2.968930244445801,
+            3.385218381881714,
+            3.609499931335449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "21bc9876d4a58d8c6edebd4b5b6ac0b21d27a189e3f86bfdc8c80ab9fb51a889"
+        },
+        "damaged": {
+          "triangles": 391,
+          "vertices": 787,
+          "materials": 1,
+          "min_meters": [
+            -5.434999942779541,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.055000066757202,
+            5.353994369506836,
+            5.889999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5011238060d67b27c79c4eada8d0e00ba89ec685b2509f27e0ed2cbb5d899647"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.875,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            2.875,
+            0.8299999833106995,
+            2.299999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39cc81d1b4f52a00b9fbd5dbafb171c294ea2d6751b8348977eb8794d77d3378"
+        }
+      }
+    },
+    {
+      "id": "BLD-001403",
+      "name": "Tropical Delta Riverbank Cottage",
+      "geometry_signature": "Tropical Delta Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001403 Tropical Delta Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001403_MASTER",
+          "triangles": 990,
+          "vertices": 1982
+        },
+        "R0": {
+          "object": "BLD-001403_R0",
+          "triangles": 678,
+          "vertices": 1358
+        },
+        "R1": {
+          "object": "BLD-001403_R1",
+          "triangles": 286,
+          "vertices": 574
+        },
+        "R2": {
+          "object": "BLD-001403_R2",
+          "triangles": 108,
+          "vertices": 218
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001403_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001403_damaged",
+          "triangles": 289
+        },
+        "ruined": {
+          "object": "BLD-001403_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 678,
+          "vertices": 1358,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.242000102996826,
+            5.427999973297119,
+            5.605000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15dcca37c6b53481b3f0dda575a18b32c872a3cac5e8376000267d082b54a201"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 574,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            5.427999973297119,
+            5.605000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96485f9989e3fa2d8a28dae57e0b8c05f123d11b3bbae91e6203f1cfe21e6314"
+        },
+        "R2": {
+          "triangles": 108,
+          "vertices": 218,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            5.3480000495910645,
+            5.605000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aad0c35ecfa0535a35c8a06a0d2861ff22d32a0b0c49794190b1b85a285a1d13"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.1693642139434814,
+            0.0,
+            -2.109745740890503
+          ],
+          "max_meters": [
+            3.1639301776885986,
+            3.1792185306549072,
+            3.32450008392334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "074f00bda8c6440493a98346217d7197ece973bcd9c00deb209689fd8e7097d3"
+        },
+        "damaged": {
+          "triangles": 289,
+          "vertices": 581,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.1649999618530273
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            5.427999973297119,
+            5.605000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38c270c3254572be870b4e8e7ecea27d91bc2d114a36400d8a7f9d212d3c35c6"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.069999933242798,
+            0.0,
+            -2.015000104904175
+          ],
+          "max_meters": [
+            3.069999933242798,
+            0.9399999976158142,
+            2.015000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc398a38f5147b190c7b3e213edcbd43d75c620b1bf5ca54fae60101234f9768"
+        }
+      }
+    },
+    {
+      "id": "BLD-001404",
+      "name": "Temperate Delta Riverbank Cottage",
+      "geometry_signature": "Temperate Delta Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001404 Temperate Delta Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001404_MASTER",
+          "triangles": 992,
+          "vertices": 1984
+        },
+        "R0": {
+          "object": "BLD-001404_R0",
+          "triangles": 680,
+          "vertices": 1360
+        },
+        "R1": {
+          "object": "BLD-001404_R1",
+          "triangles": 264,
+          "vertices": 528
+        },
+        "R2": {
+          "object": "BLD-001404_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001404_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001404_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001404_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 680,
+          "vertices": 1360,
+          "materials": 1,
+          "min_meters": [
+            -2.634999990463257,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            2.634999990463257,
+            5.332983493804932,
+            5.849999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c1fb7b4870cb1b90a3718f3a85b31617eb070e70d83d84459bdbd3b3df45fcfa"
+        },
+        "R1": {
+          "triangles": 264,
+          "vertices": 528,
+          "materials": 1,
+          "min_meters": [
+            -2.634999990463257,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            2.634999990463257,
+            5.326052665710449,
+            5.849999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9f378e8fbe13a3d6e77352d3c51cf57b390a310a049638ce5174fbd244c72ff"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.634999990463257,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            2.634999990463257,
+            5.342743873596191,
+            5.849999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6de58944e14f9fdd55ce721826f2f0f319615dc296b3198a564887d722e60e58"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.5543642044067383,
+            0.0,
+            -2.354745626449585
+          ],
+          "max_meters": [
+            2.5489301681518555,
+            3.5232183933258057,
+            3.569499969482422
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c1da780e79d8667ef18299d6fee6f4a0681f183bd973debc3be8d271b78a721"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 546,
+          "materials": 1,
+          "min_meters": [
+            -2.634999990463257,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            2.634999990463257,
+            5.23199462890625,
+            5.849999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec8c4ba22f93c53f4467950cabf8a4b42aaec49c28a4ab05523db29b3297d05c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.4549999237060547,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            2.4549999237060547,
+            0.8299999833106995,
+            2.259999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "edd48cfe93a7a87423300e3728e7625328a659df8ef746ef5d427085ffad6174"
+        }
+      }
+    },
+    {
+      "id": "BLD-001405",
+      "name": "Seasonal Floodplain Riverbank Cottage",
+      "geometry_signature": "Seasonal Floodplain Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001405 Seasonal Floodplain Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001405_MASTER",
+          "triangles": 1046,
+          "vertices": 2092
+        },
+        "R0": {
+          "object": "BLD-001405_R0",
+          "triangles": 734,
+          "vertices": 1468
+        },
+        "R1": {
+          "object": "BLD-001405_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001405_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001405_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001405_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001405_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 734,
+          "vertices": 1468,
+          "materials": 1,
+          "min_meters": [
+            -2.9700000286102295,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.9700000286102295,
+            5.346983432769775,
+            5.735000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b5e389dc9be42982c5efb25407a545f0f889208103e3d12fb4ecda66b23fea78"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -2.9700000286102295,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.9700000286102295,
+            5.340052604675293,
+            5.735000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9b1d148cc72421918587c999979ba34f50095fceaeb7a1fd97d94f7f7815a9aa"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.9700000286102295,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.9700000286102295,
+            5.356743812561035,
+            5.735000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8833d8369fad496e2277cf1a5e74fa9db01502b6e98aa387b49083235cc5b793"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.889364242553711,
+            0.0,
+            -2.239745616912842
+          ],
+          "max_meters": [
+            2.883930206298828,
+            3.4072184562683105,
+            3.4544999599456787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4f4ae5901ca345a5b0378fd57bdd05df49a15f2bd1e26661d5a06adef3cc8cdf"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.9700000286102295,
+            0.0,
+            -2.325000047683716
+          ],
+          "max_meters": [
+            2.9700000286102295,
+            5.245994567871094,
+            5.735000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c312618ceb21c7e4a653f4dbc972cc7be48a41a3872aacc77faed8bee945918"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.7899999618530273,
+            0.0,
+            -2.1449999809265137
+          ],
+          "max_meters": [
+            2.7899999618530273,
+            0.9399999976158142,
+            2.1449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ebf1aa0b3f200d96b34eaebce96cc2a150c62485e4d529add3ee419b3f1c21ab"
+        }
+      }
+    },
+    {
+      "id": "BLD-001406",
+      "name": "High Sediment River Riverbank Cottage",
+      "geometry_signature": "High Sediment River Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001406 High Sediment River Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001406_MASTER",
+          "triangles": 1264,
+          "vertices": 2530
+        },
+        "R0": {
+          "object": "BLD-001406_R0",
+          "triangles": 892,
+          "vertices": 1786
+        },
+        "R1": {
+          "object": "BLD-001406_R1",
+          "triangles": 392,
+          "vertices": 786
+        },
+        "R2": {
+          "object": "BLD-001406_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001406_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001406_damaged",
+          "triangles": 391
+        },
+        "ruined": {
+          "object": "BLD-001406_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 892,
+          "vertices": 1786,
+          "materials": 1,
+          "min_meters": [
+            -3.140000104904175,
+            0.0,
+            -2.0950000286102295
+          ],
+          "max_meters": [
+            5.519999980926514,
+            5.270983695983887,
+            5.505000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d0c4fcb19998faf53bd8b2dddc8a7d23454690fc47d34ed8d52c75b282e4948"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 786,
+          "materials": 1,
+          "min_meters": [
+            -3.140000104904175,
+            0.0,
+            -2.0950000286102295
+          ],
+          "max_meters": [
+            5.519999980926514,
+            5.264052867889404,
+            5.505000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c44fde8d079d8292ea2613ba3112c8bbadf172a122fb5579fc521abc4f248f64"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -3.140000104904175,
+            0.0,
+            -2.0950000286102295
+          ],
+          "max_meters": [
+            5.519999980926514,
+            5.2807440757751465,
+            5.505000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68ab187de8bfc7d8f0c292b85b7c175aaf9d0e31dfd532fe563151dc264b2350"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -3.0593643188476562,
+            0.0,
+            -2.0097455978393555
+          ],
+          "max_meters": [
+            5.463930130004883,
+            3.201218366622925,
+            3.2244999408721924
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "52a586d64ddc9865b6e54ac8ba3e2a70bb8fe7ec75fd340a835fcbc3b09c740a"
+        },
+        "damaged": {
+          "triangles": 391,
+          "vertices": 787,
+          "materials": 1,
+          "min_meters": [
+            -3.140000104904175,
+            0.0,
+            -2.0950000286102295
+          ],
+          "max_meters": [
+            5.519999980926514,
+            5.169994354248047,
+            5.505000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6140d1579e4cfcaadbe4de7910ae2bab089f9f8f3db987e1880c8b640b3c8d5f"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.9600000381469727,
+            0.0,
+            -1.9149999618530273
+          ],
+          "max_meters": [
+            2.9600000381469727,
+            0.8299999833106995,
+            1.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d03986b810d31d4bb7ece5c1bec50b582300560231d49ebd3a2292bc7863829b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001407",
+      "name": "Cold River Riverbank Cottage",
+      "geometry_signature": "Cold River Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001407 Cold River Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001407_MASTER",
+          "triangles": 1016,
+          "vertices": 2032
+        },
+        "R0": {
+          "object": "BLD-001407_R0",
+          "triangles": 704,
+          "vertices": 1408
+        },
+        "R1": {
+          "object": "BLD-001407_R1",
+          "triangles": 288,
+          "vertices": 576
+        },
+        "R2": {
+          "object": "BLD-001407_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001407_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001407_damaged",
+          "triangles": 296
+        },
+        "ruined": {
+          "object": "BLD-001407_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 704,
+          "vertices": 1408,
+          "materials": 1,
+          "min_meters": [
+            -2.7850000858306885,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            6.4039998054504395,
+            5.954999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9f7073c0e2db7b83ae7eb967225953e91629ad2d1e46a67f1d7f1c067121d72"
+        },
+        "R1": {
+          "triangles": 288,
+          "vertices": 576,
+          "materials": 1,
+          "min_meters": [
+            -2.7850000858306885,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            6.4039998054504395,
+            5.954999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0350368fbc4a4db206986cc855997352bf20599039287925b5a35d376bcd9601"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -2.7850000858306885,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            6.323999881744385,
+            5.954999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7034b4f976f5506d893a6f10566996310c049c0b376f7031cc35e37cdcb7ae22"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.70436429977417,
+            0.0,
+            -2.4597456455230713
+          ],
+          "max_meters": [
+            2.698930263519287,
+            3.455218553543091,
+            3.674499988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a2018f65411af6c869480afcaba68d9cba254c5e41b751f88929fb3b6478a1c0"
+        },
+        "damaged": {
+          "triangles": 296,
+          "vertices": 594,
+          "materials": 1,
+          "min_meters": [
+            -2.7850000858306885,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            6.4039998054504395,
+            5.954999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd352b4979d1aee50137bb60cc2cdea10210320ad07156ad598d627831e5c78e"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.6050000190734863,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            2.6050000190734863,
+            0.9399999976158142,
+            2.365000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd65d281fd12de93d27220c0a0f4c97ae55a3c41f4a92c1ae75ed1d6e65b3a3b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001408",
+      "name": "Reed-Fringed Bank Riverbank Cottage",
+      "geometry_signature": "Reed-Fringed Bank Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001408 Reed-Fringed Bank Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001408_MASTER",
+          "triangles": 966,
+          "vertices": 1934
+        },
+        "R0": {
+          "object": "BLD-001408_R0",
+          "triangles": 654,
+          "vertices": 1310
+        },
+        "R1": {
+          "object": "BLD-001408_R1",
+          "triangles": 262,
+          "vertices": 526
+        },
+        "R2": {
+          "object": "BLD-001408_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001408_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001408_damaged",
+          "triangles": 265
+        },
+        "ruined": {
+          "object": "BLD-001408_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 654,
+          "vertices": 1310,
+          "materials": 1,
+          "min_meters": [
+            -3.2799999713897705,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.302000045776367,
+            4.940103054046631,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0cb4d4ab7774330980a0b9be31e0a6279c5277db5adf5ee15ed4b0d725799300"
+        },
+        "R1": {
+          "triangles": 262,
+          "vertices": 526,
+          "materials": 1,
+          "min_meters": [
+            -3.2799999713897705,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.2799999713897705,
+            4.940103054046631,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95fbbedba7226f96475e8cff6c8fdae4d5d5bc53a43970ed0b0262a2baf0285a"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.2799999713897705,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.2799999713897705,
+            4.940103054046631,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fdf806af03b6f318232e5c68c625942765aa3a316422e4c1886da956879ec199"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.2293643951416016,
+            0.0,
+            -2.174745559692383
+          ],
+          "max_meters": [
+            3.2239303588867188,
+            3.249218463897705,
+            3.3894999027252197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b98939a968fe5646eafb957c3d73eaeb2459a096ddfe01da00fe0acefd78049f"
+        },
+        "damaged": {
+          "triangles": 265,
+          "vertices": 533,
+          "materials": 1,
+          "min_meters": [
+            -3.2799999713897705,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            3.2799999713897705,
+            4.940103054046631,
+            5.670000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ddafa52a09bb892433c943714e7e12b6439d9b6da84e3223e71e2e77bede7034"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.130000114440918,
+            0.0,
+            -2.0799999237060547
+          ],
+          "max_meters": [
+            3.130000114440918,
+            0.8299999833106995,
+            2.0799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f13cab1340c12472ba1bc04216111aede8724e5b14b4c9639444508a087dcaf"
+        }
+      }
+    },
+    {
+      "id": "BLD-001409",
+      "name": "Urban Canal Riverbank Cottage",
+      "geometry_signature": "Urban Canal Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001409 Urban Canal Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001409_MASTER",
+          "triangles": 1070,
+          "vertices": 2140
+        },
+        "R0": {
+          "object": "BLD-001409_R0",
+          "triangles": 758,
+          "vertices": 1516
+        },
+        "R1": {
+          "object": "BLD-001409_R1",
+          "triangles": 318,
+          "vertices": 636
+        },
+        "R2": {
+          "object": "BLD-001409_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001409_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001409_damaged",
+          "triangles": 310
+        },
+        "ruined": {
+          "object": "BLD-001409_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 758,
+          "vertices": 1516,
+          "materials": 1,
+          "min_meters": [
+            -2.565000057220459,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            2.565000057220459,
+            6.1020002365112305,
+            5.565000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "431241ac62fbf9facb74ccfe53b243a5adf9fbb6e157a199d05efa54c0727259"
+        },
+        "R1": {
+          "triangles": 318,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.565000057220459,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            2.565000057220459,
+            6.1020002365112305,
+            5.565000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0caf10dcdf6b7caedbdf998798b247ebcee58c9bb0163902b8429fc0a264a719"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -2.565000057220459,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            2.565000057220459,
+            6.021999835968018,
+            5.565000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b18a0d594c4592450babeb7df9e544a1d162239d385a11d0f293c70da1a9242b"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.4843642711639404,
+            0.0,
+            -2.0697455406188965
+          ],
+          "max_meters": [
+            2.4789302349090576,
+            3.5932185649871826,
+            3.2844998836517334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c896a58b5f15ec18671f32b7accee54a857c9488805213a9bf84be95265a8ffb"
+        },
+        "damaged": {
+          "triangles": 310,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -2.565000057220459,
+            0.0,
+            -2.1549999713897705
+          ],
+          "max_meters": [
+            2.565000057220459,
+            6.1020002365112305,
+            5.565000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f31b36d5986e080595239d531e3ef69775e632a1a47293523864c2abe4f3b610"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.384999990463257,
+            0.0,
+            -1.975000023841858
+          ],
+          "max_meters": [
+            2.384999990463257,
+            0.9399999976158142,
+            1.975000023841858
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "760b1fe6e740df004ba28bf7c69c6dee7f5a71b2256dbf39f8a931537bced2fd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001410",
+      "name": "Mountain River Riverbank Cottage",
+      "geometry_signature": "Mountain River Riverbank Cottage / Compact entry porch and landing",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001410 Mountain River Riverbank Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001410_MASTER",
+          "triangles": 1264,
+          "vertices": 2530
+        },
+        "R0": {
+          "object": "BLD-001410_R0",
+          "triangles": 892,
+          "vertices": 1786
+        },
+        "R1": {
+          "object": "BLD-001410_R1",
+          "triangles": 392,
+          "vertices": 786
+        },
+        "R2": {
+          "object": "BLD-001410_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001410_frame",
+          "triangles": 432
+        },
+        "damaged": {
+          "object": "BLD-001410_damaged",
+          "triangles": 391
+        },
+        "ruined": {
+          "object": "BLD-001410_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 892,
+          "vertices": 1786,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            5.295000076293945,
+            6.156983375549316,
+            5.795000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cfa4efeb0473126d23a7faa5dbf8b8475914ff92932836f75ec9853bf6eb3aae"
+        },
+        "R1": {
+          "triangles": 392,
+          "vertices": 786,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            5.295000076293945,
+            6.150052547454834,
+            5.795000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb9e5831e48256a199e17cb91d000ce763369960b7feaf782d5329a2dfe030af"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            5.295000076293945,
+            6.166743755340576,
+            5.795000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12cb12f413f404bbab3932086dc5ced884023991a94171691aa6309ce5990f38"
+        },
+        "frame": {
+          "triangles": 432,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -2.834364175796509,
+            0.0,
+            -2.299745559692383
+          ],
+          "max_meters": [
+            5.2389302253723145,
+            3.387218475341797,
+            3.5144999027252197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96d3d9ad8099c62b84711b9669975aca4353e66da72eb1acb214c33169a691aa"
+        },
+        "damaged": {
+          "triangles": 391,
+          "vertices": 787,
+          "materials": 1,
+          "min_meters": [
+            -2.9149999618530273,
+            0.0,
+            -2.384999990463257
+          ],
+          "max_meters": [
+            5.295000076293945,
+            6.055994510650635,
+            5.795000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d59612deba4dc13bb2f117edb80b11e95747cebb90f35ba3267cc075f8e96ae"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.734999895095825,
+            0.0,
+            -2.2049999237060547
+          ],
+          "max_meters": [
+            2.734999895095825,
+            0.8299999833106995,
+            2.2049999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3daae720df3e0d2ca4ee7687f89d7189dc34a9d05e2b6fb846b05fb882ffed9"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Riverbank_Cottages_141_map.png",
+    "rects_pixels": {
+      "BLD-001401": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001402": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001403": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001404": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001405": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001406": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001407": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001408": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001409": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001410": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001401",
+      "BLD-001410"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

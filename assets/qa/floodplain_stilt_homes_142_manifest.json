@@ -1,0 +1,1574 @@
+{
+  "pack": "Floodplain_Stilt_Homes_142",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001411",
+      "name": "Braided River Floodplain Stilt Home",
+      "geometry_signature": "Braided River Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001411 Braided River Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001411_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001411_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001411_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001411_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001411_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001411_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001411_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.375,
+            6.353939056396484,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54b84354423574d9306e3f52c8234be77d06537f56e361e5b666ea6fbe4ad46a"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.375,
+            6.353939056396484,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "03c1c9947e0ff99d727045fbc410d3f94b4cc1ae5859f9812fe20fc1fdc08f1f"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.375,
+            6.348489284515381,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a38253e39f7518960b586b4adf733d8aa61b57168af5581a03a8a2e23f652712"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.375,
+            4.731218338012695,
+            3.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1ba62f3354b9998ab3c84f80b8294a9d9465c759b644fe7590240c15220ef07"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.375,
+            6.348489284515381,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "519465b33fbc2630da59f5fad0770060e3ac2845c9412f3e87a33d99ab508c9b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.3547000885009766,
+            0.0,
+            -1.8375999927520752
+          ],
+          "max_meters": [
+            2.6953952312469482,
+            1.243399977684021,
+            1.8375999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba3ba038cd6b19e6f09b33562f7b3a9f1332a25bb2640187441a988be6fd4b92"
+        }
+      }
+    },
+    {
+      "id": "BLD-001412",
+      "name": "Meandering River Floodplain Stilt Home",
+      "geometry_signature": "Meandering River Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001412 Meandering River Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001412_MASTER",
+          "triangles": 1536,
+          "vertices": 3068
+        },
+        "R0": {
+          "object": "BLD-001412_R0",
+          "triangles": 1164,
+          "vertices": 2324
+        },
+        "R1": {
+          "object": "BLD-001412_R1",
+          "triangles": 492,
+          "vertices": 988
+        },
+        "R2": {
+          "object": "BLD-001412_R2",
+          "triangles": 188,
+          "vertices": 380
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001412_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001412_damaged",
+          "triangles": 502
+        },
+        "ruined": {
+          "object": "BLD-001412_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1164,
+          "vertices": 2324,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            6.828335762023926,
+            5.642499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9da742d036263a2a4b3646f737ccf8755f3b1b7191bb8567788beb3ce5554e4"
+        },
+        "R1": {
+          "triangles": 492,
+          "vertices": 988,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            6.824659824371338,
+            5.642499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9a5ec90fadf3f0b3d4cec953c4ab6cd7953084a75c9c9aadd1e7877244a285df"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 380,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            6.824659824371338,
+            5.642499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09ea9da1472e824d3e7ce2ce00de5004b0deef70bd03f0ab191d7d2e1b4a4d15"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -5.719364166259766,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            5.075218677520752,
+            4.039999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f1f6508b62593e99b4c085cc3a2f2de9194a96cf8ad94f0d834d9092c46969cb"
+        },
+        "damaged": {
+          "triangles": 502,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -5.769999980926514,
+            0.0,
+            -2.940000057220459
+          ],
+          "max_meters": [
+            3.7200000286102295,
+            6.824659824371338,
+            5.642499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3448a68240ee51d41b3b31ca49b1bc004b067209bf0cc1d59024683f914da2f1"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.623800039291382,
+            0.0,
+            -2.1112000942230225
+          ],
+          "max_meters": [
+            3.045881509780884,
+            1.2492799758911133,
+            2.1112000942230225
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07adcee6d7cb050c0c9108913662c2b45395eb2e85b1118d7635160c0de2581f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001413",
+      "name": "Tropical Delta Floodplain Stilt Home",
+      "geometry_signature": "Tropical Delta Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001413 Tropical Delta Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001413_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001413_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001413_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001413_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001413_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001413_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001413_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.9149999618530273,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.9149999618530273,
+            6.231481075286865,
+            5.357500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ce57a9a15956086c3bad9aef47848f36778cfb2f476861f3f758a1199c815ed"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.9149999618530273,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.9149999618530273,
+            6.230551719665527,
+            5.357500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ad60ce101b72a6b31b8b9d906efe11530202a356d9f5c58260b0060b4595b01b"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.9149999618530273,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.9149999618530273,
+            6.230551719665527,
+            5.357500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d9fb24ee85620a9b5c62add5358a443eefbb4dade3f955458421944c7728883"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.9149999618530273,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.9149999618530273,
+            4.869218349456787,
+            3.755000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e89dc0d400136ca5077ae730583d764ed72fe13679863305202c5039053bbce"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.9149999618530273,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.9149999618530273,
+            6.230551719665527,
+            5.357500076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68635c48a68e3a1bd539ee1bdf597363c14018f74a8d60e36f6dfde742b484be"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.775899887084961,
+            0.0,
+            -1.8946000337600708
+          ],
+          "max_meters": [
+            3.049288034439087,
+            1.2551599740982056,
+            1.8946000337600708
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac660a75b1ee63eea2f1415a2a4bc08d7b1f0db3b3a540f7b5315cf0ba01d013"
+        }
+      }
+    },
+    {
+      "id": "BLD-001414",
+      "name": "Temperate Delta Floodplain Stilt Home",
+      "geometry_signature": "Temperate Delta Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001414 Temperate Delta Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001414_MASTER",
+          "triangles": 1240,
+          "vertices": 2474
+        },
+        "R0": {
+          "object": "BLD-001414_R0",
+          "triangles": 928,
+          "vertices": 1850
+        },
+        "R1": {
+          "object": "BLD-001414_R1",
+          "triangles": 340,
+          "vertices": 682
+        },
+        "R2": {
+          "object": "BLD-001414_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001414_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001414_damaged",
+          "triangles": 359
+        },
+        "ruined": {
+          "object": "BLD-001414_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 928,
+          "vertices": 1850,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.299999952316284,
+            6.705698490142822,
+            5.602499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3bea373931701ff1d38fbc618028e9e6ced262b6537189d4f77df6161e1b6925"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 682,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.299999952316284,
+            6.703138828277588,
+            5.602499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51fee2dd3f331bde518765b07eb39ca42bfd7d7d57a1c93e94b95b1c2b7a2511"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.299999952316284,
+            6.703138828277588,
+            5.602499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05b446b6cf2293f76d3f5cb49b8ed56bcf2d9bb805c52d3b8a7474c4d86f2c91"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.299999952316284,
+            5.213218688964844,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16ff5a1dc4ffa8f586051bcb4408636fa35c502fbf26785f0ac898e09bc71697"
+        },
+        "damaged": {
+          "triangles": 359,
+          "vertices": 719,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.299999952316284,
+            6.703138828277588,
+            5.602499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d56dba6b0b50b8af14003b7a6afce7e04b6d95afb9bea2325872ade9b7325d4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2962000370025635,
+            0.0,
+            -2.0808000564575195
+          ],
+          "max_meters": [
+            2.7779386043548584,
+            1.2610399723052979,
+            2.0808000564575195
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65e2563cce544ebca7611df1882b95d466d046cd59d6331b62a7f457e3a0d412"
+        }
+      }
+    },
+    {
+      "id": "BLD-001415",
+      "name": "Seasonal Floodplain Floodplain Stilt Home",
+      "geometry_signature": "Seasonal Floodplain Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001415 Seasonal Floodplain Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001415_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001415_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001415_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001415_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001415_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001415_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001415_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -2.7850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            7.019077777862549,
+            5.487500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ae676feca858040fc2d07793e35688a98c70fd9909f0171f2516bddbf16d869"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -2.7850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            7.019077777862549,
+            5.487500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2f5a0b6903e2be25367511d54535ecae148c6050d65334bf2e62d9444f51a0c"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -2.7850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            7.019077777862549,
+            5.487500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3377b3a4f37a6ffc5c2784d646a84133b937ec71840473a3e6badf9800e8b884"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -2.7850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            5.397218704223633,
+            3.884999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06693c3835bb8df6d5ffb26a3c3b112949d7eb61456fe13d68903849ff829ef5"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.634999990463257,
+            0.0,
+            -2.7850000858306885
+          ],
+          "max_meters": [
+            3.634999990463257,
+            7.019077777862549,
+            5.487500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "91c1409d78e6d920b32bdd17bef4eba59c29169e957033bdb70132fe665f7284"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.557499885559082,
+            0.0,
+            -1.993399977684021
+          ],
+          "max_meters": [
+            2.933102607727051,
+            1.4307199716567993,
+            1.993399977684021
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ff868aa7e57e9a48e8313ef5e43d84d666a1e4d4fe046232c487d14cd00c6ce"
+        }
+      }
+    },
+    {
+      "id": "BLD-001416",
+      "name": "High Sediment River Floodplain Stilt Home",
+      "geometry_signature": "High Sediment River Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001416 High Sediment River Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001416_MASTER",
+          "triangles": 1536,
+          "vertices": 3068
+        },
+        "R0": {
+          "object": "BLD-001416_R0",
+          "triangles": 1164,
+          "vertices": 2324
+        },
+        "R1": {
+          "object": "BLD-001416_R1",
+          "triangles": 492,
+          "vertices": 988
+        },
+        "R2": {
+          "object": "BLD-001416_R2",
+          "triangles": 188,
+          "vertices": 380
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001416_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001416_damaged",
+          "triangles": 502
+        },
+        "ruined": {
+          "object": "BLD-001416_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1164,
+          "vertices": 2324,
+          "materials": 1,
+          "min_meters": [
+            -3.805000066757202,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.855000019073486,
+            6.944921016693115,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "56a9fc74a361b5aaa793bf4d681b553e0373e2c5b633821127e553da28987393"
+        },
+        "R1": {
+          "triangles": 492,
+          "vertices": 988,
+          "materials": 1,
+          "min_meters": [
+            -3.805000066757202,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.855000019073486,
+            6.94374942779541,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba7963c8b8fd14e39addb0f0505f7664d8c6481fbdc2b41d3e4f4fe445e736d4"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 380,
+          "materials": 1,
+          "min_meters": [
+            -3.805000066757202,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.855000019073486,
+            6.94374942779541,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "035e73b67d853cc6100495b432728143eac15ac4f877c360925922091e8fdba8"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.805000066757202,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.7989301681518555,
+            5.191218376159668,
+            3.6549999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c737af5acbcb029a9368910900666b0722271ee866539cf38398db697e48d63"
+        },
+        "damaged": {
+          "triangles": 502,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -3.805000066757202,
+            0.0,
+            -2.555000066757202
+          ],
+          "max_meters": [
+            5.855000019073486,
+            6.94374942779541,
+            5.257500171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "034d048a07a67bffdac5eec8a5d897da849debd9d0a0e59ff75d07b9aba205c0"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.6900999546051025,
+            0.0,
+            -1.818600058555603
+          ],
+          "max_meters": [
+            2.9434309005737305,
+            1.4365999698638916,
+            1.818600058555603
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3dc14b3948ef6ed11675e4259b61e1b402d2eaa94dcfccd5e44ebea75aa7d0d0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001417",
+      "name": "Cold River Floodplain Stilt Home",
+      "geometry_signature": "Cold River Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001417 Cold River Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001417_MASTER",
+          "triangles": 1320,
+          "vertices": 2632
+        },
+        "R0": {
+          "object": "BLD-001417_R0",
+          "triangles": 1008,
+          "vertices": 2008
+        },
+        "R1": {
+          "object": "BLD-001417_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001417_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001417_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001417_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001417_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1008,
+          "vertices": 2008,
+          "materials": 1,
+          "min_meters": [
+            -3.450000047683716,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            3.450000047683716,
+            7.324983596801758,
+            5.707499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2dd59b3c75ddc0bfcaa0cf17351021a343e8be3ed1d1c4e0a55f0c9b0702c9e3"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.450000047683716,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            3.450000047683716,
+            7.318052768707275,
+            5.707499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b51833f386f456a53c93f8094be9493156ab7b49f2f39d75dfc96d7d6b70cf74"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.450000047683716,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            3.450000047683716,
+            7.334743976593018,
+            5.707499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c145f163ff300cff8e6e20820b709488a7231e7d63f2d7f606b6569d1ad507d7"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.450000047683716,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            3.450000047683716,
+            5.145218372344971,
+            4.105000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ebc0fb24c9e603af3ef4aa2176de10f5f8134c61ec881df2b465f3cd9ae7871"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -3.450000047683716,
+            0.0,
+            -3.005000114440918
+          ],
+          "max_meters": [
+            3.450000047683716,
+            7.223994255065918,
+            5.707499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47c25be22c5372df65dd228b7d9629958da99dc698738405e9e83ac35347768e"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.4131999015808105,
+            0.0,
+            -2.160599946975708
+          ],
+          "max_meters": [
+            2.9097888469696045,
+            1.2786799669265747,
+            2.160599946975708
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e15cc308f0366d6bea3ed55118f5c432b74aa768b8f14ceddb7f6be2dc5019c2"
+        }
+      }
+    },
+    {
+      "id": "BLD-001418",
+      "name": "Reed-Fringed Bank Floodplain Stilt Home",
+      "geometry_signature": "Reed-Fringed Bank Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001418 Reed-Fringed Bank Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001418_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001418_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001418_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001418_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001418_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001418_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001418_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.43124532699585,
+            5.422500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e48c21718357818b1ed822894117ce30f2ffef7647016939b32f9877fb6e59f6"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.43124532699585,
+            5.422500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3151ad612a17c1f66a69c7d4301cc026f5026058d95ebbf3e66f0d9f93f83a6c"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.425338268280029,
+            5.422500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "321b0811555a1494935cb3bb58db4e3c4ec7d8469425a8f0f82dced8a139b2ca"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            4.939218521118164,
+            3.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2cdea0bdc76fa17f1e366c705ef79980d644f134f686025a2a43ca333d2bb39a"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            6.425338268280029,
+            5.422500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f846e8c941ed4cea6144452aee0b06f4f9aefe45230472b1801a201bbef88ce"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.822700023651123,
+            0.0,
+            -1.944000005722046
+          ],
+          "max_meters": [
+            3.1111953258514404,
+            1.284559965133667,
+            1.944000005722046
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e520ec17fe2676de70fbccd9f572237260f265f2608f3d4fb66ec2a66aad0e4"
+        }
+      }
+    },
+    {
+      "id": "BLD-001419",
+      "name": "Urban Canal Floodplain Stilt Home",
+      "geometry_signature": "Urban Canal Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001419 Urban Canal Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001419_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001419_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001419_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001419_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001419_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001419_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001419_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.2300000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.2300000190734863,
+            6.90421199798584,
+            5.317500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9dbbf0157d6a465061aba7ce8bfbbf5118199fd230075204d3d2b23795eeb52"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.2300000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.2300000190734863,
+            6.90421199798584,
+            5.317500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c186e08c8744ec8057189172ac35470dd039bd6f258ae8652c2903c9bf8be65a"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.2300000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.2300000190734863,
+            6.90421199798584,
+            5.317500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f8fc29d21d3ab0b5443a19f084fe738c54e8d27c445efee5b26ec1c3d5de0797"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.2300000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.2300000190734863,
+            5.2832183837890625,
+            3.7149999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3e1bc5744617ee3c0ff7433c577880485d71b7815da3f93c7095c5f38becf4f4"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.2300000190734863,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.2300000190734863,
+            6.90421199798584,
+            5.317500114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc6d237dfbe5246c57df387536a7fda4e5284e54ac1538709c48d129613f1fe4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2416000366210938,
+            0.0,
+            -1.8641999959945679
+          ],
+          "max_meters": [
+            2.622345209121704,
+            1.2904399633407593,
+            1.8641999959945679
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd1d9fbd7712ce57c71d1d099b1caf3b63b3a81970e0a6b3207e39f149e6ab9a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001420",
+      "name": "Mountain River Floodplain Stilt Home",
+      "geometry_signature": "Mountain River Floodplain Stilt Home / High flood deck with stairs and rails",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001420 Mountain River Floodplain Stilt Home",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001420_MASTER",
+          "triangles": 1616,
+          "vertices": 3226
+        },
+        "R0": {
+          "object": "BLD-001420_R0",
+          "triangles": 1244,
+          "vertices": 2482
+        },
+        "R1": {
+          "object": "BLD-001420_R1",
+          "triangles": 524,
+          "vertices": 1050
+        },
+        "R2": {
+          "object": "BLD-001420_R2",
+          "triangles": 208,
+          "vertices": 418
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001420_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001420_damaged",
+          "triangles": 523
+        },
+        "ruined": {
+          "object": "BLD-001420_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1244,
+          "vertices": 2482,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.8450000286102295
+          ],
+          "max_meters": [
+            5.630000114440918,
+            7.646983623504639,
+            5.547500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f4c66114a54f6ccf704d69cdbd74724df75ae8d9b29c9ff9232fc5e244fc7b9"
+        },
+        "R1": {
+          "triangles": 524,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.8450000286102295
+          ],
+          "max_meters": [
+            5.630000114440918,
+            7.640052795410156,
+            5.547500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf7c719e596eb60c3b3520df8c697e21fee03f860c0c580cd5a9ada9388f177e"
+        },
+        "R2": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.8450000286102295
+          ],
+          "max_meters": [
+            5.630000114440918,
+            7.656744003295898,
+            5.547500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f0f4ea98c53a6f2916e7a42da3f001d2259e02b8c4d229c68ce1f5bd9a928f3"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.8450000286102295
+          ],
+          "max_meters": [
+            5.573930263519287,
+            5.077218532562256,
+            3.944999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "627d742c5afe22a4d9afab7af0e0a2c8c5d08f701fb0162e287eeeedfe2f1045"
+        },
+        "damaged": {
+          "triangles": 523,
+          "vertices": 1051,
+          "materials": 1,
+          "min_meters": [
+            -3.5799999237060547,
+            0.0,
+            -2.8450000286102295
+          ],
+          "max_meters": [
+            5.630000114440918,
+            7.545994281768799,
+            5.547500133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "829d487228483a339c7c8c90ce99aee4aa245a5f1fb876ea13761be3e0330552"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5146000385284424,
+            0.0,
+            -2.0390000343322754
+          ],
+          "max_meters": [
+            2.9240171909332275,
+            1.2963199615478516,
+            2.0390000343322754
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c1f9f5b3cd71cd9debc22b899b7ce7e2bb081522b1a47cde3ff2dcdaa8f9ff8a"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Floodplain_Stilt_Homes_142_map.png",
+    "rects_pixels": {
+      "BLD-001411": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001412": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001413": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001414": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001415": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001416": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001417": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001418": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001419": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001420": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001411",
+      "BLD-001420"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

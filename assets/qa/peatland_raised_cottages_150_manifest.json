@@ -1,0 +1,1574 @@
+{
+  "pack": "Peatland_Raised_Cottages_150",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001491",
+      "name": "Freshwater Lake Peatland Raised Cottage",
+      "geometry_signature": "Freshwater Lake Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001491 Freshwater Lake Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001491_MASTER",
+          "triangles": 1374,
+          "vertices": 2740
+        },
+        "R0": {
+          "object": "BLD-001491_R0",
+          "triangles": 1062,
+          "vertices": 2116
+        },
+        "R1": {
+          "object": "BLD-001491_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001491_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001491_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001491_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001491_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1062,
+          "vertices": 2116,
+          "materials": 1,
+          "min_meters": [
+            -3.009999990463257,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            3.009999990463257,
+            5.880983352661133,
+            5.002500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0a70665dc8c500cc53f6e04378ed7227bfd33bd55ebd35d2df284415520ebe82"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.009999990463257,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            3.009999990463257,
+            5.87405252456665,
+            5.002500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "68a2556029c09ba8e16cefff6ff58c55d78732531875aea3d18f61aea8bab1c5"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.009999990463257,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            3.009999990463257,
+            5.890743732452393,
+            5.002500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e8414b3d6f88d1978d449eb60f2c7ca42c1cfe9c6abb6f1a4992a32e94600ae9"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.009999990463257,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            3.009999990463257,
+            3.7112183570861816,
+            3.4000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ce586a0a5b0ce39a0c157b120a75e31bae3390a34f9491f66192042d731af161"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.009999990463257,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            3.009999990463257,
+            5.779994487762451,
+            5.002500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c9867d53b6343109a21177b28655ef2236af9e1d8d56a0a0cd72ec82e5af90f9"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.069999933242798,
+            0.0,
+            -1.6247999668121338
+          ],
+          "max_meters": [
+            2.3647944927215576,
+            0.7645999789237976,
+            1.6247999668121338
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0124e69cdd114733e04d967c0d3d7f2488eb93908aefa8fcaceddf7679e4bb4f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001492",
+      "name": "Alkaline Lake Peatland Raised Cottage",
+      "geometry_signature": "Alkaline Lake Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001492 Alkaline Lake Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001492_MASTER",
+          "triangles": 1616,
+          "vertices": 3226
+        },
+        "R0": {
+          "object": "BLD-001492_R0",
+          "triangles": 1244,
+          "vertices": 2482
+        },
+        "R1": {
+          "object": "BLD-001492_R1",
+          "triangles": 524,
+          "vertices": 1050
+        },
+        "R2": {
+          "object": "BLD-001492_R2",
+          "triangles": 208,
+          "vertices": 418
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001492_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001492_damaged",
+          "triangles": 523
+        },
+        "ruined": {
+          "object": "BLD-001492_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1244,
+          "vertices": 2482,
+          "materials": 1,
+          "min_meters": [
+            -5.40500020980835,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            3.3550000190734863,
+            6.354983329772949,
+            5.362500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "357c3371a600db9c3b0af2e26f7f272febe762cc774207ec1087e287bdf5de8c"
+        },
+        "R1": {
+          "triangles": 524,
+          "vertices": 1050,
+          "materials": 1,
+          "min_meters": [
+            -5.40500020980835,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            3.3550000190734863,
+            6.348052501678467,
+            5.362500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fca5675870fe56bb36d62abd41971a94b64a6354993e1ff241d85d5a65f73269"
+        },
+        "R2": {
+          "triangles": 208,
+          "vertices": 418,
+          "materials": 1,
+          "min_meters": [
+            -5.40500020980835,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            3.3550000190734863,
+            6.364743709564209,
+            5.362500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b0acbee46f95c898dfceee5a7e701942a01e48f8f302aa581f20f848748ac75"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -5.354364395141602,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            3.3550000190734863,
+            4.055218696594238,
+            3.759999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8629bb534daeb00ae536f90f592ec7024bc70ffb83718fc84619809799cbb717"
+        },
+        "damaged": {
+          "triangles": 523,
+          "vertices": 1051,
+          "materials": 1,
+          "min_meters": [
+            -5.40500020980835,
+            0.0,
+            -2.6600000858306885
+          ],
+          "max_meters": [
+            3.3550000190734863,
+            6.253994464874268,
+            5.362500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "804738f903fdb44808478fbd93be9b7703d9583fb9070b975ed483e08e7b97c4"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.339099884033203,
+            0.0,
+            -1.8983999490737915
+          ],
+          "max_meters": [
+            2.7152810096740723,
+            0.7704799771308899,
+            1.8983999490737915
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f26adc9645a3c7a305b0ea46694dc5c0798b9704f7ac876f7c96aeddc0fdab04"
+        }
+      }
+    },
+    {
+      "id": "BLD-001493",
+      "name": "Glacial Lake Peatland Raised Cottage",
+      "geometry_signature": "Glacial Lake Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001493 Glacial Lake Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001493_MASTER",
+          "triangles": 1398,
+          "vertices": 2788
+        },
+        "R0": {
+          "object": "BLD-001493_R0",
+          "triangles": 1086,
+          "vertices": 2164
+        },
+        "R1": {
+          "object": "BLD-001493_R1",
+          "triangles": 426,
+          "vertices": 852
+        },
+        "R2": {
+          "object": "BLD-001493_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001493_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001493_damaged",
+          "triangles": 418
+        },
+        "ruined": {
+          "object": "BLD-001493_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1086,
+          "vertices": 2164,
+          "materials": 1,
+          "min_meters": [
+            -3.549999952316284,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.549999952316284,
+            7.0279998779296875,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcbb0be22007361ad2e260b509c76ea7a07607df691f5669d4b7be5d0552258d"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -3.549999952316284,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.549999952316284,
+            7.0279998779296875,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b71fdf31938ff61b252b5762801ace19aa729b194d4b07cba052878edbb40ff0"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.549999952316284,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.549999952316284,
+            6.947999954223633,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e92e0f322cb49f162fbd825ab52a356823bec4dd596bbaa1de2b47414005d5d1"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.549999952316284,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.549999952316284,
+            3.8492183685302734,
+            3.4749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3337cf9050afc49c5dce26965722d8d08e5c106abaf1865ec281210ec0ba8fb5"
+        },
+        "damaged": {
+          "triangles": 418,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -3.549999952316284,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.549999952316284,
+            7.0279998779296875,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54450c1682de063c9e7d4b0026186d1f7ffd322f922ced6d0aaa1506ce46fa78"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.4911999702453613,
+            0.0,
+            -1.6818000078201294
+          ],
+          "max_meters": [
+            2.7186875343322754,
+            0.7763599753379822,
+            1.6818000078201294
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e08f391ee4e8b9117c1cb0d81ac0be2b3a29f62c8771a00d28f94ff3850a823d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001494",
+      "name": "Crater Lake Peatland Raised Cottage",
+      "geometry_signature": "Crater Lake Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001494 Crater Lake Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001494_MASTER",
+          "triangles": 1320,
+          "vertices": 2632
+        },
+        "R0": {
+          "object": "BLD-001494_R0",
+          "triangles": 1008,
+          "vertices": 2008
+        },
+        "R1": {
+          "object": "BLD-001494_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001494_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001494_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001494_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001494_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1008,
+          "vertices": 2008,
+          "materials": 1,
+          "min_meters": [
+            -2.934999942779541,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.9329833984375,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3167d7c0000ec9ec29ee645f7bb35b19560dd31c4a55e985eb0615a8237fabc6"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -2.934999942779541,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.926052570343018,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "348f7be56e78f413251ff3543d4155ba4f52f066b6b5d76351f7e3011335b501"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -2.934999942779541,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.94274377822876,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2eb9755d29feb66bb9628f4530c7eb398dec3a88ab2d78e767ad9de578ede6b0"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.934999942779541,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            2.934999942779541,
+            4.19321870803833,
+            3.7200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3025af6304bffd780f030b2f4112efb327f0b9ab28c666c3e881c4dcd66f529"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -2.934999942779541,
+            0.0,
+            -2.619999885559082
+          ],
+          "max_meters": [
+            2.934999942779541,
+            6.831994533538818,
+            5.322500228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ef1f6f21e83d7f9f4787d72453f95ab3ed2f50808d9988c9391bee3aaa356f47"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.0114998817443848,
+            0.0,
+            -1.8680000305175781
+          ],
+          "max_meters": [
+            2.447338104248047,
+            0.7822399735450745,
+            1.8680000305175781
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "15b6cbade794cbae962fd6ca5be8a4faada5d3ee87387a3f264e1cb415d063cb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001495",
+      "name": "Shallow Marsh Peatland Raised Cottage",
+      "geometry_signature": "Shallow Marsh Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001495 Shallow Marsh Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001495_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001495_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001495_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001495_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001495_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001495_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001495_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.2699999809265137,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.2699999809265137,
+            6.424350738525391,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d24728dcd481b0e6fb51f6d6e2d863710978ce844978940704e8b17f1aec9c31"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.2699999809265137,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.2699999809265137,
+            6.423262119293213,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f53cad4bc2a24316cd736c475364457e401804498dee138b66e22786c70c5887"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.2699999809265137,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.2699999809265137,
+            6.423262119293213,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "500b1093936d9306943cb80e2f4b9c36ddb7dd5d2d7292d48e79343b6fcb84b1"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.2699999809265137,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.2699999809265137,
+            4.377218246459961,
+            3.6050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cb2035cec5c2a492ec12b79e42f5102ff62729adcc250e62cf02bb2e09f02c7"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.2699999809265137,
+            0.0,
+            -2.505000114440918
+          ],
+          "max_meters": [
+            3.2699999809265137,
+            6.423262119293213,
+            5.207499980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ce3940975ea93595b531128e58bed79590583c997c8dcad5d8cce0e0a55bed6"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2727999687194824,
+            0.0,
+            -1.7805999517440796
+          ],
+          "max_meters": [
+            2.6025021076202393,
+            0.9519199728965759,
+            1.7805999517440796
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65c5bd6df0febb9d2d39ae6789c38635546ef867fa5c94e547a9bcb5d660b15b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001496",
+      "name": "Deep Marsh Peatland Raised Cottage",
+      "geometry_signature": "Deep Marsh Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001496 Deep Marsh Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001496_MASTER",
+          "triangles": 1536,
+          "vertices": 3068
+        },
+        "R0": {
+          "object": "BLD-001496_R0",
+          "triangles": 1164,
+          "vertices": 2324
+        },
+        "R1": {
+          "object": "BLD-001496_R1",
+          "triangles": 492,
+          "vertices": 988
+        },
+        "R2": {
+          "object": "BLD-001496_R2",
+          "triangles": 188,
+          "vertices": 380
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001496_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001496_damaged",
+          "triangles": 502
+        },
+        "ruined": {
+          "object": "BLD-001496_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1164,
+          "vertices": 2324,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.490000247955322,
+            6.351783275604248,
+            4.977499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d4e5feb2b68510d86caf1beb90fc069b452afe8c2b42b82c5ebab4143b29141b"
+        },
+        "R1": {
+          "triangles": 492,
+          "vertices": 988,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.490000247955322,
+            6.351783275604248,
+            4.977499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9e6eb6c2c17d99deafbc5100156b9edfb37a157710ab5a719369bdaf8befac72"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 380,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.490000247955322,
+            6.351783275604248,
+            4.977499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecb3998264bbad6a6183ebd29fd1eda66dfa9acac5041ca74cc05abf69ea3832"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.433930397033691,
+            4.171218395233154,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e2b72ae7a3d4bc1a27152ca54af5a4bc56acbb3068494233c3903e90d72fa4f"
+        },
+        "damaged": {
+          "triangles": 502,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -3.440000057220459,
+            0.0,
+            -2.2750000953674316
+          ],
+          "max_meters": [
+            5.490000247955322,
+            6.351783275604248,
+            4.977499961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1b42f996c4be8da455de8fbdd7b957349f0a8688ea0f8eadfc56b7666456854c"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.405400037765503,
+            0.0,
+            -1.6058000326156616
+          ],
+          "max_meters": [
+            2.61283016204834,
+            0.9577999711036682,
+            1.6058000326156616
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "068aa8a262cb0bd567af7118f38cc347571db1714c3b7d6accddb26b16f82e42"
+        }
+      }
+    },
+    {
+      "id": "BLD-001497",
+      "name": "Reedbed Peatland Raised Cottage",
+      "geometry_signature": "Reedbed Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001497 Reedbed Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001497_MASTER",
+          "triangles": 1264,
+          "vertices": 2522
+        },
+        "R0": {
+          "object": "BLD-001497_R0",
+          "triangles": 952,
+          "vertices": 1898
+        },
+        "R1": {
+          "object": "BLD-001497_R1",
+          "triangles": 364,
+          "vertices": 730
+        },
+        "R2": {
+          "object": "BLD-001497_R2",
+          "triangles": 144,
+          "vertices": 290
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001497_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001497_damaged",
+          "triangles": 383
+        },
+        "ruined": {
+          "object": "BLD-001497_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 952,
+          "vertices": 1898,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            6.604000091552734,
+            5.427499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88a8ca1b803b64cd6cba9356882f774434da478adf535ad73b3485fb98c82845"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            6.604000091552734,
+            5.427499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f5d0c618da779756ce57178dccda8fc1b155fd74bfc22ad07728108b931940a"
+        },
+        "R2": {
+          "triangles": 144,
+          "vertices": 290,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            6.52400016784668,
+            5.427499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "acc54974bbf3ef1bdef94fc98a3e63d95e8b65847a2b330c9a098bfb1d7076da"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            4.125218391418457,
+            3.825000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02a543f15351e99628457dc039019b9e0dfb5615ac0eaa0e8ca4e952a2a718c4"
+        },
+        "damaged": {
+          "triangles": 383,
+          "vertices": 767,
+          "materials": 1,
+          "min_meters": [
+            -3.0850000381469727,
+            0.0,
+            -2.7249999046325684
+          ],
+          "max_meters": [
+            3.0850000381469727,
+            6.604000091552734,
+            5.427499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e36314ef38b90712e1fb7510ecfcef2324ecfda2405765f236925c9f6ed9ff1"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.128499984741211,
+            0.0,
+            -1.9478000402450562
+          ],
+          "max_meters": [
+            2.579188346862793,
+            0.7998800277709961,
+            1.9478000402450562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5bbb49e595adcd6e71bb7e2f3e9ba713cd3543b3f35f30a0b2b75d22e1d49a0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001498",
+      "name": "Peat Bog Peatland Raised Cottage",
+      "geometry_signature": "Peat Bog Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001498 Peat Bog Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001498_MASTER",
+          "triangles": 1374,
+          "vertices": 2740
+        },
+        "R0": {
+          "object": "BLD-001498_R0",
+          "triangles": 1062,
+          "vertices": 2116
+        },
+        "R1": {
+          "object": "BLD-001498_R1",
+          "triangles": 402,
+          "vertices": 804
+        },
+        "R2": {
+          "object": "BLD-001498_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001498_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001498_damaged",
+          "triangles": 394
+        },
+        "ruined": {
+          "object": "BLD-001498_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1062,
+          "vertices": 2116,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.958983421325684,
+            5.142499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcc4b61b2dbe4a74694d7b149afb67b342691926c4a02aa0d8e646b6494acd3c"
+        },
+        "R1": {
+          "triangles": 402,
+          "vertices": 804,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.952052593231201,
+            5.142499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83af50c3e5187469eb95b549f98a3f7e7e6c30edca9c3cdb9ef7f6a6bb0262ad"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.968743801116943,
+            5.142499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5f7a2932b09a7c97f31eb135e72609721f3ec8218c4e1a67cdae67375d92348"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.609999895095825,
+            3.9192185401916504,
+            3.5399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "449ddaf9c1c381c480406139786d16e4d4f6b4f7bb391600da9e367bbd274862"
+        },
+        "damaged": {
+          "triangles": 394,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.609999895095825,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.609999895095825,
+            5.857994556427002,
+            5.142499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2ca9084bf2eba5977faa77772f1ca1be7d673e183ae052bdac336a4f82df058d"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5380001068115234,
+            0.0,
+            -1.7311999797821045
+          ],
+          "max_meters": [
+            2.780594825744629,
+            0.8057600259780884,
+            1.7311999797821045
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f560908825202ba322dd75913bade25b350bd43d2e0b820b41f9da63f61559a9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001499",
+      "name": "Seasonal Lake Peatland Raised Cottage",
+      "geometry_signature": "Seasonal Lake Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001499 Seasonal Lake Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001499_MASTER",
+          "triangles": 1398,
+          "vertices": 2788
+        },
+        "R0": {
+          "object": "BLD-001499_R0",
+          "triangles": 1086,
+          "vertices": 2164
+        },
+        "R1": {
+          "object": "BLD-001499_R1",
+          "triangles": 426,
+          "vertices": 852
+        },
+        "R2": {
+          "object": "BLD-001499_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001499_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001499_damaged",
+          "triangles": 418
+        },
+        "ruined": {
+          "object": "BLD-001499_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1086,
+          "vertices": 2164,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.865000009536743,
+            7.001999855041504,
+            5.037499904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0446c21c64245d3c7d7c3d6b5439c90c26f1dc08032b0ec087d49fbb81b42ff4"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 852,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.865000009536743,
+            7.001999855041504,
+            5.037499904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b7c4ea0c3fd394928734c625effeea1c1312c25e53a014f55d7365741ea9b6a0"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.865000009536743,
+            6.921999931335449,
+            5.037499904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9c649ea16f08c5f03a39584edb20f9f306478ee50f9d79d4a607be830779efe7"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.865000009536743,
+            4.263218402862549,
+            3.434999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85dbe989eadceea730fe944355880670be1959dc6480c16fd43e2ad46bbdd235"
+        },
+        "damaged": {
+          "triangles": 418,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -2.865000009536743,
+            0.0,
+            -2.3350000381469727
+          ],
+          "max_meters": [
+            2.865000009536743,
+            7.001999855041504,
+            5.037499904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb832c819f40f1b54d98a09e114225d325bf7f1673ed9b6240d681636c32a966"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.9569000005722046,
+            0.0,
+            -1.6513999700546265
+          ],
+          "max_meters": [
+            2.2917447090148926,
+            0.8116400241851807,
+            1.6513999700546265
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "741d708a160538071f35d80d2f7d433db0c2206a150ae3105c3d0ac0ad3883bd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001500",
+      "name": "Tropical Lake Peatland Raised Cottage",
+      "geometry_signature": "Tropical Lake Peatland Raised Cottage / Short pile base and covered entrance",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001500 Tropical Lake Peatland Raised Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001500_MASTER",
+          "triangles": 1536,
+          "vertices": 3068
+        },
+        "R0": {
+          "object": "BLD-001500_R0",
+          "triangles": 1164,
+          "vertices": 2324
+        },
+        "R1": {
+          "object": "BLD-001500_R1",
+          "triangles": 492,
+          "vertices": 988
+        },
+        "R2": {
+          "object": "BLD-001500_R2",
+          "triangles": 188,
+          "vertices": 380
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001500_frame",
+          "triangles": 552
+        },
+        "damaged": {
+          "object": "BLD-001500_damaged",
+          "triangles": 502
+        },
+        "ruined": {
+          "object": "BLD-001500_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1164,
+          "vertices": 2324,
+          "materials": 1,
+          "min_meters": [
+            -3.2149999141693115,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            5.264999866485596,
+            6.240273475646973,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d127b960b703fe1c98e706eb7af1da6b2d06297b24826e523c2e32888311fdfd"
+        },
+        "R1": {
+          "triangles": 492,
+          "vertices": 988,
+          "materials": 1,
+          "min_meters": [
+            -3.2149999141693115,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            5.264999866485596,
+            6.240273475646973,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3c0b0cb199d36880e7e36869ea232c1e2777c637204c0f32d3860314115fadb"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 380,
+          "materials": 1,
+          "min_meters": [
+            -3.2149999141693115,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            5.264999866485596,
+            6.240273475646973,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ccb3aaf689e38dc7a4c8ebd01859b1cb7829c2cebaf34b6de9e1d6089c58acf"
+        },
+        "frame": {
+          "triangles": 552,
+          "vertices": 1080,
+          "materials": 1,
+          "min_meters": [
+            -3.2149999141693115,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            5.208930015563965,
+            4.057218551635742,
+            3.6649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2199d5aaf1c8f7792d3cb2da5466e6668b0eb1d49c63a22b32c8b4a72d0ddbd"
+        },
+        "damaged": {
+          "triangles": 502,
+          "vertices": 1008,
+          "materials": 1,
+          "min_meters": [
+            -3.2149999141693115,
+            0.0,
+            -2.565000057220459
+          ],
+          "max_meters": [
+            5.264999866485596,
+            6.240273475646973,
+            5.267499923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dcedabfc074b74204b6b83cd47104bf4468f20d65ff25ddafb471325c59e0946"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2298998832702637,
+            0.0,
+            -1.826200008392334
+          ],
+          "max_meters": [
+            2.593416452407837,
+            0.817520022392273,
+            1.826200008392334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f7e28c515e3dd1203b03722abc63f9575dd7ddb3cf51fd06e1e37a7dfcdf88f1"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Peatland_Raised_Cottages_150_map.png",
+    "rects_pixels": {
+      "BLD-001491": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001492": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001493": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001494": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001495": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001496": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001497": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001498": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001499": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001500": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001491",
+      "BLD-001500"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

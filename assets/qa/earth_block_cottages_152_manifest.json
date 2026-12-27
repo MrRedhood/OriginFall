@@ -1,0 +1,1574 @@
+{
+  "pack": "Earth_Block_Cottages_152",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001511",
+      "name": "Temperate Prairie Earth Block Cottage",
+      "geometry_signature": "Temperate Prairie Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001511 Temperate Prairie Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001511_MASTER",
+          "triangles": 1278,
+          "vertices": 2556
+        },
+        "R0": {
+          "object": "BLD-001511_R0",
+          "triangles": 846,
+          "vertices": 1692
+        },
+        "R1": {
+          "object": "BLD-001511_R1",
+          "triangles": 342,
+          "vertices": 684
+        },
+        "R2": {
+          "object": "BLD-001511_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001511_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001511_damaged",
+          "triangles": 362
+        },
+        "ruined": {
+          "object": "BLD-001511_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 846,
+          "vertices": 1692,
+          "materials": 1,
+          "min_meters": [
+            -3.365499973297119,
+            0.0,
+            -2.4030001163482666
+          ],
+          "max_meters": [
+            3.365499973297119,
+            5.085000038146973,
+            3.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "360859fb42f50aed8f83ac915d14195e7b32b4489de61667c4e045e2bdebdbd5"
+        },
+        "R1": {
+          "triangles": 342,
+          "vertices": 684,
+          "materials": 1,
+          "min_meters": [
+            -3.365499973297119,
+            0.0,
+            -2.4030001163482666
+          ],
+          "max_meters": [
+            3.365499973297119,
+            5.085000038146973,
+            3.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "334d611202a35b156c105d8be73cc1b30cdc15147c26aba786c13b83ecb20a74"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.365499973297119,
+            0.0,
+            -2.4030001163482666
+          ],
+          "max_meters": [
+            3.365499973297119,
+            4.940000057220459,
+            3.7060000896453857
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ca2c977e52b7de9341ca561d4d215d6ebcede4a2265f95bca8f4477289b63d6e"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.2743642330169678,
+            0.0,
+            -2.3197455406188965
+          ],
+          "max_meters": [
+            3.268930196762085,
+            4.8512187004089355,
+            3.5344998836517334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb6d0ec808d5ddf2c74d1d255cc57ecd58603cb11e2edc710a53a4a364a2e963"
+        },
+        "damaged": {
+          "triangles": 362,
+          "vertices": 726,
+          "materials": 1,
+          "min_meters": [
+            -3.240000009536743,
+            0.0,
+            -2.4030001163482666
+          ],
+          "max_meters": [
+            3.240000009536743,
+            5.085000038146973,
+            3.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ebe68eb4deb2434d7826da183134f91ebfcda478073080df043b159a6d6ab92"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.174999952316284,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            3.174999952316284,
+            0.9399999976158142,
+            2.2249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6920b56ec99416a616968b37554993ae59fe9a39428e3e03912814af55230077"
+        }
+      }
+    },
+    {
+      "id": "BLD-001512",
+      "name": "Eurasian Steppe Earth Block Cottage",
+      "geometry_signature": "Eurasian Steppe Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001512 Eurasian Steppe Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001512_MASTER",
+          "triangles": 1310,
+          "vertices": 2622
+        },
+        "R0": {
+          "object": "BLD-001512_R0",
+          "triangles": 818,
+          "vertices": 1638
+        },
+        "R1": {
+          "object": "BLD-001512_R1",
+          "triangles": 374,
+          "vertices": 750
+        },
+        "R2": {
+          "object": "BLD-001512_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001512_frame",
+          "triangles": 600
+        },
+        "damaged": {
+          "object": "BLD-001512_damaged",
+          "triangles": 417
+        },
+        "ruined": {
+          "object": "BLD-001512_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 818,
+          "vertices": 1638,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.791800022125244
+          ],
+          "max_meters": [
+            3.7311999797821045,
+            5.428999900817871,
+            3.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ede342d3b2212fcfc64c5a74ad0a4462c8a222bf6bc7883fd366b787caeb62d"
+        },
+        "R1": {
+          "triangles": 374,
+          "vertices": 750,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.791800022125244
+          ],
+          "max_meters": [
+            3.7311999797821045,
+            5.428999900817871,
+            3.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "605fd39d811115ef2441a1b9c513b0aa1df922e18873553db92af7534e426193"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.791800022125244
+          ],
+          "max_meters": [
+            3.7311999797821045,
+            5.283999919891357,
+            3.065000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d589c732b80cffb643de8a2a0819cd19d0594a3675025510a4b3dc77b1bb1ad"
+        },
+        "frame": {
+          "triangles": 600,
+          "vertices": 1164,
+          "materials": 1,
+          "min_meters": [
+            -6.029364109039307,
+            0.0,
+            -2.679745674133301
+          ],
+          "max_meters": [
+            3.6139302253723145,
+            5.195218563079834,
+            2.936244010925293
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88596f973f8be07cf076ce9459021fd21445f30c226a5f99e2b0753b697d7a0c"
+        },
+        "damaged": {
+          "triangles": 417,
+          "vertices": 835,
+          "materials": 1,
+          "min_meters": [
+            -6.079999923706055,
+            0.0,
+            -2.791800022125244
+          ],
+          "max_meters": [
+            3.5850000381469727,
+            5.428999900817871,
+            3.182053327560425
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0bb92c559980fc26628fb38375e6fa6fa50bca0c8fd262593e578a1f2d2a4252"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.5850000381469727
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            0.8299999833106995,
+            2.5850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4a6d18eec385f04e17ade8abac6ad99e96d31249773e2eedd02ab33be8ae9e1"
+        }
+      }
+    },
+    {
+      "id": "BLD-001513",
+      "name": "Savanna Earth Block Cottage",
+      "geometry_signature": "Savanna Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001513 Savanna Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001513_MASTER",
+          "triangles": 1134,
+          "vertices": 2268
+        },
+        "R0": {
+          "object": "BLD-001513_R0",
+          "triangles": 702,
+          "vertices": 1404
+        },
+        "R1": {
+          "object": "BLD-001513_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001513_R2",
+          "triangles": 106,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001513_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001513_damaged",
+          "triangles": 314
+        },
+        "ruined": {
+          "object": "BLD-001513_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 702,
+          "vertices": 1404,
+          "materials": 1,
+          "min_meters": [
+            -3.9379000663757324,
+            0.0,
+            -2.4839999675750732
+          ],
+          "max_meters": [
+            3.9379000663757324,
+            6.1150054931640625,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ac6ef625926ecfbf99b4659a9cf2c3343da076ec2eb07cc7dbfbe9ec1e095c61"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.9379000663757324,
+            0.0,
+            -2.4839999675750732
+          ],
+          "max_meters": [
+            3.9379000663757324,
+            6.102052688598633,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4ddbebafa857b394914b745d40a7dec5d8cfa4939121bda36fa0b300f248385c"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -3.9379000663757324,
+            0.0,
+            -2.4839999675750732
+          ],
+          "max_meters": [
+            3.9379000663757324,
+            6.118743896484375,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6427fa72d999a4a7bdbf2c3baeb8f5c4ecbc95614e632310f52c8c26e579fa1d"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -3.814364194869995,
+            0.0,
+            -2.3947455883026123
+          ],
+          "max_meters": [
+            3.8089301586151123,
+            4.989218235015869,
+            2.4023940563201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4a8be47921536e290f00251f82aebf8699744448c8e7500c6ff04899f6853c5"
+        },
+        "damaged": {
+          "triangles": 314,
+          "vertices": 630,
+          "materials": 1,
+          "min_meters": [
+            -3.7799999713897705,
+            0.0,
+            -2.4839999675750732
+          ],
+          "max_meters": [
+            3.7799999713897705,
+            6.007994651794434,
+            2.8970532417297363
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a0a73ca4ab2548750eedb7bd660a60fb0e6068034cef98334e6ca08d9e7047f"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.7149999141693115,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            3.7149999141693115,
+            0.9399999976158142,
+            2.299999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "78a171ef7f327eeaa28ac975d66ba1623e33e093114912fb5816d59f9208f673"
+        }
+      }
+    },
+    {
+      "id": "BLD-001514",
+      "name": "Flooded Grassland Earth Block Cottage",
+      "geometry_signature": "Flooded Grassland Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001514 Flooded Grassland Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001514_MASTER",
+          "triangles": 1248,
+          "vertices": 2496
+        },
+        "R0": {
+          "object": "BLD-001514_R0",
+          "triangles": 816,
+          "vertices": 1632
+        },
+        "R1": {
+          "object": "BLD-001514_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001514_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001514_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001514_damaged",
+          "triangles": 372
+        },
+        "ruined": {
+          "object": "BLD-001514_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 816,
+          "vertices": 1632,
+          "materials": 1,
+          "min_meters": [
+            -3.2860000133514404,
+            0.0,
+            -2.7486000061035156
+          ],
+          "max_meters": [
+            3.2860000133514404,
+            5.88700008392334,
+            4.114999771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0337b2094c0c4e6cba645a8053bd6f8f012e8ab6b8dea1133312ac1c06d82efd"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -3.2860000133514404,
+            0.0,
+            -2.7486000061035156
+          ],
+          "max_meters": [
+            3.2860000133514404,
+            5.88700008392334,
+            4.026000022888184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "680bce977a25ac8a2d72c9b4eb87439eff37be5bc5ca34ba45b5169db3d58398"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.2860000133514404,
+            0.0,
+            -2.7486000061035156
+          ],
+          "max_meters": [
+            3.2860000133514404,
+            5.742000102996826,
+            4.026000022888184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aa63cd21f9db38e06d9789d51c21659668966750274fa60ec4f1cf7f9a9ba4a0"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.199364185333252,
+            0.0,
+            -2.6397457122802734
+          ],
+          "max_meters": [
+            3.193930149078369,
+            5.6532182693481445,
+            3.8545000553131104
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c16a3fb82123f4ca9e8eec07aa0667a9fec8e8b122596695d7549ce581147b44"
+        },
+        "damaged": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.1649999618530273,
+            0.0,
+            -2.7486000061035156
+          ],
+          "max_meters": [
+            3.1649999618530273,
+            5.88700008392334,
+            4.026000022888184
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7778e3628222fbafcb7c42c77c70a3dd408bba2f53942d44491672ffe65d8be1"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.0999999046325684,
+            0.0,
+            -2.5450000762939453
+          ],
+          "max_meters": [
+            3.0999999046325684,
+            0.8299999833106995,
+            2.5450000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7f96abc5fd5e7c4dbf0774ff80d6224aff4e35e8679f0e35239c6981148f903"
+        }
+      }
+    },
+    {
+      "id": "BLD-001515",
+      "name": "Dry Grassland Earth Block Cottage",
+      "geometry_signature": "Dry Grassland Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001515 Dry Grassland Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001515_MASTER",
+          "triangles": 1092,
+          "vertices": 2184
+        },
+        "R0": {
+          "object": "BLD-001515_R0",
+          "triangles": 660,
+          "vertices": 1320
+        },
+        "R1": {
+          "object": "BLD-001515_R1",
+          "triangles": 276,
+          "vertices": 552
+        },
+        "R2": {
+          "object": "BLD-001515_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001515_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001515_damaged",
+          "triangles": 312
+        },
+        "ruined": {
+          "object": "BLD-001515_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 660,
+          "vertices": 1320,
+          "materials": 1,
+          "min_meters": [
+            -3.6410999298095703,
+            0.0,
+            -2.6243999004364014
+          ],
+          "max_meters": [
+            3.6410999298095703,
+            5.361000061035156,
+            2.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26ed8c3728c1830f053426f9411eb2bce123182b23fb72644f18d9b9f4a65af6"
+        },
+        "R1": {
+          "triangles": 276,
+          "vertices": 552,
+          "materials": 1,
+          "min_meters": [
+            -3.6410999298095703,
+            0.0,
+            -2.6243999004364014
+          ],
+          "max_meters": [
+            3.6410999298095703,
+            5.361000061035156,
+            2.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd5d73fc4090eefb40bfe59fa84f2421c03074126faf5a6e04213fb44dac930f"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -3.6410999298095703,
+            0.0,
+            -2.6243999004364014
+          ],
+          "max_meters": [
+            3.6410999298095703,
+            5.216000080108643,
+            2.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96f0c36e5adf7f5ba3347da5d01123b5f4d709927b9f6eecaf732f794a2585a9"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -3.5343642234802246,
+            0.0,
+            -2.5247457027435303
+          ],
+          "max_meters": [
+            3.528930187225342,
+            5.127218246459961,
+            2.5323941707611084
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e00befbbd626ff5b3e92dc0aa873473b006f1cee28f47f99e13d90a54ac0bc5b"
+        },
+        "damaged": {
+          "triangles": 312,
+          "vertices": 624,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -2.6243999004364014
+          ],
+          "max_meters": [
+            3.5,
+            5.361000061035156,
+            3.0270533561706543
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1f76008dca1a623ac0acac186aa6871df73b2783af1e48306bc4dab43769677d"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.434999942779541,
+            0.0,
+            -2.430000066757202
+          ],
+          "max_meters": [
+            3.434999942779541,
+            0.9399999976158142,
+            2.430000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d0cf795bb1fc55062c371963fd084c4f34b1ed18358c5df375ee06c81e9166b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001516",
+      "name": "Loess Plain Earth Block Cottage",
+      "geometry_signature": "Loess Plain Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001516 Loess Plain Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001516_MASTER",
+          "triangles": 1310,
+          "vertices": 2622
+        },
+        "R0": {
+          "object": "BLD-001516_R0",
+          "triangles": 818,
+          "vertices": 1638
+        },
+        "R1": {
+          "object": "BLD-001516_R1",
+          "triangles": 374,
+          "vertices": 750
+        },
+        "R2": {
+          "object": "BLD-001516_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001516_frame",
+          "triangles": 600
+        },
+        "damaged": {
+          "object": "BLD-001516_damaged",
+          "triangles": 417
+        },
+        "ruined": {
+          "object": "BLD-001516_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 818,
+          "vertices": 1638,
+          "materials": 1,
+          "min_meters": [
+            -3.8213000297546387,
+            0.0,
+            -2.375999927520752
+          ],
+          "max_meters": [
+            6.164999961853027,
+            5.15500020980835,
+            2.7269999980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5cf0afaa892e7049d4b7593fb10e03f1bb86556ce462f7969252e724cc2b717d"
+        },
+        "R1": {
+          "triangles": 374,
+          "vertices": 750,
+          "materials": 1,
+          "min_meters": [
+            -3.8213000297546387,
+            0.0,
+            -2.375999927520752
+          ],
+          "max_meters": [
+            6.164999961853027,
+            5.15500020980835,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d6a4e39d26d9e43d0059559df716e5e0bb9ee993f794ae64883f86bf8920ab2"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -3.8213000297546387,
+            0.0,
+            -2.375999927520752
+          ],
+          "max_meters": [
+            6.164999961853027,
+            5.010000228881836,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "58be5ad06004cd1045792b67e0197ab859b44c2a40ad2f52e1f8d6f2138ce285"
+        },
+        "frame": {
+          "triangles": 600,
+          "vertices": 1164,
+          "materials": 1,
+          "min_meters": [
+            -3.70436429977417,
+            0.0,
+            -2.294745683670044
+          ],
+          "max_meters": [
+            6.1089301109313965,
+            4.921218395233154,
+            2.624393939971924
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecd6f898cb8d1dd4dc3e6326bd807af94d1dcdc7acce41e5d67312318e617e39"
+        },
+        "damaged": {
+          "triangles": 417,
+          "vertices": 835,
+          "materials": 1,
+          "min_meters": [
+            -3.6700000762939453,
+            0.0,
+            -2.375999927520752
+          ],
+          "max_meters": [
+            6.164999961853027,
+            5.15500020980835,
+            2.797053337097168
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b95575919226ed4b86d783860a933354f036e95ac0625aef3ee650ab5149c0c4"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.6050000190734863,
+            0.0,
+            -2.200000047683716
+          ],
+          "max_meters": [
+            3.6050000190734863,
+            0.8299999833106995,
+            2.200000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b6fa5ecaa83dddfeb7883b5f66fe5643936614c324f8f7f0803210613aa49235"
+        }
+      }
+    },
+    {
+      "id": "BLD-001517",
+      "name": "Alluvial Plain Earth Block Cottage",
+      "geometry_signature": "Alluvial Plain Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001517 Alluvial Plain Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001517_MASTER",
+          "triangles": 1248,
+          "vertices": 2496
+        },
+        "R0": {
+          "object": "BLD-001517_R0",
+          "triangles": 816,
+          "vertices": 1632
+        },
+        "R1": {
+          "object": "BLD-001517_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001517_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001517_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001517_damaged",
+          "triangles": 372
+        },
+        "ruined": {
+          "object": "BLD-001517_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 816,
+          "vertices": 1632,
+          "materials": 1,
+          "min_meters": [
+            -3.444999933242798,
+            0.0,
+            -2.861999988555908
+          ],
+          "max_meters": [
+            3.444999933242798,
+            5.499000072479248,
+            4.21999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38391d8fb5ae4df7510e12e4f07f0397bb3d6b261976c3878fc9fffd3c93ee48"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -3.444999933242798,
+            0.0,
+            -2.861999988555908
+          ],
+          "max_meters": [
+            3.444999933242798,
+            5.499000072479248,
+            4.13100004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b89f76bf2f27de72d11a63b8bf7f3db115bddb328631fa7940772396d6a7e4cb"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -3.444999933242798,
+            0.0,
+            -2.861999988555908
+          ],
+          "max_meters": [
+            3.444999933242798,
+            5.354000091552734,
+            4.13100004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffa3cf85f7305da10ba80cdfd42ca4d8716d30b4215289642ac7e7901be3d99d"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.3493642807006836,
+            0.0,
+            -2.7447457313537598
+          ],
+          "max_meters": [
+            3.343930244445801,
+            5.265218257904053,
+            3.9595000743865967
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccc2b7064db468ac608a27f4baa7518a1cf0b1c977783c6b9939370a999a7db4"
+        },
+        "damaged": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.315000057220459,
+            0.0,
+            -2.861999988555908
+          ],
+          "max_meters": [
+            3.315000057220459,
+            5.499000072479248,
+            4.13100004196167
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "625e847a3cab6d70ed4652432e6ee158008ca08ef3b9dbddce8a252b49fd5ed4"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.25,
+            0.0,
+            -2.6500000953674316
+          ],
+          "max_meters": [
+            3.25,
+            0.9399999976158142,
+            2.6500000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fa16daae51ccbd3a04a0d2b06cece0d927de579d56cbd530d00112bc8495e54a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001518",
+      "name": "High Grassland Earth Block Cottage",
+      "geometry_signature": "High Grassland Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001518 High Grassland Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001518_MASTER",
+          "triangles": 1110,
+          "vertices": 2220
+        },
+        "R0": {
+          "object": "BLD-001518_R0",
+          "triangles": 678,
+          "vertices": 1356
+        },
+        "R1": {
+          "object": "BLD-001518_R1",
+          "triangles": 270,
+          "vertices": 540
+        },
+        "R2": {
+          "object": "BLD-001518_R2",
+          "triangles": 94,
+          "vertices": 188
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001518_frame",
+          "triangles": 396
+        },
+        "damaged": {
+          "object": "BLD-001518_damaged",
+          "triangles": 290
+        },
+        "ruined": {
+          "object": "BLD-001518_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 678,
+          "vertices": 1356,
+          "materials": 1,
+          "min_meters": [
+            -4.001500129699707,
+            0.0,
+            -2.5541999340057373
+          ],
+          "max_meters": [
+            4.001500129699707,
+            6.1850056648254395,
+            2.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96f7b2f203744f6d41021d820c6be68a6fb432be5bec33f2961a83e7ae8c7be5"
+        },
+        "R1": {
+          "triangles": 270,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -4.001500129699707,
+            0.0,
+            -2.5541999340057373
+          ],
+          "max_meters": [
+            4.001500129699707,
+            6.17205286026001,
+            2.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3beae2b88f02671cdd8a14ca64ea71c394087e1c07470b5c058f9b8a6402c2fe"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 188,
+          "materials": 1,
+          "min_meters": [
+            -4.001500129699707,
+            0.0,
+            -2.5541999340057373
+          ],
+          "max_meters": [
+            4.001500129699707,
+            6.188744068145752,
+            2.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d869ad6f3c0df4d1bb88d622efb2c86d81fa91cbf05b08ced832cb72e680ca02"
+        },
+        "frame": {
+          "triangles": 396,
+          "vertices": 768,
+          "materials": 1,
+          "min_meters": [
+            -3.8743643760681152,
+            0.0,
+            -2.4597456455230713
+          ],
+          "max_meters": [
+            3.8689303398132324,
+            5.059218406677246,
+            2.4673941135406494
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "65dbf26b60889c0eb6609dd4a61b79dddbf160e032056139454290b0f8baf8b7"
+        },
+        "damaged": {
+          "triangles": 290,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -3.8399999141693115,
+            0.0,
+            -2.5541999340057373
+          ],
+          "max_meters": [
+            3.8399999141693115,
+            6.077994346618652,
+            2.9620532989501953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbe870b5a1608246f67b2887528a580ac63834cd2c4360d47f587fc12ee17aab"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.7750000953674316,
+            0.0,
+            -2.365000009536743
+          ],
+          "max_meters": [
+            3.7750000953674316,
+            0.8299999833106995,
+            2.365000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6dd9efddf278de6fb8f18dd8d170d25759797a0c8129e38712f07ec097102a8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001519",
+      "name": "Cold Steppe Earth Block Cottage",
+      "geometry_signature": "Cold Steppe Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001519 Cold Steppe Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001519_MASTER",
+          "triangles": 1302,
+          "vertices": 2604
+        },
+        "R0": {
+          "object": "BLD-001519_R0",
+          "triangles": 870,
+          "vertices": 1740
+        },
+        "R1": {
+          "object": "BLD-001519_R1",
+          "triangles": 366,
+          "vertices": 732
+        },
+        "R2": {
+          "object": "BLD-001519_R2",
+          "triangles": 128,
+          "vertices": 256
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001519_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001519_damaged",
+          "triangles": 386
+        },
+        "ruined": {
+          "object": "BLD-001519_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 870,
+          "vertices": 1740,
+          "materials": 1,
+          "min_meters": [
+            -3.2118000984191895,
+            0.0,
+            -2.4407999515533447
+          ],
+          "max_meters": [
+            3.2118000984191895,
+            5.63700008392334,
+            3.8399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c84da85b51b60d7edf84553a167c3ab2c2cab04fb6469c785f4f3539502eb702"
+        },
+        "R1": {
+          "triangles": 366,
+          "vertices": 732,
+          "materials": 1,
+          "min_meters": [
+            -3.2118000984191895,
+            0.0,
+            -2.4407999515533447
+          ],
+          "max_meters": [
+            3.2118000984191895,
+            5.63700008392334,
+            3.8399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16c27bad994a9104843d6a03493e0ad2ae94adb2142b1ebc1e5cf01bbbb46d7e"
+        },
+        "R2": {
+          "triangles": 128,
+          "vertices": 256,
+          "materials": 1,
+          "min_meters": [
+            -3.2118000984191895,
+            0.0,
+            -2.4407999515533447
+          ],
+          "max_meters": [
+            3.2118000984191895,
+            5.492000102996826,
+            3.740999937057495
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "528bc0dc649277d87ad1f062321d18796cb62b943ab2c82368c27d3041d34f45"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.129364252090454,
+            0.0,
+            -2.354745626449585
+          ],
+          "max_meters": [
+            3.1239302158355713,
+            5.4032182693481445,
+            3.569499969482422
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6e1c3f68efbd452c73ffeafb5e6773ed9ab1de83dd9c4841fb4caa1cd4b94418"
+        },
+        "damaged": {
+          "triangles": 386,
+          "vertices": 774,
+          "materials": 1,
+          "min_meters": [
+            -3.0950000286102295,
+            0.0,
+            -2.4407999515533447
+          ],
+          "max_meters": [
+            3.0950000286102295,
+            5.63700008392334,
+            3.8399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e3561e0eedcf5883ef4c6b9bc928025590069510c33e2f359a9becba9a8dbac"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.0299999713897705,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            3.0299999713897705,
+            0.9399999976158142,
+            2.259999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3be72004011d901bf15e626ca88b880a0e80aa093e4c9662f00dbff3dec074a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001520",
+      "name": "Monsoon Plain Earth Block Cottage",
+      "geometry_signature": "Monsoon Plain Earth Block Cottage / Block walls and offset upper room",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001520 Monsoon Plain Earth Block Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001520_MASTER",
+          "triangles": 1310,
+          "vertices": 2622
+        },
+        "R0": {
+          "object": "BLD-001520_R0",
+          "triangles": 818,
+          "vertices": 1638
+        },
+        "R1": {
+          "object": "BLD-001520_R1",
+          "triangles": 374,
+          "vertices": 750
+        },
+        "R2": {
+          "object": "BLD-001520_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001520_frame",
+          "triangles": 600
+        },
+        "damaged": {
+          "object": "BLD-001520_damaged",
+          "triangles": 417
+        },
+        "ruined": {
+          "object": "BLD-001520_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 818,
+          "vertices": 1638,
+          "materials": 1,
+          "min_meters": [
+            -3.5827999114990234,
+            0.0,
+            -2.689199924468994
+          ],
+          "max_meters": [
+            5.940000057220459,
+            5.431000232696533,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "704208fbc9c6811e28b45c05275537da8a0d93a00119baf1cec32f2c4c1d302c"
+        },
+        "R1": {
+          "triangles": 374,
+          "vertices": 750,
+          "materials": 1,
+          "min_meters": [
+            -3.5827999114990234,
+            0.0,
+            -2.689199924468994
+          ],
+          "max_meters": [
+            5.940000057220459,
+            5.431000232696533,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a83558286ab6bbd98765daaeb4479034fab14247d8c65da7f81e79a21a191c9"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -3.5827999114990234,
+            0.0,
+            -2.689199924468994
+          ],
+          "max_meters": [
+            5.940000057220459,
+            5.285999774932861,
+            2.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63bf49bb7733ba1ec2202b2658df7951855ce8a99b3dd8210f0934bd6f490950"
+        },
+        "frame": {
+          "triangles": 600,
+          "vertices": 1164,
+          "materials": 1,
+          "min_meters": [
+            -3.4793643951416016,
+            0.0,
+            -2.5847456455230713
+          ],
+          "max_meters": [
+            5.883930206298828,
+            5.197218418121338,
+            2.8592941761016846
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80e30f4f905d9f15e4f2f448e36de26f7db5d371c3b869f1446e535abdfbbe15"
+        },
+        "damaged": {
+          "triangles": 417,
+          "vertices": 835,
+          "materials": 1,
+          "min_meters": [
+            -3.444999933242798,
+            0.0,
+            -2.689199924468994
+          ],
+          "max_meters": [
+            5.940000057220459,
+            5.431000232696533,
+            3.0870532989501953
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d64e0aec1878a431b8b02fc84bdb514ae36537cc41e9bd1abeff986c39045d9"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.380000114440918,
+            0.0,
+            -2.490000009536743
+          ],
+          "max_meters": [
+            3.380000114440918,
+            0.8299999833106995,
+            2.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d399f72133a0c2b96e8b6b791b959e523c7d86f2b92b832d44a709a668b2c9c0"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Earth_Block_Cottages_152_map.png",
+    "rects_pixels": {
+      "BLD-001511": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001512": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001513": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001514": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001515": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001516": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001517": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001518": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001519": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001520": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001511",
+      "BLD-001520"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

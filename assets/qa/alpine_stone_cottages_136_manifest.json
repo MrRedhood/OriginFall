@@ -1,0 +1,1574 @@
+{
+  "pack": "Alpine_Stone_Cottages_136",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001351",
+      "name": "Granite Highlands Alpine Stone Cottage",
+      "geometry_signature": "Granite Highlands Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001351 Granite Highlands Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001351_MASTER",
+          "triangles": 986,
+          "vertices": 1972
+        },
+        "R0": {
+          "object": "BLD-001351_R0",
+          "triangles": 674,
+          "vertices": 1348
+        },
+        "R1": {
+          "object": "BLD-001351_R1",
+          "triangles": 234,
+          "vertices": 468
+        },
+        "R2": {
+          "object": "BLD-001351_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001351_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001351_damaged",
+          "triangles": 226
+        },
+        "ruined": {
+          "object": "BLD-001351_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 674,
+          "vertices": 1348,
+          "materials": 1,
+          "min_meters": [
+            -2.944999933242798,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            2.944999933242798,
+            6.639999866485596,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31ef27d5069c97fbf604849c601e2f5e58a86080f11001cc2b0c3cb12bd33198"
+        },
+        "R1": {
+          "triangles": 234,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -2.944999933242798,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            2.944999933242798,
+            6.639999866485596,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4feb0572bf31b37d2b0456710a092cea9fce71b1a4e64b0da61d0e782e488a20"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.944999933242798,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            2.944999933242798,
+            6.559999942779541,
+            3.7760000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40b28e456c731debc3010f49c5aa331e8b0ba34b24c52117f4c298bc06ad4047"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.8643643856048584,
+            0.0,
+            -2.3897457122802734
+          ],
+          "max_meters": [
+            2.8589303493499756,
+            3.431218385696411,
+            3.6045000553131104
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63f4499a05447c32e6d05e063690e9c515fb607f76a57d59fcbc9d3e190226e3"
+        },
+        "damaged": {
+          "triangles": 226,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -2.944999933242798,
+            0.0,
+            -2.4749999046325684
+          ],
+          "max_meters": [
+            2.944999933242798,
+            6.639999866485596,
+            3.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "673a7fed7c6fa7f580be38b031cc9d18f8874901faedb2ce5f389d07f596bf3c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.765000104904175,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            2.765000104904175,
+            0.9399999976158142,
+            2.2950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6dfdd1c4a5a3f512207b18cb05085d186c31f67afb9ad1513be7b0f62579d8f5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001352",
+      "name": "Limestone Ridge Alpine Stone Cottage",
+      "geometry_signature": "Limestone Ridge Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001352 Limestone Ridge Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001352_MASTER",
+          "triangles": 1018,
+          "vertices": 2038
+        },
+        "R0": {
+          "object": "BLD-001352_R0",
+          "triangles": 646,
+          "vertices": 1294
+        },
+        "R1": {
+          "object": "BLD-001352_R1",
+          "triangles": 266,
+          "vertices": 534
+        },
+        "R2": {
+          "object": "BLD-001352_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001352_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001352_damaged",
+          "triangles": 281
+        },
+        "ruined": {
+          "object": "BLD-001352_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 646,
+          "vertices": 1294,
+          "materials": 1,
+          "min_meters": [
+            -5.670000076293945,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            7.113999843597412,
+            3.134999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8ddb869b96087ffe0cff1f9a2a200803b7afd2b5e0f34c4d9a31f19a0126c1e"
+        },
+        "R1": {
+          "triangles": 266,
+          "vertices": 534,
+          "materials": 1,
+          "min_meters": [
+            -5.670000076293945,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            7.113999843597412,
+            3.134999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d51fc0a7301163f817b538d59cf3df0f78e73a166b2e9b35bc1d6601b6bf4d5b"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -5.670000076293945,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            7.033999919891357,
+            3.134999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c96429f45eda46200dae130afdb461b762358db9aa40573125d602ec26670b3d"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -5.619364261627197,
+            0.0,
+            -2.7497456073760986
+          ],
+          "max_meters": [
+            3.203930139541626,
+            3.7752184867858887,
+            2.9929440021514893
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c9f899f297d51aaacd0610107dc2dd7997db3df549b86c2a59d488d35b9a8fc"
+        },
+        "damaged": {
+          "triangles": 281,
+          "vertices": 565,
+          "materials": 1,
+          "min_meters": [
+            -5.670000076293945,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            3.2899999618530273,
+            7.113999843597412,
+            3.2520532608032227
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5af429dca962bdb91fa3c895f6b3c3640cac0db591e762231eaa3b4a72727273"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.109999895095825,
+            0.0,
+            -2.6549999713897705
+          ],
+          "max_meters": [
+            3.109999895095825,
+            0.8299999833106995,
+            2.6549999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3dfa89a1088722a41d38e8d39271618a23f3ab5a42d78ec385b9f35982f69144"
+        }
+      }
+    },
+    {
+      "id": "BLD-001353",
+      "name": "Alpine Meadow Alpine Stone Cottage",
+      "geometry_signature": "Alpine Meadow Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001353 Alpine Meadow Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001353_MASTER",
+          "triangles": 800,
+          "vertices": 1600
+        },
+        "R0": {
+          "object": "BLD-001353_R0",
+          "triangles": 488,
+          "vertices": 976
+        },
+        "R1": {
+          "object": "BLD-001353_R1",
+          "triangles": 168,
+          "vertices": 336
+        },
+        "R2": {
+          "object": "BLD-001353_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001353_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001353_damaged",
+          "triangles": 176
+        },
+        "ruined": {
+          "object": "BLD-001353_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 488,
+          "vertices": 976,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.484999895095825,
+            6.51800012588501,
+            2.8499999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0290c14d56d1a530adb88fc44b580b666fb8840f27c3c79ed7e0430ff0a1c8e"
+        },
+        "R1": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.484999895095825,
+            6.51800012588501,
+            2.8499999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "024f3f447e2801f29622d5ac1a43dd5c69541b086c608cdf972130f166d8409b"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.484999895095825,
+            6.438000202178955,
+            2.8499999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "afd188a2bbd43840a06fd102999eff8d2bf6c3d85e41727369da042740c207e4"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.4043643474578857,
+            0.0,
+            -2.46474552154541
+          ],
+          "max_meters": [
+            3.398930311203003,
+            3.569218397140503,
+            2.4723939895629883
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f77cee41963d557a411b3572151c7a28d8aa347154902e4550cfb0f39fc72d30"
+        },
+        "damaged": {
+          "triangles": 176,
+          "vertices": 354,
+          "materials": 1,
+          "min_meters": [
+            -3.484999895095825,
+            0.0,
+            -2.549999952316284
+          ],
+          "max_meters": [
+            3.484999895095825,
+            6.51800012588501,
+            2.9670534133911133
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98c0cfd3bdfe7bac971ada27c327e58486647ba98dad56abadba848e7e1e690a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.305000066757202,
+            0.0,
+            -2.369999885559082
+          ],
+          "max_meters": [
+            3.305000066757202,
+            0.9399999976158142,
+            2.369999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01059f841d66f54dce407e8dc18b4df36dad5c754731748f281b86f1b1e6e540"
+        }
+      }
+    },
+    {
+      "id": "BLD-001354",
+      "name": "Subalpine Forest Alpine Stone Cottage",
+      "geometry_signature": "Subalpine Forest Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001354 Subalpine Forest Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001354_MASTER",
+          "triangles": 956,
+          "vertices": 1912
+        },
+        "R0": {
+          "object": "BLD-001354_R0",
+          "triangles": 644,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001354_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001354_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001354_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001354_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001354_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -2.869999885559082,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.869999885559082,
+            6.992000102996826,
+            4.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e38bbd714bd93b60ae14e932970ddf7efab30c91f6d2bbb1236efdd6ebaca626"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -2.869999885559082,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.869999885559082,
+            6.992000102996826,
+            4.0960001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7009832f4d2405811f32491a106e7c2bf6364413675d76cf665589474c40d465"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.869999885559082,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.869999885559082,
+            6.9120001792907715,
+            4.0960001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "db37ef24d505748c35ead2f3fa390dfc39eef9d7b2a2c74c816517c129f65ab5"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.7893643379211426,
+            0.0,
+            -2.7097456455230713
+          ],
+          "max_meters": [
+            2.7839303016662598,
+            3.9132184982299805,
+            3.924499988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7cb7285890d3dd29b2ff070c56ac850d37d7edfec189b0e210482e15c37c0de3"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -2.869999885559082,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            2.869999885559082,
+            6.992000102996826,
+            4.0960001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e9437922573114b6afac27e38da72fe5da9b3a0db4d58232414b901ebe3ff495"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.690000057220459,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            2.731888771057129,
+            0.8299999833106995,
+            2.615000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdd368b0667b1d0918c8ad0b5c693a715094a87d76d3a6b69aae5576d4fc79d3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001355",
+      "name": "Permafrost Mountain Alpine Stone Cottage",
+      "geometry_signature": "Permafrost Mountain Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001355 Permafrost Mountain Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001355_MASTER",
+          "triangles": 824,
+          "vertices": 1648
+        },
+        "R0": {
+          "object": "BLD-001355_R0",
+          "triangles": 512,
+          "vertices": 1024
+        },
+        "R1": {
+          "object": "BLD-001355_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001355_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001355_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001355_damaged",
+          "triangles": 200
+        },
+        "ruined": {
+          "object": "BLD-001355_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 512,
+          "vertices": 1024,
+          "materials": 1,
+          "min_meters": [
+            -3.2049999237060547,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            3.2049999237060547,
+            7.435999870300293,
+            3.640000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0b8d6897322899ba7af13633ad9e4db9f504c1c2f0080232476fecc2fcde0e0"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -3.2049999237060547,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            3.2049999237060547,
+            7.435999870300293,
+            3.640000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "056800f2058c92fe69da8e84e2186e3c4c5e06ca0f97084494d0a7df85fe8467"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -3.2049999237060547,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            3.2049999237060547,
+            7.355999946594238,
+            2.9800000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1aca4b67e95242040c1ee40605f0527262d8bcaaaf1d23cb928bc7ff19d4bab4"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.1243643760681152,
+            0.0,
+            -2.594745635986328
+          ],
+          "max_meters": [
+            3.1189303398132324,
+            3.7072184085845947,
+            2.6023941040039062
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e0309e5a9df3773c394857b21fc22ea1eb6908afb4a3eb75df127359fa337de6"
+        },
+        "damaged": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -3.2049999237060547,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            3.2049999237060547,
+            7.435999870300293,
+            3.640000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d3c316b8e862aa0b1585eef0dd2a955c074329a869710973c6621fb279b71574"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.0250000953674316,
+            0.0,
+            -2.5
+          ],
+          "max_meters": [
+            3.0250000953674316,
+            0.9399999976158142,
+            2.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a4f355d06050ef81b569e3cb107b00f216c30aec2d03b54eff71f6bd19cceff"
+        }
+      }
+    },
+    {
+      "id": "BLD-001356",
+      "name": "Rainy Highland Alpine Stone Cottage",
+      "geometry_signature": "Rainy Highland Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001356 Rainy Highland Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001356_MASTER",
+          "triangles": 1042,
+          "vertices": 2086
+        },
+        "R0": {
+          "object": "BLD-001356_R0",
+          "triangles": 670,
+          "vertices": 1342
+        },
+        "R1": {
+          "object": "BLD-001356_R1",
+          "triangles": 290,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-001356_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001356_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001356_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001356_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 670,
+          "vertices": 1342,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            5.755000114440918,
+            6.840000152587891,
+            3.4100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b2d203d0675861be9bae0d8ee8d7f8013b007ab4e888ad17b63473143a238cd7"
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            5.755000114440918,
+            6.840000152587891,
+            3.4100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35a0bba0e39f6a9a11514d31015f407eebda22a3d0e032f268d042cbe34a9f0b"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            5.755000114440918,
+            6.760000228881836,
+            2.75
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34687045f401495b06ee51533dd153cdcaf71c8a4660d8db32fb3f196d10c781"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.2943642139434814,
+            0.0,
+            -2.364745616912842
+          ],
+          "max_meters": [
+            5.698930263519287,
+            3.501218557357788,
+            2.681094169616699
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "531af1699d262253c86abfbd35615ca4b4d225bef6af3718eeb5f77aa34153a8"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 613,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            5.755000114440918,
+            6.840000152587891,
+            3.4100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "185878f43f119834f34f82b0d24200bbdbac3e11e74e413549d3a7a69db92e5e"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.194999933242798,
+            0.0,
+            -2.2699999809265137
+          ],
+          "max_meters": [
+            3.194999933242798,
+            0.8299999833106995,
+            2.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a27d60a92bd3cf4f7be28c3fa1feb8cd1cc6e7ea73aa308d5c59b349617fc0c9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001357",
+      "name": "Seismic Mountain Alpine Stone Cottage",
+      "geometry_signature": "Seismic Mountain Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001357 Seismic Mountain Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001357_MASTER",
+          "triangles": 956,
+          "vertices": 1912
+        },
+        "R0": {
+          "object": "BLD-001357_R0",
+          "triangles": 644,
+          "vertices": 1288
+        },
+        "R1": {
+          "object": "BLD-001357_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001357_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001357_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001357_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001357_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 644,
+          "vertices": 1288,
+          "materials": 1,
+          "min_meters": [
+            -3.0199999809265137,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.0199999809265137,
+            6.794000148773193,
+            4.289999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ddd95ed6e2a7e049b814e10ba9a384812c12aaadad72a9918162d998afcaa86a"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.0199999809265137,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.0199999809265137,
+            6.794000148773193,
+            4.201000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2e4e1c488743f77cbbe21da0262260988056facaedb3673b6836901602130ffd"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.0199999809265137,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.0199999809265137,
+            6.714000225067139,
+            4.201000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f951628ffadb498f1e73605df60c849eadf04e98e1258ab8afbc4f593007809c"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.939364194869995,
+            0.0,
+            -2.8147456645965576
+          ],
+          "max_meters": [
+            2.9339301586151123,
+            3.8452184200286865,
+            4.0295000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0c6ac5f327ecf3e338f97d64a0238263dc80f5f89cd9f2590f6074bcd973f11a"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -3.0199999809265137,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            3.0199999809265137,
+            6.794000148773193,
+            4.201000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "808783d38b36a2f1751d8819d3aca0c24078bca1798489a92f7e302080e5003a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.8399999141693115,
+            0.0,
+            -2.7200000286102295
+          ],
+          "max_meters": [
+            2.863739013671875,
+            0.9399999976158142,
+            2.7200000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f44f86e55fbe0f67255bbbe2e055262acaccd3c6e587ce2ab955896e44a50451"
+        }
+      }
+    },
+    {
+      "id": "BLD-001358",
+      "name": "Volcanic Highland Alpine Stone Cottage",
+      "geometry_signature": "Volcanic Highland Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001358 Volcanic Highland Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001358_MASTER",
+          "triangles": 824,
+          "vertices": 1648
+        },
+        "R0": {
+          "object": "BLD-001358_R0",
+          "triangles": 512,
+          "vertices": 1024
+        },
+        "R1": {
+          "object": "BLD-001358_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001358_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001358_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001358_damaged",
+          "triangles": 200
+        },
+        "ruined": {
+          "object": "BLD-001358_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 512,
+          "vertices": 1024,
+          "materials": 1,
+          "min_meters": [
+            -3.5450000762939453,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.5450000762939453,
+            7.23799991607666,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba77154e13796bbd082f7dc020385b70b73e9df00686713a01add9f00b5c4872"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -3.5450000762939453,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.5450000762939453,
+            7.23799991607666,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "739538a01cc2211f21964c60912e377099c8ba357066e336413bf16ab635cf12"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -3.5450000762939453,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.5450000762939453,
+            7.1579999923706055,
+            2.9149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9517525c286ed6c55ab8a76b41b55232c92a558df1088d01b6b9c495ea0fb369"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.4643642902374268,
+            0.0,
+            -2.529745578765869
+          ],
+          "max_meters": [
+            3.458930253982544,
+            3.63921856880188,
+            2.5373940467834473
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e9147de533c5d580f43178ad3e58631a4314232fc1ac355a23428a9d55bcba4"
+        },
+        "damaged": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -3.5450000762939453,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            3.5450000762939453,
+            7.23799991607666,
+            3.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b194e2814ca72bc9443c9003d386d9a0022849b761366c6bb0d9fac87b9e0add"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.365000009536743,
+            0.0,
+            -2.434999942779541
+          ],
+          "max_meters": [
+            3.365000009536743,
+            0.8299999833106995,
+            2.434999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5b2a54105a7d05d1dedb5b145d5d2f508b0fb400561acfc9622a5a9a3810f8a5"
+        }
+      }
+    },
+    {
+      "id": "BLD-001359",
+      "name": "Windy Pass Alpine Stone Cottage",
+      "geometry_signature": "Windy Pass Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001359 Windy Pass Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001359_MASTER",
+          "triangles": 1010,
+          "vertices": 2020
+        },
+        "R0": {
+          "object": "BLD-001359_R0",
+          "triangles": 698,
+          "vertices": 1396
+        },
+        "R1": {
+          "object": "BLD-001359_R1",
+          "triangles": 258,
+          "vertices": 516
+        },
+        "R2": {
+          "object": "BLD-001359_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001359_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001359_damaged",
+          "triangles": 250
+        },
+        "ruined": {
+          "object": "BLD-001359_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 698,
+          "vertices": 1396,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.510000228881836
+          ],
+          "max_meters": [
+            2.799999952316284,
+            7.191999912261963,
+            3.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b0c04d757459254254562da5e51b5e520e4aad9912c981d9b5602abe9bf9802"
+        },
+        "R1": {
+          "triangles": 258,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            2.799999952316284,
+            7.191999912261963,
+            3.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0441d7404114c7cbf184273e2a6558785669ba6fa3904fa9af0e4dfb80641fc"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            2.799999952316284,
+            7.111999988555908,
+            3.811000108718872
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "439b4dc5e0d9a850cf897e8085b38d7a6a160cb685a225981f4bf85f3f221ab3"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -2.7193641662597656,
+            0.0,
+            -2.424745559692383
+          ],
+          "max_meters": [
+            2.713930130004883,
+            3.9832184314727783,
+            3.6394999027252197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1eeda821cba46c88673366928df22113eb69b9d281c73ca2f80285a1d599281a"
+        },
+        "damaged": {
+          "triangles": 250,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -2.799999952316284,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            2.799999952316284,
+            7.191999912261963,
+            3.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ee068fd3c4535c6da2290a90370d71be6ca2600dae54247b088c6117665e7c70"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.619999885559082,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            2.619999885559082,
+            0.9399999976158142,
+            2.3299999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "50eb1642a64f755c13fde2d7d464e68029447877418ed2ad097d722121304067"
+        }
+      }
+    },
+    {
+      "id": "BLD-001360",
+      "name": "Steep Terrace Alpine Stone Cottage",
+      "geometry_signature": "Steep Terrace Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001360 Steep Terrace Alpine Stone Cottage",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001360_MASTER",
+          "triangles": 1042,
+          "vertices": 2086
+        },
+        "R0": {
+          "object": "BLD-001360_R0",
+          "triangles": 670,
+          "vertices": 1342
+        },
+        "R1": {
+          "object": "BLD-001360_R1",
+          "triangles": 290,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-001360_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001360_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001360_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001360_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 670,
+          "vertices": 1342,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.7400002479553223
+          ],
+          "max_meters": [
+            5.53000020980835,
+            8.015999794006348,
+            3.700000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6f48b355748b8aad81d40420dc8075d880ab6923d4f7e8cf4cf5809d7f1fafa"
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            5.53000020980835,
+            8.015999794006348,
+            3.700000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d4c3fb58815c0e889435040250573efef7c6ad8748dcf6cfc83c9ecb0c5af76"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            5.53000020980835,
+            7.935999870300293,
+            3.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "02ec808a3ba00ed11708bfaa7f7ae3cdd69dbbc129166d5fb99689bbbfeaf6e4"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.069364309310913,
+            0.0,
+            -2.654745578765869
+          ],
+          "max_meters": [
+            5.473930358886719,
+            4.1572184562683105,
+            2.915994167327881
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a248d20499d053b538d0f61f1ac5f19374d06017ea694446f388c178e54eed8"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 613,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            5.53000020980835,
+            8.015999794006348,
+            3.700000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31eede6d42f47e58b469c0bcfed43f301288513372e20cbf019fa43099f97e2a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.9700000286102295,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            2.9700000286102295,
+            0.8299999833106995,
+            2.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aaba88e3763ba8b48c6d3f33727ef43c38535c50a096f58256c86eb2477a7c98"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Alpine_Stone_Cottages_136_map.png",
+    "rects_pixels": {
+      "BLD-001351": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001352": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001353": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001354": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001355": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001356": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001357": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001358": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001359": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001360": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001351",
+      "BLD-001360"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

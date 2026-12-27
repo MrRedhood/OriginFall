@@ -1,0 +1,1574 @@
+{
+  "pack": "Canal-Side_Residences_144",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001431",
+      "name": "Braided River Canal-Side Residence",
+      "geometry_signature": "Braided River Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001431 Braided River Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001431_MASTER",
+          "triangles": 1326,
+          "vertices": 2652
+        },
+        "R0": {
+          "object": "BLD-001431_R0",
+          "triangles": 894,
+          "vertices": 1788
+        },
+        "R1": {
+          "object": "BLD-001431_R1",
+          "triangles": 390,
+          "vertices": 780
+        },
+        "R2": {
+          "object": "BLD-001431_R2",
+          "triangles": 142,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001431_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001431_damaged",
+          "triangles": 410
+        },
+        "ruined": {
+          "object": "BLD-001431_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 894,
+          "vertices": 1788,
+          "materials": 1,
+          "min_meters": [
+            -3.105799913406372,
+            0.0,
+            -2.322000026702881
+          ],
+          "max_meters": [
+            3.105799913406372,
+            6.777005672454834,
+            5.739999771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a0960f325bfa16a1eca5be7e803202f15dbd2b04981e56e3a5b736a5e83731ba"
+        },
+        "R1": {
+          "triangles": 390,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -3.105799913406372,
+            0.0,
+            -2.322000026702881
+          ],
+          "max_meters": [
+            3.105799913406372,
+            6.764052867889404,
+            5.739999771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecc62cc30ed9bc42b7a6edc0872584ceeab7e1b82b3193163d5e164c1b18c685"
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -3.105799913406372,
+            0.0,
+            -2.322000026702881
+          ],
+          "max_meters": [
+            3.105799913406372,
+            6.7807440757751465,
+            5.739999771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e291c1da420ba791a4f9c6e648bb07a535237ed4401678873960a898ad1eef7"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.0293643474578857,
+            0.0,
+            -2.2447457313537598
+          ],
+          "max_meters": [
+            3.023930311203003,
+            5.651218414306641,
+            3.4595000743865967
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0ad9cdd0488068e4bdd38a26c3f1b55faa59be10229f9e7a9d00457a57d4a66c"
+        },
+        "damaged": {
+          "triangles": 410,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -2.994999885559082,
+            0.0,
+            -2.322000026702881
+          ],
+          "max_meters": [
+            2.994999885559082,
+            6.669994354248047,
+            5.739999771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a02d91580c2c37a3b0557f7d33278b46b511d1c05e836544c412ccbbb03a59c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.930000066757202,
+            0.0,
+            -2.1500000953674316
+          ],
+          "max_meters": [
+            2.930000066757202,
+            0.9399999976158142,
+            2.1500000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed025847c6586fed8f5ec789c29dad4f106d3908813c6fe78f858c36849f6b35"
+        }
+      }
+    },
+    {
+      "id": "BLD-001432",
+      "name": "Meandering River Canal-Side Residence",
+      "geometry_signature": "Meandering River Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001432 Meandering River Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001432_MASTER",
+          "triangles": 1544,
+          "vertices": 3090
+        },
+        "R0": {
+          "object": "BLD-001432_R0",
+          "triangles": 1052,
+          "vertices": 2106
+        },
+        "R1": {
+          "object": "BLD-001432_R1",
+          "triangles": 488,
+          "vertices": 978
+        },
+        "R2": {
+          "object": "BLD-001432_R2",
+          "triangles": 174,
+          "vertices": 350
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001432_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001432_damaged",
+          "triangles": 515
+        },
+        "ruined": {
+          "object": "BLD-001432_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1052,
+          "vertices": 2106,
+          "materials": 1,
+          "min_meters": [
+            -5.835000038146973,
+            0.0,
+            -2.7107999324798584
+          ],
+          "max_meters": [
+            3.4714999198913574,
+            7.121005535125732,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bdf17b76cbb942c1a15d6a31b31a43431101af956e2de7ac56082aa72848d8db"
+        },
+        "R1": {
+          "triangles": 488,
+          "vertices": 978,
+          "materials": 1,
+          "min_meters": [
+            -5.835000038146973,
+            0.0,
+            -2.7107999324798584
+          ],
+          "max_meters": [
+            3.4714999198913574,
+            7.108052730560303,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd13de9f19aedaa28e9934988ce0de18f4ac75b64dfa322ae9d8434d22a5efcc"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 350,
+          "materials": 1,
+          "min_meters": [
+            -5.835000038146973,
+            0.0,
+            -2.7107999324798584
+          ],
+          "max_meters": [
+            3.4714999198913574,
+            7.124743938446045,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0054324298d45d553ea49105478eb5f94eca9752ea97a0dc316d075401459fc7"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -5.784364223480225,
+            0.0,
+            -2.604745626449585
+          ],
+          "max_meters": [
+            3.3689303398132324,
+            5.995218276977539,
+            3.819499969482422
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0780339febd9cbebaa3556c6f38d3bd815d145fabad2f8f0d35c168467bd4e4b"
+        },
+        "damaged": {
+          "triangles": 515,
+          "vertices": 1033,
+          "materials": 1,
+          "min_meters": [
+            -5.835000038146973,
+            0.0,
+            -2.7107999324798584
+          ],
+          "max_meters": [
+            3.3399999141693115,
+            7.0139946937561035,
+            6.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "97c690d9217fb168281caa2dfb8354ad535267fab3f1b20d42ef7c1523631c2d"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.2750000953674316,
+            0.0,
+            -2.509999990463257
+          ],
+          "max_meters": [
+            3.2750000953674316,
+            0.8299999833106995,
+            2.509999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3f3ae1e0a671e60dd1baa86c6b922fc7b8a109b1b52f78e87527ae1fe7bdc839"
+        }
+      }
+    },
+    {
+      "id": "BLD-001433",
+      "name": "Tropical Delta Canal-Side Residence",
+      "geometry_signature": "Tropical Delta Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001433 Tropical Delta Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001433_MASTER",
+          "triangles": 1320,
+          "vertices": 2642
+        },
+        "R0": {
+          "object": "BLD-001433_R0",
+          "triangles": 888,
+          "vertices": 1778
+        },
+        "R1": {
+          "object": "BLD-001433_R1",
+          "triangles": 376,
+          "vertices": 754
+        },
+        "R2": {
+          "object": "BLD-001433_R2",
+          "triangles": 148,
+          "vertices": 298
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001433_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001433_damaged",
+          "triangles": 391
+        },
+        "ruined": {
+          "object": "BLD-001433_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 888,
+          "vertices": 1778,
+          "materials": 1,
+          "min_meters": [
+            -3.619999885559082,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.6419999599456787,
+            6.915005683898926,
+            5.815000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2faaf3d7475b86ab3d35dafcbc1a8d414d56c092dc90adf3ef62f96f0a6168c2"
+        },
+        "R1": {
+          "triangles": 376,
+          "vertices": 754,
+          "materials": 1,
+          "min_meters": [
+            -3.619999885559082,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.619999885559082,
+            6.902052879333496,
+            5.815000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "874cbd0438dc5ec84a96622bc9bb3b93eee9e45babd4f9edf5492f6767e9bb2b"
+        },
+        "R2": {
+          "triangles": 148,
+          "vertices": 298,
+          "materials": 1,
+          "min_meters": [
+            -3.619999885559082,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.619999885559082,
+            6.918744087219238,
+            5.815000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c04f89b001e0c175e7cb219676d3311a4eda08be254d68652309d18fc9410ded"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.569364309310913,
+            0.0,
+            -2.3197455406188965
+          ],
+          "max_meters": [
+            3.5639302730560303,
+            5.789218425750732,
+            3.5344998836517334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "27677d95eff3bbb98d4956701dc4c682c23e915e3980790a5dd1c9f4952f888d"
+        },
+        "damaged": {
+          "triangles": 391,
+          "vertices": 785,
+          "materials": 1,
+          "min_meters": [
+            -3.619999885559082,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.619999885559082,
+            6.807994365692139,
+            5.815000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4a393a202574160e7ffd152ee881fe6cbfd8d8a761b55fcba15bd8aa0a6e4191"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.4700000286102295,
+            0.0,
+            -2.2249999046325684
+          ],
+          "max_meters": [
+            3.4700000286102295,
+            0.9399999976158142,
+            2.2249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "09b65632861cbfc159c1f912f9d5d873a413a485f01a57a21e8f4a3659febcd3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001434",
+      "name": "Temperate Delta Canal-Side Residence",
+      "geometry_signature": "Temperate Delta Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001434 Temperate Delta Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001434_MASTER",
+          "triangles": 1326,
+          "vertices": 2652
+        },
+        "R0": {
+          "object": "BLD-001434_R0",
+          "triangles": 894,
+          "vertices": 1788
+        },
+        "R1": {
+          "object": "BLD-001434_R1",
+          "triangles": 390,
+          "vertices": 780
+        },
+        "R2": {
+          "object": "BLD-001434_R2",
+          "triangles": 142,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001434_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001434_damaged",
+          "triangles": 410
+        },
+        "ruined": {
+          "object": "BLD-001434_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 894,
+          "vertices": 1788,
+          "materials": 1,
+          "min_meters": [
+            -3.0262999534606934,
+            0.0,
+            -2.66759991645813
+          ],
+          "max_meters": [
+            3.0269999504089355,
+            7.259005546569824,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80e355c5074078f70909d86f592a75ba5b3596c870c009ab875b221e30aa3ab3"
+        },
+        "R1": {
+          "triangles": 390,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -3.0262999534606934,
+            0.0,
+            -2.66759991645813
+          ],
+          "max_meters": [
+            3.0262999534606934,
+            7.2460527420043945,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "544ea2087df5c67933dd3bdd1a0894b06508bb3faeb69040bd1e9c82608db11b"
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -3.0262999534606934,
+            0.0,
+            -2.66759991645813
+          ],
+          "max_meters": [
+            3.0262999534606934,
+            7.262743949890137,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6af870eb17c35cde4e3d4d379b12c4894e247ef1044eec01f15a80a8bb24121d"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -2.95436429977417,
+            0.0,
+            -2.5647456645965576
+          ],
+          "max_meters": [
+            2.948930263519287,
+            6.133218288421631,
+            3.7795000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d2d0cfbe49e28bcffc94eeb33529f6780d08d3d786119fcf5ea02e20e23fe3d2"
+        },
+        "damaged": {
+          "triangles": 410,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -2.9200000762939453,
+            0.0,
+            -2.66759991645813
+          ],
+          "max_meters": [
+            2.9200000762939453,
+            7.151994705200195,
+            6.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "71da2eacae4cea71f29a5ec121f64d9387b56681dd1ad218226f4b444705f8ff"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.8550000190734863,
+            0.0,
+            -2.4700000286102295
+          ],
+          "max_meters": [
+            2.8550000190734863,
+            0.8299999833106995,
+            2.4700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7736cf8f636fa605038529f5db52be0ec91d706238082a1a6846ca3ad5d527f6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001435",
+      "name": "Seasonal Floodplain Canal-Side Residence",
+      "geometry_signature": "Seasonal Floodplain Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001435 Seasonal Floodplain Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001435_MASTER",
+          "triangles": 1326,
+          "vertices": 2652
+        },
+        "R0": {
+          "object": "BLD-001435_R0",
+          "triangles": 894,
+          "vertices": 1788
+        },
+        "R1": {
+          "object": "BLD-001435_R1",
+          "triangles": 390,
+          "vertices": 780
+        },
+        "R2": {
+          "object": "BLD-001435_R2",
+          "triangles": 142,
+          "vertices": 284
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001435_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001435_damaged",
+          "triangles": 410
+        },
+        "ruined": {
+          "object": "BLD-001435_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 894,
+          "vertices": 1788,
+          "materials": 1,
+          "min_meters": [
+            -3.3814001083374023,
+            0.0,
+            -2.5434000492095947
+          ],
+          "max_meters": [
+            3.3814001083374023,
+            7.14300537109375,
+            5.945000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "397dc0d780cb14be60045f9e095cc3f5512c7ed09a9399a5573c38633d98a5fc"
+        },
+        "R1": {
+          "triangles": 390,
+          "vertices": 780,
+          "materials": 1,
+          "min_meters": [
+            -3.3814001083374023,
+            0.0,
+            -2.5434000492095947
+          ],
+          "max_meters": [
+            3.3814001083374023,
+            7.13005256652832,
+            5.945000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a3960c6cf67a5cc4cad4740f586b146b5f28609ce0a0d926bd5ffd437128013"
+        },
+        "R2": {
+          "triangles": 142,
+          "vertices": 284,
+          "materials": 1,
+          "min_meters": [
+            -3.3814001083374023,
+            0.0,
+            -2.5434000492095947
+          ],
+          "max_meters": [
+            3.3814001083374023,
+            7.1467437744140625,
+            5.945000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf42e5321408ec5abc45de8cfadcec1c95578b5073f73dd7afc4f6fde959b83d"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.2893643379211426,
+            0.0,
+            -2.4497456550598145
+          ],
+          "max_meters": [
+            3.2839303016662598,
+            6.017218589782715,
+            3.6644999980926514
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f8974e40c8c35807c273bfecaa0e79d23ace8e9d1795663b9eb307a929dfe97"
+        },
+        "damaged": {
+          "triangles": 410,
+          "vertices": 822,
+          "materials": 1,
+          "min_meters": [
+            -3.255000114440918,
+            0.0,
+            -2.5434000492095947
+          ],
+          "max_meters": [
+            3.255000114440918,
+            7.035994529724121,
+            5.945000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6597d3574fd8bbd17702f32eabd510ade92c80659467bc47052e81c446b8e72"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.3550000190734863
+          ],
+          "max_meters": [
+            3.190000057220459,
+            0.9399999976158142,
+            2.3550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81e3640259ee0c43b315bae140b6ced0df25d8b30681ea92c22a5c9086b0b884"
+        }
+      }
+    },
+    {
+      "id": "BLD-001436",
+      "name": "High Sediment River Canal-Side Residence",
+      "geometry_signature": "High Sediment River Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001436 High Sediment River Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001436_MASTER",
+          "triangles": 1544,
+          "vertices": 3090
+        },
+        "R0": {
+          "object": "BLD-001436_R0",
+          "triangles": 1052,
+          "vertices": 2106
+        },
+        "R1": {
+          "object": "BLD-001436_R1",
+          "triangles": 488,
+          "vertices": 978
+        },
+        "R2": {
+          "object": "BLD-001436_R2",
+          "triangles": 174,
+          "vertices": 350
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001436_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001436_damaged",
+          "triangles": 515
+        },
+        "ruined": {
+          "object": "BLD-001436_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1052,
+          "vertices": 2106,
+          "materials": 1,
+          "min_meters": [
+            -3.5615999698638916,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            5.920000076293945,
+            6.937005519866943,
+            5.715000152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4b4fcfc9841642ee1fd997b93e7a111600849ca7b78802ecea9799a68eb490c7"
+        },
+        "R1": {
+          "triangles": 488,
+          "vertices": 978,
+          "materials": 1,
+          "min_meters": [
+            -3.5615999698638916,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            5.920000076293945,
+            6.924052715301514,
+            5.715000152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9957e92da7dfde65712eb1fcbc7023e54e59856116ce786d6f2419f52f264a6c"
+        },
+        "R2": {
+          "triangles": 174,
+          "vertices": 350,
+          "materials": 1,
+          "min_meters": [
+            -3.5615999698638916,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            5.920000076293945,
+            6.940743923187256,
+            5.715000152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3a9950fbd3a1d09c8279fdf079fab45af96907903a592a582b2a0a77adb1eaaf"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -3.459364175796509,
+            0.0,
+            -2.219745635986328
+          ],
+          "max_meters": [
+            5.8639302253723145,
+            5.81121826171875,
+            3.434499979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63b908da2d0e62d0c0b2c6547b5ff87a736773854de4c98f29588fae94eefaf3"
+        },
+        "damaged": {
+          "triangles": 515,
+          "vertices": 1033,
+          "materials": 1,
+          "min_meters": [
+            -3.424999952316284,
+            0.0,
+            -2.2950000762939453
+          ],
+          "max_meters": [
+            5.920000076293945,
+            6.8299946784973145,
+            5.715000152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "194233c8fe949ce2f7b35fbec2bbdef8c312a1eb886395b28a84878878ee31fa"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.359999895095825,
+            0.0,
+            -2.125
+          ],
+          "max_meters": [
+            3.359999895095825,
+            0.8299999833106995,
+            2.125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63510339e5599b542ff30aecdea39bad70377c4b463bcd05462988d063321abc"
+        }
+      }
+    },
+    {
+      "id": "BLD-001437",
+      "name": "Cold River Canal-Side Residence",
+      "geometry_signature": "Cold River Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001437 Cold River Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001437_MASTER",
+          "triangles": 1400,
+          "vertices": 2800
+        },
+        "R0": {
+          "object": "BLD-001437_R0",
+          "triangles": 968,
+          "vertices": 1936
+        },
+        "R1": {
+          "object": "BLD-001437_R1",
+          "triangles": 408,
+          "vertices": 816
+        },
+        "R2": {
+          "object": "BLD-001437_R2",
+          "triangles": 168,
+          "vertices": 336
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001437_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001437_damaged",
+          "triangles": 412
+        },
+        "ruined": {
+          "object": "BLD-001437_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 968,
+          "vertices": 1936,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.755000114440918
+          ],
+          "max_meters": [
+            3.184999942779541,
+            7.191005706787109,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4353df830170311ca62c3a332ad694968ec03c37ad9c963ca0c10aa023645cda"
+        },
+        "R1": {
+          "triangles": 408,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.755000114440918
+          ],
+          "max_meters": [
+            3.184999942779541,
+            7.17805290222168,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c742e654339575503d05d5c603f19a1dd45500f4f53ade93f13fd1ca0319ae0c"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.755000114440918
+          ],
+          "max_meters": [
+            3.184999942779541,
+            7.194744110107422,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e3097a6fde4585939c6c48d0519b92d82f1315526e2ba31fdb31c4e3d92d63d"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.1043643951416016,
+            0.0,
+            -2.669745683670044
+          ],
+          "max_meters": [
+            3.0989303588867188,
+            6.065218448638916,
+            3.884500026702881
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8225174bbd34636831602d6dcf1e593ba17e855322cb14f8a993430b95dd4569"
+        },
+        "damaged": {
+          "triangles": 412,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -3.184999942779541,
+            0.0,
+            -2.755000114440918
+          ],
+          "max_meters": [
+            3.184999942779541,
+            7.083994388580322,
+            6.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "682eee7cab4fc836cee473b76ee95279993f49f108df74bdb32868b7bf197b51"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.005000114440918,
+            0.0,
+            -2.575000047683716
+          ],
+          "max_meters": [
+            3.005000114440918,
+            0.9399999976158142,
+            2.575000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "113b55fe41dc8d9fa2a73d9b0aeff14f8465dfd414b56561c6480c9fea290d5f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001438",
+      "name": "Reed-Fringed Bank Canal-Side Residence",
+      "geometry_signature": "Reed-Fringed Bank Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001438 Reed-Fringed Bank Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001438_MASTER",
+          "triangles": 1296,
+          "vertices": 2594
+        },
+        "R0": {
+          "object": "BLD-001438_R0",
+          "triangles": 864,
+          "vertices": 1730
+        },
+        "R1": {
+          "object": "BLD-001438_R1",
+          "triangles": 352,
+          "vertices": 706
+        },
+        "R2": {
+          "object": "BLD-001438_R2",
+          "triangles": 136,
+          "vertices": 274
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001438_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001438_damaged",
+          "triangles": 367
+        },
+        "ruined": {
+          "object": "BLD-001438_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 864,
+          "vertices": 1730,
+          "materials": 1,
+          "min_meters": [
+            -3.680000066757202,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.7019999027252197,
+            6.9850053787231445,
+            5.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ff52ac7febc6c45c820c0d299a3f05d4afe6604230adc99dbc3b9433a008bd75"
+        },
+        "R1": {
+          "triangles": 352,
+          "vertices": 706,
+          "materials": 1,
+          "min_meters": [
+            -3.680000066757202,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.680000066757202,
+            6.972052574157715,
+            5.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1ba8d49ec5c108462ef19be3a68d6119d49f9b65737167a47cde8022650765c7"
+        },
+        "R2": {
+          "triangles": 136,
+          "vertices": 274,
+          "materials": 1,
+          "min_meters": [
+            -3.680000066757202,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.680000066757202,
+            6.988743782043457,
+            5.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d66ae03466e0937c8241c0feca5058e2c633856e7e65f50606d7fafcb0026fae"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -3.629364252090454,
+            0.0,
+            -2.3847455978393555
+          ],
+          "max_meters": [
+            3.6239302158355713,
+            5.859218597412109,
+            3.5994999408721924
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2a71b34db9aa131f1b8733351cd4d5b49f0da69cea774bb4b28b25523feab29"
+        },
+        "damaged": {
+          "triangles": 367,
+          "vertices": 737,
+          "materials": 1,
+          "min_meters": [
+            -3.680000066757202,
+            0.0,
+            -2.440000057220459
+          ],
+          "max_meters": [
+            3.680000066757202,
+            6.877994537353516,
+            5.880000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5a5ade1fb8622b51d51f2535f827f4810eff6b8d3bf416f56c45f14a70254891"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.5299999713897705,
+            0.0,
+            -2.2899999618530273
+          ],
+          "max_meters": [
+            3.5299999713897705,
+            0.8299999833106995,
+            2.2899999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "264a3be993cb00567b7f5ca2a6fda5524f8a6260eadf0bd67bc1908a9d2d6f29"
+        }
+      }
+    },
+    {
+      "id": "BLD-001439",
+      "name": "Urban Canal Canal-Side Residence",
+      "geometry_signature": "Urban Canal Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001439 Urban Canal Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001439_MASTER",
+          "triangles": 1350,
+          "vertices": 2700
+        },
+        "R0": {
+          "object": "BLD-001439_R0",
+          "triangles": 918,
+          "vertices": 1836
+        },
+        "R1": {
+          "object": "BLD-001439_R1",
+          "triangles": 414,
+          "vertices": 828
+        },
+        "R2": {
+          "object": "BLD-001439_R2",
+          "triangles": 154,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001439_frame",
+          "triangles": 420
+        },
+        "damaged": {
+          "object": "BLD-001439_damaged",
+          "triangles": 434
+        },
+        "ruined": {
+          "object": "BLD-001439_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 918,
+          "vertices": 1836,
+          "materials": 1,
+          "min_meters": [
+            -2.9521000385284424,
+            0.0,
+            -2.359800100326538
+          ],
+          "max_meters": [
+            2.9570000171661377,
+            7.329005718231201,
+            5.775000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "90f27ff8da8678a2dd55060c1849891eccb385a4f843d5a532cd2f1f9dd08b6f"
+        },
+        "R1": {
+          "triangles": 414,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -2.9521000385284424,
+            0.0,
+            -2.359800100326538
+          ],
+          "max_meters": [
+            2.9521000385284424,
+            7.3160529136657715,
+            5.775000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b278349b69897b764a60b6c10d9f6fb967a876d6f1c41e70c95fc903814d01b"
+        },
+        "R2": {
+          "triangles": 154,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -2.9521000385284424,
+            0.0,
+            -2.359800100326538
+          ],
+          "max_meters": [
+            2.9521000385284424,
+            7.332744121551514,
+            5.775000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24a3b899e078f1ab472cb04941cef5f0f68332b1db42c315d517457405c101cd"
+        },
+        "frame": {
+          "triangles": 420,
+          "vertices": 816,
+          "materials": 1,
+          "min_meters": [
+            -2.884364366531372,
+            0.0,
+            -2.279745578765869
+          ],
+          "max_meters": [
+            2.8789303302764893,
+            6.203218460083008,
+            3.494499921798706
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5264b43f9135683833761148ec593321d5acc60a14ddff097beaa307f55a40c9"
+        },
+        "damaged": {
+          "triangles": 434,
+          "vertices": 870,
+          "materials": 1,
+          "min_meters": [
+            -2.8499999046325684,
+            0.0,
+            -2.359800100326538
+          ],
+          "max_meters": [
+            2.8499999046325684,
+            7.221994400024414,
+            5.775000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfcd67f7f8ffcc6b9e83acddb9ee1a1bf7d8ed490afdfc367949be92fce0f52c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.7850000858306885,
+            0.0,
+            -2.184999942779541
+          ],
+          "max_meters": [
+            2.7850000858306885,
+            0.9399999976158142,
+            2.184999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42bec42743a230e0564e8915d64aabda9609b5b49a3b86754a1da2007600a756"
+        }
+      }
+    },
+    {
+      "id": "BLD-001440",
+      "name": "Mountain River Canal-Side Residence",
+      "geometry_signature": "Mountain River Canal-Side Residence / Upper gable, covered gallery and jetty",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001440 Mountain River Canal-Side Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001440_MASTER",
+          "triangles": 1594,
+          "vertices": 3190
+        },
+        "R0": {
+          "object": "BLD-001440_R0",
+          "triangles": 1102,
+          "vertices": 2206
+        },
+        "R1": {
+          "object": "BLD-001440_R1",
+          "triangles": 482,
+          "vertices": 966
+        },
+        "R2": {
+          "object": "BLD-001440_R2",
+          "triangles": 188,
+          "vertices": 378
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001440_frame",
+          "triangles": 624
+        },
+        "damaged": {
+          "object": "BLD-001440_damaged",
+          "triangles": 493
+        },
+        "ruined": {
+          "object": "BLD-001440_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1102,
+          "vertices": 2206,
+          "materials": 1,
+          "min_meters": [
+            -3.315000057220459,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            5.695000171661377,
+            7.123005390167236,
+            6.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5035096cf59acf30214eb339ff55b46db0ceb51e0c1409f3960de8d9df62d66"
+        },
+        "R1": {
+          "triangles": 482,
+          "vertices": 966,
+          "materials": 1,
+          "min_meters": [
+            -3.315000057220459,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            5.695000171661377,
+            7.110052585601807,
+            6.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb115785cd667696562089852fcda96651ab3692d0d206f319018a54ffe15a06"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 378,
+          "materials": 1,
+          "min_meters": [
+            -3.315000057220459,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            5.695000171661377,
+            7.126743793487549,
+            6.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b95d70126ce8e9a2bd72637b4f8f0349f2eb04a4edffeeb94dd7d5d52a8ab9ed"
+        },
+        "frame": {
+          "triangles": 624,
+          "vertices": 1212,
+          "materials": 1,
+          "min_meters": [
+            -3.2343642711639404,
+            0.0,
+            -2.5097455978393555
+          ],
+          "max_meters": [
+            5.638930320739746,
+            5.997218608856201,
+            3.7244999408721924
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c92763e881643df90d8dafaf534e890afd4a6e1dcc1c3bcb5cac9dcfdbbbd51"
+        },
+        "damaged": {
+          "triangles": 493,
+          "vertices": 991,
+          "materials": 1,
+          "min_meters": [
+            -3.315000057220459,
+            0.0,
+            -2.5950000286102295
+          ],
+          "max_meters": [
+            5.695000171661377,
+            7.015994548797607,
+            6.005000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c7302b00a3f4c8d35265095874b5b2ed4c5db8f62e0b12e210d8916805aaa3d"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.134999990463257,
+            0.0,
+            -2.4149999618530273
+          ],
+          "max_meters": [
+            3.134999990463257,
+            0.8299999833106995,
+            2.4149999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9f1f1cc43368a55bf11bdf29eb013db09659daa321f36928b117a90281957f5c"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Canal-Side_Residences_144_map.png",
+    "rects_pixels": {
+      "BLD-001431": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001432": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001433": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001434": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001435": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001436": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001437": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001438": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001439": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001440": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001431",
+      "BLD-001440"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

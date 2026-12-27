@@ -1,0 +1,1574 @@
+{
+  "pack": "Snow-Shedding_Lodges_138",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001371",
+      "name": "Granite Highlands Snow-Shedding Lodge",
+      "geometry_signature": "Granite Highlands Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001371 Granite Highlands Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001371_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001371_R0",
+          "triangles": 746,
+          "vertices": 1492
+        },
+        "R1": {
+          "object": "BLD-001371_R1",
+          "triangles": 258,
+          "vertices": 516
+        },
+        "R2": {
+          "object": "BLD-001371_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001371_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001371_damaged",
+          "triangles": 250
+        },
+        "ruined": {
+          "object": "BLD-001371_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1492,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -3.0
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            7.809999942779541,
+            4.400000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "900d158d11edfff1d98de23404bbac2528e761ff70fc67614e06618626ba5006"
+        },
+        "R1": {
+          "triangles": 258,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -3.0
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            7.809999942779541,
+            4.400000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "48138fcf0154f9f3a961db64cc2a863bd2d2f8dfe20251f53c9e13c8df22f26a"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -3.0
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            7.730000019073486,
+            4.301000118255615
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f29648abd17c9e826a2c66dd5ac09e3781e3fc1f86072fdb2feec72e285c8267"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.2143642902374268,
+            0.0,
+            -2.914745569229126
+          ],
+          "max_meters": [
+            3.208930253982544,
+            3.691218376159668,
+            4.129499912261963
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4feaa97afb687621f9f1093f0b2ccd05bcbf7f01f3eb089d75308df49960b7df"
+        },
+        "damaged": {
+          "triangles": 250,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -3.0
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            7.809999942779541,
+            4.400000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cec2e1d0ef33f1e0d159cace829d9507a548527ad2f51346638ec129a49e722e"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.115000009536743,
+            0.0,
+            -2.819999933242798
+          ],
+          "max_meters": [
+            3.115000009536743,
+            0.9399999976158142,
+            2.819999933242798
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "021c91168bbb7ba76d819efc43fa9a59f8043a8c6ade5e5383320a370f3382cd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001372",
+      "name": "Limestone Ridge Snow-Shedding Lodge",
+      "geometry_signature": "Limestone Ridge Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001372 Limestone Ridge Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001372_MASTER",
+          "triangles": 1090,
+          "vertices": 2182
+        },
+        "R0": {
+          "object": "BLD-001372_R0",
+          "triangles": 718,
+          "vertices": 1438
+        },
+        "R1": {
+          "object": "BLD-001372_R1",
+          "triangles": 290,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-001372_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001372_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001372_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001372_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 718,
+          "vertices": 1438,
+          "materials": 1,
+          "min_meters": [
+            -6.019999980926514,
+            0.0,
+            -3.359999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            8.284000396728516,
+            4.320000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d1b06f527200125c6714c4654cb8141abb2700a6089949556066771728f507de"
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -6.019999980926514,
+            0.0,
+            -3.359999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            8.284000396728516,
+            4.320000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "047965d2359cb97d67d8caa84083079b38ba0a782b5e2387a50011d2f51351c4"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -6.019999980926514,
+            0.0,
+            -3.359999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            8.204000473022461,
+            3.6600000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "feed509ecef5d66c238e945cc3a40bc6a9a910586183341b4665660dec07a900"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -5.969364166259766,
+            0.0,
+            -3.2747457027435303
+          ],
+          "max_meters": [
+            3.5539302825927734,
+            4.035218715667725,
+            3.418194055557251
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc6c9783994197c8e3c8f0dcd94ce78b851e95a0c8ecfe8a6fc180bff82130fd"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 613,
+          "materials": 1,
+          "min_meters": [
+            -6.019999980926514,
+            0.0,
+            -3.359999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            8.284000396728516,
+            4.320000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e92ec786dfa299d0fffefb73dc15620ffc188540f029c6e51ab70bf75f41ed6"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.4600000381469727,
+            0.0,
+            -3.180000066757202
+          ],
+          "max_meters": [
+            3.4600000381469727,
+            0.8299999833106995,
+            3.180000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "244c6205c5550531e721756ceb9549efe8784230f79edc07d341961dd8aae512"
+        }
+      }
+    },
+    {
+      "id": "BLD-001373",
+      "name": "Alpine Meadow Snow-Shedding Lodge",
+      "geometry_signature": "Alpine Meadow Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001373 Alpine Meadow Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001373_MASTER",
+          "triangles": 872,
+          "vertices": 1744
+        },
+        "R0": {
+          "object": "BLD-001373_R0",
+          "triangles": 560,
+          "vertices": 1120
+        },
+        "R1": {
+          "object": "BLD-001373_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001373_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001373_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001373_damaged",
+          "triangles": 200
+        },
+        "ruined": {
+          "object": "BLD-001373_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 560,
+          "vertices": 1120,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -3.075000047683716
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            7.688000202178955,
+            4.034999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "40d8e5b281789b55f36c215b632ca0bb9e0daabbdc74fdaddb7cb88870db61f5"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -3.075000286102295
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            7.688000202178955,
+            4.034999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b3f612c08f6d42382dc55603036d0b2d5dc7ca4bde1030cbd691d3ca05b84be7"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -3.075000047683716
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            7.607999801635742,
+            3.375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcc2ac89ab03948d8e0c5fa93a7438658cca790bd7ff69383f9b5407ab54a715"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.754364252090454,
+            0.0,
+            -2.989745616912842
+          ],
+          "max_meters": [
+            3.7489302158355713,
+            3.8292183876037598,
+            2.99739408493042
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "687682401fabedb962348691e9d72bf009a5da32c7cc456d3433de7507e52790"
+        },
+        "damaged": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -3.075000286102295
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            7.688000202178955,
+            4.034999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "25ec411200e1042f5c9bbb997987458226d7759f51ee1a4ac0936e5a19d3edb5"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.6549999713897705,
+            0.0,
+            -2.8949999809265137
+          ],
+          "max_meters": [
+            3.6549999713897705,
+            0.9399999976158142,
+            2.8949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4a139e04b37c8d395564a538adb925cb3b497138d9b66ef8144915577247434"
+        }
+      }
+    },
+    {
+      "id": "BLD-001374",
+      "name": "Subalpine Forest Snow-Shedding Lodge",
+      "geometry_signature": "Subalpine Forest Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001374 Subalpine Forest Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001374_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001374_R0",
+          "triangles": 692,
+          "vertices": 1384
+        },
+        "R1": {
+          "object": "BLD-001374_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001374_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001374_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001374_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001374_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 692,
+          "vertices": 1384,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -3.319999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            8.161999702453613,
+            4.710000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8194afa2689f02ca28e40d0fb3b29e1e26bf6eef5b609f34ca4a6140f712d548"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -3.319999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            8.161999702453613,
+            4.620999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b924db3bfc1654c46c21c4d182ffe919b1facec2666c1cf989f0a003f132e75"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -3.319999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            8.081999778747559,
+            4.620999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "87eca2800fa0822ea37b84e146425fc27deaaa5c519b867f1a34206189ae95ce"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.139364242553711,
+            0.0,
+            -3.234745740890503
+          ],
+          "max_meters": [
+            3.133930206298828,
+            4.173218250274658,
+            4.44950008392334
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ce062c27af84622eea4f822766cab6223eedbe50bdde6449db78f9f6d6a2ad7"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -3.319999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            8.161999702453613,
+            4.620999813079834
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3ecadeb952dc2a21b97d2f1578ecffea739caa769fe13efd7c9072ffea5dc718"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.0399999618530273,
+            0.0,
+            -3.140000104904175
+          ],
+          "max_meters": [
+            3.151139974594116,
+            0.8299999833106995,
+            3.140000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "067e397b5ba7658e04a0bc1996176d9cf22e5171f7b9fdb6b6c2715deb4af404"
+        }
+      }
+    },
+    {
+      "id": "BLD-001375",
+      "name": "Permafrost Mountain Snow-Shedding Lodge",
+      "geometry_signature": "Permafrost Mountain Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001375 Permafrost Mountain Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001375_MASTER",
+          "triangles": 872,
+          "vertices": 1744
+        },
+        "R0": {
+          "object": "BLD-001375_R0",
+          "triangles": 560,
+          "vertices": 1120
+        },
+        "R1": {
+          "object": "BLD-001375_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001375_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001375_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001375_damaged",
+          "triangles": 200
+        },
+        "ruined": {
+          "object": "BLD-001375_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 560,
+          "vertices": 1120,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -3.2049999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            8.605999946594238,
+            4.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f638ab5888a97f10ff8814c340fd6f479b126115814f1a0eba5765bb13f1e030"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -3.2049999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            8.605999946594238,
+            4.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7ab0bed50d0c85edc343986e2a766b50e1a34945b1604d41ac40fd16620ab3e"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -3.2049999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            8.526000022888184,
+            3.505000114440918
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c7176669d5396562796f50954d1844c7efaeae9eb4397575984f7a80b40b5ca7"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.4743642807006836,
+            0.0,
+            -3.1197457313537598
+          ],
+          "max_meters": [
+            3.468930244445801,
+            3.9672183990478516,
+            3.127394199371338
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "152e8d172f16a72fe4aa8cc662f0e808617707bfbb0cc0b3cb0ec99bb47c3e08"
+        },
+        "damaged": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -3.2049999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            8.605999946594238,
+            4.164999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8845411088e43b32cf9e91e4474d50c410eddada5847b3812fc7ddc3e4cf8535"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.375,
+            0.0,
+            -3.0250000953674316
+          ],
+          "max_meters": [
+            3.375,
+            0.9399999976158142,
+            3.0250000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf2cb98429691bb898805d440c08a0107bd1e7a961db52bff536204b811d1ccb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001376",
+      "name": "Rainy Highland Snow-Shedding Lodge",
+      "geometry_signature": "Rainy Highland Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001376 Rainy Highland Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001376_MASTER",
+          "triangles": 1090,
+          "vertices": 2182
+        },
+        "R0": {
+          "object": "BLD-001376_R0",
+          "triangles": 718,
+          "vertices": 1438
+        },
+        "R1": {
+          "object": "BLD-001376_R1",
+          "triangles": 290,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-001376_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001376_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001376_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001376_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 718,
+          "vertices": 1438,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            6.105000019073486,
+            8.010000228881836,
+            3.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d403cca61bf726b85875bf1ae350d7f512c61ea8bb5efaef37bb12eccb2a912a"
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            6.105000019073486,
+            8.010000228881836,
+            3.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c340c9659e14623a2c6e1e7d87d562be721197b4c39fa784445eef4cb007c90b"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            6.105000019073486,
+            7.929999828338623,
+            3.2750000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af2e887a0bd6d6bff23587f869c9ac90d7763a0e68ab072a01e3c3b08c953b16"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.644364356994629,
+            0.0,
+            -2.8897457122802734
+          ],
+          "max_meters": [
+            6.0489301681518555,
+            3.761218547821045,
+            3.106344223022461
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cfca4d234310a6bb88842b22081b3340d29d5f5db347c4949b6826f6b298c5cf"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 613,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.9749999046325684
+          ],
+          "max_meters": [
+            6.105000019073486,
+            8.010000228881836,
+            3.934999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "74eb56c04a45d930aa243c916cd29419d7b52e1dd88c0acfe02dc55bdb921359"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.5450000762939453,
+            0.0,
+            -2.7950000762939453
+          ],
+          "max_meters": [
+            3.5450000762939453,
+            0.8299999833106995,
+            2.7950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "373bf4019fc726b2d6d4802e7ae89637df3260e6b00cd3dc36f83b2e77aeb61d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001377",
+      "name": "Seismic Mountain Snow-Shedding Lodge",
+      "geometry_signature": "Seismic Mountain Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001377 Seismic Mountain Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001377_MASTER",
+          "triangles": 1004,
+          "vertices": 2008
+        },
+        "R0": {
+          "object": "BLD-001377_R0",
+          "triangles": 692,
+          "vertices": 1384
+        },
+        "R1": {
+          "object": "BLD-001377_R1",
+          "triangles": 228,
+          "vertices": 456
+        },
+        "R2": {
+          "object": "BLD-001377_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001377_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001377_damaged",
+          "triangles": 236
+        },
+        "ruined": {
+          "object": "BLD-001377_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 692,
+          "vertices": 1384,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            7.964000225067139,
+            4.815000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "23901843785caa17a9df5ba7c7d619301797b7b4db17d9daca3e61be245744fc"
+        },
+        "R1": {
+          "triangles": 228,
+          "vertices": 456,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            7.964000225067139,
+            4.72599983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "022ba9db58a09d88e250fe7c6ac63787345424021b9bffcef0448fa0c6a11ff3"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            7.883999824523926,
+            4.72599983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d3fb1783b1a9ece18ac1dc0f5b619c064a1eaa376d3b9d3f2f0b3f6195ed963"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.2893643379211426,
+            0.0,
+            -3.33974552154541
+          ],
+          "max_meters": [
+            3.2839303016662598,
+            4.105218410491943,
+            4.554500102996826
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f2b7573ee666c6d2cc1f5aa6dcd969a2f3c0ee6a14da460fc71cca63b54057b6"
+        },
+        "damaged": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -3.424999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            7.964000225067139,
+            4.72599983215332
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ae1c4be1135bb1d0ecd9b32fdb6a7e5c17fc1f2310b7eec03eb378ad17b0fc7"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -3.244999885559082
+          ],
+          "max_meters": [
+            3.2829902172088623,
+            0.9399999976158142,
+            3.244999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "35ef2b2a5e13342d92f7cd6f88c130968ea3374377c00062102b2ace0752410f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001378",
+      "name": "Volcanic Highland Snow-Shedding Lodge",
+      "geometry_signature": "Volcanic Highland Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001378 Volcanic Highland Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001378_MASTER",
+          "triangles": 872,
+          "vertices": 1744
+        },
+        "R0": {
+          "object": "BLD-001378_R0",
+          "triangles": 560,
+          "vertices": 1120
+        },
+        "R1": {
+          "object": "BLD-001378_R1",
+          "triangles": 192,
+          "vertices": 384
+        },
+        "R2": {
+          "object": "BLD-001378_R2",
+          "triangles": 80,
+          "vertices": 160
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001378_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001378_damaged",
+          "triangles": 200
+        },
+        "ruined": {
+          "object": "BLD-001378_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 560,
+          "vertices": 1120,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -3.140000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            8.407999992370605,
+            4.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b2a7c8cf412541edb448cd4fd8ba0cf30c34e163d54b7c570a1ba78699db442"
+        },
+        "R1": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -3.140000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            8.407999992370605,
+            4.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "79a798fbbea7131099559a9efb7f41ef4916ce00375e9d9d7409700c66b6fe43"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 160,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -3.140000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            8.32800006866455,
+            3.440000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9cc65b1dfc0e7c1af3a108c261650e5abd5847e11ad13dae1a58fdaabd11093b"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -3.814364194869995,
+            0.0,
+            -3.054745674133301
+          ],
+          "max_meters": [
+            3.8089301586151123,
+            3.8992185592651367,
+            3.062394142150879
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d9accaa444ae29934d92515d866364ff3f55bb43143a03409ae0fb2a1d1959fe"
+        },
+        "damaged": {
+          "triangles": 200,
+          "vertices": 402,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -3.140000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            8.407999992370605,
+            4.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "39b0e872831c2565f7721b67a6103f98d5f1d5d3b4031f14b131bbfd8f8c150a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.7149999141693115,
+            0.0,
+            -2.9600000381469727
+          ],
+          "max_meters": [
+            3.7149999141693115,
+            0.8299999833106995,
+            2.9600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "553473f11ad5d6392638c9652d24396cbcaf805934b285dc3c25e4bc903a226d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001379",
+      "name": "Windy Pass Snow-Shedding Lodge",
+      "geometry_signature": "Windy Pass Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001379 Windy Pass Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001379_MASTER",
+          "triangles": 1058,
+          "vertices": 2116
+        },
+        "R0": {
+          "object": "BLD-001379_R0",
+          "triangles": 746,
+          "vertices": 1492
+        },
+        "R1": {
+          "object": "BLD-001379_R1",
+          "triangles": 258,
+          "vertices": 516
+        },
+        "R2": {
+          "object": "BLD-001379_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001379_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001379_damaged",
+          "triangles": 250
+        },
+        "ruined": {
+          "object": "BLD-001379_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1492,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -3.0350003242492676
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            8.362000465393066,
+            4.434999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b58a1719c7d49a4f4c06b237adc50376fd0834fcb377557a98fcb21b8106e575"
+        },
+        "R1": {
+          "triangles": 258,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -3.0350003242492676
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            8.362000465393066,
+            4.434999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "31f5fdf4970bde9ec76e525395375783ec77e2c58aefd72ff15ee72b3d9514d0"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -3.0350000858306885
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            8.281999588012695,
+            4.335999965667725
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89779b0144c0e82d150ceec8bc5ef3f3bbd6ae68447e438507368fa6e807b75e"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -3.069364309310913,
+            0.0,
+            -2.9497456550598145
+          ],
+          "max_meters": [
+            3.0639302730560303,
+            4.243218421936035,
+            4.1645002365112305
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d0739766ebc9940d8fd6744a5cc84e4297954f07ae0b99c81849d29b8fd76892"
+        },
+        "damaged": {
+          "triangles": 250,
+          "vertices": 504,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -3.0350003242492676
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            8.362000465393066,
+            4.434999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "426f0578fb03dc9c5da1c0ca82667b3d379f173e785b1b42c049c2cb72a8218a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.9700000286102295,
+            0.0,
+            -2.8550000190734863
+          ],
+          "max_meters": [
+            2.995546340942383,
+            0.9399999976158142,
+            2.8550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61564df0a408e810db33b653512243dc4d8d9cf9f58068e204b5eb8ad55bb926"
+        }
+      }
+    },
+    {
+      "id": "BLD-001380",
+      "name": "Steep Terrace Snow-Shedding Lodge",
+      "geometry_signature": "Steep Terrace Snow-Shedding Lodge / Steep ridge, deep hall and timber posts",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001380 Steep Terrace Snow-Shedding Lodge",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001380_MASTER",
+          "triangles": 1090,
+          "vertices": 2182
+        },
+        "R0": {
+          "object": "BLD-001380_R0",
+          "triangles": 718,
+          "vertices": 1438
+        },
+        "R1": {
+          "object": "BLD-001380_R1",
+          "triangles": 290,
+          "vertices": 582
+        },
+        "R2": {
+          "object": "BLD-001380_R2",
+          "triangles": 112,
+          "vertices": 226
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001380_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001380_damaged",
+          "triangles": 305
+        },
+        "ruined": {
+          "object": "BLD-001380_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 718,
+          "vertices": 1438,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -3.265000343322754
+          ],
+          "max_meters": [
+            5.880000114440918,
+            9.185999870300293,
+            4.224999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a6e306423c02bd09668da41d0f56fcf98f685fee1c750bef4cb5d22bce7aad77"
+        },
+        "R1": {
+          "triangles": 290,
+          "vertices": 582,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -3.265000104904175
+          ],
+          "max_meters": [
+            5.880000114440918,
+            9.185999870300293,
+            4.224999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "95b903186a639848cbb56986c5b8e2ce5eea13f6171c3ee2b50a9ddacefb8ae0"
+        },
+        "R2": {
+          "triangles": 112,
+          "vertices": 226,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -3.265000104904175
+          ],
+          "max_meters": [
+            5.880000114440918,
+            9.105999946594238,
+            3.565000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d217d5c3a75701bc29ccfd99798e79a5d9b3a31b3077f1939cc1aa257bb31a19"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -3.4193642139434814,
+            0.0,
+            -3.179745674133301
+          ],
+          "max_meters": [
+            5.823930263519287,
+            4.4172186851501465,
+            3.3412442207336426
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f57133bdddb3dd04a14a6150861cad37df8d5f766f117fada14c8261062c5fbc"
+        },
+        "damaged": {
+          "triangles": 305,
+          "vertices": 613,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -3.265000104904175
+          ],
+          "max_meters": [
+            5.880000114440918,
+            9.185999870300293,
+            4.224999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b5da6f4beed1473006c54571e282497c1120d6502150032f509949cb488def7"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.319999933242798,
+            0.0,
+            -3.0850000381469727
+          ],
+          "max_meters": [
+            3.319999933242798,
+            0.8299999833106995,
+            3.0850000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2096fe0e258e8841d6be17a4fef8c74ce705c229e9bc9e3ab56494af6c794fbc"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Snow-Shedding_Lodges_138_map.png",
+    "rects_pixels": {
+      "BLD-001371": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001372": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001373": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001374": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001375": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001376": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001377": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001378": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001379": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001380": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001371",
+      "BLD-001380"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

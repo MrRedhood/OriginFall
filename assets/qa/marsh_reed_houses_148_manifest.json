@@ -1,0 +1,1574 @@
+{
+  "pack": "Marsh_Reed_Houses_148",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001471",
+      "name": "Freshwater Lake Marsh Reed House",
+      "geometry_signature": "Freshwater Lake Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001471 Freshwater Lake Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001471_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001471_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001471_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001471_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001471_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001471_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001471_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            5.394367218017578,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "62a7204a796ec67bc625db9bafdc91026555f2debc11ae9aa6ecc34a289a9e3e"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            5.394367218017578,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bfd2896f624a81e6a89b7e97e784f13c3d5053e2107ffda7a977dd8d02e3084f"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            5.394367218017578,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0bf689a5b2744773bfef712fb019ad58dabd489fad169e7fdc0d93daa2203942"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            3.131218433380127,
+            3.4749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "927ca5487a5ed56d53a8f5d8a3b08b4fd9825c5d498494bab7c1e4879cce94b6"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.2950000762939453,
+            0.0,
+            -2.375
+          ],
+          "max_meters": [
+            3.2950000762939453,
+            5.394367218017578,
+            5.077499866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f44a81d0337eaf113773ce313981b6133c60f75dd2430f9d667709e5ceba7f44"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.29229998588562,
+            0.0,
+            -1.6818000078201294
+          ],
+          "max_meters": [
+            2.565687656402588,
+            0.651199996471405,
+            1.6818000078201294
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0b08146e87e996da42814284bba7aa2c77063be5faec765f5cf8ade77b037807"
+        }
+      }
+    },
+    {
+      "id": "BLD-001472",
+      "name": "Alkaline Lake Marsh Reed House",
+      "geometry_signature": "Alkaline Lake Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001472 Alkaline Lake Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001472_MASTER",
+          "triangles": 1350,
+          "vertices": 2696
+        },
+        "R0": {
+          "object": "BLD-001472_R0",
+          "triangles": 978,
+          "vertices": 1952
+        },
+        "R1": {
+          "object": "BLD-001472_R1",
+          "triangles": 426,
+          "vertices": 856
+        },
+        "R2": {
+          "object": "BLD-001472_R2",
+          "triangles": 152,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001472_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001472_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-001472_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 978,
+          "vertices": 1952,
+          "materials": 1,
+          "min_meters": [
+            -5.690000057220459,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            5.866684913635254,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f35d3f2fa1d1b9f5f0a2a3cec360d59d2e15200a4f09f21d7ab45fbf4ee7183b"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 856,
+          "materials": 1,
+          "min_meters": [
+            -5.690000057220459,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            5.866684913635254,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "83c99cfc3bf0097b10ee8a2fc8302dac3728771eca7823cf9ea411c579c66a4e"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -5.690000057220459,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            5.866593837738037,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6cfc6318d5c467d8715faa7aa508a8a82fe6e17a0beb1cf68ac1c92a3ec53c5"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -5.639364242553711,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            3.4752185344696045,
+            3.8350000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b89eb3da72c15231638ff16b5f70c8247e9303d704071bb82e514e2a8a579ebe"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -5.690000057220459,
+            0.0,
+            -2.734999895095825
+          ],
+          "max_meters": [
+            3.640000104904175,
+            5.866593837738037,
+            5.4375
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8907a9ce8541706f1da42cb5a762060175295fd242d239cdc87f1ad7d1fce017"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5613999366760254,
+            0.0,
+            -1.955399990081787
+          ],
+          "max_meters": [
+            2.9161739349365234,
+            0.6570799946784973,
+            1.955399990081787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "12507457988380f9dc68983ee4a955ddfe305f25a2f2fcc4238b4091f5bad096"
+        }
+      }
+    },
+    {
+      "id": "BLD-001473",
+      "name": "Glacial Lake Marsh Reed House",
+      "geometry_signature": "Glacial Lake Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001473 Glacial Lake Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001473_MASTER",
+          "triangles": 1188,
+          "vertices": 2368
+        },
+        "R0": {
+          "object": "BLD-001473_R0",
+          "triangles": 876,
+          "vertices": 1744
+        },
+        "R1": {
+          "object": "BLD-001473_R1",
+          "triangles": 336,
+          "vertices": 672
+        },
+        "R2": {
+          "object": "BLD-001473_R2",
+          "triangles": 116,
+          "vertices": 232
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001473_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001473_damaged",
+          "triangles": 344
+        },
+        "ruined": {
+          "object": "BLD-001473_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 876,
+          "vertices": 1744,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            6.088983535766602,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aeae20c28e72980f110235e5914a82dfa74259380165a073d07651290961b453"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 672,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            6.082052707672119,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6b5e09654d907f1e11aea264aa627dbdb21b0805dd7751ecdcd5bff41c3ac844"
+        },
+        "R2": {
+          "triangles": 116,
+          "vertices": 232,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            6.098743915557861,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb2057fbe32ad2d5e9f26dfd66e55c67dbe1a839eb3d9fcd6a4fddc1295e2b03"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            3.2692184448242188,
+            3.549999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b13d0274ea4516917a1b34b0b033556e528aa14eb376bdc37f4c0f2fa915bf4"
+        },
+        "damaged": {
+          "triangles": 344,
+          "vertices": 690,
+          "materials": 1,
+          "min_meters": [
+            -3.8350000381469727,
+            0.0,
+            -2.450000047683716
+          ],
+          "max_meters": [
+            3.8350000381469727,
+            5.98799467086792,
+            5.152500152587891
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92cd5970ca1adaa3517282a4ec78e4121197b1c7c572a8f841d84fa4e4201047"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.7135000228881836,
+            0.0,
+            -1.738800048828125
+          ],
+          "max_meters": [
+            2.9195804595947266,
+            0.6629599928855896,
+            1.738800048828125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "92c3569170c3805e5ed2fc76cbdde022d1b1b4a57eee6d8eafc366069fa96a84"
+        }
+      }
+    },
+    {
+      "id": "BLD-001474",
+      "name": "Crater Lake Marsh Reed House",
+      "geometry_signature": "Crater Lake Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001474 Crater Lake Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001474_MASTER",
+          "triangles": 1320,
+          "vertices": 2632
+        },
+        "R0": {
+          "object": "BLD-001474_R0",
+          "triangles": 1008,
+          "vertices": 2008
+        },
+        "R1": {
+          "object": "BLD-001474_R1",
+          "triangles": 372,
+          "vertices": 744
+        },
+        "R2": {
+          "object": "BLD-001474_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001474_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001474_damaged",
+          "triangles": 380
+        },
+        "ruined": {
+          "object": "BLD-001474_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1008,
+          "vertices": 2008,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            6.562983512878418,
+            5.397500038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d97bae6de092e779ab2ec73efe99669c3cd366bd4d8feab7c1c57a9a1e6e857"
+        },
+        "R1": {
+          "triangles": 372,
+          "vertices": 744,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            6.5560526847839355,
+            5.397500038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "973aa925a38feeec286afd5957b19ad0ca623e6d68b62bc0b55a781470134c6e"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            6.572743892669678,
+            5.397500038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "640315e1757fc909e19c28349039234f3da04b4b32263e428a84ad4045b1dbb6"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            3.6132185459136963,
+            3.7950000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "926c332a25f5bdb1d0c689f890ae06c16bd0d60a254de2a59f4894857ee06b96"
+        },
+        "damaged": {
+          "triangles": 380,
+          "vertices": 762,
+          "materials": 1,
+          "min_meters": [
+            -3.2200000286102295,
+            0.0,
+            -2.694999933242798
+          ],
+          "max_meters": [
+            3.2200000286102295,
+            6.461994647979736,
+            5.397500038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63fc503f9bf49cef20d7f8ae06801ee22f59664eb7c0e49bbb6e65219f3f85f2"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.233799934387207,
+            0.0,
+            -1.9249999523162842
+          ],
+          "max_meters": [
+            2.648231029510498,
+            0.6688399910926819,
+            1.9249999523162842
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f744ca6e428385d375a2121a54cb4cf6b02f3a16cd3c3d33970a2a7c481ffd6e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001475",
+      "name": "Shallow Marsh Marsh Reed House",
+      "geometry_signature": "Shallow Marsh Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001475 Shallow Marsh Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001475_MASTER",
+          "triangles": 1108,
+          "vertices": 2210
+        },
+        "R0": {
+          "object": "BLD-001475_R0",
+          "triangles": 796,
+          "vertices": 1586
+        },
+        "R1": {
+          "object": "BLD-001475_R1",
+          "triangles": 304,
+          "vertices": 610
+        },
+        "R2": {
+          "object": "BLD-001475_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001475_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001475_damaged",
+          "triangles": 323
+        },
+        "ruined": {
+          "object": "BLD-001475_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 796,
+          "vertices": 1586,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            6.058349132537842,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e1e4e73fd167fe061f2d3dc1e1faf00e893c34fa45bc0b3192e6f751b57eb961"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            6.055913925170898,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "36d409cef4ffab45e1913e6b72843ffbe36bade577f4d152c9ce022246951de8"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            6.048476696014404,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c0602c547ad96d66cb7564dbfc744c3ecbdc0556476ebd41cfbe6ca98e65e26"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            3.7972185611724854,
+            3.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d894be007162be511140b1d5379addf019f19d2c353c9957f624a8aa0009162f"
+        },
+        "damaged": {
+          "triangles": 323,
+          "vertices": 647,
+          "materials": 1,
+          "min_meters": [
+            -3.555000066757202,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            3.555000066757202,
+            6.048476696014404,
+            5.28249979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "673e75539e094349d337f12d359a1381caeba3216471180112403645339c61e6"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.4951000213623047,
+            0.0,
+            -1.8375999927520752
+          ],
+          "max_meters": [
+            2.8033950328826904,
+            0.8385199904441833,
+            1.8375999927520752
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5ca959bd1a4a0a83091f4258865eb223cfe3826e73db346931dac3ce831820c6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001476",
+      "name": "Deep Marsh Marsh Reed House",
+      "geometry_signature": "Deep Marsh Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001476 Deep Marsh Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001476_MASTER",
+          "triangles": 1350,
+          "vertices": 2696
+        },
+        "R0": {
+          "object": "BLD-001476_R0",
+          "triangles": 978,
+          "vertices": 1952
+        },
+        "R1": {
+          "object": "BLD-001476_R1",
+          "triangles": 426,
+          "vertices": 856
+        },
+        "R2": {
+          "object": "BLD-001476_R2",
+          "triangles": 152,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001476_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001476_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-001476_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 978,
+          "vertices": 1952,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            5.775000095367432,
+            5.984201908111572,
+            5.052499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a7e231d5ebf4b19593e30b06f0b0f4eab23554b642981e8ef452d35e12ff3ffc"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 856,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            5.775000095367432,
+            5.984201908111572,
+            5.052499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49366daea49e32397b7a884481b6115001290147b40ef49b1dc735db971d5792"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            5.775000095367432,
+            5.9802565574646,
+            5.052499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63786bce4e57440567058dbbde7d2c1f8e405566af9013e985280e1a61032a6b"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            5.718930244445801,
+            3.5912184715270996,
+            3.450000047683716
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "832c5f8a67e0b998d55f4606166ace571c7bdbff033991776c42783ff270846e"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -3.7249999046325684,
+            0.0,
+            -2.3499999046325684
+          ],
+          "max_meters": [
+            5.775000095367432,
+            5.9802565574646,
+            5.052499771118164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fa636d505315d16a8a33562ccfe8127bcf3bead85cd0fe1ea3bb07d4f1685db"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.627700090408325,
+            0.0,
+            -1.6627999544143677
+          ],
+          "max_meters": [
+            2.813723087310791,
+            0.8443999886512756,
+            1.6627999544143677
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e985571635e011b0bab7b967fd03ebc10641076f98b14473c488ce9fdfc8fa9"
+        }
+      }
+    },
+    {
+      "id": "BLD-001477",
+      "name": "Reedbed Marsh Reed House",
+      "geometry_signature": "Reedbed Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001477 Reedbed Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001477_MASTER",
+          "triangles": 1240,
+          "vertices": 2474
+        },
+        "R0": {
+          "object": "BLD-001477_R0",
+          "triangles": 928,
+          "vertices": 1850
+        },
+        "R1": {
+          "object": "BLD-001477_R1",
+          "triangles": 340,
+          "vertices": 682
+        },
+        "R2": {
+          "object": "BLD-001477_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001477_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001477_damaged",
+          "triangles": 359
+        },
+        "ruined": {
+          "object": "BLD-001477_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 928,
+          "vertices": 1850,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            5.545995712280273,
+            5.502500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c352a868a61435db8b4a35ebd5d49e490f3913f02fe307df366f194a868aa6d5"
+        },
+        "R1": {
+          "triangles": 340,
+          "vertices": 682,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            5.541969299316406,
+            5.502500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4051306c2f5168751b00c38baae76b902973d4985eaa09ea15a09534bffa43c7"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            5.533999919891357,
+            5.502500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f3e595fdf15a2d4d0cbdb7e35674e613965a92c11b418952db80262d3ff56c0"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            3.5452184677124023,
+            3.9000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "612de17f473a55772c564b52d92dcce8ff17e3ca09fd64ea364465be352f884c"
+        },
+        "damaged": {
+          "triangles": 359,
+          "vertices": 719,
+          "materials": 1,
+          "min_meters": [
+            -3.369999885559082,
+            0.0,
+            -2.799999952316284
+          ],
+          "max_meters": [
+            3.369999885559082,
+            5.533999919891357,
+            5.502500057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1e3260b6a93812661e81facb505ca4ef2080e25e4d9f983efca2c3ee49baff0b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.350800037384033,
+            0.0,
+            -2.0048000812530518
+          ],
+          "max_meters": [
+            2.780081272125244,
+            0.6864799857139587,
+            2.0048000812530518
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d6ec4e9cad459ae43415909afea7fdc1286fdbc334cf9fa1aad9969255e10f13"
+        }
+      }
+    },
+    {
+      "id": "BLD-001478",
+      "name": "Peat Bog Marsh Reed House",
+      "geometry_signature": "Peat Bog Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001478 Peat Bog Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001478_MASTER",
+          "triangles": 1108,
+          "vertices": 2210
+        },
+        "R0": {
+          "object": "BLD-001478_R0",
+          "triangles": 796,
+          "vertices": 1586
+        },
+        "R1": {
+          "object": "BLD-001478_R1",
+          "triangles": 304,
+          "vertices": 610
+        },
+        "R2": {
+          "object": "BLD-001478_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001478_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001478_damaged",
+          "triangles": 323
+        },
+        "ruined": {
+          "object": "BLD-001478_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 796,
+          "vertices": 1586,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            5.468172550201416,
+            5.21750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8cf00a743aa9ad3ef0cf26bde8e3538ab72392e66a5028b08a36848457b9cea"
+        },
+        "R1": {
+          "triangles": 304,
+          "vertices": 610,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            5.468172550201416,
+            5.21750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88975675682d3f2d83c49d1ec2a63aaf20797fb0301c1df1185f6d72ee85ab11"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            5.4606757164001465,
+            5.21750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "144b487d20ed3942e7c844aa20286e372cf4313bfbe414e03435367e2c27e301"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            3.3392183780670166,
+            3.615000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e524362d58061b0e9acaecee8983432ee3d82fb01725afcc646ae268df2e1205"
+        },
+        "damaged": {
+          "triangles": 323,
+          "vertices": 647,
+          "materials": 1,
+          "min_meters": [
+            -3.8949999809265137,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            3.8949999809265137,
+            5.4606757164001465,
+            5.21750020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "73d79b81c6355635215085db30a1d37c3040a317eba1b6984f3d2b1977d61d36"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.7602999210357666,
+            0.0,
+            -1.7882000207901
+          ],
+          "max_meters": [
+            2.98148775100708,
+            0.692359983921051,
+            1.7882000207901
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c76188207737078dfbf577ec95a2d610907f3ba0a74ae457e56fa22dfcf94cd8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001479",
+      "name": "Seasonal Lake Marsh Reed House",
+      "geometry_signature": "Seasonal Lake Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001479 Seasonal Lake Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001479_MASTER",
+          "triangles": 1294,
+          "vertices": 2582
+        },
+        "R0": {
+          "object": "BLD-001479_R0",
+          "triangles": 982,
+          "vertices": 1958
+        },
+        "R1": {
+          "object": "BLD-001479_R1",
+          "triangles": 370,
+          "vertices": 742
+        },
+        "R2": {
+          "object": "BLD-001479_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001479_frame",
+          "triangles": 324
+        },
+        "damaged": {
+          "object": "BLD-001479_damaged",
+          "triangles": 373
+        },
+        "ruined": {
+          "object": "BLD-001479_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 982,
+          "vertices": 1958,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            5.942812919616699,
+            5.112500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5e0221518d3cb24d967cf6208a0d44d5d65a7062c68155ca63d25e7500a1b2dd"
+        },
+        "R1": {
+          "triangles": 370,
+          "vertices": 742,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            5.93994665145874,
+            5.112500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d235cf6306cb11260735652e70714b68a2eb111825588dfec3fc588a74fe78fb"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            5.932000160217285,
+            5.112500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05ac904daa710947cb676374e9ecf83bb530a935749b95f9ecee20a3586f752d"
+        },
+        "frame": {
+          "triangles": 324,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            3.683218479156494,
+            3.509999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d8cddf38220add84ff1fb9f722111d8348b9f5dfe7add14ef3b24069cf87806b"
+        },
+        "damaged": {
+          "triangles": 373,
+          "vertices": 749,
+          "materials": 1,
+          "min_meters": [
+            -3.1500000953674316,
+            0.0,
+            -2.4100000858306885
+          ],
+          "max_meters": [
+            3.1500000953674316,
+            5.932000160217285,
+            5.112500190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e873279b54bb6dd77bce2122bf59d90787fc3709c33b3fb72b909dafed1309fa"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.1791999340057373,
+            0.0,
+            -1.708400011062622
+          ],
+          "max_meters": [
+            2.4926376342773438,
+            0.6982399821281433,
+            1.708400011062622
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "560e46a4cd9532b30e182b1bb6dc7f388e1864ad3b5d8c438b14b3a879d63f0e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001480",
+      "name": "Tropical Lake Marsh Reed House",
+      "geometry_signature": "Tropical Lake Marsh Reed House / Low piles and reed hip roof",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001480 Tropical Lake Marsh Reed House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001480_MASTER",
+          "triangles": 1350,
+          "vertices": 2696
+        },
+        "R0": {
+          "object": "BLD-001480_R0",
+          "triangles": 978,
+          "vertices": 1952
+        },
+        "R1": {
+          "object": "BLD-001480_R1",
+          "triangles": 426,
+          "vertices": 856
+        },
+        "R2": {
+          "object": "BLD-001480_R2",
+          "triangles": 152,
+          "vertices": 308
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001480_frame",
+          "triangles": 528
+        },
+        "damaged": {
+          "object": "BLD-001480_damaged",
+          "triangles": 452
+        },
+        "ruined": {
+          "object": "BLD-001480_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 978,
+          "vertices": 1952,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -2.640000104904175
+          ],
+          "max_meters": [
+            5.550000190734863,
+            5.869473457336426,
+            5.34250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b553888a3a093e940b51834cbf7f2153ebbe12d0e026c5db56ec54633fdec9d8"
+        },
+        "R1": {
+          "triangles": 426,
+          "vertices": 856,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -2.640000104904175
+          ],
+          "max_meters": [
+            5.550000190734863,
+            5.8685994148254395,
+            5.34250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f39bf0a1597a55842195608508fcfd4e6f63fc699d523ad52ad70d6af6ac613"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 308,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -2.640000104904175
+          ],
+          "max_meters": [
+            5.550000190734863,
+            5.857964992523193,
+            5.34250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4377628eea10c205494d1a2e6850108b9601b522a27fa190556509fc239d24ba"
+        },
+        "frame": {
+          "triangles": 528,
+          "vertices": 1032,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -2.640000104904175
+          ],
+          "max_meters": [
+            5.493930339813232,
+            3.4772183895111084,
+            3.740000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8d0af316d2716afe08886c6458853f7293eb51f4b5bbc36a5520145ddf77db39"
+        },
+        "damaged": {
+          "triangles": 452,
+          "vertices": 906,
+          "materials": 1,
+          "min_meters": [
+            -3.5,
+            0.0,
+            -2.640000104904175
+          ],
+          "max_meters": [
+            5.550000190734863,
+            5.857964992523193,
+            5.34250020980835
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4e93be5186a98bae996f91516cd34f3e92948b9496652a99a44daf059438d89a"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.452199935913086,
+            0.0,
+            -1.8832000494003296
+          ],
+          "max_meters": [
+            2.794309616088867,
+            0.7041199803352356,
+            1.8832000494003296
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2fda560fb9b14f9377e8f9bb31c7ebb211fc5a9a55b27dfc3d204bf783bb2b35"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Marsh_Reed_Houses_148_map.png",
+    "rects_pixels": {
+      "BLD-001471": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001472": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001473": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001474": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001475": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001476": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001477": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001478": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001479": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001480": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001471",
+      "BLD-001480"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

@@ -1,0 +1,1574 @@
+{
+  "pack": "Earth-Sheltered_Houses_134",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001331",
+      "name": "Hot Sand Desert Earth-Sheltered House",
+      "geometry_signature": "Hot Sand Desert Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001331 Hot Sand Desert Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001331_MASTER",
+          "triangles": 1308,
+          "vertices": 2616
+        },
+        "R0": {
+          "object": "BLD-001331_R0",
+          "triangles": 876,
+          "vertices": 1752
+        },
+        "R1": {
+          "object": "BLD-001331_R1",
+          "triangles": 396,
+          "vertices": 792
+        },
+        "R2": {
+          "object": "BLD-001331_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001331_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-001331_damaged",
+          "triangles": 432
+        },
+        "ruined": {
+          "object": "BLD-001331_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 876,
+          "vertices": 1752,
+          "materials": 1,
+          "min_meters": [
+            -4.925000190734863,
+            0.0,
+            -2.613600015640259
+          ],
+          "max_meters": [
+            4.925000190734863,
+            5.195000171661377,
+            3.990000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "81435041425d22ec31d5c4a810b11ce1d80a751d1fb7d61bff680c2790881cde"
+        },
+        "R1": {
+          "triangles": 396,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -4.925000190734863,
+            0.0,
+            -2.613600015640259
+          ],
+          "max_meters": [
+            4.925000190734863,
+            5.195000171661377,
+            3.9010000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "46788cf5e90255d114ba9d566f46e235938c9e68117af0e36deb40cb5748a3d5"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -4.105000019073486,
+            0.0,
+            -2.613600015640259
+          ],
+          "max_meters": [
+            4.105000019073486,
+            5.050000190734863,
+            3.9010000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ab03ee3d873f0912eac6fdd8c0ac8f50e306ece3216d31feaea1e49488f32654"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -4.925000190734863,
+            0.0,
+            -2.5399999618530273
+          ],
+          "max_meters": [
+            4.925000190734863,
+            4.961218357086182,
+            3.7295000553131104
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "527f369cb9adc958861d801f1a6dfad870d74c17ced907de81a94e9b70c129bc"
+        },
+        "damaged": {
+          "triangles": 432,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -4.925000190734863,
+            0.0,
+            -2.613600015640259
+          ],
+          "max_meters": [
+            4.925000190734863,
+            5.195000171661377,
+            3.9010000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "98d3ee621979abb61a897555f631fa03a4fec88a86fffe03a167129280f098f2"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.7149999141693115,
+            0.0,
+            -2.4200000762939453
+          ],
+          "max_meters": [
+            3.7149999141693115,
+            0.9399999976158142,
+            2.4200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76c9d337e6cdffd5e5473597a650fced81b18a08251ec699bcf64399886431cd"
+        }
+      }
+    },
+    {
+      "id": "BLD-001332",
+      "name": "Rocky Desert Earth-Sheltered House",
+      "geometry_signature": "Rocky Desert Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001332 Rocky Desert Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001332_MASTER",
+          "triangles": 1054,
+          "vertices": 2108
+        },
+        "R0": {
+          "object": "BLD-001332_R0",
+          "triangles": 622,
+          "vertices": 1244
+        },
+        "R1": {
+          "object": "BLD-001332_R1",
+          "triangles": 238,
+          "vertices": 476
+        },
+        "R2": {
+          "object": "BLD-001332_R2",
+          "triangles": 94,
+          "vertices": 188
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001332_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001332_damaged",
+          "triangles": 262
+        },
+        "ruined": {
+          "object": "BLD-001332_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 622,
+          "vertices": 1244,
+          "materials": 1,
+          "min_meters": [
+            -5.269999980926514,
+            0.0,
+            -3.0023999214172363
+          ],
+          "max_meters": [
+            5.269999980926514,
+            3.428999900817871,
+            3.259999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d5fab3c9b943fc0c1429a897c141412c7705c3e560fef61d43555c6f63d4e4d3"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 476,
+          "materials": 1,
+          "min_meters": [
+            -5.269999980926514,
+            0.0,
+            -3.0023999214172363
+          ],
+          "max_meters": [
+            5.269999980926514,
+            3.428999900817871,
+            3.259999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "acf783fd907ce65eff25abde13588660416a3f7b5581c8b3adebfbec85a33d1b"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 188,
+          "materials": 1,
+          "min_meters": [
+            -4.449999809265137,
+            0.0,
+            -3.0023999214172363
+          ],
+          "max_meters": [
+            4.449999809265137,
+            3.3889999389648438,
+            3.259999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26820363d8ea77d28ec41425ed5474e6e19b1cb84593fcc632e80531d279a0b3"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -5.269999980926514,
+            0.0,
+            -2.9000000953674316
+          ],
+          "max_meters": [
+            5.269999980926514,
+            3.2239999771118164,
+            2.9000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "18112fc53f70ff700127ac18c49d172c979381b4706efe407d72f0bceccbebac"
+        },
+        "damaged": {
+          "triangles": 262,
+          "vertices": 524,
+          "materials": 1,
+          "min_meters": [
+            -5.269999980926514,
+            0.0,
+            -3.0023999214172363
+          ],
+          "max_meters": [
+            5.269999980926514,
+            3.428999900817871,
+            3.3770532608032227
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5d56b1fce03f182c4ee30deb542ef86f9adad8c72a7934f45b4716d25a73179b"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.059999942779541,
+            0.0,
+            -2.7799999713897705
+          ],
+          "max_meters": [
+            4.059999942779541,
+            0.8299999833106995,
+            2.7799999713897705
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f9ca228661d4c4bac63ac478426406363b656aeaddd885e30cfb9839497fa65f"
+        }
+      }
+    },
+    {
+      "id": "BLD-001333",
+      "name": "Cold Desert Earth-Sheltered House",
+      "geometry_signature": "Cold Desert Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001333 Cold Desert Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001333_MASTER",
+          "triangles": 1078,
+          "vertices": 2156
+        },
+        "R0": {
+          "object": "BLD-001333_R0",
+          "triangles": 646,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001333_R1",
+          "triangles": 262,
+          "vertices": 524
+        },
+        "R2": {
+          "object": "BLD-001333_R2",
+          "triangles": 106,
+          "vertices": 212
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001333_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001333_damaged",
+          "triangles": 286
+        },
+        "ruined": {
+          "object": "BLD-001333_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 646,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -5.465000152587891,
+            0.0,
+            -2.6946001052856445
+          ],
+          "max_meters": [
+            5.465000152587891,
+            3.697999954223633,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "67d64c3691c2c1b681099c99a68f6217ac429a907f51c065aefd519fe8f13def"
+        },
+        "R1": {
+          "triangles": 262,
+          "vertices": 524,
+          "materials": 1,
+          "min_meters": [
+            -5.465000152587891,
+            0.0,
+            -2.6946001052856445
+          ],
+          "max_meters": [
+            5.465000152587891,
+            3.697999954223633,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "80cdd4ff91740f07bfb84e742bbb10cda5d4e76f35a511c051a0a1613be3423a"
+        },
+        "R2": {
+          "triangles": 106,
+          "vertices": 212,
+          "materials": 1,
+          "min_meters": [
+            -4.644999980926514,
+            0.0,
+            -2.6946001052856445
+          ],
+          "max_meters": [
+            4.644999980926514,
+            3.618000030517578,
+            2.9749999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a65c1b4ad95257ae597cca1012f89541641cc50c887a9c2c84770ddfb604eec6"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -5.465000152587891,
+            0.0,
+            -2.615000009536743
+          ],
+          "max_meters": [
+            5.465000152587891,
+            3.0179998874664307,
+            2.615000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c6c95df2618c8c00971c6ab34f28dd3d951c6ef74bc44d1f8ce90540b6aaa4de"
+        },
+        "damaged": {
+          "triangles": 286,
+          "vertices": 572,
+          "materials": 1,
+          "min_meters": [
+            -5.465000152587891,
+            0.0,
+            -2.6946001052856445
+          ],
+          "max_meters": [
+            5.465000152587891,
+            3.697999954223633,
+            3.0920534133911133
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6f8137e60d42245391d591f6462822c07f694ed910649f93d1c2af5615242ea4"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.255000114440918,
+            0.0,
+            -2.494999885559082
+          ],
+          "max_meters": [
+            4.255000114440918,
+            0.9399999976158142,
+            2.494999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c71d2709c27a505ecb566ad53c602b23fde7f77315795823eada2d389191f8a0"
+        }
+      }
+    },
+    {
+      "id": "BLD-001334",
+      "name": "Salt Desert Earth-Sheltered House",
+      "geometry_signature": "Salt Desert Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001334 Salt Desert Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001334_MASTER",
+          "triangles": 1308,
+          "vertices": 2616
+        },
+        "R0": {
+          "object": "BLD-001334_R0",
+          "triangles": 876,
+          "vertices": 1752
+        },
+        "R1": {
+          "object": "BLD-001334_R1",
+          "triangles": 396,
+          "vertices": 792
+        },
+        "R2": {
+          "object": "BLD-001334_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001334_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-001334_damaged",
+          "triangles": 432
+        },
+        "ruined": {
+          "object": "BLD-001334_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 876,
+          "vertices": 1752,
+          "materials": 1,
+          "min_meters": [
+            -4.849999904632568,
+            0.0,
+            -2.959199905395508
+          ],
+          "max_meters": [
+            4.849999904632568,
+            5.677000045776367,
+            4.309999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "517ab62efa0c933038cff33b56b89b3fea26042342f8514da41ae9254c38bccb"
+        },
+        "R1": {
+          "triangles": 396,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -4.849999904632568,
+            0.0,
+            -2.959199905395508
+          ],
+          "max_meters": [
+            4.849999904632568,
+            5.677000045776367,
+            4.2210001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3f3982d77bf5e3305d31b3d329bb0f8e4629d82e1d8c5c3464295dec16f1712"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -4.03000020980835,
+            0.0,
+            -2.959199905395508
+          ],
+          "max_meters": [
+            4.03000020980835,
+            5.5320000648498535,
+            4.2210001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dee5252f7f5ea6f9eceae00e50d4d217f3692169714b2a20d29133c97b792474"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -4.849999904632568,
+            0.0,
+            -2.859999895095825
+          ],
+          "max_meters": [
+            4.849999904632568,
+            5.44321870803833,
+            4.049499988555908
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e55f2f4bb379005c0af64fcd90e10a707e9dcc9a347aa2eff833ae459e11c1a"
+        },
+        "damaged": {
+          "triangles": 432,
+          "vertices": 864,
+          "materials": 1,
+          "min_meters": [
+            -4.849999904632568,
+            0.0,
+            -2.959199905395508
+          ],
+          "max_meters": [
+            4.849999904632568,
+            5.677000045776367,
+            4.2210001945495605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c30b8df131347f20cd68a8f18a2bd6a2a83037a7fdd0ebc158687026f9d9aeab"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.640000104904175,
+            0.0,
+            -2.740000009536743
+          ],
+          "max_meters": [
+            3.640000104904175,
+            0.8299999833106995,
+            2.740000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61fad8fec9647ecdc091c7b0cd5f34c23c85335a0c78b0808963ca3e0fffa0c6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001335",
+      "name": "Oasis Margin Earth-Sheltered House",
+      "geometry_signature": "Oasis Margin Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001335 Oasis Margin Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001335_MASTER",
+          "triangles": 810,
+          "vertices": 1620
+        },
+        "R0": {
+          "object": "BLD-001335_R0",
+          "triangles": 498,
+          "vertices": 996
+        },
+        "R1": {
+          "object": "BLD-001335_R1",
+          "triangles": 234,
+          "vertices": 468
+        },
+        "R2": {
+          "object": "BLD-001335_R2",
+          "triangles": 90,
+          "vertices": 180
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001335_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001335_damaged",
+          "triangles": 258
+        },
+        "ruined": {
+          "object": "BLD-001335_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 498,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -5.184999942779541,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            5.184999942779541,
+            3.3610000610351562,
+            3.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c633e4ce95ad8a5acfcc6d43077ba8be6342307b841685bd90e6af80d7603d6d"
+        },
+        "R1": {
+          "triangles": 234,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -5.184999942779541,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            5.184999942779541,
+            3.3610000610351562,
+            3.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c3af0333e30bda2f012d1c3aaabdedf8e63b86d2ba57e0fe246a4be990430850"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -4.364999771118164,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            4.364999771118164,
+            3.321000099182129,
+            3.1050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bf5dbe233e013f1bf66792d9c6a9a53eda01fb076b7089a9672761e46550e0db"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -5.184999942779541,
+            0.0,
+            -2.744999885559082
+          ],
+          "max_meters": [
+            5.184999942779541,
+            3.1559998989105225,
+            2.744999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6c2e8cb983b25e05b16dfac7fcc36fcf576c3077dc2de40d960736fe5434839f"
+        },
+        "damaged": {
+          "triangles": 258,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -5.184999942779541,
+            0.0,
+            -2.8350000381469727
+          ],
+          "max_meters": [
+            5.184999942779541,
+            3.3610000610351562,
+            3.222053289413452
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e1025ff161d7668f91a5ddd971cc56b1c1838ce0153c73e8dc4b25671ec96fb"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.9749999046325684,
+            0.0,
+            -2.625
+          ],
+          "max_meters": [
+            3.9749999046325684,
+            0.9399999976158142,
+            2.625
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "523b4d5209d9934d2a1d9c9d54d894d26b7a4359af6c24470c19046c50589049"
+        }
+      }
+    },
+    {
+      "id": "BLD-001336",
+      "name": "Wadi Terrace Earth-Sheltered House",
+      "geometry_signature": "Wadi Terrace Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001336 Wadi Terrace Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001336_MASTER",
+          "triangles": 1420,
+          "vertices": 2840
+        },
+        "R0": {
+          "object": "BLD-001336_R0",
+          "triangles": 868,
+          "vertices": 1736
+        },
+        "R1": {
+          "object": "BLD-001336_R1",
+          "triangles": 364,
+          "vertices": 728
+        },
+        "R2": {
+          "object": "BLD-001336_R2",
+          "triangles": 120,
+          "vertices": 240
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001336_frame",
+          "triangles": 468
+        },
+        "damaged": {
+          "object": "BLD-001336_damaged",
+          "triangles": 400
+        },
+        "ruined": {
+          "object": "BLD-001336_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 868,
+          "vertices": 1736,
+          "materials": 1,
+          "min_meters": [
+            -5.355000019073486,
+            0.0,
+            -2.5866000652313232
+          ],
+          "max_meters": [
+            5.355000019073486,
+            5.264999866485596,
+            2.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "434d057a400b8d5ae5ab32733910662e79b7d12a4cefa718fcf4221acb18fb9d"
+        },
+        "R1": {
+          "triangles": 364,
+          "vertices": 728,
+          "materials": 1,
+          "min_meters": [
+            -5.355000019073486,
+            0.0,
+            -2.5866000652313232
+          ],
+          "max_meters": [
+            5.355000019073486,
+            5.264999866485596,
+            2.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06bf406ab562b131228362f689cd2679539bedbbaf3c91e78e9d1a9af6514e50"
+        },
+        "R2": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -4.534999847412109,
+            0.0,
+            -2.5866000652313232
+          ],
+          "max_meters": [
+            4.534999847412109,
+            5.119999885559082,
+            2.875
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "235ee4055d4f1c924719f7da4741ca6c3838d64799a94319cc10d9dc2829a415"
+        },
+        "frame": {
+          "triangles": 468,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -5.355000019073486,
+            0.0,
+            -2.515000104904175
+          ],
+          "max_meters": [
+            5.355000019073486,
+            5.031218528747559,
+            2.515000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "980a4cae532452d49000d062cc2904a24d649d56ac4d1abe264b7fe48ec00ca9"
+        },
+        "damaged": {
+          "triangles": 400,
+          "vertices": 800,
+          "materials": 1,
+          "min_meters": [
+            -5.355000019073486,
+            0.0,
+            -2.5866000652313232
+          ],
+          "max_meters": [
+            5.355000019073486,
+            5.264999866485596,
+            2.992053270339966
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f832515c05b67f3ae210a900c6009909454fc05f6435764aef68fe3aacc9273a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.144999980926514,
+            0.0,
+            -2.3949999809265137
+          ],
+          "max_meters": [
+            4.144999980926514,
+            0.8299999833106995,
+            2.3949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7c28a6ba342bcb8b54a2584efa95c68cd04736d51ef092d95cba4283bada378a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001337",
+      "name": "Semi-Arid Steppe Earth-Sheltered House",
+      "geometry_signature": "Semi-Arid Steppe Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001337 Semi-Arid Steppe Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001337_MASTER",
+          "triangles": 966,
+          "vertices": 1932
+        },
+        "R0": {
+          "object": "BLD-001337_R0",
+          "triangles": 654,
+          "vertices": 1308
+        },
+        "R1": {
+          "object": "BLD-001337_R1",
+          "triangles": 294,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001337_R2",
+          "triangles": 138,
+          "vertices": 276
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001337_frame",
+          "triangles": 300
+        },
+        "damaged": {
+          "object": "BLD-001337_damaged",
+          "triangles": 318
+        },
+        "ruined": {
+          "object": "BLD-001337_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 654,
+          "vertices": 1308,
+          "materials": 1,
+          "min_meters": [
+            -5.0,
+            0.0,
+            -3.0725998878479004
+          ],
+          "max_meters": [
+            5.0,
+            3.9739999771118164,
+            4.414999961853027
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "947022c6b0a3ca7169c3c929c75c978bcc7ca98c839556689d6bf301300a1dd5"
+        },
+        "R1": {
+          "triangles": 294,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -5.0,
+            0.0,
+            -3.0725998878479004
+          ],
+          "max_meters": [
+            5.0,
+            3.9739999771118164,
+            4.326000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2f38b0802a25ff6ed407479e04cff3868aacb2efd1e9181148d638e557e3d0d9"
+        },
+        "R2": {
+          "triangles": 138,
+          "vertices": 276,
+          "materials": 1,
+          "min_meters": [
+            -4.179999828338623,
+            0.0,
+            -3.0725998878479004
+          ],
+          "max_meters": [
+            4.179999828338623,
+            3.8940000534057617,
+            4.326000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3fcbacfb9414ef468d2f5f3518209734e0b537d6b2a4dd831345891b5f953358"
+        },
+        "frame": {
+          "triangles": 300,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -5.0,
+            0.0,
+            -2.9649999141693115
+          ],
+          "max_meters": [
+            5.0,
+            3.2939999103546143,
+            4.1545000076293945
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0284816088685f7435131208c9aec85d42abfe0d37c03d14ae5a601e0542df71"
+        },
+        "damaged": {
+          "triangles": 318,
+          "vertices": 636,
+          "materials": 1,
+          "min_meters": [
+            -5.0,
+            0.0,
+            -3.0725998878479004
+          ],
+          "max_meters": [
+            5.0,
+            3.9739999771118164,
+            4.326000213623047
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "607735ee68c8b4ab118c68e431f70fd8a47ee1b38a0be60a3cd653e3c67efc40"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.7899999618530273,
+            0.0,
+            -2.8450000286102295
+          ],
+          "max_meters": [
+            3.7899999618530273,
+            0.9399999976158142,
+            2.8450000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6fb653a88fb7822486f94db9ce9c3434bb0bcbf235a379b43dcb19a5728ea050"
+        }
+      }
+    },
+    {
+      "id": "BLD-001338",
+      "name": "High Plateau Earth-Sheltered House",
+      "geometry_signature": "High Plateau Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001338 High Plateau Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001338_MASTER",
+          "triangles": 1054,
+          "vertices": 2108
+        },
+        "R0": {
+          "object": "BLD-001338_R0",
+          "triangles": 622,
+          "vertices": 1244
+        },
+        "R1": {
+          "object": "BLD-001338_R1",
+          "triangles": 238,
+          "vertices": 476
+        },
+        "R2": {
+          "object": "BLD-001338_R2",
+          "triangles": 94,
+          "vertices": 188
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001338_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001338_damaged",
+          "triangles": 262
+        },
+        "ruined": {
+          "object": "BLD-001338_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 622,
+          "vertices": 1244,
+          "materials": 1,
+          "min_meters": [
+            -5.525000095367432,
+            0.0,
+            -2.7648000717163086
+          ],
+          "max_meters": [
+            5.525000095367432,
+            3.2929999828338623,
+            3.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e65fba70c885119f75a1d2e91d01e6e0110eedccc327501d53947d78a7556794"
+        },
+        "R1": {
+          "triangles": 238,
+          "vertices": 476,
+          "materials": 1,
+          "min_meters": [
+            -5.525000095367432,
+            0.0,
+            -2.7648000717163086
+          ],
+          "max_meters": [
+            5.525000095367432,
+            3.2929999828338623,
+            3.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d140cb3703c831c109ad17698826f5d5cbed00b20eb23f0862a69b542ff619b"
+        },
+        "R2": {
+          "triangles": 94,
+          "vertices": 188,
+          "materials": 1,
+          "min_meters": [
+            -4.704999923706055,
+            0.0,
+            -2.7648000717163086
+          ],
+          "max_meters": [
+            4.704999923706055,
+            3.253000020980835,
+            3.0399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19e113b9df274fd68e89262a21805dc8f4888cce19aba75ac4da03391cbc1daa"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -5.525000095367432,
+            0.0,
+            -2.680000066757202
+          ],
+          "max_meters": [
+            5.525000095367432,
+            3.0880000591278076,
+            2.680000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "154fe52c1da47aea333272d871c818c86601512c8c61a274d4a2da99c2421dfe"
+        },
+        "damaged": {
+          "triangles": 262,
+          "vertices": 524,
+          "materials": 1,
+          "min_meters": [
+            -5.525000095367432,
+            0.0,
+            -2.7648000717163086
+          ],
+          "max_meters": [
+            5.525000095367432,
+            3.2929999828338623,
+            3.157053232192993
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "51773e8dd22b9e8ce47109715f421bdaba263a06779eb8c7978b09da2a3b653c"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -4.315000057220459,
+            0.0,
+            -2.559999942779541
+          ],
+          "max_meters": [
+            4.315000057220459,
+            0.8299999833106995,
+            2.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "740f005ce9b9ab6730d6aab7a027518de6af131fe8193aa8c026294bf033c507"
+        }
+      }
+    },
+    {
+      "id": "BLD-001339",
+      "name": "Coastal Arid Earth-Sheltered House",
+      "geometry_signature": "Coastal Arid Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001339 Coastal Arid Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001339_MASTER",
+          "triangles": 1332,
+          "vertices": 2664
+        },
+        "R0": {
+          "object": "BLD-001339_R0",
+          "triangles": 900,
+          "vertices": 1800
+        },
+        "R1": {
+          "object": "BLD-001339_R1",
+          "triangles": 420,
+          "vertices": 840
+        },
+        "R2": {
+          "object": "BLD-001339_R2",
+          "triangles": 164,
+          "vertices": 328
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001339_frame",
+          "triangles": 492
+        },
+        "damaged": {
+          "object": "BLD-001339_damaged",
+          "triangles": 456
+        },
+        "ruined": {
+          "object": "BLD-001339_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 900,
+          "vertices": 1800,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.651400089263916
+          ],
+          "max_meters": [
+            4.78000020980835,
+            5.747000217437744,
+            4.025000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "26f174501eb79e0f62278a74bf40a8a8e2618b9a674b04325957466034256a7f"
+        },
+        "R1": {
+          "triangles": 420,
+          "vertices": 840,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.651400089263916
+          ],
+          "max_meters": [
+            4.78000020980835,
+            5.747000217437744,
+            3.936000108718872
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "743ddada569f6c41a607c7304206a56ad95b2d0d10eb0ec8782323d7a49ecdfb"
+        },
+        "R2": {
+          "triangles": 164,
+          "vertices": 328,
+          "materials": 1,
+          "min_meters": [
+            -3.9600000381469727,
+            0.0,
+            -2.651400089263916
+          ],
+          "max_meters": [
+            3.9600000381469727,
+            5.6020002365112305,
+            3.936000108718872
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f141c2c58b2360a9ae411049c134223285f7873a64a4a8d6dba0147638b32a79"
+        },
+        "frame": {
+          "triangles": 492,
+          "vertices": 960,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.575000047683716
+          ],
+          "max_meters": [
+            4.78000020980835,
+            5.513218402862549,
+            3.7644999027252197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0677b4a8c07d1e6d7e43f30107bf87785e8a54fa2475950379ed40bb77eddbb5"
+        },
+        "damaged": {
+          "triangles": 456,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -4.78000020980835,
+            0.0,
+            -2.651400089263916
+          ],
+          "max_meters": [
+            4.78000020980835,
+            5.747000217437744,
+            3.936000108718872
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "96eb9bbfa2c1e1ab15259dc42b86b2a54d9f689b63c77db656dec8e410311e6a"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.569999933242798,
+            0.0,
+            -2.4549999237060547
+          ],
+          "max_meters": [
+            3.569999933242798,
+            0.9399999976158142,
+            2.4549999237060547
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cf320e0928e6a030ac803feda6deb50616f13a3e6acc83e475040ecf15528923"
+        }
+      }
+    },
+    {
+      "id": "BLD-001340",
+      "name": "Desert Mountain Earth-Sheltered House",
+      "geometry_signature": "Desert Mountain Earth-Sheltered House / Stepped earthen side walls and roof caps",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001340 Desert Mountain Earth-Sheltered House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001340_MASTER",
+          "triangles": 810,
+          "vertices": 1620
+        },
+        "R0": {
+          "object": "BLD-001340_R0",
+          "triangles": 498,
+          "vertices": 996
+        },
+        "R1": {
+          "object": "BLD-001340_R1",
+          "triangles": 234,
+          "vertices": 468
+        },
+        "R2": {
+          "object": "BLD-001340_R2",
+          "triangles": 90,
+          "vertices": 180
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001340_frame",
+          "triangles": 276
+        },
+        "damaged": {
+          "object": "BLD-001340_damaged",
+          "triangles": 258
+        },
+        "ruined": {
+          "object": "BLD-001340_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 498,
+          "vertices": 996,
+          "materials": 1,
+          "min_meters": [
+            -5.130000114440918,
+            0.0,
+            -2.8998000621795654
+          ],
+          "max_meters": [
+            5.130000114440918,
+            3.430999994277954,
+            3.1649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eb9694bb28331c8a7ef57365c85561e640d13024a93fab257a8ddd2f8c84cabc"
+        },
+        "R1": {
+          "triangles": 234,
+          "vertices": 468,
+          "materials": 1,
+          "min_meters": [
+            -5.130000114440918,
+            0.0,
+            -2.8998000621795654
+          ],
+          "max_meters": [
+            5.130000114440918,
+            3.430999994277954,
+            3.1649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd55fb7d3367eb2b003b889a86aa8e5c616df18ce2dded8d3e0c8ce22aaa81b4"
+        },
+        "R2": {
+          "triangles": 90,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -4.309999942779541,
+            0.0,
+            -2.8998000621795654
+          ],
+          "max_meters": [
+            4.309999942779541,
+            3.3910000324249268,
+            3.1649999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f4968e9a6dbeb4c1ceee9347b0a01f36bd2013a153c7339bc360df0a2a4e230a"
+        },
+        "frame": {
+          "triangles": 276,
+          "vertices": 540,
+          "materials": 1,
+          "min_meters": [
+            -5.130000114440918,
+            0.0,
+            -2.805000066757202
+          ],
+          "max_meters": [
+            5.130000114440918,
+            3.2260000705718994,
+            2.805000066757202
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42260001662bba5487606b44ba53b752b825f67494001a948a67da8a52d214db"
+        },
+        "damaged": {
+          "triangles": 258,
+          "vertices": 516,
+          "materials": 1,
+          "min_meters": [
+            -5.130000114440918,
+            0.0,
+            -2.8998000621795654
+          ],
+          "max_meters": [
+            5.130000114440918,
+            3.430999994277954,
+            3.282053232192993
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f258246bdf035bf3cd8f9f6296d241a0cfa4bf44725d1c5fe214cac9b9d4850d"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -3.9200000762939453,
+            0.0,
+            -2.684999942779541
+          ],
+          "max_meters": [
+            3.9200000762939453,
+            0.8299999833106995,
+            2.684999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cef2d2e1da13854e6a8ffc229ec7bbc7ed2313eaa11b16cce60ca100212639eb"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Earth-Sheltered_Houses_134_map.png",
+    "rects_pixels": {
+      "BLD-001331": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001332": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001333": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001334": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001335": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001336": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001337": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001338": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001339": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001340": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001331",
+      "BLD-001340"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}

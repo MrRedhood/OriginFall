@@ -1,0 +1,1574 @@
+{
+  "pack": "Nomadic_Seasonal_Residences_135",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001341",
+      "name": "Hot Sand Desert Nomadic Seasonal Residence",
+      "geometry_signature": "Hot Sand Desert Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001341 Hot Sand Desert Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001341_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001341_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001341_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001341_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001341_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001341_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001341_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -3.155106782913208,
+            0.0,
+            -3.1513829231262207
+          ],
+          "max_meters": [
+            3.1547939777374268,
+            4.269999980926514,
+            3.8228769302368164
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7a63195fdca6e98b7326a0a54ea2e3c38e5221b352579b2ecf196e095e4046b"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.711169958114624,
+            0.0,
+            -2.5784759521484375
+          ],
+          "max_meters": [
+            2.711169958114624,
+            3.809999942779541,
+            3.7337770462036133
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1eeeb9c104a9f46e2ea96d32e48cd0cf4c5389f047cefd97ba3b8f0064ae29b6"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.4426798820495605,
+            0.0,
+            -2.643195390701294
+          ],
+          "max_meters": [
+            2.711169958114624,
+            3.809999942779541,
+            3.7337770462036133
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "41af9e46e9732b5a4c14cdc4745b24bc538d6d9b8cf98a83f40dde0aa5fef456"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.424508810043335,
+            0.0,
+            -2.4263827800750732
+          ],
+          "max_meters": [
+            2.419224262237549,
+            1.940000057220459,
+            3.5611770153045654
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0e9fe935a65475c87f068ece9bbf6a15f02b367a4e42b32b04d284bd2d4e431a"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.711169958114624,
+            0.0,
+            -2.5784759521484375
+          ],
+          "max_meters": [
+            2.711169958114624,
+            3.809999942779541,
+            3.7337770462036133
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2bb30565c08028d1810beee26d53ec1ff6d1481ed6e9924e29e7a4d95a4f12e7"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.081700086593628,
+            0.0,
+            -1.9212000370025635
+          ],
+          "max_meters": [
+            2.529238224029541,
+            0.34040001034736633,
+            1.9212000370025635
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1df3b9ee0100a1e66d25c4a2ba1c684050ecdec1d13d699fc9755bdcbc87b807"
+        }
+      }
+    },
+    {
+      "id": "BLD-001342",
+      "name": "Rocky Desert Nomadic Seasonal Residence",
+      "geometry_signature": "Rocky Desert Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001342 Rocky Desert Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001342_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001342_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001342_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001342_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001342_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001342_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001342_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -6.678652286529541,
+            0.0,
+            -3.579798460006714
+          ],
+          "max_meters": [
+            3.5806453227996826,
+            4.730000019073486,
+            4.130548000335693
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cd4b75348853ba72a7d83b9a9a8c82ed393deaade06fa89567513563d7d80d0c"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -6.678652286529541,
+            0.0,
+            -2.932183265686035
+          ],
+          "max_meters": [
+            3.0830800533294678,
+            4.269999980926514,
+            4.04144811630249
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b502a91aa85b2bb8ea52a0e97a66ddcd6ad59a9af892f2d2f515faccb551ac08"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -6.51683235168457,
+            0.0,
+            -3.0057806968688965
+          ],
+          "max_meters": [
+            3.0830800533294678,
+            4.269999980926514,
+            4.04144811630249
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8f4c3a6472ccca7897f887b23438ca9d1f94ca3ebeb1d975b76b06670ceffc0a"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -6.215259075164795,
+            0.0,
+            -2.752101421356201
+          ],
+          "max_meters": [
+            2.753993034362793,
+            2.2699999809265137,
+            3.8688480854034424
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "929cb958a98d69c85a7c464170caf8b321ea06786b131ccb61af3d895435f6ef"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -6.678652286529541,
+            0.0,
+            -2.932183265686035
+          ],
+          "max_meters": [
+            3.0830800533294678,
+            4.269999980926514,
+            4.04144811630249
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a092dc7cf5b1c171db7d6702522755c600571c95524e869d5116f4d2df9cde3f"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.350800037384033,
+            0.0,
+            -2.1947999000549316
+          ],
+          "max_meters": [
+            2.8797247409820557,
+            0.3462800085544586,
+            2.1947999000549316
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec76371c45ec4ff3e16e6d8f380e279bcaa6baf2420d1d1b0f19d346fc3404a7"
+        }
+      }
+    },
+    {
+      "id": "BLD-001343",
+      "name": "Cold Desert Nomadic Seasonal Residence",
+      "geometry_signature": "Cold Desert Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001343 Cold Desert Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001343_MASTER",
+          "triangles": 506,
+          "vertices": 1028
+        },
+        "R0": {
+          "object": "BLD-001343_R0",
+          "triangles": 506,
+          "vertices": 1028
+        },
+        "R1": {
+          "object": "BLD-001343_R1",
+          "triangles": 176,
+          "vertices": 362
+        },
+        "R2": {
+          "object": "BLD-001343_R2",
+          "triangles": 51,
+          "vertices": 109
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001343_frame",
+          "triangles": 108
+        },
+        "damaged": {
+          "object": "BLD-001343_damaged",
+          "triangles": 170
+        },
+        "ruined": {
+          "object": "BLD-001343_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 506,
+          "vertices": 1028,
+          "materials": 1,
+          "min_meters": [
+            -3.819140672683716,
+            0.0,
+            -3.8233935832977295
+          ],
+          "max_meters": [
+            3.820164442062378,
+            4.119999885559082,
+            3.820528984069824
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b85abe95002f7cc5f489963a70e2adf53aabf46be9baf3d9761fd92fd99664fa"
+        },
+        "R1": {
+          "triangles": 176,
+          "vertices": 362,
+          "materials": 1,
+          "min_meters": [
+            -3.29328989982605,
+            0.0,
+            -3.1321048736572266
+          ],
+          "max_meters": [
+            3.29328989982605,
+            3.6600000858306885,
+            3.1321048736572266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1dea7d7286871ff079102126ed64df9a70311d14a7a8e8a2131ff51c2cd2ae27"
+        },
+        "R2": {
+          "triangles": 51,
+          "vertices": 109,
+          "materials": 1,
+          "min_meters": [
+            -2.9671518802642822,
+            0.0,
+            -3.2107203006744385
+          ],
+          "max_meters": [
+            3.29328989982605,
+            3.6600000858306885,
+            3.2107203006744385
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a766cb708874c7a5e3363d9307304e367eff32fb02dca86597d53e2dce09b24c"
+        },
+        "frame": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -2.9358327388763428,
+            0.0,
+            -2.927927017211914
+          ],
+          "max_meters": [
+            2.9322807788848877,
+            2.049999952316284,
+            2.9326260089874268
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcf7df02f08e54be6e6e110b6d0682aa5ae6e9b54eb12c7e3dede02f11de731d"
+        },
+        "damaged": {
+          "triangles": 170,
+          "vertices": 348,
+          "materials": 1,
+          "min_meters": [
+            -3.29328989982605,
+            0.0,
+            -3.1321048736572266
+          ],
+          "max_meters": [
+            3.29328989982605,
+            3.6600000858306885,
+            3.1321048736572266
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "da609b9e17ad551fa2daf2989bbcecb2cebb848c9bdcbe8dba8efa24c1d1283f"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5028998851776123,
+            0.0,
+            -1.9781999588012695
+          ],
+          "max_meters": [
+            2.883131265640259,
+            0.3521600067615509,
+            1.9781999588012695
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e103f5c5d6bc75ea2fd79844f004cefab9c4ef70c125725c6f616c4e1ea3cf23"
+        }
+      }
+    },
+    {
+      "id": "BLD-001344",
+      "name": "Salt Desert Nomadic Seasonal Residence",
+      "geometry_signature": "Salt Desert Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001344 Salt Desert Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001344_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001344_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001344_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001344_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001344_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001344_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001344_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -3.055847406387329,
+            0.0,
+            -3.0604264736175537
+          ],
+          "max_meters": [
+            5.759549617767334,
+            4.579999923706055,
+            3.7559919357299805
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f730e3d6008aa941685d13fb92184c61ca1973b8bce9827212387e88dbfe368e"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.6303200721740723,
+            0.0,
+            -2.5015828609466553
+          ],
+          "max_meters": [
+            5.759549617767334,
+            4.119999885559082,
+            3.6668920516967773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "38c15687f5566511815fd1137117127dc9cba9117df78c2927eeaa41bd216017"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -2.3698363304138184,
+            0.0,
+            -2.5643723011016846
+          ],
+          "max_meters": [
+            5.759549617767334,
+            4.119999885559082,
+            3.6668920516967773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "24e2e0153ad72a140ff5918974c5b2ea77eda7f2f4a9ea6050110a226780b871"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -2.3486592769622803,
+            0.0,
+            -2.3530523777008057
+          ],
+          "max_meters": [
+            5.596429347991943,
+            2.380000114440918,
+            3.4942920207977295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fc0d4b1f453fd6bc83861a11980b9f9a76d7d8d860fbb263e26134dc15ab7c5a"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -2.6303200721740723,
+            0.0,
+            -2.5015828609466553
+          ],
+          "max_meters": [
+            5.759549617767334,
+            4.119999885559082,
+            3.6668920516967773
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "05583664babb6f79d435df54c7db5c59a64056ee5ff2dacb6cb6151ce3b7b10b"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.023200035095215,
+            0.0,
+            -2.164400100708008
+          ],
+          "max_meters": [
+            2.6117818355560303,
+            0.3580400049686432,
+            2.164400100708008
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "550463755294e6a72c03ffa9f2707417df903444e0866d51680c8eb25ec5d054"
+        }
+      }
+    },
+    {
+      "id": "BLD-001345",
+      "name": "Oasis Margin Nomadic Seasonal Residence",
+      "geometry_signature": "Oasis Margin Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001345 Oasis Margin Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001345_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001345_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001345_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001345_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001345_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001345_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001345_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -3.47761869430542,
+            0.0,
+            -3.4770429134368896
+          ],
+          "max_meters": [
+            3.471679925918579,
+            4.489999771118164,
+            4.054745197296143
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "01c5491b0ed39ebddbe4c8bc33353cef9b2b5e7155dc8c587f95ef446dd77a0f"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.991450071334839,
+            0.0,
+            -2.8450379371643066
+          ],
+          "max_meters": [
+            2.991450071334839,
+            4.03000020980835,
+            3.9656450748443604
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ae6e6724df9bbe37b615ad3b55ba1ef15f151e5a8ab2ff13c6498abf255f3f4c"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.6952033042907715,
+            0.0,
+            -2.9164481163024902
+          ],
+          "max_meters": [
+            2.991450071334839,
+            4.03000020980835,
+            3.9656450748443604
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "45756b3ca21a8c2059023758f78bfdb43d42e48ee9def8deea95f5b658852ae5"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.671442985534668,
+            0.0,
+            -2.6728808879852295
+          ],
+          "max_meters": [
+            2.668722629547119,
+            2.1600000858306885,
+            3.7930450439453125
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "806715ca822409d2fd0dff7caa35c0c22b8791d2ad5c5ac4995b7caa1dcd3dc1"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.991450071334839,
+            0.0,
+            -2.8450379371643066
+          ],
+          "max_meters": [
+            2.991450071334839,
+            4.03000020980835,
+            3.9656450748443604
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "237e761ab3faeca8b99e81e699ed31ae5c0484742ce832b4ffa191cc9ac64fca"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2844998836517334,
+            0.0,
+            -2.0769999027252197
+          ],
+          "max_meters": [
+            2.7669458389282227,
+            0.3639200031757355,
+            2.0769999027252197
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f0113b66d9217d0b293a662bdd7adb2b76c6fbf4f7965f37b6745cd5e0a589c8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001346",
+      "name": "Wadi Terrace Nomadic Seasonal Residence",
+      "geometry_signature": "Wadi Terrace Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001346 Wadi Terrace Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001346_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001346_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001346_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001346_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001346_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001346_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001346_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -3.6852190494537354,
+            0.0,
+            -3.6847262382507324
+          ],
+          "max_meters": [
+            6.86466121673584,
+            4.400000095367432,
+            4.206350803375244
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "de84fb010de77fb136a74de4b25c3273e5915ed0521d55dd7b4cb8e9c5d551bf"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -3.1747100353240967,
+            0.0,
+            -3.0193285942077637
+          ],
+          "max_meters": [
+            6.86466121673584,
+            3.940000057220459,
+            4.117250919342041
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1dfbc2132e9b80ec417b9c7be1a37e28a995b7e65184cbf53852b6167091f2bc"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -2.8603148460388184,
+            0.0,
+            -3.0951132774353027
+          ],
+          "max_meters": [
+            6.86466121673584,
+            3.940000057220459,
+            4.117250919342041
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a05123dbb713260801c5bb96503b8fb26106a9f8fbb5d59a9899373e4c018beb"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -2.8285300731658936,
+            0.0,
+            -2.8265631198883057
+          ],
+          "max_meters": [
+            6.654327392578125,
+            1.940000057220459,
+            3.944650888442993
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b8d93d766e8413702f57d9ff7bf71ddb4f60b5f3834167e80d7e41987950b452"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -3.1747100353240967,
+            0.0,
+            -3.0193285942077637
+          ],
+          "max_meters": [
+            6.86466121673584,
+            3.940000057220459,
+            4.117250919342041
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0147aebda031ef4c11094d32a7642a7713653e1010074c5aab5f61f0f078b676"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.417099952697754,
+            0.0,
+            -1.9021999835968018
+          ],
+          "max_meters": [
+            2.7772738933563232,
+            0.36980000138282776,
+            1.9021999835968018
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5f2671a21054c3b75e952a5b8ae70531c9b35506675a9ff912f29c66dda791c7"
+        }
+      }
+    },
+    {
+      "id": "BLD-001347",
+      "name": "Semi-Arid Steppe Nomadic Seasonal Residence",
+      "geometry_signature": "Semi-Arid Steppe Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001347 Semi-Arid Steppe Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001347_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001347_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001347_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001347_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001347_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001347_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001347_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -3.245194673538208,
+            0.0,
+            -3.249854803085327
+          ],
+          "max_meters": [
+            3.2415592670440674,
+            4.340000152587891,
+            3.8897619247436523
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "098f2648264979279eaee82821b4c0542a31f65408ec40bc311871b20ffd0fe8"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.792020082473755,
+            0.0,
+            -2.6553688049316406
+          ],
+          "max_meters": [
+            2.792020082473755,
+            3.880000114440918,
+            3.800662040710449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b4ef504dfc4b1d5959422913ecf8d336fb5f7f9540c8c182769242071ebfc22e"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.5155231952667236,
+            0.0,
+            -2.722018241882324
+          ],
+          "max_meters": [
+            2.792020082473755,
+            3.880000114440918,
+            3.800662040710449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a00869ab7680c5a20b71f26608caa91fc0f4d29f4a3f8675a9dca661faf2cb2"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.494338035583496,
+            0.0,
+            -2.4916317462921143
+          ],
+          "max_meters": [
+            2.490544319152832,
+            2.2699999809265137,
+            3.6280620098114014
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9579c4532732691ec102fb9f06dd6178af8cc4398d54314e2e46e8eada39242c"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.792020082473755,
+            0.0,
+            -2.6553688049316406
+          ],
+          "max_meters": [
+            2.792020082473755,
+            3.880000114440918,
+            3.800662040710449
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "882fccbad8a69811698f0eca6c8203ef434444e3a8e1b2aa1d32c9701a720d2a"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.140199899673462,
+            0.0,
+            -2.2441999912261963
+          ],
+          "max_meters": [
+            2.7436320781707764,
+            0.37567999958992004,
+            2.2441999912261963
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0d48f8e703070d7beaab3573a06b6a6b91b58f635ada29a3356951c045ed7fa6"
+        }
+      }
+    },
+    {
+      "id": "BLD-001348",
+      "name": "High Plateau Nomadic Seasonal Residence",
+      "geometry_signature": "High Plateau Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001348 High Plateau Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001348_MASTER",
+          "triangles": 614,
+          "vertices": 1254
+        },
+        "R0": {
+          "object": "BLD-001348_R0",
+          "triangles": 614,
+          "vertices": 1254
+        },
+        "R1": {
+          "object": "BLD-001348_R1",
+          "triangles": 284,
+          "vertices": 588
+        },
+        "R2": {
+          "object": "BLD-001348_R2",
+          "triangles": 88,
+          "vertices": 190
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001348_frame",
+          "triangles": 168
+        },
+        "damaged": {
+          "object": "BLD-001348_damaged",
+          "triangles": 272
+        },
+        "ruined": {
+          "object": "BLD-001348_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 614,
+          "vertices": 1254,
+          "materials": 1,
+          "min_meters": [
+            -7.2366790771484375,
+            0.0,
+            -3.8963897228240967
+          ],
+          "max_meters": [
+            3.896243095397949,
+            4.25,
+            3.891947031021118
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4dbea5491015e0d5fef3aa0796effee490a3ff207efc9817022ebb68a6471fb7"
+        },
+        "R1": {
+          "triangles": 284,
+          "vertices": 588,
+          "materials": 1,
+          "min_meters": [
+            -7.2366790771484375,
+            0.0,
+            -3.1936192512512207
+          ],
+          "max_meters": [
+            3.3579699993133545,
+            3.7899999618530273,
+            3.1936192512512207
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cc1671cdbb8d423f48a9008040c29c0d7f618485f84fe80fd5f084e72005df9d"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 190,
+          "materials": 1,
+          "min_meters": [
+            -7.060431003570557,
+            0.0,
+            -3.2737786769866943
+          ],
+          "max_meters": [
+            3.3579699993133545,
+            3.7899999618530273,
+            3.2737786769866943
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb7af0806b030d00ebd15d7936c15b8d4afc3563c4963bb27b04103129120687"
+        },
+        "frame": {
+          "triangles": 168,
+          "vertices": 336,
+          "materials": 1,
+          "min_meters": [
+            -6.7261738777160645,
+            0.0,
+            -2.987349033355713
+          ],
+          "max_meters": [
+            2.990607261657715,
+            2.049999952316284,
+            2.9915430545806885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b96e07d1f4755e233f1454029a77ad4a2b9dc87d4a9174ea3a3bbe5e25dd6a58"
+        },
+        "damaged": {
+          "triangles": 272,
+          "vertices": 560,
+          "materials": 1,
+          "min_meters": [
+            -7.2366790771484375,
+            0.0,
+            -3.1936192512512207
+          ],
+          "max_meters": [
+            3.3579699993133545,
+            3.7899999618530273,
+            3.1936192512512207
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "884dd3713b4014d00d568cf11c7973cfbda2492751fe8c7df7dc76b36423a3b7"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.5497000217437744,
+            0.0,
+            -2.027600049972534
+          ],
+          "max_meters": [
+            2.9450385570526123,
+            0.38155999779701233,
+            2.027600049972534
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3cede9563d996dbfa2be049ba47599d50cc0dfc645499670a7a4badba56aab8"
+        }
+      }
+    },
+    {
+      "id": "BLD-001349",
+      "name": "Coastal Arid Nomadic Seasonal Residence",
+      "geometry_signature": "Coastal Arid Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001349 Coastal Arid Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001349_MASTER",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R0": {
+          "object": "BLD-001349_R0",
+          "triangles": 638,
+          "vertices": 1292
+        },
+        "R1": {
+          "object": "BLD-001349_R1",
+          "triangles": 212,
+          "vertices": 434
+        },
+        "R2": {
+          "object": "BLD-001349_R2",
+          "triangles": 87,
+          "vertices": 181
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001349_frame",
+          "triangles": 132
+        },
+        "damaged": {
+          "object": "BLD-001349_damaged",
+          "triangles": 206
+        },
+        "ruined": {
+          "object": "BLD-001349_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 638,
+          "vertices": 1292,
+          "materials": 1,
+          "min_meters": [
+            -2.974961042404175,
+            0.0,
+            -2.9718008041381836
+          ],
+          "max_meters": [
+            2.9711625576019287,
+            4.710000038146973,
+            3.693566083908081
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "870fea7543fb889df8fd2a0427616be87dba8650c807f4c8e5503836077c6ea3"
+        },
+        "R1": {
+          "triangles": 212,
+          "vertices": 434,
+          "materials": 1,
+          "min_meters": [
+            -2.5548601150512695,
+            0.0,
+            -2.429816246032715
+          ],
+          "max_meters": [
+            2.5548601150512695,
+            4.25,
+            3.604465961456299
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f171f0045d3a6bc8524c7d5a3a47ef61165ac6a150ce880938f874fd4442fdb4"
+        },
+        "R2": {
+          "triangles": 87,
+          "vertices": 181,
+          "materials": 1,
+          "min_meters": [
+            -2.301849365234375,
+            0.0,
+            -2.490804433822632
+          ],
+          "max_meters": [
+            2.5548601150512695,
+            4.25,
+            3.604465961456299
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3fdeb80db92b4fba014c0d5a4486406b7e022f0d4b45072d0a7e4a9d365774a"
+        },
+        "frame": {
+          "triangles": 132,
+          "vertices": 264,
+          "materials": 1,
+          "min_meters": [
+            -2.287266969680786,
+            0.0,
+            -2.284839153289795
+          ],
+          "max_meters": [
+            2.2825543880462646,
+            2.380000114440918,
+            3.431865930557251
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7d55e0a8b4a427f4e4ba307082aab95502791e760fd58891a488ccc63acc4d20"
+        },
+        "damaged": {
+          "triangles": 206,
+          "vertices": 420,
+          "materials": 1,
+          "min_meters": [
+            -2.5548601150512695,
+            0.0,
+            -2.429816246032715
+          ],
+          "max_meters": [
+            2.5548601150512695,
+            4.25,
+            3.604465961456299
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "481b33bbc8d3dd4682a52cbf655db56a0e44cdd380975a824e4695a56436c23d"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -1.9686000347137451,
+            0.0,
+            -1.9478000402450562
+          ],
+          "max_meters": [
+            2.456188201904297,
+            0.3874399960041046,
+            1.9478000402450562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ffa48aa8030dcaa1f7700fbca2242cc06dec46d527b8f9b2e8e9f01f97316edb"
+        }
+      }
+    },
+    {
+      "id": "BLD-001350",
+      "name": "Desert Mountain Nomadic Seasonal Residence",
+      "geometry_signature": "Desert Mountain Nomadic Seasonal Residence / Round fabric shelters, tension cords and vestibules",
+      "material": "shared regional dwelling natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001350 Desert Mountain Nomadic Seasonal Residence",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001350_MASTER",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R0": {
+          "object": "BLD-001350_R0",
+          "triangles": 746,
+          "vertices": 1518
+        },
+        "R1": {
+          "object": "BLD-001350_R1",
+          "triangles": 320,
+          "vertices": 660
+        },
+        "R2": {
+          "object": "BLD-001350_R2",
+          "triangles": 124,
+          "vertices": 262
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001350_frame",
+          "triangles": 192
+        },
+        "damaged": {
+          "object": "BLD-001350_damaged",
+          "triangles": 308
+        },
+        "ruined": {
+          "object": "BLD-001350_ruined",
+          "triangles": 120
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 746,
+          "vertices": 1518,
+          "materials": 1,
+          "min_meters": [
+            -3.4068808555603027,
+            0.0,
+            -3.404378890991211
+          ],
+          "max_meters": [
+            6.372284889221191,
+            4.619999885559082,
+            4.005695819854736
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc00d8ce9724765dda61052ab9a18f01e7ebf85505435d119667be784c19aaa2"
+        },
+        "R1": {
+          "triangles": 320,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.932159900665283,
+            0.0,
+            -2.788649797439575
+          ],
+          "max_meters": [
+            6.372284889221191,
+            4.159999847412109,
+            3.916595935821533
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "af2d88a1109e33b88c884812133cd194bff4e2d1a33c23caa24042e665e12b66"
+        },
+        "R2": {
+          "triangles": 124,
+          "vertices": 262,
+          "materials": 1,
+          "min_meters": [
+            -2.641784906387329,
+            0.0,
+            -2.858644723892212
+          ],
+          "max_meters": [
+            6.372284889221191,
+            4.159999847412109,
+            3.916595935821533
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "66cd1480034d82e5721842bde4b50c5a3a664d95a443f82aff2dab6fb3cd5619"
+        },
+        "frame": {
+          "triangles": 192,
+          "vertices": 384,
+          "materials": 1,
+          "min_meters": [
+            -2.6150805950164795,
+            0.0,
+            -2.6168835163116455
+          ],
+          "max_meters": [
+            6.182986736297607,
+            2.1600000858306885,
+            3.7439959049224854
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61c9802acf1a2c9e24b42726930a6fdd902c5e1bbb920917671e2ea77a9aef94"
+        },
+        "damaged": {
+          "triangles": 308,
+          "vertices": 632,
+          "materials": 1,
+          "min_meters": [
+            -2.932159900665283,
+            0.0,
+            -2.788649797439575
+          ],
+          "max_meters": [
+            6.372284889221191,
+            4.159999847412109,
+            3.916595935821533
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "93901b962f10cb69de9192ba94ebe7ed80a47117d90386d8847b682aa0f03dbe"
+        },
+        "ruined": {
+          "triangles": 120,
+          "vertices": 240,
+          "materials": 1,
+          "min_meters": [
+            -2.2416000366210938,
+            0.0,
+            -2.1226000785827637
+          ],
+          "max_meters": [
+            2.7578601837158203,
+            0.3933199942111969,
+            2.1226000785827637
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7beae2d99773d07da4c4d8db16d102f077b170763cdcc0fa934ed96b496ed7e8"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "reopen": "70 meshes, 10 independent gallery positions and packed images checked in Blender."
+  },
+  "map_atlas": {
+    "file": "Nomadic_Seasonal_Residences_135_map.png",
+    "rects_pixels": {
+      "BLD-001341": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001342": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001343": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001344": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001345": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001346": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001347": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001348": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001349": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001350": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "width": 640,
+    "height": 256,
+    "source": "Rendered R0 silhouettes"
+  },
+  "catalog_verification": {
+    "repository_commit": "54fa0010377ac4ad576716a5d6e7081c26b67983",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": [
+      "BLD-001341",
+      "BLD-001350"
+    ],
+    "design_scope": "Exterior visuals only. No terrain, navigation, flotation, anchors, colliders or gameplay."
+  }
+}
