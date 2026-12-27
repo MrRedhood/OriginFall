@@ -1,0 +1,1573 @@
+{
+  "pack": "Timber Longhouses 128",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001271",
+      "name": "Temperate Deciduous Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Temperate Deciduous / cross gable entry",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001271 Temperate Deciduous Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001271_MASTER",
+          "triangles": 522,
+          "vertices": 1044
+        },
+        "R0": {
+          "object": "BLD-001271_R0",
+          "triangles": 522,
+          "vertices": 1044
+        },
+        "R1": {
+          "object": "BLD-001271_R1",
+          "triangles": 286,
+          "vertices": 572
+        },
+        "R2": {
+          "object": "BLD-001271_R2",
+          "triangles": 114,
+          "vertices": 228
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001271_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001271_damaged",
+          "triangles": 266
+        },
+        "ruined": {
+          "object": "BLD-001271_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 522,
+          "vertices": 1044,
+          "materials": 1,
+          "min_meters": [
+            -6.343999862670898,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.343999862670898,
+            5.130983352661133,
+            3.9200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e6bd7d8aa70242c7a2c79414ba9cc254c980e7be8c08cd346ed8d4e741f51d3e"
+        },
+        "R1": {
+          "triangles": 286,
+          "vertices": 572,
+          "materials": 1,
+          "min_meters": [
+            -6.343999862670898,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.343999862670898,
+            5.12405252456665,
+            3.9200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7a3b617eacc6ee177185c9cd1dc7d5792b08eb23d185271a1fd883053e34d971"
+        },
+        "R2": {
+          "triangles": 114,
+          "vertices": 228,
+          "materials": 1,
+          "min_meters": [
+            -6.343999862670898,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.343999862670898,
+            5.140743732452393,
+            3.9200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6a2a4f1bb134351af00804421ec356f157ce0e3cf72d0347d7b02bbb9ee3efc3"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -6.343999862670898,
+            0.0,
+            -2.3947455883026123
+          ],
+          "max_meters": [
+            6.343999862670898,
+            3.391218423843384,
+            3.509999990463257
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7b4f92fb4c7593f6ea3ddb704106d71abdd7e44b66371f14f9e0480ed381464b"
+        },
+        "damaged": {
+          "triangles": 266,
+          "vertices": 536,
+          "materials": 1,
+          "min_meters": [
+            -6.343999862670898,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            6.343999862670898,
+            5.029994487762451,
+            3.9200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c8d126dbc9aaac632cee796cc10b53dded91456f59f25a80ae9e75da5e5c819e"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.343999862670898,
+            0.0,
+            -2.3919999599456787
+          ],
+          "max_meters": [
+            6.343999862670898,
+            1.100000023841858,
+            2.3919999599456787
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9fe37c24e93668ea42de70b69173307f12f6fb6bedd25e9d748fd7400e8f0c0b"
+        }
+      }
+    },
+    {
+      "id": "BLD-001272",
+      "name": "Boreal Conifer Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Boreal Conifer / steep ridge and stack",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001272 Boreal Conifer Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001272_MASTER",
+          "triangles": 414,
+          "vertices": 828
+        },
+        "R0": {
+          "object": "BLD-001272_R0",
+          "triangles": 414,
+          "vertices": 828
+        },
+        "R1": {
+          "object": "BLD-001272_R1",
+          "triangles": 256,
+          "vertices": 512
+        },
+        "R2": {
+          "object": "BLD-001272_R2",
+          "triangles": 88,
+          "vertices": 176
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001272_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001272_damaged",
+          "triangles": 252
+        },
+        "ruined": {
+          "object": "BLD-001272_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 414,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -5.771999835968018,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            5.771999835968018,
+            6.764999866485596,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb15dddfedd8882cfcd591578d39a18202f284048d1790cb48b05d5d59e6a788"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 512,
+          "materials": 1,
+          "min_meters": [
+            -5.771999835968018,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            5.771999835968018,
+            6.764999866485596,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d16db9e4453d8cc821167784153c04c0e650e083db584dbd6520a85f3dbd4043"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 176,
+          "materials": 1,
+          "min_meters": [
+            -5.771999835968018,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            5.771999835968018,
+            6.699999809265137,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a48f9a51ddea86b758505c893ea274a02aee1a700845b26d43d218eb53021f8a"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -5.771999835968018,
+            0.0,
+            -2.6519999504089355
+          ],
+          "max_meters": [
+            5.771999835968018,
+            3.3512184619903564,
+            2.6523940563201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a27344e66f91b1952fd08d685afe650a6d53f5a81ce5b08f2effaa27568c6584"
+        },
+        "damaged": {
+          "triangles": 252,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -5.771999835968018,
+            0.0,
+            -2.7300000190734863
+          ],
+          "max_meters": [
+            5.771999835968018,
+            6.764999866485596,
+            3.6700000762939453
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "355172b8dfd56da809f892d5f1a8f69540b3dff99bce1150ac0f85866f938f1d"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.771999835968018,
+            0.0,
+            -2.6519999504089355
+          ],
+          "max_meters": [
+            5.771999835968018,
+            1.2100000381469727,
+            2.6519999504089355
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6988a96cd7a36025683bade7a19cf778a9f9c2f1654bd81c72c4f86edeb1bf6d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001273",
+      "name": "Tropical Rainforest Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Tropical Rainforest / raised hip porch",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001273 Tropical Rainforest Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001273_MASTER",
+          "triangles": 728,
+          "vertices": 1458
+        },
+        "R0": {
+          "object": "BLD-001273_R0",
+          "triangles": 728,
+          "vertices": 1458
+        },
+        "R1": {
+          "object": "BLD-001273_R1",
+          "triangles": 336,
+          "vertices": 674
+        },
+        "R2": {
+          "object": "BLD-001273_R2",
+          "triangles": 132,
+          "vertices": 266
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001273_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-001273_damaged",
+          "triangles": 343
+        },
+        "ruined": {
+          "object": "BLD-001273_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 728,
+          "vertices": 1458,
+          "materials": 1,
+          "min_meters": [
+            -6.599999904632568,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            6.599999904632568,
+            5.94357442855835,
+            4.480000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1176de6b59d507d55bdbc7c5c2263497f5edb5f22ebbadead169efe27a65c464"
+        },
+        "R1": {
+          "triangles": 336,
+          "vertices": 674,
+          "materials": 1,
+          "min_meters": [
+            -6.599999904632568,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            6.599999904632568,
+            5.94357442855835,
+            4.21999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f5369a891c8c7fb3c1370a4350e62b1b6785814ba7c9f3a4048478153272020f"
+        },
+        "R2": {
+          "triangles": 132,
+          "vertices": 266,
+          "materials": 1,
+          "min_meters": [
+            -6.599999904632568,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            6.599999904632568,
+            5.942220687866211,
+            4.119999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "aabadc1589f0333b9c82766091345eb355171eae638e74cdc8ad2f71bb0bad2a"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -6.099364280700684,
+            0.0,
+            -2.1947455406188965
+          ],
+          "max_meters": [
+            6.093930244445801,
+            4.171218395233154,
+            3.309999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1c64333f9966db3062bf4a8b4dee8f3b8227a9b3b757acbf27c45581b3df4a75"
+        },
+        "damaged": {
+          "triangles": 343,
+          "vertices": 687,
+          "materials": 1,
+          "min_meters": [
+            -6.599999904632568,
+            0.0,
+            -2.25
+          ],
+          "max_meters": [
+            6.599999904632568,
+            5.942220687866211,
+            4.21999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbf88316f61a9f5c906921ba8f777512ba6f8ef2db26e43cde299aa6dd169402"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -5.519999980926514,
+            0.0,
+            -1.8279999494552612
+          ],
+          "max_meters": [
+            5.519999980926514,
+            0.6800000071525574,
+            1.8279999494552612
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "226987e987fa17d02cc0bb3ba3bb163e3257da9722fe463ba220bb99860a6c2e"
+        }
+      }
+    },
+    {
+      "id": "BLD-001274",
+      "name": "Monsoon Forest Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Monsoon Forest / full-width veranda",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001274 Monsoon Forest Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001274_MASTER",
+          "triangles": 400,
+          "vertices": 802
+        },
+        "R0": {
+          "object": "BLD-001274_R0",
+          "triangles": 400,
+          "vertices": 802
+        },
+        "R1": {
+          "object": "BLD-001274_R1",
+          "triangles": 236,
+          "vertices": 474
+        },
+        "R2": {
+          "object": "BLD-001274_R2",
+          "triangles": 92,
+          "vertices": 186
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001274_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001274_damaged",
+          "triangles": 243
+        },
+        "ruined": {
+          "object": "BLD-001274_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 400,
+          "vertices": 802,
+          "materials": 1,
+          "min_meters": [
+            -6.552000045776367,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            6.552000045776367,
+            5.854050636291504,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b09d82296811c66702aae49d96e1c83ac35284ce6d87d012d6fe277fd129c653"
+        },
+        "R1": {
+          "triangles": 236,
+          "vertices": 474,
+          "materials": 1,
+          "min_meters": [
+            -6.552000045776367,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            6.552000045776367,
+            5.849514484405518,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34885e607d4c8d8b78c4b78b1cb358f9ce22340ad8597f9bc1546c2de8621b0f"
+        },
+        "R2": {
+          "triangles": 92,
+          "vertices": 186,
+          "materials": 1,
+          "min_meters": [
+            -6.552000045776367,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            6.552000045776367,
+            5.849048614501953,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ec961873b1166b1cacc5d048a65949538a73d83832282f7b0b7b855b94cd17f4"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -6.552000045776367,
+            0.0,
+            -2.344745635986328
+          ],
+          "max_meters": [
+            6.552000045776367,
+            3.681218385696411,
+            3.4600000381469727
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e35a87e6642bf463efc979cf731728b2d07b3eac0c1fc3b7b3b1e5d96d551c47"
+        },
+        "damaged": {
+          "triangles": 243,
+          "vertices": 487,
+          "materials": 1,
+          "min_meters": [
+            -6.552000045776367,
+            0.0,
+            -2.4000000953674316
+          ],
+          "max_meters": [
+            6.552000045776367,
+            5.849048614501953,
+            3.7249999046325684
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ea5dcadeea1965846e2ed4a79c736d990fcc4af17b24c8248b3976ef309eca49"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.552000045776367,
+            0.0,
+            -2.3399999141693115
+          ],
+          "max_meters": [
+            6.552000045776367,
+            1.340000033378601,
+            2.3399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8fa0efefb6206857f85f01ae48fcc223732a2183d77d0dd19c07660b58e7edec"
+        }
+      }
+    },
+    {
+      "id": "BLD-001275",
+      "name": "Bamboo Grove Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Bamboo Grove / screened reed gable",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001275 Bamboo Grove Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001275_MASTER",
+          "triangles": 784,
+          "vertices": 1568
+        },
+        "R0": {
+          "object": "BLD-001275_R0",
+          "triangles": 784,
+          "vertices": 1568
+        },
+        "R1": {
+          "object": "BLD-001275_R1",
+          "triangles": 368,
+          "vertices": 736
+        },
+        "R2": {
+          "object": "BLD-001275_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001275_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-001275_damaged",
+          "triangles": 364
+        },
+        "ruined": {
+          "object": "BLD-001275_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 784,
+          "vertices": 1568,
+          "materials": 1,
+          "min_meters": [
+            -6.050000190734863,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            6.050000190734863,
+            5.010983467102051,
+            4.230000019073486
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5fafc5b200404ca303e13afbf2d936fff439a61bafeac3bd4d13ee784f4c9632"
+        },
+        "R1": {
+          "triangles": 368,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -6.050000190734863,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            6.050000190734863,
+            5.004052639007568,
+            3.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "52ef18784f08f3dc1bc8284550ef4fd22eff9f307e9f4523723d63a651a7f125"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -6.050000190734863,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            6.050000190734863,
+            5.0207438468933105,
+            3.869999885559082
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "08050ba547b490befda7fdaa25929bc7be56a4fa1131537907e94e6be6c0375c"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -5.599364280700684,
+            0.0,
+            -1.9447455406188965
+          ],
+          "max_meters": [
+            5.593930244445801,
+            3.62121844291687,
+            3.059999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7ca17996fa6c16f43a467335fc44b1a01269ac6a17d61f4304e0ea29a9eecf49"
+        },
+        "damaged": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -6.050000190734863,
+            0.0,
+            -2.0299999713897705
+          ],
+          "max_meters": [
+            6.050000190734863,
+            4.909994602203369,
+            3.9700000286102295
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bb021c6948054dd95b8d3e4406e832f4489a523fb76e54feccffc7bc9d6f19d1"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -5.070000171661377,
+            0.0,
+            -1.6330000162124634
+          ],
+          "max_meters": [
+            5.070000171661377,
+            0.6800000071525574,
+            1.6330000162124634
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7cb247304c31ece9bf8b16156163eb25c766cafbf9751bf7a98f4d61814e8a13"
+        }
+      }
+    },
+    {
+      "id": "BLD-001276",
+      "name": "Cloud Forest Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Cloud Forest / offset annex",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001276 Cloud Forest Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001276_MASTER",
+          "triangles": 528,
+          "vertices": 1060
+        },
+        "R0": {
+          "object": "BLD-001276_R0",
+          "triangles": 528,
+          "vertices": 1060
+        },
+        "R1": {
+          "object": "BLD-001276_R1",
+          "triangles": 296,
+          "vertices": 596
+        },
+        "R2": {
+          "object": "BLD-001276_R2",
+          "triangles": 88,
+          "vertices": 180
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001276_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001276_damaged",
+          "triangles": 310
+        },
+        "ruined": {
+          "object": "BLD-001276_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 528,
+          "vertices": 1060,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            5.875999927520752,
+            5.93224573135376,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e81256c1d69f96a5164e3da609e97ecf82c4cdf03046aff713f7c72dfd6b41ef"
+        },
+        "R1": {
+          "triangles": 296,
+          "vertices": 596,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            5.875999927520752,
+            5.93138313293457,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "9444c4a26004cfefaa3d43c43f5bcd47aa295551155d4eacd150eea943c99267"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 180,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            5.875999927520752,
+            5.93138313293457,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42cc1460075ae2a857da079304e8ccf4e069f160bb12eb09418b2337e192332e"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -7.949364185333252,
+            0.0,
+            -2.2447457313537598
+          ],
+          "max_meters": [
+            5.875999927520752,
+            3.9112184047698975,
+            2.252394199371338
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "050146644ea811ae97e109fa77acf212a4b115c3258f1668a1447261bd3b084e"
+        },
+        "damaged": {
+          "triangles": 310,
+          "vertices": 622,
+          "materials": 1,
+          "min_meters": [
+            -8.0,
+            0.0,
+            -2.299999952316284
+          ],
+          "max_meters": [
+            5.875999927520752,
+            5.93138313293457,
+            3.2699999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e3fb128b9c169b9f1f4a9981f76db76e1e600abf5ea35d983f513a2a4dae494b"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -5.875999927520752,
+            0.0,
+            -2.2360000610351562
+          ],
+          "max_meters": [
+            5.875999927520752,
+            1.4199999570846558,
+            2.2360000610351562
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "55ff20b453bda95fc1263731a0f03127d71240ba2a95324b63e2e5da90c71eac"
+        }
+      }
+    },
+    {
+      "id": "BLD-001277",
+      "name": "Dry Woodland Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Dry Woodland / low sun canopy",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001277 Dry Woodland Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001277_MASTER",
+          "triangles": 388,
+          "vertices": 778
+        },
+        "R0": {
+          "object": "BLD-001277_R0",
+          "triangles": 388,
+          "vertices": 778
+        },
+        "R1": {
+          "object": "BLD-001277_R1",
+          "triangles": 224,
+          "vertices": 450
+        },
+        "R2": {
+          "object": "BLD-001277_R2",
+          "triangles": 80,
+          "vertices": 162
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001277_frame",
+          "triangles": 228
+        },
+        "damaged": {
+          "object": "BLD-001277_damaged",
+          "triangles": 231
+        },
+        "ruined": {
+          "object": "BLD-001277_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 388,
+          "vertices": 778,
+          "materials": 1,
+          "min_meters": [
+            -6.760000228881836,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            6.760000228881836,
+            3.904144763946533,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "16068aee9960373c0d37ac21520a2b0a3057fd64b32927b170c47c05a80e506c"
+        },
+        "R1": {
+          "triangles": 224,
+          "vertices": 450,
+          "materials": 1,
+          "min_meters": [
+            -6.760000228881836,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            6.760000228881836,
+            3.9031240940093994,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f95b0033f342209ec794124730140435d4f25732b0fd2ba6516f7fe5a2eb5f0b"
+        },
+        "R2": {
+          "triangles": 80,
+          "vertices": 162,
+          "materials": 1,
+          "min_meters": [
+            -6.760000228881836,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            6.760000228881836,
+            3.9031240940093994,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4d2823762903a4d56771b0e67bc8a51c126d69fd8d9b1bf7be819903ca257f15"
+        },
+        "frame": {
+          "triangles": 228,
+          "vertices": 444,
+          "materials": 1,
+          "min_meters": [
+            -6.760000228881836,
+            0.0,
+            -2.044745683670044
+          ],
+          "max_meters": [
+            6.760000228881836,
+            3.0412185192108154,
+            3.1600000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "07fdac210d00ab702b1355ac81bf6417d53e540459a336c94e855cf40aab4061"
+        },
+        "damaged": {
+          "triangles": 231,
+          "vertices": 463,
+          "materials": 1,
+          "min_meters": [
+            -6.760000228881836,
+            0.0,
+            -2.0999999046325684
+          ],
+          "max_meters": [
+            6.760000228881836,
+            3.9031240940093994,
+            3.424999952316284
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2d144835bf6de006a38882c005ee60132d3430a88b8ca2326b7d1ceb06d46570"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.760000228881836,
+            0.0,
+            -2.0280001163482666
+          ],
+          "max_meters": [
+            6.760000228881836,
+            1.0,
+            2.0280001163482666
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "fb3c078b74d54bb13eb90d1d224d61b17b6932acea6dd428f33cee8b84ff4b34"
+        }
+      }
+    },
+    {
+      "id": "BLD-001278",
+      "name": "Flooded Forest Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Flooded Forest / tall piles and railings",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001278 Flooded Forest Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001278_MASTER",
+          "triangles": 808,
+          "vertices": 1616
+        },
+        "R0": {
+          "object": "BLD-001278_R0",
+          "triangles": 808,
+          "vertices": 1616
+        },
+        "R1": {
+          "object": "BLD-001278_R1",
+          "triangles": 368,
+          "vertices": 736
+        },
+        "R2": {
+          "object": "BLD-001278_R2",
+          "triangles": 152,
+          "vertices": 304
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001278_frame",
+          "triangles": 312
+        },
+        "damaged": {
+          "object": "BLD-001278_damaged",
+          "triangles": 364
+        },
+        "ruined": {
+          "object": "BLD-001278_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 808,
+          "vertices": 1616,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            6.105000019073486,
+            6.580983638763428,
+            5.079999923706055
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3b07309b1162c3fdbe676bb166ba33b5439d686e11e1472423d47ba0627f9ca"
+        },
+        "R1": {
+          "triangles": 368,
+          "vertices": 736,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            6.105000019073486,
+            6.574052810668945,
+            4.820000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d247e3f9b3ac4a82bd2d700305336d3339a192b53e5d022ead49f24d601adae1"
+        },
+        "R2": {
+          "triangles": 152,
+          "vertices": 304,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            6.105000019073486,
+            6.5907440185546875,
+            4.71999979019165
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1bf1b977844d39446aadbed8e42367bec1f5eca05b29231aea76467798d08602"
+        },
+        "frame": {
+          "triangles": 312,
+          "vertices": 612,
+          "materials": 1,
+          "min_meters": [
+            -5.649364471435547,
+            0.0,
+            -2.794745683670044
+          ],
+          "max_meters": [
+            5.643930435180664,
+            4.5912184715271,
+            3.9100000858306885
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b41bd9748d934dcd1b2941801b8cc67a7bc667531540f0aa13941eb1174a07a9"
+        },
+        "damaged": {
+          "triangles": 364,
+          "vertices": 730,
+          "materials": 1,
+          "min_meters": [
+            -6.105000019073486,
+            0.0,
+            -2.880000114440918
+          ],
+          "max_meters": [
+            6.105000019073486,
+            6.479994297027588,
+            4.820000171661377
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "89b1a01e651752402bc994ac29a51f02c66da80810380b048832557e57109121"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -5.114999771118164,
+            0.0,
+            -2.322000026702881
+          ],
+          "max_meters": [
+            5.114999771118164,
+            0.6800000071525574,
+            2.322000026702881
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "0786bf301ed2dc944cec65b7a24f8525f82d39fa0b5b24be039415538e7acb6c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001279",
+      "name": "Mountain Forest Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Mountain Forest / stone base and chimney",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001279 Mountain Forest Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001279_MASTER",
+          "triangles": 414,
+          "vertices": 828
+        },
+        "R0": {
+          "object": "BLD-001279_R0",
+          "triangles": 414,
+          "vertices": 828
+        },
+        "R1": {
+          "object": "BLD-001279_R1",
+          "triangles": 256,
+          "vertices": 512
+        },
+        "R2": {
+          "object": "BLD-001279_R2",
+          "triangles": 88,
+          "vertices": 176
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001279_frame",
+          "triangles": 204
+        },
+        "damaged": {
+          "object": "BLD-001279_damaged",
+          "triangles": 252
+        },
+        "ruined": {
+          "object": "BLD-001279_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 414,
+          "vertices": 828,
+          "materials": 1,
+          "min_meters": [
+            -6.084000110626221,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            6.084000110626221,
+            7.074999809265137,
+            3.5199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dc49a6ca0c5db5e0c325d7183449cc0e71dac285cdf8dba2d29bd4e1d295e978"
+        },
+        "R1": {
+          "triangles": 256,
+          "vertices": 512,
+          "materials": 1,
+          "min_meters": [
+            -6.084000110626221,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            6.084000110626221,
+            7.074999809265137,
+            3.5199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3553d61f3225ff822d788ae3c021ad5870ba31a2bfb1c27cd4c5e083c8ee3f16"
+        },
+        "R2": {
+          "triangles": 88,
+          "vertices": 176,
+          "materials": 1,
+          "min_meters": [
+            -6.084000110626221,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            6.084000110626221,
+            7.010000228881836,
+            3.5199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "dd5017173c5bfd2320ec9119797d232eae988a6f38847a816aa4ddf699493dad"
+        },
+        "frame": {
+          "triangles": 204,
+          "vertices": 396,
+          "materials": 1,
+          "min_meters": [
+            -6.084000110626221,
+            0.0,
+            -2.496000051498413
+          ],
+          "max_meters": [
+            6.084000110626221,
+            3.811218500137329,
+            2.502394199371338
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "311dab7215f94b22eba453eec89077bd1210ed7336208fd44e598876c4333727"
+        },
+        "damaged": {
+          "triangles": 252,
+          "vertices": 506,
+          "materials": 1,
+          "min_meters": [
+            -6.084000110626221,
+            0.0,
+            -2.5799999237060547
+          ],
+          "max_meters": [
+            6.084000110626221,
+            7.074999809265137,
+            3.5199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "425fba947ddfaea933a8aa9c7a2d6424cf6d90595e8cc6e810fe8e933a7e72e4"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.084000110626221,
+            0.0,
+            -2.496000051498413
+          ],
+          "max_meters": [
+            6.084000110626221,
+            1.5700000524520874,
+            2.496000051498413
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a94d6fe270e3ce8b8f98a2d58737c6677f61f74e027d82fa23411d7c8f7387d3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001280",
+      "name": "Fire-Adapted Woodland Timber Longhouse",
+      "geometry_signature": "Timber Longhouses \u2014 Fire-Adapted Woodland / tin roof and east wing",
+      "material": "shared timber longhouse natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001280 Fire-Adapted Woodland Timber Longhouse",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001280_MASTER",
+          "triangles": 596,
+          "vertices": 1194
+        },
+        "R0": {
+          "object": "BLD-001280_R0",
+          "triangles": 596,
+          "vertices": 1194
+        },
+        "R1": {
+          "object": "BLD-001280_R1",
+          "triangles": 316,
+          "vertices": 634
+        },
+        "R2": {
+          "object": "BLD-001280_R2",
+          "triangles": 96,
+          "vertices": 194
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001280_frame",
+          "triangles": 408
+        },
+        "damaged": {
+          "object": "BLD-001280_damaged",
+          "triangles": 319
+        },
+        "ruined": {
+          "object": "BLD-001280_ruined",
+          "triangles": 108
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 596,
+          "vertices": 1194,
+          "materials": 1,
+          "min_meters": [
+            -6.291999816894531,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            8.399999618530273,
+            4.8409833908081055,
+            2.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e128c574e74f3c5f2a43b2742b433d81230f16ac05fa51aa8c513cf3054c1aa5"
+        },
+        "R1": {
+          "triangles": 316,
+          "vertices": 634,
+          "materials": 1,
+          "min_meters": [
+            -6.291999816894531,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            8.399999618530273,
+            4.834052562713623,
+            2.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "63cf0bf55975b5798c78cac01b1d7810cc03423a88607869db4779c9a366a8ee"
+        },
+        "R2": {
+          "triangles": 96,
+          "vertices": 194,
+          "materials": 1,
+          "min_meters": [
+            -6.291999816894531,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            8.399999618530273,
+            4.850743770599365,
+            2.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4043f1a8de2fc9952ec50f15018364f3bd6965960a73991393a4fda4b0d9135"
+        },
+        "frame": {
+          "triangles": 408,
+          "vertices": 792,
+          "materials": 1,
+          "min_meters": [
+            -6.291999816894531,
+            0.0,
+            -2.1447455883026123
+          ],
+          "max_meters": [
+            8.3439302444458,
+            3.501218557357788,
+            2.1523940563201904
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b52c7fe82217affd14ca3427f661bcd0ec5388454b045c614d7f00a1f6e75781"
+        },
+        "damaged": {
+          "triangles": 319,
+          "vertices": 641,
+          "materials": 1,
+          "min_meters": [
+            -6.291999816894531,
+            0.0,
+            -2.2300000190734863
+          ],
+          "max_meters": [
+            8.399999618530273,
+            4.739994525909424,
+            2.809999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cbcd6e32342981e3383188f44c04bbf8acf284745f757fe8dfe20f01d894d584"
+        },
+        "ruined": {
+          "triangles": 108,
+          "vertices": 216,
+          "materials": 1,
+          "min_meters": [
+            -6.291999816894531,
+            0.0,
+            -2.131999969482422
+          ],
+          "max_meters": [
+            6.291999816894531,
+            1.159999966621399,
+            2.131999969482422
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6bcdd0141074c5593a14fbdc220fe2369a3c67fa2948470339b275d54ecc965"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "247517d474f69aa436b2f25338cf61db8d247d7d",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001271\u2013001280",
+    "design_scope": "Exterior art only; biome-specific timber longhouses, ground-contact pivot, no attached terrain or vegetation, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Timber_Longhouses_128_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001271": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001272": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001273": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001274": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001275": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001276": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001277": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001278": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001279": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001280": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

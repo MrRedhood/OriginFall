@@ -1,0 +1,1573 @@
+{
+  "pack": "Bamboo Family Houses 129",
+  "blender": "4.3.2",
+  "records": [
+    {
+      "id": "BLD-001281",
+      "name": "Temperate Deciduous Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Temperate Deciduous / cross gable entry",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001281 Temperate Deciduous Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001281_MASTER",
+          "triangles": 962,
+          "vertices": 1924
+        },
+        "R0": {
+          "object": "BLD-001281_R0",
+          "triangles": 962,
+          "vertices": 1924
+        },
+        "R1": {
+          "object": "BLD-001281_R1",
+          "triangles": 474,
+          "vertices": 948
+        },
+        "R2": {
+          "object": "BLD-001281_R2",
+          "triangles": 202,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001281_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001281_damaged",
+          "triangles": 454
+        },
+        "ruined": {
+          "object": "BLD-001281_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 962,
+          "vertices": 1924,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.7100000381469727
+          ],
+          "max_meters": [
+            3.299999952316284,
+            5.20098352432251,
+            4.909999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e01f489c011cc957f9b2bdaeb27426840af11d63cce56538a63d531325ab5dbe"
+        },
+        "R1": {
+          "triangles": 474,
+          "vertices": 948,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.7100000381469727
+          ],
+          "max_meters": [
+            3.299999952316284,
+            5.194052696228027,
+            4.650000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "157bee2dfa3d7b2e29e0e164ff0d4c0dde1c4bf28d691edd1c1f7fb793da5af9"
+        },
+        "R2": {
+          "triangles": 202,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.7100000381469727
+          ],
+          "max_meters": [
+            3.299999952316284,
+            5.2107439041137695,
+            4.550000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2b3002d7eb6b91ea44ab177f4d291095f8591ce990c4086066b1f21f07990fdd"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -3.0993642807006836,
+            0.0,
+            -2.6247456073760986
+          ],
+          "max_meters": [
+            3.093930244445801,
+            3.4612183570861816,
+            3.740000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f143e09c6bfb65d77a5c204e42b334aba170151a27e3eaea0b756263f9d18de1"
+        },
+        "damaged": {
+          "triangles": 454,
+          "vertices": 912,
+          "materials": 1,
+          "min_meters": [
+            -3.299999952316284,
+            0.0,
+            -2.7100000381469727
+          ],
+          "max_meters": [
+            3.299999952316284,
+            5.099994659423828,
+            4.650000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "62d8077e553c48c3cf12456548cfdfe51c3404126d4bbc357ba231c9bb9515cf"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.819999933242798,
+            0.0,
+            -2.175800085067749
+          ],
+          "max_meters": [
+            3.0431132316589355,
+            0.6800000071525574,
+            2.175800085067749
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "d7394703d8e56284fc475fdd1b6cfe2030fc94931e7a42fe80af47b0d1e1fa71"
+        }
+      }
+    },
+    {
+      "id": "BLD-001282",
+      "name": "Boreal Conifer Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Boreal Conifer / steep ridge and stack",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001282 Boreal Conifer Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001282_MASTER",
+          "triangles": 932,
+          "vertices": 1864
+        },
+        "R0": {
+          "object": "BLD-001282_R0",
+          "triangles": 932,
+          "vertices": 1864
+        },
+        "R1": {
+          "object": "BLD-001282_R1",
+          "triangles": 468,
+          "vertices": 936
+        },
+        "R2": {
+          "object": "BLD-001282_R2",
+          "triangles": 200,
+          "vertices": 400
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001282_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001282_damaged",
+          "triangles": 464
+        },
+        "ruined": {
+          "object": "BLD-001282_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 932,
+          "vertices": 1864,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.9600000381469727
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.835000038146973,
+            5.159999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4c1cf0c5e6f8609a9514df043940bd4aab99f0cc2908df5fd24faa403eb2a01e"
+        },
+        "R1": {
+          "triangles": 468,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.9600000381469727
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.835000038146973,
+            4.900000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "515135f5037edf360ff45f0a39eb52b75e9663ea5fd6c8eeae1126156b4bbc10"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 400,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.9600000381469727
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.769999980926514,
+            4.800000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1497d930c7cffaf084730405c1f9644a019f25ef0fe6207837cb42e21550b999"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.5493643283843994,
+            0.0,
+            -2.8747456073760986
+          ],
+          "max_meters": [
+            2.5439302921295166,
+            3.4212183952331543,
+            3.990000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c2863aab3b91a617c162181a8433371972c676128d56be7d91404d3d1e818930"
+        },
+        "damaged": {
+          "triangles": 464,
+          "vertices": 930,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -2.9600000381469727
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.835000038146973,
+            4.900000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f6ed0ff2d76fa207e9b926361ece8212691e19eea54573131233504830b0c181"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.325000047683716,
+            0.0,
+            -2.3907999992370605
+          ],
+          "max_meters": [
+            2.8355610370635986,
+            0.6800000071525574,
+            2.3907999992370605
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ecd9dbaf4e1aa63ab2bf90c8c4b8ce34d4f71e7040ceaede9f9a6157b3fb6b3d"
+        }
+      }
+    },
+    {
+      "id": "BLD-001283",
+      "name": "Tropical Rainforest Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Tropical Rainforest / raised hip porch",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001283 Tropical Rainforest Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001283_MASTER",
+          "triangles": 852,
+          "vertices": 1706
+        },
+        "R0": {
+          "object": "BLD-001283_R0",
+          "triangles": 852,
+          "vertices": 1706
+        },
+        "R1": {
+          "object": "BLD-001283_R1",
+          "triangles": 412,
+          "vertices": 826
+        },
+        "R2": {
+          "object": "BLD-001283_R2",
+          "triangles": 168,
+          "vertices": 338
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001283_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001283_damaged",
+          "triangles": 419
+        },
+        "ruined": {
+          "object": "BLD-001283_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 852,
+          "vertices": 1706,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.190000057220459,
+            6.014900207519531,
+            4.710000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "5835b0c79c38632b5c99985345481945301bb30a9137123b612f4a9db1bdfa0a"
+        },
+        "R1": {
+          "triangles": 412,
+          "vertices": 826,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.190000057220459,
+            6.014259338378906,
+            4.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "06125efacbdc1ad7143f22f81ae65802a993a99d7e0a6ce28f411689c9e5c408"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.190000057220459,
+            6.014259338378906,
+            4.349999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54f1b6bdebc84b72000c901194e4af80bc32f1935405a54c517a3b3ca6683975"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.9993643760681152,
+            0.0,
+            -2.424745559692383
+          ],
+          "max_meters": [
+            2.9939303398132324,
+            4.241218566894531,
+            3.5399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "20b1b180450e9b53a63c651ead64cf75612144885f897fc612198751e3309ea6"
+        },
+        "damaged": {
+          "triangles": 419,
+          "vertices": 839,
+          "materials": 1,
+          "min_meters": [
+            -3.190000057220459,
+            0.0,
+            -2.4800000190734863
+          ],
+          "max_meters": [
+            3.190000057220459,
+            6.014259338378906,
+            4.449999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "2a59f41a4ca785cbc111546613c2cfbf25a985932fbebd0663c2e33dfba7bb1d"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.7300000190734863,
+            0.0,
+            -2.0074000358581543
+          ],
+          "max_meters": [
+            2.885155200958252,
+            0.6800000071525574,
+            2.0074000358581543
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "76eb06a110975c8103c50779442d4c81590d1a65848240cf2d4764e8ab8e1312"
+        }
+      }
+    },
+    {
+      "id": "BLD-001284",
+      "name": "Monsoon Forest Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Monsoon Forest / full-width veranda",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001284 Monsoon Forest Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001284_MASTER",
+          "triangles": 852,
+          "vertices": 1706
+        },
+        "R0": {
+          "object": "BLD-001284_R0",
+          "triangles": 852,
+          "vertices": 1706
+        },
+        "R1": {
+          "object": "BLD-001284_R1",
+          "triangles": 412,
+          "vertices": 826
+        },
+        "R2": {
+          "object": "BLD-001284_R2",
+          "triangles": 168,
+          "vertices": 338
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001284_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001284_damaged",
+          "triangles": 419
+        },
+        "ruined": {
+          "object": "BLD-001284_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 852,
+          "vertices": 1706,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            5.91939640045166,
+            4.860000133514404
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "a3ed4e33f1c1ea573d87af20933a71f8b9d3aa31305525e1426b5ffd83be1be8"
+        },
+        "R1": {
+          "triangles": 412,
+          "vertices": 826,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            5.912442207336426,
+            4.599999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1d0e5a52c7c841a8764cece0f0c34fa517e0a1997eedd943260319aa5840f773"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            5.909999847412109,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7f9c99e500f6a7c4a624d04c9e67347534e9f61bee98da99ff0e9bbc1630c171"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -3.2993643283843994,
+            0.0,
+            -2.5747456550598145
+          ],
+          "max_meters": [
+            3.2939302921295166,
+            3.751218557357788,
+            3.690000057220459
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f81525d0596e2d77ea7c3623a13106ce0eb6da4ece5f19d61e1487132a69da40"
+        },
+        "damaged": {
+          "triangles": 419,
+          "vertices": 839,
+          "materials": 1,
+          "min_meters": [
+            -3.5199999809265137,
+            0.0,
+            -2.630000114440918
+          ],
+          "max_meters": [
+            3.5199999809265137,
+            5.909999847412109,
+            4.599999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ed2a473540ff1b2f764ab4648da08fb868851a09c867239fbe5673434212b53e"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -3.0,
+            0.0,
+            -2.1328001022338867
+          ],
+          "max_meters": [
+            3.1386237144470215,
+            0.6800000071525574,
+            2.1328001022338867
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e620587fa756a5088e91067ffad57f1757bd547f8724ad0e8905507910605451"
+        }
+      }
+    },
+    {
+      "id": "BLD-001285",
+      "name": "Bamboo Grove Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Bamboo Grove / screened reed gable",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001285 Bamboo Grove Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001285_MASTER",
+          "triangles": 932,
+          "vertices": 1864
+        },
+        "R0": {
+          "object": "BLD-001285_R0",
+          "triangles": 932,
+          "vertices": 1864
+        },
+        "R1": {
+          "object": "BLD-001285_R1",
+          "triangles": 444,
+          "vertices": 888
+        },
+        "R2": {
+          "object": "BLD-001285_R2",
+          "triangles": 188,
+          "vertices": 376
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001285_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001285_damaged",
+          "triangles": 440
+        },
+        "ruined": {
+          "object": "BLD-001285_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 932,
+          "vertices": 1864,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            2.640000104904175,
+            5.080983638763428,
+            4.460000038146973
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "85e55e043fd07a8f537f7d23fe12a9f9333eec2280cb0d271e887d3011074d2a"
+        },
+        "R1": {
+          "triangles": 444,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            2.640000104904175,
+            5.074052810668945,
+            4.199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f871da230077a7e1ab04e4e05e161b8463fea55bec6c97b8606b8316e5a1571b"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 376,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            2.640000104904175,
+            5.0907440185546875,
+            4.099999904632568
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c83e09abdde87f3e4aaffba3e411df5396530a3f5575ffe553c24e26d3269638"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.4993643760681152,
+            0.0,
+            -2.174745559692383
+          ],
+          "max_meters": [
+            2.4939303398132324,
+            3.691218376159668,
+            3.2899999618530273
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "61fb8202016a61fa6a60785ee978c573571084dba1431bea511011358845b740"
+        },
+        "damaged": {
+          "triangles": 440,
+          "vertices": 882,
+          "materials": 1,
+          "min_meters": [
+            -2.640000104904175,
+            0.0,
+            -2.259999990463257
+          ],
+          "max_meters": [
+            2.640000104904175,
+            4.979994297027588,
+            4.199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e4f6f3a7356db9632f18f86c776f38684a774b5515ce0cb9e620b546e36c86fc"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.2799999713897705,
+            0.0,
+            -1.812399983406067
+          ],
+          "max_meters": [
+            2.462707281112671,
+            0.6800000071525574,
+            1.812399983406067
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e40f36de3535acf25464488f287631b8d671e8def69b8273904a7f72fb9511d3"
+        }
+      }
+    },
+    {
+      "id": "BLD-001286",
+      "name": "Cloud Forest Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Cloud Forest / offset annex",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001286 Cloud Forest Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001286_MASTER",
+          "triangles": 1016,
+          "vertices": 2036
+        },
+        "R0": {
+          "object": "BLD-001286_R0",
+          "triangles": 1016,
+          "vertices": 2036
+        },
+        "R1": {
+          "object": "BLD-001286_R1",
+          "triangles": 508,
+          "vertices": 1020
+        },
+        "R2": {
+          "object": "BLD-001286_R2",
+          "triangles": 200,
+          "vertices": 404
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001286_frame",
+          "triangles": 540
+        },
+        "damaged": {
+          "object": "BLD-001286_damaged",
+          "triangles": 522
+        },
+        "ruined": {
+          "object": "BLD-001286_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1016,
+          "vertices": 2036,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            2.805000066757202,
+            6.004770278930664,
+            4.760000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cdcfd297bfc1f8aea96434f052027576a1a43a5895c1f9abfcf37f366d73517c"
+        },
+        "R1": {
+          "triangles": 508,
+          "vertices": 1020,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            2.805000066757202,
+            6.004770278930664,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bd7466c1b523a99d346e58a838e3d7ee2ad6b4b7d516c9e3fb2637b1718c6007"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 404,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            2.805000066757202,
+            6.004770278930664,
+            4.400000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "54563ec8a8d1d53eb235579de9251d06463fa0fa1950c8f570ee1f058515575f"
+        },
+        "frame": {
+          "triangles": 540,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -4.849364280700684,
+            0.0,
+            -2.474745750427246
+          ],
+          "max_meters": [
+            2.643930196762085,
+            3.9812185764312744,
+            3.5899999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "554cf3d830f9dbbfa6d66515e2f20fe4c68510bac355327e0e42ed084ad725c8"
+        },
+        "damaged": {
+          "triangles": 522,
+          "vertices": 1046,
+          "materials": 1,
+          "min_meters": [
+            -4.900000095367432,
+            0.0,
+            -2.5299999713897705
+          ],
+          "max_meters": [
+            2.805000066757202,
+            6.004770278930664,
+            4.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "354facea9978e5854ecfac328ec7eb6daa4732c352238b47c67c117ddf58231d"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.4149999618530273,
+            0.0,
+            -2.046799898147583
+          ],
+          "max_meters": [
+            2.6996445655822754,
+            0.6800000071525574,
+            2.046799898147583
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "34f622b059535d5c236bbe2007eae5e6c7d4ffbce494559485a49b56159d310c"
+        }
+      }
+    },
+    {
+      "id": "BLD-001287",
+      "name": "Dry Woodland Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Dry Woodland / low sun canopy",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001287 Dry Woodland Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001287_MASTER",
+          "triangles": 828,
+          "vertices": 1658
+        },
+        "R0": {
+          "object": "BLD-001287_R0",
+          "triangles": 828,
+          "vertices": 1658
+        },
+        "R1": {
+          "object": "BLD-001287_R1",
+          "triangles": 412,
+          "vertices": 826
+        },
+        "R2": {
+          "object": "BLD-001287_R2",
+          "triangles": 168,
+          "vertices": 338
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001287_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001287_damaged",
+          "triangles": 419
+        },
+        "ruined": {
+          "object": "BLD-001287_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 828,
+          "vertices": 1658,
+          "materials": 1,
+          "min_meters": [
+            -3.740000009536743,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.740000009536743,
+            3.973874807357788,
+            4.559999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ccc7ea43226d0b2d400d2c0cac587e4936dd33e401509869d38259bb132ae480"
+        },
+        "R1": {
+          "triangles": 412,
+          "vertices": 826,
+          "materials": 1,
+          "min_meters": [
+            -3.740000009536743,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.740000009536743,
+            3.973874807357788,
+            4.300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b53b83cd6bea2fbb012f0ff8e78bbb8f7851cb484f38f68aff51b5269848ec0d"
+        },
+        "R2": {
+          "triangles": 168,
+          "vertices": 338,
+          "materials": 1,
+          "min_meters": [
+            -3.740000009536743,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.740000009536743,
+            3.973874807357788,
+            4.199999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "c4c847b0579d790f220a3487152ae99aae79246f41f7763ba8caa6a92dc316f2"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -3.4993643760681152,
+            0.0,
+            -2.2747457027435303
+          ],
+          "max_meters": [
+            3.4939303398132324,
+            3.1112184524536133,
+            3.390000104904175
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "8ac5958674c715661c44b8a2ea0905171af3b4e7b8863a0cdcc355abe0cb7e08"
+        },
+        "damaged": {
+          "triangles": 419,
+          "vertices": 839,
+          "materials": 1,
+          "min_meters": [
+            -3.740000009536743,
+            0.0,
+            -2.3299999237060547
+          ],
+          "max_meters": [
+            3.740000009536743,
+            3.973874807357788,
+            4.300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "bcd5c9afefc6c15698d0c752f80c59e9e8632f551f41e6cb2bd651a18db2a585"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -3.180000066757202,
+            0.0,
+            -1.8904000520706177
+          ],
+          "max_meters": [
+            3.180000066757202,
+            0.6800000071525574,
+            1.8904000520706177
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "19c83716e47aeb3d3f64464e5cc58512d9ee298fe20c37cf37709b7a6d9c1749"
+        }
+      }
+    },
+    {
+      "id": "BLD-001288",
+      "name": "Flooded Forest Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Flooded Forest / tall piles and railings",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001288 Flooded Forest Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001288_MASTER",
+          "triangles": 932,
+          "vertices": 1864
+        },
+        "R0": {
+          "object": "BLD-001288_R0",
+          "triangles": 932,
+          "vertices": 1864
+        },
+        "R1": {
+          "object": "BLD-001288_R1",
+          "triangles": 444,
+          "vertices": 888
+        },
+        "R2": {
+          "object": "BLD-001288_R2",
+          "triangles": 188,
+          "vertices": 376
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001288_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001288_damaged",
+          "triangles": 440
+        },
+        "ruined": {
+          "object": "BLD-001288_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 932,
+          "vertices": 1864,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.6509833335876465,
+            5.309999942779541
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "42417a679d83c23d0a4c9a35f338e82fc4cbeda93477d96250102491b688e5b0"
+        },
+        "R1": {
+          "triangles": 444,
+          "vertices": 888,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.644052505493164,
+            5.050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "1afc358801bb57b2fd618389553268b2a694c3e6d83f97ae2398817abe691943"
+        },
+        "R2": {
+          "triangles": 188,
+          "vertices": 376,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.660743713378906,
+            4.949999809265137
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b29873e2ae387a3af65272370073c79de261aa087a8d879d450b85bc4e031115"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.5493643283843994,
+            0.0,
+            -3.0247457027435303
+          ],
+          "max_meters": [
+            2.5439302921295166,
+            4.661218643188477,
+            4.139999866485596
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "624215e0f6c42a9ab9a39ae263c8e2a8fbdd69932d3c49acad9f7ffe40b6dcfc"
+        },
+        "damaged": {
+          "triangles": 440,
+          "vertices": 882,
+          "materials": 1,
+          "min_meters": [
+            -2.694999933242798,
+            0.0,
+            -3.109999895095825
+          ],
+          "max_meters": [
+            2.694999933242798,
+            6.549994468688965,
+            5.050000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eaad7b94dece53621504aedec115e88586e8f4bb1520decee8aaef57a03eb102"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.325000047683716,
+            0.0,
+            -2.5197999477386475
+          ],
+          "max_meters": [
+            2.909029722213745,
+            0.6800000071525574,
+            2.5197999477386475
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "4473eea86a812c3989def4369b935fe179f321d6735e34eb979f166ff86a341a"
+        }
+      }
+    },
+    {
+      "id": "BLD-001289",
+      "name": "Mountain Forest Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Mountain Forest / stone base and chimney",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001289 Mountain Forest Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001289_MASTER",
+          "triangles": 956,
+          "vertices": 1912
+        },
+        "R0": {
+          "object": "BLD-001289_R0",
+          "triangles": 956,
+          "vertices": 1912
+        },
+        "R1": {
+          "object": "BLD-001289_R1",
+          "triangles": 468,
+          "vertices": 936
+        },
+        "R2": {
+          "object": "BLD-001289_R2",
+          "triangles": 200,
+          "vertices": 400
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001289_frame",
+          "triangles": 336
+        },
+        "damaged": {
+          "object": "BLD-001289_damaged",
+          "triangles": 464
+        },
+        "ruined": {
+          "object": "BLD-001289_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 956,
+          "vertices": 1912,
+          "materials": 1,
+          "min_meters": [
+            -3.0250000953674316,
+            0.0,
+            -2.809999942779541
+          ],
+          "max_meters": [
+            3.0250000953674316,
+            7.144999980926514,
+            5.010000228881836
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "49f3a8e62daf59a65bc01e929bd7bc9d4375055a57604a09dbdb586f8198d4dd"
+        },
+        "R1": {
+          "triangles": 468,
+          "vertices": 936,
+          "materials": 1,
+          "min_meters": [
+            -3.0250000953674316,
+            0.0,
+            -2.809999942779541
+          ],
+          "max_meters": [
+            3.0250000953674316,
+            7.144999980926514,
+            4.75
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "3d7a6819d6be4c7d68214a8e18cddfb17678d659e4a3c74451e6428d8486c135"
+        },
+        "R2": {
+          "triangles": 200,
+          "vertices": 400,
+          "materials": 1,
+          "min_meters": [
+            -3.0250000953674316,
+            0.0,
+            -2.809999942779541
+          ],
+          "max_meters": [
+            3.0250000953674316,
+            7.079999923706055,
+            4.650000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "952b23c95f09e5f98a5d40d3f67900b91e455b31f6390f5daa36acfbc3696aa9"
+        },
+        "frame": {
+          "triangles": 336,
+          "vertices": 660,
+          "materials": 1,
+          "min_meters": [
+            -2.8493642807006836,
+            0.0,
+            -2.724745750427246
+          ],
+          "max_meters": [
+            2.843930244445801,
+            3.881218433380127,
+            3.8399999141693115
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "b44979343a8150ba1bde2539424b35260f1cd405457ff8800b3078764ec084df"
+        },
+        "damaged": {
+          "triangles": 464,
+          "vertices": 930,
+          "materials": 1,
+          "min_meters": [
+            -3.0250000953674316,
+            0.0,
+            -2.809999942779541
+          ],
+          "max_meters": [
+            3.0250000953674316,
+            7.144999980926514,
+            4.75
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "88a3bb1d6fd9ea831af2399c342d427048511b4c5c0efac55d2165dcac514423"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.5950000286102295,
+            0.0,
+            -2.2618000507354736
+          ],
+          "max_meters": [
+            2.9420924186706543,
+            0.6800000071525574,
+            2.2618000507354736
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f58c51aa0278156f217e1277b1e405153c06cdfa57e3605aa8cdf6c9218a3419"
+        }
+      }
+    },
+    {
+      "id": "BLD-001290",
+      "name": "Fire-Adapted Woodland Bamboo Family House",
+      "geometry_signature": "Bamboo Family Houses \u2014 Fire-Adapted Woodland / tin roof and east wing",
+      "material": "shared bamboo family house natural bark and facade atlas, albedo and normal",
+      "source": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+      "source_collection": "BLD-001290 Fire-Adapted Woodland Bamboo Family House",
+      "lods": {
+        "MASTER": {
+          "object": "BLD-001290_MASTER",
+          "triangles": 1072,
+          "vertices": 2146
+        },
+        "R0": {
+          "object": "BLD-001290_R0",
+          "triangles": 1072,
+          "vertices": 2146
+        },
+        "R1": {
+          "object": "BLD-001290_R1",
+          "triangles": 540,
+          "vertices": 1082
+        },
+        "R2": {
+          "object": "BLD-001290_R2",
+          "triangles": 220,
+          "vertices": 442
+        }
+      },
+      "states": {
+        "frame": {
+          "object": "BLD-001290_frame",
+          "triangles": 540
+        },
+        "damaged": {
+          "object": "BLD-001290_damaged",
+          "triangles": 543
+        },
+        "ruined": {
+          "object": "BLD-001290_ruined",
+          "triangles": 144
+        }
+      },
+      "game_ready": {
+        "R0": {
+          "triangles": 1072,
+          "vertices": 2146,
+          "materials": 1,
+          "min_meters": [
+            -3.244999885559082,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            5.300000190734863,
+            4.910983562469482,
+            4.659999847412109
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "47c580a71becbe907f9e53a78035b08ed526cd7016eb427e34defa4f1389f4d1"
+        },
+        "R1": {
+          "triangles": 540,
+          "vertices": 1082,
+          "materials": 1,
+          "min_meters": [
+            -3.244999885559082,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            5.300000190734863,
+            4.904052734375,
+            4.400000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "7e5f935c9b02b653d28ba4eb9f4337baedba9fffc1934531a10ec44996662c5c"
+        },
+        "R2": {
+          "triangles": 220,
+          "vertices": 442,
+          "materials": 1,
+          "min_meters": [
+            -3.244999885559082,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            5.300000190734863,
+            4.920743942260742,
+            4.300000190734863
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "e08a7ee7a4f92f639d652e4aed30d5c8a8b6d5d6eb0debd43ce892ae31f5d431"
+        },
+        "frame": {
+          "triangles": 540,
+          "vertices": 1056,
+          "materials": 1,
+          "min_meters": [
+            -3.0493643283843994,
+            0.0,
+            -2.3747456073760986
+          ],
+          "max_meters": [
+            5.243930339813232,
+            3.571218490600586,
+            3.490000009536743
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "eaf025d32e2914d25cda305d9fd11590757753a29b87d1930f839c184087b3e3"
+        },
+        "damaged": {
+          "triangles": 543,
+          "vertices": 1089,
+          "materials": 1,
+          "min_meters": [
+            -3.244999885559082,
+            0.0,
+            -2.4600000381469727
+          ],
+          "max_meters": [
+            5.300000190734863,
+            4.809994697570801,
+            4.400000095367432
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "f59c819cb682f7d1ca549fcd57d4bc603aa4ca4967a86ce2bd9e94fe94736045"
+        },
+        "ruined": {
+          "triangles": 144,
+          "vertices": 288,
+          "materials": 1,
+          "min_meters": [
+            -2.7750000953674316,
+            0.0,
+            -1.968400001525879
+          ],
+          "max_meters": [
+            2.8906655311584473,
+            0.6800000071525574,
+            1.968400001525879
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "ba800107930ee813b95dd22d1bf5e633552482bc1062d7cc176d8cc8754a1c15"
+        }
+      }
+    }
+  ],
+  "note": "Exterior meshes only; no game implementation or measured Android FPS. R0-R2 and three state proxies; shared atlas.",
+  "asset_validation": {
+    "placement": "60 isolated meshes, ground Y=0, no terrain or vegetation",
+    "glb_format": "glTF2, 60 named meshes, 1 shared material and 2 atlas textures",
+    "godot_import": "Godot 4.8 stable headless GL Compatibility, all 60 triangle counts match",
+    "unique_mesh_digests": 60,
+    "degenerate_triangles": 0,
+    "android_performance": "Asset budgets only. No device measurements.",
+    "state_visual_review": "Actual intact, condition and distance LOD renders reviewed.",
+    "reopen": "GALLERY_NON_OVERLAP 10 70 meshes reopened with packed atlas",
+    "master_gallery": "Actual reopened source MASTER AABB check: 10 independent footprints, no pair overlapping; max 20 x 18 m, gallery spacing 39 m."
+  },
+  "catalog_verification": {
+    "repository_commit": "247517d474f69aa436b2f25338cf61db8d247d7d",
+    "source_blob_sha": "b9c307fbc345de21a0924a80302bdeda3cdc21ec",
+    "source_path": "docs/buildings/originfall_buildings_mega_batch_031_060.md.gz",
+    "source_ids": "BLD-001281\u2013001290",
+    "design_scope": "Exterior art only; biome-specific bamboo family houses, ground-contact pivot, no attached terrain or vegetation, varied material and silhouette. No real structural or hazard resistance certification, interiors, occupancy, or game implementation."
+  },
+  "map_atlas": {
+    "file": "Bamboo_Family_Houses_129_map.png",
+    "width": 640,
+    "height": 256,
+    "rects_pixels": {
+      "BLD-001281": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "BLD-001282": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "BLD-001283": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "BLD-001284": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "BLD-001285": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "BLD-001286": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "BLD-001287": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "BLD-001288": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "BLD-001289": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "BLD-001290": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    "source": "actual rendered R0 transparent exterior"
+  }
+}

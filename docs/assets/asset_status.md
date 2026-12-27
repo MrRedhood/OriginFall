@@ -2,9 +2,9 @@
 
 **Asset creation only authorized on 26 December 2026. Game implementation remains planning-only.**
 
-**Verified primary exterior models: 1270.** 7620 named runtime meshes, plus 1270 transparent map icons (all 1270 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
+**Verified primary exterior models: 1300.** 7800 named runtime meshes, plus 1300 transparent map icons (all 1300 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 35. Combined primary asset count: 1923.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 35. Combined primary asset count: 1953.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
@@ -2448,6 +2448,57 @@ Independent whole-catalog actual runtime audit identified 16 published R2 meshes
 
 [Blender source](../../assets/blender/buildings/Canopy_Platform_Dwellings_127.blend) · [Runtime GLB](../../assets/runtime/buildings/Canopy_Platform_Dwellings_127.glb) · [Actual intact sheet](../../assets/qa/canopy_platform_dwellings_127_contact.jpg) · [Condition sheet](../../assets/qa/canopy_platform_dwellings_127_states.jpg) · [Distance LOD sheet](../../assets/qa/canopy_platform_dwellings_127_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Canopy_Platform_Dwellings_127_map.png) · [QA manifest](../../assets/qa/canopy_platform_dwellings_127_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Raised dwellings with freestanding timber or stone supports, split railings and ladder access. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
 
+## ✅ Created primary exterior shells (Batch 128: Timber Longhouses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001271 | Temperate Deciduous Timber Longhouse | 522 | 286 | 114 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001272 | Boreal Conifer Timber Longhouse | 414 | 256 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001273 | Tropical Rainforest Timber Longhouse | 728 | 336 | 132 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001274 | Monsoon Forest Timber Longhouse | 400 | 236 | 92 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001275 | Bamboo Grove Timber Longhouse | 784 | 368 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001276 | Cloud Forest Timber Longhouse | 528 | 296 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001277 | Dry Woodland Timber Longhouse | 388 | 224 | 80 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001278 | Flooded Forest Timber Longhouse | 808 | 368 | 152 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001279 | Mountain Forest Timber Longhouse | 414 | 256 | 88 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001280 | Fire-Adapted Woodland Timber Longhouse | 596 | 316 | 96 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Timber_Longhouses_128.blend) · [Runtime GLB](../../assets/runtime/buildings/Timber_Longhouses_128.glb) · [Actual intact sheet](../../assets/qa/timber_longhouses_128_contact.jpg) · [Condition sheet](../../assets/qa/timber_longhouses_128_states.jpg) · [Distance LOD sheet](../../assets/qa/timber_longhouses_128_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Timber_Longhouses_128_map.png) · [QA manifest](../../assets/qa/timber_longhouses_128_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Long timber halls with repeated bays, covered entries and raised variants. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 129: Bamboo Family Houses)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001281 | Temperate Deciduous Bamboo Family House | 962 | 474 | 202 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001282 | Boreal Conifer Bamboo Family House | 932 | 468 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001283 | Tropical Rainforest Bamboo Family House | 852 | 412 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001284 | Monsoon Forest Bamboo Family House | 852 | 412 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001285 | Bamboo Grove Bamboo Family House | 932 | 444 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001286 | Cloud Forest Bamboo Family House | 1016 | 508 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001287 | Dry Woodland Bamboo Family House | 828 | 412 | 168 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001288 | Flooded Forest Bamboo Family House | 932 | 444 | 188 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001289 | Mountain Forest Bamboo Family House | 956 | 468 | 200 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001290 | Fire-Adapted Woodland Bamboo Family House | 1072 | 540 | 220 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Bamboo_Family_Houses_129.blend) · [Runtime GLB](../../assets/runtime/buildings/Bamboo_Family_Houses_129.glb) · [Actual intact sheet](../../assets/qa/bamboo_family_houses_129_contact.jpg) · [Condition sheet](../../assets/qa/bamboo_family_houses_129_states.jpg) · [Distance LOD sheet](../../assets/qa/bamboo_family_houses_129_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Bamboo_Family_Houses_129_map.png) · [QA manifest](../../assets/qa/bamboo_family_houses_129_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Reed screens, bamboo ribs and raised family verandas. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
+## ✅ Created primary exterior shells (Batch 130: Forest Edge Lodges)
+
+| Status | ID | Name | R0 triangles | R1 | R2 | State and map asset coverage |
+|---|---|---|---:|---:|---:|---|
+| ✅ | BLD-001291 | Temperate Deciduous Forest Edge Lodge | 612 | 362 | 164 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001292 | Boreal Conifer Forest Edge Lodge | 490 | 342 | 156 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001293 | Tropical Rainforest Forest Edge Lodge | 856 | 474 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001294 | Monsoon Forest Forest Edge Lodge | 410 | 280 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001295 | Bamboo Grove Forest Edge Lodge | 912 | 506 | 228 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001296 | Cloud Forest Forest Edge Lodge | 464 | 310 | 136 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001297 | Dry Woodland Forest Edge Lodge | 478 | 300 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001298 | Flooded Forest Forest Edge Lodge | 856 | 474 | 208 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001299 | Mountain Forest Forest Edge Lodge | 624 | 374 | 176 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+| ✅ | BLD-001300 | Fire-Adapted Woodland Forest Edge Lodge | 532 | 330 | 144 | Primary exterior verified with 3 mesh LODs, frame/damage/ruin and R3 map icon. Game integration and physical Android FPS remain pending. |
+
+[Blender source](../../assets/blender/buildings/Forest_Edge_Lodges_130.blend) · [Runtime GLB](../../assets/runtime/buildings/Forest_Edge_Lodges_130.glb) · [Actual intact sheet](../../assets/qa/forest_edge_lodges_130_contact.jpg) · [Condition sheet](../../assets/qa/forest_edge_lodges_130_states.jpg) · [Distance LOD sheet](../../assets/qa/forest_edge_lodges_130_lods.jpg) · [R3 atlas](../../assets/runtime/map_icons/Forest_Edge_Lodges_130_map.png) · [QA manifest](../../assets/qa/forest_edge_lodges_130_manifest.json). Ten primary exteriors, 60 actual Godot imports and unique geometry hashes. Forest lodges with attached wings, covered entries and chimneys. All 60 meshes tested individually with ground level at zero. No terrain or vegetation included. Exterior art only. No game simulation or physical-device FPS.
+
 ## Verification and next step
 
-Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001271 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
+Each completed pack has its own recorded mesh counts, exact per-LOD triangle ranges, visual QA and Godot import evidence in the linked manifests and tables above. Source materials and shared atlases are validated per pack; these are asset-level checks, not whole-game benchmarks. Android 7/3GB framerate cannot yet be measured without the actual game and physical device. User explicitly wants detailed realistic art, so iterate on natural source textures, silhouettes and appropriate construction/weather variants; no claims beyond actual validated models. Next BLD-001301 onward plus source-specific state refinements, follow production playbook. Notify only after 100 completed primary assets, deeper audit at 1,000.
