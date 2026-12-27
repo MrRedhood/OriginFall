@@ -1,0 +1,97 @@
+[
+  {
+    "id": "PRS-000001",
+    "name": "Geological survey outcrop",
+    "queue_row": "| 8 | ⬜ | Geological survey outcrop | Stone Age onward | Provides visible clues to discover deposits before mining |"
+  },
+  {
+    "id": "PRS-000002",
+    "name": "Coal seam outcrop",
+    "queue_row": "| 1 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Coal seam outcrop | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |"
+  },
+  {
+    "id": "PRS-000003",
+    "name": "Gold-bearing quartz vein outcrop",
+    "queue_row": "| 5 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Gold-bearing quartz vein outcrop | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |"
+  },
+  {
+    "id": "PRS-000004",
+    "name": "Diamond-bearing kimberlite outcrop",
+    "queue_row": "| 15 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Diamond-bearing kimberlite outcrop | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |"
+  },
+  {
+    "id": "PRS-000005",
+    "name": "Aetherite",
+    "queue_row": "| 1 | ⬜ Review/create | Aetherite | Skyfall impactite | Light structural alloy additive | Rare impact crater | Aetherite ore → purifier → alloy foundry |"
+  },
+  {
+    "id": "PRS-000006",
+    "name": "Lumicopper",
+    "queue_row": "| 3 | ⬜ Review/create | Lumicopper | Copper sulfide caverns | Low-power luminous signaling conductor | Subterranean | Lumicopper ore → refining → beacon wire |"
+  },
+  {
+    "id": "PRS-000007",
+    "name": "Cryosteel ore",
+    "queue_row": "| 4 | ⬜ Review/create | Cryosteel ore | Polar iron deposits | Cold-toughened steel and refrigeration frames | Polar mountains | Cryosteel ore → furnace → quench line |"
+  },
+  {
+    "id": "PRS-000008",
+    "name": "Verdantite",
+    "queue_row": "| 5 | ⬜ Review/create | Verdantite | Ancient forest geodes | Slow-release soil mineral conditioner | Deep forests | Verdantite geode → mill → fertilizer blend |"
+  },
+  {
+    "id": "PRS-000009",
+    "name": "Stormsilver",
+    "queue_row": "| 6 | ⬜ Review/create | Stormsilver | Thunderplain placer veins | Surge-resistant conductive contacts | Storm plains | Stormsilver ore → electrolytic refinery → contacts |"
+  },
+  {
+    "id": "PRS-000010",
+    "name": "Duskium",
+    "queue_row": "| 7 | ⬜ Review/create | Duskium | Volcanic shadow glass ore | Heat-shield coating and furnace liners | Volcanic | Duskium ore → ceramic smelter → coating |"
+  },
+  {
+    "id": "PRS-000011",
+    "name": "Tidelith",
+    "queue_row": "| 8 | ⬜ Review/create | Tidelith | Coastal mineral nodules | Corrosion-resistant hull fittings | Coastal shelves | Tidelith nodules → desalination wash → casting |"
+  },
+  {
+    "id": "PRS-000012",
+    "name": "Mistquartz",
+    "queue_row": "| 11 | ⬜ Review/create | Mistquartz | Cloud forest quartz | Humidity-sensing ceramic | Cloud forests | Mistquartz → cut → sensor ceramic |"
+  },
+  {
+    "id": "PRS-000013",
+    "name": "Embernickel",
+    "queue_row": "| 12 | ⬜ Review/create | Embernickel | Lava tube ore | High-temperature machine parts | Volcanic | Embernickel → furnace → heat-treat |"
+  },
+  {
+    "id": "PRS-000014",
+    "name": "Rootgold",
+    "queue_row": "| 14 | ⬜ Review/create | Rootgold | Biogenic gold-like nodules | Decorative conductive plating | Ancient forests | Rootgold nodule → recovery → plating |"
+  },
+  {
+    "id": "PRS-000015",
+    "name": "Echozinc",
+    "queue_row": "| 15 | ⬜ Review/create | Echozinc | Resonant karst ore | Acoustic sensors and musical instruments | Karst caves | Echozinc → refinery → resonator |"
+  },
+  {
+    "id": "PRS-000016",
+    "name": "Bastionium",
+    "queue_row": "| 16 | ⬜ Review/create | Bastionium | High-pressure deep ore | Armor and bridge reinforcement | Deep mountain | Bastionium → pressure smelter → structural forge |"
+  },
+  {
+    "id": "PRS-000017",
+    "name": "Fluxstone",
+    "queue_row": "| 17 | ⬜ Review/create | Fluxstone | Geothermal mineral | Industrial heat-transfer ceramic | Geothermal fields | Fluxstone → kiln → heat exchanger |"
+  },
+  {
+    "id": "PRS-000018",
+    "name": "Glowphosphate",
+    "queue_row": "| 19 | ⬜ Review/create | Glowphosphate | Bioluminescent phosphate mineral | Non-toxic phosphor lamps | Cave deposits | Glowphosphate → separator → phosphor mill |"
+  },
+  {
+    "id": "PRS-000019",
+    "name": "Morrowite",
+    "queue_row": "| 20 | ⬜ Review/create | Morrowite | Rare metamorphic ore | Durable medical tool alloy | Metamorphic ranges | Morrowite → purification → sterile alloy forge |"
+  }
+]

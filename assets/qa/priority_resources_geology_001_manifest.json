@@ -1,0 +1,434 @@
+{
+  "asset_count": 19,
+  "assets": [
+    {
+      "id": "PRS-000001",
+      "name": "Geological survey outcrop",
+      "queue_row": "| 8 | \u2b1c | Geological survey outcrop | Stone Age onward | Provides visible clues to discover deposits before mining |",
+      "lod_triangles": {
+        "MASTER": 3840,
+        "R0": 1200,
+        "R1": 336,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000002",
+      "name": "Coal seam outcrop",
+      "queue_row": "| 1 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Coal seam outcrop | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "lod_triangles": {
+        "MASTER": 4480,
+        "R0": 1320,
+        "R1": 336,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000003",
+      "name": "Gold-bearing quartz vein outcrop",
+      "queue_row": "| 5 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Gold-bearing quartz vein outcrop | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "lod_triangles": {
+        "MASTER": 4800,
+        "R0": 1320,
+        "R1": 336,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000004",
+      "name": "Diamond-bearing kimberlite outcrop",
+      "queue_row": "| 15 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Diamond-bearing kimberlite outcrop | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "lod_triangles": {
+        "MASTER": 5504,
+        "R0": 1608,
+        "R1": 464,
+        "R2": 136
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000005",
+      "name": "Aetherite",
+      "queue_row": "| 1 | \u2b1c Review/create | Aetherite | Skyfall impactite | Light structural alloy additive | Rare impact crater | Aetherite ore \u2192 purifier \u2192 alloy foundry |",
+      "lod_triangles": {
+        "MASTER": 2700,
+        "R0": 820,
+        "R1": 252,
+        "R2": 68
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000006",
+      "name": "Lumicopper",
+      "queue_row": "| 3 | \u2b1c Review/create | Lumicopper | Copper sulfide caverns | Low-power luminous signaling conductor | Subterranean | Lumicopper ore \u2192 refining \u2192 beacon wire |",
+      "lod_triangles": {
+        "MASTER": 576,
+        "R0": 312,
+        "R1": 176,
+        "R2": 88
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000007",
+      "name": "Cryosteel ore",
+      "queue_row": "| 4 | \u2b1c Review/create | Cryosteel ore | Polar iron deposits | Cold-toughened steel and refrigeration frames | Polar mountains | Cryosteel ore \u2192 furnace \u2192 quench line |",
+      "lod_triangles": {
+        "MASTER": 2016,
+        "R0": 664,
+        "R1": 192,
+        "R2": 80
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000008",
+      "name": "Verdantite",
+      "queue_row": "| 5 | \u2b1c Review/create | Verdantite | Ancient forest geodes | Slow-release soil mineral conditioner | Deep forests | Verdantite geode \u2192 mill \u2192 fertilizer blend |",
+      "lod_triangles": {
+        "MASTER": 2920,
+        "R0": 1008,
+        "R1": 384,
+        "R2": 136
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000009",
+      "name": "Stormsilver",
+      "queue_row": "| 6 | \u2b1c Review/create | Stormsilver | Thunderplain placer veins | Surge-resistant conductive contacts | Storm plains | Stormsilver ore \u2192 electrolytic refinery \u2192 contacts |",
+      "lod_triangles": {
+        "MASTER": 5440,
+        "R0": 1680,
+        "R1": 432,
+        "R2": 144
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000010",
+      "name": "Duskium",
+      "queue_row": "| 7 | \u2b1c Review/create | Duskium | Volcanic shadow glass ore | Heat-shield coating and furnace liners | Volcanic | Duskium ore \u2192 ceramic smelter \u2192 coating |",
+      "lod_triangles": {
+        "MASTER": 380,
+        "R0": 168,
+        "R1": 72,
+        "R2": 48
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000011",
+      "name": "Tidelith",
+      "queue_row": "| 8 | \u2b1c Review/create | Tidelith | Coastal mineral nodules | Corrosion-resistant hull fittings | Coastal shelves | Tidelith nodules \u2192 desalination wash \u2192 casting |",
+      "lod_triangles": {
+        "MASTER": 2880,
+        "R0": 840,
+        "R1": 288,
+        "R2": 96
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000012",
+      "name": "Mistquartz",
+      "queue_row": "| 11 | \u2b1c Review/create | Mistquartz | Cloud forest quartz | Humidity-sensing ceramic | Cloud forests | Mistquartz \u2192 cut \u2192 sensor ceramic |",
+      "lod_triangles": {
+        "MASTER": 512,
+        "R0": 264,
+        "R1": 144,
+        "R2": 72
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000013",
+      "name": "Embernickel",
+      "queue_row": "| 12 | \u2b1c Review/create | Embernickel | Lava tube ore | High-temperature machine parts | Volcanic | Embernickel \u2192 furnace \u2192 heat-treat |",
+      "lod_triangles": {
+        "MASTER": 3200,
+        "R0": 960,
+        "R1": 288,
+        "R2": 96
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000014",
+      "name": "Rootgold",
+      "queue_row": "| 14 | \u2b1c Review/create | Rootgold | Biogenic gold-like nodules | Decorative conductive plating | Ancient forests | Rootgold nodule \u2192 recovery \u2192 plating |",
+      "lod_triangles": {
+        "MASTER": 4160,
+        "R0": 1200,
+        "R1": 336,
+        "R2": 96
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000015",
+      "name": "Echozinc",
+      "queue_row": "| 15 | \u2b1c Review/create | Echozinc | Resonant karst ore | Acoustic sensors and musical instruments | Karst caves | Echozinc \u2192 refinery \u2192 resonator |",
+      "lod_triangles": {
+        "MASTER": 880,
+        "R0": 424,
+        "R1": 192,
+        "R2": 80
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000016",
+      "name": "Bastionium",
+      "queue_row": "| 16 | \u2b1c Review/create | Bastionium | High-pressure deep ore | Armor and bridge reinforcement | Deep mountain | Bastionium \u2192 pressure smelter \u2192 structural forge |",
+      "lod_triangles": {
+        "MASTER": 400,
+        "R0": 184,
+        "R1": 80,
+        "R2": 56
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000017",
+      "name": "Fluxstone",
+      "queue_row": "| 17 | \u2b1c Review/create | Fluxstone | Geothermal mineral | Industrial heat-transfer ceramic | Geothermal fields | Fluxstone \u2192 kiln \u2192 heat exchanger |",
+      "lod_triangles": {
+        "MASTER": 2880,
+        "R0": 960,
+        "R1": 288,
+        "R2": 120
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000018",
+      "name": "Glowphosphate",
+      "queue_row": "| 19 | \u2b1c Review/create | Glowphosphate | Bioluminescent phosphate mineral | Non-toxic phosphor lamps | Cave deposits | Glowphosphate \u2192 separator \u2192 phosphor mill |",
+      "lod_triangles": {
+        "MASTER": 2760,
+        "R0": 880,
+        "R1": 292,
+        "R2": 88
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    },
+    {
+      "id": "PRS-000019",
+      "name": "Morrowite",
+      "queue_row": "| 20 | \u2b1c Review/create | Morrowite | Rare metamorphic ore | Durable medical tool alloy | Metamorphic ranges | Morrowite \u2192 purification \u2192 sterile alloy forge |",
+      "lod_triangles": {
+        "MASTER": 720,
+        "R0": 300,
+        "R1": 136,
+        "R2": 68
+      },
+      "material_count": 1,
+      "placement": "ground specimen, independent LOD node at origin; no deposit/extraction logic"
+    }
+  ],
+  "shared_material": "vertex palette; 0 textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000001_R0": 1200,
+    "PRS-000001_R1": 336,
+    "PRS-000001_R2": 120,
+    "PRS-000002_R0": 1320,
+    "PRS-000002_R1": 336,
+    "PRS-000002_R2": 120,
+    "PRS-000003_R0": 1320,
+    "PRS-000003_R1": 336,
+    "PRS-000003_R2": 120,
+    "PRS-000004_R0": 1608,
+    "PRS-000004_R1": 464,
+    "PRS-000004_R2": 136,
+    "PRS-000005_R0": 820,
+    "PRS-000005_R1": 252,
+    "PRS-000005_R2": 68,
+    "PRS-000006_R0": 312,
+    "PRS-000006_R1": 176,
+    "PRS-000006_R2": 88,
+    "PRS-000007_R0": 664,
+    "PRS-000007_R1": 192,
+    "PRS-000007_R2": 80,
+    "PRS-000008_R0": 1008,
+    "PRS-000008_R1": 384,
+    "PRS-000008_R2": 136,
+    "PRS-000009_R0": 1680,
+    "PRS-000009_R1": 432,
+    "PRS-000009_R2": 144,
+    "PRS-000010_R0": 168,
+    "PRS-000010_R1": 72,
+    "PRS-000010_R2": 48,
+    "PRS-000011_R0": 840,
+    "PRS-000011_R1": 288,
+    "PRS-000011_R2": 96,
+    "PRS-000012_R0": 264,
+    "PRS-000012_R1": 144,
+    "PRS-000012_R2": 72,
+    "PRS-000013_R0": 960,
+    "PRS-000013_R1": 288,
+    "PRS-000013_R2": 96,
+    "PRS-000014_R0": 1200,
+    "PRS-000014_R1": 336,
+    "PRS-000014_R2": 96,
+    "PRS-000015_R0": 424,
+    "PRS-000015_R1": 192,
+    "PRS-000015_R2": 80,
+    "PRS-000016_R0": 184,
+    "PRS-000016_R1": 80,
+    "PRS-000016_R2": 56,
+    "PRS-000017_R0": 960,
+    "PRS-000017_R1": 288,
+    "PRS-000017_R2": 120,
+    "PRS-000018_R0": 880,
+    "PRS-000018_R1": 292,
+    "PRS-000018_R2": 88,
+    "PRS-000019_R0": 300,
+    "PRS-000019_R1": 136,
+    "PRS-000019_R2": 68
+  },
+  "source_meshes": 76,
+  "visual_review": "all 19 R0 specimens inspected; coal seam, gold vein, and two open geodes improved before acceptance",
+  "geometry_report": "geometry.json",
+  "icons_atlas": {
+    "PRS-000001": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000002": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000003": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000004": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000005": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000006": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000007": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "PRS-000008": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "PRS-000009": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "PRS-000010": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "PRS-000011": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "PRS-000012": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "PRS-000013": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "PRS-000014": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "PRS-000015": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "PRS-000016": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "PRS-000017": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "PRS-000018": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "PRS-000019": [
+      384,
+      384,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured"
+}

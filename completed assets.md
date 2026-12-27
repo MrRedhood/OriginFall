@@ -22,7 +22,8 @@
 | Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
 | Priority buildings | 12 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
-| **TOTAL** | **2509** | **Unique primary IDs; LODs/aliases excluded** |
+| Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| **TOTAL** | **2528** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2620,3 +2621,28 @@
 | ✅ | PBL-000010 | Spice and dry goods shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
 | ✅ | PBL-000011 | Dairy and milk booth | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
 | ✅ | PBL-000012 | Ice cream shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+
+
+### Priority geology and mineral resources 001 — 19 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000001 | Geological survey outcrop | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000002 | Coal seam outcrop | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000003 | Gold-bearing quartz vein outcrop | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000004 | Diamond-bearing kimberlite outcrop | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000005 | Aetherite | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000006 | Lumicopper | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000007 | Cryosteel ore | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000008 | Verdantite | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000009 | Stormsilver | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000010 | Duskium | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000011 | Tidelith | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000012 | Mistquartz | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000013 | Embernickel | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000014 | Rootgold | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000015 | Echozinc | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000016 | Bastionium | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000017 | Fluxstone | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000018 | Glowphosphate | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | PRS-000019 | Morrowite | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |

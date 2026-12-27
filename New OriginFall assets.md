@@ -529,7 +529,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 |---:|---|---|---|---|
 | 5 | ⬜ | Wetland reedbed habitat | Stone Age onward | Supports reeds, wildlife, water filtration and flood buffering |
 | 7 | ⬜ | Rockfall and landslide scar | Stone Age onward | Creates traversability hazards and repair/clearance jobs |
-| 8 | ⬜ | Geological survey outcrop | Stone Age onward | Provides visible clues to discover deposits before mining |
 | 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
 | 11 | ⬜ | Irrigation diversion gate | Agricultural onward | Allocates river flow among fields and settlements |
 | 12 | ⬜ | Threshing and winnowing yard | Agricultural onward | Separates harvested grain from straw and chaff |
@@ -743,11 +742,9 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Category | Creation-review candidate | Earliest sensible age | Why it matters / gameplay use |
 |---:|---|---|---|---|---|
-| 1 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Coal seam outcrop | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 2 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Underground coal mine shafthead | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 3 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Open-pit coal mine | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 4 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Coal washing and grading plant | Stone / agricultural age onward (where suitable) | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 5 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Gold-bearing quartz vein outcrop | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 6 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Placer gold washing station | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 7 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Hard-rock gold mine shafthead | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 8 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Silver ore extraction site | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
@@ -757,7 +754,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 12 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Uranium ore mining exterior | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 13 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Lithium mineral extraction site | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 14 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Rare-earth mineral separation plant | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 15 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Diamond-bearing kimberlite outcrop | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 16 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Gemstone cutting and grading workshop | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 17 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Phosphate rock quarry | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 18 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Salt extraction pans | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
@@ -1515,26 +1511,11 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Material | Geological source | Practical use | Environment | Processing chain |
 |---:|---|---|---|---|---|---|
-| 1 | ⬜ Review/create | Aetherite | Skyfall impactite | Light structural alloy additive | Rare impact crater | Aetherite ore → purifier → alloy foundry |
 | 2 | ⬜ Review/create | Ferracite | Magnetic basalt seams | High-efficiency magnetic bearings | Iron-rich mountains | Ferracite seam → magnetic separator → rotor forge |
-| 3 | ⬜ Review/create | Lumicopper | Copper sulfide caverns | Low-power luminous signaling conductor | Subterranean | Lumicopper ore → refining → beacon wire |
-| 4 | ⬜ Review/create | Cryosteel ore | Polar iron deposits | Cold-toughened steel and refrigeration frames | Polar mountains | Cryosteel ore → furnace → quench line |
-| 5 | ⬜ Review/create | Verdantite | Ancient forest geodes | Slow-release soil mineral conditioner | Deep forests | Verdantite geode → mill → fertilizer blend |
-| 6 | ⬜ Review/create | Stormsilver | Thunderplain placer veins | Surge-resistant conductive contacts | Storm plains | Stormsilver ore → electrolytic refinery → contacts |
-| 7 | ⬜ Review/create | Duskium | Volcanic shadow glass ore | Heat-shield coating and furnace liners | Volcanic | Duskium ore → ceramic smelter → coating |
-| 8 | ⬜ Review/create | Tidelith | Coastal mineral nodules | Corrosion-resistant hull fittings | Coastal shelves | Tidelith nodules → desalination wash → casting |
 | 9 | ⬜ Review/create | Gravemica | Deep cave layered crystal | Vibration-damping composite | Deep caves | Gravemica → cleaver → damping laminate |
 | 10 | ⬜ Review/create | Solarium crystal | Sun-baked salt flats | Solar thermal concentrator components | Hot deserts | Solarium crystal → optical grinder → concentrator |
-| 11 | ⬜ Review/create | Mistquartz | Cloud forest quartz | Humidity-sensing ceramic | Cloud forests | Mistquartz → cut → sensor ceramic |
-| 12 | ⬜ Review/create | Embernickel | Lava tube ore | High-temperature machine parts | Volcanic | Embernickel → furnace → heat-treat |
 | 13 | ⬜ Review/create | Frostopal | Glacial geode | Passive cooling panel filler | Glaciers | Frostopal → cutter → cold panel |
-| 14 | ⬜ Review/create | Rootgold | Biogenic gold-like nodules | Decorative conductive plating | Ancient forests | Rootgold nodule → recovery → plating |
-| 15 | ⬜ Review/create | Echozinc | Resonant karst ore | Acoustic sensors and musical instruments | Karst caves | Echozinc → refinery → resonator |
-| 16 | ⬜ Review/create | Bastionium | High-pressure deep ore | Armor and bridge reinforcement | Deep mountain | Bastionium → pressure smelter → structural forge |
-| 17 | ⬜ Review/create | Fluxstone | Geothermal mineral | Industrial heat-transfer ceramic | Geothermal fields | Fluxstone → kiln → heat exchanger |
 | 18 | ⬜ Review/create | Starshard titanium | Meteoric titanium analog | Light aerospace framing | Impact sites | Starshard → extraction → titanium alloy |
-| 19 | ⬜ Review/create | Glowphosphate | Bioluminescent phosphate mineral | Non-toxic phosphor lamps | Cave deposits | Glowphosphate → separator → phosphor mill |
-| 20 | ⬜ Review/create | Morrowite | Rare metamorphic ore | Durable medical tool alloy | Metamorphic ranges | Morrowite → purification → sterile alloy forge |
 
 ### Fictional machinery — functional equipment
 
@@ -1576,7 +1557,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 | 9 | ⬜ Review/create | Gravemica damping mallet | Reduces vibration during fine assembly | Gravemica laminate, handle | Precision assembly |
 | 10 | ⬜ Review/create | Solarium lens alignment gauge | Aligns solar thermal arrays | Solarium crystal, frame | Solar energy |
 | 11 | ⬜ Review/create | Mistquartz moisture probe | Measures soil and air humidity | Mistquartz sensor, electronics | Farming |
-| 12 | ⬜ Review/create | Embernickel welding clamp | Holds hot metal components | Embernickel | Industrial repair |
 | 13 | ⬜ Review/create | Frostopal cold-chain thermometer | Monitors temperature-sensitive freight | Frostopal sensor, electronics | Food and medicine |
 | 14 | ⬜ Review/create | Rootgold plating brush | Applies conductive surface coating | Rootgold, conductive brush | Electronics |
 | 15 | ⬜ Review/create | Echozinc acoustic probe | Finds cracks and cave voids | Echozinc transducer, power | Mining safety |
@@ -1590,14 +1570,7 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Structure | Purpose | Supports |
 |---:|---|---|---|---|
-| 1 | ⬜ Review/create | Aetherite impact quarry and assay outpost | Extracts and grades impactite | Aetherite |
 | 2 | ⬜ Review/create | Ferracite magnetic mountain mine | Mines magnetic seam deposits | Ferracite |
-| 3 | ⬜ Review/create | Lumicopper cave mining camp | Extracts conductive cave ore | Lumicopper |
-| 4 | ⬜ Review/create | Cryosteel polar mine and shelter | Supports safe cold-region mining | Cryosteel ore |
-| 5 | ⬜ Review/create | Verdantite forest mineral nursery | Recovers soil mineral without forest destruction | Verdantite |
-| 6 | ⬜ Review/create | Stormsilver stormplain mining station | Mines safely under storm conditions | Stormsilver |
-| 7 | ⬜ Review/create | Duskium volcanic mining platform | Mines hot ash ore with safety controls | Duskium |
-| 8 | ⬜ Review/create | Tidelith coastal nodule dock | Collects nodules under marine limits | Tidelith |
 | 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
 | 10 | ⬜ Review/create | Solarium salt-flat crystal farm | Grows/collects solar optical crystals | Solarium crystal |
 | 11 | ⬜ Review/create | Fictional draft-animal care and breeding barn | Supports fictional draft species with welfare and food | Aetherhorn / Stonehoof / Dunewalker |
@@ -2097,3 +2070,30 @@ Latest checked primary count: **2497**. These checked rows are no longer in the 
 | ✅ Reuse | Street chaat stall | FOD-000094 | prior completed generic street-food stall primary can host distinct recipes; do not claim cuisine-specific visual |
 
 Latest checked primary count: **2509**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority geology and mineral resources 001
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Geological survey outcrop | PRS-000001 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Coal seam outcrop | PRS-000002 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Gold-bearing quartz vein outcrop | PRS-000003 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Diamond-bearing kimberlite outcrop | PRS-000004 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Aetherite | PRS-000005 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Lumicopper | PRS-000006 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Cryosteel ore | PRS-000007 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Verdantite | PRS-000008 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Stormsilver | PRS-000009 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Duskium | PRS-000010 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Tidelith | PRS-000011 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Mistquartz | PRS-000012 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Embernickel | PRS-000013 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Rootgold | PRS-000014 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Echozinc | PRS-000015 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Bastionium | PRS-000016 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Fluxstone | PRS-000017 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Glowphosphate | PRS-000018 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+| ✅ | Morrowite | PRS-000019 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
+
+Latest checked primary count: **2528**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
