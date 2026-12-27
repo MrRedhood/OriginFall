@@ -1799,36 +1799,8 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Category | Proposed asset or resource | Usage |
 |---:|---|---|---|---|
-| 11 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Rainproof rubber boots | Mud and flooded terrain |
-| 12 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Farm work boots | Field work and manure protection |
-| 13 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Steel-toe safety boots | Industrial foot protection |
-| 14 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Mining safety boots | Rock and underground work |
-| 15 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fire-resistant forge boots | Foundry and furnace work |
-| 16 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Non-slip kitchen shoes | Food preparation safety |
-| 17 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Medical work clogs | Hospital hygiene |
-| 18 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Riding boots | Horse and draft animal riding |
-| 19 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Desert travel boots | Sand and heat protection |
-| 20 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Mountain hiking boots | Rock and elevation travel |
-| 21 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Climbing approach shoes | Technical climbing |
-| 22 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Military marching boots | Long-distance load carriage |
 | 23 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Combat boots | Combat and rough terrain |
-| 24 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Urban leather dress shoes | Formal social clothing |
-| 25 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Canvas sneakers | Everyday mobility |
-| 26 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Running shoes | Athletic movement |
-| 27 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Sports cleats | Field sport traction |
-| 28 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Dance slippers | Performance and festivals |
-| 29 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Children's shoes | Juvenile clothing |
-| 30 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Infant soft booties | Infant foot protection |
-| 31 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Ceremonial embroidered jutti | Indian ceremonial and everyday wear |
-| 32 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Kolhapuri leather chappals | Indian warm-climate footwear |
-| 33 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Peshawari sandals | Regional open footwear |
-| 34 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Rubber flip-flops | Affordable warm-climate footwear |
-| 35 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fishing wading boots | Shallow-water fishing |
-| 36 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Insulated electrician boots | Electrical workplace safety |
 | 37 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Chemical-resistant industrial boots | Industrial spill protection |
-| 38 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Hazardous-weather rescue boots | Disaster response |
-| 39 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Astronaut-style pressure boots | Futuristic environment suit component |
-| 40 | ⬜ Check earlier queue and completed primary before creation | Footwear and boots | Fictional Aetherite light-load boots | Late-era low-mass protective footwear; finite material performance |
 | 41 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Cotton socks | Comfort and hygiene |
 | 42 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Wool thermal socks | Cold protection |
 | 43 | ⬜ Check earlier queue and completed primary before creation | Other wearable clothing and accessories | Silk stockings | Luxury clothing |
@@ -2121,3 +2093,39 @@ Latest checked primary count: **2566**. These checked rows are no longer in the 
 | ✅ Reuse | Experimental forge and materials testing yard | BLD-000915 | existing Metallurgy Experimental Workshop matches base art; outdoor testing equipment can be separate alts rather than duplicate exterior |
 
 Latest checked primary count: **2592**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority footwear 002–004
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Rainproof rubber boots | WEA-000011 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Farm work boots | WEA-000012 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Steel-toe safety boots | WEA-000013 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Mining safety boots | WEA-000014 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Fire-resistant forge boots | WEA-000015 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Non-slip kitchen shoes | WEA-000016 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Medical work clogs | WEA-000017 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Riding boots | WEA-000018 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Desert travel boots | WEA-000019 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Mountain hiking boots | WEA-000020 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Climbing approach shoes | WEA-000021 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Military marching boots | WEA-000022 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Urban leather dress shoes | WEA-000024 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Canvas sneakers | WEA-000025 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Running shoes | WEA-000026 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Sports cleats | WEA-000027 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Dance slippers | WEA-000028 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Children's shoes | WEA-000029 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Infant soft booties | WEA-000030 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Ceremonial embroidered jutti | WEA-000031 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Kolhapuri leather chappals | WEA-000032 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Peshawari sandals | WEA-000033 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Rubber flip-flops | WEA-000034 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Fishing wading boots | WEA-000035 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Insulated electrician boots | WEA-000036 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Hazardous-weather rescue boots | WEA-000038 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Astronaut-style pressure boots | WEA-000039 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | Fictional Aetherite light-load boots | WEA-000040 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+
+Latest checked primary count: **2620**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

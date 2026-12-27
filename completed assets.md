@@ -23,9 +23,9 @@
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
 | Priority buildings | 38 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
-| Footwear and boots | 10 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
+| Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
-| **TOTAL** | **2592** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **2620** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2730,3 +2730,37 @@
 | ✅ | PBL-000036 | Industrial footwear factory exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
 | ✅ | PBL-000037 | Rubber processing factory exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
 | ✅ | PBL-000038 | Textile and leather recycling depot | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+
+
+### Priority footwear 002–004 — 28 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | WEA-000011 | Rainproof rubber boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000012 | Farm work boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000013 | Steel-toe safety boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000014 | Mining safety boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000015 | Fire-resistant forge boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000016 | Non-slip kitchen shoes | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000017 | Medical work clogs | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000018 | Riding boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000019 | Desert travel boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000020 | Mountain hiking boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000021 | Climbing approach shoes | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000022 | Military marching boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000024 | Urban leather dress shoes | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000025 | Canvas sneakers | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000026 | Running shoes | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000027 | Sports cleats | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000028 | Dance slippers | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000029 | Children's shoes | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000030 | Infant soft booties | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000031 | Ceremonial embroidered jutti | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000032 | Kolhapuri leather chappals | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000033 | Peshawari sandals | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000034 | Rubber flip-flops | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000035 | Fishing wading boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000036 | Insulated electrician boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000038 | Hazardous-weather rescue boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000039 | Astronaut-style pressure boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
+| ✅ | WEA-000040 | Fictional Aetherite light-load boots | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |

@@ -1,0 +1,585 @@
+{
+  "batch": "031_040",
+  "asset_count": 9,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "WEA-000031",
+      "row": 31,
+      "name": "Ceremonial embroidered jutti",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.258,
+        "width": 0.09
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1348,
+            "verts": 754,
+            "preview_offset_x_m": -0.063
+          },
+          "R": {
+            "triangles": 1348,
+            "verts": 754,
+            "preview_offset_x_m": 0.063
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 764,
+            "verts": 442,
+            "preview_offset_x_m": -0.063
+          },
+          "R": {
+            "triangles": 764,
+            "verts": 442,
+            "preview_offset_x_m": 0.063
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.063
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.063
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.063
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.063
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000032",
+      "row": 32,
+      "name": "Kolhapuri leather chappals",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.267,
+        "width": 0.102
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 464,
+            "verts": 240,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 464,
+            "verts": 240,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 216,
+            "verts": 116,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 216,
+            "verts": 116,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 106,
+            "verts": 81,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 106,
+            "verts": 81,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 98,
+            "verts": 73,
+            "preview_offset_x_m": -0.07139999999999999
+          },
+          "R": {
+            "triangles": 98,
+            "verts": 73,
+            "preview_offset_x_m": 0.07139999999999999
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000033",
+      "row": 33,
+      "name": "Peshawari sandals",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.273,
+        "width": 0.112
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 528,
+            "verts": 272,
+            "preview_offset_x_m": -0.0784
+          },
+          "R": {
+            "triangles": 528,
+            "verts": 272,
+            "preview_offset_x_m": 0.0784
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 248,
+            "verts": 132,
+            "preview_offset_x_m": -0.0784
+          },
+          "R": {
+            "triangles": 248,
+            "verts": 132,
+            "preview_offset_x_m": 0.0784
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 130,
+            "verts": 93,
+            "preview_offset_x_m": -0.0784
+          },
+          "R": {
+            "triangles": 130,
+            "verts": 93,
+            "preview_offset_x_m": 0.0784
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 122,
+            "verts": 85,
+            "preview_offset_x_m": -0.0784
+          },
+          "R": {
+            "triangles": 122,
+            "verts": 85,
+            "preview_offset_x_m": 0.0784
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000034",
+      "row": 34,
+      "name": "Rubber flip-flops",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.269,
+        "width": 0.108
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 384,
+            "verts": 198,
+            "preview_offset_x_m": -0.0756
+          },
+          "R": {
+            "triangles": 384,
+            "verts": 198,
+            "preview_offset_x_m": 0.0756
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 176,
+            "verts": 94,
+            "preview_offset_x_m": -0.0756
+          },
+          "R": {
+            "triangles": 176,
+            "verts": 94,
+            "preview_offset_x_m": 0.0756
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 76,
+            "verts": 64,
+            "preview_offset_x_m": -0.0756
+          },
+          "R": {
+            "triangles": 76,
+            "verts": 64,
+            "preview_offset_x_m": 0.0756
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 68,
+            "verts": 56,
+            "preview_offset_x_m": -0.0756
+          },
+          "R": {
+            "triangles": 68,
+            "verts": 56,
+            "preview_offset_x_m": 0.0756
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000035",
+      "row": 35,
+      "name": "Fishing wading boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.285,
+        "width": 0.121
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1200,
+            "verts": 850,
+            "preview_offset_x_m": -0.0847
+          },
+          "R": {
+            "triangles": 1200,
+            "verts": 850,
+            "preview_offset_x_m": 0.0847
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 440,
+            "verts": 306,
+            "preview_offset_x_m": -0.0847
+          },
+          "R": {
+            "triangles": 440,
+            "verts": 306,
+            "preview_offset_x_m": 0.0847
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.0847
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.0847
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.0847
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.0847
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000036",
+      "row": 36,
+      "name": "Insulated electrician boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.284,
+        "width": 0.117
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1768,
+            "verts": 972,
+            "preview_offset_x_m": -0.0819
+          },
+          "R": {
+            "triangles": 1768,
+            "verts": 972,
+            "preview_offset_x_m": 0.0819
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 616,
+            "verts": 344,
+            "preview_offset_x_m": -0.0819
+          },
+          "R": {
+            "triangles": 616,
+            "verts": 344,
+            "preview_offset_x_m": 0.0819
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 220,
+            "verts": 160,
+            "preview_offset_x_m": -0.0819
+          },
+          "R": {
+            "triangles": 220,
+            "verts": 160,
+            "preview_offset_x_m": 0.0819
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.0819
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.0819
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000038",
+      "row": 38,
+      "name": "Hazardous-weather rescue boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.292,
+        "width": 0.124
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1464,
+            "verts": 994,
+            "preview_offset_x_m": -0.08679999999999999
+          },
+          "R": {
+            "triangles": 1464,
+            "verts": 994,
+            "preview_offset_x_m": 0.08679999999999999
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 560,
+            "verts": 374,
+            "preview_offset_x_m": -0.08679999999999999
+          },
+          "R": {
+            "triangles": 560,
+            "verts": 374,
+            "preview_offset_x_m": 0.08679999999999999
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.08679999999999999
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.08679999999999999
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.08679999999999999
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.08679999999999999
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000039",
+      "row": 39,
+      "name": "Astronaut-style pressure boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.306,
+        "width": 0.129
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1304,
+            "verts": 932,
+            "preview_offset_x_m": -0.09029999999999999
+          },
+          "R": {
+            "triangles": 1304,
+            "verts": 932,
+            "preview_offset_x_m": 0.09029999999999999
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 488,
+            "verts": 344,
+            "preview_offset_x_m": -0.09029999999999999
+          },
+          "R": {
+            "triangles": 488,
+            "verts": 344,
+            "preview_offset_x_m": 0.09029999999999999
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.09029999999999999
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.09029999999999999
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.09029999999999999
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.09029999999999999
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    },
+    {
+      "id": "WEA-000040",
+      "row": 40,
+      "name": "Fictional Aetherite light-load boots",
+      "category": "Footwear and boots",
+      "measurements_visual_only_m": {
+        "length": 0.28,
+        "width": 0.109
+      },
+      "tiers": {
+        "MASTER": {
+          "L": {
+            "triangles": 1416,
+            "verts": 962,
+            "preview_offset_x_m": -0.07629999999999999
+          },
+          "R": {
+            "triangles": 1416,
+            "verts": 962,
+            "preview_offset_x_m": 0.07629999999999999
+          }
+        },
+        "R0": {
+          "L": {
+            "triangles": 560,
+            "verts": 374,
+            "preview_offset_x_m": -0.07629999999999999
+          },
+          "R": {
+            "triangles": 560,
+            "verts": 374,
+            "preview_offset_x_m": 0.07629999999999999
+          }
+        },
+        "R1": {
+          "L": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": -0.07629999999999999
+          },
+          "R": {
+            "triangles": 100,
+            "verts": 92,
+            "preview_offset_x_m": 0.07629999999999999
+          }
+        },
+        "R2": {
+          "L": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": -0.07629999999999999
+          },
+          "R": {
+            "triangles": 64,
+            "verts": 74,
+            "preview_offset_x_m": 0.07629999999999999
+          }
+        }
+      },
+      "material_count": 1,
+      "texture_bytes": 0,
+      "rig_fit": "unverified",
+      "asset_placement": "independent pair of side-named mesh nodes; preview x offset baked in mesh; subtract before future rig binding"
+    }
+  ],
+  "blend_sha256": "b4c41aaa4af4e843f9d1465196086cbbf2b3a7827bc6a4e0539856c40f0c0922",
+  "glb_sha256": "63d657b1de13345dc8c00b2d0ae4594cc4ab8de8728da391e8cf3b696e6ee43f"
+}
