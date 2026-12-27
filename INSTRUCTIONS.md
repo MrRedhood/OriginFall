@@ -907,3 +907,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Complete previously underway American alligator: [docs/assets/fauna_status.md](docs/assets/fauna_status.md) (new priority queue, 1 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority mining-site exterior modules 004: [docs/assets/priority_resources_status_004.md](docs/assets/priority_resources_status_004.md) (new priority queue, 14 verified primaries). Use named IDs independently and load only the required LOD.

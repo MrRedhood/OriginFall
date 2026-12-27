@@ -1,0 +1,86 @@
+[
+  {
+    "id": "PRS-000069",
+    "name": "Open-pit coal mine",
+    "queue_row": "| 3 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Open-pit coal mine | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+    "number": 0
+  },
+  {
+    "id": "PRS-000070",
+    "name": "Bauxite mining site",
+    "queue_row": "| 11 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Bauxite mining site | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+    "number": 1
+  },
+  {
+    "id": "PRS-000071",
+    "name": "Lithium mineral extraction site",
+    "queue_row": "| 13 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Lithium mineral extraction site | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+    "number": 2
+  },
+  {
+    "id": "PRS-000072",
+    "name": "Silica sand quarry",
+    "queue_row": "| 38 | ⬜ | Silica sand quarry | Classical onward | Provides glass-grade sand for glass production |",
+    "number": 3
+  },
+  {
+    "id": "PRS-000073",
+    "name": "Mine tailings and rehabilitation yard",
+    "queue_row": "| 23 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mine tailings and rehabilitation yard | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+    "number": 4
+  },
+  {
+    "id": "PRS-000074",
+    "name": "Aetherite impact quarry and assay outpost",
+    "queue_row": "| 1 | ⬜ Review/create | Aetherite impact quarry and assay outpost | Extracts and grades impactite | Aetherite |",
+    "number": 5
+  },
+  {
+    "id": "PRS-000075",
+    "name": "Ferracite magnetic mountain mine",
+    "queue_row": "| 2 | ⬜ Review/create | Ferracite magnetic mountain mine | Mines magnetic seam deposits | Ferracite |",
+    "number": 6
+  },
+  {
+    "id": "PRS-000076",
+    "name": "Lumicopper cave mining camp",
+    "queue_row": "| 3 | ⬜ Review/create | Lumicopper cave mining camp | Extracts conductive cave ore | Lumicopper |",
+    "number": 7
+  },
+  {
+    "id": "PRS-000077",
+    "name": "Cryosteel polar mine and shelter",
+    "queue_row": "| 4 | ⬜ Review/create | Cryosteel polar mine and shelter | Supports safe cold-region mining | Cryosteel ore |",
+    "number": 8
+  },
+  {
+    "id": "PRS-000078",
+    "name": "Verdantite forest mineral nursery",
+    "queue_row": "| 5 | ⬜ Review/create | Verdantite forest mineral nursery | Recovers soil mineral without forest destruction | Verdantite |",
+    "number": 9
+  },
+  {
+    "id": "PRS-000079",
+    "name": "Stormsilver stormplain mining station",
+    "queue_row": "| 6 | ⬜ Review/create | Stormsilver stormplain mining station | Mines safely under storm conditions | Stormsilver |",
+    "number": 10
+  },
+  {
+    "id": "PRS-000080",
+    "name": "Duskium volcanic mining platform",
+    "queue_row": "| 7 | ⬜ Review/create | Duskium volcanic mining platform | Mines hot ash ore with safety controls | Duskium |",
+    "number": 11
+  },
+  {
+    "id": "PRS-000081",
+    "name": "Tidelith coastal nodule dock",
+    "queue_row": "| 8 | ⬜ Review/create | Tidelith coastal nodule dock | Collects nodules under marine limits | Tidelith |",
+    "number": 12
+  },
+  {
+    "id": "PRS-000082",
+    "name": "Solarium salt-flat crystal farm",
+    "queue_row": "| 10 | ⬜ Review/create | Solarium salt-flat crystal farm | Grows/collects solar optical crystals | Solarium crystal |",
+    "number": 13
+  }
+]

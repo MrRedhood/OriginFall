@@ -31,7 +31,8 @@
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 99 | [Priority food dishes 001–100](docs/assets/priority_food_status_001_100.md) |
 | Animals and wildlife – priority additions | 22 | [Priority domestic poultry 001–002](docs/assets/priority_birds_status_001_002.md) |
-| **TOTAL** | **2984** | **Unique primary IDs; LODs/aliases excluded** |
+| Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| **TOTAL** | **2998** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3194,3 +3195,23 @@
 | Status | Primary ID | Asset | Source |
 |---|---|---|---|
 | ✅ | FAU-000036 | Adult American Alligator | [Complete previously underway American alligator](docs/assets/fauna_status.md) |
+
+
+### Priority mining-site exterior modules 004 — 14 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PRS-000069 | Open-pit coal mine | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000070 | Bauxite mining site | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000071 | Lithium mineral extraction site | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000072 | Silica sand quarry | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000073 | Mine tailings and rehabilitation yard | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000074 | Aetherite impact quarry and assay outpost | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000075 | Ferracite magnetic mountain mine | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000076 | Lumicopper cave mining camp | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000077 | Cryosteel polar mine and shelter | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000078 | Verdantite forest mineral nursery | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000079 | Stormsilver stormplain mining station | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000080 | Duskium volcanic mining platform | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000081 | Tidelith coastal nodule dock | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | PRS-000082 | Solarium salt-flat crystal farm | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |

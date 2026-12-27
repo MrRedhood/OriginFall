@@ -547,7 +547,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
 | 36 | ⬜ | Cement clinker works | Industrial onward | Produces clinker from limestone and clay for cement |
 | 37 | ⬜ | Concrete batching yard | Industrial onward | Combines cement, aggregate and water into construction concrete |
-| 38 | ⬜ | Silica sand quarry | Classical onward | Provides glass-grade sand for glass production |
 | 39 | ⬜ | Glass furnace and annealing house | Classical onward | Turns suitable sand/fluxes into usable glass products |
 | 40 | ⬜ | Iron bloomery and charcoal yard | Iron Age onward | Smelts iron ore with charcoal into workable iron |
 | 41 | ⬜ | Blast furnace and steelworks exterior | Industrial onward | Produces high-volume iron and steel from ore and fuel |
@@ -716,26 +715,11 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Category | Creation-review candidate | Earliest sensible age | Why it matters / gameplay use |
 |---:|---|---|---|---|---|
-| 2 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Underground coal mine shafthead | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 3 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Open-pit coal mine | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 4 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Coal washing and grading plant | Stone / agricultural age onward (where suitable) | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 6 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Placer gold washing station | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 7 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Hard-rock gold mine shafthead | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 8 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Silver ore extraction site | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 9 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Tin ore extraction site | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 10 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Iron ore mine and ore stockpile | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 11 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Bauxite mining site | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 12 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Uranium ore mining exterior | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 13 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Lithium mineral extraction site | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 14 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Rare-earth mineral separation plant | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 16 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Gemstone cutting and grading workshop | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 17 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Phosphate rock quarry | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 18 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Salt extraction pans | Bronze / classical onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 19 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Sulfur extraction site | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 20 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Graphite extraction site | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 21 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mineral exploration drill rig | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 22 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mine ventilation fan and duct exterior | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 23 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mine tailings and rehabilitation yard | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 24 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Barter trading stall | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 30 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Blacksmith tool shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 31 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Carpenter and timber merchant | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
@@ -1290,16 +1274,7 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 
 | # | Status | Structure | Purpose | Supports |
 |---:|---|---|---|---|
-| 1 | ⬜ Review/create | Aetherite impact quarry and assay outpost | Extracts and grades impactite | Aetherite |
-| 2 | ⬜ Review/create | Ferracite magnetic mountain mine | Mines magnetic seam deposits | Ferracite |
-| 3 | ⬜ Review/create | Lumicopper cave mining camp | Extracts conductive cave ore | Lumicopper |
-| 4 | ⬜ Review/create | Cryosteel polar mine and shelter | Supports safe cold-region mining | Cryosteel ore |
-| 5 | ⬜ Review/create | Verdantite forest mineral nursery | Recovers soil mineral without forest destruction | Verdantite |
-| 6 | ⬜ Review/create | Stormsilver stormplain mining station | Mines safely under storm conditions | Stormsilver |
-| 7 | ⬜ Review/create | Duskium volcanic mining platform | Mines hot ash ore with safety controls | Duskium |
-| 8 | ⬜ Review/create | Tidelith coastal nodule dock | Collects nodules under marine limits | Tidelith |
 | 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
-| 10 | ⬜ Review/create | Solarium salt-flat crystal farm | Grows/collects solar optical crystals | Solarium crystal |
 | 11 | ⬜ Review/create | Fictional draft-animal care and breeding barn | Supports fictional draft species with welfare and food | Aetherhorn / Stonehoof / Dunewalker |
 | 12 | ⬜ Review/create | Fictional aquatic species conservation hatchery | Breeds native aquatic species without overharvest | Glimmerfin / Reefglide |
 | 13 | ⬜ Review/create | Fictional silkwing moth rearing house | Produces silk and supports moth lifecycle | Silkwing |
@@ -2222,3 +2197,36 @@ Latest checked primary count: **2983**. These checked rows are no longer in the 
 | ✅ | Adult American Alligator | FAU-000036 | [Complete previously underway American alligator](docs/assets/fauna_status.md) |
 
 Latest checked primary count: **2984**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority mining-site exterior modules 004
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Open-pit coal mine | PRS-000069 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Bauxite mining site | PRS-000070 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Lithium mineral extraction site | PRS-000071 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Silica sand quarry | PRS-000072 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Mine tailings and rehabilitation yard | PRS-000073 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Aetherite impact quarry and assay outpost | PRS-000074 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Ferracite magnetic mountain mine | PRS-000075 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Lumicopper cave mining camp | PRS-000076 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Cryosteel polar mine and shelter | PRS-000077 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Verdantite forest mineral nursery | PRS-000078 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Stormsilver stormplain mining station | PRS-000079 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Duskium volcanic mining platform | PRS-000080 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Tidelith coastal nodule dock | PRS-000081 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ | Solarium salt-flat crystal farm | PRS-000082 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
+| ✅ Reuse | Underground coal mine shafthead | BLD-000187 | Existing verified BLD-000187; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Placer gold washing station | BLD-000181 | Existing verified BLD-000181; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Hard-rock gold mine shafthead | BLD-000187 | Existing verified BLD-000187; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Silver ore extraction site | BLD-000187 | Existing verified BLD-000187; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Tin ore extraction site | BLD-000183 | Existing verified BLD-000183; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Iron ore mine and ore stockpile | BLD-000184 | Existing verified BLD-000184; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Uranium ore mining exterior | BLD-000187 | Existing verified BLD-000187; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Phosphate rock quarry | BLD-000180 | Existing verified BLD-000180; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Salt extraction pans | FOD-000029 | Existing verified FOD-000029; docs/assets/food_status.md salt evaporation pans. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Sulfur extraction site | BLD-000190 | Existing verified BLD-000190; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+| ✅ Reuse | Graphite extraction site | BLD-000188 | Existing verified BLD-000188; docs/assets/asset_status.md Mining Exteriors or Quarry Exteriors and original source script. Reuse matching generic exterior facility shape for resource-specific role; mineral/material identity, actual production and integration remain separate, no new primary counted. |
+
+Latest checked primary count: **2998**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

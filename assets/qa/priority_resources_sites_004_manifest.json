@@ -1,0 +1,339 @@
+{
+  "asset_count": 14,
+  "assets": [
+    {
+      "id": "PRS-000069",
+      "name": "Open-pit coal mine",
+      "queue_row": "| 3 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Open-pit coal mine | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "number": 0,
+      "lod_triangles": {
+        "MASTER": 3540,
+        "R0": 1436,
+        "R1": 554,
+        "R2": 298
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000070",
+      "name": "Bauxite mining site",
+      "queue_row": "| 11 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Bauxite mining site | Geology always; extraction by technology | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "number": 1,
+      "lod_triangles": {
+        "MASTER": 3368,
+        "R0": 1216,
+        "R1": 440,
+        "R2": 196
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000071",
+      "name": "Lithium mineral extraction site",
+      "queue_row": "| 13 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Lithium mineral extraction site | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "number": 2,
+      "lod_triangles": {
+        "MASTER": 1136,
+        "R0": 824,
+        "R1": 528,
+        "R2": 452
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000072",
+      "name": "Silica sand quarry",
+      "queue_row": "| 38 | \u2b1c | Silica sand quarry | Classical onward | Provides glass-grade sand for glass production |",
+      "number": 3,
+      "lod_triangles": {
+        "MASTER": 1756,
+        "R0": 844,
+        "R1": 332,
+        "R2": 184
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000073",
+      "name": "Mine tailings and rehabilitation yard",
+      "queue_row": "| 23 | \u2b1c Missing visual not confirmed \u2014 check then create | Mineral deposits and mining | Mine tailings and rehabilitation yard | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |",
+      "number": 4,
+      "lod_triangles": {
+        "MASTER": 2520,
+        "R0": 1208,
+        "R1": 432,
+        "R2": 284
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000074",
+      "name": "Aetherite impact quarry and assay outpost",
+      "queue_row": "| 1 | \u2b1c Review/create | Aetherite impact quarry and assay outpost | Extracts and grades impactite | Aetherite |",
+      "number": 5,
+      "lod_triangles": {
+        "MASTER": 1144,
+        "R0": 764,
+        "R1": 394,
+        "R2": 274
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000075",
+      "name": "Ferracite magnetic mountain mine",
+      "queue_row": "| 2 | \u2b1c Review/create | Ferracite magnetic mountain mine | Mines magnetic seam deposits | Ferracite |",
+      "number": 6,
+      "lod_triangles": {
+        "MASTER": 3380,
+        "R0": 1108,
+        "R1": 404,
+        "R2": 184
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000076",
+      "name": "Lumicopper cave mining camp",
+      "queue_row": "| 3 | \u2b1c Review/create | Lumicopper cave mining camp | Extracts conductive cave ore | Lumicopper |",
+      "number": 7,
+      "lod_triangles": {
+        "MASTER": 1320,
+        "R0": 772,
+        "R1": 356,
+        "R2": 208
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000077",
+      "name": "Cryosteel polar mine and shelter",
+      "queue_row": "| 4 | \u2b1c Review/create | Cryosteel polar mine and shelter | Supports safe cold-region mining | Cryosteel ore |",
+      "number": 8,
+      "lod_triangles": {
+        "MASTER": 2256,
+        "R0": 1144,
+        "R1": 464,
+        "R2": 196
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000078",
+      "name": "Verdantite forest mineral nursery",
+      "queue_row": "| 5 | \u2b1c Review/create | Verdantite forest mineral nursery | Recovers soil mineral without forest destruction | Verdantite |",
+      "number": 9,
+      "lod_triangles": {
+        "MASTER": 4672,
+        "R0": 1960,
+        "R1": 656,
+        "R2": 328
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000079",
+      "name": "Stormsilver stormplain mining station",
+      "queue_row": "| 6 | \u2b1c Review/create | Stormsilver stormplain mining station | Mines safely under storm conditions | Stormsilver |",
+      "number": 10,
+      "lod_triangles": {
+        "MASTER": 1784,
+        "R0": 872,
+        "R1": 264,
+        "R2": 164
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000080",
+      "name": "Duskium volcanic mining platform",
+      "queue_row": "| 7 | \u2b1c Review/create | Duskium volcanic mining platform | Mines hot ash ore with safety controls | Duskium |",
+      "number": 11,
+      "lod_triangles": {
+        "MASTER": 1916,
+        "R0": 1004,
+        "R1": 396,
+        "R2": 188
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000081",
+      "name": "Tidelith coastal nodule dock",
+      "queue_row": "| 8 | \u2b1c Review/create | Tidelith coastal nodule dock | Collects nodules under marine limits | Tidelith |",
+      "number": 12,
+      "lod_triangles": {
+        "MASTER": 2352,
+        "R0": 1240,
+        "R1": 368,
+        "R2": 148
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    },
+    {
+      "id": "PRS-000082",
+      "name": "Solarium salt-flat crystal farm",
+      "queue_row": "| 10 | \u2b1c Review/create | Solarium salt-flat crystal farm | Grows/collects solar optical crystals | Solarium crystal |",
+      "number": 13,
+      "lod_triangles": {
+        "MASTER": 1408,
+        "R0": 1096,
+        "R1": 800,
+        "R2": 580
+      },
+      "material_count": 1,
+      "placement": "closed exterior diorama at origin; terrain-cut/ground blending, collision and operation deferred"
+    }
+  ],
+  "shared_material": "vertex palette; no runtime textures",
+  "blender": "4.3.2",
+  "godot_version": "4.8.stable Compatibility headless",
+  "actual_godot_import_meshes": {
+    "PRS-000069_R0": 1436,
+    "PRS-000069_R1": 554,
+    "PRS-000069_R2": 298,
+    "PRS-000070_R0": 1216,
+    "PRS-000070_R1": 440,
+    "PRS-000070_R2": 196,
+    "PRS-000071_R0": 824,
+    "PRS-000071_R1": 528,
+    "PRS-000071_R2": 452,
+    "PRS-000072_R0": 844,
+    "PRS-000072_R1": 332,
+    "PRS-000072_R2": 184,
+    "PRS-000073_R0": 1208,
+    "PRS-000073_R1": 432,
+    "PRS-000073_R2": 284,
+    "PRS-000074_R0": 764,
+    "PRS-000074_R1": 394,
+    "PRS-000074_R2": 274,
+    "PRS-000075_R0": 1108,
+    "PRS-000075_R1": 404,
+    "PRS-000075_R2": 184,
+    "PRS-000076_R0": 772,
+    "PRS-000076_R1": 356,
+    "PRS-000076_R2": 208,
+    "PRS-000077_R0": 1144,
+    "PRS-000077_R1": 464,
+    "PRS-000077_R2": 196,
+    "PRS-000078_R0": 1960,
+    "PRS-000078_R1": 656,
+    "PRS-000078_R2": 328,
+    "PRS-000079_R0": 872,
+    "PRS-000079_R1": 264,
+    "PRS-000079_R2": 164,
+    "PRS-000080_R0": 1004,
+    "PRS-000080_R1": 396,
+    "PRS-000080_R2": 188,
+    "PRS-000081_R0": 1240,
+    "PRS-000081_R1": 368,
+    "PRS-000081_R2": 148,
+    "PRS-000082_R0": 1096,
+    "PRS-000082_R1": 800,
+    "PRS-000082_R2": 580
+  },
+  "source_meshes": 56,
+  "visual_review": "all 14 R0 sites inspected; perimeter quarry apron and exterior siding/trim details revised; closed exterior dioramas",
+  "geometry_report": "geometry.json",
+  "icons_atlas": {
+    "PRS-000069": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "PRS-000070": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "PRS-000071": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "PRS-000072": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "PRS-000073": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "PRS-000074": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "PRS-000075": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "PRS-000076": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "PRS-000077": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "PRS-000078": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "PRS-000079": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "PRS-000080": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "PRS-000081": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "PRS-000082": [
+      384,
+      256,
+      128,
+      128
+    ]
+  },
+  "physical_android_fps": "not measured",
+  "limitations": "Ground cut and placement still require future terrain integration; no underground spaces, process mechanisms, extraction logic or structural/civil engineering claims."
+}
