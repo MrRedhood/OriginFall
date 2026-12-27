@@ -868,3 +868,66 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 - Medicines, herbs, kits and tiny equipment can be inventory icons/abstract equipment rather than detailed 3D interior props; only produce exterior meshes when visually meaningful and permitted by `docs/production/START_HERE.md`.
 - Before creating, reconcile each queue row with 2,483 checked visuals and the canonical 10,000 drafted building IDs. Do not create duplicates. Every accepted unique primary needs Blender source, optimized Android GLB, QA evidence and an update to `completed assets.md` with `✅`.
 - This is planning only; no model has been produced or gameplay integrated by this documentation update. The six-category 1,170 target remains unchanged pending approval of additional category totals.
+
+
+## Draft-animal transport and additional essential support assets — checked against completed tracker
+
+**Audit:** 27 December 2026. Reviewed `completed assets.md` (2,483 checked primary visuals), `docs/assets/vehicle_status.md`, `docs/ecology/husbandry/originfall_domestic_animals_husbandry_master_plan_004.md`, and the mobility integration blueprint. Existing carts are **created visual shells only**, not functioning physics/transport or attached animals. **No horse, ox, donkey, mule or camel standalone animal primary was confirmed in the completed tracker.** Animal housing and pack saddles do not count as an animal mesh.
+
+### Already completed vehicle visuals — reuse; do not remodel
+
+| Status | Existing ID | Completed asset |
+|---|---|---|
+| ✅ Existing | VEH-000005 | Wheelbarrow |
+| ✅ Existing | VEH-000006 | Cargo handcart |
+| ✅ Existing | VEH-000020 | Ox cart |
+| ✅ Existing | VEH-000021 | Horse wagon |
+| ✅ Existing | VEH-000023 | Mule mountain cart |
+| ✅ Existing | VEH-000024 | Horse-drawn tram |
+| ✅ Existing | VEH-000025 | Camel freight caravan cart |
+| ✅ Existing | VEH-000090 | Mine hand-pushed wagon |
+
+### Additional creation-review queue — animals, harnesses, carts and transport support
+
+**28 explicit asset/support concepts** are listed below. Entries may map to existing components or earlier proposed concepts; only create a new primary when canonical and geometry audit proves it necessary. This list **does not** increase the completed count or approved category targets.
+
+| # | Status | Family | Asset / supporting component | Earliest sensible era | Gameplay function / why needed | Existing relationship |
+|---:|---|---|---|---|---|---|
+| 1 | ⬜ Review → create if missing | Draft animals | Domestic horse — rigged adult | Agricultural onward | Pull horse wagon and tram; riding and freight; requires harness, food, water, rest and welfare | DOM-000009; VEH-000021 / VEH-000024 |
+| 2 | ⬜ Review → create if missing | Draft animals | Domestic cattle / draft ox — rigged adult | Agricultural onward | Pull ox cart and plough; distinguish trained ox from cattle species/breed; manure and farming | DOM cattle source; VEH-000020 |
+| 3 | ⬜ Review → create if missing | Draft animals | Domestic donkey — rigged adult | Agricultural onward | Pack freight and pull light carts; distinct from donkey saddle | DOM-000010; VEH-000019 |
+| 4 | ⬜ Review → create if missing | Draft animals | Mule — rigged adult hybrid | Agricultural onward | Pull mountain cart and carry goods; requires compatible horse/donkey ancestry | DOM mule profile; VEH-000023 |
+| 5 | ⬜ Review → create if missing | Draft animals | Domestic camel — rigged adult | Agricultural onward in suitable arid regions | Desert freight caravan cart, water/forage constraints | VEH-000025 |
+| 6 | ⬜ Review → create if missing | Draft animals | Draft buffalo — rigged adult where appropriate | Agricultural onward in suitable regions | Pull agricultural and freight carts; water/heat needs | Domestic species review |
+| 7 | ⬜ Review → create if missing | Harness and equipment | Horse collar, bridle, reins and draft traces | Agricultural onward | Attach horse to wagon, distribute traction and control movement | VEH-000021 |
+| 8 | ⬜ Review → create if missing | Harness and equipment | Ox yoke, neck padding and hitch fittings | Agricultural onward | Connect ox to ox cart; avoid duplicating decorative fixed drawbar | VEH-000020 |
+| 9 | ⬜ Review → create if missing | Harness and equipment | Donkey/mule cart harness and load straps | Agricultural onward | Attach pack animals to light carts with capacity limits | VEH-000019 / VEH-000023 |
+| 10 | ⬜ Review → create if missing | Harness and equipment | Camel draft harness and cargo lashings | Agricultural onward | Attach camel to desert freight cart and secure loads | VEH-000025 |
+| 11 | ⬜ Review → create if missing | Harness and equipment | Cart wheel repair kit and spare wheel | Agricultural onward | Repair wheel failures; consumes timber/iron/parts and labor | BLD-000773 |
+| 12 | ⬜ Review → create if missing | Harness and equipment | Cart brake and wheel chock set | Agricultural onward | Secure parked carts on slopes and during loading | VEH-000020 / VEH-000021 |
+| 13 | ⬜ Review → create if missing | Logistics and transport | Animal-drawn passenger carriage | Classical onward | Passenger mobility between villages/towns with comfort and capacity | Check VEH family |
+| 14 | ⬜ Review → create if missing | Logistics and transport | Hand-pushed market produce trolley | Agricultural onward | Small-scale farm-to-market deliveries; use VEH-000006 if equivalent | VEH-000006 reuse candidate |
+| 15 | ⬜ Review → create if missing | Logistics and transport | Two-person hand-pulled heavy freight cart | Agricultural onward | Moves loads too large for wheelbarrow without draft animals | VEH-000006 reuse review |
+| 16 | ⬜ Review → create if missing | Logistics and transport | Animal hitching post and watering stop | Agricultural onward | Safe parking, rest and hydration for draft animals | WTR / BLD existing match review |
+| 17 | ⬜ Review → create if missing | Logistics and transport | Cart loading ramp and cargo scale | Agricultural onward | Transfers bulk goods, checks load capacity and trading quantities | BLD-000753 |
+| 18 | ⬜ Review → create if missing | Logistics and transport | Pack-animal bridge / narrow ford module | Agricultural onward | Allows animals and carts to traverse suitable streams | INF-000021 partial reuse |
+| 19 | ⬜ Review → create if missing | Logistics and transport | Stable and fodder storage service module | Agricultural onward | Maintains draft animal health, rest, food and vehicle availability | BLD-000577 partial reuse |
+| 20 | ⬜ Review → create if missing | Logistics and transport | Rural cart route milestone and road sign | Classical onward | Improves navigation, logistics planning and road connectivity | INF catalog review |
+| 21 | ⬜ Review → create if missing | Logistics and transport | Wheelwright and cart axle workshop | Agricultural onward | Manufactures and repairs cart wheels and axles | BLD-000156 partial reuse |
+| 22 | ⬜ Review → create if missing | Logistics and transport | Farm manure collection cart attachment | Agricultural onward | Transfers manure from livestock to compost and fields | VEH-000006 modular reuse |
+| 23 | ⬜ Review → create if missing | Logistics and transport | Timber logging cart attachment | Agricultural onward | Transports felled logs from forests to sawmills | VEH-000020 / 000021 modular reuse |
+| 24 | ⬜ Review → create if missing | Logistics and transport | Animal-drawn plough hitch and beam | Agricultural onward | Connects draft animals to soil preparation tools | DOM cattle/horse |
+| 25 | ⬜ Review → create if missing | Logistics and transport | Horse/mule animal trailer loading gate | Industrial onward | Loads animals into vehicles without treating them as cargo props | Animal welfare / VEH |
+| 26 | ⬜ Review → create if missing | Logistics and transport | Early town refuse collection handcart | Classical onward | Collects waste before motorized sanitation trucks | VEH-000006 modular reuse |
+| 27 | ⬜ Review → create if missing | Logistics and transport | Livestock market pen and inspection gate | Agricultural onward | Allows welfare checks, animal trade and transport assignment | DOM / BLD review |
+| 28 | ⬜ Review → create if missing | Logistics and transport | Roadside cart repair and recovery station | Classical onward | Restores stranded freight transport and maintains roads | BLD-000773 review |
+
+### Required functional chain and design rules
+
+1. **Cart is not an animal:** the completed ox cart (`VEH-000020`) and horse wagon (`VEH-000021`) must remain independent models. A horse, cattle/ox, donkey, mule or camel requires a separate rigged primary and species/management crosswalk. Ox is a trained working bovine, not an invented separate biological species.
+2. **Assembly:** vehicle + appropriate animal + fitted yoke/harness + driver/handler + cargo/passenger assignment + route/road/ford + destination + stable/watering/rest/repair. Cart and animal remain independently placeable/selectable; do not fuse the animal permanently into the cart GLB.
+3. **Gameplay:** calculate speed and capacity from animal health/strength, terrain, slope, load, weather, skills and fatigue. Track food, water, welfare, injuries, rest, repairs, traffic and loading/unloading. No teleportation or infinite stamina.
+4. **History:** handcarts and simple sledges can predate wheeled animal carts; wheel/axle and domestication unlocks precede bullock/horse wagon. Horse-drawn tram needs rail infrastructure. Avoid modern trailers in Stone Age.
+5. **Mobile art:** rigged animals and harness attachment sockets, simple cart wheel motion, low-cost LODs, shared atlases, collision and Android testing. Reuse completed exterior carts; no unsupported interior art.
+6. **Tracker:** mark `✅` in `completed assets.md` only for new validated unique Blender+GLB primaries. The already-checked vehicles above must not be counted again. New animal visuals should be recorded with their real canonical FAU/DOM mapping, never invented FAU IDs.
+7. **Additional sourcing:** inspect legacy resource, road, freight, public service and husbandry catalogs for useful transport support before modeling. Do not add fillers, redundant cosmetics or unneeded variants.
