@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+DEFAULT atlas=a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39 feature counts 325/653/884/5683 ms=7466
+NEW atlas=03e7d9b15a179bc2af84779ca898196709a3cd635cb71c4784f36a60c4386716 ms=20686
+REPLAY ms=14440
+SECOND atlas=9b23d558cad04eadcaf059c5f5d1f7855a3f82a397e854c56842e3d5a18c907e ms=12718
+FAILURES=0

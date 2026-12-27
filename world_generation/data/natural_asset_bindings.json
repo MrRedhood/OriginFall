@@ -243,5 +243,120 @@
     "id": "TRN-000014",
     "name": "Limestone cave karst entrance exterior",
     "path": "assets/runtime/terrain/Legacy_Natural_Terrain_014.glb"
+  },
+  {
+    "id": "PLT-000123",
+    "name": "Date palm",
+    "path": "assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb"
+  },
+  {
+    "id": "PLT-000256",
+    "name": "Eelgrass",
+    "path": "assets/runtime/flora/Energy_Aquatic_Flora_024.glb"
+  },
+  {
+    "id": "PLT-000281",
+    "name": "Edelweiss",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PLT-000282",
+    "name": "Moonleaf shrub",
+    "path": "assets/runtime/flora/Fern_Tundra_Moonleaf_Flora_026.glb"
+  },
+  {
+    "id": "PLT-000283",
+    "name": "Ironroot tree",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000284",
+    "name": "Mistcap reed",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000285",
+    "name": "Starglass cactus",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000286",
+    "name": "Glowfern",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000287",
+    "name": "Stormbark cedar",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000288",
+    "name": "Deepwater ribbonweed",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000289",
+    "name": "Amberfruit vine",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000290",
+    "name": "Ashflower bush",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000291",
+    "name": "Frostsilk grass",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000292",
+    "name": "Skyvine",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PLT-000293",
+    "name": "Duskberry shrub",
+    "path": "assets/runtime/flora/Fictional_Biome_Flora_027.glb"
+  },
+  {
+    "id": "PRS-000012",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Priority_Resources_Geology_001.glb"
+  },
+  {
+    "id": "PRS-000104",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Priority_Resources_Minerals_007.glb"
+  },
+  {
+    "id": "PRS-000103",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Priority_Resources_Minerals_007.glb"
+  },
+  {
+    "id": "PRS-000130",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
+  },
+  {
+    "id": "PRS-000131",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
+  },
+  {
+    "id": "PRS-000163",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Minerals_Gems_012.glb"
+  },
+  {
+    "id": "PRS-000122",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Rocks_010.glb"
+  },
+  {
+    "id": "PRS-000158",
+    "name": "Verified geological exterior visual detail",
+    "path": "assets/runtime/resources/Legacy_Minerals_Gems_012.glb"
   }
 ]

@@ -1,0 +1,27 @@
+{
+  "file": "OriginFall_Environment_Gallery.blend",
+  "bytes": 6633744,
+  "sha256": "3694cb73a72721047caf5bca399273ea0d19b440bc3a9505522299d84c3cb328",
+  "parts": [
+    {
+      "name": "OriginFall_Environment_Gallery.blend.part01",
+      "bytes": 1700000,
+      "sha256": "469a527379d2bae5103474f1282b2afbf36dcdad617fee182faaffbb7c2ec14e"
+    },
+    {
+      "name": "OriginFall_Environment_Gallery.blend.part02",
+      "bytes": 1700000,
+      "sha256": "04e7e01a79ef10a26498d3365db6186e35d38b74ea0667c723b97fb0b7e3ab4c"
+    },
+    {
+      "name": "OriginFall_Environment_Gallery.blend.part03",
+      "bytes": 1700000,
+      "sha256": "dd1630f66766eb320c8a1344d273c46c3f71ecc419504c372d25c877caef1da5"
+    },
+    {
+      "name": "OriginFall_Environment_Gallery.blend.part04",
+      "bytes": 1533744,
+      "sha256": "e7cab2dceb9ff592771f76d2b25aac6dc6c781ac66cd0f534dd345df19525621"
+    }
+  ]
+}

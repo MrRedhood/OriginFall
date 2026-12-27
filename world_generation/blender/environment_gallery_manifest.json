@@ -1,0 +1,97 @@
+{
+  "seed": 20261227,
+  "source_environment_sha256": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+  "tiles": [
+    {
+      "id": 8,
+      "name": "Sand dune sea",
+      "fictional": false,
+      "instances": 26,
+      "relief_m": 34.5464940758138,
+      "latitude_rad": 0.400622288398921,
+      "longitude_rad": -3.107025395254,
+      "center_z": 0.13176978064620037
+    },
+    {
+      "id": 20,
+      "name": "Canyon badlands",
+      "fictional": false,
+      "instances": 24,
+      "relief_m": 89.4174487286559,
+      "latitude_rad": 0.126326496311709,
+      "longitude_rad": -2.22738015137302,
+      "center_z": -37.50783111611575
+    },
+    {
+      "id": 16,
+      "name": "Basalt lava fields",
+      "fictional": false,
+      "instances": 42,
+      "relief_m": 29.4538309110731,
+      "latitude_rad": -0.195237980817854,
+      "longitude_rad": -0.76340701482232,
+      "center_z": 0.20439333161264983
+    },
+    {
+      "id": 14,
+      "name": "Ice sheets and glaciers",
+      "fictional": false,
+      "instances": 0,
+      "relief_m": 16.05475904761783,
+      "latitude_rad": -1.50753720120067,
+      "longitude_rad": -3.13842357546807,
+      "center_z": -1.1632174249874647
+    },
+    {
+      "id": 42,
+      "name": "Ironroot forest",
+      "fictional": true,
+      "instances": 222,
+      "relief_m": 8.78128531383527,
+      "latitude_rad": -0.199315085205947,
+      "longitude_rad": -0.725710304622274,
+      "center_z": 1.2312732284860848
+    },
+    {
+      "id": 43,
+      "name": "Starglass dunes",
+      "fictional": true,
+      "instances": 44,
+      "relief_m": 33.7439807191153,
+      "latitude_rad": 0.370414532579895,
+      "longitude_rad": 0.0596877350443865,
+      "center_z": -0.7390603537933487
+    },
+    {
+      "id": 44,
+      "name": "Glowfern mistwoods",
+      "fictional": true,
+      "instances": 94,
+      "relief_m": 23.8636197775223,
+      "latitude_rad": 0.0700572930880503,
+      "longitude_rad": -3.1384510609362,
+      "center_z": -11.93180988876115
+    },
+    {
+      "id": 47,
+      "name": "Ashflower volcanic plains",
+      "fictional": true,
+      "instances": 38,
+      "relief_m": 27.3386484910347,
+      "latitude_rad": -0.227969474016637,
+      "longitude_rad": -1.73730073743516,
+      "center_z": 1.1458738770593495
+    },
+    {
+      "id": 54,
+      "name": "Luminous crystal barrens",
+      "fictional": true,
+      "instances": 23,
+      "relief_m": 23.977569190488367,
+      "latitude_rad": -0.535182772477119,
+      "longitude_rad": -1.84411762442023,
+      "center_z": 9.358165885171715
+    }
+  ],
+  "actual_mesh_sources": 16
+}

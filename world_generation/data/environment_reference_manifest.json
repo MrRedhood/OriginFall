@@ -1,0 +1,277 @@
+{
+  "seed": 20261227,
+  "atlas_sha256": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+  "environment_sha256": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+  "profile_counts": {
+    "1": 18300,
+    "2": 16800,
+    "3": 18515,
+    "4": 30684,
+    "5": 16291,
+    "6": 24525,
+    "7": 24863,
+    "8": 7548,
+    "9": 9236,
+    "10": 13249,
+    "11": 1414,
+    "12": 12447,
+    "13": 9473,
+    "14": 43216,
+    "15": 59776,
+    "16": 2544,
+    "17": 1361,
+    "18": 858,
+    "19": 1593,
+    "20": 2657,
+    "21": 4795,
+    "22": 49,
+    "23": 2674,
+    "24": 8180,
+    "25": 7075,
+    "26": 1862,
+    "27": 223,
+    "28": 616,
+    "29": 501,
+    "30": 376,
+    "31": 3321,
+    "32": 103255,
+    "33": 1208,
+    "34": 15817,
+    "35": 936,
+    "36": 717,
+    "37": 632,
+    "38": 5990,
+    "39": 4192,
+    "40": 342,
+    "41": 542,
+    "42": 747,
+    "43": 1452,
+    "44": 776,
+    "45": 1535,
+    "46": 7878,
+    "47": 381,
+    "48": 865,
+    "49": 1794,
+    "50": 87,
+    "51": 445,
+    "52": 3565,
+    "53": 221,
+    "54": 1601
+  },
+  "landmass_count": 21,
+  "landmass_area_km2": 7500000000000,
+  "landmasses": [
+    {
+      "area_km2": 7489600000000,
+      "cells": 374480,
+      "id": 1,
+      "kind": "continent",
+      "name": "Lunor Land 1"
+    },
+    {
+      "area_km2": 240000000,
+      "cells": 12,
+      "id": 2,
+      "kind": "island",
+      "name": "Iskar Isle 2"
+    },
+    {
+      "area_km2": 720000000,
+      "cells": 36,
+      "id": 3,
+      "kind": "island",
+      "name": "Aural Isle 3"
+    },
+    {
+      "area_km2": 1300000000,
+      "cells": 65,
+      "id": 4,
+      "kind": "island",
+      "name": "Nereth Isle 4"
+    },
+    {
+      "area_km2": 100000000,
+      "cells": 5,
+      "id": 5,
+      "kind": "island",
+      "name": "Velor Isle 5"
+    },
+    {
+      "area_km2": 1340000000,
+      "cells": 67,
+      "id": 6,
+      "kind": "island",
+      "name": "Cael Isle 6"
+    },
+    {
+      "area_km2": 200000000,
+      "cells": 10,
+      "id": 7,
+      "kind": "island",
+      "name": "Mirdan Isle 7"
+    },
+    {
+      "area_km2": 1540000000,
+      "cells": 77,
+      "id": 8,
+      "kind": "island",
+      "name": "Thalen Isle 8"
+    },
+    {
+      "area_km2": 40000000,
+      "cells": 2,
+      "id": 9,
+      "kind": "island",
+      "name": "Orven Isle 9"
+    },
+    {
+      "area_km2": 20000000,
+      "cells": 1,
+      "id": 10,
+      "kind": "island",
+      "name": "Fendra Isle 10"
+    },
+    {
+      "area_km2": 20000000,
+      "cells": 1,
+      "id": 11,
+      "kind": "island",
+      "name": "Lunor Isle 11"
+    },
+    {
+      "area_km2": 160000000,
+      "cells": 8,
+      "id": 12,
+      "kind": "island",
+      "name": "Iskar Isle 12"
+    },
+    {
+      "area_km2": 40000000,
+      "cells": 2,
+      "id": 13,
+      "kind": "island",
+      "name": "Aural Isle 13"
+    },
+    {
+      "area_km2": 120000000,
+      "cells": 6,
+      "id": 14,
+      "kind": "island",
+      "name": "Nereth Isle 14"
+    },
+    {
+      "area_km2": 80000000,
+      "cells": 4,
+      "id": 15,
+      "kind": "island",
+      "name": "Velor Isle 15"
+    },
+    {
+      "area_km2": 40000000,
+      "cells": 2,
+      "id": 16,
+      "kind": "island",
+      "name": "Cael Isle 16"
+    },
+    {
+      "area_km2": 2360000000,
+      "cells": 118,
+      "id": 17,
+      "kind": "island",
+      "name": "Mirdan Isle 17"
+    },
+    {
+      "area_km2": 500000000,
+      "cells": 25,
+      "id": 18,
+      "kind": "island",
+      "name": "Thalen Isle 18"
+    },
+    {
+      "area_km2": 20000000,
+      "cells": 1,
+      "id": 19,
+      "kind": "island",
+      "name": "Orven Isle 19"
+    },
+    {
+      "area_km2": 180000000,
+      "cells": 9,
+      "id": 20,
+      "kind": "island",
+      "name": "Fendra Isle 20"
+    },
+    {
+      "area_km2": 1380000000,
+      "cells": 69,
+      "id": 21,
+      "kind": "island",
+      "name": "Lunor Isle 21"
+    }
+  ],
+  "gallery_sites": [
+    {
+      "name": "Sand dune sea",
+      "latitude_rad": 0.400622288398921,
+      "longitude_rad": -3.107025395254,
+      "instances": 26,
+      "fictional": false
+    },
+    {
+      "name": "Canyon badlands",
+      "latitude_rad": 0.126326496311709,
+      "longitude_rad": -2.22738015137302,
+      "instances": 24,
+      "fictional": false
+    },
+    {
+      "name": "Basalt lava fields",
+      "latitude_rad": -0.195237980817854,
+      "longitude_rad": -0.76340701482232,
+      "instances": 42,
+      "fictional": false
+    },
+    {
+      "name": "Ice sheets and glaciers",
+      "latitude_rad": -1.50753720120067,
+      "longitude_rad": -3.13842357546807,
+      "instances": 0,
+      "fictional": false
+    },
+    {
+      "name": "Ironroot forest",
+      "latitude_rad": -0.199315085205947,
+      "longitude_rad": -0.725710304622274,
+      "instances": 222,
+      "fictional": true
+    },
+    {
+      "name": "Starglass dunes",
+      "latitude_rad": 0.370414532579895,
+      "longitude_rad": 0.0596877350443865,
+      "instances": 44,
+      "fictional": true
+    },
+    {
+      "name": "Glowfern mistwoods",
+      "latitude_rad": 0.0700572930880503,
+      "longitude_rad": -3.1384510609362,
+      "instances": 94,
+      "fictional": true
+    },
+    {
+      "name": "Ashflower volcanic plains",
+      "latitude_rad": -0.227969474016637,
+      "longitude_rad": -1.73730073743516,
+      "instances": 38,
+      "fictional": true
+    },
+    {
+      "name": "Luminous crystal barrens",
+      "latitude_rad": -0.535182772477119,
+      "longitude_rad": -1.84411762442023,
+      "instances": 23,
+      "fictional": true
+    }
+  ]
+}

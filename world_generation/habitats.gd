@@ -36,7 +36,7 @@ func eligible(sample:Dictionary,region:Dictionary)->Array[int]:
 	var result:Array[int]=[]
 	var water:String=sample.water
 	var ocean:bool=sample.ocean>0
-	var fresh:=water in ["freshwater lake","river"]
+	var fresh:=water in ["freshwater lake","river","oasis pool"]
 	var coast:bool=sample.get("coast_distance_m",0.0 if region.flags&4 else INF)<10000
 	var near_fresh:bool=fresh or sample.get("freshwater_distance_m",0.0 if region.flags&3 else INF)<2200 or (sample.biome==11 and sample.moisture>.65)
 	# Regional wetland indicators allow terrestrial riparian species, never fish outside water.
@@ -51,7 +51,12 @@ func eligible(sample:Dictionary,region:Dictionary)->Array[int]:
 		if kind=="coastal_water" and not (ocean or coast or fresh):continue
 		if kind=="coastal_ice" and not (ocean or coast):continue
 		if not sample.biome in row[1] and not (kind in ["fresh","fresh_or_near"] and fresh):continue
-		for id in row[0]:result.append(id)
+		for id in row[0]:
+			var depth:float=sample.get("water_depth_m",100.0)
+			if ocean and id in [99,100,108,124,116] and depth>90:continue
+			if ocean and id in [82,83,84,85,86,92] and depth<20:continue
+			if ocean and id in [88,89,90] and depth<4:continue
+			result.append(id)
 	return result
 
 func initial_candidate(world,lat:float,lon:float,ordinal:int=0)->Dictionary:
@@ -60,7 +65,60 @@ func initial_candidate(world,lat:float,lon:float,ordinal:int=0)->Dictionary:
 	var c:Vector2i=world.cell(lat,lon)
 	var r:Dictionary=world.field(c)
 	var pool:=eligible(s,r)
+	if s.get("landform_id",0) in [14,33,34,35] and s.water=="none" and s.temp>5:pool.clear()
 	if pool.is_empty():return {}
 	var u:int=roundi((lat+PI/2)*1e8);var v:int=roundi(fposmod(lon+PI,TAU)*1e8)
 	var pick:float=world.lattice(u,v,ordinal,905)
 	return {"id":"WILD:%s:%s:%s:%s"%[world.world_seed,u,v,ordinal],"asset":"FAU-%06d"%pool[mini(pool.size()-1,int(pick*pool.size()))],"lat":lat,"lon":lon,"habitat":s.biome,"water":s.water,"initial_candidate":true}
+
+# Representative species envelopes used to filter natural vegetation pools,
+# independently of season. Values are deliberately game-balanced, not a
+# botanical database. [IDs, annual min/max C, minimum moisture, max altitude,
+# minimum annual winter low C]. Aquatic flora use separate depth/salinity.
+const FLORA_RULES=[
+	[[1,26,28,147,149],-5,28,.28,3300,-32],
+	[[55],-7,29,.38,3200,-35],
+	[[17,18,190],12,40,.15,2300,-5],
+	[[20,21,35],15,40,.32,2000,0],
+	[[123],13,45,.12,1800,-5],
+	[[25],4,43,.04,2300,-13],
+	[[65],10,42,.04,2200,-3],
+	[[211],13,44,.02,1800,-7],
+	[[52,274],2,33,.40,3300,-23],
+	[[163],6,36,.38,2700,-15],
+	[[66],-15,28,.10,4200,-43],
+	[[155,156,157,159],-16,23,.22,3800,-49],
+	[[45,171,175],-6,34,.38,3400,-30],
+	[[195,196],16,40,.48,200,0],
+	[[216],-10,23,.24,2900,-36],
+	[[250,251],-6,27,.22,3500,-35],
+	[[252],2,35,.20,2700,-22],
+	[[270],-25,30,.18,4500,-55],
+	[[271],-14,23,.55,2600,-42],
+	[[277,278],-30,10,.12,3700,-62],
+	[[280,281],-25,12,.14,4300,-60],
+	# Fictional species are tied to their approved fictional visual forms.
+	[[282,293],-8,27,.25,3800,-36],
+	[[283],0,32,.23,3600,-26],
+	[[284],-8,33,.48,2800,-32],
+	[[285],-6,43,.02,3000,-31],
+	[[286],0,35,.40,3400,-25],
+	[[287],-20,28,.22,4400,-53],
+	[[289],10,37,.35,3000,-12],
+	[[290],-14,42,.04,4000,-40],
+	[[291],-45,9,.08,4200,-75],
+	[[292],-12,28,.20,4500,-38]
+]
+func flora_eligible(pool:Array,sample:Dictionary,latitude:float)->Array[int]:
+	var allowed:Array[int]=[]
+	if sample.water!="none":return allowed
+	var cl:Dictionary=sample.get("climate",{})
+	var annual:float=cl.get("annual_temperature_c",sample.temp)
+	var winter:=annual-15*absf(sin(latitude))
+	var wet:float=sample.moisture
+	var altitude:float=sample.height
+	for rule in FLORA_RULES:
+		if annual<rule[1] or annual>rule[2] or wet<rule[3] or altitude>rule[4] or winter<rule[5]:continue
+		for n in rule[0]:
+			if n in pool and not n in allowed:allowed.append(n)
+	return allowed

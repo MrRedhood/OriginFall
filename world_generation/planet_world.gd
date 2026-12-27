@@ -16,6 +16,10 @@ var features=Features.new()
 var world_seed:=SEED
 var habitat=preload("res://habitats.gd").new()
 var generator_revision:=1
+const EnvironmentLayer=preload("res://planet_environment.gd")
+var environment=EnvironmentLayer.new()
+var reference_mode:=true
+var environment_revision:=1
 const BIOMES := ["Ocean","Rainforest","Temperate forest","Boreal forest","Grassland","Savanna","Desert","Tundra","Polar ice","Mountains","Volcanic land","Wetland","Beach","Rocky plateau","Freshwater lake region"]
 const PALETTE := [Color("#246a99"),Color("#276337"),Color("#527c45"),Color("#385e51"),Color("#8d9a4e"),Color("#b8ab6c"),Color("#d6b77b"),Color("#8c9683"),Color("#dbe7ea"),Color("#85827b"),Color("#6b5047"),Color("#467c64"),Color("#d6c49a"),Color("#a18a71"),Color("#5895ae")]
 # Natural habitat pool. IDs are sourced from verified PLT exterior assets, never cultivated stock.
@@ -31,16 +35,17 @@ var anchor_lon := 0.0
 var anchor_height := 0.0
 
 func load_atlas() -> bool:
+	world_seed=SEED;reference_mode=true
 	var compressed := FileAccess.get_file_as_bytes("res://data/planet_atlas.bin.gz")
 	atlas = compressed.decompress_dynamic(WIDTH * HEIGHT * RECORD, FileAccess.COMPRESSION_GZIP)
-	return atlas.size() == WIDTH * HEIGHT * RECORD and features.build(self,world_seed)
+	return atlas.size() == WIDTH * HEIGHT * RECORD and features.build(self,world_seed) and environment.build(self,world_seed)
 
 func new_world(seed:int)->bool:
-	world_seed=seed
+	world_seed=seed;reference_mode=false
 	for attempt in range(4):
 		var candidate_seed:=seed+attempt*7919
 		atlas=AtlasGenerator.new().generate(candidate_seed)
-		if atlas.size()==WIDTH*HEIGHT*RECORD and features.build(self,candidate_seed):return true
+		if atlas.size()==WIDTH*HEIGHT*RECORD and features.build(self,candidate_seed) and environment.build(self,world_seed):return true
 	atlas.clear()
 	return false
 
@@ -96,7 +101,12 @@ func noise_at(lat: float,lon: float,scale_m: float,salt: int) -> float:
 	var b := lerpf(lerpf(lattice(ix,iy,iz+1,salt),lattice(ix+1,iy,iz+1,salt),fx),lerpf(lattice(ix,iy+1,iz+1,salt),lattice(ix+1,iy+1,iz+1,salt),fx),fy)
 	return lerpf(a,b,fz)
 
-func sample(lat: float,lon: float,day: int=0) -> Dictionary:
+func sample(lat:float,lon:float,day:int=0)->Dictionary:
+	var base:=sample_base(lat,lon,day)
+	if environment_revision==0:return base
+	return environment.sample(self,lat,lon,day,base)
+
+func sample_base(lat: float,lon: float,day: int=0) -> Dictionary:
 	var c:=cell(lat,lon)
 	var f:=field(c)
 	var b:int=f.biome
@@ -115,9 +125,10 @@ func sample(lat: float,lon: float,day: int=0) -> Dictionary:
 	elif b==5 and n<0.25: b=6
 	elif b==9 and temp< -10: b=8
 	var amplitude:=25.0
-	if b in [9,10,13]: amplitude=240.0
-	elif b in [6,7]: amplitude=60.0
-	elif b in [11,12,14]: amplitude=8.0
+	var stable_b:int=f.biome if environment_revision>0 else b
+	if stable_b in [9,10,13]: amplitude=240.0
+	elif stable_b in [6,7]: amplitude=60.0
+	elif stable_b in [11,12,14]: amplitude=8.0
 	# Smooth base elevation on wrapped equal-area lattice.
 	var gx:=fposmod(lon+PI,TAU)/TAU*WIDTH-0.5
 	var gy:=(sin(lat)+1)*0.5*HEIGHT-0.5
@@ -132,6 +143,7 @@ func sample(lat: float,lon: float,day: int=0) -> Dictionary:
 	var water:="none"
 	var water_h:=0.0
 	var freshwater_distance:=INF
+	var lake_distance:=INF
 	var coast_distance:=INF
 	var c_lat:=center(c)[0]
 	var frac_x:=fposmod(lon+PI,TAU)/TAU*WIDTH-c.x
@@ -160,7 +172,9 @@ func sample(lat: float,lon: float,day: int=0) -> Dictionary:
 				var li:=(c.y+dy)*WIDTH+posmod(c.x+dx,WIDTH)
 				if features.lakes_by_cell.has(li):
 					var lk:Dictionary=features.lakes_by_cell[li]
-					if lk.freshwater:freshwater_distance=minf(freshwater_distance,maxf(0.0,distance_m(lat,lon,lk.lat,lk.lon)-lk.radius_m))
+					var d:float=maxf(0.0,(features.lake_edge(self,lat,lon,lk)-1.0)*lk.radius_m)
+					lake_distance=minf(lake_distance,d)
+					if lk.freshwater:freshwater_distance=minf(freshwater_distance,d)
 		if not feature.lake.is_empty():
 			var lake:Dictionary=feature.lake
 			water="freshwater lake" if lake.freshwater else "saline lake"
@@ -195,7 +209,7 @@ func sample(lat: float,lon: float,day: int=0) -> Dictionary:
 	if water=="none" and b==14:b=11 if f.moisture>0.6 else 4
 	if water in ["freshwater lake","saline lake"]:b=14
 	h=minf(h,230000.0)
-	return {"freshwater_distance_m":freshwater_distance,"coast_distance_m":coast_distance,"season":features.seasons[(day%365)/92],"forest_id":feature.forest,"height":h,"water":water,"water_height":water_h,"ocean":ocean,"biome":b,"temp":temp,"moisture":f.moisture,"flags":f.flags}
+	return {"lake_distance_m":lake_distance,"freshwater_distance_m":freshwater_distance,"coast_distance_m":coast_distance,"season":features.seasons[posmod(day,365)/92],"forest_id":feature.forest,"height":h,"water":water,"water_height":water_h,"ocean":ocean,"biome":b,"temp":temp,"moisture":f.moisture,"flags":f.flags}
 
 func _segment_distance(c: Vector2i,d: Vector2i,x: float,y: float,lat:float)->float:
 	var length:=0.0
@@ -226,6 +240,16 @@ func local_sample(x:float,z:float,day:int=0)->Dictionary:
 	var coord:=geodesic(anchor_lat,anchor_lon,x,-z)
 	return sample(coord[0],coord[1],day)
 
+func plant_noise(row:int,col:int,k:int,salt:int)->float:
+	if environment_revision==0:return lattice(row,col,k,salt)
+	# Nonlinear coordinate mix: suppress lattice-aligned vegetation stripes,
+	# while retaining stable globally addressed identities and seed replay.
+	var n:=posmod(row*73856093+col*19349663+k*83492791+salt*2971215073+posmod(world_seed,2147483647),2147483647)
+	n=posmod((n^(n>>16))*1103515245+12345,2147483647)
+	n=posmod((n^(n>>13))*1597334677+1013904223,2147483647)
+	n=n^(n>>16)
+	return float(n)/2147483647.0
+
 func natural_instances(chunk:Vector2i,day:int=0)->Array[Dictionary]:
 	# Globally stable 16m latitude-row grid, longitude spacing adjusted by
 	# latitude. A chunk emits only features whose inverse geodesic is inside it.
@@ -243,20 +267,26 @@ func natural_instances(chunk:Vector2i,day:int=0)->Array[Dictionary]:
 		var middle:=floori(fposmod(mid[1]+PI,TAU)/TAU*ncols)
 		for ci in range(middle-half,middle+half+1):
 			var col:=posmod(ci,ncols)
-			var lat:float=clampf(-PI/2+(row+0.15+0.7*lattice(row,col,0,31))*step,-PI/2,PI/2)
-			var lon:float=(col+0.15+0.7*lattice(row,col,0,32))*TAU/ncols-PI
+			var lat:float=clampf(-PI/2+(row+0.15+0.7*plant_noise(row,col,0,31))*step,-PI/2,PI/2)
+			var lon:float=(col+0.15+0.7*plant_noise(row,col,0,32))*TAU/ncols-PI
 			var pos:=local_xy(lat,lon)
 			if floori(pos[0]/CHUNK_M)!=chunk.x or floori(pos[1]/CHUNK_M)!=chunk.y:continue
-			var f:=sample(lat,lon,day)
-			if f.water!="none" or f.biome==8:continue
-			var pool:Array=POOLS.get(f.biome,[])
+			var f:=sample(lat,lon,180) # initial distribution is independent of season
+			if f.water=="none" and environment_revision>0 and row%2==0 and col%2==0:
+				var props:=[130,131] if f.landform_id in [16,17,47] else [12,104] if f.landform_id in [43,54] else [103] if f.landform_id==53 else [163] if f.landform_id==10 else [122,158] if f.landform_id==19 else []
+				if not props.is_empty() and plant_noise(row,col,0,423)<.35:
+					var detail_pick:=mini(props.size()-1,int(plant_noise(row,col,0,424)*props.size()))
+					result.append({"id":"DETAIL:%s:%s:%s"%[world_seed,row,col],"asset":"PRS-%06d"%props[detail_pick],"position":Vector3(pos[0]-chunk.x*CHUNK_M,f.height-anchor_height,pos[1]-chunk.y*CHUNK_M),"rotation":plant_noise(row,col,0,425)*TAU,"scale":(5.0+18.0*plant_noise(row,col,0,426) if f.landform_id in [43,54] else 1.5+plant_noise(row,col,0,426)*(7.5 if f.fictional_terrain else 2.5)),"visual_only":true})
+			if f.water!="none" or (f.biome==8 and f.get("landform_id",0)!=46):continue
+			var pool:Array=f.get("vegetation_pool",POOLS.get(f.biome,[]))
+			if environment_revision>0:pool=habitat.flora_eligible(pool,f,lat)
 			if pool.is_empty():continue
 			var density:float=0.22
 			if f.biome in [1,2,3,11]:density=0.88 if f.forest_id>0 else 0.38
 			if f.biome in [6,9,10,13]:density=0.10
-			if lattice(row,col,0,33)>density:continue
-			var pick:=int(lattice(row,col,0,34)*pool.size())
-			result.append({"id":"PLANT:%s:%s:%s"%[world_seed,row,col],"asset":"PLT-%06d"%pool[pick],"position":Vector3(pos[0]-chunk.x*CHUNK_M,f.height-anchor_height,pos[1]-chunk.y*CHUNK_M),"rotation":lattice(row,col,0,35)*TAU,"scale":0.7+lattice(row,col,0,36)*0.6})
+			if plant_noise(row,col,0,33)>density:continue
+			var pick:=int(plant_noise(row,col,0,34)*pool.size())
+			result.append({"id":"PLANT:%s:%s:%s"%[world_seed,row,col],"asset":"PLT-%06d"%pool[pick],"position":Vector3(pos[0]-chunk.x*CHUNK_M,f.height-anchor_height,pos[1]-chunk.y*CHUNK_M),"rotation":plant_noise(row,col,0,35)*TAU,"scale":0.7+plant_noise(row,col,0,36)*0.6})
 	# Catalogued geological objects: one stable global identity per source.
 	var midpoint:=geodesic(anchor_lat,anchor_lon,chunk.x*CHUNK_M+64,-chunk.y*CHUNK_M-64)
 	var c:=cell(midpoint[0],midpoint[1])
@@ -273,47 +303,73 @@ func natural_instances(chunk:Vector2i,day:int=0)->Array[Dictionary]:
 				result.append({"id":row.id,"asset":row.asset,"position":Vector3(point[0]-chunk.x*CHUNK_M,site.height-anchor_height,point[1]-chunk.y*CHUNK_M),"rotation":row.get("bearing",0.0),"scale":1.0})
 	return result
 
-func build_chunk(c:Vector2i,day:int=0)->ArrayMesh:
-	var st:=SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+func render_snapshot():
+	# Read-only atlas, feature and environment resources are shared; local
+	# anchor scalars are copied so map jumps cannot race an in-flight job.
+	var copy=load("res://planet_world.gd").new()
+	copy.atlas=atlas;copy.features=features;copy.environment=environment
+	copy.world_seed=world_seed;copy.environment_revision=environment_revision
+	copy.anchor_lat=anchor_lat;copy.anchor_lon=anchor_lon;copy.anchor_height=anchor_height
+	return copy
+
+func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_natural:bool=true)->Dictionary:
+	# Pure data preparation: no scene nodes, rendering resources, or GPU calls.
 	var step:=float(CHUNK_M)/GRID
 	var samples:Array[Dictionary]=[]
+	var ground_vertices:=PackedVector3Array()
+	var ground_colors:=PackedColorArray()
+	var ground_indices:=PackedInt32Array()
+	var water_vertices:=PackedVector3Array()
+	var water_colors:=PackedColorArray()
 	for z in range(GRID+1):
 		for x in range(GRID+1):
-			samples.append(local_sample(c.x*CHUNK_M+x*step,c.y*CHUNK_M+z*step,day))
-	for z in range(GRID+1):
-		for x in range(GRID+1):
-			var f:=samples[z*(GRID+1)+x]
-			var color:Color=PALETTE[f.biome]
-			if f.water!="none":color=Color("#397f9d")
-			elif f.temp<-5:color=color.lerp(Color("#e1e8eb"),clampf(-f.temp/30.0,0,0.85))
-			st.set_color(color)
-			st.add_vertex(Vector3(x*step,f.height-anchor_height,z*step))
+			var f:=local_sample(c.x*CHUNK_M+x*step,c.y*CHUNK_M+z*step,day)
+			samples.append(f)
+			var color:Color=f.get("surface_color",PALETTE[f.biome])
+			if environment_revision==0:
+				if f.water!="none":color=Color("#397f9d")
+				elif f.temp<-5:color=color.lerp(Color("#e1e8eb"),clampf(-f.temp/30.0,0,0.85))
+			ground_colors.append(color)
+			ground_vertices.append(Vector3(x*step,f.height-anchor_height,z*step))
 	for z in range(GRID):
 		for x in range(GRID):
 			var a:=z*(GRID+1)+x;var b:=a+1;var d:=a+GRID+1;var e:=d+1
-			for i in [a,b,d,b,e,d]:st.add_index(i)
+			for i in [a,b,d,b,e,d]:ground_indices.append(i)
+			if not include_water:continue
+			# Only sample the water-cell center where wet corners or nearby water
+			# are plausible. Narrow channels retain the center sample.
+			var possible:=false
+			for i in [a,b,d,e]:
+				var corner:Dictionary=samples[i]
+				if corner.water!="none" or corner.get("freshwater_distance_m",INF)<step*2 or corner.get("lake_distance_m",INF)<step*2 or corner.get("landform_id",0) in [11,18]:possible=true;break
+			if not possible:continue
+			var center:=local_sample(c.x*CHUNK_M+(x+.5)*step,c.y*CHUNK_M+(z+.5)*step,day)
+			if center.water=="none":continue
+			for i in [a,b,d,b,e,d]:
+				var corner:Dictionary=samples[i]
+				var h:float=corner.water_height if corner.water!="none" else corner.height-.15
+				var wc:Color=corner.get("surface_color",Color("#397a98")) if corner.water!="none" else center.get("surface_color",Color("#397a98"))
+				water_vertices.append(Vector3(ground_vertices[i].x,h-anchor_height,ground_vertices[i].z));water_colors.append(wc)
+	return {"chunk":c,"ground_vertices":ground_vertices,"ground_colors":ground_colors,"ground_indices":ground_indices,"water_vertices":water_vertices,"water_colors":water_colors,"natural":natural_instances(c,day) if include_natural else []}
+
+func mesh_from_prepared(data:Dictionary,water:bool=false)->ArrayMesh:
+	# Main/render thread only: small bounded mesh construction.
+	var vs:PackedVector3Array=data.water_vertices if water else data.ground_vertices
+	var cs:PackedColorArray=data.water_colors if water else data.ground_colors
+	if vs.is_empty():return ArrayMesh.new()
+	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(vs.size()):
+		st.set_color(cs[i]);st.add_vertex(vs[i])
+	if not water:
+		for i in data.ground_indices:st.add_index(i)
 	st.generate_normals()
 	return st.commit()
 
+func build_chunk(c:Vector2i,day:int=0)->ArrayMesh:
+	return mesh_from_prepared(prepare_chunk_data(c,day,false,false),false)
+
 func build_water(c:Vector2i,day:int=0)->ArrayMesh:
-	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var step:=float(CHUNK_M)/GRID
-	var corners:Array[Dictionary]=[]
-	for z in range(GRID+1):
-		for x in range(GRID+1):corners.append(local_sample(c.x*CHUNK_M+x*step,c.y*CHUNK_M+z*step,day))
-	var count:=0
-	for z in range(GRID):
-		for x in range(GRID):
-			var f:=local_sample(c.x*CHUNK_M+(x+0.5)*step,c.y*CHUNK_M+(z+0.5)*step,day)
-			if f.water=="none":continue
-			for p in [Vector2i(x,z),Vector2i(x+1,z),Vector2i(x,z+1),Vector2i(x+1,z),Vector2i(x+1,z+1),Vector2i(x,z+1)]:
-				var corner:=corners[p.y*(GRID+1)+p.x]
-				var h:float=corner.water_height if corner.water!="none" else corner.height-0.15
-				st.add_vertex(Vector3(p.x*step,h-anchor_height,p.y*step));count+=1
-	if count==0:return ArrayMesh.new()
-	st.generate_normals()
-	return st.commit()
+	return mesh_from_prepared(prepare_chunk_data(c,day,true,false),true)
 
 func map_image()->Image:
 	var pixels:=PackedByteArray();pixels.resize(WIDTH*HEIGHT*3)
@@ -329,23 +385,69 @@ func map_image()->Image:
 	return Image.create_from_data(WIDTH,HEIGHT,false,Image.FORMAT_RGB8,pixels)
 
 func atlas_hash()->String:
+	if atlas.is_empty():return ""
 	var ctx:=HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256);ctx.update(atlas)
 	return ctx.finish().hex_encode()
 
-func save_geography(path:String,reference:bool=false)->Error:
+func save_geography(path:String,_reference:bool=false)->Error:
 	var file:=FileAccess.open(path,FileAccess.WRITE)
 	if file==null:return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version":generator_revision,"seed":str(world_seed),"reference":reference,"atlas_sha256":atlas_hash()}))
+	file.store_string(JSON.stringify({"version":generator_revision,"environment_revision":environment_revision,"seed":str(world_seed),"reference":reference_mode,"atlas_sha256":atlas_hash(),"environment_sha256":environment_hash() if environment_revision>0 else ""}))
 	return file.get_error()
 
 func load_geography(path:String)->bool:
 	var p=JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not p is Dictionary or p.get("version",0)!=generator_revision:return false
 	if not p.get("seed","").is_valid_int():return false
+	var env_version:int=p.get("environment_revision",0)
+	if env_version<0 or env_version>1:return false
 	var seed:int=int(p.seed)
 	var candidate=load("res://planet_world.gd").new()
 	var valid:bool=candidate.load_atlas() if p.get("reference",false) else candidate.new_world(seed)
 	if not valid or candidate.atlas_hash()!=p.get("atlas_sha256",""):return false
+	if env_version>0 and candidate.environment_hash()!=p.get("environment_sha256",""):return false
 	world_seed=candidate.world_seed;atlas=candidate.atlas;features=candidate.features
+	environment=candidate.environment;environment_revision=env_version;reference_mode=candidate.reference_mode
 	return true
+
+func environment_hash()->String:
+	var ctx:=HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256);ctx.update(environment.provinces)
+	ctx.update(environment.landmass_cells.to_byte_array())
+	ctx.update(environment.profile_source_bytes)
+	return ctx.finish().hex_encode()
+
+func environment_map_image()->Image:
+	return environment.image()
+
+func assess_site(lat:float,lon:float,footprint_m:float,day:int=0)->Dictionary:
+	# Geography-side footprint assessment only. Construction and ownership
+	# remain in future game systems. Measurement is spherical metres.
+	var half:=clampf(footprint_m,2.0,2000.0)/2
+	var center:Dictionary=sample(lat,lon,day)
+	var heights:Array[float]=[center.height]
+	var submerged:bool=center.water!="none"
+	for d in [Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1),Vector2(1,1)]:
+		var geo:=geodesic(lat,lon,d.x*half,d.y*half)
+		var corner:=sample(geo[0],geo[1],day)
+		heights.append(corner.height)
+		submerged=submerged or corner.water!="none"
+	var slope:=rad_to_deg(atan2(float(heights.max())-float(heights.min()),sqrt(2.0)*2*half))
+	var hazard:Array=center.get("hazards",[])
+	var status:="prohibited" if submerged or slope>38 else "conditional" if slope>12 or center.get("soil_moisture",0.0)>.8 or not hazard.is_empty() else "suitable"
+	return {"result":status,"slope_degrees":slope,"submerged":submerged,"landform":center.get("landform","terrain"),"soil":center.get("soil_type","unknown"),"water_distance_m":center.get("freshwater_distance_m",INF),"hazards":hazard}
+
+func aquatic_vegetation_candidate(lat:float,lon:float,ordinal:int=0)->Dictionary:
+	# Initial stable candidate, never increases biological stocks.
+	var f:=sample(lat,lon,180)
+	var d:float=f.get("water_depth_m",INF)
+	if f.water!="ocean" or d<.2 or d>30:return {}
+	var pool:Array=f.get("vegetation_pool",[])
+	var marine:Array=[]
+	for id in pool:
+		if id in [256,288]:marine.append(id)
+	if marine.is_empty():return {}
+	var u:=roundi(lat*1e8);var v:=roundi(lon*1e8)
+	var i:=mini(marine.size()-1,int(lattice(u,v,ordinal,432)*marine.size()))
+	return {"id":"MARINE_PLANT:%s:%s:%s:%s"%[world_seed,u,v,ordinal],"asset":"PLT-%06d"%marine[i],"lat":lat,"lon":lon,"depth_m":d}

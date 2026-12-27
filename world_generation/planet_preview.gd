@@ -19,6 +19,16 @@ var dragging:=false
 var last_mouse:=Vector2.ZERO
 var map_open:=false
 var worker:Thread
+var chunk_worker:Thread
+var stream_revision:=0
+var job_revision:=-1
+var job_cell:=Vector2i.ZERO
+var needed_cells:Array[Vector2i]=[]
+var max_chunk_apply_ms:=0
+var max_decoration_apply_ms:=0
+var decoration_queue:Array[Dictionary]=[]
+var pack_requests:Dictionary={}
+var pack_failures:Dictionary={}
 var new_button:Button
 var generation_seed:=0
 
@@ -28,7 +38,8 @@ func _ready()->void:
 	material.vertex_color_use_as_albedo=true
 	material.roughness=0.95
 	material.cull_mode=BaseMaterial3D.CULL_DISABLED
-	water_material.albedo_color=Color("#397a98")
+	water_material.albedo_color=Color.WHITE
+	water_material.vertex_color_use_as_albedo=true
 	water_material.roughness=0.24
 	water_material.cull_mode=BaseMaterial3D.CULL_DISABLED
 	var sun:=DirectionalLight3D.new()
@@ -51,7 +62,7 @@ func _ready()->void:
 	var globe:=Button.new();globe.text="Planet map";globe.position=Vector2(18,76);root.add_child(globe);globe.pressed.connect(_toggle_map)
 	new_button=Button.new();new_button.text="New planet";new_button.position=Vector2(284,76);root.add_child(new_button);new_button.pressed.connect(_start_new)
 	var seasons:=Button.new();seasons.text="Next season";seasons.position=Vector2(148,76);root.add_child(seasons);seasons.pressed.connect(_season)
-	map=TextureRect.new();map.texture=load("res://data/planet_atlas.png");map.position=Vector2(12,120);map.size=Vector2(760,380);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
+	map=TextureRect.new();map.texture=ImageTexture.create_from_image(world.environment_map_image());map.position=Vector2(12,120);map.size=Vector2(760,380);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
@@ -77,8 +88,9 @@ func _season()->void:
 	_jump(world.anchor_lat,world.anchor_lon)
 
 func _jump(lat:float,lon:float)->void:
+	stream_revision+=1
 	for node in chunks.values():node.queue_free()
-	chunks.clear();pending.clear()
+	chunks.clear();pending.clear();decoration_queue.clear()
 	# Mesh resource caches are bounded to the current biome; no global asset residency.
 	meshes.clear();pack_cache.clear()
 	world.set_anchor(lat,lon);target=Vector3.ZERO
@@ -91,19 +103,20 @@ func _update_camera()->void:
 	var title:String=World.BIOMES[f.biome]
 	if f.ocean>0:title=world.features.oceans[f.ocean-1].name
 	elif f.forest_id>0:title=world.features.forests[f.forest_id-1].name+" • "+title
-	label.text="ORIGINFALL  •  10,000,000,000,000 km²  •  seed %s\n%s | %s | %.2f° / %.2f° | chunks %d/25"%[world.world_seed,title,f.season,rad_to_deg(world.anchor_lat),rad_to_deg(world.anchor_lon),chunks.size()]
+	label.text="ORIGINFALL  •  10,000,000,000,000 km²  •  seed %s\n%s | %s | %.1f°C | %s | chunks %d/25"%[world.world_seed,f.get("landform",title),f.season,f.temp,f.get("soil_type","terrain"),chunks.size()]
 
 func _schedule()->void:
 	var c:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
 	var needed:Array[Vector2i]=[]
 	for z in range(-2,3):
 		for x in range(-2,3):needed.append(c+Vector2i(x,z))
+	needed_cells=needed
 	for key in chunks.keys():
 		if key not in needed:
 			chunks[key].queue_free();chunks.erase(key)
 	pending.clear()
 	for key in needed:
-		if not chunks.has(key):pending.append(key)
+		if not chunks.has(key) and not (chunk_worker!=null and job_revision==stream_revision and key==job_cell):pending.append(key)
 	pending.sort_custom(func(a,b):return a.distance_squared_to(c)<b.distance_squared_to(c))
 
 func _process(_delta:float)->void:
@@ -111,47 +124,95 @@ func _process(_delta:float)->void:
 		if not worker.is_alive():
 			var generated=worker.wait_to_finish();worker=null;new_button.disabled=false
 			if generated!=null:
-				world=generated;map.texture=ImageTexture.create_from_image(world.map_image());_jump(0.18,0.4)
+				world=generated;map.texture=ImageTexture.create_from_image(world.environment_map_image());_jump(0.18,0.4)
 			else:label.text="Generation did not meet feature quotas. Try another seed."
 		return
+	_process_decorations()
+	if chunk_worker!=null:
+		if chunk_worker.is_alive():return
+		var prepared=chunk_worker.wait_to_finish();chunk_worker=null
+		if job_revision==stream_revision and job_cell in needed_cells and not chunks.has(job_cell):
+			var began:=Time.get_ticks_msec()
+			_create_chunk(job_cell,prepared)
+			max_chunk_apply_ms=maxi(max_chunk_apply_ms,Time.get_ticks_msec()-began)
+			_update_camera()
 	if not pending.is_empty():
-		_create_chunk(pending.pop_front())
-		_update_camera()
+		job_cell=pending.pop_front();job_revision=stream_revision
+		var snapshot=world.render_snapshot()
+		chunk_worker=Thread.new()
+		chunk_worker.start(_prepare.bind(snapshot,job_cell,day))
 
-func _create_chunk(c:Vector2i)->void:
+func _prepare(snapshot,c:Vector2i,d:int)->Dictionary:
+	return snapshot.prepare_chunk_data(c,d)
+
+func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 	var holder:=Node3D.new();holder.position=Vector3(c.x*World.CHUNK_M,0,c.y*World.CHUNK_M);add_child(holder);chunks[c]=holder
-	var ground:=MeshInstance3D.new();ground.mesh=world.build_chunk(c,day);ground.material_override=material;holder.add_child(ground)
-	var wm:=world.build_water(c,day)
+	var ground:=MeshInstance3D.new();ground.mesh=world.mesh_from_prepared(prepared,false);ground.material_override=material;holder.add_child(ground)
+	var wm:=world.mesh_from_prepared(prepared,true)
 	if wm.get_surface_count()>0:
 		var water:=MeshInstance3D.new();water.mesh=wm;water.material_override=water_material;holder.add_child(water)
 	var groups:Dictionary={}
-	for item in world.natural_instances(c,day):
+	for item in prepared.natural:
 		if not groups.has(item.asset):groups[item.asset]=[]
 		groups[item.asset].append(item)
 	for id in groups:
-		var mesh:=_mesh_for(id)
-		if mesh==null:continue
-		var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh;mm.instance_count=groups[id].size()
-		for i in range(mm.instance_count):
-			var item:Dictionary=groups[id][i]
-			mm.set_instance_transform(i,Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*item.scale),item.position))
-		var node:=MultiMeshInstance3D.new();node.multimesh=mm;holder.add_child(node)
+		decoration_queue.append({"cell":c,"revision":stream_revision,"holder":holder,"id":id,"items":groups[id]})
 
-func _mesh_for(id:String)->Mesh:
-	if meshes.has(id):return meshes[id]
-	var file:String=binds.get(id,"")
-	if file.is_empty():return null
-	var path:="res://natural_assets/"+file
-	if not ResourceLoader.exists(path):return null
-	# Only named R1 geometry; never instantiate a whole multi-asset pack.
-	if not pack_cache.has(file):
-		if pack_cache.size()>=8:pack_cache.erase(pack_cache.keys()[0])
-		var ps:=ResourceLoader.load(path,"",ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
-		if ps==null:return null
+func _process_decorations()->void:
+	# Drop groups from unloaded chunks and stale anchors. At most two engine
+	# background requests; one small instancing group per frame.
+	for i in range(decoration_queue.size()-1,-1,-1):
+		var q:=decoration_queue[i]
+		if q.revision!=stream_revision or not is_instance_valid(q.holder) or not chunks.has(q.cell) or chunks[q.cell]!=q.holder:decoration_queue.remove_at(i)
+	for file in pack_requests.keys():
+		var path:String=pack_requests[file]
+		var state:=ResourceLoader.load_threaded_get_status(path)
+		if state==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
+		pack_requests.erase(file)
+		if state!=ResourceLoader.THREAD_LOAD_LOADED:
+			pack_failures[file]=true;continue
+		var ps:=ResourceLoader.load_threaded_get(path) as PackedScene
+		if ps==null:pack_failures[file]=true;continue
+		var start:=Time.get_ticks_msec()
 		var tree:=ps.instantiate()
 		var found:Dictionary={}
-		_collect(tree,found)
-		tree.free();pack_cache[file]=found
+		_collect(tree,found);tree.free()
+		if pack_cache.size()>=8:pack_cache.erase(pack_cache.keys()[0])
+		pack_cache[file]=found
+		max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
+		return
+	for i in range(decoration_queue.size()):
+		var q:=decoration_queue[i]
+		var id:String=q.id
+		var file:String=binds.get(id,"")
+		if file.is_empty() or pack_failures.has(file):
+			decoration_queue.remove_at(i);return
+		var mesh:=_cached_mesh(id,file)
+		if mesh!=null:
+			var start:=Time.get_ticks_msec()
+			var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh;mm.instance_count=q.items.size()
+			for j in range(mm.instance_count):
+				var item:Dictionary=q.items[j]
+				mm.set_instance_transform(j,Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*item.scale),item.position))
+			var node:=MultiMeshInstance3D.new();node.multimesh=mm;q.holder.add_child(node)
+			decoration_queue.remove_at(i)
+			max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
+			return
+		if pack_cache.has(file):
+			# Checked pack without the needed mesh is a genuine binding error.
+			push_warning("Missing named R1 mesh: "+id+" in "+file);decoration_queue.remove_at(i);return
+		if not pack_requests.has(file) and pack_requests.size()<2:
+			var path:="res://natural_assets/"+file
+			if not ResourceLoader.exists(path):
+				pack_failures[file]=true;decoration_queue.remove_at(i);return
+			var error:=ResourceLoader.load_threaded_request(path,"PackedScene",true,ResourceLoader.CACHE_MODE_IGNORE)
+			if error==OK:pack_requests[file]=path
+			else:pack_failures[file]=true
+			return
+
+func _cached_mesh(id:String,file:String)->Mesh:
+	if meshes.has(id):return meshes[id]
+	if not pack_cache.has(file):return null
 	for meshname in pack_cache[file]:
 		if str(meshname).replace("_","-").contains(id) and str(meshname).ends_with("R1"):
 			if meshes.size()>=32:meshes.erase(meshes.keys()[0])
@@ -193,3 +254,4 @@ func _generate(seed:int):
 	return null
 func _exit_tree()->void:
 	if worker!=null:worker.wait_to_finish()
+	if chunk_worker!=null:chunk_worker.wait_to_finish()

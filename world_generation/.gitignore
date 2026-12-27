@@ -7,3 +7,6 @@ blender/OriginFall_Woodland_Region.blend
 *.uid
 *.import
 *.blend1
+data/environment_gallery_samples.json
+blender/environment_tiles/
+blender/OriginFall_Environment_Gallery.blend

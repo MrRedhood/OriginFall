@@ -1,0 +1,717 @@
+[
+  {
+    "id": 1,
+    "name": "Rolling plains",
+    "shape": "plain",
+    "color": "#839d58",
+    "travel_cost": 1,
+    "soil": "loam",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 2,
+    "name": "Tallgrass prairie",
+    "shape": "prairie",
+    "color": "#96a55b",
+    "travel_cost": 1,
+    "soil": "deep loam",
+    "flora": [
+      250,
+      251,
+      252
+    ],
+    "fictional": false
+  },
+  {
+    "id": 3,
+    "name": "Rocky steppe",
+    "shape": "steppe",
+    "color": "#9c916d",
+    "travel_cost": 1.25,
+    "soil": "thin mineral soil",
+    "flora": [
+      66,
+      216,
+      250
+    ],
+    "fictional": false
+  },
+  {
+    "id": 4,
+    "name": "Savanna woodland",
+    "shape": "savanna",
+    "color": "#b1a05b",
+    "travel_cost": 1.05,
+    "soil": "seasonal loam",
+    "flora": [
+      17,
+      18,
+      190,
+      252
+    ],
+    "fictional": false
+  },
+  {
+    "id": 5,
+    "name": "Rainforest valleys",
+    "shape": "rainforest",
+    "color": "#335e39",
+    "travel_cost": 1.45,
+    "soil": "humid weathered soil",
+    "flora": [
+      20,
+      21,
+      35,
+      52,
+      163,
+      274
+    ],
+    "fictional": false
+  },
+  {
+    "id": 6,
+    "name": "Temperate woodland",
+    "shape": "woodland",
+    "color": "#527c45",
+    "travel_cost": 1.2,
+    "soil": "forest loam",
+    "flora": [
+      1,
+      26,
+      28,
+      55,
+      147,
+      149,
+      52
+    ],
+    "fictional": false
+  },
+  {
+    "id": 7,
+    "name": "Boreal taiga",
+    "shape": "taiga",
+    "color": "#436252",
+    "travel_cost": 1.35,
+    "soil": "acidic forest soil",
+    "flora": [
+      155,
+      156,
+      157,
+      159,
+      66
+    ],
+    "fictional": false
+  },
+  {
+    "id": 8,
+    "name": "Sand dune sea",
+    "shape": "dunes",
+    "color": "#d3b17a",
+    "travel_cost": 1.65,
+    "soil": "sand",
+    "flora": [
+      25,
+      65,
+      211
+    ],
+    "fictional": false
+  },
+  {
+    "id": 9,
+    "name": "Rock desert and mesas",
+    "shape": "mesa",
+    "color": "#b99b77",
+    "travel_cost": 1.7,
+    "soil": "stony arid soil",
+    "flora": [
+      25,
+      65,
+      66
+    ],
+    "fictional": false
+  },
+  {
+    "id": 10,
+    "name": "Salt flats",
+    "shape": "salt",
+    "color": "#d9d1ac",
+    "travel_cost": 1.15,
+    "soil": "saline crust",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 11,
+    "name": "Desert oasis",
+    "shape": "oasis",
+    "color": "#aaae73",
+    "travel_cost": 1.05,
+    "soil": "water-fed sandy soil",
+    "flora": [
+      35,
+      123,
+      175
+    ],
+    "fictional": false
+  },
+  {
+    "id": 12,
+    "name": "Alpine ridges",
+    "shape": "ridge",
+    "color": "#838983",
+    "travel_cost": 2.3,
+    "soil": "thin alpine soil",
+    "flora": [
+      66,
+      270,
+      280,
+      281
+    ],
+    "fictional": false
+  },
+  {
+    "id": 13,
+    "name": "Glacial trough valleys",
+    "shape": "glacial",
+    "color": "#9da9a7",
+    "travel_cost": 1.9,
+    "soil": "glacial till",
+    "flora": [
+      270,
+      277,
+      278
+    ],
+    "fictional": false
+  },
+  {
+    "id": 14,
+    "name": "Ice sheets and glaciers",
+    "shape": "ice",
+    "color": "#dcecf2",
+    "travel_cost": 2.1,
+    "soil": "permanent ice",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 15,
+    "name": "Patterned tundra",
+    "shape": "tundra",
+    "color": "#9ca69a",
+    "travel_cost": 1.55,
+    "soil": "permafrost",
+    "flora": [
+      270,
+      277,
+      278,
+      280
+    ],
+    "fictional": false
+  },
+  {
+    "id": 16,
+    "name": "Basalt lava fields",
+    "shape": "lava",
+    "color": "#665a50",
+    "travel_cost": 1.9,
+    "soil": "young volcanic soil",
+    "flora": [
+      65,
+      270
+    ],
+    "fictional": false
+  },
+  {
+    "id": 17,
+    "name": "Volcanic caldera",
+    "shape": "caldera",
+    "color": "#74605a",
+    "travel_cost": 2,
+    "soil": "volcanic rock",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 18,
+    "name": "Geothermal springs",
+    "shape": "thermal",
+    "color": "#918c75",
+    "travel_cost": 1.6,
+    "soil": "mineral-rich thermal soil",
+    "flora": [
+      65,
+      270
+    ],
+    "fictional": false
+  },
+  {
+    "id": 19,
+    "name": "Limestone karst",
+    "shape": "karst",
+    "color": "#a5a295",
+    "travel_cost": 1.75,
+    "soil": "carbonate soil",
+    "flora": [
+      66,
+      216,
+      270
+    ],
+    "fictional": false
+  },
+  {
+    "id": 20,
+    "name": "Canyon badlands",
+    "shape": "canyon",
+    "color": "#bd9477",
+    "travel_cost": 2,
+    "soil": "eroded sediment",
+    "flora": [
+      65,
+      66,
+      216
+    ],
+    "fictional": false
+  },
+  {
+    "id": 21,
+    "name": "River floodplain",
+    "shape": "floodplain",
+    "color": "#77986b",
+    "travel_cost": 1.1,
+    "soil": "alluvial soil",
+    "flora": [
+      45,
+      55,
+      171,
+      175
+    ],
+    "fictional": false
+  },
+  {
+    "id": 22,
+    "name": "River delta",
+    "shape": "delta",
+    "color": "#6c9274",
+    "travel_cost": 1.3,
+    "soil": "deltaic silt",
+    "flora": [
+      45,
+      55,
+      171,
+      175
+    ],
+    "fictional": false
+  },
+  {
+    "id": 23,
+    "name": "Alluvial river valleys",
+    "shape": "valley",
+    "color": "#85a372",
+    "travel_cost": 1,
+    "soil": "alluvial loam",
+    "flora": [
+      55,
+      171,
+      175,
+      250
+    ],
+    "fictional": false
+  },
+  {
+    "id": 24,
+    "name": "Freshwater marsh",
+    "shape": "marsh",
+    "color": "#648b6e",
+    "travel_cost": 1.65,
+    "soil": "saturated freshwater soil",
+    "flora": [
+      45,
+      55,
+      171,
+      175,
+      271
+    ],
+    "fictional": false
+  },
+  {
+    "id": 25,
+    "name": "Peat bog",
+    "shape": "bog",
+    "color": "#627a65",
+    "travel_cost": 1.9,
+    "soil": "peat",
+    "flora": [
+      171,
+      175,
+      270,
+      271
+    ],
+    "fictional": false
+  },
+  {
+    "id": 26,
+    "name": "Sandy beaches",
+    "shape": "beach",
+    "color": "#dfc99e",
+    "travel_cost": 1.1,
+    "soil": "coastal sand",
+    "flora": [
+      35,
+      171
+    ],
+    "fictional": false
+  },
+  {
+    "id": 27,
+    "name": "Rocky sea cliffs",
+    "shape": "cliff",
+    "color": "#9d9587",
+    "travel_cost": 2.4,
+    "soil": "coastal bedrock",
+    "flora": [
+      66,
+      216
+    ],
+    "fictional": false
+  },
+  {
+    "id": 28,
+    "name": "Tidal mudflats",
+    "shape": "tidal",
+    "color": "#9e9f85",
+    "travel_cost": 1.7,
+    "soil": "saline intertidal mud",
+    "flora": [
+      171,
+      175
+    ],
+    "fictional": false
+  },
+  {
+    "id": 29,
+    "name": "Mangrove estuary",
+    "shape": "mangrove",
+    "color": "#427b65",
+    "travel_cost": 1.65,
+    "soil": "brackish sediment",
+    "flora": [
+      195,
+      196,
+      175
+    ],
+    "fictional": false
+  },
+  {
+    "id": 30,
+    "name": "Coral reef lagoons",
+    "shape": "reef",
+    "color": "#63ada9",
+    "travel_cost": 2,
+    "soil": "carbonate reef",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 31,
+    "name": "Continental shelf",
+    "shape": "shelf",
+    "color": "#447f96",
+    "travel_cost": 2,
+    "soil": "marine sediment",
+    "flora": [
+      256
+    ],
+    "fictional": false
+  },
+  {
+    "id": 32,
+    "name": "Open ocean",
+    "shape": "ocean",
+    "color": "#255d83",
+    "travel_cost": 3,
+    "soil": "marine sediment",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 33,
+    "name": "Abyssal trenches",
+    "shape": "trench",
+    "color": "#213d61",
+    "travel_cost": 3,
+    "soil": "deep-ocean sediment",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 34,
+    "name": "Mid-ocean ridges",
+    "shape": "oceanridge",
+    "color": "#305879",
+    "travel_cost": 3,
+    "soil": "oceanic basalt",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 35,
+    "name": "Sea ice",
+    "shape": "seaice",
+    "color": "#c5e2e9",
+    "travel_cost": 2.5,
+    "soil": "sea ice",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 36,
+    "name": "Lake shores",
+    "shape": "lakeshore",
+    "color": "#7f9c77",
+    "travel_cost": 1.25,
+    "soil": "freshwater shoreline",
+    "flora": [
+      45,
+      55,
+      171,
+      175
+    ],
+    "fictional": false
+  },
+  {
+    "id": 37,
+    "name": "Fjords and glacial coasts",
+    "shape": "fjord",
+    "color": "#879b9c",
+    "travel_cost": 2.25,
+    "soil": "glacial coastal rock",
+    "flora": [
+      155,
+      156,
+      270
+    ],
+    "fictional": false
+  },
+  {
+    "id": 38,
+    "name": "High plateaus",
+    "shape": "plateau",
+    "color": "#ad947f",
+    "travel_cost": 1.4,
+    "soil": "rocky upland soil",
+    "flora": [
+      66,
+      216,
+      250
+    ],
+    "fictional": false
+  },
+  {
+    "id": 39,
+    "name": "Meandering river terraces",
+    "shape": "terrace",
+    "color": "#7b9a68",
+    "travel_cost": 1.15,
+    "soil": "alluvial terraces",
+    "flora": [
+      55,
+      250,
+      252
+    ],
+    "fictional": false
+  },
+  {
+    "id": 40,
+    "name": "Freshwater lake basin",
+    "shape": "lake",
+    "color": "#588ba3",
+    "travel_cost": 2,
+    "soil": "lake sediment",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 41,
+    "name": "Saline lake basin",
+    "shape": "saline",
+    "color": "#779baf",
+    "travel_cost": 2,
+    "soil": "saline sediment",
+    "flora": [],
+    "fictional": false
+  },
+  {
+    "id": 42,
+    "name": "Ironroot forest",
+    "shape": "ironroot",
+    "color": "#526d45",
+    "travel_cost": 1.35,
+    "soil": "fictional ferric woodland soil",
+    "flora": [
+      283,
+      287,
+      289
+    ],
+    "fictional": true
+  },
+  {
+    "id": 43,
+    "name": "Starglass dunes",
+    "shape": "starglass",
+    "color": "#8b9aa6",
+    "travel_cost": 1.65,
+    "soil": "fictional silicate sand",
+    "flora": [
+      285
+    ],
+    "fictional": true
+  },
+  {
+    "id": 44,
+    "name": "Glowfern mistwoods",
+    "shape": "glowfern",
+    "color": "#396b60",
+    "travel_cost": 1.45,
+    "soil": "humid fictional forest loam",
+    "flora": [
+      282,
+      283,
+      286,
+      287,
+      293
+    ],
+    "fictional": true
+  },
+  {
+    "id": 45,
+    "name": "Stormbark highlands",
+    "shape": "stormbark",
+    "color": "#55746d",
+    "travel_cost": 1.6,
+    "soil": "fictional upland soil",
+    "flora": [
+      287,
+      292,
+      283
+    ],
+    "fictional": true
+  },
+  {
+    "id": 46,
+    "name": "Frostsilk tundra",
+    "shape": "frostsilk",
+    "color": "#a8c6d4",
+    "travel_cost": 1.5,
+    "soil": "fictional permafrost",
+    "flora": [
+      291,
+      282
+    ],
+    "fictional": true
+  },
+  {
+    "id": 47,
+    "name": "Ashflower volcanic plains",
+    "shape": "ashflower",
+    "color": "#80534b",
+    "travel_cost": 1.85,
+    "soil": "fictional volcanic ash",
+    "flora": [
+      290,
+      285
+    ],
+    "fictional": true
+  },
+  {
+    "id": 48,
+    "name": "Mistcap reed marsh",
+    "shape": "mistcap",
+    "color": "#5d8b91",
+    "travel_cost": 1.7,
+    "soil": "fictional saturated soil",
+    "flora": [
+      284,
+      286
+    ],
+    "fictional": true
+  },
+  {
+    "id": 49,
+    "name": "Moonleaf duskwood",
+    "shape": "moonleaf",
+    "color": "#616c91",
+    "travel_cost": 1.25,
+    "soil": "fictional shaded forest soil",
+    "flora": [
+      282,
+      293,
+      286
+    ],
+    "fictional": true
+  },
+  {
+    "id": 50,
+    "name": "Ribbonweed shallows",
+    "shape": "ribbonweed",
+    "color": "#3d898d",
+    "travel_cost": 2,
+    "soil": "fictional coastal sediment",
+    "flora": [
+      288
+    ],
+    "fictional": true
+  },
+  {
+    "id": 51,
+    "name": "Skyvine escarpments",
+    "shape": "skyvine",
+    "color": "#7c8d89",
+    "travel_cost": 2.2,
+    "soil": "fictional rocky cliffs",
+    "flora": [
+      292,
+      287
+    ],
+    "fictional": true
+  },
+  {
+    "id": 52,
+    "name": "Amberfruit glades",
+    "shape": "amberfruit",
+    "color": "#9d8750",
+    "travel_cost": 1.2,
+    "soil": "fictional fertile glade soil",
+    "flora": [
+      289,
+      283
+    ],
+    "fictional": true
+  },
+  {
+    "id": 53,
+    "name": "Gravemica karst",
+    "shape": "gravemica",
+    "color": "#797a92",
+    "travel_cost": 1.8,
+    "soil": "fictional layered rock",
+    "flora": [
+      282,
+      293
+    ],
+    "fictional": true
+  },
+  {
+    "id": 54,
+    "name": "Luminous crystal barrens",
+    "shape": "crystal",
+    "color": "#648a9e",
+    "travel_cost": 1.7,
+    "soil": "fictional mineral-rich barren",
+    "flora": [
+      285,
+      286
+    ],
+    "fictional": true
+  }
+]
