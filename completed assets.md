@@ -19,7 +19,8 @@
 | Lighting | 62 | [lighting_status.md](docs/assets/lighting_status.md) |
 | Vehicles | 90 | [vehicle_status.md](docs/assets/vehicle_status.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
-| **TOTAL** | **2483** | **Unique primary IDs; LODs/aliases excluded** |
+| Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
+| **TOTAL** | **2486** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2573,3 +2574,12 @@
 | ✅ | WTR-000131 | Tidal-barrier gate shell | [water_status.md](docs/assets/water_status.md) |
 | ✅ | WTR-000132 | River gauge | [water_status.md](docs/assets/water_status.md) |
 | ✅ | WTR-000136 | Monitoring mast | [water_status.md](docs/assets/water_status.md) |
+
+
+### Terrain & landscapes — 3 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | TRN-000001 | Watershed outlet and stream junction | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
+| ✅ | TRN-000002 | Coastal tidal inlet | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
+| ✅ | TRN-000003 | Terraced hillside field | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |

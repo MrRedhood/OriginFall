@@ -4,11 +4,13 @@
 
 **Verified primary exterior models: 1830.** 10980 named runtime meshes, plus 1830 transparent map icons (all 1830 with R0/R1/R2, frame/damaged/ruined and R3 icons). Mesh/visual/import checks passed; complete game integration, specialized source-specific alternate states, colliders and physical Android FPS not yet verified. Count each primary asset once; do not inflate with LODs, alternative states or source/reference copies. The 18,024 source profile IDs are not necessarily 18,024 distinct physical meshes; some map to shared archetypes or abstract representations.
 
-**Verified wildlife primary models: 35. Combined primary asset count: 2483.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
+**Verified wildlife primary models: 35. Combined primary asset count: 2486.** [Wildlife status and QA](fauna_status.md). Building mesh/icon count above excludes wildlife tiers. Primary adult is checked, not all biological variants.
 
 **Verified flora primary models: 271.** 1626 named runtime botanical meshes and 271 map icons, separate from building and wildlife variants. [Flora status and visual QA](flora_status.md). Mature resource-linked plant forms checked; original source masters and representative seedling, fruitless and dead visual states included. No ecology simulation or device FPS claim.
 
 **Crop visual crosswalk:** 171 of 193 source crop profiles share verified botanical visuals; 22 new distinct CRP primary models verified, all 193 visually mapped. [Crop status and crosswalk](crop_status.md). Shared crop visuals do not increment primary counts; preserve crop/product/harvest records. **Verified distinct crop primary models: 22**, with 198 runtime/state meshes and 22 icons.
+
+**Verified priority terrain visuals: 3.** [QA and independent placement](priority_terrain_status.md). No hydrology, collision/navigation or tile blending integration yet.
 
 ## ✅ Created primary exterior shells (Batch 001)
 

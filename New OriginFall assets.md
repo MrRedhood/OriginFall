@@ -527,11 +527,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
-| 1 | ⬜ | Watershed outlet and stream junction | Stone Age onward | Defines water flow, settlement siting and irrigation routing |
-| 3 | ⬜ | Floodplain embankment segment | Agricultural onward | Protects farmland and settlements with overtopping risk |
-| 4 | ⬜ | Coastal tidal inlet | Stone Age onward | Controls fishing access, ports and flood exposure |
 | 5 | ⬜ | Wetland reedbed habitat | Stone Age onward | Supports reeds, wildlife, water filtration and flood buffering |
-| 6 | ⬜ | Terraced hillside field | Agricultural onward | Converts slopes into cultivable land with erosion constraints |
 | 7 | ⬜ | Rockfall and landslide scar | Stone Age onward | Creates traversability hazards and repair/clearance jobs |
 | 8 | ⬜ | Geological survey outcrop | Stone Age onward | Provides visible clues to discover deposits before mining |
 | 10 | ⬜ | Granary with pest-proof exterior | Agricultural onward | Stores grain and reduces spoilage and pest losses |
@@ -2071,3 +2067,17 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 - **New named planning entries: 1125.**
 - Original category allocation: **1,170 slots**; combined slots and entries: **2295** (not unique missing 3D models).
 - Completed checked primary visuals: **2,483**, unchanged.
+
+
+## Verified and reconciled from the active queue — 27 December 2026
+
+Each row below is removed from the pending queue and retained here as a checked record. Reuse does not increment the primary count. Terrain visual art only; game systems remain pending.
+
+| Status | Original requested concept | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Watershed outlet and stream junction | TRN-000001 | [Terrain visual QA](docs/assets/priority_terrain_status.md) |
+| ✅ | Coastal tidal inlet | TRN-000002 | [Terrain visual QA](docs/assets/priority_terrain_status.md) |
+| ✅ | Terraced hillside field | TRN-000003 | [Terrain visual QA](docs/assets/priority_terrain_status.md) |
+| ✅ Reuse | Floodplain embankment segment | WTR-000047 | [Existing earth embankment art](docs/assets/water_status.md); flood protection simulation pending | 
+
+Latest checked primary inventory after this batch: **2,486**; older planning counts above are historical.

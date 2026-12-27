@@ -1,0 +1,60 @@
+{
+  "asset_count": 3,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "TRN-000001",
+      "name": "Watershed outlet and stream junction",
+      "lod_triangles": {
+        "MASTER": 10368,
+        "R0": 2048,
+        "R1": 512,
+        "R2": 128
+      },
+      "footprint_m": [
+        48,
+        48
+      ],
+      "material_count": 1,
+      "color_method": "shared material, baked per-vertex palette, no texture residency",
+      "collision": "R2 surface candidate only; game collision deferred",
+      "edge": "same coordinate height sampling across LODs; different terrain types need transition tiles"
+    },
+    {
+      "id": "TRN-000002",
+      "name": "Coastal tidal inlet",
+      "lod_triangles": {
+        "MASTER": 10368,
+        "R0": 2048,
+        "R1": 512,
+        "R2": 128
+      },
+      "footprint_m": [
+        48,
+        48
+      ],
+      "material_count": 1,
+      "color_method": "shared material, baked per-vertex palette, no texture residency",
+      "collision": "R2 surface candidate only; game collision deferred",
+      "edge": "same coordinate height sampling across LODs; different terrain types need transition tiles"
+    },
+    {
+      "id": "TRN-000003",
+      "name": "Terraced hillside field",
+      "lod_triangles": {
+        "MASTER": 10368,
+        "R0": 2048,
+        "R1": 512,
+        "R2": 128
+      },
+      "footprint_m": [
+        48,
+        48
+      ],
+      "material_count": 1,
+      "color_method": "shared material, baked per-vertex palette, no texture residency",
+      "collision": "R2 surface candidate only; game collision deferred",
+      "edge": "same coordinate height sampling across LODs; different terrain types need transition tiles"
+    }
+  ]
+}
