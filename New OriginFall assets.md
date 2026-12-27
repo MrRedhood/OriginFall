@@ -543,12 +543,8 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 23 | ⬜ | Beehive and apiary module | Agricultural onward | Supports pollination and honey/wax production |
 | 24 | ⬜ | Fish hatchery or managed pond | Industrial onward | Raises fish stock with water-quality and feed constraints |
 | 26 | ⬜ | Public bath and washing point | Classical onward | Improves hygiene where clean water and fuel exist |
-| 27 | ⬜ | Village clinic exterior | Classical onward | Provides basic triage and staffed treatment |
-| 28 | ⬜ | General hospital exterior | Industrial onward | Provides beds, skilled care and medical supply demand |
-| 29 | ⬜ | Ambulance dispatch depot | Modern onward | Coordinates emergency transport and coverage |
 | 30 | ⬜ | Fire watch and response station | Classical onward | Detects fires and dispatches available responders |
 | 31 | ⬜ | Firefighting water cistern | Agricultural onward | Provides local extinguishing water independent of grid |
-| 32 | ⬜ | Public health laboratory exterior | Modern onward | Supports diagnostics and outbreak surveillance |
 | 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
 | 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
 | 36 | ⬜ | Cement clinker works | Industrial onward | Produces clinker from limestone and clay for cement |
@@ -573,7 +569,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 56 | ⬜ | Nuclear cooling and spent-fuel service exterior | Modern onward | Adds essential cooling and waste-management dependencies to nuclear power |
 | 57 | ⬜ | Household waste collection point | Agricultural onward | Aggregates household refuse for collection |
 | 58 | ⬜ | Refuse cart and sorting bay | Classical onward | Enables pre-motorized waste removal and separation |
-| 59 | ⬜ | Garbage truck loading and transfer depot | Modern onward | Connects road collection routes to treatment capacity |
 | 60 | ⬜ | Recycling and material recovery yard | Industrial onward | Sorts metal, glass, paper and plastics for reuse |
 | 61 | ⬜ | Composting and organics processing site | Agricultural onward | Converts organic waste into soil amendments |
 | 62 | ⬜ | Engineered landfill and leachate treatment exterior | Modern onward | Safely contains residual waste with monitored impacts |
@@ -583,33 +578,17 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 68 | ⬜ | Roadside caravan rest station | Classical onward | Provides shelter, water and cargo security for trade |
 | 69 | ⬜ | Rail freight siding and loading platform | Industrial onward | Transfers bulk materials between factories and rail |
 | 70 | ⬜ | Bus stop and accessible shelter | Modern onward | Creates public transit access and service coverage |
-| 71 | ⬜ | Emergency service vehicle depot | Modern onward | Dispatches ambulances, fire engines and utility repair vehicles |
 | 72 | ⬜ | Intermodal freight transfer terminal | Modern onward | Transfers cargo between road, rail and waterways |
-| 73 | ⬜ | Electric fleet charging depot | Modern onward | Charges buses, delivery vehicles and sanitation fleets |
-| 74 | ⬜ | Council gathering shelter | Stone Age onward | Supports communal decisions and social organization |
 | 75 | ⬜ | Public market and barter stalls | Agricultural onward | Enables exchange, prices and local commerce |
 | 76 | ⬜ | Merchant warehouse and trading house | Classical onward | Stores traded goods and supports long-distance trade |
-| 79 | ⬜ | Schoolhouse with exterior yard | Classical onward | Provides foundational education to eligible citizens |
-| 80 | ⬜ | Technical college campus exterior | Industrial onward | Trains specialist industrial and engineering workers |
-| 81 | ⬜ | University research campus exterior | Medieval onward | Hosts advanced learning and organized research |
-| 83 | ⬜ | Public library exterior | Classical onward | Makes accumulated knowledge available to citizens |
-| 84 | ⬜ | Bank and trade-finance office exterior | Early modern onward | Supports lending, deposits and investment in commerce |
 | 85 | ⬜ | Telecommunications exchange and tower | Electrical onward | Supports long-distance communication and modern services |
 | 86 | ⬜ | Seasonal nomadic shelter | Stone Age onward | Supports mobile populations and temporary habitation |
 | 87 | ⬜ | Multi-family courtyard dwelling | Classical onward | Provides higher-density housing with shared services |
 | 88 | ⬜ | Worker housing row | Industrial onward | Houses industrial workforce near jobs |
 | 89 | ⬜ | Apartment block with service connections | Modern onward | Provides dense housing that consumes utilities |
-| 90 | ⬜ | Mixed-use commercial and residential tower | Modern onward | Combines jobs, shops and households with shared infrastructure |
-| 91 | ⬜ | High-rise emergency access and utility core exterior | Modern onward | Represents high-density fire, water and power requirements |
-| 92 | ⬜ | Advanced mega-skyscraper exterior | Advanced only | Houses large populations subject to capacity, transit and utility constraints |
 | 93 | ⬜ | District heating/cooling utility plant | Modern onward | Supplies climate control to dense districts |
-| 94 | ⬜ | Astronomical observation platform | Bronze onward | Supports calendars, navigation and observation |
 | 96 | ⬜ | Electrical engineering test house | Industrial onward | Supports electrical technology development |
 | 97 | ⬜ | Electronics research building exterior | Modern onward | Unlocks electronics and computing research |
-| 98 | ⬜ | Data center exterior with cooling plant | Digital onward | Provides compute capacity with power and cooling demand |
-| 99 | ⬜ | Quantum research facility exterior | Advanced only | Supports late-game quantum research after specialized prerequisites |
-| 100 | ⬜ | Robotics maintenance and automation depot | Digital onward | Supports automated fleets and industrial robots |
-| 101 | ⬜ | Advanced materials research plant exterior | Advanced only | Enables new alloys/composites through research and rare inputs |
 
 ### Review and production gate
 
@@ -903,10 +882,8 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 9 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Open-air produce market stall module | Agricultural onward | Enables direct sale of farm output with distinct seller inventories |
 | 10 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Livestock auction and inspection yard | Agricultural onward | Trades animals with welfare and health checks |
 | 11 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Weighbridge and cargo inspection gate | Industrial onward | Verifies freight mass for taxes, capacity and safe routing |
-| 12 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Bonded customs warehouse exterior | Early modern onward | Stores imported goods pending duties and inspections |
 | 13 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Fishing harbor ice house | Industrial onward | Preserves catch between unloading and sale |
 | 14 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Cold storage refrigerated truck | Modern onward | Moves perishable food and medicines while consuming fuel/power |
-| 15 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Rural postal and courier sorting office | Early modern onward | Routes messages, packages and administrative notices |
 | 16 | ⬜ Review → create only if genuinely missing | Trade and economic logistics | Construction equipment rental yard | Industrial onward | Lets builders share expensive tools and machines |
 | 17 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Wildlife migration corridor crossing | Modern onward | Preserves animal movement across transport routes |
 | 18 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Forest ranger patrol outpost | Industrial onward | Supports fire prevention, habitat protection and anti-poaching patrols |
@@ -915,13 +892,10 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 22 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Coastal mangrove restoration nursery | Modern onward | Restores coastal habitat and mitigates storm damage |
 | 23 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Fish ladder and river passage module | Industrial onward | Allows migrating fish to bypass water-control barriers |
 | 24 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Water-quality sampling station | Modern onward | Monitors contamination affecting people, farms and aquatic ecology |
-| 25 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Municipal road maintenance yard | Industrial onward | Stores materials and dispatches road repair crews |
 | 26 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Water pipe repair trench and valve access module | Industrial onward | Allows isolation and repair of damaged distribution lines |
 | 27 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Electric utility line repair truck | Modern onward | Restores power networks after storms and faults |
 | 28 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Telecom maintenance van | Digital onward | Repairs communication infrastructure and outages |
 | 29 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Public charging and device repair kiosk | Digital onward | Supports portable electronics and citizen access |
-| 30 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Industrial calibration and metrology laboratory exterior | Industrial onward | Improves reliability of machinery, measurement and quality control |
-| 31 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Automated warehouse robot charging depot | Digital onward | Supports automated freight handling with energy and repair demand |
 | 32 | ⬜ Review → create only if genuinely missing | Technology and maintenance | Advanced disaster-resistant microgrid shelter | Advanced onward | Maintains essential services during major grid failures |
 
 ### Counts and no-duplication rules
@@ -1488,7 +1462,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 | 13 | ⬜ Review/create | Fictional silkwing moth rearing house | Produces silk and supports moth lifecycle | Silkwing |
 | 14 | ⬜ Review/create | Fictional luminous beetle habitat enclosure | Sustainably gathers glow reagents | Lanternback |
 | 15 | ⬜ Review/create | Fictional highland herd shelter | Houses cold/altitude livestock | Mistmane / Crystalhorn |
-| 16 | ⬜ Review/create | Fictional veterinary and ecology research station | Studies new species, health and habitat | Multiple species |
 
 ### World consistency and asset production gates
 
@@ -2145,3 +2118,38 @@ Latest checked primary count: **2703**. These checked rows are no longer in the 
 | ✅ | Shoe polish and wax tin | WEA-000090 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 
 Latest checked primary count: **2748**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority civic and modern buildings 003
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | General hospital exterior | PBL-000039 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Ambulance dispatch depot | PBL-000040 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Garbage truck loading and transfer depot | PBL-000041 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Emergency service vehicle depot | PBL-000042 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Electric fleet charging depot | PBL-000043 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Council gathering shelter | PBL-000044 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Schoolhouse with exterior yard | PBL-000045 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Technical college campus exterior | PBL-000046 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | University research campus exterior | PBL-000047 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Bank and trade-finance office exterior | PBL-000048 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Mixed-use commercial and residential tower | PBL-000049 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Advanced mega-skyscraper exterior | PBL-000050 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | High-rise emergency access and utility core exterior | PBL-000051 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Astronomical observation platform | PBL-000052 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Data center exterior with cooling plant | PBL-000053 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Quantum research facility exterior | PBL-000054 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Robotics maintenance and automation depot | PBL-000055 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Advanced materials research plant exterior | PBL-000056 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Rural postal and courier sorting office | PBL-000057 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Bonded customs warehouse exterior | PBL-000058 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Municipal road maintenance yard | PBL-000059 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Industrial calibration and metrology laboratory exterior | PBL-000060 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Automated warehouse robot charging depot | PBL-000061 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | Fictional veterinary and ecology research station | PBL-000062 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ Reuse | Village clinic exterior | BLD-000811 | existing Herbal Care Treatment Clinic represents early/classical clinic exterior, use as visual base rather than duplicate |
+| ✅ Reuse | Public health laboratory exterior | BLD-000834 | existing Infection Control Diagnostic Laboratory exterior same public health diagnostic art base |
+| ✅ Reuse | Public library exterior | BLD-000891 | existing Literacy Knowledge Archive exterior same knowledge/literacy storage visual function; no new primary until distinct architectural requirement |
+
+Latest checked primary count: **2772**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

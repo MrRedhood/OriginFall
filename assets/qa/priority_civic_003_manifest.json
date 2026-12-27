@@ -1,0 +1,415 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000039",
+      "name": "General hospital exterior",
+      "triangle_counts": {
+        "MASTER": 1884,
+        "R0": 1836,
+        "R1": 336,
+        "R2": 168
+      },
+      "nominal_width_depth_m": [
+        20,
+        15
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000040",
+      "name": "Ambulance dispatch depot",
+      "triangle_counts": {
+        "MASTER": 336,
+        "R0": 288,
+        "R1": 180,
+        "R2": 132
+      },
+      "nominal_width_depth_m": [
+        11.2,
+        8.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000041",
+      "name": "Garbage truck loading and transfer depot",
+      "triangle_counts": {
+        "MASTER": 356,
+        "R0": 308,
+        "R1": 116,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        15,
+        11
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000042",
+      "name": "Emergency service vehicle depot",
+      "triangle_counts": {
+        "MASTER": 524,
+        "R0": 476,
+        "R1": 176,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        13,
+        10
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000043",
+      "name": "Electric fleet charging depot",
+      "triangle_counts": {
+        "MASTER": 288,
+        "R0": 240,
+        "R1": 192,
+        "R2": 96
+      },
+      "nominal_width_depth_m": [
+        15,
+        10
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000044",
+      "name": "Council gathering shelter",
+      "triangle_counts": {
+        "MASTER": 344,
+        "R0": 296,
+        "R1": 160,
+        "R2": 140
+      },
+      "nominal_width_depth_m": [
+        8,
+        8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000045",
+      "name": "Schoolhouse with exterior yard",
+      "triangle_counts": {
+        "MASTER": 436,
+        "R0": 388,
+        "R1": 256,
+        "R2": 100
+      },
+      "nominal_width_depth_m": [
+        11.3,
+        10
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000046",
+      "name": "Technical college campus exterior",
+      "triangle_counts": {
+        "MASTER": 1500,
+        "R0": 1452,
+        "R1": 240,
+        "R2": 96
+      },
+      "nominal_width_depth_m": [
+        18,
+        14
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000047",
+      "name": "University research campus exterior",
+      "triangle_counts": {
+        "MASTER": 872,
+        "R0": 792,
+        "R1": 284,
+        "R2": 148
+      },
+      "nominal_width_depth_m": [
+        20,
+        16
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000048",
+      "name": "Bank and trade-finance office exterior",
+      "triangle_counts": {
+        "MASTER": 440,
+        "R0": 312,
+        "R1": 220,
+        "R2": 100
+      },
+      "nominal_width_depth_m": [
+        10.8,
+        8.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000049",
+      "name": "Mixed-use commercial and residential tower",
+      "triangle_counts": {
+        "MASTER": 2208,
+        "R0": 2160,
+        "R1": 360,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        9.3,
+        8.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000050",
+      "name": "Advanced mega-skyscraper exterior",
+      "triangle_counts": {
+        "MASTER": 336,
+        "R0": 288,
+        "R1": 204,
+        "R2": 120
+      },
+      "nominal_width_depth_m": [
+        13.4,
+        12.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000051",
+      "name": "High-rise emergency access and utility core exterior",
+      "triangle_counts": {
+        "MASTER": 840,
+        "R0": 792,
+        "R1": 252,
+        "R2": 108
+      },
+      "nominal_width_depth_m": [
+        7.2,
+        8.9
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000052",
+      "name": "Astronomical observation platform",
+      "triangle_counts": {
+        "MASTER": 284,
+        "R0": 236,
+        "R1": 172,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        9.6,
+        9.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000053",
+      "name": "Data center exterior with cooling plant",
+      "triangle_counts": {
+        "MASTER": 612,
+        "R0": 564,
+        "R1": 144,
+        "R2": 120
+      },
+      "nominal_width_depth_m": [
+        17,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000054",
+      "name": "Quantum research facility exterior",
+      "triangle_counts": {
+        "MASTER": 384,
+        "R0": 336,
+        "R1": 180,
+        "R2": 120
+      },
+      "nominal_width_depth_m": [
+        15,
+        13
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000055",
+      "name": "Robotics maintenance and automation depot",
+      "triangle_counts": {
+        "MASTER": 312,
+        "R0": 264,
+        "R1": 156,
+        "R2": 120
+      },
+      "nominal_width_depth_m": [
+        13.5,
+        10.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000056",
+      "name": "Advanced materials research plant exterior",
+      "triangle_counts": {
+        "MASTER": 680,
+        "R0": 616,
+        "R1": 164,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        16.2,
+        12.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000057",
+      "name": "Rural postal and courier sorting office",
+      "triangle_counts": {
+        "MASTER": 272,
+        "R0": 224,
+        "R1": 212,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        7.8,
+        6.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000058",
+      "name": "Bonded customs warehouse exterior",
+      "triangle_counts": {
+        "MASTER": 284,
+        "R0": 236,
+        "R1": 128,
+        "R2": 104
+      },
+      "nominal_width_depth_m": [
+        14.7,
+        10.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000059",
+      "name": "Municipal road maintenance yard",
+      "triangle_counts": {
+        "MASTER": 212,
+        "R0": 164,
+        "R1": 104,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        13.7,
+        10.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000060",
+      "name": "Industrial calibration and metrology laboratory exterior",
+      "triangle_counts": {
+        "MASTER": 576,
+        "R0": 528,
+        "R1": 132,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        10.4,
+        8.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000061",
+      "name": "Automated warehouse robot charging depot",
+      "triangle_counts": {
+        "MASTER": 492,
+        "R0": 444,
+        "R1": 192,
+        "R2": 144
+      },
+      "nominal_width_depth_m": [
+        12.4,
+        9.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000062",
+      "name": "Fictional veterinary and ecology research station",
+      "triangle_counts": {
+        "MASTER": 464,
+        "R0": 320,
+        "R1": 260,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        14.0,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 24,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

@@ -21,13 +21,13 @@
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
-| Priority buildings | 38 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| Priority buildings | 62 | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
 | Machinery and tools | 83 | [Priority machinery 001–004](docs/assets/priority_machinery_status_001_004.md) |
 | Apparel and components | 45 | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
-| **TOTAL** | **2748** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **2772** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2906,3 +2906,33 @@
 | ✅ | WEA-000088 | Protective toe-cap insert | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 | ✅ | WEA-000089 | Tread outsole mould | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
 | ✅ | WEA-000090 | Shoe polish and wax tin | [Priority apparel and components 005–009](docs/assets/priority_wearables_status_005_009.md) |
+
+
+### Priority civic and modern buildings 003 — 24 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PBL-000039 | General hospital exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000040 | Ambulance dispatch depot | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000041 | Garbage truck loading and transfer depot | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000042 | Emergency service vehicle depot | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000043 | Electric fleet charging depot | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000044 | Council gathering shelter | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000045 | Schoolhouse with exterior yard | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000046 | Technical college campus exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000047 | University research campus exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000048 | Bank and trade-finance office exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000049 | Mixed-use commercial and residential tower | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000050 | Advanced mega-skyscraper exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000051 | High-rise emergency access and utility core exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000052 | Astronomical observation platform | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000053 | Data center exterior with cooling plant | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000054 | Quantum research facility exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000055 | Robotics maintenance and automation depot | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000056 | Advanced materials research plant exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000057 | Rural postal and courier sorting office | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000058 | Bonded customs warehouse exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000059 | Municipal road maintenance yard | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000060 | Industrial calibration and metrology laboratory exterior | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000061 | Automated warehouse robot charging depot | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
+| ✅ | PBL-000062 | Fictional veterinary and ecology research station | [Priority civic and modern buildings 003](docs/assets/priority_commercial_status_003.md) |
