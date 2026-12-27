@@ -1,0 +1,189 @@
+[
+  {
+    "id": "PTE-000001",
+    "name": "Horse collar, bridle, reins and draft traces",
+    "runtime_triangles": {
+      "MASTER": 4244,
+      "R0": 1114,
+      "R1": 422,
+      "R2": 230
+    },
+    "bounds_m": [
+      1.0199549198150635,
+      0.8869999647140503,
+      1.2731479406356812
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000002",
+    "name": "Ox yoke, neck padding and hitch fittings",
+    "runtime_triangles": {
+      "MASTER": 5940,
+      "R0": 1560,
+      "R1": 448,
+      "R2": 268
+    },
+    "bounds_m": [
+      2.1618337631225586,
+      0.2630000114440918,
+      0.8150327801704407
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000003",
+    "name": "Donkey/mule cart harness and load straps",
+    "runtime_triangles": {
+      "MASTER": 1180,
+      "R0": 410,
+      "R1": 214,
+      "R2": 178
+    },
+    "bounds_m": [
+      1.0475528240203857,
+      0.7200000286102295,
+      0.9437485933303833
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000004",
+    "name": "Camel draft harness and cargo lashings",
+    "runtime_triangles": {
+      "MASTER": 4328,
+      "R0": 1168,
+      "R1": 464,
+      "R2": 284
+    },
+    "bounds_m": [
+      0.9428253769874573,
+      0.9100000262260437,
+      0.7372837066650391
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000005",
+    "name": "Cart wheel repair kit and spare wheel",
+    "runtime_triangles": {
+      "MASTER": 1960,
+      "R0": 640,
+      "R1": 316,
+      "R2": 184
+    },
+    "bounds_m": [
+      1.1463148593902588,
+      0.6449999809265137,
+      1.0026295185089111
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000006",
+    "name": "Cart brake and wheel chock set",
+    "runtime_triangles": {
+      "MASTER": 1856,
+      "R0": 536,
+      "R1": 232,
+      "R2": 124
+    },
+    "bounds_m": [
+      0.9800000190734863,
+      0.562000036239624,
+      0.6042380332946777
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000007",
+    "name": "Rural cart route milestone and road sign",
+    "runtime_triangles": {
+      "MASTER": 160,
+      "R0": 120,
+      "R1": 68,
+      "R2": 56
+    },
+    "bounds_m": [
+      1.6513187885284424,
+      0.4880978763103485,
+      1.4500000476837158
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000008",
+    "name": "Farm manure collection cart attachment",
+    "runtime_triangles": {
+      "MASTER": 1768,
+      "R0": 568,
+      "R1": 252,
+      "R2": 180
+    },
+    "bounds_m": [
+      1.340000033378601,
+      0.999500036239624,
+      0.5600000023841858
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000009",
+    "name": "Timber logging cart attachment",
+    "runtime_triangles": {
+      "MASTER": 3608,
+      "R0": 1018,
+      "R1": 430,
+      "R2": 238
+    },
+    "bounds_m": [
+      1.6236282587051392,
+      1.4800000190734863,
+      0.7241366505622864
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000011",
+    "name": "Horse/mule animal trailer loading gate",
+    "runtime_triangles": {
+      "MASTER": 268,
+      "R0": 228,
+      "R1": 212,
+      "R2": 164
+    },
+    "bounds_m": [
+      1.5499999523162842,
+      1.3200000524520874,
+      0.7800000309944153
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  },
+  {
+    "id": "PTE-000012",
+    "name": "Cart loading ramp and cargo scale",
+    "runtime_triangles": {
+      "MASTER": 156,
+      "R0": 156,
+      "R1": 108,
+      "R2": 84
+    },
+    "bounds_m": [
+      1.1749999523162842,
+      0.9399999976158142,
+      0.8949999809265137
+    ],
+    "separate_art_only": true,
+    "attachment_fit": "future rig/vehicle scene; no mechanical or load verification"
+  }
+]

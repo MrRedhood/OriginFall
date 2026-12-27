@@ -876,28 +876,13 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 4 | ⬜ Review → create if missing | Draft animals | Mule — rigged adult hybrid | Agricultural onward | Pull mountain cart and carry goods; requires compatible horse/donkey ancestry | DOM mule profile; VEH-000023 |
 | 5 | ⬜ Review → create if missing | Draft animals | Domestic camel — rigged adult | Agricultural onward in suitable arid regions | Desert freight caravan cart, water/forage constraints | VEH-000025 |
 | 6 | ⬜ Review → create if missing | Draft animals | Draft buffalo — rigged adult where appropriate | Agricultural onward in suitable regions | Pull agricultural and freight carts; water/heat needs | Domestic species review |
-| 7 | ⬜ Review → create if missing | Harness and equipment | Horse collar, bridle, reins and draft traces | Agricultural onward | Attach horse to wagon, distribute traction and control movement | VEH-000021 |
-| 8 | ⬜ Review → create if missing | Harness and equipment | Ox yoke, neck padding and hitch fittings | Agricultural onward | Connect ox to ox cart; avoid duplicating decorative fixed drawbar | VEH-000020 |
-| 9 | ⬜ Review → create if missing | Harness and equipment | Donkey/mule cart harness and load straps | Agricultural onward | Attach pack animals to light carts with capacity limits | VEH-000019 / VEH-000023 |
-| 10 | ⬜ Review → create if missing | Harness and equipment | Camel draft harness and cargo lashings | Agricultural onward | Attach camel to desert freight cart and secure loads | VEH-000025 |
-| 11 | ⬜ Review → create if missing | Harness and equipment | Cart wheel repair kit and spare wheel | Agricultural onward | Repair wheel failures; consumes timber/iron/parts and labor | BLD-000773 |
-| 12 | ⬜ Review → create if missing | Harness and equipment | Cart brake and wheel chock set | Agricultural onward | Secure parked carts on slopes and during loading | VEH-000020 / VEH-000021 |
-| 13 | ⬜ Review → create if missing | Logistics and transport | Animal-drawn passenger carriage | Classical onward | Passenger mobility between villages/towns with comfort and capacity | Check VEH family |
 | 14 | ⬜ Review → create if missing | Logistics and transport | Hand-pushed market produce trolley | Agricultural onward | Small-scale farm-to-market deliveries; use VEH-000006 if equivalent | VEH-000006 reuse candidate |
 | 15 | ⬜ Review → create if missing | Logistics and transport | Two-person hand-pulled heavy freight cart | Agricultural onward | Moves loads too large for wheelbarrow without draft animals | VEH-000006 reuse review |
 | 16 | ⬜ Review → create if missing | Logistics and transport | Animal hitching post and watering stop | Agricultural onward | Safe parking, rest and hydration for draft animals | WTR / BLD existing match review |
-| 17 | ⬜ Review → create if missing | Logistics and transport | Cart loading ramp and cargo scale | Agricultural onward | Transfers bulk goods, checks load capacity and trading quantities | BLD-000753 |
 | 18 | ⬜ Review → create if missing | Logistics and transport | Pack-animal bridge / narrow ford module | Agricultural onward | Allows animals and carts to traverse suitable streams | INF-000021 partial reuse |
 | 19 | ⬜ Review → create if missing | Logistics and transport | Stable and fodder storage service module | Agricultural onward | Maintains draft animal health, rest, food and vehicle availability | BLD-000577 partial reuse |
-| 20 | ⬜ Review → create if missing | Logistics and transport | Rural cart route milestone and road sign | Classical onward | Improves navigation, logistics planning and road connectivity | INF catalog review |
-| 21 | ⬜ Review → create if missing | Logistics and transport | Wheelwright and cart axle workshop | Agricultural onward | Manufactures and repairs cart wheels and axles | BLD-000156 partial reuse |
-| 22 | ⬜ Review → create if missing | Logistics and transport | Farm manure collection cart attachment | Agricultural onward | Transfers manure from livestock to compost and fields | VEH-000006 modular reuse |
-| 23 | ⬜ Review → create if missing | Logistics and transport | Timber logging cart attachment | Agricultural onward | Transports felled logs from forests to sawmills | VEH-000020 / 000021 modular reuse |
-| 24 | ⬜ Review → create if missing | Logistics and transport | Animal-drawn plough hitch and beam | Agricultural onward | Connects draft animals to soil preparation tools | DOM cattle/horse |
-| 25 | ⬜ Review → create if missing | Logistics and transport | Horse/mule animal trailer loading gate | Industrial onward | Loads animals into vehicles without treating them as cargo props | Animal welfare / VEH |
 | 26 | ⬜ Review → create if missing | Logistics and transport | Early town refuse collection handcart | Classical onward | Collects waste before motorized sanitation trucks | VEH-000006 modular reuse |
 | 27 | ⬜ Review → create if missing | Logistics and transport | Livestock market pen and inspection gate | Agricultural onward | Allows welfare checks, animal trade and transport assignment | DOM / BLD review |
-| 28 | ⬜ Review → create if missing | Logistics and transport | Roadside cart repair and recovery station | Classical onward | Restores stranded freight transport and maintains roads | BLD-000773 review |
 
 ### Required functional chain and design rules
 
@@ -2081,3 +2066,26 @@ Each row below is removed from the pending queue and retained here as a checked 
 | ✅ Reuse | Floodplain embankment segment | WTR-000047 | [Existing earth embankment art](docs/assets/water_status.md); flood protection simulation pending | 
 
 Latest checked primary inventory after this batch: **2,486**; older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority transport equipment 001
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Horse collar, bridle, reins and draft traces | PTE-000001 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Ox yoke, neck padding and hitch fittings | PTE-000002 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Donkey/mule cart harness and load straps | PTE-000003 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Camel draft harness and cargo lashings | PTE-000004 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Cart wheel repair kit and spare wheel | PTE-000005 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Cart brake and wheel chock set | PTE-000006 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Rural cart route milestone and road sign | PTE-000007 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Farm manure collection cart attachment | PTE-000008 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Timber logging cart attachment | PTE-000009 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Horse/mule animal trailer loading gate | PTE-000011 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | Cart loading ramp and cargo scale | PTE-000012 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ Reuse | Animal-drawn plough hitch and beam | VEH-000075 | [Existing animal-drawn ard plow](docs/assets/vehicle_status.md); standalone rig fit pending. |
+| ✅ Reuse | Animal-drawn passenger carriage | VEH-000022 | [Existing passenger carriage](docs/assets/vehicle_status.md). |
+| ✅ Reuse | Wheelwright and cart axle workshop | BLD-000156 | [Existing Cart and Wagon Workshop](docs/assets/asset_status.md); production integration pending. |
+| ✅ Reuse | Roadside cart repair and recovery station | BLD-000773 | [Existing Cart Maintenance Workshop](docs/assets/asset_status.md); roadside placement and recovery pending. |
+
+Latest checked primary count: **2497**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

@@ -20,7 +20,8 @@
 | Vehicles | 90 | [vehicle_status.md](docs/assets/vehicle_status.md) |
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
-| **TOTAL** | **2486** | **Unique primary IDs; LODs/aliases excluded** |
+| Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| **TOTAL** | **2497** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2583,3 +2584,20 @@
 | ✅ | TRN-000001 | Watershed outlet and stream junction | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
 | ✅ | TRN-000002 | Coastal tidal inlet | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
 | ✅ | TRN-000003 | Terraced hillside field | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
+
+
+### Priority transport equipment 001 — 11 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PTE-000001 | Horse collar, bridle, reins and draft traces | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000002 | Ox yoke, neck padding and hitch fittings | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000003 | Donkey/mule cart harness and load straps | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000004 | Camel draft harness and cargo lashings | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000005 | Cart wheel repair kit and spare wheel | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000006 | Cart brake and wheel chock set | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000007 | Rural cart route milestone and road sign | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000008 | Farm manure collection cart attachment | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000009 | Timber logging cart attachment | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000011 | Horse/mule animal trailer loading gate | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+| ✅ | PTE-000012 | Cart loading ramp and cargo scale | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |

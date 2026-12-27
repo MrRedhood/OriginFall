@@ -856,3 +856,6 @@ Textile finishing works 045: actual LOD sheet `assets/qa/textile_finishing_works
 ## 27 December 2026 — prioritized art queue
 
 New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets.md) only. The older catalogs are reference/checking materials, not creation queues. Move each verified pending row into the checked section in that file and add exactly one record in [completed assets.md](completed%20assets.md). Reuse verified matching primaries without increasing the total. [Priority terrain status](docs/assets/priority_terrain_status.md) links editable source, per-ID runtime LODs, icons and QA. Placement and simulation integration still require separate authorization; do not instantiate all LODs simultaneously.
+
+
+- Priority transport equipment 001: [docs/assets/priority_transport_status_001.md](docs/assets/priority_transport_status_001.md) (new priority queue, 11 verified primaries). Use named IDs independently and load only the required LOD.
