@@ -1,0 +1,449 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000013",
+      "name": "Jaggery boiling and moulding workshop",
+      "triangle_counts": {
+        "MASTER": 420,
+        "R0": 292,
+        "R1": 216,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        7.4,
+        6.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000014",
+      "name": "Sugar mill factory exterior",
+      "triangle_counts": {
+        "MASTER": 860,
+        "R0": 632,
+        "R1": 268,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        16,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000015",
+      "name": "Sugar refinery exterior",
+      "triangle_counts": {
+        "MASTER": 840,
+        "R0": 612,
+        "R1": 224,
+        "R2": 108
+      },
+      "nominal_width_depth_m": [
+        15,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000016",
+      "name": "Ethanol distillery exterior",
+      "triangle_counts": {
+        "MASTER": 728,
+        "R0": 536,
+        "R1": 196,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        12.0,
+        8.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000017",
+      "name": "Sugarcane residue composting yard",
+      "triangle_counts": {
+        "MASTER": 168,
+        "R0": 144,
+        "R1": 108,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        10,
+        8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000018",
+      "name": "Spice grinding and packing workshop",
+      "triangle_counts": {
+        "MASTER": 356,
+        "R0": 260,
+        "R1": 128,
+        "R2": 56
+      },
+      "nominal_width_depth_m": [
+        6.2,
+        4.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000019",
+      "name": "Fruit juice extraction and bottling plant",
+      "triangle_counts": {
+        "MASTER": 744,
+        "R0": 564,
+        "R1": 196,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        9.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000020",
+      "name": "Fruit jam and preserves workshop",
+      "triangle_counts": {
+        "MASTER": 796,
+        "R0": 540,
+        "R1": 320,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        8.5,
+        5.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000021",
+      "name": "Vegetable dehydration plant",
+      "triangle_counts": {
+        "MASTER": 624,
+        "R0": 600,
+        "R1": 192,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        11,
+        8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000022",
+      "name": "Potato chips processing factory",
+      "triangle_counts": {
+        "MASTER": 528,
+        "R0": 396,
+        "R1": 168,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        12.5,
+        8.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000023",
+      "name": "Noodle and pasta processing factory",
+      "triangle_counts": {
+        "MASTER": 696,
+        "R0": 492,
+        "R1": 168,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        12.2,
+        9.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000024",
+      "name": "Dairy pasteurization and bottling plant",
+      "triangle_counts": {
+        "MASTER": 896,
+        "R0": 656,
+        "R1": 272,
+        "R2": 140
+      },
+      "nominal_width_depth_m": [
+        11.8,
+        8.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000025",
+      "name": "Cheese and yogurt production house",
+      "triangle_counts": {
+        "MASTER": 352,
+        "R0": 208,
+        "R1": 152,
+        "R2": 52
+      },
+      "nominal_width_depth_m": [
+        8.8,
+        6.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000026",
+      "name": "Meat cold processing and packing plant",
+      "triangle_counts": {
+        "MASTER": 540,
+        "R0": 408,
+        "R1": 156,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12.0,
+        8.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000027",
+      "name": "Fish cleaning and freezing plant",
+      "triangle_counts": {
+        "MASTER": 368,
+        "R0": 344,
+        "R1": 164,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        8.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000028",
+      "name": "Tea leaf drying and grading factory",
+      "triangle_counts": {
+        "MASTER": 340,
+        "R0": 316,
+        "R1": 196,
+        "R2": 64
+      },
+      "nominal_width_depth_m": [
+        12.1,
+        8.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000029",
+      "name": "Coffee roasting and grinding plant",
+      "triangle_counts": {
+        "MASTER": 536,
+        "R0": 356,
+        "R1": 156,
+        "R2": 80
+      },
+      "nominal_width_depth_m": [
+        11,
+        8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000030",
+      "name": "Cocoa bean roasting and chocolate factory",
+      "triangle_counts": {
+        "MASTER": 528,
+        "R0": 396,
+        "R1": 168,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        13.5,
+        9.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000031",
+      "name": "Fermentation and pickle production house",
+      "triangle_counts": {
+        "MASTER": 760,
+        "R0": 472,
+        "R1": 236,
+        "R2": 148
+      },
+      "nominal_width_depth_m": [
+        8.8,
+        6.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000032",
+      "name": "Food quality testing laboratory exterior",
+      "triangle_counts": {
+        "MASTER": 396,
+        "R0": 264,
+        "R1": 132,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        12.5,
+        8.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000033",
+      "name": "Food packaging and labelling factory",
+      "triangle_counts": {
+        "MASTER": 908,
+        "R0": 704,
+        "R1": 236,
+        "R2": 32
+      },
+      "nominal_width_depth_m": [
+        14,
+        10.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000034",
+      "name": "Cold-chain distribution warehouse",
+      "triangle_counts": {
+        "MASTER": 828,
+        "R0": 624,
+        "R1": 204,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        15.5,
+        11
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000035",
+      "name": "Seed bank exterior facility",
+      "triangle_counts": {
+        "MASTER": 164,
+        "R0": 140,
+        "R1": 80,
+        "R2": 56
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        9.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000036",
+      "name": "Industrial footwear factory exterior",
+      "triangle_counts": {
+        "MASTER": 704,
+        "R0": 500,
+        "R1": 176,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        15,
+        11
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000037",
+      "name": "Rubber processing factory exterior",
+      "triangle_counts": {
+        "MASTER": 596,
+        "R0": 416,
+        "R1": 204,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        14,
+        10
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000038",
+      "name": "Textile and leather recycling depot",
+      "triangle_counts": {
+        "MASTER": 344,
+        "R0": 248,
+        "R1": 104,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        13.5,
+        11
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 26,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

@@ -21,11 +21,11 @@
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
-| Priority buildings | 12 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| Priority buildings | 38 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 10 | [Priority footwear 001](docs/assets/priority_wearables_status_001.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
-| **TOTAL** | **2566** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **2592** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2698,3 +2698,35 @@
 | ✅ | PRS-000045 | Banana planting suckers | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
 | ✅ | PRS-000046 | Grape cuttings | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
 | ✅ | PRS-000047 | Sugar beet seed stock | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+
+
+### Priority industrial buildings 002 — 26 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PBL-000013 | Jaggery boiling and moulding workshop | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000014 | Sugar mill factory exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000015 | Sugar refinery exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000016 | Ethanol distillery exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000017 | Sugarcane residue composting yard | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000018 | Spice grinding and packing workshop | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000019 | Fruit juice extraction and bottling plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000020 | Fruit jam and preserves workshop | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000021 | Vegetable dehydration plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000022 | Potato chips processing factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000023 | Noodle and pasta processing factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000024 | Dairy pasteurization and bottling plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000025 | Cheese and yogurt production house | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000026 | Meat cold processing and packing plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000027 | Fish cleaning and freezing plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000028 | Tea leaf drying and grading factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000029 | Coffee roasting and grinding plant | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000030 | Cocoa bean roasting and chocolate factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000031 | Fermentation and pickle production house | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000032 | Food quality testing laboratory exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000033 | Food packaging and labelling factory | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000034 | Cold-chain distribution warehouse | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000035 | Seed bank exterior facility | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000036 | Industrial footwear factory exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000037 | Rubber processing factory exterior | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | PBL-000038 | Textile and leather recycling depot | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |

@@ -534,7 +534,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 12 | ⬜ | Threshing and winnowing yard | Agricultural onward | Separates harvested grain from straw and chaff |
 | 13 | ⬜ | Orchard nursery | Agricultural onward | Produces saplings and supports perennial crop expansion |
 | 14 | ⬜ | Greenhouse exterior | Early modern onward | Extends crop seasons using controlled temperature and water |
-| 15 | ⬜ | Cold-chain distribution warehouse | Electrical onward | Keeps perishables usable during food transport |
 | 16 | ⬜ | Community food preservation house | Agricultural onward | Dries, smokes or ferments surplus food to prevent waste |
 | 17 | ⬜ | Rotational grazing paddock | Agricultural onward | Controls herd access to pasture and soil recovery |
 | 18 | ⬜ | Livestock watering station | Agricultural onward | Supplies animals without consuming fictitious water |
@@ -590,7 +589,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 74 | ⬜ | Council gathering shelter | Stone Age onward | Supports communal decisions and social organization |
 | 75 | ⬜ | Public market and barter stalls | Agricultural onward | Enables exchange, prices and local commerce |
 | 76 | ⬜ | Merchant warehouse and trading house | Classical onward | Stores traded goods and supports long-distance trade |
-| 77 | ⬜ | Public records and archive building | Classical onward | Preserves governance, property and research records |
 | 79 | ⬜ | Schoolhouse with exterior yard | Classical onward | Provides foundational education to eligible citizens |
 | 80 | ⬜ | Technical college campus exterior | Industrial onward | Trains specialist industrial and engineering workers |
 | 81 | ⬜ | University research campus exterior | Medieval onward | Hosts advanced learning and organized research |
@@ -606,7 +604,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 92 | ⬜ | Advanced mega-skyscraper exterior | Advanced only | Houses large populations subject to capacity, transit and utility constraints |
 | 93 | ⬜ | District heating/cooling utility plant | Modern onward | Supplies climate control to dense districts |
 | 94 | ⬜ | Astronomical observation platform | Bronze onward | Supports calendars, navigation and observation |
-| 95 | ⬜ | Experimental forge and materials testing yard | Bronze onward | Supports alloy trials and metallurgical research |
 | 96 | ⬜ | Electrical engineering test house | Industrial onward | Supports electrical technology development |
 | 97 | ⬜ | Electronics research building exterior | Modern onward | Unlocks electronics and computing research |
 | 98 | ⬜ | Data center exterior with cooling plant | Digital onward | Provides compute capacity with power and cooling demand |
@@ -788,7 +785,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 48 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Vaccine cold-chain storage unit | Modern / digital onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 49 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medical oxygen supply and storage exterior | Modern / digital onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 50 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medical waste collection container and depot | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 51 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Rural maternity and birth care clinic exterior | Stone / agricultural age onward (where suitable) | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 52 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Ambulance and patient transfer vehicle | Industrial onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 53 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic dog primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 54 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic cat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
@@ -915,7 +911,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 17 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Wildlife migration corridor crossing | Modern onward | Preserves animal movement across transport routes |
 | 18 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Forest ranger patrol outpost | Industrial onward | Supports fire prevention, habitat protection and anti-poaching patrols |
 | 19 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Soil erosion monitoring plot | Modern onward | Measures land degradation after farming and logging |
-| 20 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Seed bank exterior facility | Modern onward | Preserves crop biodiversity and supports recovery after losses |
 | 21 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Pollinator nesting habitat module | Agricultural onward | Supports wild pollinators without inventing unlimited bee stocks |
 | 22 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Coastal mangrove restoration nursery | Modern onward | Restores coastal habitat and mitigates storm damage |
 | 23 | ⬜ Review → create only if genuinely missing | Ecology and conservation | Fish ladder and river passage module | Industrial onward | Allows migrating fish to bypass water-control barriers |
@@ -1310,35 +1305,14 @@ Removed from active curated creation queue after confirming completed functional
 | 64 | Farm plots and field facilities | Farm compost and manure mixing yard | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 65 | Farm plots and field facilities | Protected vegetable polytunnel | Grows suitable crops; soil, irrigation, fertility, tools, workers and transport | ⬜ Check existing → create only if missing |
 | 66 | Food processing and factories | Sugarcane crushing roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 67 | Food processing and factories | Jaggery boiling and moulding workshop | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 68 | Food processing and factories | Sugar mill factory exterior | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 69 | Food processing and factories | Sugar refinery exterior | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 70 | Food processing and factories | Molasses storage tank | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 72 | Food processing and factories | Ethanol distillery exterior | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 73 | Food processing and factories | Sugarcane residue composting yard | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 74 | Food processing and factories | Rice hulling and polishing mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 75 | Food processing and factories | Wheat flour roller mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 76 | Food processing and factories | Corn milling and grits plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 77 | Food processing and factories | Pulse cleaning and dal mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 78 | Food processing and factories | Oilseed crushing and edible oil mill | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 79 | Food processing and factories | Spice grinding and packing workshop | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 80 | Food processing and factories | Fruit juice extraction and bottling plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 81 | Food processing and factories | Fruit jam and preserves workshop | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 82 | Food processing and factories | Vegetable dehydration plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 83 | Food processing and factories | Potato chips processing factory | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 84 | Food processing and factories | Bread bakery and dough mixing line | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 85 | Food processing and factories | Noodle and pasta processing factory | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 86 | Food processing and factories | Dairy pasteurization and bottling plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 87 | Food processing and factories | Cheese and yogurt production house | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 88 | Food processing and factories | Meat cold processing and packing plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 89 | Food processing and factories | Fish cleaning and freezing plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 90 | Food processing and factories | Tea leaf drying and grading factory | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 91 | Food processing and factories | Coffee roasting and grinding plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 92 | Food processing and factories | Cocoa bean roasting and chocolate factory | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 93 | Food processing and factories | Fermentation and pickle production house | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 94 | Food processing and factories | Food quality testing laboratory exterior | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 95 | Food processing and factories | Food packaging and labelling factory | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 99 | Food shops and food service | Dosa and idli stall | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 108 | Food shops and food service | Butcher and meat retailer | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 109 | Food shops and food service | Fish and seafood retailer | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
@@ -1929,9 +1903,7 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 112 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Footwear merchant stall | Sells sandals and shoes |
 | 113 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Modern shoe retail storefront | Sells modern footwear |
 | 114 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Bootmaker's workshop exterior | Makes specialized boots |
-| 115 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Industrial footwear factory exterior | Mass shoe production |
 | 116 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Rubber tapping and collection shed | Latex collection |
-| 117 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Rubber processing factory exterior | Rubber feedstock |
 | 118 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Leather goods merchant shop | Sells leather products |
 | 119 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Clothing and footwear department store | Broad retail |
 | 120 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Shoe repair kiosk exterior | Repairs worn shoes |
@@ -1939,7 +1911,6 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 | 122 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Winter clothing outfitter shop | Cold-weather retail |
 | 123 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Travel and hiking equipment shop | Adventure retail |
 | 124 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Tailor and alterations workshop | Fits and repairs clothing |
-| 125 | ⬜ Check earlier queue and completed primary before creation | Shops services and production sites | Textile and leather recycling depot | Collects used apparel |
 
 ### Full production and repair chains
 
@@ -2113,3 +2084,40 @@ Latest checked primary count: **2538**. These checked rows are no longer in the 
 | ✅ Reuse | Olive seedlings | PLT-000122 | Verified flora_status.md source species with seedling state; use named existing mesh in field/seedling role, not a new primary. |
 
 Latest checked primary count: **2566**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority industrial buildings 002
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Jaggery boiling and moulding workshop | PBL-000013 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Sugar mill factory exterior | PBL-000014 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Sugar refinery exterior | PBL-000015 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Ethanol distillery exterior | PBL-000016 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Sugarcane residue composting yard | PBL-000017 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Spice grinding and packing workshop | PBL-000018 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Fruit juice extraction and bottling plant | PBL-000019 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Fruit jam and preserves workshop | PBL-000020 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Vegetable dehydration plant | PBL-000021 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Potato chips processing factory | PBL-000022 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Noodle and pasta processing factory | PBL-000023 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Dairy pasteurization and bottling plant | PBL-000024 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Cheese and yogurt production house | PBL-000025 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Meat cold processing and packing plant | PBL-000026 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Fish cleaning and freezing plant | PBL-000027 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Tea leaf drying and grading factory | PBL-000028 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Coffee roasting and grinding plant | PBL-000029 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Cocoa bean roasting and chocolate factory | PBL-000030 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Fermentation and pickle production house | PBL-000031 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Food quality testing laboratory exterior | PBL-000032 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Food packaging and labelling factory | PBL-000033 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Cold-chain distribution warehouse | PBL-000034 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Seed bank exterior facility | PBL-000035 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Industrial footwear factory exterior | PBL-000036 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Rubber processing factory exterior | PBL-000037 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ | Textile and leather recycling depot | PBL-000038 | [Priority industrial buildings 002](docs/assets/priority_commercial_status_002.md) |
+| ✅ Reuse | Rural maternity and birth care clinic exterior | BLD-000817 | existing completed Maternal Care Treatment Clinic same clinic exterior role; no new primary |
+| ✅ Reuse | Public records and archive building | BLD-001111 | existing completed Village Records Hall covers records and archive building art; choose town/city hall if larger |
+| ✅ Reuse | Experimental forge and materials testing yard | BLD-000915 | existing Metallurgy Experimental Workshop matches base art; outdoor testing equipment can be separate alts rather than duplicate exterior |
+
+Latest checked primary count: **2592**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
