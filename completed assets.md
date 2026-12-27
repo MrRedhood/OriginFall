@@ -21,7 +21,8 @@
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 3 | [priority_terrain_status.md](docs/assets/priority_terrain_status.md) |
 | Transport equipment | 11 | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
-| **TOTAL** | **2497** | **Unique primary IDs; LODs/aliases excluded** |
+| Priority buildings | 12 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| **TOTAL** | **2509** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -2601,3 +2602,21 @@
 | ✅ | PTE-000009 | Timber logging cart attachment | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
 | ✅ | PTE-000011 | Horse/mule animal trailer loading gate | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
 | ✅ | PTE-000012 | Cart loading ramp and cargo scale | [Priority transport equipment 001](docs/assets/priority_transport_status_001.md) |
+
+
+### Priority commercial buildings 001 — 12 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PBL-000001 | Indian thali restaurant exterior | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000002 | South Indian tiffin shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000003 | Samosa and kachori shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000004 | Biryani kitchen and takeaway | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000005 | Sweet and mithai shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000006 | Tea and chai stall | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000007 | Fresh sugarcane juice stall | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000008 | Fruit and vegetable greengrocer | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000009 | Rice and grain merchant shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000010 | Spice and dry goods shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000011 | Dairy and milk booth | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | PBL-000012 | Ice cream shop | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |

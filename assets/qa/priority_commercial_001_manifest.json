@@ -1,0 +1,211 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000001",
+      "name": "Indian thali restaurant exterior",
+      "triangle_counts": {
+        "MASTER": 896,
+        "R0": 528,
+        "R1": 320,
+        "R2": 136
+      },
+      "nominal_width_depth_m": [
+        7.3,
+        5.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000002",
+      "name": "South Indian tiffin shop",
+      "triangle_counts": {
+        "MASTER": 1044,
+        "R0": 660,
+        "R1": 320,
+        "R2": 156
+      },
+      "nominal_width_depth_m": [
+        5.1,
+        4.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000003",
+      "name": "Samosa and kachori shop",
+      "triangle_counts": {
+        "MASTER": 644,
+        "R0": 416,
+        "R1": 232,
+        "R2": 124
+      },
+      "nominal_width_depth_m": [
+        4.7,
+        4.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000004",
+      "name": "Biryani kitchen and takeaway",
+      "triangle_counts": {
+        "MASTER": 756,
+        "R0": 448,
+        "R1": 264,
+        "R2": 140
+      },
+      "nominal_width_depth_m": [
+        6.8,
+        5.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000005",
+      "name": "Sweet and mithai shop",
+      "triangle_counts": {
+        "MASTER": 948,
+        "R0": 552,
+        "R1": 132,
+        "R2": 72
+      },
+      "nominal_width_depth_m": [
+        5.5,
+        4.1
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000006",
+      "name": "Tea and chai stall",
+      "triangle_counts": {
+        "MASTER": 728,
+        "R0": 440,
+        "R1": 232,
+        "R2": 140
+      },
+      "nominal_width_depth_m": [
+        3.0,
+        2.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000007",
+      "name": "Fresh sugarcane juice stall",
+      "triangle_counts": {
+        "MASTER": 604,
+        "R0": 384,
+        "R1": 232,
+        "R2": 152
+      },
+      "nominal_width_depth_m": [
+        3.7,
+        2.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000008",
+      "name": "Fruit and vegetable greengrocer",
+      "triangle_counts": {
+        "MASTER": 1376,
+        "R0": 848,
+        "R1": 224,
+        "R2": 152
+      },
+      "nominal_width_depth_m": [
+        5.4,
+        4.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000009",
+      "name": "Rice and grain merchant shop",
+      "triangle_counts": {
+        "MASTER": 912,
+        "R0": 508,
+        "R1": 196,
+        "R2": 44
+      },
+      "nominal_width_depth_m": [
+        6.7,
+        4.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000010",
+      "name": "Spice and dry goods shop",
+      "triangle_counts": {
+        "MASTER": 864,
+        "R0": 508,
+        "R1": 196,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        4.9,
+        3.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000011",
+      "name": "Dairy and milk booth",
+      "triangle_counts": {
+        "MASTER": 644,
+        "R0": 376,
+        "R1": 176,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        3.9,
+        2.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000012",
+      "name": "Ice cream shop",
+      "triangle_counts": {
+        "MASTER": 320,
+        "R0": 272,
+        "R1": 192,
+        "R2": 144
+      },
+      "nominal_width_depth_m": [
+        4.4,
+        3.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 12,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

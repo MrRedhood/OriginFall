@@ -1,0 +1,765 @@
+{
+  "meshes": [
+    {
+      "node": "PBL-000001_R0",
+      "triangles": 528,
+      "vertices": 1020,
+      "degenerate": 0,
+      "geometry_sha256": "727fa723332ff166a16d56d50d5228e1f1e6c80d73b742800b9b272d35ef63bd",
+      "bounds": [
+        [
+          -3.95,
+          3.95
+        ],
+        [
+          0.0,
+          4.3
+        ],
+        [
+          -3.4,
+          4.215
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000001_R1",
+      "triangles": 320,
+      "vertices": 624,
+      "degenerate": 0,
+      "geometry_sha256": "01a049088dcc8ec1a73fa2697192b1fbbd69bde0c4d47006b93a9bd73a96711c",
+      "bounds": [
+        [
+          -3.95,
+          3.95
+        ],
+        [
+          0.0,
+          4.3
+        ],
+        [
+          -3.4,
+          4.215
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000001_R2",
+      "triangles": 136,
+      "vertices": 276,
+      "degenerate": 0,
+      "geometry_sha256": "77cda0ed69012f94cca78aaf6f0d48b2ac323150c57b3883516d2fb316b126ee",
+      "bounds": [
+        [
+          -3.95,
+          3.95
+        ],
+        [
+          0.0,
+          4.3
+        ],
+        [
+          -3.4,
+          3.945
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000002_R0",
+      "triangles": 660,
+      "vertices": 1248,
+      "degenerate": 0,
+      "geometry_sha256": "9b73e2dc750afd91f81b94f7313a496529e947890d3563db3e8f5c4f940cf1d7",
+      "bounds": [
+        [
+          -2.725,
+          2.725
+        ],
+        [
+          0.0,
+          3.54
+        ],
+        [
+          -2.33,
+          3.42
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000002_R1",
+      "triangles": 320,
+      "vertices": 624,
+      "degenerate": 0,
+      "geometry_sha256": "a840b13a2e91632b8f7febdfd43993f1dfe6a1c826f523a6524c099ea4f82ffa",
+      "bounds": [
+        [
+          -2.725,
+          2.725
+        ],
+        [
+          0.0,
+          3.54
+        ],
+        [
+          -2.33,
+          3.42
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000002_R2",
+      "triangles": 156,
+      "vertices": 312,
+      "degenerate": 0,
+      "geometry_sha256": "54cad153a5e111251d709b59e327401bc603b7da5dffdd6de775a8aac70b827c",
+      "bounds": [
+        [
+          -2.725,
+          2.725
+        ],
+        [
+          0.0,
+          3.54
+        ],
+        [
+          -2.33,
+          3.42
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000003_R0",
+      "triangles": 416,
+      "vertices": 846,
+      "degenerate": 0,
+      "geometry_sha256": "21b30014f2791d1d30e36af8f1ce285e1ff33a33744fbb936a92e5ca9c50ae35",
+      "bounds": [
+        [
+          -2.55,
+          2.59
+        ],
+        [
+          0.0,
+          3.54
+        ],
+        [
+          -2.25,
+          3.15
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000003_R1",
+      "triangles": 232,
+      "vertices": 474,
+      "degenerate": 0,
+      "geometry_sha256": "8a30ee72d21c79b93163139b159d07bb0a2e1abc7472e0eee1c34400615d0c19",
+      "bounds": [
+        [
+          -2.55,
+          2.59
+        ],
+        [
+          0.0,
+          3.54
+        ],
+        [
+          -2.25,
+          3.15
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000003_R2",
+      "triangles": 124,
+      "vertices": 252,
+      "degenerate": 0,
+      "geometry_sha256": "635499e9cf50dbded567591d55795eab173a4af0820a61597231a1ed9feac8c8",
+      "bounds": [
+        [
+          -2.55,
+          2.59
+        ],
+        [
+          0.0,
+          3.54
+        ],
+        [
+          -2.25,
+          3.15
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000004_R0",
+      "triangles": 448,
+      "vertices": 882,
+      "degenerate": 0,
+      "geometry_sha256": "7471ad77bba0504058eafa9db1c8d6747ea2d00540c199a768c4cc2fc92e9930",
+      "bounds": [
+        [
+          -3.57,
+          3.54
+        ],
+        [
+          0.0,
+          4.158
+        ],
+        [
+          -2.84,
+          3.28
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000004_R1",
+      "triangles": 264,
+      "vertices": 522,
+      "degenerate": 0,
+      "geometry_sha256": "7b9380784398accd48d74ec6c29b80d83dc9747fa795a79f464f708101da0851",
+      "bounds": [
+        [
+          -3.57,
+          3.54
+        ],
+        [
+          0.0,
+          4.158
+        ],
+        [
+          -2.84,
+          3.2224
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000004_R2",
+      "triangles": 140,
+      "vertices": 282,
+      "degenerate": 0,
+      "geometry_sha256": "5b005f1fa07f39dcd575562e3d2f2c224dfc0382509c4c969ff0d9e040daa12b",
+      "bounds": [
+        [
+          -3.57,
+          3.54
+        ],
+        [
+          0.0,
+          4.158
+        ],
+        [
+          -2.84,
+          2.84
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000005_R0",
+      "triangles": 552,
+      "vertices": 1032,
+      "degenerate": 0,
+      "geometry_sha256": "56a6bed03ea5bdba71aaec4124a487e54c1344d4f03b8ca727e255544779547d",
+      "bounds": [
+        [
+          -2.93,
+          2.93
+        ],
+        [
+          0.0,
+          3.17
+        ],
+        [
+          -2.23,
+          2.94
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000005_R1",
+      "triangles": 132,
+      "vertices": 264,
+      "degenerate": 0,
+      "geometry_sha256": "802f93a27dee84f44c7445dbfd2c31a0514e315587d880133ea4af16d62ff98e",
+      "bounds": [
+        [
+          -2.93,
+          2.93
+        ],
+        [
+          0.0,
+          3.17
+        ],
+        [
+          -2.23,
+          2.94
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000005_R2",
+      "triangles": 72,
+      "vertices": 144,
+      "degenerate": 0,
+      "geometry_sha256": "3afaf1427abaabe656da8769fb089a2bdc00c106899204d3dd02fb8e551c1c11",
+      "bounds": [
+        [
+          -2.93,
+          2.93
+        ],
+        [
+          0.0,
+          3.17
+        ],
+        [
+          -2.23,
+          2.94
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000006_R0",
+      "triangles": 440,
+      "vertices": 834,
+      "degenerate": 0,
+      "geometry_sha256": "5b775602ea7320941e6092a045abdfc43603bc0a5bb6d791223388d795c463b8",
+      "bounds": [
+        [
+          -1.7,
+          1.7
+        ],
+        [
+          0.0,
+          3.08
+        ],
+        [
+          -1.5,
+          1.63
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000006_R1",
+      "triangles": 232,
+      "vertices": 450,
+      "degenerate": 0,
+      "geometry_sha256": "de091f0d0028713e8197ee99f7e44b89ad4efbac45b388e5078b63ba329eb7e0",
+      "bounds": [
+        [
+          -1.7,
+          1.7
+        ],
+        [
+          0.0,
+          3.08
+        ],
+        [
+          -1.5,
+          1.6032
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000006_R2",
+      "triangles": 140,
+      "vertices": 282,
+      "degenerate": 0,
+      "geometry_sha256": "5d59232f1f0bf33b7c05d669d2bc15677e32ecd77b87ea18a4eff9833cc16d7d",
+      "bounds": [
+        [
+          -1.7,
+          1.7
+        ],
+        [
+          0.0,
+          3.08
+        ],
+        [
+          -1.5,
+          1.5
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000007_R0",
+      "triangles": 384,
+      "vertices": 762,
+      "degenerate": 0,
+      "geometry_sha256": "ed22dd43c1b5445d5bf65af4979cb2197c45a65519e961c6f283c8dac38e4840",
+      "bounds": [
+        [
+          -2.07,
+          2.07
+        ],
+        [
+          0.0,
+          2.91
+        ],
+        [
+          -1.48,
+          1.71
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000007_R1",
+      "triangles": 232,
+      "vertices": 462,
+      "degenerate": 0,
+      "geometry_sha256": "860288862dc2b5ef59ab25275ff8e93176b81986067b6ea9c073e5e76fcf2b35",
+      "bounds": [
+        [
+          -2.07,
+          2.07
+        ],
+        [
+          0.0,
+          2.91
+        ],
+        [
+          -1.48,
+          1.71
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000007_R2",
+      "triangles": 152,
+      "vertices": 306,
+      "degenerate": 0,
+      "geometry_sha256": "b7ca7b9113bda8fc5c93ddc4c3a1642341db26d1697a6978013b031666a37837",
+      "bounds": [
+        [
+          -2.07,
+          2.07
+        ],
+        [
+          0.0,
+          2.91
+        ],
+        [
+          -1.48,
+          1.66
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000008_R0",
+      "triangles": 848,
+      "vertices": 1554,
+      "degenerate": 0,
+      "geometry_sha256": "56b0daca8c64f26a91b9a0c9354ec99a6d93fd1f2f0bbe16f46ec59ee9c19468",
+      "bounds": [
+        [
+          -2.9,
+          2.9
+        ],
+        [
+          0.0,
+          3.23
+        ],
+        [
+          -2.2,
+          2.63
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000008_R1",
+      "triangles": 224,
+      "vertices": 450,
+      "degenerate": 0,
+      "geometry_sha256": "a5b5d9e90fd948ecae873dda6a27c6468ee7e36bb8999f95a1499620eca1c1c5",
+      "bounds": [
+        [
+          -2.9,
+          2.9
+        ],
+        [
+          0.0,
+          3.23
+        ],
+        [
+          -2.2,
+          2.63
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000008_R2",
+      "triangles": 152,
+      "vertices": 306,
+      "degenerate": 0,
+      "geometry_sha256": "a6f53fa4b76902321fb499dd4e33d584dc03d97f88edf264f03d79f107d05f8e",
+      "bounds": [
+        [
+          -2.9,
+          2.9
+        ],
+        [
+          0.0,
+          3.23
+        ],
+        [
+          -2.2,
+          2.2
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000009_R0",
+      "triangles": 508,
+      "vertices": 954,
+      "degenerate": 0,
+      "geometry_sha256": "909dacba080714cd7b4aaeea2e5e0607e1d1a12ac7124fa4f64bf9be80f28bb0",
+      "bounds": [
+        [
+          -3.53,
+          3.53
+        ],
+        [
+          0.0,
+          4.36
+        ],
+        [
+          -2.6,
+          3.045
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000009_R1",
+      "triangles": 196,
+      "vertices": 378,
+      "degenerate": 0,
+      "geometry_sha256": "71252e372d3cac8813875e86e1ed9e50d7fcd6cfd2e00a37241e7f606dd16df0",
+      "bounds": [
+        [
+          -3.53,
+          3.53
+        ],
+        [
+          0.0,
+          4.36
+        ],
+        [
+          -2.6,
+          3.045
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000009_R2",
+      "triangles": 44,
+      "vertices": 90,
+      "degenerate": 0,
+      "geometry_sha256": "95ca5586edb4568d893dbe543cd182d2c1cf9f2ffd0350845d2a268d90eecbf3",
+      "bounds": [
+        [
+          -3.53,
+          3.53
+        ],
+        [
+          0.0,
+          4.36
+        ],
+        [
+          -2.6,
+          2.6
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000010_R0",
+      "triangles": 508,
+      "vertices": 954,
+      "degenerate": 0,
+      "geometry_sha256": "31790f381a0bf68e202c5636c611c6cf748771bcbbd07dfca0667c6e0ccae118",
+      "bounds": [
+        [
+          -2.625,
+          2.625
+        ],
+        [
+          0.0,
+          3.28
+        ],
+        [
+          -1.93,
+          3.015
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000010_R1",
+      "triangles": 196,
+      "vertices": 378,
+      "degenerate": 0,
+      "geometry_sha256": "038c4aa661f126da048017088a55b7cec86cf72e7cfb6a09b0fbab2b126638fb",
+      "bounds": [
+        [
+          -2.625,
+          2.625
+        ],
+        [
+          0.0,
+          3.28
+        ],
+        [
+          -1.93,
+          3.015
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000010_R2",
+      "triangles": 60,
+      "vertices": 120,
+      "degenerate": 0,
+      "geometry_sha256": "53d7d1b44dcd77dbfd281bf2ab483cb934310d2b3e9cfca16e4be9d2f5f90504",
+      "bounds": [
+        [
+          -2.625,
+          2.625
+        ],
+        [
+          0.0,
+          3.28
+        ],
+        [
+          -1.93,
+          2.3
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000011_R0",
+      "triangles": 376,
+      "vertices": 720,
+      "degenerate": 0,
+      "geometry_sha256": "06bf10b98b38ff323254530d10bd8c2d919b4628a724232dd587f7167fcfaf83",
+      "bounds": [
+        [
+          -2.09,
+          2.09
+        ],
+        [
+          0.0,
+          2.93
+        ],
+        [
+          -1.58,
+          1.9
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000011_R1",
+      "triangles": 176,
+      "vertices": 336,
+      "degenerate": 0,
+      "geometry_sha256": "4482ea6fab8257f477eabae828f07ad2852f4b1ec6a272d0a84119ca87bc5d9b",
+      "bounds": [
+        [
+          -2.09,
+          2.09
+        ],
+        [
+          0.0,
+          2.93
+        ],
+        [
+          -1.58,
+          1.8705
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000011_R2",
+      "triangles": 60,
+      "vertices": 120,
+      "degenerate": 0,
+      "geometry_sha256": "116a2d8ad9dba7651f7986aa1025ad3ed225a7575b10b17ee2213397694f4674",
+      "bounds": [
+        [
+          -2.09,
+          2.09
+        ],
+        [
+          0.0,
+          2.93
+        ],
+        [
+          -1.58,
+          1.785
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000012_R0",
+      "triangles": 272,
+      "vertices": 522,
+      "degenerate": 0,
+      "geometry_sha256": "305f782c2d397aebd3bb8488975757e51163398d5a1704a350fd2a1aa7073d05",
+      "bounds": [
+        [
+          -2.34,
+          2.34
+        ],
+        [
+          0.0,
+          3.58
+        ],
+        [
+          -2.288,
+          2.46
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000012_R1",
+      "triangles": 192,
+      "vertices": 360,
+      "degenerate": 0,
+      "geometry_sha256": "ff92870dae827b9bdbcd317a3c631577b00fc680ef389f3c0dcd50aa5f083543",
+      "bounds": [
+        [
+          -2.34,
+          2.34
+        ],
+        [
+          0.0,
+          3.58
+        ],
+        [
+          -2.288,
+          2.46
+        ]
+      ]
+    },
+    {
+      "node": "PBL-000012_R2",
+      "triangles": 144,
+      "vertices": 264,
+      "degenerate": 0,
+      "geometry_sha256": "a748a97ae819dc66e68a688daaa4776bf8af57c39a8e731c860ae15b9024f916",
+      "bounds": [
+        [
+          -2.34,
+          2.34
+        ],
+        [
+          0.0,
+          3.58
+        ],
+        [
+          -2.288,
+          2.288
+        ]
+      ]
+    }
+  ],
+  "unique_geometry": 36,
+  "materials": 1,
+  "texture_bytes": 0,
+  "bytes": 795076,
+  "sha256": "90751feb0798c372b74ceac65373196f7228be7c6763fba26e397c502b87d94e"
+}

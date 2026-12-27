@@ -768,7 +768,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 23 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Mine tailings and rehabilitation yard | Industrial onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
 | 24 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Barter trading stall | Stone / agricultural age onward (where suitable) | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 25 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Village general store | Geology always; extraction by technology | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 26 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Grain and flour merchant shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 27 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Butcher and meat shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 28 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Fishmonger and seafood stall | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
 | 29 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Bakery storefront | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
@@ -1383,23 +1382,10 @@ Removed from active curated creation queue after confirming completed functional
 | 93 | Food processing and factories | Fermentation and pickle production house | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 94 | Food processing and factories | Food quality testing laboratory exterior | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
 | 95 | Food processing and factories | Food packaging and labelling factory | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 96 | Food shops and food service | Indian thali restaurant exterior | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 97 | Food shops and food service | South Indian tiffin shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 98 | Food shops and food service | Street chaat stall | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 99 | Food shops and food service | Dosa and idli stall | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 100 | Food shops and food service | Samosa and kachori shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 101 | Food shops and food service | Biryani kitchen and takeaway | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 102 | Food shops and food service | Sweet and mithai shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 103 | Food shops and food service | Tea and chai stall | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 104 | Food shops and food service | Fresh sugarcane juice stall | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 105 | Food shops and food service | Fruit and vegetable greengrocer | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 106 | Food shops and food service | Rice and grain merchant shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 107 | Food shops and food service | Spice and dry goods shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 108 | Food shops and food service | Butcher and meat retailer | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 109 | Food shops and food service | Fish and seafood retailer | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 110 | Food shops and food service | Bakery and pastry shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 111 | Food shops and food service | Dairy and milk booth | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 112 | Food shops and food service | Ice cream shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 113 | Food shops and food service | Noodle and ramen shop | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 114 | Food shops and food service | Sushi takeaway | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
 | 115 | Food shops and food service | Pizza and pasta restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
@@ -2089,3 +2075,25 @@ Latest checked primary inventory after this batch: **2,486**; older planning cou
 | ✅ Reuse | Roadside cart repair and recovery station | BLD-000773 | [Existing Cart Maintenance Workshop](docs/assets/asset_status.md); roadside placement and recovery pending. |
 
 Latest checked primary count: **2497**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority commercial buildings 001
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Indian thali restaurant exterior | PBL-000001 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | South Indian tiffin shop | PBL-000002 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Samosa and kachori shop | PBL-000003 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Biryani kitchen and takeaway | PBL-000004 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Sweet and mithai shop | PBL-000005 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Tea and chai stall | PBL-000006 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Fresh sugarcane juice stall | PBL-000007 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Fruit and vegetable greengrocer | PBL-000008 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Rice and grain merchant shop | PBL-000009 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Spice and dry goods shop | PBL-000010 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Dairy and milk booth | PBL-000011 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ | Ice cream shop | PBL-000012 | [Priority commercial buildings 001](docs/assets/priority_commercial_status_001.md) |
+| ✅ Reuse | Grain and flour merchant shop | PBL-000009 | grain warehouse shop with loading door and visible protected sack supply; same grain merchant use |
+| ✅ Reuse | Street chaat stall | FOD-000094 | prior completed generic street-food stall primary can host distinct recipes; do not claim cuisine-specific visual |
+
+Latest checked primary count: **2509**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

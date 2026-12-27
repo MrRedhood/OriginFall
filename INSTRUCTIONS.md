@@ -859,3 +859,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority transport equipment 001: [docs/assets/priority_transport_status_001.md](docs/assets/priority_transport_status_001.md) (new priority queue, 11 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority commercial buildings 001: [docs/assets/priority_commercial_status_001.md](docs/assets/priority_commercial_status_001.md) (new priority queue, 12 verified primaries). Use named IDs independently and load only the required LOD.
