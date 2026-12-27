@@ -1,0 +1,160 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000205",
+      "name": "Mulberry plantation field",
+      "triangle_counts": {
+        "MASTER": 1524,
+        "R0": 1200,
+        "R1": 216,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000206",
+      "name": "Tussar host tree grove",
+      "triangle_counts": {
+        "MASTER": 1192,
+        "R0": 932,
+        "R1": 216,
+        "R2": 60
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000207",
+      "name": "Eri castor host plantation",
+      "triangle_counts": {
+        "MASTER": 1728,
+        "R0": 1692,
+        "R1": 456,
+        "R2": 132
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000208",
+      "name": "Cotton crop field module",
+      "triangle_counts": {
+        "MASTER": 1332,
+        "R0": 1296,
+        "R1": 384,
+        "R2": 180
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000209",
+      "name": "Flax fibre field module",
+      "triangle_counts": {
+        "MASTER": 2088,
+        "R0": 2052,
+        "R1": 696,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000210",
+      "name": "Jute waterlogged field module",
+      "triangle_counts": {
+        "MASTER": 1620,
+        "R0": 1584,
+        "R1": 684,
+        "R2": 216
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000211",
+      "name": "Industrial hemp fibre field module",
+      "triangle_counts": {
+        "MASTER": 1152,
+        "R0": 1116,
+        "R1": 392,
+        "R2": 116
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000212",
+      "name": "Sisal plantation module",
+      "triangle_counts": {
+        "MASTER": 932,
+        "R0": 696,
+        "R1": 204,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000213",
+      "name": "Pineapple fibre plantation",
+      "triangle_counts": {
+        "MASTER": 1832,
+        "R0": 1596,
+        "R1": 528,
+        "R2": 228
+      },
+      "nominal_width_depth_m": [
+        12,
+        12
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 9,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

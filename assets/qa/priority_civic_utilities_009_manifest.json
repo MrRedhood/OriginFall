@@ -1,0 +1,466 @@
+{
+  "assets": [
+    {
+      "id": "PBL-000175",
+      "name": "Brick drying and kiln yard",
+      "triangle_counts": {
+        "MASTER": 392,
+        "R0": 344,
+        "R1": 256,
+        "R2": 228
+      },
+      "nominal_width_depth_m": [
+        10.1,
+        8.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000176",
+      "name": "Limestone quarry and lime kiln",
+      "triangle_counts": {
+        "MASTER": 236,
+        "R0": 188,
+        "R1": 148,
+        "R2": 108
+      },
+      "nominal_width_depth_m": [
+        12.0,
+        10.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000177",
+      "name": "Iron bloomery and charcoal yard",
+      "triangle_counts": {
+        "MASTER": 268,
+        "R0": 220,
+        "R1": 168,
+        "R2": 140
+      },
+      "nominal_width_depth_m": [
+        8.8,
+        7.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000178",
+      "name": "Water treatment and distribution works",
+      "triangle_counts": {
+        "MASTER": 324,
+        "R0": 276,
+        "R1": 276,
+        "R2": 216
+      },
+      "nominal_width_depth_m": [
+        15.0,
+        11.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000179",
+      "name": "Sewer lift station",
+      "triangle_counts": {
+        "MASTER": 188,
+        "R0": 140,
+        "R1": 124,
+        "R2": 100
+      },
+      "nominal_width_depth_m": [
+        6.8,
+        5.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000180",
+      "name": "Wastewater treatment and sludge yard",
+      "triangle_counts": {
+        "MASTER": 336,
+        "R0": 288,
+        "R1": 256,
+        "R2": 216
+      },
+      "nominal_width_depth_m": [
+        14.4,
+        10.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000181",
+      "name": "Grid substation and transformer yard",
+      "triangle_counts": {
+        "MASTER": 600,
+        "R0": 552,
+        "R1": 216,
+        "R2": 204
+      },
+      "nominal_width_depth_m": [
+        11.3,
+        9.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000182",
+      "name": "Solar farm inverter and maintenance kiosk",
+      "triangle_counts": {
+        "MASTER": 164,
+        "R0": 116,
+        "R1": 104,
+        "R2": 92
+      },
+      "nominal_width_depth_m": [
+        8.0,
+        6.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000183",
+      "name": "Hydropower intake and penstock",
+      "triangle_counts": {
+        "MASTER": 228,
+        "R0": 180,
+        "R1": 172,
+        "R2": 160
+      },
+      "nominal_width_depth_m": [
+        12.2,
+        10.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000184",
+      "name": "Nuclear cooling and spent-fuel service exterior",
+      "triangle_counts": {
+        "MASTER": 264,
+        "R0": 216,
+        "R1": 168,
+        "R2": 108
+      },
+      "nominal_width_depth_m": [
+        14.5,
+        11.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000185",
+      "name": "Refuse cart and sorting bay",
+      "triangle_counts": {
+        "MASTER": 616,
+        "R0": 568,
+        "R1": 288,
+        "R2": 276
+      },
+      "nominal_width_depth_m": [
+        7.1,
+        5.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000186",
+      "name": "Intermodal freight transfer terminal",
+      "triangle_counts": {
+        "MASTER": 404,
+        "R0": 356,
+        "R1": 188,
+        "R2": 176
+      },
+      "nominal_width_depth_m": [
+        14.8,
+        11.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000187",
+      "name": "Multi-family courtyard dwelling",
+      "triangle_counts": {
+        "MASTER": 368,
+        "R0": 320,
+        "R1": 320,
+        "R2": 212
+      },
+      "nominal_width_depth_m": [
+        13.2,
+        11.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000188",
+      "name": "Rare-earth mineral separation plant",
+      "triangle_counts": {
+        "MASTER": 312,
+        "R0": 264,
+        "R1": 144,
+        "R2": 84
+      },
+      "nominal_width_depth_m": [
+        13.2,
+        10.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000189",
+      "name": "Blacksmith tool shop",
+      "triangle_counts": {
+        "MASTER": 224,
+        "R0": 176,
+        "R1": 176,
+        "R2": 112
+      },
+      "nominal_width_depth_m": [
+        5.8,
+        4.7
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000190",
+      "name": "Medicine manufacturing workshop exterior",
+      "triangle_counts": {
+        "MASTER": 188,
+        "R0": 140,
+        "R1": 140,
+        "R2": 68
+      },
+      "nominal_width_depth_m": [
+        7.2,
+        5.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000191",
+      "name": "Industrial chemical storage tank farm",
+      "triangle_counts": {
+        "MASTER": 724,
+        "R0": 676,
+        "R1": 356,
+        "R2": 268
+      },
+      "nominal_width_depth_m": [
+        12.8,
+        10.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000192",
+      "name": "Brick kiln and clay mixer",
+      "triangle_counts": {
+        "MASTER": 352,
+        "R0": 304,
+        "R1": 224,
+        "R2": 172
+      },
+      "nominal_width_depth_m": [
+        9.2,
+        7.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000194",
+      "name": "Civic election and public assembly plaza",
+      "triangle_counts": {
+        "MASTER": 244,
+        "R0": 196,
+        "R1": 164,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        13.4,
+        11.4
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000195",
+      "name": "Disaster evacuation assembly point",
+      "triangle_counts": {
+        "MASTER": 248,
+        "R0": 200,
+        "R1": 164,
+        "R2": 152
+      },
+      "nominal_width_depth_m": [
+        12.0,
+        9.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000197",
+      "name": "Wildfire lookout and firebreak access gate",
+      "triangle_counts": {
+        "MASTER": 236,
+        "R0": 188,
+        "R1": 164,
+        "R2": 128
+      },
+      "nominal_width_depth_m": [
+        7.8,
+        6.8
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000198",
+      "name": "Cemetery and memorial ground module",
+      "triangle_counts": {
+        "MASTER": 600,
+        "R0": 552,
+        "R1": 312,
+        "R2": 252
+      },
+      "nominal_width_depth_m": [
+        9.6,
+        8.2
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000200",
+      "name": "African and regional food restaurant",
+      "triangle_counts": {
+        "MASTER": 416,
+        "R0": 368,
+        "R1": 240,
+        "R2": 172
+      },
+      "nominal_width_depth_m": [
+        7.4,
+        6.3
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000201",
+      "name": "Cattle barn with feed lane",
+      "triangle_counts": {
+        "MASTER": 484,
+        "R0": 436,
+        "R1": 244,
+        "R2": 232
+      },
+      "nominal_width_depth_m": [
+        12.2,
+        9.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000202",
+      "name": "Goat shed and climbing enrichment",
+      "triangle_counts": {
+        "MASTER": 424,
+        "R0": 376,
+        "R1": 184,
+        "R2": 172
+      },
+      "nominal_width_depth_m": [
+        8.2,
+        6.6
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000203",
+      "name": "Buffalo shade and bathing pond",
+      "triangle_counts": {
+        "MASTER": 500,
+        "R0": 452,
+        "R1": 260,
+        "R2": 248
+      },
+      "nominal_width_depth_m": [
+        10.9,
+        8.5
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    },
+    {
+      "id": "PBL-000204",
+      "name": "Fictional draft-animal care and breeding barn",
+      "triangle_counts": {
+        "MASTER": 728,
+        "R0": 680,
+        "R1": 296,
+        "R2": 260
+      },
+      "nominal_width_depth_m": [
+        12.4,
+        10.0
+      ],
+      "materials": 1,
+      "independent_nodes": true,
+      "collision": "visual only; game integration pending"
+    }
+  ],
+  "asset_count": 27,
+  "blender": "4.3.2",
+  "material": "single vertex color opaque, no textures"
+}

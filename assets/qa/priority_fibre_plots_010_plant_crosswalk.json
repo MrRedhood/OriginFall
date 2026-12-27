@@ -1,0 +1,66 @@
+{
+  "description": "Strategy-scale field composition/HLOD primary visuals; not new individual botanical species. Proposed existing exact botanical references for future close-camera replacement/composition. Existing source models not embedded in these meshes. Tussar grove is generic irregular broadleaf host-tree layout; no specific host species asserted without approved botanical source, climate/host ecology pending. No cultivation, biological or harvest implementation.",
+  "rows": [
+    {
+      "id": "PBL-000205",
+      "concept": "Mulberry plantation field",
+      "existing_botanical_primary_ids": [
+        "PLT-000015"
+      ]
+    },
+    {
+      "id": "PBL-000206",
+      "concept": "Tussar host tree grove",
+      "existing_botanical_primary_ids": []
+    },
+    {
+      "id": "PBL-000207",
+      "concept": "Eri castor host plantation",
+      "existing_botanical_primary_ids": [
+        "CRP-000182"
+      ]
+    },
+    {
+      "id": "PBL-000208",
+      "concept": "Cotton crop field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000139"
+      ]
+    },
+    {
+      "id": "PBL-000209",
+      "concept": "Flax fibre field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000137"
+      ]
+    },
+    {
+      "id": "PBL-000210",
+      "concept": "Jute waterlogged field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000140"
+      ]
+    },
+    {
+      "id": "PBL-000211",
+      "concept": "Industrial hemp fibre field module",
+      "existing_botanical_primary_ids": [
+        "PLT-000138"
+      ]
+    },
+    {
+      "id": "PBL-000212",
+      "concept": "Sisal plantation module",
+      "existing_botanical_primary_ids": [
+        "PLT-000141"
+      ]
+    },
+    {
+      "id": "PBL-000213",
+      "concept": "Pineapple fibre plantation",
+      "existing_botanical_primary_ids": [
+        "PLT-000131"
+      ]
+    }
+  ]
+}

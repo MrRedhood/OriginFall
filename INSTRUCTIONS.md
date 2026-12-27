@@ -967,3 +967,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority final fictional, river and honeybee fauna 009: [docs/assets/priority_final_fauna_009.md](docs/assets/priority_final_fauna_009.md) (new priority queue, 6 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority final exterior and fibre field modules 009–010: [docs/assets/priority_commercial_status_009_010.md](docs/assets/priority_commercial_status_009_010.md) (new priority queue, 36 verified primaries). Use named IDs independently and load only the required LOD.

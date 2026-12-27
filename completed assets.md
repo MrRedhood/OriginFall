@@ -21,7 +21,7 @@
 | Water systems | 39 | [water_status.md](docs/assets/water_status.md) |
 | Terrain & landscapes | 5 | [Priority natural terrain 002](docs/assets/priority_terrain_status_002.md) |
 | Transport equipment | 26 | [Priority civilian support components 003](docs/assets/priority_transport_status_003.md) |
-| Priority buildings | 168 | [Priority utilities, industry and community exteriors 007–008](docs/assets/priority_commercial_status_007_008.md) |
+| Priority buildings | 204 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
 | Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
@@ -34,7 +34,7 @@
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3395** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3431** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3728,3 +3728,45 @@
 | ✅ | PAN-000058 | Dunewalker strider | [Priority final fictional, river and honeybee fauna 009](docs/assets/priority_final_fauna_009.md) |
 | ✅ | PAN-000059 | Wild river fish school visual | [Priority final fictional, river and honeybee fauna 009](docs/assets/priority_final_fauna_009.md) |
 | ✅ | PAN-000060 | Honeybee colony and hive visual | [Priority final fictional, river and honeybee fauna 009](docs/assets/priority_final_fauna_009.md) |
+
+
+### Priority final exterior and fibre field modules 009–010 — 36 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PBL-000175 | Brick drying and kiln yard | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000176 | Limestone quarry and lime kiln | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000177 | Iron bloomery and charcoal yard | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000178 | Water treatment and distribution works | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000179 | Sewer lift station | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000180 | Wastewater treatment and sludge yard | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000181 | Grid substation and transformer yard | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000182 | Solar farm inverter and maintenance kiosk | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000183 | Hydropower intake and penstock | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000184 | Nuclear cooling and spent-fuel service exterior | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000185 | Refuse cart and sorting bay | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000186 | Intermodal freight transfer terminal | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000187 | Multi-family courtyard dwelling | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000188 | Rare-earth mineral separation plant | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000189 | Blacksmith tool shop | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000190 | Medicine manufacturing workshop exterior | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000191 | Industrial chemical storage tank farm | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000192 | Brick kiln and clay mixer | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000194 | Civic election and public assembly plaza | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000195 | Disaster evacuation assembly point | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000197 | Wildfire lookout and firebreak access gate | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000198 | Cemetery and memorial ground module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000200 | African and regional food restaurant | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000201 | Cattle barn with feed lane | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000202 | Goat shed and climbing enrichment | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000203 | Buffalo shade and bathing pond | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000204 | Fictional draft-animal care and breeding barn | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000205 | Mulberry plantation field | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000206 | Tussar host tree grove | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000207 | Eri castor host plantation | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000208 | Cotton crop field module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000209 | Flax fibre field module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000210 | Jute waterlogged field module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000211 | Industrial hemp fibre field module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000212 | Sisal plantation module | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | PBL-000213 | Pineapple fibre plantation | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |

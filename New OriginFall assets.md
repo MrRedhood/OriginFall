@@ -527,20 +527,7 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Proposed asset | Earliest sensible era | Gameplay purpose / reason to include |
 |---:|---|---|---|---|
-| 34 | ⬜ | Brick drying and kiln yard | Bronze onward | Turns clay into durable masonry products using fuel |
-| 35 | ⬜ | Limestone quarry and lime kiln | Classical onward | Supplies lime mortar, plaster and later cement feedstock |
-| 40 | ⬜ | Iron bloomery and charcoal yard | Iron Age onward | Smelts iron ore with charcoal into workable iron |
-| 46 | ⬜ | Water treatment and distribution works | Industrial onward | Makes water safe to distribute and tracks throughput |
-| 47 | ⬜ | Sewer lift station | Industrial onward | Moves wastewater where gravity drainage is insufficient |
-| 48 | ⬜ | Wastewater treatment and sludge yard | Industrial onward | Processes sewage before discharge or reuse |
-| 50 | ⬜ | Grid substation and transformer yard | Electrical onward | Steps voltage and routes electricity to consumers |
-| 54 | ⬜ | Solar farm inverter and maintenance kiosk | Modern onward | Connects photovoltaic panels to usable electrical supply |
-| 55 | ⬜ | Hydropower intake and penstock | Electrical onward | Delivers water head to turbines and manages flow |
-| 56 | ⬜ | Nuclear cooling and spent-fuel service exterior | Modern onward | Adds essential cooling and waste-management dependencies to nuclear power |
-| 58 | ⬜ | Refuse cart and sorting bay | Classical onward | Enables pre-motorized waste removal and separation |
-| 72 | ⬜ | Intermodal freight transfer terminal | Modern onward | Transfers cargo between road, rail and waterways |
 | 86 | ⬜ | Seasonal nomadic shelter | Stone Age onward | Supports mobile populations and temporary habitation |
-| 87 | ⬜ | Multi-family courtyard dwelling | Classical onward | Provides higher-density housing with shared services |
 
 ### Review and production gate
 
@@ -670,11 +657,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Category | Creation-review candidate | Earliest sensible age | Why it matters / gameplay use |
 |---:|---|---|---|---|---|
-| 14 | ⬜ Missing visual not confirmed — check then create | Mineral deposits and mining | Rare-earth mineral separation plant | Modern / digital onward | Finite geological stock, prospecting, extraction or processing; supplies named mineral/metal resource chain and transport. |
-| 30 | ⬜ Missing visual not confirmed — check then create | Shops and commerce | Blacksmith tool shop | Classical onward | Employs traders; receives inventory from farms/workshops/factories and sells goods to households and businesses. |
-| 47 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Medicine manufacturing workshop exterior | Classical onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
-| 76 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Industrial chemical storage tank farm | Industrial onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
-| 79 | ⬜ Missing visual not confirmed — check then create | Materials and manufacturing | Brick kiln and clay mixer | Bronze / classical onward | Converts extracted or farm inputs into construction, electrical or industrial goods with labor, energy, transport and waste. |
 
 ### Existing completed visuals identified in this audit — reuse, do not recreate
 
@@ -738,10 +720,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Category | Proposed asset | Era | Gameplay value |
 |---:|---|---|---|---|---|
-| 1 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Civic election and public assembly plaza | Classical onward | Supports public gatherings, political participation and civic events |
-| 2 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Disaster evacuation assembly point | Agricultural onward | Provides destination and capacity for flood, fire and earthquake evacuations |
-| 5 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Wildfire lookout and firebreak access gate | Agricultural onward | Detects fire and connects crews to forest firebreaks |
-| 8 | ⬜ Review → create only if genuinely missing | Governance and emergency resilience | Cemetery and memorial ground module | Agricultural onward | Supports culturally appropriate burial, remembrance and land use |
 
 ### Counts and no-duplication rules
 
@@ -798,10 +776,6 @@ Removed from active curated creation queue after confirming completed functional
 | # | Category | Candidate | Function and dependency | Status |
 |---:|---|---|---|---|
 | 71 | Food processing and factories | Sugarcane bagasse fuel and power plant | Converts crop/animal inputs into edible products or ingredients; power, water, labor, packaging and waste | ⬜ Check existing → create only if missing |
-| 119 | Food shops and food service | African and regional food restaurant | Stocks, prepares or sells foods with recipes, inventory, staffing and deliveries | ⬜ Check existing → create only if missing |
-| 156 | Livestock and barn support | Cattle barn with feed lane | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 160 | Livestock and barn support | Goat shed and climbing enrichment | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
-| 166 | Livestock and barn support | Buffalo shade and bathing pond | Houses or handles animals with food, water, space, health and welfare requirements | ⬜ Check existing → create only if missing |
 
 ### Sugarcane chain — complete example
 
@@ -856,7 +830,6 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 | # | Status | Structure | Purpose | Supports |
 |---:|---|---|---|---|
 | 9 | ⬜ Review/create | Gravemica cavern extraction chamber | Extracts layered dampening mineral | Gravemica |
-| 11 | ⬜ Review/create | Fictional draft-animal care and breeding barn | Supports fictional draft species with welfare and food | Aetherhorn / Stonehoof / Dunewalker |
 
 ### World consistency and asset production gates
 
@@ -889,19 +862,10 @@ Removed **200 non-Indian food definitions** from the active food catalog at user
 
 | # | Status | Group | Proposed item | Gameplay function |
 |---:|---|---|---|---|
-| 29 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Mulberry plantation field | Feeds silk moth larvae |
-| 30 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Tussar host tree grove | Wild silk habitat and forestry |
-| 31 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Eri castor host plantation | Eri silkworm feed |
 | 32 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Muga host tree grove | Muga silk production habitat |
-| 33 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Cotton crop field module | Cotton harvest |
-| 34 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Flax fibre field module | Flax harvest |
-| 35 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Jute waterlogged field module | Jute harvest |
-| 36 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Industrial hemp fibre field module | Hemp harvest under applicable world rules |
 | 37 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Ramie cultivation plot | Ramie fibre harvest |
 | 38 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Nettle fibre cultivation plot | Nettle fibre harvest |
-| 40 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Sisal plantation module | Sisal harvest |
 | 41 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Abaca plantation module | Abaca harvest |
-| 43 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Pineapple fibre plantation | Pineapple food and leaf fibre |
 | 48 | ⬜ Check completed mesh/ID; create only if missing | Fibre crops and animal habitats | Silkworm breeding and cocoon rearing house | Cocoon production with feed and disease management |
 
 ### Required production chains
@@ -2391,3 +2355,47 @@ Latest checked primary count: **3389**. These checked rows are no longer in the 
 | ✅ | Honeybee colony and hive visual | PAN-000060 | [Priority final fictional, river and honeybee fauna 009](docs/assets/priority_final_fauna_009.md) |
 
 Latest checked primary count: **3395**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority final exterior and fibre field modules 009–010
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Brick drying and kiln yard | PBL-000175 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Limestone quarry and lime kiln | PBL-000176 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Iron bloomery and charcoal yard | PBL-000177 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Water treatment and distribution works | PBL-000178 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Sewer lift station | PBL-000179 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Wastewater treatment and sludge yard | PBL-000180 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Grid substation and transformer yard | PBL-000181 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Solar farm inverter and maintenance kiosk | PBL-000182 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Hydropower intake and penstock | PBL-000183 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Nuclear cooling and spent-fuel service exterior | PBL-000184 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Refuse cart and sorting bay | PBL-000185 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Intermodal freight transfer terminal | PBL-000186 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Multi-family courtyard dwelling | PBL-000187 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Rare-earth mineral separation plant | PBL-000188 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Blacksmith tool shop | PBL-000189 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Medicine manufacturing workshop exterior | PBL-000190 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Industrial chemical storage tank farm | PBL-000191 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Brick kiln and clay mixer | PBL-000192 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Civic election and public assembly plaza | PBL-000194 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Disaster evacuation assembly point | PBL-000195 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Wildfire lookout and firebreak access gate | PBL-000197 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Cemetery and memorial ground module | PBL-000198 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | African and regional food restaurant | PBL-000200 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Cattle barn with feed lane | PBL-000201 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Goat shed and climbing enrichment | PBL-000202 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Buffalo shade and bathing pond | PBL-000203 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Fictional draft-animal care and breeding barn | PBL-000204 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Mulberry plantation field | PBL-000205 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Tussar host tree grove | PBL-000206 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Eri castor host plantation | PBL-000207 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Cotton crop field module | PBL-000208 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Flax fibre field module | PBL-000209 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Jute waterlogged field module | PBL-000210 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Industrial hemp fibre field module | PBL-000211 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Sisal plantation module | PBL-000212 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+| ✅ | Pineapple fibre plantation | PBL-000213 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
+
+Latest checked primary count: **3431**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
