@@ -928,3 +928,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Priority draft equids 003: [docs/assets/priority_draft_equids_003.md](docs/assets/priority_draft_equids_003.md) (new priority queue, 3 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Priority draft bovines and small ecology 004: [docs/assets/priority_bovines_ecology_004.md](docs/assets/priority_bovines_ecology_004.md) (new priority queue, 9 verified primaries). Use named IDs independently and load only the required LOD.

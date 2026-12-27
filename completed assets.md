@@ -30,10 +30,10 @@
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
 | Fictional machinery and tools | 38 | [Priority fictional machinery and tools 005–006](docs/assets/priority_machinery_status_005_006.md) |
 | Prepared food visuals | 296 | [Priority food dishes 201–300](docs/assets/priority_food_status_201_300.md) |
-| Animals and wildlife – priority additions | 25 | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
+| Animals and wildlife – priority additions | 34 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
 | Mining-site exteriors | 14 | [Priority mining-site exterior modules 004](docs/assets/priority_resources_status_004.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
-| **TOTAL** | **3261** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **3270** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3515,3 +3515,18 @@
 | ✅ | PAN-000023 | Domestic horse — rigged adult | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
 | ✅ | PAN-000024 | Domestic donkey — rigged adult | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
 | ✅ | PAN-000025 | Mule — rigged adult hybrid | [Priority draft equids 003](docs/assets/priority_draft_equids_003.md) |
+
+
+### Priority draft bovines and small ecology 004 — 9 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PAN-000026 | Domestic cattle / draft ox — rigged adult | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000027 | Draft buffalo — rigged adult where appropriate | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000028 | Glimmerfin shoal | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000029 | Reefglide ray | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000030 | Tidehorn crustacean | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000031 | Silkwing moth | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000032 | Lanternback beetle | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000033 | Sparkspine salamander | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | PAN-000034 | Pollinating butterfly primary animal model | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |

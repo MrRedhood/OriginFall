@@ -1,0 +1,104 @@
+{
+  "primary_count": 7,
+  "blender": "4.3.2",
+  "assets": [
+    {
+      "id": "PAN-000028",
+      "name": "Glimmerfin shoal",
+      "kind": "fish",
+      "size_scale_m": 0.38,
+      "triangles": {
+        "MASTER": 7490,
+        "R0": 1308,
+        "R1": 396,
+        "R2": 138
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000029",
+      "name": "Reefglide ray",
+      "kind": "ray",
+      "size_scale_m": 0.92,
+      "triangles": {
+        "MASTER": 3020,
+        "R0": 848,
+        "R1": 196,
+        "R2": 156
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000030",
+      "name": "Tidehorn crustacean",
+      "kind": "crab",
+      "size_scale_m": 0.42,
+      "triangles": {
+        "MASTER": 5368,
+        "R0": 1336,
+        "R1": 508,
+        "R2": 224
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000031",
+      "name": "Silkwing moth",
+      "kind": "moth",
+      "size_scale_m": 0.19,
+      "triangles": {
+        "MASTER": 2658,
+        "R0": 1050,
+        "R1": 428,
+        "R2": 168
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000032",
+      "name": "Lanternback beetle",
+      "kind": "beetle",
+      "size_scale_m": 0.12,
+      "triangles": {
+        "MASTER": 2634,
+        "R0": 750,
+        "R1": 416,
+        "R2": 108
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000033",
+      "name": "Sparkspine salamander",
+      "kind": "salamander",
+      "size_scale_m": 0.43,
+      "triangles": {
+        "MASTER": 6336,
+        "R0": 1344,
+        "R1": 496,
+        "R2": 180
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    },
+    {
+      "id": "PAN-000034",
+      "name": "Pollinating butterfly primary animal model",
+      "kind": "butterfly",
+      "size_scale_m": 0.11,
+      "triangles": {
+        "MASTER": 2918,
+        "R0": 1190,
+        "R1": 452,
+        "R2": 192
+      },
+      "bones": 5,
+      "clip": "Simple fin/wing/tail articulation only, no full locomotion or gameplay"
+    }
+  ]
+}

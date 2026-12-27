@@ -728,13 +728,11 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 | 52 | ⬜ Missing visual not confirmed — check then create | Medicine and healthcare | Ambulance and patient transfer vehicle | Industrial onward | Supports treatment, medicine supply, diagnostics or clinical logistics with era-appropriate skills and consumables. |
 | 53 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic dog primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 54 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic cat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 55 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic cattle primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 56 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic sheep primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 57 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic goat primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 58 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Domestic pig primary animal model | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 64 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Honeybee colony and hive visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 65 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild river fish school visual | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
-| 66 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Pollinating butterfly primary animal model | Bronze / classical onward | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 67 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Wild boar juvenile variant | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 68 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Livestock fodder feeder | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
 | 69 | ⬜ Missing visual not confirmed — check then create | Animals and husbandry | Animal harness and pack saddle kit | Stone / agricultural age onward (where suitable) | Supports species ecology, food/transport/pollination or welfare; animal models require rigged species visuals and husbandry support. |
@@ -796,9 +794,6 @@ Age and biome appropriateness matters; no arbitrary universal domestication. Exi
 
 | # | Status | Family | Asset / supporting component | Earliest sensible era | Gameplay function / why needed | Existing relationship |
 |---:|---|---|---|---|---|---|
-| 2 | ⬜ Review → create if missing | Draft animals | Domestic cattle / draft ox — rigged adult | Agricultural onward | Pull ox cart and plough; distinguish trained ox from cattle species/breed; manure and farming | DOM cattle source; VEH-000020 |
-| 5 | ⬜ Review → create if missing | Draft animals | Domestic camel — rigged adult | Agricultural onward in suitable arid regions | Desert freight caravan cart, water/forage constraints | VEH-000025 |
-| 6 | ⬜ Review → create if missing | Draft animals | Draft buffalo — rigged adult where appropriate | Agricultural onward in suitable regions | Pull agricultural and freight carts; water/heat needs | Domestic species review |
 | 14 | ⬜ Review → create if missing | Logistics and transport | Hand-pushed market produce trolley | Agricultural onward | Small-scale farm-to-market deliveries; use VEH-000006 if equivalent | VEH-000006 reuse candidate |
 | 15 | ⬜ Review → create if missing | Logistics and transport | Two-person hand-pulled heavy freight cart | Agricultural onward | Moves loads too large for wheelbarrow without draft animals | VEH-000006 reuse review |
 | 16 | ⬜ Review → create if missing | Logistics and transport | Animal hitching post and watering stop | Agricultural onward | Safe parking, rest and hydration for draft animals | WTR / BLD existing match review |
@@ -987,26 +982,20 @@ Sugarcane setts/seed stock → field and irrigation → planting/harvesting tool
 | 1 | ⬜ Review/create | Aetherhorn grazer | Temperate uplands | Draft hauling and wool-like insulation fiber | Grass and mineral salt | Low | Domestication, pasture, yoke, shearer |
 | 2 | ⬜ Review/create | Mossback terrapin | Wetland | Slow freight and reed seed dispersal | Aquatic plants | Low | Wetland husbandry and conservation |
 | 3 | ⬜ Review/create | Embercrest fowl | Volcanic scrub | Heat-resistant eggs and insect control | Seeds and insects | Low | Coop and safe volcanic-range husbandry |
-| 4 | ⬜ Review/create | Glimmerfin shoal | Cave rivers | Bioluminescent fishery and water-quality indicator | Algae and microfauna | Low | Fish hatchery and protected spawning |
 | 5 | ⬜ Review/create | Thundermane elk | Storm plains | Migratory ecosystem keystone and rare shed antler craft | Grasses and browse | Medium | Wildlife corridor and ranger monitoring |
-| 6 | ⬜ Review/create | Silkwing moth | Cloud forest | Silk thread and nocturnal pollination | Host leaves and nectar | Low | Silkworm-like rearing and forest habitat |
 | 7 | ⬜ Review/create | Stonehoof bison | Rocky steppe | Heavy draft power and soil disturbance | Grasses | Medium | Reinforced yoke and open grazing |
 | 8 | ⬜ Review/create | Frostwhisker hare | Tundra | Cold-adapted fur and predator-prey ecology | Lichen and shoots | Low | Ethical breeding or wildlife reserve |
-| 9 | ⬜ Review/create | Lanternback beetle | Marsh | Low-intensity bio-light reagent and detritus recycling | Rotting vegetation | Low | Controlled insect rearing |
 | 10 | ⬜ Review/create | Sunsail lizard | Desert | Pest control and thermal adaptation research | Insects | Low | Dry terrarium and ecology study |
 | 11 | ⬜ Review/create | Rootsnout boar | Deep forest | Truffle discovery and soil turnover | Roots and fungi | Medium | Tracking and non-destructive foraging |
 | 12 | ⬜ Review/create | Cloudstep antelope | High plateau | Fast courier mount where domesticated | Alpine grasses | Medium | Selective breeding and veterinary care |
-| 13 | ⬜ Review/create | Tidehorn crustacean | Coast | Shell composite feedstock and coastal food chain | Detritus and algae | Medium | Sustainable aquaculture |
 | 14 | ⬜ Review/create | Ironhide pangolin | Savanna | Termite regulation and protective shed scale craft | Termites | Low | Protected habitat; no forced harvesting |
 | 15 | ⬜ Review/create | Nectarcrest drake | Tropical river | Seed dispersal and ceremonial plumage from natural molt | Fruit and aquatic insects | Low | Conservation breeding |
 | 16 | ⬜ Review/create | Ashburrow mole | Volcanic soils | Aerates soil and reveals mineral seams | Invertebrates | Low | Survey monitoring; not a mining machine |
 | 17 | ⬜ Review/create | Crystalhorn ibex | Mountain | Mineral-rich shed horns for artisan crafts | Shrubs and grasses | Medium | Cliff habitat and ranger care |
 | 18 | ⬜ Review/create | Dunewalker strider | Arid dunes | Light caravan freight and desert scouting | Hardy desert plants | Medium | Saddle, harness and water logistics |
-| 19 | ⬜ Review/create | Reefglide ray | Coral shelf | Reef biodiversity and environmental warning | Plankton and shellfish | Medium | Marine protected area |
 | 20 | ⬜ Review/create | Barkshield tortoise | Old forest | Seed distribution and slow terrain rehabilitation | Fruit and foliage | Low | Habitat corridors |
 | 21 | ⬜ Review/create | Echoowl | Night forest | Rodent control and acoustic surveying | Small rodents | Low | Perch habitat and acoustic monitoring |
 | 22 | ⬜ Review/create | Mistmane yak | Cold mountains | Pack transport and high-altitude milk/fiber | Alpine grasses | Medium | Mountain stables and dairy |
-| 23 | ⬜ Review/create | Sparkspine salamander | Cave springs | Electrochemical research catalyst secretion | Aquatic invertebrates | Low | Non-harmful secretion collection |
 | 24 | ⬜ Review/create | Bloomtail fox | Flowering woodland | Seed dispersal and ecosystem indicator | Fruit and small prey | Low | Protected wildlife management |
 
 ### Fictional metals and minerals — material chains
@@ -2278,3 +2267,22 @@ Latest checked primary count: **3258**. These checked rows are no longer in the 
 | ✅ Reuse | Domestic donkey primary animal model | PAN-000024 | Same verified adult species visual; species behavior and harness fit are separate. |
 
 Latest checked primary count: **3261**. These checked rows are no longer in the pending queue. Older planning counts above are historical.
+
+
+## Verified active-queue batch — Priority draft bovines and small ecology 004
+
+| Status | Requested asset | Primary ID | Evidence |
+|---|---|---|---|
+| ✅ | Domestic cattle / draft ox — rigged adult | PAN-000026 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Draft buffalo — rigged adult where appropriate | PAN-000027 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Glimmerfin shoal | PAN-000028 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Reefglide ray | PAN-000029 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Tidehorn crustacean | PAN-000030 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Silkwing moth | PAN-000031 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Lanternback beetle | PAN-000032 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Sparkspine salamander | PAN-000033 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ | Pollinating butterfly primary animal model | PAN-000034 | [Priority draft bovines and small ecology 004](docs/assets/priority_bovines_ecology_004.md) |
+| ✅ Reuse | Domestic cattle primary animal model | PAN-000026 | Same verified adult species visual; species behavior and harness fit are separate. |
+| ✅ Reuse | Domestic camel — rigged adult | FAU-000021 | Existing verified adult Dromedary rig and 15 clips in docs/assets/fauna_status.md; domestic use and harness fit separate. |
+
+Latest checked primary count: **3270**. These checked rows are no longer in the pending queue. Older planning counts above are historical.

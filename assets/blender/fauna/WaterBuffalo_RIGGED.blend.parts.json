@@ -1,0 +1,28 @@
+{
+  "reconstruct_to": "WaterBuffalo_RIGGED.blend",
+  "parts": [
+    {
+      "path": "WaterBuffalo_RIGGED.blend.part01",
+      "size": 3500000,
+      "sha256": "5a9a55546a8ac75da9c0beb61c6468817908b1d0a32cb9bf075caab6c92141f2"
+    },
+    {
+      "path": "WaterBuffalo_RIGGED.blend.part02",
+      "size": 3500000,
+      "sha256": "4968d2bd1e5544c390a71cbb008912df8246bbe1e286b3305b88bfc55018a538"
+    },
+    {
+      "path": "WaterBuffalo_RIGGED.blend.part03",
+      "size": 3500000,
+      "sha256": "c0f00f8716fcbc8f76d814ed1259ed9492ecc5a295133f8a74897724280fddb3"
+    },
+    {
+      "path": "WaterBuffalo_RIGGED.blend.part04",
+      "size": 3019570,
+      "sha256": "9b7667759c5c9907296f2f37059ab99e6c35ce13a69056ad8d752b0fdee4768b"
+    }
+  ],
+  "size": 13519570,
+  "sha256": "f9a5cc80288ec1ffbd8bf5c4995e8080465cbc7ff672d0d32b7d142d9a0f9c30",
+  "note": "Lossless transport parts; join and verify before opening."
+}
