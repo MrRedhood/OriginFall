@@ -994,3 +994,6 @@ New asset creation must use [New OriginFall assets.md](New%20OriginFall%20assets
 
 
 - Legacy priority civilian road and farm vehicles 002: [docs/assets/legacy_priority_road_agri_002.md](docs/assets/legacy_priority_road_agri_002.md) (new priority queue, 18 verified primaries). Use named IDs independently and load only the required LOD.
+
+
+- Legacy priority edible harvest and processed stock visuals: [docs/assets/priority_food_stocks_status.md](docs/assets/priority_food_stocks_status.md) (new priority queue, 103 verified primaries). Use named IDs independently and load only the required LOD.

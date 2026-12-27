@@ -34,7 +34,8 @@
 | Mining-site exteriors | 15 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| **TOTAL** | **3550** | **Unique primary IDs; LODs/aliases excluded** |
+| Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| **TOTAL** | **3653** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -3941,3 +3942,112 @@
 | ✅ | VEH-000173 | Olive shaker harvester | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
 | ✅ | VEH-000176 | Irrigation reel trailer | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
 | ✅ | VEH-000218 | Self-driving municipal snowplow | [Legacy priority civilian road and farm vehicles 002](docs/assets/legacy_priority_road_agri_002.md) |
+
+
+### Legacy priority edible harvest and processed stock visuals — 103 created
+
+| Status | Primary ID | Asset | Source |
+|---|---|---|---|
+| ✅ | PFS-000001 | Apple harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000002 | Pear harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000003 | Blackberry harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000004 | Blueberry harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000005 | Strawberry harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000006 | Fig harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000007 | Baobab pod harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000008 | Tamarind pod harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000009 | Mango harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000010 | Breadfruit harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000011 | Jackfruit harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000012 | Guava harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000013 | Passion fruit harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000014 | Prickly pear harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000015 | Peach harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000016 | Cherry harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000017 | Olive harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000018 | Date fruit harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000019 | Banana fruit bunch | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000020 | Orange harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000021 | Lemon harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000022 | Grape bunch harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000023 | Pomegranate harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000024 | Pineapple harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000025 | Cocoa bean stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000026 | Coffee cherry harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000027 | Tea leaf harvested stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000028 | Coconut harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000029 | Hazelnut stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000030 | Chestnut stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000031 | Walnut stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000032 | Pine nut stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000033 | Pecan stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000034 | Cashew nut stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000035 | Brazil nut stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000036 | Harvested chanterelle mushrooms | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000037 | Harvested porcini mushrooms | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000038 | Harvested morel mushrooms | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000039 | Harvested oyster mushrooms | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000040 | Harvested shiitake mushrooms | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000041 | Harvested lion’s mane mushrooms | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000042 | Sweet potato root harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000043 | Cassava root harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000044 | Yam tuber harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000045 | Carrot root harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000046 | Turnip root harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000047 | Beetroot harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000048 | Parsnip root harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000049 | Radish harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000050 | Onion bulb harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000051 | Leek harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000052 | Cabbage head harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000053 | Lettuce head harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000054 | Cucumber fruit harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000055 | Pumpkin harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000056 | Squash harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000057 | Tomato fruit harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000058 | Eggplant harvest stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000059 | Okra pod harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000060 | Spinach leaf harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000061 | Sugarcane harvested cane bundle | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000062 | Sugar beet root harvest | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000063 | Wheat flour stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000064 | Wheat bran stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000065 | Grain flake stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000066 | Puffed grain stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000067 | Sprouted grain food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000068 | Dry noodle bundle | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000069 | Fresh noodle nests | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000070 | Refined sugar crystals | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000071 | Molasses stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000072 | Dried fruit stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000073 | Fruit jam stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000074 | Pickled vegetable stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000075 | Canned bean stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000076 | Canned fish stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000077 | Edible oil bottle | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000078 | Milk powder stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000079 | Chocolate bar stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000080 | Roasted coffee bean stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000081 | Cheese wheel and wedge | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000082 | Butter block stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000083 | Honeycomb honey stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000084 | Cow milk stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000085 | Beef raw cut stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000086 | Smoked beef stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000087 | Meat jerky stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000088 | Gelatin stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000089 | Meat broth stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000090 | Cod fillet stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000091 | Salmon fillet stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000092 | Dried split cod stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000093 | Fish roe stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000094 | Dried nori sheet stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000095 | Harvested kelp bundle | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000096 | Scallop food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000097 | Oyster food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000098 | Mussel food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000099 | Shrimp food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000100 | Lobster tail stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000101 | Squid ring food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000102 | Crab meat food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| ✅ | PFS-000103 | Clam food stock | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |

@@ -1,0 +1,482 @@
+[
+  {
+    "name": "Harvested lion\u2019s mane mushrooms",
+    "old_id": "74",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Lion\u2019s mane mushroom",
+    "use": "shaggy clustered ivory fungus; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 41 | \u2b1c Review/create | Edible resource stocks | Harvested lion\u2019s mane mushrooms | 74 | docs/resource_catalog.md \u2014 Lion\u2019s mane mushroom | shaggy clustered ivory fungus; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 41,
+    "id": "PFS-000041",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1192,
+      "R1": 318,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Sweet potato root harvest",
+    "old_id": "105",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Sweet potato",
+    "use": "tapered red roots with a distinct cut orange interior; unlike planting slips; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000095 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 42 | \u2b1c Review/create | Edible resource stocks | Sweet potato root harvest | 105 | docs/resource_catalog.md \u2014 Sweet potato | tapered red roots with a distinct cut orange interior; unlike planting slips; inventory, trade, storage and food-production input visual. | PLT-000095 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 42,
+    "id": "PFS-000042",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 880,
+      "R1": 166,
+      "R2": 130
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Cassava root harvest",
+    "old_id": "106",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Cassava",
+    "use": "elongate rough brown roots with chalky white cut faces; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000096 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 43 | \u2b1c Review/create | Edible resource stocks | Cassava root harvest | 106 | docs/resource_catalog.md \u2014 Cassava | elongate rough brown roots with chalky white cut faces; inventory, trade, storage and food-production input visual. | PLT-000096 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 43,
+    "id": "PFS-000043",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 880,
+      "R1": 166,
+      "R2": 130
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Yam tuber harvest",
+    "old_id": "107",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Yam",
+    "use": "thick irregular rough skinned tuber; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000097 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 44 | \u2b1c Review/create | Edible resource stocks | Yam tuber harvest | 107 | docs/resource_catalog.md \u2014 Yam | thick irregular rough skinned tuber; inventory, trade, storage and food-production input visual. | PLT-000097 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 44,
+    "id": "PFS-000044",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 672,
+      "R1": 30,
+      "R2": 24
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Carrot root harvest",
+    "old_id": "108",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Carrot",
+    "use": "tapered roots and clipped greens; unlike seed stock; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000098 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 45 | \u2b1c Review/create | Edible resource stocks | Carrot root harvest | 108 | docs/resource_catalog.md \u2014 Carrot | tapered roots and clipped greens; unlike seed stock; inventory, trade, storage and food-production input visual. | PLT-000098 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 45,
+    "id": "PFS-000045",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 558,
+      "R1": 294,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Turnip root harvest",
+    "old_id": "109",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Turnip",
+    "use": "rounded globe root with purple shoulder and thin root tail; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000099 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 46 | \u2b1c Review/create | Edible resource stocks | Turnip root harvest | 109 | docs/resource_catalog.md \u2014 Turnip | rounded globe root with purple shoulder and thin root tail; inventory, trade, storage and food-production input visual. | PLT-000099 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 46,
+    "id": "PFS-000046",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 810,
+      "R1": 414,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Beetroot harvest",
+    "old_id": "110",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Beetroot",
+    "use": "deep-red bulb roots with concentric cut face; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000100 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 47 | \u2b1c Review/create | Edible resource stocks | Beetroot harvest | 110 | docs/resource_catalog.md \u2014 Beetroot | deep-red bulb roots with concentric cut face; inventory, trade, storage and food-production input visual. | PLT-000100 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 47,
+    "id": "PFS-000047",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1018,
+      "R1": 492,
+      "R2": 209
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Parsnip root harvest",
+    "old_id": "111",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Parsnip",
+    "use": "pale tapered thick roots with narrower root tip; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000101 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 48 | \u2b1c Review/create | Edible resource stocks | Parsnip root harvest | 111 | docs/resource_catalog.md \u2014 Parsnip | pale tapered thick roots with narrower root tip; inventory, trade, storage and food-production input visual. | PLT-000101 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 48,
+    "id": "PFS-000048",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 558,
+      "R1": 294,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Radish harvest stock",
+    "old_id": "112",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Radish",
+    "use": "small red elongated roots and leaves; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000102 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 49 | \u2b1c Review/create | Edible resource stocks | Radish harvest stock | 112 | docs/resource_catalog.md \u2014 Radish | small red elongated roots and leaves; inventory, trade, storage and food-production input visual. | PLT-000102 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 49,
+    "id": "PFS-000049",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 810,
+      "R1": 414,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Onion bulb harvest",
+    "old_id": "113",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Onion",
+    "use": "layered onion bulbs with dry skins; unlike seed stock; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000103 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 50 | \u2b1c Review/create | Edible resource stocks | Onion bulb harvest | 113 | docs/resource_catalog.md \u2014 Onion | layered onion bulbs with dry skins; unlike seed stock; inventory, trade, storage and food-production input visual. | PLT-000103 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 50,
+    "id": "PFS-000050",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1098,
+      "R1": 489,
+      "R2": 206
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Leek harvest stock",
+    "old_id": "115",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Leek",
+    "use": "white cylindrical shaft with overlapping dark leaves; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000105 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 51 | \u2b1c Review/create | Edible resource stocks | Leek harvest stock | 115 | docs/resource_catalog.md \u2014 Leek | white cylindrical shaft with overlapping dark leaves; inventory, trade, storage and food-production input visual. | PLT-000105 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 51,
+    "id": "PFS-000051",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 462,
+      "R1": 192,
+      "R2": 156
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Cabbage head harvest",
+    "old_id": "116",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Cabbage",
+    "use": "compact layered leaf head and cut section; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000106 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 52 | \u2b1c Review/create | Edible resource stocks | Cabbage head harvest | 116 | docs/resource_catalog.md \u2014 Cabbage | compact layered leaf head and cut section; inventory, trade, storage and food-production input visual. | PLT-000106 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 52,
+    "id": "PFS-000052",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1080,
+      "R1": 206,
+      "R2": 162
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Lettuce head harvest",
+    "old_id": "118",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Lettuce",
+    "use": "ruffled loose leaf rosette; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000108 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 53 | \u2b1c Review/create | Edible resource stocks | Lettuce head harvest | 118 | docs/resource_catalog.md \u2014 Lettuce | ruffled loose leaf rosette; inventory, trade, storage and food-production input visual. | PLT-000108 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 53,
+    "id": "PFS-000053",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 432,
+      "R1": 60,
+      "R2": 48
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Cucumber fruit harvest",
+    "old_id": "119",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Cucumber",
+    "use": "elongated green fruit with pale sliced core; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000109 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 54 | \u2b1c Review/create | Edible resource stocks | Cucumber fruit harvest | 119 | docs/resource_catalog.md \u2014 Cucumber | elongated green fruit with pale sliced core; inventory, trade, storage and food-production input visual. | PLT-000109 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 54,
+    "id": "PFS-000054",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 692,
+      "R1": 156,
+      "R2": 122
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Pumpkin harvest stock",
+    "old_id": "120",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Pumpkin",
+    "use": "deep ribbing and stem, cut orange section; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000110 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 55 | \u2b1c Review/create | Edible resource stocks | Pumpkin harvest stock | 120 | docs/resource_catalog.md \u2014 Pumpkin | deep ribbing and stem, cut orange section; inventory, trade, storage and food-production input visual. | PLT-000110 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 55,
+    "id": "PFS-000055",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1187,
+      "R1": 216,
+      "R2": 174
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Squash harvest stock",
+    "old_id": "121",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Squash",
+    "use": "long neck and bulb end, distinct from ribbed pumpkin; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000111 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 56 | \u2b1c Review/create | Edible resource stocks | Squash harvest stock | 121 | docs/resource_catalog.md \u2014 Squash | long neck and bulb end, distinct from ribbed pumpkin; inventory, trade, storage and food-production input visual. | PLT-000111 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 56,
+    "id": "PFS-000056",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 592,
+      "R1": 246,
+      "R2": 190
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Tomato fruit harvest",
+    "old_id": "122",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Tomato",
+    "use": "ribbed red fruit with five-point calyx; unlike seed stock; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000112 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 57 | \u2b1c Review/create | Edible resource stocks | Tomato fruit harvest | 122 | docs/resource_catalog.md \u2014 Tomato | ribbed red fruit with five-point calyx; unlike seed stock; inventory, trade, storage and food-production input visual. | PLT-000112 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 57,
+    "id": "PFS-000057",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 966,
+      "R1": 450,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Eggplant harvest stock",
+    "old_id": "123",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Eggplant",
+    "use": "purple teardrop with green spiny calyx; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000113 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 58 | \u2b1c Review/create | Edible resource stocks | Eggplant harvest stock | 123 | docs/resource_catalog.md \u2014 Eggplant | purple teardrop with green spiny calyx; inventory, trade, storage and food-production input visual. | PLT-000113 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 58,
+    "id": "PFS-000058",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 658,
+      "R1": 334,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Okra pod harvest",
+    "old_id": "124",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Okra",
+    "use": "ribbed tapered pods and star cross-sections; unlike seed stock; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000114 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 59 | \u2b1c Review/create | Edible resource stocks | Okra pod harvest | 124 | docs/resource_catalog.md \u2014 Okra | ribbed tapered pods and star cross-sections; unlike seed stock; inventory, trade, storage and food-production input visual. | PLT-000114 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 59,
+    "id": "PFS-000059",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 364,
+      "R1": 244,
+      "R2": 214
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  },
+  {
+    "name": "Spinach leaf harvest",
+    "old_id": "125",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Spinach",
+    "use": "bundled broad leaves with stems; unlike seeds; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000115 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 60 | \u2b1c Review/create | Edible resource stocks | Spinach leaf harvest | 125 | docs/resource_catalog.md \u2014 Spinach | bundled broad leaves with stems; unlike seeds; inventory, trade, storage and food-production input visual. | PLT-000115 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 60,
+    "id": "PFS-000060",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 432,
+      "R1": 60,
+      "R2": 48
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_041_060"
+  }
+]

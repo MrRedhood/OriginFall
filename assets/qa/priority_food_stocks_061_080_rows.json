@@ -1,0 +1,482 @@
+[
+  {
+    "name": "Sugarcane harvested cane bundle",
+    "old_id": "145",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Sugarcane",
+    "use": "cut long canes presented as edible processing input, not seed setts; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000135 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 61 | \u2b1c Review/create | Edible resource stocks | Sugarcane harvested cane bundle | 145 | docs/resource_catalog.md \u2014 Sugarcane | cut long canes presented as edible processing input, not seed setts; inventory, trade, storage and food-production input visual. | PLT-000135 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 61,
+    "id": "PFS-000061",
+    "icon_atlas_rect": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1188,
+      "R1": 489,
+      "R2": 209
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Sugar beet root harvest",
+    "old_id": "146",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Sugar beet",
+    "use": "tapered white roots with crown; unlike seeds; inventory, trade, storage and food-production input visual.",
+    "why_missing": "PLT-000136 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 62 | \u2b1c Review/create | Edible resource stocks | Sugar beet root harvest | 146 | docs/resource_catalog.md \u2014 Sugar beet | tapered white roots with crown; unlike seeds; inventory, trade, storage and food-production input visual. | PLT-000136 represents living flora/wildlife or existing source form, not detached harvested inventory stock; new product is a standalone harvest/stock composition. No identical primary or active queue item in checked register. |",
+    "row": 62,
+    "id": "PFS-000062",
+    "icon_atlas_rect": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 922,
+      "R1": 490,
+      "R2": 209
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Wheat flour stock",
+    "old_id": "480",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Wheat flour",
+    "use": "open sack plus pale powder heap; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 63 | \u2b1c Review/create | Edible resource stocks | Wheat flour stock | 480 | docs/resource_catalog.md \u2014 Wheat flour | open sack plus pale powder heap; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 63,
+    "id": "PFS-000063",
+    "icon_atlas_rect": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 384,
+      "R1": 240,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Wheat bran stock",
+    "old_id": "3059",
+    "source": "docs/resource.md",
+    "source_name": "Wheat bran",
+    "use": "coarse irregular thin flakes contrasted with flour; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 64 | \u2b1c Review/create | Edible resource stocks | Wheat bran stock | 3059 | docs/resource.md \u2014 Wheat bran | coarse irregular thin flakes contrasted with flour; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 64,
+    "id": "PFS-000064",
+    "icon_atlas_rect": [
+      384,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 924,
+      "R1": 320,
+      "R2": 194
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Grain flake stock",
+    "old_id": "3070",
+    "source": "docs/resource.md",
+    "source_name": "Wheat grain flakes",
+    "use": "flattened oval flakes mound, not seed pile; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 65 | \u2b1c Review/create | Edible resource stocks | Grain flake stock | 3070 | docs/resource.md \u2014 Wheat grain flakes | flattened oval flakes mound, not seed pile; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 65,
+    "id": "PFS-000065",
+    "icon_atlas_rect": [
+      512,
+      0,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 824,
+      "R1": 230,
+      "R2": 162
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Puffed grain stock",
+    "old_id": "3071",
+    "source": "docs/resource.md",
+    "source_name": "Wheat puffed grain",
+    "use": "irregular expanded airy pieces; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 66 | \u2b1c Review/create | Edible resource stocks | Puffed grain stock | 3071 | docs/resource.md \u2014 Wheat puffed grain | irregular expanded airy pieces; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 66,
+    "id": "PFS-000066",
+    "icon_atlas_rect": [
+      0,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 824,
+      "R1": 230,
+      "R2": 162
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Sprouted grain food stock",
+    "old_id": "3069",
+    "source": "docs/resource.md",
+    "source_name": "Wheat sprouted grain",
+    "use": "small emerging edible sprouts mixed with grain, separate from dry seeds; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 67 | \u2b1c Review/create | Edible resource stocks | Sprouted grain food stock | 3069 | docs/resource.md \u2014 Wheat sprouted grain | small emerging edible sprouts mixed with grain, separate from dry seeds; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 67,
+    "id": "PFS-000067",
+    "icon_atlas_rect": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 980,
+      "R1": 230,
+      "R2": 162
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Dry noodle bundle",
+    "old_id": "3075",
+    "source": "docs/resource.md",
+    "source_name": "Wheat dry noodles",
+    "use": "long straight parallel dry strands tied together; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 68 | \u2b1c Review/create | Edible resource stocks | Dry noodle bundle | 3075 | docs/resource.md \u2014 Wheat dry noodles | long straight parallel dry strands tied together; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 68,
+    "id": "PFS-000068",
+    "icon_atlas_rect": [
+      256,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 304,
+      "R1": 128,
+      "R2": 120
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Fresh noodle nests",
+    "old_id": "3076",
+    "source": "docs/resource.md",
+    "source_name": "Wheat fresh noodles",
+    "use": "curled fresh strands forming soft irregular nest, distinct from dry bundles; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 69 | \u2b1c Review/create | Edible resource stocks | Fresh noodle nests | 3076 | docs/resource.md \u2014 Wheat fresh noodles | curled fresh strands forming soft irregular nest, distinct from dry bundles; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 69,
+    "id": "PFS-000069",
+    "icon_atlas_rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1120,
+      "R1": 492,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Refined sugar crystals",
+    "old_id": "494",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Refined sugar",
+    "use": "faceted sugar crystals in open sack; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 70 | \u2b1c Review/create | Edible resource stocks | Refined sugar crystals | 494 | docs/resource_catalog.md \u2014 Refined sugar | faceted sugar crystals in open sack; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 70,
+    "id": "PFS-000070",
+    "icon_atlas_rect": [
+      512,
+      128,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 792,
+      "R1": 300,
+      "R2": 198
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Molasses stock",
+    "old_id": "495",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Molasses",
+    "use": "opaque dark syrup pooled in lidded jar and ladle; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 71 | \u2b1c Review/create | Edible resource stocks | Molasses stock | 495 | docs/resource_catalog.md \u2014 Molasses | opaque dark syrup pooled in lidded jar and ladle; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 71,
+    "id": "PFS-000071",
+    "icon_atlas_rect": [
+      0,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 384,
+      "R1": 240,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Dried fruit stock",
+    "old_id": "490",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Dried fruit",
+    "use": "mixed flat wrinkled fruit slices; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 72 | \u2b1c Review/create | Edible resource stocks | Dried fruit stock | 490 | docs/resource_catalog.md \u2014 Dried fruit | mixed flat wrinkled fruit slices; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 72,
+    "id": "PFS-000072",
+    "icon_atlas_rect": [
+      128,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 1056,
+      "R1": 360,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Fruit jam stock",
+    "old_id": "491",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Fruit jam",
+    "use": "open preserving jar of thick fruit pulp with berry pieces; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 73 | \u2b1c Review/create | Edible resource stocks | Fruit jam stock | 491 | docs/resource_catalog.md \u2014 Fruit jam | open preserving jar of thick fruit pulp with berry pieces; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 73,
+    "id": "PFS-000073",
+    "icon_atlas_rect": [
+      256,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 592,
+      "R1": 260,
+      "R2": 162
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Pickled vegetable stock",
+    "old_id": "492",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Pickled vegetables",
+    "use": "open storage jar showing submerged cucumber/vegetable pieces; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 74 | \u2b1c Review/create | Edible resource stocks | Pickled vegetable stock | 492 | docs/resource_catalog.md \u2014 Pickled vegetables | open storage jar showing submerged cucumber/vegetable pieces; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 74,
+    "id": "PFS-000074",
+    "icon_atlas_rect": [
+      384,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 656,
+      "R1": 404,
+      "R2": 212
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Canned bean stock",
+    "old_id": "496",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Canned beans",
+    "use": "open metal can with exposed round legumes; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 75 | \u2b1c Review/create | Edible resource stocks | Canned bean stock | 496 | docs/resource_catalog.md \u2014 Canned beans | open metal can with exposed round legumes; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 75,
+    "id": "PFS-000075",
+    "icon_atlas_rect": [
+      512,
+      256,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 768,
+      "R1": 250,
+      "R2": 142
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Canned fish stock",
+    "old_id": "497",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Canned fish",
+    "use": "flat rectangular sardine-type tin with exposed fish sections; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 76 | \u2b1c Review/create | Edible resource stocks | Canned fish stock | 497 | docs/resource_catalog.md \u2014 Canned fish | flat rectangular sardine-type tin with exposed fish sections; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 76,
+    "id": "PFS-000076",
+    "icon_atlas_rect": [
+      0,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 756,
+      "R1": 90,
+      "R2": 60
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Edible oil bottle",
+    "old_id": "498",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Vegetable oil",
+    "use": "thin-neck sealed oil bottle and pourable stock; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 77 | \u2b1c Review/create | Edible resource stocks | Edible oil bottle | 498 | docs/resource_catalog.md \u2014 Vegetable oil | thin-neck sealed oil bottle and pourable stock; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 77,
+    "id": "PFS-000077",
+    "icon_atlas_rect": [
+      128,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 316,
+      "R1": 200,
+      "R2": 138
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Milk powder stock",
+    "old_id": "500",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Milk powder",
+    "use": "Cylindrical sealed dairy-product tin with detached powder sample beside it; inventory, transport and dairy processing product, not a second flour sack.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 78 | \u2b1c Review/create | Edible resource stocks | Milk powder stock | 500 | docs/resource_catalog.md \u2014 Milk powder | Cylindrical sealed dairy-product tin with detached powder sample beside it; inventory, transport and dairy processing product, not a second flour sack. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 78,
+    "id": "PFS-000078",
+    "icon_atlas_rect": [
+      256,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 288,
+      "R1": 180,
+      "R2": 126
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Chocolate bar stock",
+    "old_id": "502",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Chocolate",
+    "use": "rectangular scored segmented bars; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 79 | \u2b1c Review/create | Edible resource stocks | Chocolate bar stock | 502 | docs/resource_catalog.md \u2014 Chocolate | rectangular scored segmented bars; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 79,
+    "id": "PFS-000079",
+    "icon_atlas_rect": [
+      384,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 392,
+      "R1": 280,
+      "R2": 168
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  },
+  {
+    "name": "Roasted coffee bean stock",
+    "old_id": "503",
+    "source": "docs/resource_catalog.md",
+    "source_name": "Roasted coffee",
+    "use": "grooved dark curved roasted beans; inventory, trade, storage and food-production input visual.",
+    "why_missing": "No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles.",
+    "registry": "docs/originfall_resources.csv",
+    "source_row": "| 80 | \u2b1c Review/create | Edible resource stocks | Roasted coffee bean stock | 503 | docs/resource_catalog.md \u2014 Roasted coffee | grooved dark curved roasted beans; inventory, trade, storage and food-production input visual. | No exact standalone harvested/processed stock in 3,432 checked primary register or active queue. Prepared dishes and equipment are separate visual roles. |",
+    "row": 80,
+    "id": "PFS-000080",
+    "icon_atlas_rect": [
+      512,
+      384,
+      128,
+      128
+    ],
+    "triangles": {
+      "R0": 480,
+      "R1": 30,
+      "R2": 16
+    },
+    "asset_pack": "Priority_Ingredient_Stocks_061_080"
+  }
+]

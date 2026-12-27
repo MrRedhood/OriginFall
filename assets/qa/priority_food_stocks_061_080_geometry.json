@@ -1,0 +1,429 @@
+{
+  "meshes": [
+    {
+      "node": "PFS-000061_R0",
+      "triangles": 1188,
+      "vertices": 669,
+      "degenerate": 0,
+      "geometry_sha256": "c7a1a29639a247c92ccc2a7086277ee65fd6094022269069a9359855b1a38bc2"
+    },
+    {
+      "node": "PFS-000061_R1",
+      "triangles": 489,
+      "vertices": 292,
+      "degenerate": 0,
+      "geometry_sha256": "4fc3df547c33df53486010afe3e0bbc5bc6c148488db9acb57d3050272ec9ae9"
+    },
+    {
+      "node": "PFS-000061_R2",
+      "triangles": 209,
+      "vertices": 112,
+      "degenerate": 0,
+      "geometry_sha256": "def78f6b0e9aba48adbd69ee17b1694ade78506c1db449e11dd30505787b4983"
+    },
+    {
+      "node": "PFS-000062_R0",
+      "triangles": 922,
+      "vertices": 533,
+      "degenerate": 0,
+      "geometry_sha256": "11c79019c9ca08293337e95714d8b0d684afc088827e1c01385db27903f5e524"
+    },
+    {
+      "node": "PFS-000062_R1",
+      "triangles": 490,
+      "vertices": 297,
+      "degenerate": 0,
+      "geometry_sha256": "71dad6c4813036963bd4189a232b4ef7ce4c565e8f43be85a7d6deb114db1279"
+    },
+    {
+      "node": "PFS-000062_R2",
+      "triangles": 209,
+      "vertices": 149,
+      "degenerate": 0,
+      "geometry_sha256": "a2f590ce89a5ddd9f1af1eeadeb0b6e289b2d608fcd11623ba277747e4436235"
+    },
+    {
+      "node": "PFS-000063_R0",
+      "triangles": 384,
+      "vertices": 198,
+      "degenerate": 0,
+      "geometry_sha256": "aae36f514f9a87347997873bbf24992b06461a962856b09fccff7ad98560d398"
+    },
+    {
+      "node": "PFS-000063_R1",
+      "triangles": 240,
+      "vertices": 126,
+      "degenerate": 0,
+      "geometry_sha256": "7e4416be9a63a6cc066d1e34adacc0d580294da4efa4fac902e8d2c196fb58fd"
+    },
+    {
+      "node": "PFS-000063_R2",
+      "triangles": 168,
+      "vertices": 90,
+      "degenerate": 0,
+      "geometry_sha256": "809637be26f2a948943ee34a934f049f5f9c45a85e572a2507baa6131cc41b46"
+    },
+    {
+      "node": "PFS-000064_R0",
+      "triangles": 924,
+      "vertices": 916,
+      "degenerate": 0,
+      "geometry_sha256": "d9c23bc4e1720841d5fef4fb18e7285b4ef6ac9813f6dd41a47cc7d7a2a0f028"
+    },
+    {
+      "node": "PFS-000064_R1",
+      "triangles": 320,
+      "vertices": 290,
+      "degenerate": 0,
+      "geometry_sha256": "3f93cd19232cc54fc9726ae1a6264058a13d8a1587d01ae1c31daf6b27d9d507"
+    },
+    {
+      "node": "PFS-000064_R2",
+      "triangles": 194,
+      "vertices": 117,
+      "degenerate": 0,
+      "geometry_sha256": "1e9708bc80f7fae4f318c25d672ef96d7c0a560ab89551b36ba99912eaaed8d7"
+    },
+    {
+      "node": "PFS-000065_R0",
+      "triangles": 824,
+      "vertices": 466,
+      "degenerate": 0,
+      "geometry_sha256": "fd07de0833c0076dbff79ccc037638679d82e30b1bb6821addbc4b4bf17e34e9"
+    },
+    {
+      "node": "PFS-000065_R1",
+      "triangles": 230,
+      "vertices": 137,
+      "degenerate": 0,
+      "geometry_sha256": "0e811a29e4629fb1ad8497c7d6d3cfabdc03d034f0e85794c0c610f2f621f4a5"
+    },
+    {
+      "node": "PFS-000065_R2",
+      "triangles": 162,
+      "vertices": 101,
+      "degenerate": 0,
+      "geometry_sha256": "91fb5c8eafe0280be05008647a1a6f174eb49acedbdd9c93a5d4d3b0e92d6a99"
+    },
+    {
+      "node": "PFS-000066_R0",
+      "triangles": 824,
+      "vertices": 466,
+      "degenerate": 0,
+      "geometry_sha256": "ba1f25e9d80e75aa090459c8314300f6a5ea401479cbf1a0d2ba850a4c3cd4f6"
+    },
+    {
+      "node": "PFS-000066_R1",
+      "triangles": 230,
+      "vertices": 137,
+      "degenerate": 0,
+      "geometry_sha256": "f697e290f03858ab9f5eb2d481f2b5a3610c436eb921faf78d117e4bfb3e5635"
+    },
+    {
+      "node": "PFS-000066_R2",
+      "triangles": 162,
+      "vertices": 101,
+      "degenerate": 0,
+      "geometry_sha256": "8851c1ec43036185835f47ec6953268c357195c322ce2f04b9f50112dccf914e"
+    },
+    {
+      "node": "PFS-000067_R0",
+      "triangles": 980,
+      "vertices": 570,
+      "degenerate": 0,
+      "geometry_sha256": "8b602c7a007459d36b83bf2f65d1c7c2f7fdb6a28ba86732c5aac9f6e1a61a23"
+    },
+    {
+      "node": "PFS-000067_R1",
+      "triangles": 230,
+      "vertices": 137,
+      "degenerate": 0,
+      "geometry_sha256": "c770ab592d60ab1f478a293bf7f4fa03596969dd74cbe121908d67c9da2fc84c"
+    },
+    {
+      "node": "PFS-000067_R2",
+      "triangles": 162,
+      "vertices": 101,
+      "degenerate": 0,
+      "geometry_sha256": "d8f9ef34f2cc056be869a8eab911a3e5fecd3fbfe7016936057fcdf435a7b8d7"
+    },
+    {
+      "node": "PFS-000068_R0",
+      "triangles": 304,
+      "vertices": 216,
+      "degenerate": 0,
+      "geometry_sha256": "2249f2a1619945eaef205c411d6326046a25e0b985070a4bc4aaa61069678af5"
+    },
+    {
+      "node": "PFS-000068_R1",
+      "triangles": 128,
+      "vertices": 96,
+      "degenerate": 0,
+      "geometry_sha256": "28e7ad831ae4db81ffe6d6d92e65185b51e57469b3ce4d69446291f3e51c2c64"
+    },
+    {
+      "node": "PFS-000068_R2",
+      "triangles": 120,
+      "vertices": 80,
+      "degenerate": 0,
+      "geometry_sha256": "9f5af142152ad3dff1f6e481df3779c77d671205213716a4b2678eaf08a2071e"
+    },
+    {
+      "node": "PFS-000069_R0",
+      "triangles": 1120,
+      "vertices": 560,
+      "degenerate": 0,
+      "geometry_sha256": "cdd0953a9226ed87efeedd2f4eb6f489e19448c6fdbfd6ff114ec28667bfb34a"
+    },
+    {
+      "node": "PFS-000069_R1",
+      "triangles": 492,
+      "vertices": 246,
+      "degenerate": 0,
+      "geometry_sha256": "c3a8def0ca8a1e4f650dcd45a114d0c115a7fdd3d74ca45ba8854b81f2fb21c0"
+    },
+    {
+      "node": "PFS-000069_R2",
+      "triangles": 212,
+      "vertices": 106,
+      "degenerate": 0,
+      "geometry_sha256": "5d6314fe8ace560a12d4d95f0d51c697ba47ae52640bc5add0473fc8aa32b100"
+    },
+    {
+      "node": "PFS-000070_R0",
+      "triangles": 792,
+      "vertices": 724,
+      "degenerate": 0,
+      "geometry_sha256": "53bbdae2f13541b5c0fc880f3a0d214fa674f0738ac323f38800d81585f83c0e"
+    },
+    {
+      "node": "PFS-000070_R1",
+      "triangles": 300,
+      "vertices": 238,
+      "degenerate": 0,
+      "geometry_sha256": "baca435a96004c41e086a9b35183f423a8bc3b6edc330dcae0978180b4924acb"
+    },
+    {
+      "node": "PFS-000070_R2",
+      "triangles": 198,
+      "vertices": 115,
+      "degenerate": 0,
+      "geometry_sha256": "36cc7ed91c97b2699a16fbe1137fc020d86e071b2d6eb4f054c013eebd185c18"
+    },
+    {
+      "node": "PFS-000071_R0",
+      "triangles": 384,
+      "vertices": 200,
+      "degenerate": 0,
+      "geometry_sha256": "b1d3815e7ab4e5956d7ac6207ac8a5a047bdfe9444612e012a930973bac55935"
+    },
+    {
+      "node": "PFS-000071_R1",
+      "triangles": 240,
+      "vertices": 128,
+      "degenerate": 0,
+      "geometry_sha256": "93608821ae179a50221b12985c6c28c82b5d7d9d4910e2189e31ca542453c2a9"
+    },
+    {
+      "node": "PFS-000071_R2",
+      "triangles": 168,
+      "vertices": 92,
+      "degenerate": 0,
+      "geometry_sha256": "b79ee10c012636a66915c0c14e3b8f23549955d96489e71ee28c444c19d4d656"
+    },
+    {
+      "node": "PFS-000072_R0",
+      "triangles": 1056,
+      "vertices": 550,
+      "degenerate": 0,
+      "geometry_sha256": "39ecb2506172a5fb63bee20348fce11ac10c9245c4170e7161a5b8467483f10b"
+    },
+    {
+      "node": "PFS-000072_R1",
+      "triangles": 360,
+      "vertices": 192,
+      "degenerate": 0,
+      "geometry_sha256": "12c20caa6f8e0c74cc6304846badd680bf2fc1d72e4bfb6dd17ad11dacad03a5"
+    },
+    {
+      "node": "PFS-000072_R2",
+      "triangles": 212,
+      "vertices": 118,
+      "degenerate": 0,
+      "geometry_sha256": "dd0628728db2e5ca5db465fd4e081f7dfef678036c6d26e038cd28e1686caa07"
+    },
+    {
+      "node": "PFS-000073_R0",
+      "triangles": 592,
+      "vertices": 322,
+      "degenerate": 0,
+      "geometry_sha256": "dfdbe05d6455dce9a24760b3b5168066775437a7bf3c923c4194a505983105d3"
+    },
+    {
+      "node": "PFS-000073_R1",
+      "triangles": 260,
+      "vertices": 144,
+      "degenerate": 0,
+      "geometry_sha256": "d3d88ec4edf41c3c2648a535f493a18c7218a88728ee361b9cddc6c36275b333"
+    },
+    {
+      "node": "PFS-000073_R2",
+      "triangles": 162,
+      "vertices": 89,
+      "degenerate": 0,
+      "geometry_sha256": "f729ff4711c486a7f9ec9cef2aeb2db72456798a702b1917e9c002e6153bfcfd"
+    },
+    {
+      "node": "PFS-000074_R0",
+      "triangles": 656,
+      "vertices": 406,
+      "degenerate": 0,
+      "geometry_sha256": "7503c377d75e8702db0fadebfbe201b42e7587b1d881c03aed7c41fdfe803804"
+    },
+    {
+      "node": "PFS-000074_R1",
+      "triangles": 404,
+      "vertices": 256,
+      "degenerate": 0,
+      "geometry_sha256": "f32891198edfca10ef9e50ef6d5525ba8ae43e0d8f4e85dffb8988a92b655c89"
+    },
+    {
+      "node": "PFS-000074_R2",
+      "triangles": 212,
+      "vertices": 183,
+      "degenerate": 0,
+      "geometry_sha256": "e350c24e656e560e9cff5d82f284f03c6b78ac9aafcc171fbbf957e881b1d3b5"
+    },
+    {
+      "node": "PFS-000075_R0",
+      "triangles": 768,
+      "vertices": 430,
+      "degenerate": 0,
+      "geometry_sha256": "aead180a742b8e700e7de714b386fcff31b60afc9d118db57d1889c43d5458f0"
+    },
+    {
+      "node": "PFS-000075_R1",
+      "triangles": 250,
+      "vertices": 145,
+      "degenerate": 0,
+      "geometry_sha256": "9657701a65c1bc487794d33dc40d1c751b22ce82c077c8f638a879b5892693b8"
+    },
+    {
+      "node": "PFS-000075_R2",
+      "triangles": 142,
+      "vertices": 81,
+      "degenerate": 0,
+      "geometry_sha256": "792280f6078473014138005b30e24bd6c80d5cde9c82fe1daeb6ec62d0302c0a"
+    },
+    {
+      "node": "PFS-000076_R0",
+      "triangles": 756,
+      "vertices": 438,
+      "degenerate": 0,
+      "geometry_sha256": "4dca4b3c3c0163d94f2c900d0b9c0d1407e569d27d308478337f536baf6d7a5b"
+    },
+    {
+      "node": "PFS-000076_R1",
+      "triangles": 90,
+      "vertices": 93,
+      "degenerate": 0,
+      "geometry_sha256": "dbb86ae48228898ecbd18f441f32d0cd6efefa628de59e9aac215b045fd5f43a"
+    },
+    {
+      "node": "PFS-000076_R2",
+      "triangles": 60,
+      "vertices": 42,
+      "degenerate": 0,
+      "geometry_sha256": "592b990331c004baaea2953d8c5b8263f7521c917160cae582880425bbbc34ec"
+    },
+    {
+      "node": "PFS-000077_R0",
+      "triangles": 316,
+      "vertices": 180,
+      "degenerate": 0,
+      "geometry_sha256": "813c746c0c98be2e85660ab909682158bc801df2fa36ce886ff21bba673ee836"
+    },
+    {
+      "node": "PFS-000077_R1",
+      "triangles": 200,
+      "vertices": 118,
+      "degenerate": 0,
+      "geometry_sha256": "934b322ccf69a802e1e6bc03afa8ad0fd50bee51ffe889e18acc5668d737d8c6"
+    },
+    {
+      "node": "PFS-000077_R2",
+      "triangles": 138,
+      "vertices": 75,
+      "degenerate": 0,
+      "geometry_sha256": "ab09cea2c4dd0d1016ca1f4983941e1a655833f368aa819426a6df5d2d3e031a"
+    },
+    {
+      "node": "PFS-000078_R0",
+      "triangles": 288,
+      "vertices": 150,
+      "degenerate": 0,
+      "geometry_sha256": "0f24b02db75b52dc907223d2dcb0087b4650912fd0203920d9b472871c446f04"
+    },
+    {
+      "node": "PFS-000078_R1",
+      "triangles": 180,
+      "vertices": 96,
+      "degenerate": 0,
+      "geometry_sha256": "e4f9c2a34fa1d9a33f91deb95bbafc8e12d49cb4c6b785fdb04287055e18e30b"
+    },
+    {
+      "node": "PFS-000078_R2",
+      "triangles": 126,
+      "vertices": 69,
+      "degenerate": 0,
+      "geometry_sha256": "b58e556ba056c1022bc95ce85e354689d7d676f47a655e219e6ef8430d06ba90"
+    },
+    {
+      "node": "PFS-000079_R0",
+      "triangles": 392,
+      "vertices": 448,
+      "degenerate": 0,
+      "geometry_sha256": "a6397a7aba0a5417d76c3f43f0cdcbad0da5988339fe8d020b8ad007cc8025d2"
+    },
+    {
+      "node": "PFS-000079_R1",
+      "triangles": 280,
+      "vertices": 336,
+      "degenerate": 0,
+      "geometry_sha256": "6d827c514e44bfe26d38ba3a62a84933e3a9f47458fbf3e95bea7ed60252cafe"
+    },
+    {
+      "node": "PFS-000079_R2",
+      "triangles": 168,
+      "vertices": 112,
+      "degenerate": 0,
+      "geometry_sha256": "dd40f5dc189ae516d7434e903791c2ea21b87740fcd56c3aba79d6edf9f57a4b"
+    },
+    {
+      "node": "PFS-000080_R0",
+      "triangles": 480,
+      "vertices": 272,
+      "degenerate": 0,
+      "geometry_sha256": "640f820030fa76901f4aa35777d33a182388efc12a7a3b9fe871389a612018cb"
+    },
+    {
+      "node": "PFS-000080_R1",
+      "triangles": 30,
+      "vertices": 21,
+      "degenerate": 0,
+      "geometry_sha256": "ea5c275c3bfbcd284b0a418e07b8f601d3a5c0c45f74ff4710764c2207593287"
+    },
+    {
+      "node": "PFS-000080_R2",
+      "triangles": 16,
+      "vertices": 12,
+      "degenerate": 0,
+      "geometry_sha256": "90384797ee5f282e7fa38db0774c493b31df266b30719528f55cccaa1735e04f"
+    }
+  ],
+  "unique_geometry": 60,
+  "materials": 1,
+  "texture_bytes": 0,
+  "bytes": 699596,
+  "sha256": "09cd59aad3e91ade6843e0eb3389726576482c3dff0b5325d515e208550d18eb"
+}

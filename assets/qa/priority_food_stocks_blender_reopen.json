@@ -1,0 +1,47 @@
+{
+  "pack_001_020": {
+    "source_mesh_count": 80,
+    "cleaned_invalid_source_meshes": [
+      "PFS-000001_R2",
+      "PFS-000005_R2",
+      "PFS-000006_R2",
+      "PFS-000012_R2",
+      "PFS-000013_R2",
+      "PFS-000015_R2",
+      "PFS-000020_R2"
+    ]
+  },
+  "pack_021_040": {
+    "source_mesh_count": 80,
+    "cleaned_invalid_source_meshes": [
+      "PFS-000023_R2",
+      "PFS-000038_R2"
+    ]
+  },
+  "pack_041_060": {
+    "source_mesh_count": 80,
+    "cleaned_invalid_source_meshes": [
+      "PFS-000047_R2",
+      "PFS-000050_R1",
+      "PFS-000050_R2",
+      "PFS-000055_R0"
+    ]
+  },
+  "pack_061_080": {
+    "source_mesh_count": 80,
+    "cleaned_invalid_source_meshes": [
+      "PFS-000061_R0",
+      "PFS-000061_R1",
+      "PFS-000061_R2",
+      "PFS-000062_R2"
+    ]
+  },
+  "pack_081_103": {
+    "source_mesh_count": 92,
+    "cleaned_invalid_source_meshes": [
+      "PFS-000096_R2",
+      "PFS-000097_R2",
+      "PFS-000103_R2"
+    ]
+  }
+}
