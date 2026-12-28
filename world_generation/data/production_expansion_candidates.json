@@ -842,25 +842,6 @@
       "max_workers": 1
     },
     {
-      "id": "expand_halwa",
-      "name": "Halwa",
-      "inputs": {
-        "wheat_flour": 2,
-        "ghee": 1,
-        "honey": 1
-      },
-      "outputs": {
-        "halwa": 1
-      },
-      "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
       "id": "expand_aloo_sabzi",
       "name": "Aloo sabzi",
       "inputs": {
@@ -905,24 +886,6 @@
       },
       "outputs": {
         "bhindi_masala": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_palak_dal",
-      "name": "Palak dal",
-      "inputs": {
-        "spinach": 2,
-        "lentil": 1
-      },
-      "outputs": {
-        "palak_dal": 1
       },
       "loss_units": 2,
       "era": "Neolithic",
@@ -982,24 +945,6 @@
         "sambar": 1
       },
       "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_raita",
-      "name": "Raita",
-      "inputs": {
-        "yogurt": 2,
-        "cucumber": 1
-      },
-      "outputs": {
-        "raita": 1
-      },
-      "loss_units": 2,
       "era": "Neolithic",
       "tech": "food.hearth",
       "workstation": "BLD-000031",
@@ -2291,78 +2236,6 @@
       "max_workers": 1
     },
     {
-      "id": "expand_bajra_roti",
-      "name": "Bajra roti",
-      "inputs": {
-        "pearl_millet_flour": 2,
-        "spring_water": 1
-      },
-      "outputs": {
-        "bajra_roti": 1
-      },
-      "loss_units": 2,
-      "era": "Bronze Age",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_ragi_roti",
-      "name": "Ragi roti",
-      "inputs": {
-        "finger_millet_flour": 2,
-        "spring_water": 1
-      },
-      "outputs": {
-        "ragi_roti": 1
-      },
-      "loss_units": 2,
-      "era": "Bronze Age",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_jowar_roti",
-      "name": "Jowar roti",
-      "inputs": {
-        "sorghum_flour": 2,
-        "spring_water": 1
-      },
-      "outputs": {
-        "jowar_roti": 1
-      },
-      "loss_units": 2,
-      "era": "Bronze Age",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_makki_roti",
-      "name": "Makki roti",
-      "inputs": {
-        "maize": 2,
-        "spring_water": 1
-      },
-      "outputs": {
-        "makki_roti": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
       "id": "expand_dal_makhani",
       "name": "Dal makhani",
       "inputs": {
@@ -2375,188 +2248,6 @@
       },
       "loss_units": 3,
       "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_moong_dal",
-      "name": "Moong dal",
-      "inputs": {
-        "mung_bean_seed": 2,
-        "onion": 1
-      },
-      "outputs": {
-        "moong_dal": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_masoor_dal",
-      "name": "Masoor dal",
-      "inputs": {
-        "lentil_seed": 2,
-        "tomato": 1
-      },
-      "outputs": {
-        "masoor_dal": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_chana_dal",
-      "name": "Chana dal",
-      "inputs": {
-        "chickpea_seed": 2,
-        "onion": 1
-      },
-      "outputs": {
-        "chana_dal": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_arhar_dal",
-      "name": "Arhar dal",
-      "inputs": {
-        "pigeon_pea_seed": 2,
-        "tomato": 1
-      },
-      "outputs": {
-        "arhar_dal": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_aloo_matar",
-      "name": "Aloo matar",
-      "inputs": {
-        "potato": 2,
-        "pea": 1
-      },
-      "outputs": {
-        "aloo_matar": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_dum_aloo",
-      "name": "Dum aloo",
-      "inputs": {
-        "potato": 2,
-        "yogurt": 1
-      },
-      "outputs": {
-        "dum_aloo": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_jeera_aloo",
-      "name": "Jeera aloo",
-      "inputs": {
-        "potato": 2,
-        "cumin_seed": 1
-      },
-      "outputs": {
-        "jeera_aloo": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_pumpkin_sabzi",
-      "name": "Pumpkin sabzi",
-      "inputs": {
-        "pumpkin": 2,
-        "cumin_seed": 1
-      },
-      "outputs": {
-        "pumpkin_sabzi": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_carrot_halwa",
-      "name": "Carrot halwa",
-      "inputs": {
-        "carrot": 2,
-        "cow_milk": 1,
-        "ghee": 1
-      },
-      "outputs": {
-        "carrot_halwa": 1
-      },
-      "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_besan_ladoo",
-      "name": "Besan ladoo",
-      "inputs": {
-        "chickpea_flour": 2,
-        "ghee": 1,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "besan_ladoo": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
       "tech": "food.hearth",
       "workstation": "BLD-000031",
       "min_hours": 2,
@@ -2590,206 +2281,6 @@
       },
       "outputs": {
         "steamed_idli": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_medu_vada",
-      "name": "Medu vada",
-      "inputs": {
-        "urad_bean_seed": 2,
-        "vegetable_oil": 1
-      },
-      "outputs": {
-        "medu_vada": 1
-      },
-      "loss_units": 2,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_masala_dosa",
-      "name": "Masala dosa",
-      "inputs": {
-        "rice_dosa": 1,
-        "potato": 2
-      },
-      "outputs": {
-        "masala_dosa": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_uttapam",
-      "name": "Uttapam",
-      "inputs": {
-        "rice": 2,
-        "urad_bean_seed": 1,
-        "onion": 1
-      },
-      "outputs": {
-        "uttapam": 1
-      },
-      "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_pongal",
-      "name": "Pongal",
-      "inputs": {
-        "rice": 2,
-        "mung_bean_seed": 1,
-        "ghee": 1
-      },
-      "outputs": {
-        "pongal": 1
-      },
-      "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_lemon_rice",
-      "name": "Lemon rice",
-      "inputs": {
-        "rice": 2,
-        "lemon": 1
-      },
-      "outputs": {
-        "lemon_rice": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_coconut_rice",
-      "name": "Coconut rice",
-      "inputs": {
-        "rice": 2,
-        "coconut": 1
-      },
-      "outputs": {
-        "coconut_rice": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_curd_rice",
-      "name": "Curd rice",
-      "inputs": {
-        "rice": 2,
-        "yogurt": 1
-      },
-      "outputs": {
-        "curd_rice": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_tomato_rice",
-      "name": "Tomato rice",
-      "inputs": {
-        "rice": 2,
-        "tomato": 1
-      },
-      "outputs": {
-        "tomato_rice": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_mango_lassi",
-      "name": "Mango lassi",
-      "inputs": {
-        "yogurt": 2,
-        "mango_tree_mango": 1
-      },
-      "outputs": {
-        "mango_lassi": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_coconut_chutney",
-      "name": "Coconut chutney",
-      "inputs": {
-        "coconut": 2,
-        "garlic": 1
-      },
-      "outputs": {
-        "coconut_chutney": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_mango_pickle",
-      "name": "Mango pickle",
-      "inputs": {
-        "mango_tree_mango": 2,
-        "halite": 1
-      },
-      "outputs": {
-        "mango_pickle": 1
       },
       "loss_units": 2,
       "era": "Neolithic",
@@ -5059,24 +4550,6 @@
       "max_workers": 1
     },
     {
-      "id": "expand_matar_paneer",
-      "name": "Matar paneer",
-      "inputs": {
-        "paneer": 2,
-        "pea": 2
-      },
-      "outputs": {
-        "matar_paneer": 1
-      },
-      "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
       "id": "expand_shahi_paneer",
       "name": "Shahi paneer",
       "inputs": {
@@ -5088,42 +4561,6 @@
         "shahi_paneer": 1
       },
       "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_paneer_tikka",
-      "name": "Paneer tikka",
-      "inputs": {
-        "paneer": 2,
-        "yogurt": 1
-      },
-      "outputs": {
-        "paneer_tikka": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_paneer_paratha",
-      "name": "Paneer paratha",
-      "inputs": {
-        "paneer": 1,
-        "wheat_flour": 2
-      },
-      "outputs": {
-        "paneer_paratha": 1
-      },
-      "loss_units": 2,
       "era": "Neolithic",
       "tech": "food.hearth",
       "workstation": "BLD-000031",
@@ -5151,152 +4588,6 @@
       "max_workers": 1
     },
     {
-      "id": "expand_pav_bhaji",
-      "name": "Pav bhaji",
-      "inputs": {
-        "leavened_bread": 2,
-        "potato": 2,
-        "tomato": 1
-      },
-      "outputs": {
-        "pav_bhaji": 1
-      },
-      "loss_units": 4,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_vada_pav",
-      "name": "Vada pav",
-      "inputs": {
-        "leavened_bread": 1,
-        "potato": 2,
-        "chickpea_flour": 1
-      },
-      "outputs": {
-        "vada_pav": 1
-      },
-      "loss_units": 3,
-      "era": "Bronze Age",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_aloo_tikki",
-      "name": "Aloo tikki",
-      "inputs": {
-        "potato": 3,
-        "vegetable_oil": 1
-      },
-      "outputs": {
-        "aloo_tikki": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_dahi_vada",
-      "name": "Dahi vada",
-      "inputs": {
-        "medu_vada": 1,
-        "yogurt": 2
-      },
-      "outputs": {
-        "dahi_vada": 1
-      },
-      "loss_units": 2,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_dhokla",
-      "name": "Dhokla",
-      "inputs": {
-        "chickpea_flour": 3,
-        "yogurt": 1
-      },
-      "outputs": {
-        "dhokla": 1
-      },
-      "loss_units": 3,
-      "era": "Bronze Age",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_thepla",
-      "name": "Thepla",
-      "inputs": {
-        "wheat_flour": 2,
-        "fenugreek_seed": 1
-      },
-      "outputs": {
-        "thepla": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_khakhra",
-      "name": "Khakhra",
-      "inputs": {
-        "wheat_flour": 2,
-        "ghee": 1
-      },
-      "outputs": {
-        "khakhra": 1
-      },
-      "loss_units": 2,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_mathri",
-      "name": "Mathri",
-      "inputs": {
-        "wheat_flour": 2,
-        "vegetable_oil": 1
-      },
-      "outputs": {
-        "mathri": 1
-      },
-      "loss_units": 2,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
       "id": "expand_gulab_jamun",
       "name": "Gulab jamun",
       "inputs": {
@@ -5307,187 +4598,6 @@
         "gulab_jamun": 1
       },
       "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_rasgulla",
-      "name": "Rasgulla",
-      "inputs": {
-        "paneer": 2,
-        "refined_sugar": 2
-      },
-      "outputs": {
-        "rasgulla": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_sandesh",
-      "name": "Sandesh",
-      "inputs": {
-        "paneer": 2,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "sandesh": 1
-      },
-      "loss_units": 2,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_rabri",
-      "name": "Rabri",
-      "inputs": {
-        "cow_milk": 4,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "rabri": 1
-      },
-      "loss_units": 4,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_shrikhand",
-      "name": "Shrikhand",
-      "inputs": {
-        "yogurt": 3,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "shrikhand": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_kulfi",
-      "name": "Kulfi",
-      "inputs": {
-        "cow_milk": 3,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "kulfi": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_jalebi",
-      "name": "Jalebi",
-      "inputs": {
-        "wheat_flour": 2,
-        "refined_sugar": 2
-      },
-      "outputs": {
-        "jalebi": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_malpua",
-      "name": "Malpua",
-      "inputs": {
-        "wheat_flour": 2,
-        "cow_milk": 1,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "malpua": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_peda",
-      "name": "Peda",
-      "inputs": {
-        "milk_powder": 2,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "peda": 1
-      },
-      "loss_units": 2,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_kaju_katli",
-      "name": "Kaju katli",
-      "inputs": {
-        "cashew_nut": 3,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "kaju_katli": 1
-      },
-      "loss_units": 3,
-      "era": "Industrial",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_peanut_chikki",
-      "name": "Peanut chikki",
-      "inputs": {
-        "peanut": 2,
-        "refined_sugar": 1
-      },
-      "outputs": {
-        "peanut_chikki": 1
-      },
-      "loss_units": 2,
       "era": "Industrial",
       "tech": "food.hearth",
       "workstation": "BLD-000031",
@@ -5543,23 +4653,6 @@
         "lemon_drink": 1
       },
       "loss_units": 3,
-      "era": "Neolithic",
-      "tech": "food.hearth",
-      "workstation": "BLD-000031",
-      "min_hours": 2,
-      "labor_hours": 2,
-      "max_workers": 1
-    },
-    {
-      "id": "expand_sugarcane_drink",
-      "name": "Sugarcane drink",
-      "inputs": {
-        "sugarcane_stalk": 3
-      },
-      "outputs": {
-        "sugarcane_drink": 1
-      },
-      "loss_units": 2,
       "era": "Neolithic",
       "tech": "food.hearth",
       "workstation": "BLD-000031",
@@ -10051,16 +9144,6 @@
       "uses": "Civilian economy",
       "source_document": "world_generation/data/production_expansion_candidates.json"
     },
-    "halwa": {
-      "id": "halwa",
-      "name": "Halwa",
-      "category": "Proposed manufactured goods",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
     "aloo_sabzi": {
       "id": "aloo_sabzi",
       "name": "Aloo sabzi",
@@ -10091,16 +9174,6 @@
       "uses": "Civilian economy",
       "source_document": "world_generation/data/production_expansion_candidates.json"
     },
-    "palak_dal": {
-      "id": "palak_dal",
-      "name": "Palak dal",
-      "category": "Proposed manufactured goods",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
     "samosa": {
       "id": "samosa",
       "name": "Samosa",
@@ -10124,16 +9197,6 @@
     "sambar": {
       "id": "sambar",
       "name": "Sambar",
-      "category": "Proposed manufactured goods",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "raita": {
-      "id": "raita",
-      "name": "Raita",
       "category": "Proposed manufactured goods",
       "era": "Neolithic",
       "source": "Production",
@@ -10861,151 +9924,11 @@
       "uses": "Civilian economy",
       "source_document": "world_generation/data/production_expansion_candidates.json"
     },
-    "bajra_roti": {
-      "id": "bajra_roti",
-      "name": "Bajra roti",
-      "category": "Food",
-      "era": "Bronze Age",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "ragi_roti": {
-      "id": "ragi_roti",
-      "name": "Ragi roti",
-      "category": "Food",
-      "era": "Bronze Age",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "jowar_roti": {
-      "id": "jowar_roti",
-      "name": "Jowar roti",
-      "category": "Food",
-      "era": "Bronze Age",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "makki_roti": {
-      "id": "makki_roti",
-      "name": "Makki roti",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
     "dal_makhani": {
       "id": "dal_makhani",
       "name": "Dal makhani",
       "category": "Food",
       "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "moong_dal": {
-      "id": "moong_dal",
-      "name": "Moong dal",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "masoor_dal": {
-      "id": "masoor_dal",
-      "name": "Masoor dal",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "chana_dal": {
-      "id": "chana_dal",
-      "name": "Chana dal",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "arhar_dal": {
-      "id": "arhar_dal",
-      "name": "Arhar dal",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "aloo_matar": {
-      "id": "aloo_matar",
-      "name": "Aloo matar",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "dum_aloo": {
-      "id": "dum_aloo",
-      "name": "Dum aloo",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "jeera_aloo": {
-      "id": "jeera_aloo",
-      "name": "Jeera aloo",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "pumpkin_sabzi": {
-      "id": "pumpkin_sabzi",
-      "name": "Pumpkin sabzi",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "carrot_halwa": {
-      "id": "carrot_halwa",
-      "name": "Carrot halwa",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "besan_ladoo": {
-      "id": "besan_ladoo",
-      "name": "Besan ladoo",
-      "category": "Food",
-      "era": "Industrial",
       "source": "Production",
       "acquisition": "Crafting",
       "uses": "Civilian economy",
@@ -11024,116 +9947,6 @@
     "steamed_idli": {
       "id": "steamed_idli",
       "name": "Steamed idli",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "medu_vada": {
-      "id": "medu_vada",
-      "name": "Medu vada",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "masala_dosa": {
-      "id": "masala_dosa",
-      "name": "Masala dosa",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "uttapam": {
-      "id": "uttapam",
-      "name": "Uttapam",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "pongal": {
-      "id": "pongal",
-      "name": "Pongal",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "lemon_rice": {
-      "id": "lemon_rice",
-      "name": "Lemon rice",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "coconut_rice": {
-      "id": "coconut_rice",
-      "name": "Coconut rice",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "curd_rice": {
-      "id": "curd_rice",
-      "name": "Curd rice",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "tomato_rice": {
-      "id": "tomato_rice",
-      "name": "Tomato rice",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "mango_lassi": {
-      "id": "mango_lassi",
-      "name": "Mango lassi",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "coconut_chutney": {
-      "id": "coconut_chutney",
-      "name": "Coconut chutney",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "mango_pickle": {
-      "id": "mango_pickle",
-      "name": "Mango pickle",
       "category": "Food",
       "era": "Neolithic",
       "source": "Production",
@@ -12401,39 +11214,9 @@
       "uses": "Civilian economy",
       "source_document": "world_generation/data/production_expansion_candidates.json"
     },
-    "matar_paneer": {
-      "id": "matar_paneer",
-      "name": "Matar paneer",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
     "shahi_paneer": {
       "id": "shahi_paneer",
       "name": "Shahi paneer",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "paneer_tikka": {
-      "id": "paneer_tikka",
-      "name": "Paneer tikka",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "paneer_paratha": {
-      "id": "paneer_paratha",
-      "name": "Paneer paratha",
       "category": "Food",
       "era": "Neolithic",
       "source": "Production",
@@ -12451,189 +11234,9 @@
       "uses": "Civilian economy",
       "source_document": "world_generation/data/production_expansion_candidates.json"
     },
-    "pav_bhaji": {
-      "id": "pav_bhaji",
-      "name": "Pav bhaji",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "vada_pav": {
-      "id": "vada_pav",
-      "name": "Vada pav",
-      "category": "Food",
-      "era": "Bronze Age",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "aloo_tikki": {
-      "id": "aloo_tikki",
-      "name": "Aloo tikki",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "dahi_vada": {
-      "id": "dahi_vada",
-      "name": "Dahi vada",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "dhokla": {
-      "id": "dhokla",
-      "name": "Dhokla",
-      "category": "Food",
-      "era": "Bronze Age",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "thepla": {
-      "id": "thepla",
-      "name": "Thepla",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "khakhra": {
-      "id": "khakhra",
-      "name": "Khakhra",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "mathri": {
-      "id": "mathri",
-      "name": "Mathri",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
     "gulab_jamun": {
       "id": "gulab_jamun",
       "name": "Gulab jamun",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "rasgulla": {
-      "id": "rasgulla",
-      "name": "Rasgulla",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "sandesh": {
-      "id": "sandesh",
-      "name": "Sandesh",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "rabri": {
-      "id": "rabri",
-      "name": "Rabri",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "shrikhand": {
-      "id": "shrikhand",
-      "name": "Shrikhand",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "kulfi": {
-      "id": "kulfi",
-      "name": "Kulfi",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "jalebi": {
-      "id": "jalebi",
-      "name": "Jalebi",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "malpua": {
-      "id": "malpua",
-      "name": "Malpua",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "peda": {
-      "id": "peda",
-      "name": "Peda",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "kaju_katli": {
-      "id": "kaju_katli",
-      "name": "Kaju katli",
-      "category": "Food",
-      "era": "Industrial",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "peanut_chikki": {
-      "id": "peanut_chikki",
-      "name": "Peanut chikki",
       "category": "Food",
       "era": "Industrial",
       "source": "Production",
@@ -12664,16 +11267,6 @@
     "lemon_drink": {
       "id": "lemon_drink",
       "name": "Lemon drink",
-      "category": "Food",
-      "era": "Neolithic",
-      "source": "Production",
-      "acquisition": "Crafting",
-      "uses": "Civilian economy",
-      "source_document": "world_generation/data/production_expansion_candidates.json"
-    },
-    "sugarcane_drink": {
-      "id": "sugarcane_drink",
-      "name": "Sugarcane drink",
       "category": "Food",
       "era": "Neolithic",
       "source": "Production",
@@ -15083,88 +13676,38 @@
     }
   },
   "indian_food_selection": {
-    "target": 80,
+    "target": 30,
     "retained_recipe_names": [
+      "Chicken biryani",
+      "Mutton biryani",
+      "Vegetable pulao",
+      "Jeera rice",
+      "Khichdi",
       "Chapati",
       "Paratha",
       "Puri",
+      "Aloo paratha",
       "Dal",
+      "Dal makhani",
       "Chana masala",
       "Rajma",
-      "Khichdi",
-      "Jeera rice",
-      "Vegetable pulao",
-      "Chicken biryani",
-      "Mutton biryani",
-      "Kheer",
-      "Halwa",
       "Aloo sabzi",
       "Baingan bharta",
       "Bhindi masala",
-      "Palak dal",
-      "Samosa",
-      "Pakora",
-      "Sambar",
-      "Raita",
-      "Lassi",
-      "Egg curry",
-      "Fish curry",
-      "Aloo paratha",
-      "Bajra roti",
-      "Ragi roti",
-      "Jowar roti",
-      "Makki roti",
-      "Dal makhani",
-      "Moong dal",
-      "Masoor dal",
-      "Chana dal",
-      "Arhar dal",
-      "Aloo matar",
-      "Dum aloo",
-      "Jeera aloo",
-      "Pumpkin sabzi",
-      "Carrot halwa",
-      "Besan ladoo",
-      "Rice dosa",
-      "Steamed idli",
-      "Medu vada",
-      "Masala dosa",
-      "Uttapam",
-      "Pongal",
-      "Lemon rice",
-      "Coconut rice",
-      "Curd rice",
-      "Tomato rice",
-      "Mango lassi",
-      "Coconut chutney",
-      "Mango pickle",
       "Paneer",
       "Palak paneer",
-      "Matar paneer",
       "Shahi paneer",
-      "Paneer tikka",
-      "Paneer paratha",
+      "Egg curry",
+      "Fish curry",
+      "Rice dosa",
+      "Steamed idli",
+      "Sambar",
+      "Samosa",
+      "Pakora",
       "Chole bhature",
-      "Pav bhaji",
-      "Vada pav",
-      "Aloo tikki",
-      "Dahi vada",
-      "Dhokla",
-      "Thepla",
-      "Khakhra",
-      "Mathri",
+      "Kheer",
       "Gulab jamun",
-      "Rasgulla",
-      "Sandesh",
-      "Rabri",
-      "Shrikhand",
-      "Kulfi",
-      "Jalebi",
-      "Malpua",
-      "Peda",
-      "Kaju katli",
-      "Peanut chikki",
-      "Sugarcane drink"
+      "Lassi"
     ],
     "scope": "staged named Indian food and beverage recipes; shared ingredients and international foods retained"
   }
