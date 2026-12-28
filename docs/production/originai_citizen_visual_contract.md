@@ -50,3 +50,17 @@ Godot 4.8 `character_qa/verify_native_citizen_contract.gd`: **128 checks,
 not a loaded native extension or gameplay integration. Newborn, young child,
 adolescent and elder art and explicit nonhuman species mappings still need
 their own acceptance; they must not be silently substituted.
+
+## Follow-up: human elder support
+
+Human native life stage 6 now resolves to a dedicated human elder group
+(male-shaped/female-shaped, two independently modeled variants each).
+No existing adult/child row or founder binding changed; canonical founders
+must still arrive and be presented within their established adult stage.
+No embryo, infant, young-child, adolescent or nonhuman elder fallback.
+The original real 37-row native fixture now resolves all 37 names and
+distinct visual signatures, including the elder, with 132 Godot checks
+and zero failures. No simulation ageing changes. This supersedes only
+the elder visual gap above; no native game integration has occurred.
+The [local coordinate frame](originai_local_coordinate_contract.md) binds
+presentation coordinates without assuming native and OriginFall terrain match.

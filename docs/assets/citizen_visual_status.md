@@ -27,3 +27,20 @@ All children are age-appropriate, fully clothed, nonsexual visual models. Extinc
 ## Exact QA evidence
 
 See `world_generation/verification/citizens/` for normalized registry verification, source pack hashes, and actual Godot output. Original authoring source and visual renders are inside the `assets/authoring/citizens`, `assets/blender/citizens`, `assets/runtime/citizens`, `assets/qa/citizens` hierarchies.
+
+## Human elder follow-up (28 December)
+
+Four new primary IDs (two male-shaped, two female-shaped human elder
+archetypes) add original age-specific geometry and grey/pepper hair. Retain
+all original 122 visual rows and five founder bindings exactly. New total
+**126** citizen primaries in **62** groups. 16 Blender source files, 61 checked
+GLBs totalling 13,802,108 bytes, 252 runtime tiers. LOD R0 maximum 1,492
+triangles, R1 maximum 500. Elder models have 18-bone idle/walk rigs in both
+tiers; original artist report [human elder status](citizen_human_elders_status.md).
+Combined actual Godot QA 2,382 checks / zero failures, 252 imported meshes,
+212 skeletons/animation players, 424 sampled clips and 100/100 deterministic
+same-group signatures. Native citizen fixture now maps all 37 real native
+human rows (including its elder) with 132 checks, zero failures. Other
+life stages and nonhuman native mapping remain explicitly unbound.
+Evidence in `world_generation/verification/integration/`; prior 122-model
+results above are the historical checkpoint, not the new total.

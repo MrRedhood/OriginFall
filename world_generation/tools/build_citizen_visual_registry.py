@@ -14,7 +14,9 @@ def main():
         if visible_mesh:row['visible_mesh']=visible_mesh
         return row
     human=load('docs/assets/citizen_hominins_registry.json')
-    for r in human['records']:
+    elders=load('docs/assets/citizen_human_elders_registry.json')
+    assert all(r['species_id']=='SPC-000001' and r['stage']=='elder' for r in elders['records']) and len(elders['records'])==4
+    for r in human['records']+elders['records']:
         cloth=r.get('material_semantics',{}).get('cloth',[]);a={k:r[k] for k in ['id','species_id','stage','sex','variant','height_m','rig_family','r0_position_sha256']};a['bones']=r['bones'];a['cloth_materials']=cloth;a['lods']={}
         for i,t in enumerate(['R0','R1']):a['lods'][t]=tier(r['runtime'],r['id'],r['triangles'][i],r['clips'],r['lod_nodes'][i],cloth)
         assert a['lods']['R0']['sha256']==r['sha256'];rows.append(a)
@@ -34,7 +36,7 @@ def main():
         a['lods']={'R0':tier(r['runtime_path'],r['r0_node'],r['r0_triangles'],r['clip_names']), 'R1':tier(r['runtime_path'],r['r1_node'],r['r1_triangles'],[])};assert a['lods']['R0']['sha256']==r['runtime_sha256'];rows.append(a)
     rows.sort(key=lambda a:a['id']);ids={a['id'] for a in rows};groups={}
     for a in rows:groups.setdefault((a['species_id'],a['stage'],a['sex']),[]).append(a['id'])
-    assert len(rows)==len(ids)==len({a['r0_position_sha256'] for a in rows}) and len(groups)==60 and min(map(len,groups.values()))>=2 and len(founders)==len(set(founders.values()))==5
+    assert len(rows)==len(ids)==len({a['r0_position_sha256'] for a in rows}) and set(groups)=={(f'SPC-{sp:06d}',stage,sex) for sp in range(1,16) for stage in ('adult','child') for sex in ('male','female')}|{('SPC-000001','elder',sex) for sex in ('male','female')} and min(map(len,groups.values()))>=2 and len(founders)==len(set(founders.values()))==5
     text=json.dumps({'schema':1,'scope':'Verified original citizen visual archetypes only; OriginAI retains authority for identity, name, biology and behavior.','archetypes':rows,'founder_bindings':founders},indent=2)+'\n';path=root/'world_generation/game/data/citizen_visual_registry.json'
     if args.check:assert path.read_text()==text,'Registry is not exactly reproducible'
     else:path.write_text(text)

@@ -1,0 +1,66 @@
+{
+  "file_count": 12,
+  "bytes": 870970,
+  "files": [
+    {
+      "path": "assets/authoring/citizens/create_human_elders.py",
+      "bytes": 20688,
+      "sha256": "fc9de782a7a9f821df21ba0206174bc96f0ba3d636aa2d510c59583321f73189"
+    },
+    {
+      "path": "assets/authoring/citizens/render_human_elders_gallery.py",
+      "bytes": 1445,
+      "sha256": "1b2ff8f9c58fdb7f13819115434b365ffe456fe83aefb5cf369cd396c3391ced"
+    },
+    {
+      "path": "assets/authoring/citizens/verify_human_elders.gd",
+      "bytes": 2685,
+      "sha256": "17162316abe8e99f2b807a1850e1a6f2d1d400bb70879a5d8b67295847c17275"
+    },
+    {
+      "path": "assets/blender/citizens/SPC-000001-elders.blend",
+      "bytes": 238889,
+      "sha256": "c6a894210f225d6597675588a334e1215041f55c31f55dcce2c9600567e9e46b"
+    },
+    {
+      "path": "assets/qa/citizens/human_elders_gallery.jpg",
+      "bytes": 148621,
+      "sha256": "7d16c63e614d18280853093c1ad77451decd6f48d01d74a84db924788fd067a0"
+    },
+    {
+      "path": "assets/qa/citizens/human_elders_godot_test.log",
+      "bytes": 115,
+      "sha256": "d7024b238657af5f167e4c72a17e5ccef751d9ed5b3542875978b79989f8c86c"
+    },
+    {
+      "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+      "bytes": 110816,
+      "sha256": "87ae39f8e4ecd43671da034c695d00140fc7fa3c04f50efd8a7f89202dfb8d65"
+    },
+    {
+      "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+      "bytes": 113196,
+      "sha256": "09ba939c9922dc57330b86a1f7a773ae2865d3060af44e1bbd467db6e4e8e90c"
+    },
+    {
+      "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+      "bytes": 109424,
+      "sha256": "497fd396c5cdbe8a9f39b8b6b22e5a2b89c4fc665fc677d48ec1d7ae3c9dc0bd"
+    },
+    {
+      "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+      "bytes": 111832,
+      "sha256": "9acc35ef39db7e1cd62c544febfe93922c922c587489f5ca3876efb89a30a68c"
+    },
+    {
+      "path": "docs/assets/citizen_human_elders_registry.json",
+      "bytes": 11055,
+      "sha256": "21d58e4519141ecd7572a9e7f50a2dc4fa817154ee4da78777f44280f4e49856"
+    },
+    {
+      "path": "docs/assets/citizen_human_elders_status.md",
+      "bytes": 2204,
+      "sha256": "2cf6b2dd58fbecd37162a657f2c16daf0a1e6bf4fcb4a08fddf254e2a8e51acf"
+    }
+  ]
+}

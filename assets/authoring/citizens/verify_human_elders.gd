@@ -1,0 +1,68 @@
+extends SceneTree
+var checks=0
+var failed=0
+func ck(cond:bool, label:String):
+	checks+=1
+	if not cond:
+		failed+=1
+		push_error(label)
+func collect(node:Node, wanted:String, out:Array):
+	if node.is_class(wanted): out.append(node)
+	for c in node.get_children(): collect(c,wanted,out)
+func _initialize():
+	call_deferred("run")
+func run():
+	var count=0
+	for num in range(1,2):
+		var path="res://citizens/SPC-%06d/"%num
+		var names=DirAccess.get_files_at(path)
+		for name in names:
+			if not name.ends_with(".glb"): continue
+			var rid=name.get_basename()
+			var pack=load(path+name)
+			ck(pack is PackedScene,rid+" import")
+			if not pack is PackedScene: continue
+			var node=pack.instantiate()
+			root.add_child(node)
+			count+=1
+			var skels=[]; var mes=[]; var ap=[]
+			collect(node,"Skeleton3D",skels);collect(node,"MeshInstance3D",mes);collect(node,"AnimationPlayer",ap)
+			ck(skels.size()==1,rid+" skeleton")
+			ck(mes.size()==2,rid+" both LOD meshes")
+			ck(ap.size()==1,rid+" animation player")
+			if skels.size()!=1 or mes.size()!=2 or ap.size()!=1:
+				node.queue_free();continue
+			var sk:Skeleton3D=skels[0]
+			ck(sk.get_bone_count()==18,rid+" all bones")
+			for bn in ["root","pelvis","spine","chest","neck","head","upper_arm.L","forearm.L","hand.L","thigh.L","shin.L","foot.L","upper_arm.R","forearm.R","hand.R","thigh.R","shin.R","foot.R"]:
+				ck(sk.find_bone(bn)>=0,rid+" bone "+bn)
+			var lods={}
+			for m in mes:
+				var tris=0
+				for n in m.mesh.get_surface_count():
+					var a=m.mesh.surface_get_arrays(n)
+					ck(a[Mesh.ARRAY_VERTEX].size()>0,rid+" vertices")
+					ck(a[Mesh.ARRAY_BONES].size()>0,rid+" skin joints")
+					ck(a[Mesh.ARRAY_WEIGHTS].size()>0,rid+" skin weights")
+					tris+=a[Mesh.ARRAY_INDEX].size()/3 if a[Mesh.ARRAY_INDEX].size()>0 else a[Mesh.ARRAY_VERTEX].size()/3
+				if str(m.name).ends_with("R0"):
+					ck(tris>0 and tris<=1500,rid+" R0 triangles "+str(tris))
+					lods[0]=true
+				elif str(m.name).ends_with("R1"):
+					ck(tris>0 and tris<=500,rid+" R1 triangles "+str(tris))
+					lods[1]=true
+			ck(lods.size()==2,rid+" exact lod role names")
+			var player:AnimationPlayer=ap[0]
+			for anim in ["idle","walk"]:
+				ck(player.has_animation(anim),rid+" clip "+anim)
+				if player.has_animation(anim):
+					player.play(anim);player.advance(0)
+					var bn=sk.find_bone("chest" if anim=="idle" else "thigh.L")
+					var before=sk.get_bone_pose_rotation(bn)
+					player.advance(.25)
+					ck(not before.is_equal_approx(sk.get_bone_pose_rotation(bn)),rid+" genuine bone motion "+anim)
+			node.queue_free()
+			await process_frame
+	print("CITIZEN_QA ",count," archetypes ",checks," checks ",failed," failed")
+	quit(0 if failed==0 and count==4 else 1)
+

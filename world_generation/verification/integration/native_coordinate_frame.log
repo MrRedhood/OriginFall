@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ATLAS d367c045b1cbddc4d29b1e11e05c886e7873b050eb069c6c920ffa8f8931f954 ENV 90fce78898813f07913cb3996ebba54bb4a4bd626aa09c6f2413fb1fe15bc30f seed 42891 ms 9330
+NATIVE COORDINATE FRAME checks=4653 failures=0 max_anchor_distance_error_m=0.0564430093 elapsed_ms=11448

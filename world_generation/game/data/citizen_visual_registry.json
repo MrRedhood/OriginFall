@@ -733,6 +733,298 @@
       }
     },
     {
+      "id": "CIT-SPC-000001-elder-female-01",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.5531,
+      "rig_family": "hominin_biped_v1",
+      "r0_position_sha256": "bf430a1f78272694ecc20c63fe5331ca05b3864aada6c480b14230df2686c885",
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "cloth_materials": [
+        "CIT-SPC-000001-elder-female-01_woven_overgarment",
+        "CIT-SPC-000001-elder-female-01_trouser",
+        "CIT-SPC-000001-elder-female-01_cloth_seam"
+      ],
+      "lods": {
+        "R0": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+          "node": "CIT-SPC-000001-elder-female-01",
+          "triangles": 1358,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "87ae39f8e4ecd43671da034c695d00140fc7fa3c04f50efd8a7f89202dfb8d65",
+          "bytes": 110816,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-female-01_woven_overgarment",
+            "CIT-SPC-000001-elder-female-01_trouser",
+            "CIT-SPC-000001-elder-female-01_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-female-01__R0"
+        },
+        "R1": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+          "node": "CIT-SPC-000001-elder-female-01",
+          "triangles": 500,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "87ae39f8e4ecd43671da034c695d00140fc7fa3c04f50efd8a7f89202dfb8d65",
+          "bytes": 110816,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-female-01_woven_overgarment",
+            "CIT-SPC-000001-elder-female-01_trouser",
+            "CIT-SPC-000001-elder-female-01_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-female-01__R1"
+        }
+      }
+    },
+    {
+      "id": "CIT-SPC-000001-elder-female-02",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.6383,
+      "rig_family": "hominin_biped_v1",
+      "r0_position_sha256": "df3e013f0ec7128005927194353a277d00343b76b76e47cb46b513963acf0997",
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "cloth_materials": [
+        "CIT-SPC-000001-elder-female-02_woven_overgarment",
+        "CIT-SPC-000001-elder-female-02_trouser",
+        "CIT-SPC-000001-elder-female-02_cloth_seam"
+      ],
+      "lods": {
+        "R0": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+          "node": "CIT-SPC-000001-elder-female-02",
+          "triangles": 1430,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "09ba939c9922dc57330b86a1f7a773ae2865d3060af44e1bbd467db6e4e8e90c",
+          "bytes": 113196,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-female-02_woven_overgarment",
+            "CIT-SPC-000001-elder-female-02_trouser",
+            "CIT-SPC-000001-elder-female-02_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-female-02__R0"
+        },
+        "R1": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+          "node": "CIT-SPC-000001-elder-female-02",
+          "triangles": 500,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "09ba939c9922dc57330b86a1f7a773ae2865d3060af44e1bbd467db6e4e8e90c",
+          "bytes": 113196,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-female-02_woven_overgarment",
+            "CIT-SPC-000001-elder-female-02_trouser",
+            "CIT-SPC-000001-elder-female-02_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-female-02__R1"
+        }
+      }
+    },
+    {
+      "id": "CIT-SPC-000001-elder-male-01",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.6328,
+      "rig_family": "hominin_biped_v1",
+      "r0_position_sha256": "4913d98b7dacb5120042be86a1e8571bda363898740fa7173495e4f1da75b114",
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "cloth_materials": [
+        "CIT-SPC-000001-elder-male-01_woven_overgarment",
+        "CIT-SPC-000001-elder-male-01_trouser",
+        "CIT-SPC-000001-elder-male-01_cloth_seam"
+      ],
+      "lods": {
+        "R0": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+          "node": "CIT-SPC-000001-elder-male-01",
+          "triangles": 1310,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "497fd396c5cdbe8a9f39b8b6b22e5a2b89c4fc665fc677d48ec1d7ae3c9dc0bd",
+          "bytes": 109424,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-male-01_woven_overgarment",
+            "CIT-SPC-000001-elder-male-01_trouser",
+            "CIT-SPC-000001-elder-male-01_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-male-01__R0"
+        },
+        "R1": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+          "node": "CIT-SPC-000001-elder-male-01",
+          "triangles": 500,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "497fd396c5cdbe8a9f39b8b6b22e5a2b89c4fc665fc677d48ec1d7ae3c9dc0bd",
+          "bytes": 109424,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-male-01_woven_overgarment",
+            "CIT-SPC-000001-elder-male-01_trouser",
+            "CIT-SPC-000001-elder-male-01_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-male-01__R1"
+        }
+      }
+    },
+    {
+      "id": "CIT-SPC-000001-elder-male-02",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.7223,
+      "rig_family": "hominin_biped_v1",
+      "r0_position_sha256": "c341b7ead020bca1c96cc5de3d4ff15c48abfca73d364791b7f934a2fb5b6abd",
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "cloth_materials": [
+        "CIT-SPC-000001-elder-male-02_woven_overgarment",
+        "CIT-SPC-000001-elder-male-02_trouser",
+        "CIT-SPC-000001-elder-male-02_cloth_seam"
+      ],
+      "lods": {
+        "R0": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+          "node": "CIT-SPC-000001-elder-male-02",
+          "triangles": 1394,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "9acc35ef39db7e1cd62c544febfe93922c922c587489f5ca3876efb89a30a68c",
+          "bytes": 111832,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-male-02_woven_overgarment",
+            "CIT-SPC-000001-elder-male-02_trouser",
+            "CIT-SPC-000001-elder-male-02_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-male-02__R0"
+        },
+        "R1": {
+          "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+          "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+          "node": "CIT-SPC-000001-elder-male-02",
+          "triangles": 500,
+          "animations": [
+            "idle",
+            "walk"
+          ],
+          "sha256": "9acc35ef39db7e1cd62c544febfe93922c922c587489f5ca3876efb89a30a68c",
+          "bytes": 111832,
+          "cloth_materials": [
+            "CIT-SPC-000001-elder-male-02_woven_overgarment",
+            "CIT-SPC-000001-elder-male-02_trouser",
+            "CIT-SPC-000001-elder-male-02_cloth_seam"
+          ],
+          "visible_mesh": "CIT-SPC-000001-elder-male-02__R1"
+        }
+      }
+    },
+    {
       "id": "CIT-SPC-000002-adult-female-01",
       "species_id": "SPC-000002",
       "stage": "adult",

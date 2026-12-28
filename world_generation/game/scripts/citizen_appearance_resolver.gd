@@ -6,7 +6,7 @@ const SCHEMA:=1
 const MAX_REGISTRY_BYTES:=1024*1024
 const MAX_ARCHETYPES:=512
 const MAX_VISIBLE:=100
-const STAGES:=["adult","child"]
+const STAGES:=["adult","child","elder"]
 const SEXES:=["male","female"]
 const TIERS:=["R0","R1","R2"]
 # Muted, natural game-cloth multipliers. Species skin/feather/fungal traits

@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (28 December 2026): 4,050 distinct checked primary assets.** Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Zero pending named entries. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (28 December 2026): 4,176 distinct checked primary assets.** Includes the audited 4,050 noncitizen primaries and 126 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (private)  
 **Branch:** `main`  
@@ -3337,7 +3337,7 @@ These eight source-backed visual primaries fill actual existing early recipe-sto
 | ✅ | EST-000008 | Willow twig — cut twig bundle stock | `willow_twig` | [Actual QA](docs/assets/early_timber_fiber_001_status.md) |
 
 
-## Verified citizen visual archetypes — 122 primary assets
+## Verified citizen visual archetypes — 126 primary assets
 
 Original exterior character art; names are supplied by OriginAI, not invented by the renderer. Each row is one primary visual archetype, not a separate person or LOD. Adult and child male/female variants for all 15 species. See [validation and limitations](docs/assets/citizen_visual_status.md).
 
@@ -3463,3 +3463,8 @@ Original exterior character art; names are supplied by OriginAI, not invented by
 - ✅ CIT-SPC-000015-child-female-02 — SPC-000015, child, female, variant 2
 - ✅ CIT-SPC-000015-child-male-01 — SPC-000015, child, male, variant 1
 - ✅ CIT-SPC-000015-child-male-02 — SPC-000015, child, male, variant 2
+
+- ✅ CIT-SPC-000001-elder-female-01 — SPC-000001, elder, female, variant 1
+- ✅ CIT-SPC-000001-elder-female-02 — SPC-000001, elder, female, variant 2
+- ✅ CIT-SPC-000001-elder-male-01 — SPC-000001, elder, male, variant 1
+- ✅ CIT-SPC-000001-elder-male-02 — SPC-000001, elder, male, variant 2

@@ -16,7 +16,7 @@ func _initialize()->void:
 		var decoded:=Adapter.decode(scene)
 		ck(decoded.ok,"Valid native page")
 		if not decoded.ok:continue
-		var expected:int=scene.rows.filter(func(a):return int(a.life_stage) in [3,5]).size()
+		var expected:int=scene.rows.filter(func(a):return int(a.life_stage) in [3,5,6]).size()
 		ck(decoded.rows.size()==expected and decoded.unsupported.size()==scene.rows.size()-expected,"Every supported native human resolved, unsupported explicit")
 		var resolved:=resolver.resolve_batch(decoded.rows,decoded.world_key,"R0")
 		ck(resolved.ok,"Actual native IDs resolve into checked models")
@@ -25,6 +25,8 @@ func _initialize()->void:
 		for rec in scene.rows:sources[rec.id]=rec
 		for rec in resolved.rows:
 			ck(rec.display_name==sources[rec.entity_id].display_name,"Native name preserved")
+			if int(sources[rec.entity_id].life_stage)==6:
+				ck(rec.asset_id.begins_with("CIT-SPC-000001-elder-"),"Real native elder resolves only elder model")
 			if scene.scenario==0:
 				ck(rec.asset_id==resolver.founders[Adapter.FOUNDERS[int(sources[rec.entity_id].founder)]],"Individual canonical founder art")
 			ck(not signatures.has(decoded.world_key+":"+rec.visual_signature),"Distinct fixture appearance")
@@ -47,6 +49,6 @@ func _initialize()->void:
 	invalid=raw.scenes[1].duplicate(true);invalid.rows[0].life_stage=1
 	var unsupported:=Adapter.decode(invalid)
 	ck(unsupported.ok and unsupported.unsupported.size()>=1,"Unsupported infant explicit; no adult substitution")
-	ck(signatures.size()==36,"All 36 supported actual native humans represented; one elder explicitly unbound")
+	ck(signatures.size()==37,"All 37 supported actual native humans represented including human elder")
 	print("NATIVE CITIZEN CONTRACT checks=",checks," failures=",failures," visible_signatures=",signatures.size())
 	quit(1 if failures else 0)

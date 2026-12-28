@@ -1039,3 +1039,6 @@ The verified independent developer preview now has actual bounded version-1 buil
 
 ## Citizen visual assets and integration
 Use [citizen visual status](docs/assets/citizen_visual_status.md) and [OriginAI presentation contract](docs/production/originai_citizen_visual_contract.md). Preserve independent entity identity and authoritative names; do not infer biology or spawn citizens from art. Verify exact checked packs with the staging and headless QA tools.
+
+## Native presentation follow-up
+Use [local geographic frame](docs/production/originai_local_coordinate_contract.md), [native resource projection](docs/production/originai_resource_view_contract.md), and [citizen handoff](docs/production/originai_citizen_visual_contract.md). These are bounded read-only components, not a unified world or economy. Never use matching names or seed strings to assume equal terrain/ownership; no global projection or invented conversions. All 126 validated character primaries have exact source and LOD entries; unsupported stages/species remain unbound.

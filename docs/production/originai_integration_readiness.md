@@ -51,3 +51,16 @@ The current overnight checkpoint covers tested independent foundations and visua
 - The [bounded local building query](../../world_generation/LOCAL_BUILDING_VIEW_QUERY.md) now uses the existing sparse spherical construction index rather than scanning/copying every building before limiting to the nearest48. The output protocol and native generic source remain intact; retain exact metric filtering and deterministic ID ties when supplying a native equivalent. The [regional fuel routes](../../world_generation/REGIONAL_FUEL_ROUTES.md) are an additive catalog/compatibility change only: they consume actual existing regional timber, produce the existing green-firewood resource and preserve historical catalog migrations. Do not infer new production rights just from resource or visual metadata.
 
 - One additional checked [domestic cat exterior refinement](../assets/domestic_cat_final_refinement.md) preserves PAN-000050, native mesh node IDs, inverse binds, 15 native clips, and action semantics. A future visual radius may choose R0/R1 independently from the creature simulation; actual animation bindings and exact GLB content SHA must travel together.
+
+### Verified local presentation additions
+
+[Native citizen contract](originai_citizen_visual_contract.md) now includes
+dedicated human elder art and explicit unsupported-stage handling.
+[Local geographic frame](originai_local_coordinate_contract.md) provides
+tested bounded 100 m cell mapping using actual spherical geodesics and
+a validated seed/atlas/environment descriptor; it is not a planet-wide
+shared authoritative terrain source. [Resource view contract](originai_resource_view_contract.md)
+exposes the 21 native resource slots separately from the actual 2,368-ID
+OriginFall stock catalog; no automatic conversion, stock credit or native
+command. Keep full geometry, resource transactions, clock and persistence
+unified-authority gates open.

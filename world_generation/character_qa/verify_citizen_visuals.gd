@@ -13,7 +13,7 @@ func _run()->void:
 	var r:=Resolver.new()
 	ck(r.load_catalog(),"Exact citizen registry parsed: "+r.error)
 	if not r.valid:quit(1);return
-	ck(r.groups.size()==60,"All 15 species × adult/child × male/female groups represented")
+	ck(r.groups.size()==62,"All 15 species adult/child groups and human elder groups represented")
 	ck(r.founders.size()==5,"Only five distinct founder visual bindings")
 	var raw:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/citizen_visual_registry.json"))
 	var invalid:=Resolver.new();var forged:=raw.duplicate(true)
@@ -26,7 +26,7 @@ func _run()->void:
 
 	for n in range(1,16):
 		var species:="SPC-%06d"%n
-		for stage in Resolver.STAGES:
+		for stage in (Resolver.STAGES if n==1 else ["adult","child"]):
 			for sex in Resolver.SEXES:
 				var g:=Resolver._group(species,stage,sex)
 				ck(r.groups.has(g) and r.groups[g].size()>=2,"Distinct two or more base visual archetypes for "+g)
@@ -54,6 +54,9 @@ func _run()->void:
 	var duplicate:Array=batch.duplicate();duplicate[0]=duplicate[1]
 	ck(not r.resolve_batch(duplicate,"world-103").ok,"Duplicate entity rejected")
 	duplicate.append(batch[0]);ck(not r.resolve_batch(duplicate,"world-103").ok,"Visible budget enforced")
+	ck(not r.resolve(_identity("unbound-elder","SPC-000006","elder","male"),"world-103").ok,"Unbound nonhuman elder never substitutes adult art")
+	var elder_variant:=r.resolve(_identity("elder-01","SPC-000001","elder","female","Actual native elder"),"world-103")
+	ck(elder_variant.ok and elder_variant.asset_id.begins_with("CIT-SPC-000001-elder-female-"),"Human elder uses explicit elder art")
 	var no_name:=r.resolve(_identity("newborn-01","SPC-000001","child","female"),"world-103")
 	ck(no_name.ok and no_name.name_pending and no_name.display_name=="","Renderer never fabricates missing name")
 	ck(not r.resolve(_identity("id","SPC-000001","newborn","male"),"world-103").ok,"Unsupported newborn not silently mapped to adult")

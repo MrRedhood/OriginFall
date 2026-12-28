@@ -38,7 +38,8 @@
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | Advanced civilian stock | 49 | [APE verified stock](docs/assets/advanced_civilian_stock_001_009_status.md) |
 | Early timber and fibre stock | 8 | [Verified Stone Age stock exteriors](docs/assets/early_timber_fiber_001_status.md) |
-| **TOTAL** | **4050** | **Unique primary IDs; LODs/aliases excluded** |
+| Citizen visual archetypes | 126 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| **TOTAL** | **4176** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4553,129 +4554,135 @@
 | ✅ | EST-000008 | Willow twig — cut twig bundle stock | [Verified early raw/processed stock](docs/assets/early_timber_fiber_001_status.md) |
 
 
-## Verified citizen visual archetypes — 122 primary assets
+## Verified citizen visual archetypes — 126 primary assets
 
-Original exterior character art; names are supplied by OriginAI, not invented by the renderer. Each row is one primary visual archetype, not a separate person or LOD. Adult and child male/female variants for all 15 species. See [validation and limitations](docs/assets/citizen_visual_status.md).
+Original strategy-scale citizen visuals, separate from the simulated population. Existing 122 adult/child archetypes plus four human elder visuals; no extra founders or LOD counts. See [citizen visual status](docs/assets/citizen_visual_status.md).
 
-- ✅ CIT-SPC-000001-adult-female-01 — SPC-000001, adult, female, variant 1
-- ✅ CIT-SPC-000001-adult-female-02 — SPC-000001, adult, female, variant 2
-- ✅ CIT-SPC-000001-adult-female-03 — SPC-000001, adult, female, variant 3
-- ✅ CIT-SPC-000001-adult-female-04 — SPC-000001, adult, female, variant 4
-- ✅ CIT-SPC-000001-adult-male-01 — SPC-000001, adult, male, variant 1
-- ✅ CIT-SPC-000001-adult-male-02 — SPC-000001, adult, male, variant 2
-- ✅ CIT-SPC-000001-child-female-01 — SPC-000001, child, female, variant 1
-- ✅ CIT-SPC-000001-child-female-02 — SPC-000001, child, female, variant 2
-- ✅ CIT-SPC-000001-child-male-01 — SPC-000001, child, male, variant 1
-- ✅ CIT-SPC-000001-child-male-02 — SPC-000001, child, male, variant 2
-- ✅ CIT-SPC-000002-adult-female-01 — SPC-000002, adult, female, variant 1
-- ✅ CIT-SPC-000002-adult-female-02 — SPC-000002, adult, female, variant 2
-- ✅ CIT-SPC-000002-adult-male-01 — SPC-000002, adult, male, variant 1
-- ✅ CIT-SPC-000002-adult-male-02 — SPC-000002, adult, male, variant 2
-- ✅ CIT-SPC-000002-child-female-01 — SPC-000002, child, female, variant 1
-- ✅ CIT-SPC-000002-child-female-02 — SPC-000002, child, female, variant 2
-- ✅ CIT-SPC-000002-child-male-01 — SPC-000002, child, male, variant 1
-- ✅ CIT-SPC-000002-child-male-02 — SPC-000002, child, male, variant 2
-- ✅ CIT-SPC-000003-adult-female-01 — SPC-000003, adult, female, variant 1
-- ✅ CIT-SPC-000003-adult-female-02 — SPC-000003, adult, female, variant 2
-- ✅ CIT-SPC-000003-adult-male-01 — SPC-000003, adult, male, variant 1
-- ✅ CIT-SPC-000003-adult-male-02 — SPC-000003, adult, male, variant 2
-- ✅ CIT-SPC-000003-child-female-01 — SPC-000003, child, female, variant 1
-- ✅ CIT-SPC-000003-child-female-02 — SPC-000003, child, female, variant 2
-- ✅ CIT-SPC-000003-child-male-01 — SPC-000003, child, male, variant 1
-- ✅ CIT-SPC-000003-child-male-02 — SPC-000003, child, male, variant 2
-- ✅ CIT-SPC-000004-adult-female-01 — SPC-000004, adult, female, variant 1
-- ✅ CIT-SPC-000004-adult-female-02 — SPC-000004, adult, female, variant 2
-- ✅ CIT-SPC-000004-adult-male-01 — SPC-000004, adult, male, variant 1
-- ✅ CIT-SPC-000004-adult-male-02 — SPC-000004, adult, male, variant 2
-- ✅ CIT-SPC-000004-child-female-01 — SPC-000004, child, female, variant 1
-- ✅ CIT-SPC-000004-child-female-02 — SPC-000004, child, female, variant 2
-- ✅ CIT-SPC-000004-child-male-01 — SPC-000004, child, male, variant 1
-- ✅ CIT-SPC-000004-child-male-02 — SPC-000004, child, male, variant 2
-- ✅ CIT-SPC-000005-adult-female-01 — SPC-000005, adult, female, variant 1
-- ✅ CIT-SPC-000005-adult-female-02 — SPC-000005, adult, female, variant 2
-- ✅ CIT-SPC-000005-adult-male-01 — SPC-000005, adult, male, variant 1
-- ✅ CIT-SPC-000005-adult-male-02 — SPC-000005, adult, male, variant 2
-- ✅ CIT-SPC-000005-child-female-01 — SPC-000005, child, female, variant 1
-- ✅ CIT-SPC-000005-child-female-02 — SPC-000005, child, female, variant 2
-- ✅ CIT-SPC-000005-child-male-01 — SPC-000005, child, male, variant 1
-- ✅ CIT-SPC-000005-child-male-02 — SPC-000005, child, male, variant 2
-- ✅ CIT-SPC-000006-adult-female-01 — SPC-000006, adult, female, variant 1
-- ✅ CIT-SPC-000006-adult-female-02 — SPC-000006, adult, female, variant 2
-- ✅ CIT-SPC-000006-adult-male-01 — SPC-000006, adult, male, variant 1
-- ✅ CIT-SPC-000006-adult-male-02 — SPC-000006, adult, male, variant 2
-- ✅ CIT-SPC-000006-child-female-01 — SPC-000006, child, female, variant 1
-- ✅ CIT-SPC-000006-child-female-02 — SPC-000006, child, female, variant 2
-- ✅ CIT-SPC-000006-child-male-01 — SPC-000006, child, male, variant 1
-- ✅ CIT-SPC-000006-child-male-02 — SPC-000006, child, male, variant 2
-- ✅ CIT-SPC-000007-adult-female-01 — SPC-000007, adult, female, variant 1
-- ✅ CIT-SPC-000007-adult-female-02 — SPC-000007, adult, female, variant 2
-- ✅ CIT-SPC-000007-adult-male-01 — SPC-000007, adult, male, variant 1
-- ✅ CIT-SPC-000007-adult-male-02 — SPC-000007, adult, male, variant 2
-- ✅ CIT-SPC-000007-child-female-01 — SPC-000007, child, female, variant 1
-- ✅ CIT-SPC-000007-child-female-02 — SPC-000007, child, female, variant 2
-- ✅ CIT-SPC-000007-child-male-01 — SPC-000007, child, male, variant 1
-- ✅ CIT-SPC-000007-child-male-02 — SPC-000007, child, male, variant 2
-- ✅ CIT-SPC-000008-adult-female-01 — SPC-000008, adult, female, variant 1
-- ✅ CIT-SPC-000008-adult-female-02 — SPC-000008, adult, female, variant 2
-- ✅ CIT-SPC-000008-adult-male-01 — SPC-000008, adult, male, variant 1
-- ✅ CIT-SPC-000008-adult-male-02 — SPC-000008, adult, male, variant 2
-- ✅ CIT-SPC-000008-child-female-01 — SPC-000008, child, female, variant 1
-- ✅ CIT-SPC-000008-child-female-02 — SPC-000008, child, female, variant 2
-- ✅ CIT-SPC-000008-child-male-01 — SPC-000008, child, male, variant 1
-- ✅ CIT-SPC-000008-child-male-02 — SPC-000008, child, male, variant 2
-- ✅ CIT-SPC-000009-adult-female-01 — SPC-000009, adult, female, variant 1
-- ✅ CIT-SPC-000009-adult-female-02 — SPC-000009, adult, female, variant 2
-- ✅ CIT-SPC-000009-adult-male-01 — SPC-000009, adult, male, variant 1
-- ✅ CIT-SPC-000009-adult-male-02 — SPC-000009, adult, male, variant 2
-- ✅ CIT-SPC-000009-child-female-01 — SPC-000009, child, female, variant 1
-- ✅ CIT-SPC-000009-child-female-02 — SPC-000009, child, female, variant 2
-- ✅ CIT-SPC-000009-child-male-01 — SPC-000009, child, male, variant 1
-- ✅ CIT-SPC-000009-child-male-02 — SPC-000009, child, male, variant 2
-- ✅ CIT-SPC-000010-adult-female-01 — SPC-000010, adult, female, variant 1
-- ✅ CIT-SPC-000010-adult-female-02 — SPC-000010, adult, female, variant 2
-- ✅ CIT-SPC-000010-adult-male-01 — SPC-000010, adult, male, variant 1
-- ✅ CIT-SPC-000010-adult-male-02 — SPC-000010, adult, male, variant 2
-- ✅ CIT-SPC-000010-child-female-01 — SPC-000010, child, female, variant 1
-- ✅ CIT-SPC-000010-child-female-02 — SPC-000010, child, female, variant 2
-- ✅ CIT-SPC-000010-child-male-01 — SPC-000010, child, male, variant 1
-- ✅ CIT-SPC-000010-child-male-02 — SPC-000010, child, male, variant 2
-- ✅ CIT-SPC-000011-adult-female-01 — SPC-000011, adult, female, variant 1
-- ✅ CIT-SPC-000011-adult-female-02 — SPC-000011, adult, female, variant 2
-- ✅ CIT-SPC-000011-adult-male-01 — SPC-000011, adult, male, variant 1
-- ✅ CIT-SPC-000011-adult-male-02 — SPC-000011, adult, male, variant 2
-- ✅ CIT-SPC-000011-child-female-01 — SPC-000011, child, female, variant 1
-- ✅ CIT-SPC-000011-child-female-02 — SPC-000011, child, female, variant 2
-- ✅ CIT-SPC-000011-child-male-01 — SPC-000011, child, male, variant 1
-- ✅ CIT-SPC-000011-child-male-02 — SPC-000011, child, male, variant 2
-- ✅ CIT-SPC-000012-adult-female-01 — SPC-000012, adult, female, variant 1
-- ✅ CIT-SPC-000012-adult-female-02 — SPC-000012, adult, female, variant 2
-- ✅ CIT-SPC-000012-adult-male-01 — SPC-000012, adult, male, variant 1
-- ✅ CIT-SPC-000012-adult-male-02 — SPC-000012, adult, male, variant 2
-- ✅ CIT-SPC-000012-child-female-01 — SPC-000012, child, female, variant 1
-- ✅ CIT-SPC-000012-child-female-02 — SPC-000012, child, female, variant 2
-- ✅ CIT-SPC-000012-child-male-01 — SPC-000012, child, male, variant 1
-- ✅ CIT-SPC-000012-child-male-02 — SPC-000012, child, male, variant 2
-- ✅ CIT-SPC-000013-adult-female-01 — SPC-000013, adult, female, variant 1
-- ✅ CIT-SPC-000013-adult-female-02 — SPC-000013, adult, female, variant 2
-- ✅ CIT-SPC-000013-adult-male-01 — SPC-000013, adult, male, variant 1
-- ✅ CIT-SPC-000013-adult-male-02 — SPC-000013, adult, male, variant 2
-- ✅ CIT-SPC-000013-child-female-01 — SPC-000013, child, female, variant 1
-- ✅ CIT-SPC-000013-child-female-02 — SPC-000013, child, female, variant 2
-- ✅ CIT-SPC-000013-child-male-01 — SPC-000013, child, male, variant 1
-- ✅ CIT-SPC-000013-child-male-02 — SPC-000013, child, male, variant 2
-- ✅ CIT-SPC-000014-adult-female-01 — SPC-000014, adult, female, variant 1
-- ✅ CIT-SPC-000014-adult-female-02 — SPC-000014, adult, female, variant 2
-- ✅ CIT-SPC-000014-adult-male-01 — SPC-000014, adult, male, variant 1
-- ✅ CIT-SPC-000014-adult-male-02 — SPC-000014, adult, male, variant 2
-- ✅ CIT-SPC-000014-child-female-01 — SPC-000014, child, female, variant 1
-- ✅ CIT-SPC-000014-child-female-02 — SPC-000014, child, female, variant 2
-- ✅ CIT-SPC-000014-child-male-01 — SPC-000014, child, male, variant 1
-- ✅ CIT-SPC-000014-child-male-02 — SPC-000014, child, male, variant 2
-- ✅ CIT-SPC-000015-adult-female-01 — SPC-000015, adult, female, variant 1
-- ✅ CIT-SPC-000015-adult-female-02 — SPC-000015, adult, female, variant 2
-- ✅ CIT-SPC-000015-adult-male-01 — SPC-000015, adult, male, variant 1
-- ✅ CIT-SPC-000015-adult-male-02 — SPC-000015, adult, male, variant 2
-- ✅ CIT-SPC-000015-child-female-01 — SPC-000015, child, female, variant 1
-- ✅ CIT-SPC-000015-child-female-02 — SPC-000015, child, female, variant 2
-- ✅ CIT-SPC-000015-child-male-01 — SPC-000015, child, male, variant 1
-- ✅ CIT-SPC-000015-child-male-02 — SPC-000015, child, male, variant 2
+| Status | Primary ID | Name / visual stage | Source |
+|---|---|---|---|
+| ✅ | CIT-SPC-000001-adult-female-01 | SPC-000001 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-adult-female-02 | SPC-000001 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-adult-female-03 | SPC-000001 adult female variant 3 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-adult-female-04 | SPC-000001 adult female variant 4 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-adult-male-01 | SPC-000001 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-adult-male-02 | SPC-000001 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-child-female-01 | SPC-000001 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-child-female-02 | SPC-000001 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-child-male-01 | SPC-000001 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-child-male-02 | SPC-000001 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-elder-female-01 | SPC-000001 elder female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-elder-female-02 | SPC-000001 elder female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-elder-male-01 | SPC-000001 elder male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000001-elder-male-02 | SPC-000001 elder male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-adult-female-01 | SPC-000002 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-adult-female-02 | SPC-000002 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-adult-male-01 | SPC-000002 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-adult-male-02 | SPC-000002 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-child-female-01 | SPC-000002 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-child-female-02 | SPC-000002 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-child-male-01 | SPC-000002 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000002-child-male-02 | SPC-000002 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-adult-female-01 | SPC-000003 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-adult-female-02 | SPC-000003 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-adult-male-01 | SPC-000003 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-adult-male-02 | SPC-000003 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-child-female-01 | SPC-000003 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-child-female-02 | SPC-000003 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-child-male-01 | SPC-000003 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000003-child-male-02 | SPC-000003 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-adult-female-01 | SPC-000004 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-adult-female-02 | SPC-000004 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-adult-male-01 | SPC-000004 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-adult-male-02 | SPC-000004 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-child-female-01 | SPC-000004 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-child-female-02 | SPC-000004 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-child-male-01 | SPC-000004 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000004-child-male-02 | SPC-000004 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-adult-female-01 | SPC-000005 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-adult-female-02 | SPC-000005 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-adult-male-01 | SPC-000005 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-adult-male-02 | SPC-000005 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-child-female-01 | SPC-000005 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-child-female-02 | SPC-000005 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-child-male-01 | SPC-000005 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000005-child-male-02 | SPC-000005 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-adult-female-01 | SPC-000006 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-adult-female-02 | SPC-000006 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-adult-male-01 | SPC-000006 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-adult-male-02 | SPC-000006 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-child-female-01 | SPC-000006 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-child-female-02 | SPC-000006 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-child-male-01 | SPC-000006 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000006-child-male-02 | SPC-000006 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-adult-female-01 | SPC-000007 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-adult-female-02 | SPC-000007 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-adult-male-01 | SPC-000007 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-adult-male-02 | SPC-000007 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-child-female-01 | SPC-000007 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-child-female-02 | SPC-000007 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-child-male-01 | SPC-000007 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000007-child-male-02 | SPC-000007 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-adult-female-01 | SPC-000008 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-adult-female-02 | SPC-000008 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-adult-male-01 | SPC-000008 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-adult-male-02 | SPC-000008 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-child-female-01 | SPC-000008 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-child-female-02 | SPC-000008 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-child-male-01 | SPC-000008 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000008-child-male-02 | SPC-000008 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-adult-female-01 | SPC-000009 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-adult-female-02 | SPC-000009 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-adult-male-01 | SPC-000009 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-adult-male-02 | SPC-000009 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-child-female-01 | SPC-000009 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-child-female-02 | SPC-000009 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-child-male-01 | SPC-000009 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000009-child-male-02 | SPC-000009 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-adult-female-01 | SPC-000010 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-adult-female-02 | SPC-000010 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-adult-male-01 | SPC-000010 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-adult-male-02 | SPC-000010 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-child-female-01 | SPC-000010 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-child-female-02 | SPC-000010 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-child-male-01 | SPC-000010 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000010-child-male-02 | SPC-000010 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-adult-female-01 | SPC-000011 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-adult-female-02 | SPC-000011 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-adult-male-01 | SPC-000011 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-adult-male-02 | SPC-000011 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-child-female-01 | SPC-000011 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-child-female-02 | SPC-000011 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-child-male-01 | SPC-000011 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000011-child-male-02 | SPC-000011 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-adult-female-01 | SPC-000012 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-adult-female-02 | SPC-000012 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-adult-male-01 | SPC-000012 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-adult-male-02 | SPC-000012 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-child-female-01 | SPC-000012 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-child-female-02 | SPC-000012 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-child-male-01 | SPC-000012 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000012-child-male-02 | SPC-000012 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-adult-female-01 | SPC-000013 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-adult-female-02 | SPC-000013 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-adult-male-01 | SPC-000013 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-adult-male-02 | SPC-000013 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-child-female-01 | SPC-000013 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-child-female-02 | SPC-000013 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-child-male-01 | SPC-000013 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000013-child-male-02 | SPC-000013 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-adult-female-01 | SPC-000014 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-adult-female-02 | SPC-000014 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-adult-male-01 | SPC-000014 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-adult-male-02 | SPC-000014 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-child-female-01 | SPC-000014 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-child-female-02 | SPC-000014 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-child-male-01 | SPC-000014 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000014-child-male-02 | SPC-000014 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-adult-female-01 | SPC-000015 adult female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-adult-female-02 | SPC-000015 adult female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-adult-male-01 | SPC-000015 adult male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-adult-male-02 | SPC-000015 adult male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-child-female-01 | SPC-000015 child female variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-child-female-02 | SPC-000015 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-child-male-01 | SPC-000015 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| ✅ | CIT-SPC-000015-child-male-02 | SPC-000015 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |

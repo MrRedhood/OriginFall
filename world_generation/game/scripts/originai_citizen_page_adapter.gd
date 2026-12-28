@@ -30,12 +30,12 @@ static func decode(page:Variant)->Dictionary:
 		if not raw.get("display_name") is String or raw.display_name.is_empty() or raw.display_name.to_utf8_buffer().size()>80 or raw.display_name.contains("\n") or raw.display_name.contains("\r"):
 			return {"ok":false,"reason":"Invalid authoritative name"}
 		var founder:int=int(raw.founder)
-		if founder!=0 and (page.scenario!=0 or raw.id!=str(founder) or raw.species!=1 or raw.detail!=0 or raw.body!=(1 if founder==1 else 2)):
+		if founder!=0 and (page.scenario!=0 or raw.id!=str(founder) or raw.species!=1 or raw.detail!=0 or int(raw.life_stage)!=5 or raw.body!=(1 if founder==1 else 2)):
 			return {"ok":false,"reason":"Inconsistent canonical founder binding"}
-		if raw.species!=1 or raw.detail!=0 or raw.body==0 or int(raw.life_stage) not in [3,5]:
+		if raw.species!=1 or raw.detail!=0 or raw.body==0 or int(raw.life_stage) not in [3,5,6]:
 			unsupported.append({"entity_id":raw.id,"display_name":raw.display_name,"reason":"No approved species/stage/body rendering mapping"});continue
 		# body 1/2 only chooses strategy art; not a biological-sex query.
-		var row:Dictionary={"entity_id":raw.id,"appearance_seed":raw.appearance_seed,"species_id":"SPC-000001","visual_stage":"adult" if raw.life_stage==5 else "child","sex":"male" if raw.body==1 else "female","display_name":raw.display_name,"native_cell":Vector2i(int(raw.cell_x),int(raw.cell_y))}
+		var row:Dictionary={"entity_id":raw.id,"appearance_seed":raw.appearance_seed,"species_id":"SPC-000001","visual_stage":"adult" if raw.life_stage==5 else ("elder" if raw.life_stage==6 else "child"),"sex":"male" if raw.body==1 else "female","display_name":raw.display_name,"native_cell":Vector2i(int(raw.cell_x),int(raw.cell_y))}
 		if founder:row.founder_key=FOUNDERS[founder]
 		rows.append(row)
 	return {"ok":true,"world_key":page.world_key,"day":int(page.day),"rows":rows,"unsupported":unsupported}

@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "scope": "Original clothed human elder visual archetypes; no population, biological ageing process or naming authority.",
+  "records": [
+    {
+      "id": "CIT-SPC-000001-elder-male-01",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.6328,
+      "body_frame": 0.11026,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-elder-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-elder-male-01__R0",
+        "CIT-SPC-000001-elder-male-01__R1"
+      ],
+      "triangles": [
+        1310,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-elder-male-01_woven_overgarment",
+        "CIT-SPC-000001-elder-male-01_skin",
+        "CIT-SPC-000001-elder-male-01_leather",
+        "CIT-SPC-000001-elder-male-01_trouser",
+        "CIT-SPC-000001-elder-male-01_hair",
+        "CIT-SPC-000001-elder-male-01_eye",
+        "CIT-SPC-000001-elder-male-01_iris",
+        "CIT-SPC-000001-elder-male-01_fastener",
+        "CIT-SPC-000001-elder-male-01_lip",
+        "CIT-SPC-000001-elder-male-01_cloth_seam",
+        "CIT-SPC-000001-elder-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-elder-male-01_skin",
+          "CIT-SPC-000001-elder-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-elder-male-01_hair",
+          "CIT-SPC-000001-elder-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-elder-male-01_woven_overgarment",
+          "CIT-SPC-000001-elder-male-01_trouser",
+          "CIT-SPC-000001-elder-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-elder-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-elders.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+      "sha256": "497fd396c5cdbe8a9f39b8b6b22e5a2b89c4fc665fc677d48ec1d7ae3c9dc0bd",
+      "bytes": 109424,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "4913d98b7dacb5120042be86a1e8571bda363898740fa7173495e4f1da75b114",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-elder-male-02",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.7223,
+      "body_frame": 0.12068,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-elder-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-elder-male-02__R0",
+        "CIT-SPC-000001-elder-male-02__R1"
+      ],
+      "triangles": [
+        1394,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-elder-male-02_woven_overgarment",
+        "CIT-SPC-000001-elder-male-02_skin",
+        "CIT-SPC-000001-elder-male-02_leather",
+        "CIT-SPC-000001-elder-male-02_trouser",
+        "CIT-SPC-000001-elder-male-02_hair",
+        "CIT-SPC-000001-elder-male-02_eye",
+        "CIT-SPC-000001-elder-male-02_iris",
+        "CIT-SPC-000001-elder-male-02_fastener",
+        "CIT-SPC-000001-elder-male-02_lip",
+        "CIT-SPC-000001-elder-male-02_cloth_seam",
+        "CIT-SPC-000001-elder-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-elder-male-02_skin",
+          "CIT-SPC-000001-elder-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-elder-male-02_hair",
+          "CIT-SPC-000001-elder-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-elder-male-02_woven_overgarment",
+          "CIT-SPC-000001-elder-male-02_trouser",
+          "CIT-SPC-000001-elder-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-elder-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-elders.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+      "sha256": "9acc35ef39db7e1cd62c544febfe93922c922c587489f5ca3876efb89a30a68c",
+      "bytes": 111832,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "c341b7ead020bca1c96cc5de3d4ff15c48abfca73d364791b7f934a2fb5b6abd",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-elder-female-01",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.5531,
+      "body_frame": 0.10653,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-elder-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-elder-female-01__R0",
+        "CIT-SPC-000001-elder-female-01__R1"
+      ],
+      "triangles": [
+        1358,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-elder-female-01_woven_overgarment",
+        "CIT-SPC-000001-elder-female-01_skin",
+        "CIT-SPC-000001-elder-female-01_leather",
+        "CIT-SPC-000001-elder-female-01_trouser",
+        "CIT-SPC-000001-elder-female-01_hair",
+        "CIT-SPC-000001-elder-female-01_eye",
+        "CIT-SPC-000001-elder-female-01_iris",
+        "CIT-SPC-000001-elder-female-01_fastener",
+        "CIT-SPC-000001-elder-female-01_lip",
+        "CIT-SPC-000001-elder-female-01_cloth_seam",
+        "CIT-SPC-000001-elder-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-elder-female-01_skin",
+          "CIT-SPC-000001-elder-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-elder-female-01_hair",
+          "CIT-SPC-000001-elder-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-elder-female-01_woven_overgarment",
+          "CIT-SPC-000001-elder-female-01_trouser",
+          "CIT-SPC-000001-elder-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-elder-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-elders.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+      "sha256": "87ae39f8e4ecd43671da034c695d00140fc7fa3c04f50efd8a7f89202dfb8d65",
+      "bytes": 110816,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "bf430a1f78272694ecc20c63fe5331ca05b3864aada6c480b14230df2686c885",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-elder-female-02",
+      "species_id": "SPC-000001",
+      "stage": "elder",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.6383,
+      "body_frame": 0.1166,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-elder-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-elder-female-02__R0",
+        "CIT-SPC-000001-elder-female-02__R1"
+      ],
+      "triangles": [
+        1430,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-elder-female-02_woven_overgarment",
+        "CIT-SPC-000001-elder-female-02_skin",
+        "CIT-SPC-000001-elder-female-02_leather",
+        "CIT-SPC-000001-elder-female-02_trouser",
+        "CIT-SPC-000001-elder-female-02_hair",
+        "CIT-SPC-000001-elder-female-02_eye",
+        "CIT-SPC-000001-elder-female-02_iris",
+        "CIT-SPC-000001-elder-female-02_fastener",
+        "CIT-SPC-000001-elder-female-02_lip",
+        "CIT-SPC-000001-elder-female-02_cloth_seam",
+        "CIT-SPC-000001-elder-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-elder-female-02_skin",
+          "CIT-SPC-000001-elder-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-elder-female-02_hair",
+          "CIT-SPC-000001-elder-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-elder-female-02_woven_overgarment",
+          "CIT-SPC-000001-elder-female-02_trouser",
+          "CIT-SPC-000001-elder-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-elder-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-elders.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+      "sha256": "09ba939c9922dc57330b86a1f7a773ae2865d3060af44e1bbd467db6e4e8e90c",
+      "bytes": 113196,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "df3e013f0ec7128005927194353a277d00343b76b76e47cb46b513963acf0997",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    }
+  ],
+  "qa": {
+    "gltf_static_assertions": 100,
+    "unique_r0_position_payloads": 4,
+    "godot_version": "4.8",
+    "physical_android_performance_verified": false,
+    "godot_assertions": 312,
+    "godot_archetypes_imported": 4,
+    "godot_failed": 0,
+    "contact_sheet": "assets/qa/citizens/human_elders_gallery.jpg"
+  }
+}
