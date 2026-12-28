@@ -54,6 +54,8 @@ func _start_native_world()->void:
 	# The native scene owns its own checkpoint and clock; no planetary-session
 	# metadata or independent workshop is opened in this path.
 	storage.apply_graphics(menu.settings,get_viewport())
+	if requested.has_method("set_graphics_preferences"):
+		requested.call("set_graphics_preferences",storage.graphics_preferences(menu.settings).duplicate(true))
 	menu.hide()
 	world=requested
 	add_child(world)

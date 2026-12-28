@@ -8,10 +8,14 @@ const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
+const NativeRegionalMap=preload("res://game/scripts/native_regional_map.gd")
+const NativeCover=preload("res://game/scripts/native_decorative_cover.gd")
+const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
 const NativeRecipeGuide=preload("res://game/scripts/native_recipe_guide.gd")
 const NativeManagementPanel=preload("res://game/scripts/native_management_panel.gd")
+const NativeOnboardingGuide=preload("res://game/scripts/native_onboarding_guide.gd")
 const NativeTime=preload("res://game/scripts/native_time_controller.gd")
 const TIME_VIEW_INTERVAL:=0.25
 const CELL_M:=100.0
@@ -34,6 +38,12 @@ var visual_nodes:Dictionary={}
 var visual_jobs:Array[Dictionary]=[]
 var terrain_stream:=NativeChunkStream.new()
 var structure_presenter:=NativeStructurePresenter.new()
+var decorative_cover:=NativeCover.new()
+var regional_map:=NativeRegionalMap.new()
+var _regional_map_button:Button
+var _site_receipt_day:=-1
+var _site_receipt_world:=""
+var graphics_preferences:Dictionary=Graphics.default_preferences()
 var terrain_nodes:Dictionary={}
 var render_origin_cell:=Vector2i.ZERO
 var _camera_view_dirty:=false
@@ -42,6 +52,7 @@ var chunk_detail:Dictionary={}
 var _pending_chunk_detail:Variant=null
 var _chunk_detail_label:Label
 var management_panel:Control
+var onboarding_guide:Control
 var native_recipe_guide:VBoxContainer
 var selected_id:=""
 var inspect_close:=false
@@ -96,6 +107,7 @@ func _ready()->void:
 	_terrain_root=Node3D.new();_terrain_root.name="NativeTerrain";add_child(_terrain_root)
 	_citizens=Node3D.new();_citizens.name="NativeCitizens";add_child(_citizens)
 	structure_presenter.name="NativeStructureSymbols";add_child(structure_presenter)
+	decorative_cover.name="NativeDecorativeCover";add_child(decorative_cover)
 	_camera=Camera3D.new();_camera.projection=Camera3D.PROJECTION_ORTHOGONAL;_camera.size=220.0;_camera.far=12000.0;add_child(_camera)
 	_focus_camera(Vector3.ZERO)
 	var environment:=WorldEnvironment.new();var env:=Environment.new()
@@ -105,6 +117,11 @@ func _ready()->void:
 	_build_ui()
 	if not resolver.load_catalog():_message("Citizen registry unavailable: "+resolver.error)
 	else:_message("Start a canonical native local world or load its checkpoint.")
+
+func set_graphics_preferences(preferences:Dictionary)->void:
+	if not Graphics.is_valid(preferences):return
+	graphics_preferences=Graphics.normalize(preferences)
+	if is_inside_tree() and _camera!=null:_schedule_cover()
 
 func _button(parent:Control,label:String,callback:Callable)->Button:
 	var b:=Button.new();b.text=label;b.custom_minimum_size.y=48;b.pressed.connect(callback);parent.add_child(b);return b
@@ -184,14 +201,22 @@ func _build_ui()->void:
 	NativeManagementPanel.heading(stack,"Native terrain")
 	NativeManagementPanel.hint(stack,"Move the camera to a location and inspect its current native terrain and available raw stock.")
 	_button(stack,"Inspect terrain here",inspect_chunk_here)
+	_regional_map_button=_button(stack,"Regional map",open_regional_map);_regional_map_button.name="OpenNativeRegionalMap"
 	_chunk_detail_label=Label.new();_chunk_detail_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_chunk_detail_label.text="Inspect a native chunk for known terrain and stock.";stack.add_child(_chunk_detail_label)
-	_notice=NativeManagementPanel.hint(stack,"Native 100 m tile / 3.2 km chunk classes, streamed near camera. Flat visual surface, no native elevation data. Structure models are symbolic cell diagrams, not surveyed placements or exact building types. Spherical workshop inactive.")
+	_notice=NativeManagementPanel.hint(stack,"Native 100 m tile / 3.2 km chunk classes, streamed near camera. Flat visual surface, no native elevation data. Trees, reeds, grass and stones are decorative terrain cover only, not resources or species. Structure models are symbolic cell diagrams, not surveyed placements or exact building types. Spherical workshop inactive.")
 	native_recipe_guide=NativeRecipeGuide.new()
 	management_panel.page(3).add_child(native_recipe_guide)
 	native_recipe_guide.configure(func():
 		return {"session":session,"actor":selected_id,"site":selected_site_id,"busy":pending_step or current_page.get("day",-1)!=session.last_state.get("day",-2) or time_controller.is_advancing() or _leaving},func(message):
 		_refresh_site_state();_message(message))
+	onboarding_guide=NativeOnboardingGuide.new()
+	onboarding_guide.configure(root,panel,management_panel,_onboarding_state,_onboarding_receipts,func(id:String):
+		if settlements.has(id) and selected_site_id==id:focus_native_cell(settlements[id].native_cell))
+	regional_map.configure(root)
+	regional_map.focus_requested.connect(func(cell:Vector2i):focus_native_cell(cell))
+	regional_map.closed.connect(func():
+		_gestures.reset(true);_show_local_render(true))
 	_update_buttons()
 
 func _message(msg:String)->void:
@@ -253,6 +278,7 @@ func _update_buttons()->void:
 	_save.disabled=not active or _leaving
 	_update_time_caption()
 	_inspect.disabled=selected_id.is_empty()
+	_regional_map_button.disabled=not active or terrain_nodes.is_empty()
 	_suggest.disabled=not active or busy or selected_id.is_empty()
 	if _autonomy_box!=null:
 		_autonomy_box.disabled=not active or busy
@@ -307,7 +333,7 @@ func _rebase_for_cell(cell:Vector2i)->void:
 	var delta:=next-render_origin_cell
 	if not terrain_stream.rebase(next):return
 	render_origin_cell=next
-	structure_presenter.rebase(next)
+	structure_presenter.rebase(next);decorative_cover.rebase(next)
 	_camera_focus-=Vector3(float(delta.x)*CELL_M,0,float(delta.y)*CELL_M)
 	for key in marker_nodes:
 		if is_instance_valid(marker_nodes[key]):marker_nodes[key].position=render_position(key)+Vector3(0,3,0)
@@ -336,7 +362,31 @@ func _load_terrain()->bool:
 	var result:=terrain_stream.pump(true)
 	return result.ok and not terrain_nodes.is_empty()
 
+func _schedule_cover()->void:
+	if session.last_state.is_empty() or session.last_state.get("pending_days",1)>0:return
+	decorative_cover.schedule(terrain_nodes,session.world_key,camera_native_cell(),render_origin_cell,str(graphics_preferences.profile))
+
+func open_regional_map()->bool:
+	if session.last_state.is_empty() or terrain_nodes.is_empty():return false
+	_gestures.reset(true)
+	if not regional_map.open_map(session.world_key,camera_native_cell(),terrain_nodes):return false
+	_show_local_render(false);_update_map_markers()
+	return true
+
+func _show_local_render(enabled:bool)->void:
+	_terrain_root.visible=enabled;_citizens.visible=enabled
+	structure_presenter.visible=enabled;decorative_cover.visible=enabled
+
+func _update_map_markers()->void:
+	if not regional_map.visible or session.last_state.get("pending_days",1)>0 or current_page.get("day",-1)!=session.last_state.get("day",-2):return
+	var known_sites:Dictionary=settlements if _site_receipt_day==int(current_page.day) and _site_receipt_world==session.world_key else {}
+	regional_map.markers(rows,known_sites,int(current_page.day))
+
 func _service_terrain()->void:
+	# One shared per-frame native chunk query budget. The map is modal and
+	# uses only completed-day native classes, not stock. Local requests wait.
+	if regional_map.visible:
+		_update_map_markers();regional_map.service(session);return
 	if session.last_state.is_empty() or session.last_state.get("pending_days",1)>0:return
 	var result:=terrain_stream.pump()
 	if result.get("loaded",0)>0 and not selected_id.is_empty():_refresh_details(false)
@@ -372,7 +422,8 @@ Native integer game units (stock/capacity; not kg):
 ".join(rows_text)]
 
 func _reset_stream()->void:
-	structure_presenter.clear_view()
+	structure_presenter.clear_view();decorative_cover.clear_view();regional_map.reset_world()
+	_site_receipt_day=-1;_site_receipt_world=""
 	render_origin_cell=Vector2i.ZERO
 	current_page={}
 	_camera_focus=Vector3.ZERO
@@ -554,6 +605,8 @@ func _process(delta:float)->void:
 			_time_view_dirty=false
 			if not _refresh_complete():time_controller.pause()
 	_service_terrain()
+	_schedule_cover()
+	decorative_cover.service()
 	_service_visuals()
 	structure_presenter.service()
 	_update_buttons()
@@ -613,6 +666,7 @@ func _save_and_leave(directory:String=ProjectSettings.globalize_path("user://nat
 		_leave_dialog.popup_centered()
 
 func _request_exit()->void:
+	if regional_map.visible:regional_map.close_map();return
 	if not is_instance_valid(_leave_dialog) or _leaving:return
 	_pause_native_time(false)
 	var c:=time_controller.snapshot()
@@ -621,9 +675,11 @@ func _request_exit()->void:
 	_leave_dialog.popup_centered()
 
 func _input(event:InputEvent)->void:
+	if regional_map.visible:return
 	_gestures.observe(event)
 
 func _unhandled_input(event:InputEvent)->void:
+	if regional_map.visible:return
 	if _camera==null or (is_instance_valid(_leave_dialog) and _leave_dialog.visible):return
 	var gesture:=_gestures.accept(event)
 	if gesture.is_empty():return
@@ -654,10 +710,41 @@ func _unhandled_input(event:InputEvent)->void:
 		inspect_close=false;refresh_visuals()
 
 func _notification(what:int)->void:
-	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:_gestures.reset(true)
+	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		_gestures.reset(true);regional_map.cancel_gestures()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED] and time_controller.is_active():
 		_pause_native_time(false);_message("Native time paused for application background")
-	if what==NOTIFICATION_WM_GO_BACK_REQUEST:_request_exit()
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		if regional_map.visible:regional_map.close_map()
+		elif is_instance_valid(onboarding_guide) and onboarding_guide.is_open():onboarding_guide.close_guide()
+		elif is_instance_valid(management_panel) and management_panel.panel.visible:management_panel.close_drawer()
+		else:_request_exit()
+# Onboarding projection only: copied state and bounded idle-day read receipts.
+func _onboarding_state()->Dictionary:
+	if session.last_state.is_empty():return {}
+	var state:=session.last_state
+	var site:Dictionary=settlements.get(selected_site_id,{}).duplicate(true)
+	var actor:Dictionary=rows.get(selected_id,{})
+	var raw:Dictionary=raw_rows.get(selected_id,{})
+	var actor_here:bool=not actor.is_empty() and not site.is_empty() and int(raw.get("age",0))>=18 and actor.get("native_cell") == site.get("native_cell")
+	var busy:bool=pending_step or int(state.get("pending_days",0))>0 or current_page.get("day",-1)!=state.get("day",-2) or time_controller.is_advancing() or _leaving
+	return {"world":session.world_key,"hash":state.get("hash",""),"day":int(state.get("day",0)),"humans":int(state.get("humans",0)),"game_over":bool(state.get("game_over",false)),"busy":busy,"site":site,"actor_here":actor_here,"actor_id":selected_id,"tracked":_tracked_task}
+
+func _onboarding_receipts()->Dictionary:
+	var view:=_onboarding_state()
+	if view.is_empty() or view.busy:return {}
+	var data:Dictionary={"policy":session.autonomy_status()}
+	if not _tracked_task.is_empty():data["supply"]=session.supply_status(_tracked_task)
+	if view.site.get("shelter",false):
+		var recipes:=session.recipes_native()
+		if recipes.get("ok",false) and recipes.rows.size()==17:data["hand_tool"]=recipes.rows[0].duplicate(true)
+		var jobs:=session.processing_page(0,20)
+		if jobs.get("ok",false):
+			for job in jobs.rows:
+				if job.site==selected_site_id and int(job.recipe)==0 and int(job.state)==1:data["hand_tool_job"]=job.duplicate(true)
+	return data
+
+
 func _resource_text(items:Array)->String:
 	var values:Array[String]=[]
 	for item in items:
@@ -674,8 +761,10 @@ func _refresh_site_state()->void:
 	if _site_list==null:return
 	var policy:=session.autonomy_status();var page:=session.settlement_page()
 	if not policy.ok or not page.ok:
+		_site_receipt_day=-1;_site_receipt_world=""
 		structure_presenter.clear_view()
 		_site_detail.text="Native settlement data unavailable.";return
+	_site_receipt_day=int(page.day);_site_receipt_world=str(page.world_key)
 	_autonomy_box.set_pressed_no_signal(policy.autonomy)
 	_camp_box.set_pressed_no_signal(policy.camp_reserves)
 	settlements.clear()

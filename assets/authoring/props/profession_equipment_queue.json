@@ -1,0 +1,290 @@
+[
+  {
+    "queue_id": "JOB-EQ-001",
+    "name": "Stethoscope",
+    "profession_reference": "1 \u00b7 Doctor",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000221",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-002",
+    "name": "Blood pressure cuff",
+    "profession_reference": "6 \u00b7 Registered nurse",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000222",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-003",
+    "name": "Defibrillator",
+    "profession_reference": "27 \u00b7 Critical care nurse",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000223",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-004",
+    "name": "Examination couch",
+    "profession_reference": "1 \u00b7 Doctor",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000224",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-005",
+    "name": "Dental chair",
+    "profession_reference": "37 \u00b7 Dentist",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000225",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-006",
+    "name": "Ultrasound console",
+    "profession_reference": "65 \u00b7 Sonographer",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000226",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-007",
+    "name": "Dialysis machine",
+    "profession_reference": "61 \u00b7 Nephrologist",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000227",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-008",
+    "name": "Optometry trial frame",
+    "profession_reference": "60 \u00b7 Optometrist",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000228",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-009",
+    "name": "Therapy bars",
+    "profession_reference": "45 \u00b7 Physiotherapist",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000229",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-010",
+    "name": "Audiometer",
+    "profession_reference": "48 \u00b7 Audiologist",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000230",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-011",
+    "name": "X-ray gantry",
+    "profession_reference": "64 \u00b7 Radiographer",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000231",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-012",
+    "name": "Pathology microscope",
+    "profession_reference": "69 \u00b7 Pathologist",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000232",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-013",
+    "name": "Laboratory centrifuge",
+    "profession_reference": "84 \u00b7 Pharmaceutical chemist",
+    "station_reference": "PBL-000190",
+    "id": "PMC-000233",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-014",
+    "name": "Fire hose reel",
+    "profession_reference": "513 \u00b7 Firefighter",
+    "station_reference": "PBL-000134",
+    "id": "PMC-000234",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-015",
+    "name": "Fire extinguisher",
+    "profession_reference": "516 \u00b7 Fire prevention inspector",
+    "station_reference": "PBL-000134",
+    "id": "PMC-000235",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-016",
+    "name": "Theodolite",
+    "profession_reference": "284 \u00b7 Land surveyor",
+    "station_reference": "PBL-000148",
+    "id": "PMC-000236",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-017",
+    "name": "Survey tripod",
+    "profession_reference": "260 \u00b7 Mine surveyor",
+    "station_reference": "BLD-000182",
+    "id": "PMC-000237",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-018",
+    "name": "Chalkboard",
+    "profession_reference": "548 \u00b7 Teacher",
+    "station_reference": "PBL-000045",
+    "id": "PMC-000238",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-019",
+    "name": "Gavel",
+    "profession_reference": "527 \u00b7 Judge",
+    "station_reference": "BLD-006861",
+    "id": "PMC-000239",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-020",
+    "name": "Cash register",
+    "profession_reference": "447 \u00b7 Cashier",
+    "station_reference": "PBL-000071",
+    "id": "PMC-000240",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-021",
+    "name": "Barcode scanner",
+    "profession_reference": "447 \u00b7 Cashier",
+    "station_reference": "PBL-000071",
+    "id": "PMC-000241",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-022",
+    "name": "Postal scale",
+    "profession_reference": "484 \u00b7 Mail sorter",
+    "station_reference": "PBL-000057",
+    "id": "PMC-000242",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-023",
+    "name": "Mailbag",
+    "profession_reference": "484 \u00b7 Mail sorter",
+    "station_reference": "PBL-000057",
+    "id": "PMC-000243",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-024",
+    "name": "Broadcast microphone",
+    "profession_reference": "616 \u00b7 Broadcaster",
+    "station_reference": "BLD-006981",
+    "id": "PMC-000244",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-025",
+    "name": "Mixing console",
+    "profession_reference": "617 \u00b7 Radio presenter",
+    "station_reference": "BLD-006981",
+    "id": "PMC-000245",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-026",
+    "name": "Optical telescope",
+    "profession_reference": "576 \u00b7 Astronomer",
+    "station_reference": "PBL-000052",
+    "id": "PMC-000246",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-027",
+    "name": "Weather balloon",
+    "profession_reference": "584 \u00b7 Meteorologist",
+    "station_reference": "BLD-006296",
+    "id": "PMC-000247",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-028",
+    "name": "Soldering iron",
+    "profession_reference": "602 \u00b7 Radio technician",
+    "station_reference": "PBL-000145",
+    "id": "PMC-000248",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-029",
+    "name": "Oscilloscope",
+    "profession_reference": "329 \u00b7 Electrical engineer",
+    "station_reference": "PBL-000157",
+    "id": "PMC-000249",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-030",
+    "name": "Potter's wheel",
+    "profession_reference": "296 \u00b7 Potter",
+    "station_reference": "BLD-000040",
+    "id": "PMC-000250",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-031",
+    "name": "Wheelchair",
+    "profession_reference": "51 \u00b7 Rehabilitation nurse",
+    "station_reference": "PBL-000039",
+    "id": "PMC-000251",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-032",
+    "name": "Film camera",
+    "profession_reference": "621 \u00b7 Camera operator",
+    "station_reference": "BLD-007031",
+    "id": "PMC-000252",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-033",
+    "name": "Violin",
+    "profession_reference": "627 \u00b7 Musician",
+    "station_reference": "BLD-007011",
+    "id": "PMC-000253",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-034",
+    "name": "Dispatch console",
+    "profession_reference": "25 \u00b7 Emergency dispatcher",
+    "station_reference": "PBL-000040",
+    "id": "PMC-000254",
+    "disposition": "new"
+  },
+  {
+    "queue_id": "JOB-EQ-035",
+    "name": "Welding mask",
+    "profession_reference": "249 \u00b7 Welder",
+    "station_reference": "PBL-000151",
+    "id": "WEA-000151",
+    "disposition": "reuse"
+  },
+  {
+    "queue_id": "JOB-EQ-036",
+    "name": "Ambulance stretcher",
+    "profession_reference": "24 \u00b7 Ambulance driver",
+    "station_reference": "PBL-000040",
+    "id": "PMC-000255",
+    "disposition": "new"
+  }
+]

@@ -80,11 +80,12 @@ def main():
         # Day-1 screenshot: close-up choice reaches real actor model on loaded native state.
         inspected=wait(process,'ORIGINFALL_NATIVE_STATE ',90,lambda x:valid_founders(x,1) and x.get('inspect_close') is True and x.get('sequence',0)>restored['sequence'])
         screenshot(out/'native_restored_day1.png')
+        frame_sample=wait(process,'ORIGINFALL_NATIVE_FRAME_SAMPLE ',90,lambda x:x.get('hash')==restored['hash'] and x.get('day')==1 and x.get('sample_count',0)>0 and x.get('window_ms',0)>=8000)
         logs=logs_for_pid(process)
         if re.search(r'(SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|Unable to load GDExtension)',logs):raise RuntimeError('Native game reported runtime failure')
         mem=shell('dumpsys','meminfo',APP,timeout=60);(out/'meminfo.txt').write_text(mem)
         match=re.search(r'TOTAL PSS:\s*(\d+)',mem) or re.search(r'^\s*TOTAL\s+(\d+)',mem,re.M)
-        context.update(ok=True,status='runtime_verified',initial=initial,day1=day1,day2=day2,restored=restored,inspected=inspected,save=saved,total_pss_kib=int(match.group(1)) if match else None,elapsed_s=round(time.monotonic()-started,3),test_path='actual APK install and adb menu/touch -> five canonical founders -> advance day -> save -> advance -> restore same native hash')
+        context.update(ok=True,status='runtime_verified',initial=initial,day1=day1,day2=day2,restored=restored,inspected=inspected,frame_observation=frame_sample,save=saved,total_pss_kib=int(match.group(1)) if match else None,elapsed_s=round(time.monotonic()-started,3),test_path='actual APK install and adb menu/touch -> five canonical founders -> advance day -> save -> advance -> restore same native hash')
         print('ANDROID_INTEGRATED_RUNTIME_OK',api,day1['hash'])
     except Exception as exc:
         context.update(ok=False,status='failed',error=str(exc))

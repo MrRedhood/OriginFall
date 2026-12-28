@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (28 December 2026): 4,203 distinct checked primary assets.** Includes 4,065 noncitizen primaries and 138 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). The 126 existing citizen archetypes were subsequently refined without introducing duplicate primary IDs; see the citizen visual status. Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (28 December 2026): 4,238 distinct checked primary assets.** Includes 4,100 noncitizen primaries and 138 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). The 126 existing citizen archetypes were subsequently refined without introducing duplicate primary IDs; see the citizen visual status. Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (public; visibility changed by owner)  
 **Branch:** `main`  
@@ -67,46 +67,46 @@ Pending effects for 54 magical professions. Queue keys are planning references. 
 
 ## OriginAI profession equipment
 
-36 pending props added after the checkpoint above. All 258 original workplace references in the initial 663-role catalog appear in the completed register. These props lack a named match. Check existing kits and vehicle submeshes before modeling. Reuse compatible parts where possible. Queue keys are planning references only. The workplace column gives one placement example per prop.
+36 profession-equipment references resolved: 35 original independent exterior/reference props and one existing welding-mask reuse. See [verified source and QA](docs/assets/profession_equipment_status.md). All 258 original workplace references in the initial 663-role catalog appear in the completed register. All prior named matches were audited; one existing face-shield visual reused and 35 distinct new models accepted. These are reference-only equipment, not assigned jobs or playable interiors. Queue keys are planning references only. The workplace column gives one placement example per prop.
 
-| Pending key | Prop | Profession ID and user | Workplace |
+| Checked queue key and canonical visual | Prop | Profession ID and intended user | Workplace reference |
 |---|---|---|---|
-| JOB-EQ-001 | Stethoscope | 1 · Doctor | PBL-000039 |
-| JOB-EQ-002 | Blood pressure cuff | 6 · Registered nurse | PBL-000039 |
-| JOB-EQ-003 | Defibrillator | 27 · Critical care nurse | PBL-000039 |
-| JOB-EQ-004 | Examination couch | 1 · Doctor | PBL-000039 |
-| JOB-EQ-005 | Dental chair | 37 · Dentist | PBL-000039 |
-| JOB-EQ-006 | Ultrasound console | 65 · Sonographer | PBL-000039 |
-| JOB-EQ-007 | Dialysis machine | 61 · Nephrologist | PBL-000039 |
-| JOB-EQ-008 | Optometry trial frame | 60 · Optometrist | PBL-000039 |
-| JOB-EQ-009 | Therapy bars | 45 · Physiotherapist | PBL-000039 |
-| JOB-EQ-010 | Audiometer | 48 · Audiologist | PBL-000039 |
-| JOB-EQ-011 | X-ray gantry | 64 · Radiographer | PBL-000039 |
-| JOB-EQ-012 | Pathology microscope | 69 · Pathologist | PBL-000039 |
-| JOB-EQ-013 | Laboratory centrifuge | 84 · Pharmaceutical chemist | PBL-000190 |
-| JOB-EQ-014 | Fire hose reel | 513 · Firefighter | PBL-000134 |
-| JOB-EQ-015 | Fire extinguisher | 516 · Fire prevention inspector | PBL-000134 |
-| JOB-EQ-016 | Theodolite | 284 · Land surveyor | PBL-000148 |
-| JOB-EQ-017 | Survey tripod | 260 · Mine surveyor | BLD-000182 |
-| JOB-EQ-018 | Chalkboard | 548 · Teacher | PBL-000045 |
-| JOB-EQ-019 | Gavel | 527 · Judge | BLD-006861 |
-| JOB-EQ-020 | Cash register | 447 · Cashier | PBL-000071 |
-| JOB-EQ-021 | Barcode scanner | 447 · Cashier | PBL-000071 |
-| JOB-EQ-022 | Postal scale | 484 · Mail sorter | PBL-000057 |
-| JOB-EQ-023 | Mailbag | 484 · Mail sorter | PBL-000057 |
-| JOB-EQ-024 | Broadcast microphone | 616 · Broadcaster | BLD-006981 |
-| JOB-EQ-025 | Mixing console | 617 · Radio presenter | BLD-006981 |
-| JOB-EQ-026 | Optical telescope | 576 · Astronomer | PBL-000052 |
-| JOB-EQ-027 | Weather balloon | 584 · Meteorologist | BLD-006296 |
-| JOB-EQ-028 | Soldering iron | 602 · Radio technician | PBL-000145 |
-| JOB-EQ-029 | Oscilloscope | 329 · Electrical engineer | PBL-000157 |
-| JOB-EQ-030 | Potter's wheel | 296 · Potter | BLD-000040 |
-| JOB-EQ-031 | Wheelchair | 51 · Rehabilitation nurse | PBL-000039 |
-| JOB-EQ-032 | Film camera | 621 · Camera operator | BLD-007031 |
-| JOB-EQ-033 | Violin | 627 · Musician | BLD-007011 |
-| JOB-EQ-034 | Dispatch console | 25 · Emergency dispatcher | PBL-000040 |
-| JOB-EQ-035 | Welding mask | 249 · Welder | PBL-000151 |
-| JOB-EQ-036 | Ambulance stretcher | 24 · Ambulance driver | PBL-000040 |
+| ✅ JOB-EQ-001 (PMC-000221) | Stethoscope | 1 · Doctor | PBL-000039 |
+| ✅ JOB-EQ-002 (PMC-000222) | Blood pressure cuff | 6 · Registered nurse | PBL-000039 |
+| ✅ JOB-EQ-003 (PMC-000223) | Defibrillator | 27 · Critical care nurse | PBL-000039 |
+| ✅ JOB-EQ-004 (PMC-000224) | Examination couch | 1 · Doctor | PBL-000039 |
+| ✅ JOB-EQ-005 (PMC-000225) | Dental chair | 37 · Dentist | PBL-000039 |
+| ✅ JOB-EQ-006 (PMC-000226) | Ultrasound console | 65 · Sonographer | PBL-000039 |
+| ✅ JOB-EQ-007 (PMC-000227) | Dialysis machine | 61 · Nephrologist | PBL-000039 |
+| ✅ JOB-EQ-008 (PMC-000228) | Optometry trial frame | 60 · Optometrist | PBL-000039 |
+| ✅ JOB-EQ-009 (PMC-000229) | Therapy bars | 45 · Physiotherapist | PBL-000039 |
+| ✅ JOB-EQ-010 (PMC-000230) | Audiometer | 48 · Audiologist | PBL-000039 |
+| ✅ JOB-EQ-011 (PMC-000231) | X-ray gantry | 64 · Radiographer | PBL-000039 |
+| ✅ JOB-EQ-012 (PMC-000232) | Pathology microscope | 69 · Pathologist | PBL-000039 |
+| ✅ JOB-EQ-013 (PMC-000233) | Laboratory centrifuge | 84 · Pharmaceutical chemist | PBL-000190 |
+| ✅ JOB-EQ-014 (PMC-000234) | Fire hose reel | 513 · Firefighter | PBL-000134 |
+| ✅ JOB-EQ-015 (PMC-000235) | Fire extinguisher | 516 · Fire prevention inspector | PBL-000134 |
+| ✅ JOB-EQ-016 (PMC-000236) | Theodolite | 284 · Land surveyor | PBL-000148 |
+| ✅ JOB-EQ-017 (PMC-000237) | Survey tripod | 260 · Mine surveyor | BLD-000182 |
+| ✅ JOB-EQ-018 (PMC-000238) | Chalkboard | 548 · Teacher | PBL-000045 |
+| ✅ JOB-EQ-019 (PMC-000239) | Gavel | 527 · Judge | BLD-006861 |
+| ✅ JOB-EQ-020 (PMC-000240) | Cash register | 447 · Cashier | PBL-000071 |
+| ✅ JOB-EQ-021 (PMC-000241) | Barcode scanner | 447 · Cashier | PBL-000071 |
+| ✅ JOB-EQ-022 (PMC-000242) | Postal scale | 484 · Mail sorter | PBL-000057 |
+| ✅ JOB-EQ-023 (PMC-000243) | Mailbag | 484 · Mail sorter | PBL-000057 |
+| ✅ JOB-EQ-024 (PMC-000244) | Broadcast microphone | 616 · Broadcaster | BLD-006981 |
+| ✅ JOB-EQ-025 (PMC-000245) | Mixing console | 617 · Radio presenter | BLD-006981 |
+| ✅ JOB-EQ-026 (PMC-000246) | Optical telescope | 576 · Astronomer | PBL-000052 |
+| ✅ JOB-EQ-027 (PMC-000247) | Weather balloon | 584 · Meteorologist | BLD-006296 |
+| ✅ JOB-EQ-028 (PMC-000248) | Soldering iron | 602 · Radio technician | PBL-000145 |
+| ✅ JOB-EQ-029 (PMC-000249) | Oscilloscope | 329 · Electrical engineer | PBL-000157 |
+| ✅ JOB-EQ-030 (PMC-000250) | Potter's wheel | 296 · Potter | BLD-000040 |
+| ✅ JOB-EQ-031 (PMC-000251) | Wheelchair | 51 · Rehabilitation nurse | PBL-000039 |
+| ✅ JOB-EQ-032 (PMC-000252) | Film camera | 621 · Camera operator | BLD-007031 |
+| ✅ JOB-EQ-033 (PMC-000253) | Violin | 627 · Musician | BLD-007011 |
+| ✅ JOB-EQ-034 (PMC-000254) | Dispatch console | 25 · Emergency dispatcher | PBL-000040 |
+| ✅ JOB-EQ-035 (WEA-000151) | Welding mask | 249 · Welder | PBL-000151 |
+| ✅ JOB-EQ-036 (PMC-000255) | Ambulance stretcher | 24 · Ambulance driver | PBL-000040 |
 
 ## Approved scope
 

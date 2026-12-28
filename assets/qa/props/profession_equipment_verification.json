@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "new_primary_count": 35,
+  "reuse_count": 1,
+  "queue_count": 36,
+  "verified_checks": {
+    "binary": 2495,
+    "blender_source": 491,
+    "godot_runtime": 1338
+  },
+  "total_checks": 4324,
+  "baseline_audit": {
+    "completed_ids": 4203,
+    "nonbuilding_profile_records": 4097,
+    "exact_prior_visual_rows": 1904,
+    "prior_PMC_rows_preserved": 206,
+    "prior_icon_rows_preserved": 370,
+    "prior_icon_packs_preserved": 18
+  },
+  "packed_runtime_bytes": 2523184,
+  "source_blend_bytes": 3729504,
+  "icon_atlas_bytes": 730816,
+  "R0_triangles": [
+    300,
+    4092
+  ],
+  "R1_triangles": [
+    60,
+    716
+  ],
+  "physical_android_fps": "not measured",
+  "render_review": "Actual 35 authored Cycles R0 renders visually inspected; corrected ground-origin orientation for rod-first props and flexible curve articulation. Strategy view visual quality, not photorealistic; no internal components. PBR metallic/roughness materials without unique bitmap texture payload.",
+  "stage_policy": "GLB reference art is not staged into the simulation by default; no interior rendering, no fake medical or job functions; profiles and exact icon atlas can be added to reference catalog.",
+  "pack_sizes": {
+    "assets/runtime/machinery/Profession_Equipment_03.glb": 441920,
+    "assets/runtime/machinery/Profession_Equipment_04.glb": 428148,
+    "assets/runtime/machinery/Profession_Equipment_05.glb": 607084,
+    "assets/runtime/machinery/Profession_Equipment_02.glb": 507216,
+    "assets/runtime/machinery/Profession_Equipment_01.glb": 538816
+  }
+}

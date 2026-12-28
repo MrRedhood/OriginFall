@@ -13,13 +13,70 @@ func touch(index:int,pos:Vector2,down:bool)->void:
 func drag(index:int,pos:Vector2,relative:Vector2)->void:
 	var e:=InputEventScreenDrag.new();e.index=index;e.position=pos;e.relative=relative;e.device=0
 	Input.parse_input_event(e)
-func click(control:Control)->void:
-	var pos:=control.get_global_rect().get_center()
-	var a:=InputEventMouseButton.new();a.position=pos;a.global_position=pos;a.pressed=true;a.button_index=MOUSE_BUTTON_LEFT
-	Input.parse_input_event(a)
-	var b:=InputEventMouseButton.new();b.position=pos;b.global_position=pos;b.pressed=false;b.button_index=MOUSE_BUTTON_LEFT
-	Input.parse_input_event(b)
-	await process_frame
+func _inside_scroll(control:Button,scroll:ScrollContainer)->bool:
+	if not control.is_visible_in_tree() or control.disabled or not scroll.is_visible_in_tree():return false
+	var button_rect:=control.get_global_rect()
+	var clip:=scroll.get_global_rect().intersection(root.get_visible_rect())
+	# The full hit target should be in the clipping viewport, not just have
+	# nonzero geometry somewhere in an offscreen portion of the VBox.
+	var bar:=scroll.get_v_scroll_bar()
+	if bar.visible:clip.size.x=maxf(0.0,clip.size.x-bar.size.x)
+	return button_rect.size.x>0.0 and button_rect.size.y>0.0 and clip.grow(1.0).encloses(button_rect)
+
+func _move_cursor(pos:Vector2)->void:
+	var motion:=InputEventMouseMotion.new();motion.position=pos;motion.global_position=pos
+	Input.parse_input_event(motion)
+
+func click(control:Button,scroll:ScrollContainer)->bool:
+	# Real scroll layout, including RichTextLabel fit_content and clearance
+	# controls, can complete over several frames. At low FPS the old fixed
+	# two-frame delay captured an offscreen or stale button center.
+	var end:=Time.get_ticks_msec()+8000
+	var stable_since:=0
+	var stable_frames:=0
+	var previous:=Rect2()
+	var previous_scroll:=-1
+	while Time.get_ticks_msec()<end:
+		if not _inside_scroll(control,scroll):
+			scroll.ensure_control_visible(control)
+			stable_frames=0;stable_since=0
+			await process_frame
+			continue
+		var rect:=control.get_global_rect()
+		var offset:=scroll.scroll_vertical
+		if rect!=previous or offset!=previous_scroll:
+			stable_frames=0;stable_since=Time.get_ticks_msec()
+		previous=rect;previous_scroll=offset
+		_move_cursor(rect.get_center())
+		await process_frame
+		if not _inside_scroll(control,scroll) or control.get_global_rect()!=rect or scroll.scroll_vertical!=offset:
+			stable_frames=0;stable_since=0;continue
+		if root.gui_get_hovered_control()!=control:
+			stable_frames=0;stable_since=0;continue
+		if stable_since==0:stable_since=Time.get_ticks_msec()
+		stable_frames+=1
+		if stable_frames<3 or Time.get_ticks_msec()-stable_since<100:continue
+		# Observe, but do not emit, the real button signal. Send exactly one
+		# press/release pair after the viewport confirms the actual hit target.
+		var stable_ms:=Time.get_ticks_msec()-stable_since
+		var before_text:=control.text
+		var presses:Array[int]=[0]
+		var observed:=func():presses[0]+=1
+		control.pressed.connect(observed)
+		var pos:=rect.get_center()
+		var a:=InputEventMouseButton.new();a.position=pos;a.global_position=pos;a.pressed=true;a.button_index=MOUSE_BUTTON_LEFT
+		Input.parse_input_event(a)
+		var b:=InputEventMouseButton.new();b.position=pos;b.global_position=pos;b.pressed=false;b.button_index=MOUSE_BUTTON_LEFT
+		Input.parse_input_event(b)
+		await process_frame
+		control.pressed.disconnect(observed)
+		if presses[0]!=1:
+			print("TOUCH_CLICK_MISSED button=",before_text," rect=",rect," scroll=",offset," presses=",presses[0])
+		else:
+			print("TOUCH_GUI_HIT button=",before_text," stable_frames=",stable_frames," stable_ms=",stable_ms," max_fps=",Engine.max_fps)
+		return presses[0]==1
+	print("TOUCH_TARGET_UNSTABLE button=",control.text," rect=",control.get_global_rect()," clip=",scroll.get_global_rect()," offset=",scroll.scroll_vertical," hovered=",root.gui_get_hovered_control())
+	return false
 func wait_world(menu)->bool:
 	var end:=Time.get_ticks_msec()+150000
 	while Time.get_ticks_msec()<end:
@@ -36,7 +93,10 @@ func wait_quote(sc)->bool:
 		await create_timer(.05).timeout
 	return false
 func run()->void:
-	Input.use_accumulated_input=false;root.size=Vector2i(960,600);await process_frame
+	Input.use_accumulated_input=false;root.size=Vector2i(960,600)
+	# Optional real low-frame-rate regression run; does not mock events or state.
+	var slow_fps:=int(OS.get_environment("ORIGINFALL_QA_TOUCH_MAX_FPS"))
+	await process_frame
 	var menu=Controller.instantiate();root.add_child(menu);await process_frame
 	menu.menu.find_child("PlayButton",true,false).pressed.emit()
 	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false);seed.text="20261227";seed.text_changed.emit(seed.text)
@@ -44,6 +104,10 @@ func run()->void:
 	ck(await wait_world(menu),"actual menu launches deterministic world and local owners")
 	if menu.world==null or menu.world.workshop==null:quit(1);return
 	var sc=menu.world;sc.living.game_speed=0.0
+	# World launch applies the player's quality preferences first. Override
+	# the test-only frame cap after launch so the click phase actually runs
+	# with the requested slow frames.
+	if slow_fps>=5 and slow_fps<=60:Engine.max_fps=slow_fps
 	sc._toggle_workshop();var panel=sc.construction_panel
 	ck(panel.visible and panel.select_building_definition("BLD-000001") and await wait_quote(sc),"actual Build tab and both authoritative ghost markers visible")
 	var initial:Dictionary=sc.site_footprint.current.duplicate(true)
@@ -65,13 +129,12 @@ func run()->void:
 	var arrow:PackedVector3Array=sc.site_footprint.orientation_marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	ck(arrow.size()==9 and sc.site_footprint.marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==48,"bounded cardinal direction and exact perimeter")
 	# Use the actual scroll container and GUI button event, not a direct action call.
-	panel._tab_scroll.ensure_control_visible(panel._preview_action);await process_frame;await process_frame
-	await click(panel._preview_action)
+	ck(await click(panel._preview_action,panel._tab_scroll),"actual visible Cancel preview control receives exactly one GUI press")
 	ck(panel._preview_cancelled and sc.site_footprint.current.is_empty() and not sc.site_footprint.orientation_marker.visible,"real visible cancel button clears both ghost markers")
-	panel._tab_scroll.ensure_control_visible(panel._preview_action);await process_frame
-	await click(panel._preview_action)
+	ck(await click(panel._preview_action,panel._tab_scroll),"actual visible Resume preview control receives exactly one GUI press")
 	ck(not panel._preview_cancelled and await wait_quote(sc),"real resume button obtains fresh site quote")
 	ck(JSON.stringify(sc.workshop.production.snapshot()).sha256_text()==before_stock and JSON.stringify(sc.workshop.construction.snapshot()).sha256_text()==before_state,"cancel/resume no stock changes or phantom projects")
+	if slow_fps>=5 and slow_fps<=60:ck(Engine.max_fps==slow_fps,"requested test frame cap remains active throughout actual GUI clicks")
 	panel.hide();ck(not sc.site_footprint.marker.visible and not sc.site_footprint.orientation_marker.visible,"actual panel close clears both render-only meshes")
 	sc.world_return.emit();await process_frame;await process_frame
 	ck(menu.world==null and menu.menu.visible,"normal scene teardown")

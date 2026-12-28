@@ -3,6 +3,7 @@ extends Node3D
 ## Render-only view of immutable construction snapshots. No inventory or clock writes.
 ## Load existing allowlisted packs lazily; instantiate only a chosen mesh, never a whole scene.
 const Campus = preload("res://game/scripts/campus_catalog.gd")
+const Footpath = preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Beacon = preload("res://game/scripts/campus_beacon.gd")
 const MAX_VISIBLE:=48
 const MAX_CACHED_PACKS:=3
@@ -93,6 +94,13 @@ func bind_source(source)->bool:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
 		if (not id.begins_with("BLD-") and not id.begins_with("PBL-")) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
+		if id==Footpath.ID:
+			# The one approved gameplay-only terrain surface has no authored pack,
+			# and admits only the explicit read-only path-surface protocol.
+			if d.get("procedural_path")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_path":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if d.get("procedural_path",false):return false
 		# The authoritative catalog retains historical inherited art references
 		# for backward-compatible saves; only this renderer selects bespoke art.
 		if not approvals.has(str(d.pack_file)):return false
@@ -137,6 +145,10 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			pos.append(float(scalar))
 		seen[id]=true
 		var row:={"id":id,"definition_id":r.definition_id,"status":r.status,"condition":int(r.condition),"distance_m":float(r.distance_m),"position":pos,"orientation_deg":int(orientation)}
+		if r.definition_id==Footpath.ID:
+			if not Footpath.valid_surface(r.get("path_surface")):return {"ok":false}
+			row["path_surface"]=r.path_surface.duplicate(true)
+		elif r.has("path_surface"):return {"ok":false}
 		if r.has("labor_progress_bp"):
 			var progress:Variant=r.labor_progress_bp
 			if r.status not in ["planned","building"] or not _valid_number(progress) or float(progress)!=floorf(float(progress)) or progress<0 or progress>10000:return {"ok":false}
@@ -298,6 +310,25 @@ func _update_status_badges(rows:Array)->void:
 			if is_instance_valid(_status_badges[key]):_status_badges[key].hide();_status_badges[key].queue_free()
 			_status_badges.erase(key)
 
+func _render_footpath(row:Dictionary,pos:Vector3,yaw:float,state:String)->bool:
+	var key:=str(row.id)
+	var node:MeshInstance3D
+	if _visible_nodes.has(key):node=_visible_nodes[key]
+	else:
+		node=MeshInstance3D.new();node.name=key;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(node);_visible_nodes[key]=node
+	# Compare exact bounded sample arrays, not a collision-prone hash; rebasing
+	# changes node position but does not demand a replacement surface.
+	if node.mesh==null or node.get_meta("path_surface",[])!=row.path_surface:
+		var mesh:=Footpath.mesh_from_samples(row.path_surface)
+		if mesh==null:return false
+		node.mesh=mesh;node.set_meta("path_surface",row.path_surface.duplicate(true))
+		node.material_override=null
+		_apply_state(node,state)
+	elif str(_last_state.get(key,""))!=state:_apply_state(node,state)
+	node.position=pos;node.rotation.y=yaw
+	_last[key]=Footpath.ID+"_surface";_last_state[key]=state
+	return true
+
 func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	if _source==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m):return {"ok":false}
 	max_distance_m=clampf(max_distance_m,1,2000)
@@ -310,13 +341,16 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	var unresolved:=0
 	for row in result.rows:
 		var d:Dictionary=_visual_defs[row.definition_id]
-		var asset_id:=str(d.id)+"_"+_role(row,d,row.distance_m)
-		var pack:=str(d.pack_file)
 		var key:=str(row.id)
 		var state:=_view_state(row,d)
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
+		if row.definition_id==Footpath.ID:
+			if not _render_footpath(row,pos,yaw,state):unresolved+=1
+			continue
+		var asset_id:=str(d.id)+"_"+_role(row,d,row.distance_m)
+		var pack:=str(d.pack_file)
 		# Existing current-signature mesh survives pack eviction; don't reload it.
 		if _visible_nodes.has(key) and str(_last.get(key,""))==asset_id:
 			_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw

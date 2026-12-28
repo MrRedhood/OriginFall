@@ -40,7 +40,8 @@
 | Early timber and fibre stock | 8 | [Verified Stone Age stock exteriors](docs/assets/early_timber_fiber_001_status.md) |
 | Citizen visual archetypes | 138 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
 | Dedicated magic and science campuses | 15 | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
-| **TOTAL** | **4203** | **Unique primary IDs; LODs/aliases excluded** |
+| Civilian profession equipment | 35 | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| **TOTAL** | **4238** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4730,3 +4731,45 @@ Distinct age-specific visual models and motions; no additional simulated people 
 | ✅ | CIT-SPC-000001-young-child-female-02 | Human young child female 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
 | ✅ | CIT-SPC-000001-young-child-male-01 | Human young child male 01 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
 | ✅ | CIT-SPC-000001-young-child-male-02 | Human young child male 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+
+## Civilian profession equipment (29 December 2026)
+
+| Status | Stable ID | Name | Source |
+|---|---|---|---|
+| ✅ | PMC-000221 | Stethoscope | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000222 | Blood pressure cuff | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000223 | Defibrillator | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000224 | Examination couch | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000225 | Dental chair | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000226 | Ultrasound console | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000227 | Dialysis machine | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000228 | Optometry trial frame | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000229 | Therapy bars | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000230 | Audiometer | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000231 | X-ray gantry | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000232 | Pathology microscope | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000233 | Laboratory centrifuge | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000234 | Fire hose reel | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000235 | Fire extinguisher | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000236 | Theodolite | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000237 | Survey tripod | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000238 | Chalkboard | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000239 | Gavel | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000240 | Cash register | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000241 | Barcode scanner | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000242 | Postal scale | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000243 | Mailbag | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000244 | Broadcast microphone | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000245 | Mixing console | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000246 | Optical telescope | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000247 | Weather balloon | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000248 | Soldering iron | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000249 | Oscilloscope | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000250 | Potter's wheel | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000251 | Wheelchair | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000252 | Film camera | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000253 | Violin | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000254 | Dispatch console | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+| ✅ | PMC-000255 | Ambulance stretcher | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
+
+✅ JOB-EQ-035 reuses WEA-000151 Welding face shield; already counted, no second primary.

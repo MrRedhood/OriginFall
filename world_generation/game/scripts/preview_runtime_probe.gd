@@ -17,9 +17,13 @@ var _world_requested:int=-1
 var _qa_phase:=0
 var _world_seed_text:=""
 var _has_menu:=false
+var _render_frames:=0
+var _pending_menu_sig:=""
+var _pending_menu_at:=0
 
 func _ready()->void:
 	_started=Time.get_ticks_msec()
+	if OS.get_name()=="Android":RenderingServer.frame_post_draw.connect(func():_render_frames+=1)
 	_exit_after="--preview-probe-exit" in OS.get_cmdline_user_args()
 	print("ORIGINFALL_PREVIEW_PROBE_START ",JSON.stringify({"schema":1,"renderer_requested":"gl_compatibility","os":OS.get_name(),"debug":OS.is_debug_build(),"engine":str(Engine.get_version_info().get("string",""))}))
 
@@ -37,6 +41,15 @@ func _center(control:Control)->Array[int]:
 	var v:Vector2=control.get_screen_transform()*(control.size*0.5)
 	return [roundi(v.x),roundi(v.y)]
 
+func _menu_ready(sig:String,now:int)->bool:
+	if OS.get_name()!="Android":return true
+	# Activity launch and UI node creation precede the first visible rendered
+	# menu. Require real render frames and a stable menu layout before ADB tap.
+	if now-_started<2500 or _render_frames<3:return false
+	if sig!=_pending_menu_sig:
+		_pending_menu_sig=sig;_pending_menu_at=now;return false
+	return now-_pending_menu_at>=240
+
 func _menu_page(menu:Control,now:int)->void:
 	if now-_last_sample<180:return
 	_last_sample=now
@@ -46,7 +59,7 @@ func _menu_page(menu:Control,now:int)->void:
 	if play is Button and settings is Button and exit_button is Button and play.visible and play.size.x>1 and settings.size.x>1 and exit_button.size.x>1:
 		var payload={"schema":1,"play":_center(play),"settings":_center(settings),"exit":_center(exit_button),"window_px":[get_window().size.x,get_window().size.y]}
 		var sig="home:"+JSON.stringify(payload)
-		if sig!=_menu_sig:
+		if sig!=_menu_sig and _menu_ready(sig,now):
 			_menu_sig=sig;print("ORIGINFALL_MENU_HOME ",JSON.stringify(payload))
 		if _exit_after and _qa_phase==0:
 			_qa_phase=1;play.pressed.emit()
@@ -58,7 +71,7 @@ func _menu_page(menu:Control,now:int)->void:
 			start.button_down.connect(_mark_world_request)
 		var payload={"schema":1,"seed":_center(seed),"start":_center(start),"reference_seed_entered":seed.text=="20261227","start_enabled":not start.disabled,"window_px":[get_window().size.x,get_window().size.y]}
 		var sig="play:"+JSON.stringify(payload)
-		if sig!=_menu_sig:
+		if sig!=_menu_sig and _menu_ready(sig,now):
 			_menu_sig=sig;print("ORIGINFALL_MENU_PLAY ",JSON.stringify(payload))
 		if _exit_after and _qa_phase==1:
 			_qa_phase=2;seed.text="20261227";seed.text_changed.emit(seed.text);_mark_world_request();start.pressed.emit()

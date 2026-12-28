@@ -3,6 +3,8 @@ config_version=5
 [application]
 config/name="OriginFall Planet"
 config/icon="res://game/ui/preview_icon.svg"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.059, 0.087, 0.097, 1)
 config/quit_on_go_back=false
 run/main_scene="res://game/ui/world_menu_controller.tscn"
 [display]

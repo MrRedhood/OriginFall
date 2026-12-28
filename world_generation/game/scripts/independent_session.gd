@@ -64,7 +64,7 @@ func configure(w,catalog_override=null)->bool:
 	catalog=catalog_override if catalog_override!=null else ProductionCatalog.new()
 	var d=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	if not d is Dictionary or not catalog.valid:return false
-	definitions=preload("res://game/scripts/campus_catalog.gd").expand(d)
+	definitions=preload("res://game/scripts/pedestrian_path_catalog.gd").expand(preload("res://game/scripts/campus_catalog.gd").expand(d))
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)

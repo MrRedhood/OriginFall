@@ -7,6 +7,7 @@ const SAVE_SCHEMA := 3 # cardinal orientation, exact signed decimal seed
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
+const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
 const OCCUPATION_CELL_M := 4096.0
@@ -15,6 +16,7 @@ const MAX_VIEW_RADIUS_M:=2000.0
 const MAX_VIEW_ROWS:=48
 var _occupied_cells:Dictionary={}
 var _occupation_rank:=0
+var _path_layout_revision:=0 # derived read-only snap-cache invalidation; never persisted
 const MAX_CREW := 16
 const HOURS_PER_DAY := 8
 const MAX_ADVANCE_DAYS := 3660
@@ -72,6 +74,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_site_clearance=Callable()
 	_calendar_offset=int(production.get("clock"))-initial_day*24 if production.get("clock")!=null else 0
 	_view_binding_revision+=1
+	_path_layout_revision+=1
 	return true
 
 ## Enable mandatory site clearance for the actual independent-world owner.
@@ -88,12 +91,14 @@ func _index_occupation(id:String)->void:
 	if not _occupied_cells.has(key):_occupied_cells[key]={}
 	_occupied_cells[key][id]=_occupation_rank
 	_occupation_rank+=1
+	if row.definition_id==Footpath.ID:_path_layout_revision+=1
 
 func _unindex_occupation(id:String)->void:
 	var row:Dictionary=_records[id]
 	var key:=_occupation_cell(row.lat,row.lon)
 	if not _occupied_cells.has(key):return
 	_occupied_cells[key].erase(id)
+	if row.definition_id==Footpath.ID:_path_layout_revision+=1
 	if _occupied_cells[key].is_empty():_occupied_cells.erase(key)
 
 # For the known metric sphere, a site half-diagonal is at most sqrt(2)*1000m.
@@ -170,7 +175,11 @@ func _valid_def(r:Dictionary,production)->bool:
 	if not _whole(r.get("capacity",null)) or int(r.capacity)<0:return false
 	if not r.get("techs",null) is Array or not r.get("stages",null) is Array or r.stages.is_empty() or r.stages.size()>16 or not _valid_requirements(r.get("maintenance",null),production):return false
 	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge","freshwater_margin"]:return false
-	if not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	if id==Footpath.ID:
+		# Only the exact gameplay-only path is allowed without a verified GLB.
+		# Never accept an arbitrary synthetic asset/catalog entry.
+		if r!=Footpath.definition():return false
+	elif bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -211,6 +220,98 @@ func _site_dimensions(d:Dictionary,orientation_deg:int)->Array:
 	# Cardinal turns preserve the existing conservative terrain/spacing radius.
 	var dims:Array=[float(d.site_depth_m),float(d.site_width_m)] if orientation_deg in [90,270] else [float(d.site_width_m),float(d.site_depth_m)]
 	return dims
+## Metric tangent-plane offset in east/north metres. The distance authority
+## remains the existing world; the bearing handles date line/polar geography.
+func _site_offset(lat:float,lon:float,other_lat:float,other_lon:float)->Vector2:
+	var dist:float=_world.distance_m(lat,lon,other_lat,other_lon)
+	var dl:=fposmod(other_lon-lon+PI,TAU)-PI
+	var bearing:=atan2(sin(dl)*cos(other_lat),cos(lat)*sin(other_lat)-sin(lat)*cos(other_lat)*cos(dl))
+	return Vector2(dist*sin(bearing),dist*cos(bearing))
+
+func _path_half(orientation:int)->Vector2:
+	return Vector2(Footpath.LENGTH_M/2.0,Footpath.WIDTH_M/2.0) if orientation in [90,270] else Vector2(Footpath.WIDTH_M/2.0,Footpath.LENGTH_M/2.0)
+
+func _sites_overlap(a:Dictionary,b:Dictionary)->bool:
+	# All existing building/building pair rules retain the exact conservative
+	# circle test and the same one distance_m call as the previous owner.
+	var ap:bool=a.definition_id==Footpath.ID;var bp:bool=b.definition_id==Footpath.ID
+	if not ap and not bp:
+		return float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0
+	if ap and bp:
+		var offset:=_site_offset(float(a.lat),float(a.lon),float(b.lat),float(b.lon)).abs()
+		var boundary:=_path_half(int(a.orientation_deg))+_path_half(int(b.orientation_deg))
+		return offset.x<boundary.x-Footpath.INTERSECTION_EPS_M and offset.y<boundary.y-Footpath.INTERSECTION_EPS_M
+	# Path vs building: allow a narrow path alongside a building but preserve
+	# the old building's conservative radius plus separation margin.
+	var path:Dictionary=a if ap else b
+	var building:Dictionary=b if ap else a
+	var offset:=_site_offset(float(path.lat),float(path.lon),float(building.lat),float(building.lon)).abs()
+	var half:=_path_half(int(path.orientation_deg))
+	var dx:=maxf(0.0,offset.x-half.x);var dz:=maxf(0.0,offset.y-half.y)
+	var radius:=_radius(_defs[building.definition_id])+1.0
+	return dx*dx+dz*dz<radius*radius
+
+func _paths_touch(a:Dictionary,b:Dictionary)->bool:
+	if a.definition_id!=Footpath.ID or b.definition_id!=Footpath.ID:return false
+	var offset:=_site_offset(float(a.lat),float(a.lon),float(b.lat),float(b.lon)).abs()
+	var boundary:=_path_half(int(a.orientation_deg))+_path_half(int(b.orientation_deg))
+	# Adjacent rectangles touch a shared edge, not merely one diagonal corner.
+	# 2cm overlap epsilon accounts for local floating projection; gaps <=20cm
+	# are considered connected. No interior overlaps are accepted.
+	if offset.x<boundary.x-Footpath.INTERSECTION_EPS_M and offset.y<boundary.y-Footpath.INTERSECTION_EPS_M:return false
+	return (absf(offset.x-boundary.x)<=Footpath.EDGE_TOLERANCE_M and boundary.y-offset.y>=.35) or (absf(offset.y-boundary.y)<=Footpath.EDGE_TOLERANCE_M and boundary.x-offset.x>=.35)
+
+func _path_neighbors_at(a:Dictionary,operational_only:bool=false,exclude:String="")->Array:
+	var ids:Array=[]
+	for id in _overlap_candidates(float(a.lat),float(a.lon),_occupied_cells,_records):
+		var row:Dictionary=_records[id]
+		if str(id)==exclude or row.definition_id!=Footpath.ID or row.status=="cancelled" or (operational_only and not is_operational(str(id))):continue
+		if _paths_touch(a,row):ids.append(str(id))
+	ids.sort()
+	return ids
+
+func path_connectivity(id:String)->Dictionary:
+	if not _records.has(id) or _records[id].definition_id!=Footpath.ID or _records[id].status=="cancelled":return {}
+	var row:Dictionary=_records[id]
+	var neighbors:=_path_neighbors_at(row,false,id)
+	var completed:=_path_neighbors_at(row,true,id)
+	var connected:Dictionary={}
+	# This is a derived local geometric graph, never transport simulation.
+	if is_operational(id):
+		var open:Array=[id];connected[id]=true;var cursor:=0
+		while cursor<open.size() and open.size()<=MAX_INSTANCES:
+			var current:String=str(open[cursor]);cursor+=1
+			for next in _path_neighbors_at(_records[current],true,current):
+				if not connected.has(next):connected[next]=true;open.append(next)
+	return {"adjacent":neighbors,"maintained_neighbors":completed,"operational_component_size":connected.size(),"operational":is_operational(id)}
+
+func path_layout_revision()->int:return _path_layout_revision
+
+func snap_path_site(lat:float,lon:float,orientation:Variant)->Dictionary:
+	var unsnapped:={"lat":lat,"lon":lon,"snapped":false,"source_id":"","distance_m":0.0}
+	if not _defs.has(Footpath.ID) or not _coord_valid(lat,lon) or not valid_orientation(orientation) or not _world.has_method("geodesic"):return unsnapped
+	var target:=_path_half(int(orientation))
+	var best:=Footpath.SNAP_RADIUS_M+0.000001
+	var best_key:=""
+	var result:=unsnapped
+	# Broad-phase bucket query; prefilter to ~20m before considering four
+	# deterministic edge-centre candidates for an occupied path.
+	for id in _overlap_candidates(lat,lon,_occupied_cells,_records):
+		var row:Dictionary=_records[id]
+		if row.definition_id!=Footpath.ID or row.status=="cancelled":continue
+		if float(_world.distance_m(lat,lon,row.lat,row.lon))>Footpath.LENGTH_M*2.0+Footpath.SNAP_RADIUS_M:continue
+		var half:=_path_half(int(row.orientation_deg))+target
+		for i in range(4):
+			var shift:Vector2=[Vector2(half.x,0),Vector2(-half.x,0),Vector2(0,half.y),Vector2(0,-half.y)][i]
+			var geo:Array=_world.geodesic(row.lat,row.lon,float(shift.x),float(shift.y))
+			if geo.size()!=2 or not _coord_valid(float(geo[0]),float(geo[1])):continue
+			var dist:=float(_world.distance_m(lat,lon,float(geo[0]),float(geo[1])))
+			var candidate_key:="%s:%d"%[id,i]
+			if dist>Footpath.SNAP_RADIUS_M or dist>best or (is_equal_approx(dist,best) and not best_key.is_empty() and candidate_key>=best_key):continue
+			best=dist;best_key=candidate_key
+			result={"lat":float(geo[0]),"lon":float(geo[1]),"snapped":true,"source_id":str(id),"distance_m":dist}
+	return result
+
 func _missing(requirements:Dictionary)->Dictionary:
 	var lacking:Dictionary={}
 	for k in requirements:
@@ -225,17 +326,18 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 	var d:Dictionary=_defs[definition_id]
 	var dims:=_site_dimensions(d,int(orientation_deg))
 	var radius:=_radius(d)
-	var site:Dictionary=_world.assess_site(lat,lon,radius*2.0,day)
+	var site:Dictionary=Footpath.assess_site(_world,lat,lon,int(orientation_deg),day) if definition_id==Footpath.ID else _world.assess_site(lat,lon,radius*2.0,day)
 	var sample:Dictionary=_world.sample(lat,lon,day)
 	var blockers:Array[String]=[]
 	var cautions:Array[String]=[]
+	if definition_id==Footpath.ID and site.has("path_error"):blockers.append(str(site.path_error))
 	if not is_finite(float(sample.get("height",INF))):blockers.append("invalid terrain elevation")
 	if bool(site.get("submerged",true)):blockers.append("footprint crosses water")
 	if not is_finite(float(site.get("slope_degrees",INF))) or float(site.get("slope_degrees",INF))<0 or float(site.get("slope_degrees",INF))>float(d.max_slope_deg):blockers.append("slope exceeds "+str(d.max_slope_deg)+" degrees")
 	if ERA_ORDER.find(era)<ERA_ORDER.find(str(d.era)):blockers.append("requires "+str(d.era))
 	for t in d.techs:
 		if t not in techs:blockers.append("requires technology "+str(t))
-	var moisture:=float(sample.get("soil_moisture",sample.get("moisture",0.5)))
+	var moisture:=float(site.get("max_moisture",sample.get("soil_moisture",sample.get("moisture",0.5))))
 	var climate=sample.get("climate",{})
 	if str(site.get("result","prohibited"))=="prohibited":blockers.append("terrain prohibits construction")
 	match str(d.site_rule):
@@ -262,14 +364,17 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 		var h:=str(hazard)
 		if h not in cautions:cautions.append(h)
 	if str(site.get("result","suitable"))=="conditional" and cautions.is_empty():cautions.append("terrain hazard assessment is conditional")
+	var candidate:={"definition_id":definition_id,"lat":lat,"lon":lon,"orientation_deg":int(orientation_deg)}
 	for k in _overlap_candidates(lat,lon,_occupied_cells,_records):
 		var a:Dictionary=_records[k]
 		if str(a.status)=="cancelled":continue
-		var other:Dictionary=_defs[a.definition_id]
-		if float(_world.distance_m(lat,lon,float(a.lat),float(a.lon)))<radius+_radius(other)+1.0:
+		if _sites_overlap(candidate,a):
 			blockers.append("overlaps "+str(a.id));break
 	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
 	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(d.stages[0].materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule,"orientation_deg":int(orientation_deg),"site_width_m":float(dims[0]),"site_depth_m":float(dims[1])}
+	if definition_id==Footpath.ID:
+		result["path_adjacency"]=_path_neighbors_at(candidate)
+		result["path_maintained_adjacency"]=_path_neighbors_at(candidate,true)
 	if _site_clearance_required:
 		# Do not invite vegetation clearing where terrain, technology or occupied buildings already prohibit placement.
 		if decision=="prohibited":
@@ -548,7 +653,9 @@ func progress(id:String)->Dictionary:
 	var shortage:Dictionary={}
 	if r.status in ["planned","building"] and str(r.receipt).is_empty() and int(r.stage_index)<d.stages.size():shortage=_missing(d.stages[int(r.stage_index)].materials)
 	if r.status=="repairing":stage_name="Maintenance";shortage=_missing(d.maintenance) if str(r.receipt).is_empty() else {}
-	return {"labor_done":done,"labor_total":total,"stage_name":stage_name,"condition_percent":float(r.condition)/100.0,"blocker":r.blocker,"material_shortage":shortage,"operational":is_operational(id),"status":r.status}
+	var result:={"labor_done":done,"labor_total":total,"stage_name":stage_name,"condition_percent":float(r.condition)/100.0,"blocker":r.blocker,"material_shortage":shortage,"operational":is_operational(id),"status":r.status}
+	if r.definition_id==Footpath.ID:result["path_connectivity"]=path_connectivity(id)
+	return result
 
 func snapshot()->Dictionary:
 	return {"schema_version":SAVE_SCHEMA,"catalog_fingerprint":catalog_fingerprint(),"world_seed":str(_world_seed),"day":_day,"serial":_serial,"recipe_serial":_recipe_serial,"calendar_enabled":_calendar_enabled,"calendar_offset":_calendar_offset,"crew_capacity":_crew_total,"pending":_pending.duplicate(true),"buildings":list_instances(true)}
@@ -581,6 +688,11 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 		if not r.get(k,null) is float and not r.get(k,null) is int:return false
 		if not is_finite(float(r[k])):return false
 	if not _coord_valid(float(r.lat),float(r.lon)):return false
+	if r.definition_id==Footpath.ID:
+		if not valid_orientation(r.get("orientation_deg",0)) or not _whole(r.get("created_day",null)) or int(r.created_day)<0 or int(r.created_day)>day:return false
+		var historical:=Footpath.assess_site(_world,float(r.lat),float(r.lon),int(r.get("orientation_deg",0)),int(r.created_day))
+		if historical.get("result")=="prohibited" or float(historical.get("max_moisture",INF))>.82 or absf(float(historical.get("height_m",INF))-float(r.height_m))>.05:return false
+		if historical.get("result")=="conditional" and r.get("site_conditional")!=true:return false
 	for k in ["created_day","last_day","stage_index","stage_labor","crew","condition","repair_serial","repair_labor","cancelled_stage"]:
 		if not _whole(r.get(k,null)):return false
 	if int(r.created_day)<0 or int(r.created_day)>day or int(r.last_day)<int(r.created_day) or int(r.last_day)>day+1:return false
@@ -650,6 +762,7 @@ func restore(data:Dictionary)->bool:
 		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
 		if not predecessor_ids.is_empty() and not predecessor_ids.has(r.definition_id):return false
 		var orientation:Variant=r.get("orientation_deg",0)
+		if r.definition_id==Footpath.ID and int(data.schema_version)!=SAVE_SCHEMA:return false
 		if not valid_orientation(orientation) or (int(data.schema_version)==SAVE_SCHEMA and not r.has("orientation_deg")) or (int(data.schema_version)<SAVE_SCHEMA and int(orientation)!=0):return false
 		var copy:Dictionary=r.duplicate(true)
 		copy["orientation_deg"]=int(orientation)
@@ -703,7 +816,7 @@ func restore(data:Dictionary)->bool:
 			if a.status=="cancelled":continue
 			for previous in _overlap_candidates(float(a.lat),float(a.lon),checked_cells,records):
 				var b:Dictionary=records[previous]
-				if float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0:return false
+				if _sites_overlap(a,b):return false
 			_insert_candidate(checked_cells,id,a,rank)
 			rank+=1
 	else:
@@ -713,7 +826,7 @@ func restore(data:Dictionary)->bool:
 			for j in range(i+1,ids.size()):
 				var b:Dictionary=records[ids[j]]
 				if b.status=="cancelled":continue
-				if float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0:return false
+				if _sites_overlap(a,b):return false
 	var expected:=_expected_receipts(records)
 	for receipt in expected:
 		if not _reserved(receipt,expected[receipt].requirements,expected[receipt].status):return false
@@ -721,7 +834,7 @@ func restore(data:Dictionary)->bool:
 		var all_receipt_ids:Array=_stock.validation_reservation_ids() if _stock.has_method("validation_reservation_ids") else _stock.reservations_snapshot().keys()
 		for receipt in all_receipt_ids:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
-	_records=records;_occupied_cells.clear();_occupation_rank=0
+	_records=records;_occupied_cells.clear();_occupation_rank=0;_path_layout_revision+=1
 	for id in _records:_index_occupation(id)
 	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
 	if not _pending.is_empty():_pending.day=int(_pending.day);_pending.cursor=int(_pending.cursor)

@@ -1,0 +1,1940 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "queue_id": "JOB-EQ-001",
+      "name": "Stethoscope",
+      "profession_reference": "1 \u00b7 Doctor",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000221",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_01.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000221_R0"
+        ],
+        "R1": [
+          "PMC-000221_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1464,
+        "R1": 264
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.41783,
+        0.47143,
+        0.03606
+      ],
+      "runtime_sha256": "ae45e70eaa175b230e6b0263c4bde84fae9ab329290cd9f4d0aaeac73ed68e1c",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000221"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-002",
+      "name": "Blood pressure cuff",
+      "profession_reference": "6 \u00b7 Registered nurse",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000222",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_01.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000222_R0"
+        ],
+        "R1": [
+          "PMC-000222_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1028,
+        "R1": 236
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "cloth",
+          "ivory",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "blue",
+          "cloth",
+          "ivory",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.4375,
+        0.264,
+        0.09
+      ],
+      "runtime_sha256": "ae45e70eaa175b230e6b0263c4bde84fae9ab329290cd9f4d0aaeac73ed68e1c",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000222"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-003",
+      "name": "Defibrillator",
+      "profession_reference": "27 \u00b7 Critical care nurse",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000223",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_01.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000223_R0"
+        ],
+        "R1": [
+          "PMC-000223_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1200,
+        "R1": 108
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "darksteel",
+          "green",
+          "ivory",
+          "screen"
+        ],
+        "R1": [
+          "blue",
+          "darksteel",
+          "ivory",
+          "screen"
+        ]
+      },
+      "dimensions_m": [
+        0.48,
+        0.3355,
+        0.40597
+      ],
+      "runtime_sha256": "ae45e70eaa175b230e6b0263c4bde84fae9ab329290cd9f4d0aaeac73ed68e1c",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000223"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-004",
+      "name": "Examination couch",
+      "profession_reference": "1 \u00b7 Doctor",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000224",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_01.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000224_R0"
+        ],
+        "R1": [
+          "PMC-000224_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 780,
+        "R1": 172
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "darksteel",
+          "ivory",
+          "steel"
+        ],
+        "R1": [
+          "blue",
+          "darksteel",
+          "ivory",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.64,
+        1.85,
+        0.93
+      ],
+      "runtime_sha256": "ae45e70eaa175b230e6b0263c4bde84fae9ab329290cd9f4d0aaeac73ed68e1c",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000224"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-005",
+      "name": "Dental chair",
+      "profession_reference": "37 \u00b7 Dentist",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000225",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_01.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000225_R0"
+        ],
+        "R1": [
+          "PMC-000225_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1360,
+        "R1": 264
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "ivory",
+          "steel"
+        ],
+        "R1": [
+          "blue",
+          "ivory",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        1.19188,
+        1.21308,
+        1.795
+      ],
+      "runtime_sha256": "ae45e70eaa175b230e6b0263c4bde84fae9ab329290cd9f4d0aaeac73ed68e1c",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          640,
+          0,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000225"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-006",
+      "name": "Ultrasound console",
+      "profession_reference": "65 \u00b7 Sonographer",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000226",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_01.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000226_R0"
+        ],
+        "R1": [
+          "PMC-000226_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1740,
+        "R1": 260
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "darksteel",
+          "green",
+          "ivory",
+          "plastic",
+          "rubber",
+          "screen",
+          "steel"
+        ],
+        "R1": [
+          "blue",
+          "darksteel",
+          "ivory",
+          "plastic",
+          "rubber",
+          "screen",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.615,
+        0.58,
+        1.525
+      ],
+      "runtime_sha256": "ae45e70eaa175b230e6b0263c4bde84fae9ab329290cd9f4d0aaeac73ed68e1c",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          800,
+          0,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000226"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-007",
+      "name": "Dialysis machine",
+      "profession_reference": "61 \u00b7 Nephrologist",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000227",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_01.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000227_R0"
+        ],
+        "R1": [
+          "PMC-000227_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1068,
+        "R1": 224
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "darksteel",
+          "glass",
+          "green",
+          "ivory",
+          "plastic",
+          "rubber",
+          "screen"
+        ],
+        "R1": [
+          "blue",
+          "darksteel",
+          "glass",
+          "ivory",
+          "plastic",
+          "rubber",
+          "screen"
+        ]
+      },
+      "dimensions_m": [
+        0.62339,
+        0.68516,
+        1.285
+      ],
+      "runtime_sha256": "ae45e70eaa175b230e6b0263c4bde84fae9ab329290cd9f4d0aaeac73ed68e1c",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          960,
+          0,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000227"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-008",
+      "name": "Optometry trial frame",
+      "profession_reference": "60 \u00b7 Optometrist",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000228",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_02.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000228_R0"
+        ],
+        "R1": [
+          "PMC-000228_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 2488,
+        "R1": 584
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "gold",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "gold",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.26999,
+        0.15465,
+        0.145
+      ],
+      "runtime_sha256": "ec273368be228d0f4261e0610049ef31a7f3e64bab698096ce790197999f9874",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000228"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-009",
+      "name": "Therapy bars",
+      "profession_reference": "45 \u00b7 Physiotherapist",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000229",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_02.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000229_R0"
+        ],
+        "R1": [
+          "PMC-000229_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 684,
+        "R1": 204
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "rubber",
+          "steel",
+          "wood"
+        ],
+        "R1": [
+          "darksteel",
+          "rubber",
+          "steel",
+          "wood"
+        ]
+      },
+      "dimensions_m": [
+        0.84,
+        2.12,
+        0.973
+      ],
+      "runtime_sha256": "ec273368be228d0f4261e0610049ef31a7f3e64bab698096ce790197999f9874",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000229"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-010",
+      "name": "Audiometer",
+      "profession_reference": "48 \u00b7 Audiologist",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000230",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_02.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000230_R0"
+        ],
+        "R1": [
+          "PMC-000230_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1860,
+        "R1": 232
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "green",
+          "ivory",
+          "rubber",
+          "screen"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "rubber",
+          "screen"
+        ]
+      },
+      "dimensions_m": [
+        0.48099,
+        0.54216,
+        0.155
+      ],
+      "runtime_sha256": "ec273368be228d0f4261e0610049ef31a7f3e64bab698096ce790197999f9874",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000230"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-011",
+      "name": "X-ray gantry",
+      "profession_reference": "64 \u00b7 Radiographer",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000231",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_02.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000231_R0"
+        ],
+        "R1": [
+          "PMC-000231_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1328,
+        "R1": 240
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "darksteel",
+          "ivory",
+          "plastic"
+        ],
+        "R1": [
+          "blue",
+          "darksteel",
+          "ivory",
+          "plastic"
+        ]
+      },
+      "dimensions_m": [
+        1.39963,
+        1.81,
+        1.93
+      ],
+      "runtime_sha256": "ec273368be228d0f4261e0610049ef31a7f3e64bab698096ce790197999f9874",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000231"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-012",
+      "name": "Pathology microscope",
+      "profession_reference": "69 \u00b7 Pathologist",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000232",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_02.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000232_R0"
+        ],
+        "R1": [
+          "PMC-000232_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 876,
+        "R1": 228
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "glass",
+          "ivory",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "glass",
+          "ivory",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.25,
+        0.34334,
+        0.47475
+      ],
+      "runtime_sha256": "ec273368be228d0f4261e0610049ef31a7f3e64bab698096ce790197999f9874",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          640,
+          160,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000232"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-013",
+      "name": "Laboratory centrifuge",
+      "profession_reference": "84 \u00b7 Pharmaceutical chemist",
+      "station_reference": "PBL-000190",
+      "id": "PMC-000233",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_02.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000233_R0"
+        ],
+        "R1": [
+          "PMC-000233_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1020,
+        "R1": 128
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "green",
+          "ivory",
+          "plastic",
+          "screen"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "plastic",
+          "screen"
+        ]
+      },
+      "dimensions_m": [
+        0.42,
+        0.4565,
+        0.321
+      ],
+      "runtime_sha256": "ec273368be228d0f4261e0610049ef31a7f3e64bab698096ce790197999f9874",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          800,
+          160,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000233"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-014",
+      "name": "Fire hose reel",
+      "profession_reference": "513 \u00b7 Firefighter",
+      "station_reference": "PBL-000134",
+      "id": "PMC-000234",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_02.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000234_R0"
+        ],
+        "R1": [
+          "PMC-000234_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1508,
+        "R1": 180
+      },
+      "materials": {
+        "R0": [
+          "red",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "red",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.575,
+        0.3025,
+        0.5
+      ],
+      "runtime_sha256": "ec273368be228d0f4261e0610049ef31a7f3e64bab698096ce790197999f9874",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          960,
+          160,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000234"
+      },
+      "placement_policy": "portable_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-015",
+      "name": "Fire extinguisher",
+      "profession_reference": "516 \u00b7 Fire prevention inspector",
+      "station_reference": "PBL-000134",
+      "id": "PMC-000235",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_03.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000235_R0"
+        ],
+        "R1": [
+          "PMC-000235_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 752,
+        "R1": 152
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "ivory",
+          "red",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "red",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.2594,
+        0.188,
+        0.53
+      ],
+      "runtime_sha256": "a21991b8c86e98359dcde0746f6e1e4a08df5bd266f079bf251fa1a7a5eda8b1",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          0,
+          320,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000235"
+      },
+      "placement_policy": "portable_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-016",
+      "name": "Theodolite",
+      "profession_reference": "284 \u00b7 Land surveyor",
+      "station_reference": "PBL-000148",
+      "id": "PMC-000236",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_03.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000236_R0"
+        ],
+        "R1": [
+          "PMC-000236_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 960,
+        "R1": 316
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "glass",
+          "gold",
+          "green",
+          "screen"
+        ],
+        "R1": [
+          "darksteel",
+          "glass",
+          "gold",
+          "green",
+          "screen"
+        ]
+      },
+      "dimensions_m": [
+        0.67997,
+        0.77659,
+        1.45388
+      ],
+      "runtime_sha256": "a21991b8c86e98359dcde0746f6e1e4a08df5bd266f079bf251fa1a7a5eda8b1",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          160,
+          320,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000236"
+      },
+      "placement_policy": "portable_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-017",
+      "name": "Survey tripod",
+      "profession_reference": "260 \u00b7 Mine surveyor",
+      "station_reference": "BLD-000182",
+      "id": "PMC-000237",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_03.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000237_R0"
+        ],
+        "R1": [
+          "PMC-000237_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 480,
+        "R1": 224
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "lightwood",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "lightwood",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.67997,
+        0.77659,
+        1.17388
+      ],
+      "runtime_sha256": "a21991b8c86e98359dcde0746f6e1e4a08df5bd266f079bf251fa1a7a5eda8b1",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          320,
+          320,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000237"
+      },
+      "placement_policy": "portable_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-018",
+      "name": "Chalkboard",
+      "profession_reference": "548 \u00b7 Teacher",
+      "station_reference": "PBL-000045",
+      "id": "PMC-000238",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_03.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000238_R0"
+        ],
+        "R1": [
+          "PMC-000238_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 672,
+        "R1": 160
+      },
+      "materials": {
+        "R0": [
+          "green",
+          "white",
+          "wood"
+        ],
+        "R1": [
+          "green",
+          "white",
+          "wood"
+        ]
+      },
+      "dimensions_m": [
+        1.5,
+        0.64976,
+        1.84561
+      ],
+      "runtime_sha256": "a21991b8c86e98359dcde0746f6e1e4a08df5bd266f079bf251fa1a7a5eda8b1",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          480,
+          320,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000238"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-019",
+      "name": "Gavel",
+      "profession_reference": "527 \u00b7 Judge",
+      "station_reference": "BLD-006861",
+      "id": "PMC-000239",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_03.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000239_R0"
+        ],
+        "R1": [
+          "PMC-000239_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 300,
+        "R1": 140
+      },
+      "materials": {
+        "R0": [
+          "gold",
+          "wood"
+        ],
+        "R1": [
+          "gold",
+          "wood"
+        ]
+      },
+      "dimensions_m": [
+        0.44318,
+        0.3455,
+        0.108
+      ],
+      "runtime_sha256": "a21991b8c86e98359dcde0746f6e1e4a08df5bd266f079bf251fa1a7a5eda8b1",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          640,
+          320,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000239"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-020",
+      "name": "Cash register",
+      "profession_reference": "447 \u00b7 Cashier",
+      "station_reference": "PBL-000071",
+      "id": "PMC-000240",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_03.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000240_R0"
+        ],
+        "R1": [
+          "PMC-000240_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 2412,
+        "R1": 120
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "green",
+          "ivory",
+          "paper",
+          "plastic",
+          "screen"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "paper",
+          "plastic",
+          "screen"
+        ]
+      },
+      "dimensions_m": [
+        0.4,
+        0.38537,
+        0.319
+      ],
+      "runtime_sha256": "a21991b8c86e98359dcde0746f6e1e4a08df5bd266f079bf251fa1a7a5eda8b1",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          800,
+          320,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000240"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-021",
+      "name": "Barcode scanner",
+      "profession_reference": "447 \u00b7 Cashier",
+      "station_reference": "PBL-000071",
+      "id": "PMC-000241",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_03.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000241_R0"
+        ],
+        "R1": [
+          "PMC-000241_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 444,
+        "R1": 92
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "glass",
+          "plastic",
+          "rubber"
+        ],
+        "R1": [
+          "darksteel",
+          "glass",
+          "plastic",
+          "rubber"
+        ]
+      },
+      "dimensions_m": [
+        0.22,
+        0.2102,
+        0.27685
+      ],
+      "runtime_sha256": "a21991b8c86e98359dcde0746f6e1e4a08df5bd266f079bf251fa1a7a5eda8b1",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          960,
+          320,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000241"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-022",
+      "name": "Postal scale",
+      "profession_reference": "484 \u00b7 Mail sorter",
+      "station_reference": "PBL-000057",
+      "id": "PMC-000242",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_04.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000242_R0"
+        ],
+        "R1": [
+          "PMC-000242_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 576,
+        "R1": 60
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "green",
+          "ivory",
+          "screen",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "screen",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.37,
+        0.4715,
+        0.1075
+      ],
+      "runtime_sha256": "b63e37d990251f2c289fd5408c3bd26d2630e966cabde7b5f31e1c4a1adde013",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          0,
+          480,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000242"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-023",
+      "name": "Mailbag",
+      "profession_reference": "484 \u00b7 Mail sorter",
+      "station_reference": "PBL-000057",
+      "id": "PMC-000243",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_04.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000243_R0"
+        ],
+        "R1": [
+          "PMC-000243_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1192,
+        "R1": 160
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "cloth",
+          "gold",
+          "wood"
+        ],
+        "R1": [
+          "blue",
+          "cloth",
+          "gold",
+          "wood"
+        ]
+      },
+      "dimensions_m": [
+        0.62358,
+        0.308,
+        0.62018
+      ],
+      "runtime_sha256": "b63e37d990251f2c289fd5408c3bd26d2630e966cabde7b5f31e1c4a1adde013",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          160,
+          480,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000243"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-024",
+      "name": "Broadcast microphone",
+      "profession_reference": "616 \u00b7 Broadcaster",
+      "station_reference": "BLD-006981",
+      "id": "PMC-000244",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_04.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000244_R0"
+        ],
+        "R1": [
+          "PMC-000244_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1076,
+        "R1": 132
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.26,
+        0.315,
+        0.534
+      ],
+      "runtime_sha256": "b63e37d990251f2c289fd5408c3bd26d2630e966cabde7b5f31e1c4a1adde013",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          320,
+          480,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000244"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-025",
+      "name": "Mixing console",
+      "profession_reference": "617 \u00b7 Radio presenter",
+      "station_reference": "BLD-006981",
+      "id": "PMC-000245",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_04.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000245_R0"
+        ],
+        "R1": [
+          "PMC-000245_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 2616,
+        "R1": 456
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "ivory",
+          "plastic",
+          "red",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "plastic",
+          "red",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.61,
+        0.43,
+        0.195
+      ],
+      "runtime_sha256": "b63e37d990251f2c289fd5408c3bd26d2630e966cabde7b5f31e1c4a1adde013",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          480,
+          480,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000245"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-026",
+      "name": "Optical telescope",
+      "profession_reference": "576 \u00b7 Astronomer",
+      "station_reference": "PBL-000052",
+      "id": "PMC-000246",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_04.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000246_R0"
+        ],
+        "R1": [
+          "PMC-000246_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 480,
+        "R1": 224
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "glass",
+          "ivory",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "glass",
+          "ivory",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.68334,
+        1.12248,
+        1.78949
+      ],
+      "runtime_sha256": "b63e37d990251f2c289fd5408c3bd26d2630e966cabde7b5f31e1c4a1adde013",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          640,
+          480,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000246"
+      },
+      "placement_policy": "portable_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-027",
+      "name": "Weather balloon",
+      "profession_reference": "584 \u00b7 Meteorologist",
+      "station_reference": "BLD-006296",
+      "id": "PMC-000247",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_04.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000247_R0"
+        ],
+        "R1": [
+          "PMC-000247_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 628,
+        "R1": 116
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "cloth",
+          "ivory",
+          "paper",
+          "plastic"
+        ],
+        "R1": [
+          "blue",
+          "cloth",
+          "ivory",
+          "paper",
+          "plastic"
+        ]
+      },
+      "dimensions_m": [
+        0.82,
+        0.82,
+        1.675
+      ],
+      "runtime_sha256": "b63e37d990251f2c289fd5408c3bd26d2630e966cabde7b5f31e1c4a1adde013",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          800,
+          480,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000247"
+      },
+      "placement_policy": "portable_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-028",
+      "name": "Soldering iron",
+      "profession_reference": "602 \u00b7 Radio technician",
+      "station_reference": "PBL-000145",
+      "id": "PMC-000248",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_04.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000248_R0"
+        ],
+        "R1": [
+          "PMC-000248_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 436,
+        "R1": 116
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "darksteel",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "blue",
+          "darksteel",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.46251,
+        0.24494,
+        0.058
+      ],
+      "runtime_sha256": "b63e37d990251f2c289fd5408c3bd26d2630e966cabde7b5f31e1c4a1adde013",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          960,
+          480,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000248"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-029",
+      "name": "Oscilloscope",
+      "profession_reference": "329 \u00b7 Electrical engineer",
+      "station_reference": "PBL-000157",
+      "id": "PMC-000249",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_05.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000249_R0"
+        ],
+        "R1": [
+          "PMC-000249_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 936,
+        "R1": 228
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "green",
+          "ivory",
+          "plastic",
+          "screen"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "plastic",
+          "screen"
+        ]
+      },
+      "dimensions_m": [
+        0.42,
+        0.336,
+        0.3025
+      ],
+      "runtime_sha256": "40910252572b41c168249330f8d13c87919f7df1964ca13f19a67294235b0b78",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          0,
+          640,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000249"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-030",
+      "name": "Potter's wheel",
+      "profession_reference": "296 \u00b7 Potter",
+      "station_reference": "BLD-000040",
+      "id": "PMC-000250",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_05.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000250_R0"
+        ],
+        "R1": [
+          "PMC-000250_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 840,
+        "R1": 232
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "lightwood",
+          "steel",
+          "wood"
+        ],
+        "R1": [
+          "darksteel",
+          "lightwood",
+          "steel",
+          "wood"
+        ]
+      },
+      "dimensions_m": [
+        0.75,
+        0.54,
+        0.795
+      ],
+      "runtime_sha256": "40910252572b41c168249330f8d13c87919f7df1964ca13f19a67294235b0b78",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          160,
+          640,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000250"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-031",
+      "name": "Wheelchair",
+      "profession_reference": "51 \u00b7 Rehabilitation nurse",
+      "station_reference": "PBL-000039",
+      "id": "PMC-000251",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_05.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000251_R0"
+        ],
+        "R1": [
+          "PMC-000251_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 4092,
+        "R1": 716
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "cloth",
+          "darksteel",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "blue",
+          "cloth",
+          "darksteel",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.75,
+        0.9847,
+        1.02
+      ],
+      "runtime_sha256": "40910252572b41c168249330f8d13c87919f7df1964ca13f19a67294235b0b78",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          320,
+          640,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000251"
+      },
+      "placement_policy": "portable_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-032",
+      "name": "Film camera",
+      "profession_reference": "621 \u00b7 Camera operator",
+      "station_reference": "BLD-007031",
+      "id": "PMC-000252",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_05.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000252_R0"
+        ],
+        "R1": [
+          "PMC-000252_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 516,
+        "R1": 164
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "glass",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "glass",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.38,
+        0.49,
+        0.5375
+      ],
+      "runtime_sha256": "40910252572b41c168249330f8d13c87919f7df1964ca13f19a67294235b0b78",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          480,
+          640,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000252"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-033",
+      "name": "Violin",
+      "profession_reference": "627 \u00b7 Musician",
+      "station_reference": "BLD-007011",
+      "id": "PMC-000253",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_05.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000253_R0"
+        ],
+        "R1": [
+          "PMC-000253_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1268,
+        "R1": 180
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "lightwood",
+          "steel",
+          "wood"
+        ],
+        "R1": [
+          "darksteel",
+          "lightwood",
+          "wood"
+        ]
+      },
+      "dimensions_m": [
+        0.279,
+        0.565,
+        0.087
+      ],
+      "runtime_sha256": "40910252572b41c168249330f8d13c87919f7df1964ca13f19a67294235b0b78",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          640,
+          640,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000253"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-034",
+      "name": "Dispatch console",
+      "profession_reference": "25 \u00b7 Emergency dispatcher",
+      "station_reference": "PBL-000040",
+      "id": "PMC-000254",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_05.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000254_R0"
+        ],
+        "R1": [
+          "PMC-000254_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1728,
+        "R1": 276
+      },
+      "materials": {
+        "R0": [
+          "darksteel",
+          "green",
+          "ivory",
+          "plastic",
+          "screen",
+          "steel"
+        ],
+        "R1": [
+          "darksteel",
+          "ivory",
+          "plastic",
+          "screen",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        1.35,
+        0.7,
+        1.275
+      ],
+      "runtime_sha256": "40910252572b41c168249330f8d13c87919f7df1964ca13f19a67294235b0b78",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          800,
+          640,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000254"
+      },
+      "placement_policy": "inventory_reference"
+    },
+    {
+      "queue_id": "JOB-EQ-036",
+      "name": "Ambulance stretcher",
+      "profession_reference": "24 \u00b7 Ambulance driver",
+      "station_reference": "PBL-000040",
+      "id": "PMC-000255",
+      "disposition": "new",
+      "pack": "assets/runtime/machinery/Profession_Equipment_05.glb",
+      "source": "assets/blender/machinery/Profession_Equipment.blend",
+      "lod_nodes": {
+        "R0": [
+          "PMC-000255_R0"
+        ],
+        "R1": [
+          "PMC-000255_R1"
+        ]
+      },
+      "triangles": {
+        "R0": 1308,
+        "R1": 364
+      },
+      "materials": {
+        "R0": [
+          "blue",
+          "darksteel",
+          "rubber",
+          "steel"
+        ],
+        "R1": [
+          "blue",
+          "darksteel",
+          "rubber",
+          "steel"
+        ]
+      },
+      "dimensions_m": [
+        0.68,
+        1.93,
+        1.142
+      ],
+      "runtime_sha256": "40910252572b41c168249330f8d13c87919f7df1964ca13f19a67294235b0b78",
+      "source_sha256": "16b0106a46e548977aaa6ecca7615d0693ea920348eac9cd74191f69438086b5",
+      "icon": {
+        "pack": "profession_equipment_icons.png",
+        "rect": [
+          960,
+          640,
+          160,
+          160
+        ],
+        "asset_id": "PMC-000255"
+      },
+      "placement_policy": "portable_reference"
+    }
+  ],
+  "reuse": [
+    {
+      "id": "WEA-000151",
+      "queue_id": "JOB-EQ-035",
+      "name": "Welding mask",
+      "disposition": "reuse",
+      "canonical_name": "Welding face shield",
+      "pack": "assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb",
+      "lod_nodes": {
+        "R0": [
+          "WEA-000151_R0_MAIN"
+        ],
+        "R1": [
+          "WEA-000151_R1_MAIN"
+        ],
+        "R2": [
+          "WEA-000151_R2_MAIN"
+        ]
+      },
+      "runtime_sha256": "e274ba15d2d34356fadd85c299980ced6b72f05dc5253464137466196cd4d53d",
+      "reason": "Existing face shield visual; no second mask model, no new primary or safety guarantee."
+    }
+  ],
+  "icon_pack": {
+    "repository_path": "assets/icons/machinery/profession_equipment_icons.png",
+    "sha256": "069c81495e37894ce9c2a2ae8488c8bd3077dad1afd00ad2c5d466606d1eaf12"
+  }
+}

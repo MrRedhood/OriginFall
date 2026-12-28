@@ -4,6 +4,17 @@ extends Node
 var _last_sig:=""
 var _last_at:=0
 var _sequence:=0
+const FrameObservation=preload("res://game/scripts/native_frame_observation.gd")
+var _frame_observation:=FrameObservation.new()
+var _started:=0
+var _render_frames:=0
+var _menu_candidate:=""
+var _menu_candidate_at:=0
+
+func _ready()->void:
+	_started=Time.get_ticks_msec()
+	if OS.get_name()=="Android":RenderingServer.frame_post_draw.connect(func():_render_frames+=1)
+
 
 func _center(c:Control)->Array[int]:
 	var p:Vector2=c.get_screen_transform()*(c.size*0.5)
@@ -18,13 +29,41 @@ func _button(node:Node,caption:String)->Button:
 
 func _emit(marker:String,report:Dictionary)->void:
 	var sig:=marker+JSON.stringify(report)
+	if OS.get_name()=="Android" and marker in ["ORIGINFALL_NATIVE_HOME ","ORIGINFALL_NATIVE_PLAY "]:
+		var now:=Time.get_ticks_msec()
+		if now-_started<2500 or _render_frames<3:return
+		if sig!=_menu_candidate:
+			_menu_candidate=sig;_menu_candidate_at=now;return
+		if now-_menu_candidate_at<240:return
 	if sig==_last_sig:return
 	_last_sig=sig
 	_sequence+=1
 	report["sequence"]=_sequence
 	print(marker,JSON.stringify(report))
 
+func _observe_frames()->void:
+	# Only the Android developer APK's real restored close inspection.
+	if OS.get_name()!="Android":return
+	var active:=get_tree().current_scene
+	if active==null or not str(active.scene_file_path).ends_with("world_menu_controller.tscn") or active.world==null:
+		_frame_observation.reset();return
+	var world:Node=active.world
+	if not str(world.scene_file_path).ends_with("native_canonical_preview.tscn"):
+		_frame_observation.reset();return
+	var state:Dictionary=world.session.last_state
+	if state.is_empty() or not world.inspect_close or world.pending_step or world.time_controller.is_advancing() or world.visual_nodes.is_empty() or not world.terrain_stream.pending.is_empty():
+		_frame_observation.reset();return
+	var key:="%s:%s"%[state.hash,world.selected_id]
+	var result:=_frame_observation.sample(key,Time.get_ticks_usec())
+	if result.is_empty():return
+	result.hash=state.hash;result.day=state.day;result.renderer=RenderingServer.get_current_rendering_method()
+	result.draw_calls=Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	result.rendered_primitives=Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
+	result.static_memory_bytes=Performance.get_monitor(Performance.MEMORY_STATIC)
+	print("ORIGINFALL_NATIVE_FRAME_SAMPLE ",JSON.stringify(result))
+
 func _process(_delta:float)->void:
+	_observe_frames()
 	var now:=Time.get_ticks_msec()
 	if now-_last_at<180:return
 	_last_at=now

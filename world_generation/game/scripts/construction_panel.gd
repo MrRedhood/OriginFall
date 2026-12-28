@@ -1,6 +1,7 @@
 class_name OriginFallConstructionPanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
 var _authority
@@ -20,13 +21,16 @@ var _tab_buttons:Array[Button]=[]
 var _tab_pages:Array[VBoxContainer]=[]
 var _active_tab:=0
 var _tab_scroll:ScrollContainer
-const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic"}
+const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths"}
 var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
 var _def_picker:OptionButton
 var _orientation_picker:OptionButton
 var _orientation_deg:=0
+var _path_snap:CheckBox
+var _snap_cache_key:Array=[]
+var _snap_cache:Dictionary={}
 var _instance_picker:OptionButton
 var _recipe_picker:OptionButton
 var _job_picker:OptionButton
@@ -89,7 +93,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 	if _authority==null and not _last_ok:_last_ok=true;_last_message=""
 	var next_revision:=int(authority.view_binding_revision()) if authority.has_method("view_binding_revision") else -1
 	if authority!=_authority or production!=_production or next_revision!=_binding_revision or context_provider!=_context:
-		_forget_review();_preview_cancelled=false
+		_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
 	_binding_revision=next_revision
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
@@ -125,7 +129,7 @@ func _reject_binding()->bool:
 		_fill(picker,[],"",func(_r):return "","Workshop unavailable")
 	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_stock_reference,_collect_water,_clearance_button]:
 		button.disabled=true
-	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress]:control.hide()
+	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
 	_message.text=_last_message;_message.add_theme_color_override("font_color",UITheme.WARNING)
 	site_preview_changed.emit({})
@@ -204,6 +208,8 @@ func _build_ui()->void:
 	_button(orientation_row,"Rotate",func():
 		var next:=(_orientation_picker.selected+1)%4
 		_orientation_picker.select(next);_select_orientation(next))
+	_path_snap=CheckBox.new();_path_snap.text="Snap to nearby path edge";_path_snap.custom_minimum_size.y=42;_path_snap.button_pressed=true;_path_snap.hide();col.add_child(_path_snap)
+	_path_snap.toggled.connect(func(_enabled):_forget_review();_refresh_site())
 	_site_label=_info(col,70)
 	_clearance_picker=_option(col,_select_clearance)
 	_clearance_detail=_info(col,42)
@@ -349,6 +355,22 @@ func _open_stock_reference()->void:
 ## A review is valid only for the exact source context and material/site result
 ## shown to the player. Cache diagnostics are deliberately excluded; the owner
 ## still repeats authoritative validation for every command.
+func _site_context()->Dictionary:
+	var c:=_ctx()
+	if _current_def!=Footpath.ID or not c.has("lat") or not c.has("lon") or not _authority.has_method("snap_path_site"):return c
+	# The camera remains the trusted actor location for natural gathering.
+	# A snap changes only the proposed path site, never the actor's coordinates.
+	var result:=c.duplicate(true)
+	result["actor_lat"]=c.lat;result["actor_lon"]=c.lon;result["path_snapped"]=false
+	if _path_snap.button_pressed and (c.lat is int or c.lat is float) and (c.lon is int or c.lon is float):
+		var cache_key:=[float(c.lat),float(c.lon),_orientation_deg,int(_authority.path_layout_revision())]
+		if cache_key!=_snap_cache_key:
+			_snap_cache=_authority.snap_path_site(float(c.lat),float(c.lon),_orientation_deg);_snap_cache_key=cache_key
+		var snap:Dictionary=_snap_cache
+		if snap.get("snapped",false):
+			result.lat=snap.lat;result.lon=snap.lon;result["path_snapped"]=true;result["snap_source_id"]=str(snap.source_id);result["snap_distance_m"]=float(snap.distance_m)
+	return result
+
 func _review_key(c:Dictionary)->Dictionary:
 	if not c.has("lat") or not c.has("lon") or not (c.lat is float or c.lat is int) or not (c.lon is float or c.lon is int):return {}
 	var lat:=float(c.lat);var lon:=float(c.lon)
@@ -361,7 +383,7 @@ func _review_key(c:Dictionary)->Dictionary:
 	if not (day is int or day is float) or not is_finite(float(day)) or float(int(day))!=float(day) or int(day)<0:return {}
 	if not c.get("era","Stone Age") is String:return {}
 	var techs:Array=technology.duplicate();techs.sort()
-	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"clock_busy":bool(_authority.pending_work())}
+	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id",""))}
 
 func _assessment_key(a:Dictionary)->Dictionary:
 	var v:Dictionary=a.get("vegetation",{})
@@ -369,7 +391,7 @@ func _assessment_key(a:Dictionary)->Dictionary:
 	for row in v.get("obstructions",[]):
 		if row is Dictionary:
 			sources.append({"id":str(row.get("id","")),"can_attempt":bool(row.get("can_attempt_fell",false)),"reason":str(row.get("reason",""))})
-	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available)}
+	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available),"path_adjacency":a.get("path_adjacency",[]).duplicate(),"path_maintained_adjacency":a.get("path_maintained_adjacency",[]).duplicate()}
 
 func _forget_review()->void:
 	_review_context={};_review_assessment={};_review_materials={};_selected_clearance="";_site_poll_elapsed=0.0
@@ -397,7 +419,7 @@ func _process(delta:float)->void:
 	_site_poll_elapsed=0.0
 	# Context is read only; no geometry calculation or asynchronous site enquiry
 	# is launched when the camera/site and clock state have not changed.
-	var changed:=_review_key(_ctx())!=_review_context
+	var changed:=_review_key(_site_context())!=_review_context
 	if not changed:
 		# Bounded to the selected definition's material IDs, not all inventory.
 		for id in _review_materials:
@@ -429,6 +451,7 @@ func _refresh_site()->void:
 	_preview_action.disabled=false
 	_preview_action.text="Resume preview" if _preview_cancelled else "Cancel preview"
 	_clearance_rows=[]
+	_path_snap.visible=_current_def==Footpath.ID and not _preview_cancelled and _active_tab==0 and is_visible_in_tree()
 	_clearance_picker.hide()
 	_clearance_detail.hide()
 	_clearance_button.hide()
@@ -439,7 +462,7 @@ func _refresh_site()->void:
 		site_preview_changed.emit({});return
 	if _current_def.is_empty():
 		_forget_review();_site_label.text="No building selected.";_place.disabled=true;_condition.disabled=true;site_preview_changed.emit({});return
-	var d:Dictionary=_authority.definition(_current_def);var ctx:=_ctx()
+	var d:Dictionary=_authority.definition(_current_def);var ctx:=_site_context()
 	var total:Dictionary={};var hours:=0
 	for st in d.stages:
 		hours+=int(st.labor_hours)
@@ -469,6 +492,12 @@ func _refresh_site()->void:
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
 	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	if _current_def==Footpath.ID:
+		var adjacent:Array=a.get("path_adjacency",[])
+		var maintained:Array=a.get("path_maintained_adjacency",[])
+		_site_label.text+="\nPedestrian path only. Touching segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()]
+		if bool(ctx.get("path_snapped",false)):_site_label.text+="\nSnapped %.1f m to %s edge."%[float(ctx.get("snap_distance_m",0)),str(ctx.get("snap_source_id",""))]
+		elif _path_snap.button_pressed:_site_label.text+="\nMove within %.1f m of a neighboring path edge to snap."%Footpath.SNAP_RADIUS_M
 	if bool(key.clock_busy):_site_label.text+="\nWaiting for the current calendar work to finish."
 	if bool(a.get("ok",false)):
 		_site_label.text+="\nPlanning does not reserve materials. Initial crew: %d (available now: %d). Manage in Projects."%[mini(1,int(assessment.crew_available)),int(assessment.crew_available)]
@@ -509,6 +538,10 @@ func _refresh_instance()->void:
 		if str(b.status) in ["planned","building"]:
 			_work_label.text+="\nRemaining construction: %d crew-hours"%maxi(0,int(p.labor_total)-int(p.labor_done))
 			if int(b.crew)==0:_work_label.text+=" • assign crew to progress."
+	if p.has("path_connectivity"):
+		var connection:Dictionary=p.path_connectivity
+		if not connection.is_empty():
+			_work_label.text+="\nTouching path segments: %d • maintained neighbors: %d\nMaintained connected component: %d segments"%[connection.adjacent.size(),connection.maintained_neighbors.size(),int(connection.operational_component_size)]
 	if not str(p.blocker).is_empty():_work_label.text+="\nBlocked: "+str(p.blocker)
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
 	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
@@ -581,12 +614,18 @@ func _select_clearance(i:int)->void:
 	var row:Dictionary=_clearance_rows[i]
 	_selected_clearance=str(row.id)
 	_clearance_detail.text="%s • %s\nID: %s\n%.7f° lat / %.7f° lon • %.1f m from site\n%s • %.1f m tall\n%s"%[str(row.name),str(row.asset_id),str(row.id),rad_to_deg(float(row.latitude)),rad_to_deg(float(row.longitude)),float(row.distance_m),str(row.stage),float(row.height_m),str(row.reason)]
-	_clearance_button.disabled=not bool(row.can_attempt_fell) or _authority.pending_work()
+	var c:=_site_context()
+	var snapped_away:=bool(c.get("path_snapped",false)) and float(c.get("snap_distance_m",0))>Footpath.INTERSECTION_EPS_M
+	_clearance_button.disabled=not bool(row.can_attempt_fell) or _authority.pending_work() or snapped_away
+	if snapped_away:_clearance_detail.text+="\nMove to the actual proposed site or turn snapping off before clearing."
 
 func _clear_selected()->void:
 	if _clearance_button.disabled or _selected_clearance.is_empty():return
-	var c:=_ctx()
+	var c:=_site_context()
+	if bool(c.get("path_snapped",false)) and float(c.get("snap_distance_m",0))>Footpath.INTERSECTION_EPS_M:_review_changed();return
 	if not _review_matches(c):_review_changed();return
+	# Original dispatcher resolves natural source and actor at raw current camera location.
+	c=_ctx()
 	_send({"action":"clear_site_obstruction","definition_id":_current_def,"source_id":_selected_clearance,"orientation_deg":_orientation_deg,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day()))})
 
 func _select_orientation(i:int)->void:
@@ -621,7 +660,7 @@ func _send(action:Dictionary)->void:
 
 func _place_selected()->void:
 	if not _guard_binding() or _place.disabled:return
-	var c:=_ctx()
+	var c:=_site_context()
 	if not _review_matches(c):_review_changed();return
 	if not bool(_review_assessment.get("ok",false)):return
 	if _review_assessment.get("result")=="conditional" and not _condition.button_pressed:

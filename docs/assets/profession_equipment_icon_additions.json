@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "packs": {
+    "profession_equipment_icons.png": {
+      "repository_path": "assets/icons/machinery/profession_equipment_icons.png",
+      "sha256": "069c81495e37894ce9c2a2ae8488c8bd3077dad1afd00ad2c5d466606d1eaf12"
+    }
+  },
+  "assets": {
+    "PMC-000221": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000221"
+    },
+    "PMC-000222": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000222"
+    },
+    "PMC-000223": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000223"
+    },
+    "PMC-000224": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000224"
+    },
+    "PMC-000225": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        640,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000225"
+    },
+    "PMC-000226": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        800,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000226"
+    },
+    "PMC-000227": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        960,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000227"
+    },
+    "PMC-000228": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        0,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000228"
+    },
+    "PMC-000229": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000229"
+    },
+    "PMC-000230": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        320,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000230"
+    },
+    "PMC-000231": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        480,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000231"
+    },
+    "PMC-000232": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        640,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000232"
+    },
+    "PMC-000233": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        800,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000233"
+    },
+    "PMC-000234": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        960,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000234"
+    },
+    "PMC-000235": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        0,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000235"
+    },
+    "PMC-000236": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        160,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000236"
+    },
+    "PMC-000237": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        320,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000237"
+    },
+    "PMC-000238": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        480,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000238"
+    },
+    "PMC-000239": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        640,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000239"
+    },
+    "PMC-000240": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        800,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000240"
+    },
+    "PMC-000241": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        960,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000241"
+    },
+    "PMC-000242": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        0,
+        480,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000242"
+    },
+    "PMC-000243": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        160,
+        480,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000243"
+    },
+    "PMC-000244": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        320,
+        480,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000244"
+    },
+    "PMC-000245": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        480,
+        480,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000245"
+    },
+    "PMC-000246": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        640,
+        480,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000246"
+    },
+    "PMC-000247": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        800,
+        480,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000247"
+    },
+    "PMC-000248": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        960,
+        480,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000248"
+    },
+    "PMC-000249": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        0,
+        640,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000249"
+    },
+    "PMC-000250": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        160,
+        640,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000250"
+    },
+    "PMC-000251": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        320,
+        640,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000251"
+    },
+    "PMC-000252": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        480,
+        640,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000252"
+    },
+    "PMC-000253": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        640,
+        640,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000253"
+    },
+    "PMC-000254": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        800,
+        640,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000254"
+    },
+    "PMC-000255": {
+      "pack": "profession_equipment_icons.png",
+      "rect": [
+        960,
+        640,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000255"
+    }
+  }
+}

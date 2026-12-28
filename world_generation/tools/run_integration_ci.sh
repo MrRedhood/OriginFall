@@ -36,9 +36,13 @@ run geography-audit 240 'NATIVE SPATIAL SNAPSHOT' --script res://character_qa/ve
 run native-canonical 300 'CANONICAL_NATIVE_GAMEPLAY' --script res://character_qa/verify_native_canonical_gameplay.gd
 run native-menu 300 'NATIVE MENU GAMEPLAY' --script res://character_qa/verify_native_menu_gameplay.gd
 run native-stream 300 'NATIVE_CHUNK_STREAM' --script res://character_qa/verify_native_chunk_stream.gd
+run native-cover 300 'NATIVE_DECORATIVE_COVER' --script res://character_qa/verify_native_decorative_cover.gd
 run native-time-controller 300 'NATIVE_TIME_CONTROLLER' --script res://character_qa/verify_native_time_controller.gd
 run native-time-scene 300 'NATIVE_TIME_SCENE' --script res://character_qa/verify_native_time_scene.gd
 run native-management-ui 300 'NATIVE MANAGEMENT UI' --script res://character_qa/verify_native_management_ui.gd
+run native-onboarding-guide 300 'NATIVE ONBOARDING GUIDE' --script res://character_qa/verify_native_onboarding_guide.gd
+run native-regional-map 300 'NATIVE_REGIONAL_MAP' --script res://character_qa/verify_native_regional_map.gd
+run native-frame-observation 120 'NATIVE_FRAME_OBSERVATION_UNIT' --script res://character_qa/verify_native_frame_observation.gd
 run native-recipe-workflow 300 "NATIVE RECIPE WORKFLOW checks=57 failed=0" --script res://character_qa/verify_native_recipe_workflow.gd
 run native-voluntary-founding 300 'NATIVE_VOLUNTARY_FOUNDING' --script res://character_qa/verify_native_voluntary_founding.gd
 echo "ORIGINFALL_INTEGRATION_CI_PASS"

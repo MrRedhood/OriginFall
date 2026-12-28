@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+TOUCH_GUI_HIT button=Cancel preview stable_frames=7 stable_ms=100 max_fps=60
+TOUCH_GUI_HIT button=Resume preview stable_frames=6 stable_ms=102 max_fps=60
+REAL_LIVE_PLACEMENT_TOUCH checks=16 failures=0

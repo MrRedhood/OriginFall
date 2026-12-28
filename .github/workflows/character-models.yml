@@ -7,6 +7,11 @@ on:
     paths:
       - '.github/workflows/character-models.yml'
       - 'assets/runtime/citizens/**'
+      - 'assets/runtime/machinery/Profession_Equipment_*.glb'
+      - 'assets/authoring/props/**'
+      - 'assets/icons/machinery/profession_equipment_icons.png'
+      - 'docs/assets/profession_equipment_*'
+      - 'world_generation/character_qa/verify_profession_props.gd'
       - 'assets/authoring/citizens/**'
       - 'assets/blender/citizens/**'
       - 'docs/assets/citizen_*'
@@ -46,6 +51,17 @@ jobs:
             /docs/assets/citizen_hominins_registry.json
             /docs/assets/citizen_human_elders_registry.json
             /docs/assets/citizen_human_early_life_registry.json
+            /assets/authoring/props/run_profession_props_godot_qa.sh
+            /assets/runtime/machinery/Profession_Equipment_*.glb
+            /assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb
+            /assets/icons/machinery/profession_equipment_icons.png
+            /docs/assets/profession_equipment_manifest.json
+            /world_generation/game/scripts/
+            /world_generation/*.gd
+            /world_generation/game/assets/terrain_detail.png
+            /world_generation/data/gather_bindings.json
+            /world_generation/game/data/asset_profiles/
+            /world_generation/game/data/resource_icon_bindings.json
             /docs/assets/citizen_species_006_010/
             /docs/assets/citizen_fictional_011_015_manifest.json
       - name: Fetch only exact registered citizen GLBs
@@ -101,6 +117,13 @@ jobs:
             grep -F "$marker" "$RUNNER_TEMP/model-reports/$name.log"
           done
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|failures=[1-9][0-9]*' "$RUNNER_TEMP/model-reports/"*.log; then exit 1; fi
+      - name: Same focused art lane -- exact profession prop and profile validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$GODOT_BIN" bash assets/authoring/props/run_profession_props_godot_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/profession-props.log"
+          grep -F "GODOT_PROP_PASS" "$RUNNER_TEMP/model-reports/profession-props.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/profession-props.log"; then exit 1; fi
       - name: Upload verified model receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

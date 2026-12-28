@@ -1,0 +1,28 @@
+[
+  {
+    "schema": 1,
+    "exit_code": 0,
+    "wall_seconds": 6.1795913860005385,
+    "cpu_user_seconds": 5.04217,
+    "cpu_system_seconds": 1.838952,
+    "peak_child_rss_kib": 238540,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_count": 9,
+    "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result",
+    "test": "verify_native_decorative_cover-metrics"
+  },
+  {
+    "schema": 1,
+    "exit_code": 0,
+    "wall_seconds": 1.1677626720011176,
+    "cpu_user_seconds": 1.024677,
+    "cpu_system_seconds": 0.142974,
+    "peak_child_rss_kib": 141808,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_count": 9,
+    "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result",
+    "test": "verify_native_recipe_workflow-metrics"
+  }
+]

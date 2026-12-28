@@ -2,6 +2,7 @@ class_name OriginFallAssetProfiles
 extends RefCounted
 ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
 ## Load at most three group_ids; do not eagerly load all art or metadata.
+const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const BASE = "res://game/data/asset_profiles/"
 const CACHE_LIMIT := 3
@@ -45,6 +46,9 @@ func cache_count()->int:
 func definition(asset_id:String)->Dictionary:
 	# Namespace is validated against the immutable manifest, so no arbitrary file path.
 	if asset_id.length()>40:return {}
+	# Gameplay-only definition, not a primary art entry or search-index count.
+	if asset_id==Footpath.ID:
+		return Footpath.profile() if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.definition() else {}
 	var group_id=asset_id.get_slice("-",0)
 	if group_id in _index.get("sharded_namespaces",[]):
 		var number:=asset_id.get_slice("-",1)
@@ -75,6 +79,11 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	p["instance_id"]=instance_id
 	p["contract"]=1
 	p["observed"]=observed.duplicate(true)
+	if asset_id==Footpath.ID and is_instance_valid(construction_catalog) and construction_catalog.has_method("path_connectivity"):
+		var connection:Dictionary=construction_catalog.path_connectivity(instance_id)
+		if not connection.is_empty():
+			p["observed"]["Touching path segments"]=connection.adjacent.size()
+			p["observed"]["Maintained connected component"]=connection.operational_component_size
 	var resource_ids:Array[String]=[]
 	if not str(p.get("resource_id","")).is_empty():resource_ids.append(str(p.resource_id))
 	for id in _gather_bindings.get(asset_id,{}).get("lanes",{}).values():

@@ -1,0 +1,4 @@
+ORIGINFALL_MENU_HOME {"exit":[714,329],"play":[714,189],"schema":1,"settings":[714,259],"window_px":[64,64]}
+ORIGINFALL_MENU_PLAY {"reference_seed_entered":false,"schema":1,"seed":[244,323],"start":[244,393],"start_enabled":true,"window_px":[64,64]}
+ORIGINFALL_PREVIEW_PROBE_RESULT {"actual_menu":true,"animal_entities":40,"chunks":25,"elapsed_ms":9652,"engine":"4.8-stable (official)","expected_chunks":25,"failed_animal_packs":0,"life_ready":true,"max_chunk_apply_ms":9,"max_decoration_apply_ms":4,"missing_packs":0,"ok":true,"os":"Linux","p95_process_frame_ms":32.0,"pending_animal_packs":0,"pending_decorations":0,"pending_pack_requests":0,"plant_entities":1152,"process_frame_samples":109,"rendered_animals":8,"renderer":"gl_compatibility","schema":1,"settled_ms":7636,"static_memory_bytes":261508896,"static_memory_peak_bytes":262687440,"ui_ready":true,"workshop_ready":true,"world_elapsed_ms":9403,"world_seed":"20261227"}
+ORIGINFALL_MENU_RETURN_OK

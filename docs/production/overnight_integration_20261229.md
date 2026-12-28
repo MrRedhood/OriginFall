@@ -184,3 +184,58 @@ after start), 243 management layout, 72 canonical gameplay, 138 native citizen
 presentation contract; all zero failures. The actual 138-model stage also
 passed 2,572 visual assertions, 344 dedicated early-life assertions, 322
 render-budget and 21 active-budget tests.
+
+## Fourth group after ddc4d3e
+
+Third published source ddc4d3ee03fedb4d10c7d45a60f38b5f2a4e4c50:
+character CI 52357870169 success (138 archetypes), integration CI
+52357870220 success. Integrated build 52357870166 success, 73 citizen
+packs, 768 ETC2 images, all three signed static APK checks pass
+(ARM64 366,472,695 B; ARMv7 366,452,225 B; x86_64 368,647,656 B), runtime
+API24 in progress. Independent preview 52357870245 both API24+30
+successfully transferred and installed exact 322,087,858-byte x86_64 APK
+(API24 0.972s transfer/3.092s PM install; API30 6.841s/4.697s),
+started real Godot process, then menu navigation timed out. Actual
+menu_home screenshots were still engine splash despite an early
+ORIGINFALL_MENU_HOME marker. Remove stock boot image and require
+real rendered frames plus stable UI geometry before Android touch markers;
+host reference-world probe unchanged, actual Android retest required.
+Passive 8-second native inspect cadence observation records real engine
+frame intervals/percentiles, render counts and memory in future APK smoke.
+9 synthetic timestamp unit tests pass; not physical FPS measurements.
+
+Verified **35 original new civilian profession props**, one existing
+WEA-000151 welding shield reused. Five GLB packs total 2,523,184 B;
+R0 300–4,092, R1 60–716 triangles, 70 exact independent model roots.
+4,324 source/GLB/Godot assertions, root exact staging 1,338/1,338.
+Icons/profile reference only; startup APK loads only their icon atlas and
+metadata, not all prop GLBs. No interior scenes or claimed job/device
+function. Checked primary register **4,238** (4,100 noncitizen +138 citizen),
+4,132 asset-profile rows including 32 juvenile visual variants.
+
+Native decorative woodland/grass/reed/stone art uses actual native chunk
+class receipts, no invented resource sources or biology; real root
+23,318/23,318 host checks. High stress 769 instances/159,912 triangles,
+Balanced <=500/100k, Performance <=108/24k. Exact cover/recipe host
+peak RSS 232.9/138.5 MiB respectively, scope headless Linux only.
+Native regional map 16/28.8/48 km, actual checked classes, 320-entry
+sparse LRU, one shared query/frame, no pending queries or discovery grant.
+First-settlement guide actual 80/80 checks, no autonomous promises, buttons
+navigate/focus only; actual camp/supply/shelter/craft progression verified.
+
+Independent Stone Age pedestrian path BLD-920001: real 8×2 m terrain
+surface, finite gravel/pebble and 16 crew-hours, original existing
+terrain detail (not a new counted Blender primary). Existing 110
+definition prefix/fingerprints retained; no Neolithic road unlock.
+49 focused +30 real reference world checks, complete two adjoining paths
+by day3 with actual gathered stock and save/load. Current placement GUI
+test under unattended software-rendering had two click failures in CI
+52357870172; revised real mouse hit test waits for stable clipped-in
+button geometry and verifies exactly one pressed signal, unchanged game
+actions. 50/50 concurrent checks at actual caps 60/12/6 FPS, root 16/16.
+No direct-call substitution or weakened assertions.
+
+The native and spherical geographies still are not one authoritative
+planet; native view uses exact regional planar cells, while independent
+mode preserves the 10-trillion-km² spherical atlas. All physical 3 GB
+Android FPS targets remain unverified.

@@ -1,0 +1,53 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+PASS append one exact gameplay definition without changing 110 old entries
+PASS legacy prefix and no Neolithic cart-road unlock
+PASS real old 110-type owner
+PASS existing planned shelter has old schema/fingerprint
+PASS actual old fingerprint restores into appended path catalog
+PASS existing record retained and exact predecessor IDs
+PASS new path cannot overlap old shelter
+PASS ordinary prior plan cancels
+PASS explicit path gameplay metadata no claimed primary GLB
+PASS real Stone Age tool requirements enforced
+PASS polar cardinal singularity is explicitly prohibited
+PASS water at path edge blocks even dry center
+PASS actual short-interval slope blocks
+PASS finite path input river_pebble
+PASS finite path input river_gravel
+PASS actual Build panel selects Stone Age path
+PASS true path footprint and bounded snap UI
+PASS actual plan via UI consumes no stock
+PASS crossing interior or duplicate path prohibited
+PASS actual live UI snaps near shared edge
+PASS shared edge legal and graph adjacency preview exact
+PASS stale snap review sends no construction command
+PASS second adjoining path planned
+PASS planned adjacency does not claim operational route
+PASS cardinal rotation and perpendicular snap
+PASS three actual plans without stock duplication
+PASS T-junction joins shared edges
+PASS ordinary cancelled path vacates graph
+PASS layout changes invalidate UI snap cache
+PASS actual finite shared workforce
+PASS ordinary material reservations and labor complete first two paths
+PASS ordinary labor completes T-junction segment
+PASS maintained graph reconciles three connected segments
+PASS completed path consumes exact material river_pebble
+PASS completed path consumes exact material river_gravel
+PASS actual production ledger conserved
+PASS path save/load through existing owner and escrow validation
+PASS derived connectivity rebuilt from exact path records
+PASS forged duplicate path rejected atomically on restore
+PASS forged path survey elevation rejected on restore
+PASS old catalog fingerprint cannot smuggle new path record
+PASS actual independent read-only view binds
+PASS real bounded terrain surface samples for local paths
+PASS read-only path surface cache prevents resampling and cannot be mutated by consumer
+PASS verified visual provider accepts exact procedural marker
+PASS actual path surfaces render without a GLB request
+PASS real terrain-conforming 16-triangle path mesh in metres
+PASS actual rotated rendering and inspection identities
+PASS honest path profile from real owner
+PEDESTRIAN_PATH_QA checks=49 failures=0
