@@ -193,14 +193,25 @@ jobs:
         include:
           - api: 24
             target: default
+            abi: x86_64
             artifact_pattern: originfall-preview-apk-x86_64
           - api: 30
             target: google_apis
-            artifact_pattern: originfall-preview-apk-*
+            abi: x86_64
+            artifact_pattern: originfall-preview-apk-x86_64
+          - api: 30
+            target: google_apis
+            abi: armeabi-v7a
+            artifact_pattern: originfall-preview-apk-armeabi-v7a
+          - api: 30
+            target: google_apis
+            abi: arm64-v8a
+            artifact_pattern: originfall-preview-apk-arm64-v8a
           # The older API30 ARM64 translator raises SIGILL inside its SIMD
           # decoder. Attempt a newer guest separately; retain API30 failure.
           - api: 35
             target: google_apis
+            abi: arm64-v8a
             artifact_pattern: originfall-preview-apk-arm64-v8a
     steps:
       - name: Read smoke verifier only
@@ -212,7 +223,7 @@ jobs:
           sparse-checkout: |
             /world_generation/tools/smoke_android_preview.py
             /world_generation/tools/run_android_runtime_matrix.sh
-      - name: Download built private APKs
+      - name: Download exact single-ABI APK
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: ${{ matrix.artifact_pattern }}
@@ -236,6 +247,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc # v2.38.0
         env:
           PREVIEW_API: ${{ matrix.api }}
+          PREVIEW_ABI: ${{ matrix.abi }}
         with:
           api-level: ${{ matrix.api }}
           target: ${{ matrix.target }}
@@ -252,12 +264,12 @@ jobs:
           enable-hw-keyboard: true
           disable-animations: true
           script: |
-            bash world_generation/tools/run_android_runtime_matrix.sh "$PREVIEW_API" "$RUNNER_TEMP/preview-apks" "$RUNNER_TEMP/runtime-reports"
+            bash world_generation/tools/run_android_runtime_matrix.sh "$PREVIEW_API" "$RUNNER_TEMP/preview-apks" "$RUNNER_TEMP/runtime-reports" "$PREVIEW_ABI"
       - name: Save actual emulator evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: originfall-preview-runtime-api-${{ matrix.api }}
+          name: originfall-preview-runtime-api-${{ matrix.api }}-${{ matrix.abi }}
           path: ${{ runner.temp }}/runtime-reports/
           retention-days: 5
           if-no-files-found: warn

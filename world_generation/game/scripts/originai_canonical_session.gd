@@ -675,3 +675,69 @@ func set_soil_care(enabled:bool)->Dictionary:
 		if not _production_receipt(r) or r.get("enabled")!=enabled:return {"ok":false,"reason":"Invalid soil policy acknowledgement"}
 		refresh_state()
 	return r
+
+
+## Read-only current queued local leg; not past travel or a new route search.
+var planned_route_queries:=0
+const MAX_PLANNED_ROUTE_CELLS:=96
+
+static func _route_cell(raw:Variant)->Variant:
+	if not raw is Array or raw.size()!=2 or not Adapter._integer(raw[0],-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(raw[1],-CELL_LIMIT,CELL_LIMIT-1):return null
+	return Vector2i(int(raw[0]),int(raw[1]))
+
+func planned_route(entity_id:String)->Dictionary:
+	if not Adapter._uint64_string(entity_id) or entity_id=="0" or last_state.is_empty() or last_state.get("pending_days",1)>0:
+		return {"ok":false,"reason":"Planned route waits for a completed native day"}
+	planned_route_queries+=1
+	var r:=_request("planned_route "+entity_id)
+	if not r.ok:return r
+	if r.get("schema")!=1 or r.get("id")!=entity_id or r.get("world_key")!=world_key or r.get("day")!=last_state.get("day") or not r.get("cells") is Array or r.cells.size()>MAX_PLANNED_ROUTE_CELLS or not r.has("destination"):
+		return {"ok":false,"reason":"Stale or malformed native planned route"}
+	var current:Variant=_route_cell(r.get("current"))
+	var destination:Variant=_route_cell(r.destination) if r.destination!=null else null
+	if current==null or (r.destination!=null and destination==null) or (r.cells.is_empty())!=(destination==null):
+		return {"ok":false,"reason":"Invalid native planned route endpoints"}
+	var cells:Array[Vector2i]=[]
+	var previous:Vector2i=current
+	for raw in r.cells:
+		var cell:Variant=_route_cell(raw)
+		if cell==null or absi(cell.x-previous.x)+absi(cell.y-previous.y)!=1 or not chunk_allowed(floori(float(cell.x)/32.0),floori(float(cell.y)/32.0)):
+			return {"ok":false,"reason":"Invalid native queued cell"}
+		cells.append(cell);previous=cell
+	if not chunk_allowed(floori(float(current.x)/32.0),floori(float(current.y)/32.0)) or (destination!=null and destination!=previous):
+		return {"ok":false,"reason":"Native path does not match current local destination"}
+	return {"ok":true,"kind":"native_planned_local_route","world_key":world_key,"day":int(r.day),"state_hash":str(last_state.hash),"id":entity_id,"current":current,"destination":destination,"cells":cells}
+
+# Canonical real processing practice; separate workforce-district API is not
+# imported into the authoritative canonical world.
+var work_queries:=0
+func work_status(actor:String="0")->Dictionary:
+	if not Adapter._uint64_string(actor,true) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid resident or pending native day"}
+	work_queries+=1
+	var r:=_request("work_status "+actor)
+	if not r.ok:return r
+	var bad:={"ok":false,"reason":"Invalid native work receipt"}
+	if not _production_receipt(r) or not r.get("enabled") is bool or not Adapter._integer(r.get("profiles"),0,4294967295) or not Adapter._integer(r.get("threshold"),1,4294967295) or not r.get("domains") is Array or r.domains.size()!=17:return bad
+	for d in r.domains:
+		if not Adapter._integer(d,0,4):return bad
+	for k in ["days","work","bonus"]:
+		if not r.get(k) is Array or r[k].size()!=5:return bad
+		for amount in r[k]:
+			if not Adapter._uint64_string(amount,true):return bad
+	var resident:Variant=r.get("resident")
+	if resident!=null:
+		if not resident is Dictionary or resident.get("id")!=actor or not Adapter._integer(resident.get("age"),18,4294967295) or not Adapter._integer(resident.get("health"),0,100) or not Adapter._integer(resident.get("fatigue"),0,100) or not Adapter._integer(resident.get("skill"),0,100) or not Adapter._integer(resident.get("x"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(resident.get("y"),-CELL_LIMIT,CELL_LIMIT-1):return bad
+		var p:Variant=resident.get("practice")
+		if p!=null:
+			if not p is Dictionary or not Adapter._uint64_string(p.get("last_job")) or not Adapter._integer(p.get("last_day"),0,int(r.day)) or not Adapter._integer(p.get("last_domain"),0,4) or not Adapter._integer(p.get("last_units"),1,2) or not _native_counts(p.get("days"),5) or not _native_counts(p.get("work"),5):return bad
+			for i in 5:
+				if int(p.work[i])<int(p.days[i]) or int(p.work[i])>2*int(p.days[i]):return bad
+	return r
+
+func set_work_proficiency(enabled:bool)->Dictionary:
+	if last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Wait for completed native day"}
+	var r:=_request("work_policy %d"%int(enabled))
+	if r.ok:
+		if not _production_receipt(r) or r.get("enabled")!=enabled:return {"ok":false,"reason":"Invalid work policy acknowledgement"}
+		refresh_state()
+	return r

@@ -7,6 +7,7 @@ const Session=preload("res://game/scripts/originai_canonical_session.gd")
 const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
 const NativeCitizenView=preload("res://game/scripts/native_citizen_view.gd")
+const NativePlannedRoute=preload("res://game/scripts/native_planned_route_presenter.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
 const NativeRegionalMap=preload("res://game/scripts/native_regional_map.gd")
@@ -15,6 +16,7 @@ const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeWorkPanel=preload("res://game/scripts/native_work_panel.gd")
 const NativeFarmPanel=preload("res://game/scripts/native_farm_panel.gd")
 const NativeTradePanel=preload("res://game/scripts/native_trade_panel.gd")
 const NativeSocietyPanel=preload("res://game/scripts/native_society_panel.gd")
@@ -43,6 +45,12 @@ var _leaving:=false
 var resolver:=Resolver.new()
 var presenter:=Presenter.new()
 var citizen_view:=NativeCitizenView.new()
+var planned_route_view:=NativePlannedRoute.new()
+var planned_route_receipt:Dictionary={}
+var _route_query_key:Array=[]
+var _route_toggle:CheckButton
+var _route_label:Label
+var _route_focus:Button
 var rows:Dictionary={}
 var raw_rows:Dictionary={}
 var marker_nodes:Dictionary={}
@@ -85,6 +93,10 @@ var city_hud:PanelContainer
 var _hud_map:Button
 var _hud_stock_revision:=0
 var _hud_stock_key:Array=[]
+var _button_view_key:Array=[]
+var _cover_schedule_key:Array=[]
+var ui_updates_applied:=0
+var cover_schedule_calls:=0
 var _status:Label
 var _resident_list:ItemList
 var _detail:Label
@@ -112,6 +124,7 @@ var _site_list:OptionButton
 var _site_summary:Label
 var _site_detail:Label
 var _site_view_button:Button
+var native_work_panel:VBoxContainer
 var native_farm_panel:VBoxContainer
 var native_trade_panel:VBoxContainer
 var native_society_panel:VBoxContainer
@@ -136,6 +149,7 @@ func _ready()->void:
 	_terrain_root=Node3D.new();_terrain_root.name="NativeTerrain";add_child(_terrain_root)
 	_citizens=Node3D.new();_citizens.name="NativeCitizens";add_child(_citizens)
 	citizen_view.bind(_citizens,resolver,presenter)
+	planned_route_view.bind(self,presentation_ground_height)
 	# Preserve established scene/probe accessors as aliases to one owner.
 	marker_nodes=citizen_view.markers;visual_nodes=citizen_view.actors;visual_jobs=citizen_view.jobs
 	structure_presenter.name="NativeStructureSymbols";add_child(structure_presenter)
@@ -232,6 +246,14 @@ func _build_ui()->void:
 		if axis=="X":_target_x=box
 		else:_target_y=box
 	_suggest=_button(stack,"Suggest travel (may refuse)",func():suggest_selected(Vector2i(int(_target_x.value),int(_target_y.value))))
+	_route_toggle=NativeManagementPanel.toggle(stack,"Show planned route")
+	_route_toggle.tooltip_text="Show the selected resident’s planned route"
+	_route_toggle.name="NativePlannedRouteToggle"
+	_route_toggle.toggled.connect(func(_enabled:bool):_route_query_key.clear();_service_planned_route())
+	_route_label=Label.new();_route_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_route_label)
+	_route_label.text="Dashed markers show the actual queued plan, never past occupied steps."
+	_route_focus=_button(stack,"View planned destination",_view_planned_destination)
+	_route_focus.disabled=true
 	native_society_panel=NativeSocietyPanel.new();stack.add_child(native_society_panel)
 	native_society_panel.configure(func():
 		var c:=_onboarding_state()
@@ -300,6 +322,18 @@ func _build_ui()->void:
 		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
 		return c,func(message):
 		_refresh_site_state();_message(message))
+	native_work_panel=NativeWorkPanel.new()
+	management_panel.page(3).add_child(native_work_panel)
+	native_work_panel.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
+		return c,func(id):
+		var recipe_focus:Control=native_recipe_guide.review_recipe(id)
+		if recipe_focus!=null:management_panel.scroll.ensure_control_visible(recipe_focus),func(id):
+		var job_focus:Control=native_recipe_guide.review_job(id)
+		if job_focus!=null:management_panel.scroll.ensure_control_visible(job_focus),func(message):
+		_refresh_site_state();_message(message))
 	native_recipe_guide=NativeRecipeGuide.new()
 	management_panel.page(3).add_child(native_recipe_guide)
 	native_recipe_guide.configure(func():
@@ -367,22 +401,32 @@ func _toggle_native_time()->void:
 		_message("Time cannot play: "+str(time_controller.snapshot().error))
 	_update_buttons()
 
-func _update_buttons()->void:
+func _update_buttons(force:bool=true)->void:
 	if _advance==null:return
 	var active:=not session.last_state.is_empty()
-	city_hud.set_active(active)
-	_seed.editable=not active and not _leaving
-	_new_founders.disabled=active or _leaving
 	pending_step=active and int(session.last_state.get("pending_days",0))>0
 	var stale_view:bool=active and current_page.get("day",-1)!=session.last_state.get("day")
 	var busy:bool=pending_step or stale_view
 	var ended:bool=active and session.last_state.get("game_over",false) and not pending_step
-	_advance.disabled=not active or ended or time_controller.is_advancing() or _leaving
-	var advance_caption:="Finish day" if pending_step and not time_controller.is_advancing() else "+1 day"
+	# Explicit UI/command paths still force a refresh. The frame path
+	# only applies control properties/copies panel context when an actual
+	# authoritative receipt or relevant presentation input changed.
+	var advancing:=time_controller.is_advancing()
+	var key:Array=[session.world_key,session.last_state.get("hash",""),active,pending_step,stale_view,ended,advancing,_leaving,session.last_state.get("day",-1),current_page.get("day",-1),
+		selected_id,selected_site_id,settlements.has(selected_site_id),not terrain_nodes.is_empty(),
+		_autonomy_box.button_pressed if is_instance_valid(_autonomy_box) else false,_hud_stock_revision,
+		auto_graphics.label() if auto_graphics.enabled() else ""]
+	if not force and key==_button_view_key:return
+	_button_view_key=key;ui_updates_applied+=1
+	city_hud.set_active(active)
+	_seed.editable=not active and not _leaving
+	_new_founders.disabled=active or _leaving
+	_advance.disabled=not active or ended or advancing or _leaving
+	var advance_caption:="Finish day" if pending_step and not advancing else "+1 day"
 	if _advance.text!=advance_caption:_advance.text=advance_caption
-	var toggle_caption:="Pause" if time_controller.is_advancing() else "Play"
+	var toggle_caption:="Pause" if advancing else "Play"
 	if _time_toggle.text!=toggle_caption:_time_toggle.text=toggle_caption
-	city_hud.update_play_icon(_time_toggle,time_controller.is_advancing())
+	city_hud.update_play_icon(_time_toggle,advancing)
 	_time_toggle.disabled=not active or ended or _leaving
 	_time_speed.disabled=not active or ended or _leaving
 	_save.disabled=not active or _leaving
@@ -391,6 +435,7 @@ func _update_buttons()->void:
 	_regional_map_button.disabled=not active or terrain_nodes.is_empty()
 	_hud_map.disabled=_regional_map_button.disabled
 	_suggest.disabled=not active or busy or selected_id.is_empty()
+	if _route_toggle!=null:_route_toggle.disabled=not active or selected_id.is_empty()
 	if _autonomy_box!=null:
 		_autonomy_box.disabled=not active or busy
 		_camp_box.disabled=not active or busy or not _autonomy_box.button_pressed
@@ -402,6 +447,7 @@ func _update_marker_presentation()->void:
 	if not is_instance_valid(_camera):return
 	var scale:=clampf(_camera.size/maxf(1.0,get_viewport().get_visible_rect().size.y),0.001,4.0)
 	citizen_view.set_marker_presentation(inspect_close,scale)
+	decorative_cover.update_camera_culling(_camera,inspect_close and not regional_map.visible)
 	for marker in site_markers.values():
 		if is_instance_valid(marker):marker.visible=not inspect_close;marker.pixel_size=scale
 
@@ -429,8 +475,15 @@ func start_world(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
 	return result
 
 # Native integer cells remain authoritative. Only Godot scene coordinates rebase.
+func _presentation_relief()->RefCounted:return null
+
+func presentation_ground_height(x:float,z:float)->float:
+	return terrain_stream.ground_height(x,z)
+
 func render_position(cell:Vector2i)->Vector3:
-	return native_position(cell-render_origin_cell)
+	var p:=native_position(cell-render_origin_cell)
+	p.y=presentation_ground_height(p.x,p.z)
+	return p
 
 func camera_native_cell()->Vector2i:
 	return render_origin_cell+Vector2i(floori(_camera_focus.x/CELL_M),floori(_camera_focus.z/CELL_M))
@@ -482,7 +535,15 @@ func _load_terrain()->bool:
 
 func _schedule_cover()->void:
 	if session.last_state.is_empty() or session.last_state.get("pending_days",1)>0:return
-	decorative_cover.schedule(terrain_nodes,session.world_key,camera_native_cell(),render_origin_cell,str(graphics_preferences.profile))
+	# Local chunk nodes only change through the stream's bounded query,
+	# removal, reset or rebase. Avoid its metadata sort/string allocation
+	# each idle frame; the cover's own receipt validation remains final.
+	var focus:=camera_native_cell()
+	var profile:=str(graphics_preferences.profile)
+	var key:Array=[session.world_key,focus,render_origin_cell,profile,terrain_stream.queries,terrain_nodes.size()]
+	if key==_cover_schedule_key:return
+	if decorative_cover.schedule(terrain_nodes,session.world_key,focus,render_origin_cell,profile):
+		_cover_schedule_key=key;cover_schedule_calls+=1
 
 func open_regional_map()->bool:
 	if session.last_state.is_empty() or terrain_nodes.is_empty():return false
@@ -507,6 +568,9 @@ func _service_terrain()->void:
 	if regional_map.visible:
 		_update_map_markers();regional_map.service(session);return
 	if session.last_state.is_empty() or session.last_state.get("pending_days",1)>0:return
+	# schedule() and the final successful pump already retire stale tiles.
+	# No pending query or explicit detail request means no stream work.
+	if terrain_stream.pending.is_empty() and not (_pending_chunk_detail is Vector2i):return
 	var result:=terrain_stream.pump()
 	if result.get("loaded",0)>0 and not selected_id.is_empty():_refresh_details(false)
 	# An explicit terrain detail request shares the same single native chunk
@@ -541,6 +605,7 @@ Native integer game units (stock/capacity; not kg):
 ".join(rows_text)]
 
 func _reset_stream()->void:
+	_cover_schedule_key.clear();_button_view_key.clear()
 	structure_presenter.clear_view();decorative_cover.clear_view();regional_map.reset_world()
 	_site_receipt_day=-1;_site_receipt_world=""
 	render_origin_cell=Vector2i.ZERO
@@ -553,6 +618,8 @@ func _reset_stream()->void:
 	if _chunk_detail_label!=null:_chunk_detail_label.text="Inspect a native chunk for known terrain and stock."
 	terrain_stream.set_quality(str(graphics_preferences.profile))
 	terrain_stream.bind(_terrain_root,session,render_origin_cell)
+	var relief:=_presentation_relief()
+	terrain_stream.set_relief(relief);citizen_view.set_relief(relief);structure_presenter.set_relief(relief);decorative_cover.set_relief(relief)
 	terrain_nodes=terrain_stream.nodes
 	_focus_camera(Vector3.ZERO)
 
@@ -629,6 +696,7 @@ func select_citizen(id:String)->bool:
 
 func _free_visuals()->void:
 	citizen_view.clear_world()
+	planned_route_receipt.clear();_route_query_key.clear();planned_route_view.clear_view()
 
 func refresh_visuals(observed_moves:Dictionary={},follow_camera:bool=true)->void:
 	if _citizens==null or current_page.is_empty() or current_page.get("world_key")!=session.world_key:return
@@ -646,6 +714,7 @@ func refresh_native_visual_quality()->void:
 func _service_visuals()->void:
 	# Drain the single immutable pack request even while the map is modal.
 	# Never instantiate a hidden or superseded completed-day view.
+	if visual_jobs.is_empty() and presenter.pending.is_empty():return
 	var allow_spawn:bool=not _leaving and not regional_map.visible and not current_page.is_empty() and current_page.get("world_key")==session.world_key and current_page.get("day",-1)==session.last_state.get("day",-2)
 	citizen_view.service(allow_spawn)
 
@@ -677,8 +746,8 @@ func _process(delta:float)->void:
 	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
 	if _leaving:return
 	if is_finite(delta) and delta>=0:_time_view_elapsed=minf(TIME_VIEW_INTERVAL,_time_view_elapsed+minf(delta,TIME_VIEW_INTERVAL))
-	var result:=time_controller.tick(delta)
-	_handle_native_time_result(result)
+	if time_controller.is_advancing():
+		_handle_native_time_result(time_controller.tick(delta))
 	if not session.last_state.is_empty() and session.last_state.get("pending_days",1)==0:
 		if _camera_view_dirty:
 			_camera_view_dirty=false
@@ -687,11 +756,47 @@ func _process(delta:float)->void:
 			_time_view_dirty=false
 			if not _refresh_complete():time_controller.pause()
 	_service_terrain()
+	_service_planned_route()
 	_schedule_cover()
 	decorative_cover.service()
+	decorative_cover.update_camera_culling(_camera,inspect_close and not regional_map.visible)
 	_service_visuals()
 	structure_presenter.service()
-	_update_buttons()
+	_update_buttons(false)
+
+## No polling at maximum detail: at most one read for changed selected
+## id/day/state hash, and none while days are pending or the map is modal.
+func _service_planned_route()->void:
+	if not is_instance_valid(_route_toggle) or not is_instance_valid(_route_label):return
+	if not _route_toggle.button_pressed:
+		planned_route_receipt.clear();_route_query_key.clear()
+		_route_label.text="Dashed markers show the actual queued plan, never past occupied steps."
+		_route_focus.disabled=true;planned_route_view.present({},render_origin_cell,terrain_nodes,Vector2i.ZERO,false);return
+	if session.last_state.is_empty() or session.last_state.get("pending_days",1)>0 or current_page.get("day",-1)!=session.last_state.get("day",-2) or not rows.has(selected_id) or _leaving:
+		planned_route_receipt.clear();_route_query_key.clear()
+		_route_label.text="Planned route waits for a selected resident on a completed native day."
+		_route_focus.disabled=true;planned_route_view.present({},render_origin_cell,terrain_nodes,Vector2i.ZERO,false);return
+	if regional_map.visible:
+		planned_route_view.present({},render_origin_cell,terrain_nodes,Vector2i.ZERO,false);return
+	var key:Array=[session.world_key,int(session.last_state.day),str(session.last_state.hash),selected_id]
+	if key!=_route_query_key:
+		_route_query_key=key
+		var r:=session.planned_route(selected_id)
+		planned_route_receipt=r if r.get("ok",false) and r.current==rows[selected_id].native_cell else {}
+		if planned_route_receipt.is_empty():
+			_route_label.text="Exact native queued-route receipt unavailable. Existing resident profile may still show the current destination."
+		elif planned_route_receipt.cells.is_empty():
+			_route_label.text="No queued local route on this completed native day. This does not say where the resident previously walked."
+		else:
+			var destination:Vector2i=planned_route_receipt.destination
+			_route_label.text="Queued local plan: %d cells (%s m) to (%d, %d). May be replanned or abandoned. Dashed line is not traveled history."%[planned_route_receipt.cells.size(),str(planned_route_receipt.cells.size()*100),destination.x,destination.y]
+		_route_focus.disabled=planned_route_receipt.is_empty() or planned_route_receipt.get("destination")==null
+	planned_route_view.present(planned_route_receipt,render_origin_cell,terrain_nodes,camera_native_cell(),true)
+
+func _view_planned_destination()->void:
+	if planned_route_receipt.is_empty() or session.last_state.get("pending_days",1)>0 or planned_route_receipt.get("world_key")!=session.world_key or planned_route_receipt.get("state_hash")!=session.last_state.get("hash") or planned_route_receipt.get("id")!=selected_id:return
+	if planned_route_receipt.get("destination") is Vector2i:
+		focus_native_cell(planned_route_receipt.destination,false)
 
 func suggest_selected(cell:Vector2i)->Dictionary:
 	var result:=session.offer_travel(selected_id,cell)
@@ -938,6 +1043,7 @@ func cancel_construction_selected()->Dictionary:
 	_message("Native construction cancelled; reserved materials returned." if r.ok else "Native construction cancellation refused: "+str(r));return r
 
 func _exit_tree()->void:
+	planned_route_view.release_tree()
 	_gestures.reset(true)
 	# ResourceLoader owns one asynchronous citizen pack request. Drain it on
 	# scene teardown, just like the spherical preview, so a fast transition

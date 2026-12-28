@@ -61,6 +61,8 @@ jobs:
             /docs/assets/citizen_hominins_registry.json
             /docs/assets/citizen_human_elders_registry.json
             /docs/assets/citizen_human_early_life_registry.json
+            /docs/assets/founder_refinement_manifest.json
+            /assets/authoring/citizens/founder_refinement/verify_founder_import.gd
             /assets/authoring/props/run_profession_props_godot_qa.sh
             /assets/authoring/magic/
             /assets/runtime/magic/
@@ -150,6 +152,32 @@ jobs:
             grep -F "$marker" "$RUNNER_TEMP/model-reports/$name.log"
           done
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|failures=[1-9][0-9]*' "$RUNNER_TEMP/model-reports/"*.log; then exit 1; fi
+      - name: Same focused art lane -- exact founder rig and refinement validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=98c8c2a59d19b65a18becbb5c75c690c5548d950
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$base"
+          qa="$RUNNER_TEMP/founder-comparison"
+          mkdir -p "$qa/before" "$qa/after"
+          cp assets/authoring/citizens/founder_refinement/verify_founder_import.gd "$qa/"
+          cp docs/assets/founder_refinement_manifest.json "$qa/manifest.json"
+          cp "$MODEL_PROJECT/project.godot" "$qa/project.godot"
+          python3 - "$base" "$qa" <<'PYTHON'
+          import hashlib,json,pathlib,subprocess,sys
+          base,qa=sys.argv[1],pathlib.Path(sys.argv[2])
+          for row in json.loads((qa/"manifest.json").read_text())["records"]:
+              before=subprocess.check_output(["git","show",f"{base}:{row['repository_path']}"])
+              after=pathlib.Path(row["repository_path"]).read_bytes()
+              assert hashlib.sha256(before).hexdigest()==row["original_sha256"]
+              assert hashlib.sha256(after).hexdigest()==row["sha256"]
+              (qa/"before"/(row["id"]+".glb")).write_bytes(before)
+              (qa/"after"/(row["id"]+".glb")).write_bytes(after)
+          PYTHON
+          timeout 300 "$GODOT_BIN" --headless --path "$qa" --editor --import 2>&1 | tee "$RUNNER_TEMP/model-reports/founder-import.log"
+          timeout 300 "$GODOT_BIN" --headless --path "$qa" --script res://verify_founder_import.gd 2>&1 | tee "$RUNNER_TEMP/model-reports/founder-rig.log"
+          grep -E 'FOUNDER_IMPORT_QA [0-9]+ checks 0 failed' "$RUNNER_TEMP/model-reports/founder-rig.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/founder-"*.log; then exit 1; fi
       - name: Same focused art lane -- exact profession prop and profile validation
         shell: bash
         run: |

@@ -11,6 +11,7 @@ var _started:=0
 var _render_frames:=0
 var _menu_candidate:=""
 var _menu_candidate_at:=0
+var _last_relief_key:Array=[]
 
 func _ready()->void:
 	_started=Time.get_ticks_msec()
@@ -73,6 +74,7 @@ func _process(_delta:float)->void:
 	var canonical:=ClassDB.class_exists("OriginAICanonicalWorld")
 	var workforce:=ClassDB.class_exists("OriginAIWorkforce")
 	if world==null:
+		_last_relief_key.clear()
 		var menu:Control=active.menu
 		var play:=menu.find_child("PlayButton",true,false)
 		if play is Button and play.is_visible_in_tree() and play.size.x>1:
@@ -117,3 +119,25 @@ func _process(_delta:float)->void:
 		if world._seed.editable and world._seed.is_visible_in_tree():
 			report["seed_input"]=_center(world._seed);report["seed_text"]=world._seed.text
 	_emit("ORIGINFALL_NATIVE_STATE ",report)
+	if scene_name!="native_canonical_preview":_observe_mapped_relief(world,state,report)
+
+func _observe_mapped_relief(world:Node,state:Dictionary,report:Dictionary)->void:
+	# Separate short marker avoids Android's 1KiB record limit. Inspect
+	# actual installed mesh indices once per completed stable terrain receipt.
+	if state.is_empty() or state.get("pending_days",1)>0 or not report.geographic.bound or report.geographic.validating or not report.terrain_matches_plan or report.terrain_pending!=0 or report.terrain_chunks<1 or report.visual_nodes<1:return
+	var relief:RefCounted=world._presentation_relief()
+	if relief==null or not relief.is_bound():return
+	var key:Array=[world.session.world_key,state.hash,report.terrain_chunks,world.terrain_stream.wanted]
+	if key==_last_relief_key:return
+	_last_relief_key=key.duplicate(true)
+	var actual:Dictionary=relief.snapshot()
+	var triangles:=0
+	var chunks:=0
+	for node in world.terrain_nodes.values():
+		if not node is MeshInstance3D or not node.mesh is ArrayMesh:continue
+		var mesh:ArrayMesh=node.mesh
+		if mesh.get_surface_count()!=1:continue
+		var indices:PackedInt32Array=mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
+		triangles+=int(indices.size()/3);chunks+=1
+	print("ORIGINFALL_NATIVE_RELIEF ",JSON.stringify({"day":state.day,"hash":state.hash,"state_sequence":_sequence,"source_digest":actual.get("source_digest",""),"grid_sha256":actual.get("grid_sha256",""),"sample_count":actual.get("sample_count",0),"min_m":actual.get("min_m",0.0),"max_m":actual.get("max_m",0.0),"rendered_chunks":chunks,"triangles":triangles}))
+

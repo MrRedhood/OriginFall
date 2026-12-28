@@ -54,6 +54,13 @@ class RuntimeMatrixTests(unittest.TestCase):
         self.assertTrue(mapped.valid_mapped(state,1))
         for bad in ({"mapped_chunks":8},{"planet_seed":"1"},{"source_digest":"b"*64},{"validating":True}):
             self.assertFalse(mapped.valid_mapped({**state,"geographic":{**state["geographic"],**bad}},1))
+    def test_actual_relief_receipt(self):
+        state={"day":1,"hash":"a"*64,"terrain_expected":4}
+        receipt={"day":1,"hash":"a"*64,"source_digest":mapped.SOURCE,"grid_sha256":"b"*64,"state_sequence":7,"sample_count":2401,"min_m":-10.0,"max_m":12.0,"rendered_chunks":4,"triangles":2048}
+        self.assertTrue(mapped.valid_relief(receipt,state))
+        self.assertFalse(mapped.valid_relief(receipt,state,7))
+        for bad in ({"sample_count":2400},{"triangles":8},{"min_m":12.0},{"max_m":float("nan")},{"rendered_chunks":5},{"hash":"c"*64},{"grid_sha256":"invalid"}):
+            self.assertFalse(mapped.valid_relief({**receipt,**bad},state))
     def test_exact_checkpoint_receipt(self):
         h="a"*64
         good={"day":1,"hash":h,"sequence":8,"checkpoint_receipt":{"generation":"2","day":1,"pending_days":0,"hash":h}}
@@ -66,6 +73,18 @@ class RuntimeMatrixTests(unittest.TestCase):
         self.assertIsNone(common.immersive_education_button(xml.replace("com.android.systemui","com.originfall.preview")))
         self.assertIsNone(common.immersive_education_button(xml.replace("Viewing full screen","Permission request")))
         self.assertIsNone(common.immersive_education_button(xml.replace("enabled=\"true\"","enabled=\"false\"")))
+    def test_emulator_only_immersive_setup_and_restore(self):
+        with patch.object(common,"getprop",return_value="0"),patch.object(common,"shell") as sh:
+            with self.assertRaises(RuntimeError):common.prepare_ci_immersive_confirmation(35)
+            sh.assert_not_called()
+        with patch.object(common,"getprop",return_value="1"),patch.object(common,"shell",side_effect=["null","","confirmed",""]) as sh:
+            receipt=common.prepare_ci_immersive_confirmation(35)
+            self.assertEqual(receipt,{"previous":"null","verified":"confirmed"})
+            common.restore_ci_immersive_confirmation(receipt)
+            self.assertEqual(sh.call_args_list[-1].args,("settings","delete","secure","immersive_mode_confirmations"))
+        with patch.object(common,"shell") as sh:
+            self.assertIsNone(common.prepare_ci_immersive_confirmation(24))
+            sh.assert_not_called()
     def test_actual_png_world_band_parser(self):
         def chunk(tag,data):
             return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data)&0xffffffff)

@@ -44,6 +44,22 @@ var _world_key:=""
 var _profile:="balanced"
 var _focus:=Vector2i.ZERO
 var _rebuilds:=0
+# Close camera only: conservative culling of actual static, non-shadow
+# MultiMesh instances whose aggregate batch bounds otherwise span the view.
+const CULL_SCAN_PER_FRAME:=128
+const CULL_MARGIN_M:=0.25
+var _cull_key:Array=[]
+var _cull_jobs:Array[Dictionary]=[]
+var _cull_planes:Array[Plane]=[]
+var _cull_signs:PackedInt32Array=PackedInt32Array()
+var _hidden_by_cull:Dictionary={}
+var _last_cull_frame:=-1
+var _cull_evaluations:=0
+var _cull_examined:=0
+var _cull_peak:=0
+
+var _relief:RefCounted
+func set_relief(relief:RefCounted)->void:_relief=relief
 
 func _ready()->void:
 	var raw=JSON.parse_string(FileAccess.get_file_as_string(BINDINGS))
@@ -64,6 +80,7 @@ func _drop(kind:String)->void:
 	remove_child(node);node.queue_free();_groups.erase(kind)
 
 func clear_view()->void:
+	_cancel_culling()
 	for kind in _groups.keys():_drop(kind)
 	_pending.clear();_wanted.clear();_signature="";_quick_signature="";_world_key=""
 
@@ -214,7 +231,8 @@ func service()->void:
 	for i in rows.size():
 		var r:Dictionary=rows[i];var cell:Vector2i=r.cell-_origin
 		var offset:Vector2=r.offset
-		var pos:=Vector3(float(cell.x)*CELL_M+offset.x,0,float(cell.y)*CELL_M+offset.y)
+		var h:float=_relief.height_at(float(r.cell.x)*CELL_M+offset.x,float(r.cell.y)*CELL_M+offset.y) if _relief!=null else 0.0
+		var pos:=Vector3(float(cell.x)*CELL_M+offset.x,h,float(cell.y)*CELL_M+offset.y)
 		var basis:=Basis(Vector3.UP,r.yaw).scaled(Vector3.ONE*float(r.scale))
 		# Godot MultiMesh buffer is 3 row-major affine rows, each with
 		# translation in its fourth component. This is the exact uploaded
@@ -233,6 +251,92 @@ func service()->void:
 	# Diagnostic copy is bounded by 800*12 floats (38.4 KiB).
 	node.set_meta("upload_transforms",upload)
 	add_child(node);_groups[kind]=node;_pending.pop_front()
+
+func _restore_culled()->void:
+	for ref in _hidden_by_cull.values():
+		var node:Node3D=ref.get_ref()
+		if is_instance_valid(node) and not node.is_queued_for_deletion():node.show()
+	_hidden_by_cull.clear()
+
+func _cancel_culling()->void:
+	_restore_culled();_cull_key.clear();_cull_jobs.clear();_cull_planes.clear();_cull_signs.clear()
+
+static func bounds_outside(box:AABB,planes:Array[Plane],signs:PackedInt32Array,margin:float=CULL_MARGIN_M)->bool:
+	if planes.size()!=6 or signs.size()!=6 or not box.position.is_finite() or not box.size.is_finite():return false
+	var center:=box.get_center();var half:=box.size*.5
+	for i in planes.size():
+		var plane:=planes[i]
+		var reach:=plane.normal.abs().dot(half)
+		# A separating plane must exclude the entire world-space AABB with
+		# a conservative margin. Intersections/uncertainty always render.
+		if plane.distance_to(center)*float(signs[i])+reach< -margin:return true
+	return false
+
+static func _static_cullable(node:MultiMeshInstance3D)->bool:
+	if not is_instance_valid(node) or node.multimesh==null or node.multimesh.mesh==null or node.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or node.material_override!=null or node.material_overlay!=null:return false
+	var mesh:Mesh=node.multimesh.mesh
+	for i in mesh.get_surface_count():
+		var mat:Material=mesh.surface_get_material(i)
+		if mat==null:continue
+		# Custom vertex shaders, billboards and displacement could extend
+		# beyond these geometric bounds. Keep those assets visible.
+		if not mat is BaseMaterial3D or mat.billboard_mode!=BaseMaterial3D.BILLBOARD_DISABLED or mat.grow or mat.fixed_size:return false
+	return true
+
+func _begin_culling(camera:Camera3D,key:Array)->void:
+	# On any changed camera/geometry receipt restore old visibility first;
+	# incomplete cull work may cost rendering time, never hide visible art.
+	_cancel_culling()
+	_cull_key=key
+	var planes:=camera.get_frustum()
+	var inside:=camera.global_position-camera.global_transform.basis.z*((camera.near+camera.far)*.5)
+	if planes.size()!=6 or not camera.is_position_in_frustum(inside):return
+	for p in planes:
+		if not p.normal.is_finite() or not is_finite(p.d) or absf(p.distance_to(inside))<.00001:return
+	_cull_planes=planes
+	for p in _cull_planes:_cull_signs.append(1 if p.distance_to(inside)>0 else -1)
+	for node in _groups.values():
+		if not _static_cullable(node):continue
+		var data:Variant=node.get_meta("upload_transforms",null)
+		if not data is PackedFloat32Array or data.size()!=node.multimesh.instance_count*12:continue
+		_cull_jobs.append({"node":weakref(node),"cursor":0,"upload":data,"bounds":node.multimesh.mesh.get_aabb()})
+	_cull_evaluations+=1
+
+func update_camera_culling(camera:Camera3D,enabled:bool)->void:
+	if not enabled or not is_instance_valid(camera):
+		if not _cull_key.is_empty() or not _hidden_by_cull.is_empty():_cancel_culling()
+		return
+	var key:Array=[camera.global_transform,camera.size,camera.projection,camera.near,camera.far,camera.fov,camera.keep_aspect,camera.h_offset,camera.v_offset,camera.frustum_offset,camera.get_viewport().get_visible_rect().size,_world_key,_origin,_rebuilds,_groups.size()]
+	if key!=_cull_key:_begin_culling(camera,key)
+	if _cull_jobs.is_empty() or _last_cull_frame==Engine.get_process_frames():return
+	_last_cull_frame=Engine.get_process_frames()
+	var budget:=CULL_SCAN_PER_FRAME
+	while budget>0 and not _cull_jobs.is_empty():
+		var job:Dictionary=_cull_jobs[0]
+		var node:MultiMeshInstance3D=job.node.get_ref()
+		if not is_instance_valid(node) or node.get_parent()!=self or node.is_queued_for_deletion():
+			_cull_jobs.pop_front();continue
+		var data:PackedFloat32Array=job.upload
+		var local:AABB=job.bounds
+		var i:int=job.cursor
+		if i>=node.multimesh.instance_count:
+			# Every actual uploaded transform was separated; do not hide
+			# a batch already hidden by another owner.
+			if node.visible:node.hide();_hidden_by_cull[node.get_instance_id()]=weakref(node)
+			_cull_jobs.pop_front();continue
+		var j:=i*12
+		var basis:=Basis(Vector3(data[j],data[j+4],data[j+8]),Vector3(data[j+1],data[j+5],data[j+9]),Vector3(data[j+2],data[j+6],data[j+10]))
+		var transform:=node.global_transform*Transform3D(basis,Vector3(data[j+3],data[j+7],data[j+11]))
+		budget-=1;_cull_examined+=1
+		if not transform.is_finite() or not bounds_outside(transform*local,_cull_planes,_cull_signs,CULL_MARGIN_M+maxf(0,node.extra_cull_margin)):
+			# One possibly visible instance is sufficient to retain the
+			# whole batch. No transform, instance count or quality changes.
+			_cull_jobs.pop_front();continue
+		job.cursor=i+1
+	_cull_peak=maxi(_cull_peak,CULL_SCAN_PER_FRAME-budget)
+
+func culling_snapshot()->Dictionary:
+	return {"evaluations":_cull_evaluations,"examined":_cull_examined,"max_examined_per_frame":_cull_peak,"culled_batches":_hidden_by_cull.size(),"pending":_cull_jobs.size()}
 
 func view_snapshot()->Dictionary:
 	var count:=0;var triangles:=0;var rows:Array=[]

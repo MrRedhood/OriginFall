@@ -302,7 +302,7 @@
       "variant": 1,
       "height_m": 1.6028,
       "rig_family": "hominin_biped_v1",
-      "r0_position_sha256": "37c111a8b6ddcaac2811cdac1cfd53609f14e026a06f815cbd94060760cce816",
+      "r0_position_sha256": "9e03ce716667d392594a369faba53c99e57361458a8544baffcc8a2ffc8d5884",
       "bones": [
         "root",
         "pelvis",
@@ -333,13 +333,13 @@
           "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
           "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
           "node": "CIT-SPC-000001-adult-female-01",
-          "triangles": 8838,
+          "triangles": 8712,
           "animations": [
             "idle",
             "walk"
           ],
-          "sha256": "6d5c139d545be3ee0736d37d673d3d0704ef64b427b0cb9b20134de95fb4223c",
-          "bytes": 566232,
+          "sha256": "af9f308ef5a1e28ce306bc485791b261d43dadc66dc5ed0c252dbcc1d6283be3",
+          "bytes": 822720,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-01_woven_overgarment",
             "CIT-SPC-000001-adult-female-01_trouser",
@@ -356,8 +356,8 @@
             "idle",
             "walk"
           ],
-          "sha256": "6d5c139d545be3ee0736d37d673d3d0704ef64b427b0cb9b20134de95fb4223c",
-          "bytes": 566232,
+          "sha256": "af9f308ef5a1e28ce306bc485791b261d43dadc66dc5ed0c252dbcc1d6283be3",
+          "bytes": 822720,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-01_woven_overgarment",
             "CIT-SPC-000001-adult-female-01_trouser",
@@ -375,7 +375,7 @@
       "variant": 2,
       "height_m": 1.7155,
       "rig_family": "hominin_biped_v1",
-      "r0_position_sha256": "f9303d42b5c225a1f79fe742f770b57e2c2ef9ef4f2ea8cc05f56bc6ba73b8f2",
+      "r0_position_sha256": "06f745ea4e946278a878f2fc2e85554170a5ccfa6b4e6e7d54d59b5ab9783f83",
       "bones": [
         "root",
         "pelvis",
@@ -406,13 +406,13 @@
           "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
           "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
           "node": "CIT-SPC-000001-adult-female-02",
-          "triangles": 8294,
+          "triangles": 8412,
           "animations": [
             "idle",
             "walk"
           ],
-          "sha256": "268293b7aef5528b84da84e373a4baa6ab473f8d500d14eb331ae1b3db2cf5c8",
-          "bytes": 537368,
+          "sha256": "5135e15da370103df2b9fdd2b1c2157b2f86678a2850e2a0db2dfe18b51cc990",
+          "bytes": 803740,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-02_woven_overgarment",
             "CIT-SPC-000001-adult-female-02_trouser",
@@ -429,8 +429,8 @@
             "idle",
             "walk"
           ],
-          "sha256": "268293b7aef5528b84da84e373a4baa6ab473f8d500d14eb331ae1b3db2cf5c8",
-          "bytes": 537368,
+          "sha256": "5135e15da370103df2b9fdd2b1c2157b2f86678a2850e2a0db2dfe18b51cc990",
+          "bytes": 803740,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-02_woven_overgarment",
             "CIT-SPC-000001-adult-female-02_trouser",
@@ -448,7 +448,7 @@
       "variant": 3,
       "height_m": 1.626,
       "rig_family": "hominin_biped_v1",
-      "r0_position_sha256": "e265f4b64d30eb4f05ebcf786a1d3189887c020bfaa2876a05ffb04ea6040096",
+      "r0_position_sha256": "4d0b9aaf6c5d75d526e42094530a822dbd6e4e1b566227eca10eba6c629761dd",
       "bones": [
         "root",
         "pelvis",
@@ -479,13 +479,13 @@
           "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
           "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
           "node": "CIT-SPC-000001-adult-female-03",
-          "triangles": 8518,
+          "triangles": 8604,
           "animations": [
             "idle",
             "walk"
           ],
-          "sha256": "ed34f67015cc47fb5629c1f2ffb9194db87734559c23d1353c2ac3f50b58bd38",
-          "bytes": 549320,
+          "sha256": "443e1b1b9cde6922c4660953b3e951cf05e7c8c6805ba83b50b1d572a95856d8",
+          "bytes": 815744,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-03_woven_overgarment",
             "CIT-SPC-000001-adult-female-03_trouser",
@@ -502,8 +502,8 @@
             "idle",
             "walk"
           ],
-          "sha256": "ed34f67015cc47fb5629c1f2ffb9194db87734559c23d1353c2ac3f50b58bd38",
-          "bytes": 549320,
+          "sha256": "443e1b1b9cde6922c4660953b3e951cf05e7c8c6805ba83b50b1d572a95856d8",
+          "bytes": 815744,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-03_woven_overgarment",
             "CIT-SPC-000001-adult-female-03_trouser",
@@ -521,7 +521,7 @@
       "variant": 4,
       "height_m": 1.7387,
       "rig_family": "hominin_biped_v1",
-      "r0_position_sha256": "ffc0b401af041ca12168fe8c1db5895174f1583fbbcc056af0b3a2107a402792",
+      "r0_position_sha256": "a3491653826e054764132317b056282db69e2334387b892b0934f2d936102f9e",
       "bones": [
         "root",
         "pelvis",
@@ -552,13 +552,13 @@
           "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
           "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
           "node": "CIT-SPC-000001-adult-female-04",
-          "triangles": 8434,
+          "triangles": 8444,
           "animations": [
             "idle",
             "walk"
           ],
-          "sha256": "d7a158c0e79db202a9279739c7beaaa21b9c522c0914aa38b697ee4a194fd07f",
-          "bytes": 543892,
+          "sha256": "189b368fe2a8e45df5526cda34ecc18d60335234c4f2fdf98f2387db0d335fb9",
+          "bytes": 795852,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-04_woven_overgarment",
             "CIT-SPC-000001-adult-female-04_trouser",
@@ -575,8 +575,8 @@
             "idle",
             "walk"
           ],
-          "sha256": "d7a158c0e79db202a9279739c7beaaa21b9c522c0914aa38b697ee4a194fd07f",
-          "bytes": 543892,
+          "sha256": "189b368fe2a8e45df5526cda34ecc18d60335234c4f2fdf98f2387db0d335fb9",
+          "bytes": 795852,
           "cloth_materials": [
             "CIT-SPC-000001-adult-female-04_woven_overgarment",
             "CIT-SPC-000001-adult-female-04_trouser",
@@ -594,7 +594,7 @@
       "variant": 1,
       "height_m": 1.685,
       "rig_family": "hominin_biped_v1",
-      "r0_position_sha256": "5545d6e3b6304ae6413ff8fcd951afa15ed76efeacff2eccfbc6fdb9026ca581",
+      "r0_position_sha256": "79713ccf1c0e1e4e0207eca2fcfd30fe4548fafd8ad52bcadb1e4429f5a5866b",
       "bones": [
         "root",
         "pelvis",
@@ -625,13 +625,13 @@
           "repo_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
           "path": "res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
           "node": "CIT-SPC-000001-adult-male-01",
-          "triangles": 8518,
+          "triangles": 8552,
           "animations": [
             "idle",
             "walk"
           ],
-          "sha256": "f5080fa1f71a942c2f2117dee14feb65c7f1b79cb2347299867dd7289eb2424b",
-          "bytes": 546652,
+          "sha256": "8edec3fa09bdef9643656b7c4e969e740362085bb8af001b24916c64944c1410",
+          "bytes": 814488,
           "cloth_materials": [
             "CIT-SPC-000001-adult-male-01_woven_overgarment",
             "CIT-SPC-000001-adult-male-01_trouser",
@@ -648,8 +648,8 @@
             "idle",
             "walk"
           ],
-          "sha256": "f5080fa1f71a942c2f2117dee14feb65c7f1b79cb2347299867dd7289eb2424b",
-          "bytes": 546652,
+          "sha256": "8edec3fa09bdef9643656b7c4e969e740362085bb8af001b24916c64944c1410",
+          "bytes": 814488,
           "cloth_materials": [
             "CIT-SPC-000001-adult-male-01_woven_overgarment",
             "CIT-SPC-000001-adult-male-01_trouser",

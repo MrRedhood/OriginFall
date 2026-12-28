@@ -1,0 +1,128 @@
+Actual command outputs from isolated final packs (no failed draft attempts included):
+
+package_final.log
+om [8552, 500] [5719, 593] 267836 425
+mira [8712, 500] [5819, 593] 256488 425
+ananya [8412, 500] [5612, 593] 266372 425
+kavya [8604, 500] [5762, 592] 266424 425
+ishita [8444, 500] [5642, 593] 251960 425
+
+
+registry_final.log
+FOUNDER_REGISTRY_UPDATE_OK 5
+docs/assets/citizen_hominins_registry.json 42 4760
+docs/assets/citizen_human_elders_registry.json 4 460
+STATIC_REALISM_QA 46 5220 passed
+R0 8294 8838 R1 500 500
+GLB size bytes 26450768 533924 822720
+CITIZEN_REGISTRY_OK 138 primary archetypes 68 groups
+CITIZEN_REGISTRY_OK 138 primary archetypes 68 groups
+
+
+source_final.log
+FOUNDER_SOURCE_QA CIT-SPC-000001-adult-female-01__R0 8 head/hair/eye components 1521 continuous head faces 24 checks
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/founder_refinement_payload/assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-01_REFINED.blend"
+
+Blender quit
+FOUNDER_SOURCE_QA CIT-SPC-000001-adult-female-02__R0 6 head/hair/eye components 1521 continuous head faces 24 checks
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/founder_refinement_payload/assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-02_REFINED.blend"
+
+Blender quit
+FOUNDER_SOURCE_QA CIT-SPC-000001-adult-female-03__R0 7 head/hair/eye components 1521 continuous head faces 24 checks
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/founder_refinement_payload/assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-03_REFINED.blend"
+
+Blender quit
+FOUNDER_SOURCE_QA CIT-SPC-000001-adult-female-04__R0 7 head/hair/eye components 1521 continuous head faces 24 checks
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/founder_refinement_payload/assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-04_REFINED.blend"
+
+Blender quit
+FOUNDER_SOURCE_QA CIT-SPC-000001-adult-male-01__R0 7 head/hair/eye components 1521 continuous head faces 24 checks
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/founder_refinement_payload/assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-01_REFINED.blend"
+
+Blender quit
+
+
+etc2_verify.log
+ANDROID_TEXTURE_IMPORT verified_actual_etc2_files 30 images 22282200 RGBA8 equivalent bytes 5571360 ETC2 upper bound bytes 2787240 actual compressed import bytes
+
+
+godot_review_poses.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FOUNDER_IMPORTCIT-SPC-000001-adult-male-01triangles8552samples1680
+FOUNDER_IMPORTCIT-SPC-000001-adult-female-01triangles8712samples1680
+FOUNDER_IMPORTCIT-SPC-000001-adult-female-02triangles8412samples1680
+FOUNDER_IMPORTCIT-SPC-000001-adult-female-03triangles8604samples1680
+FOUNDER_IMPORTCIT-SPC-000001-adult-female-04triangles8444samples1680
+FOUNDER_IMPORT_QA 72331 checks 0 failed
+
+
+godot_hominins.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CITIZEN_QA 46 archetypes 6074 checks 0 failed
+
+ACTUAL MATCHED RENDER OUTPUTS
+render_baseline_final.log
+FOUNDER_RENDER_OK om before body
+FOUNDER_RENDER_OK om before face
+FOUNDER_RENDER_OK mira before body
+FOUNDER_RENDER_OK mira before face
+FOUNDER_RENDER_OK ananya before body
+FOUNDER_RENDER_OK ananya before face
+FOUNDER_RENDER_OK kavya before body
+FOUNDER_RENDER_OK kavya before face
+FOUNDER_RENDER_OK ishita before body
+FOUNDER_RENDER_OK ishita before face
+
+render_review_final.log
+FOUNDER_RENDER_OK om review body
+FOUNDER_RENDER_OK om review face
+FOUNDER_RENDER_OK mira review body
+FOUNDER_RENDER_OK mira review face
+FOUNDER_RENDER_OK ananya review body
+FOUNDER_RENDER_OK ananya review face
+FOUNDER_RENDER_OK kavya review body
+FOUNDER_RENDER_OK kavya review face
+FOUNDER_RENDER_OK ishita review body
+FOUNDER_RENDER_OK ishita review face
+
+render_silhouette_before.log
+FOUNDER_RENDER_OK om before profile
+FOUNDER_RENDER_OK om before back
+FOUNDER_RENDER_OK mira before profile
+FOUNDER_RENDER_OK mira before back
+FOUNDER_RENDER_OK ananya before profile
+FOUNDER_RENDER_OK ananya before back
+FOUNDER_RENDER_OK kavya before profile
+FOUNDER_RENDER_OK kavya before back
+FOUNDER_RENDER_OK ishita before profile
+FOUNDER_RENDER_OK ishita before back
+
+render_silhouette_review.log
+FOUNDER_RENDER_OK om review profile
+FOUNDER_RENDER_OK om review back
+FOUNDER_RENDER_OK mira review profile
+FOUNDER_RENDER_OK mira review back
+FOUNDER_RENDER_OK ananya review profile
+FOUNDER_RENDER_OK ananya review back
+FOUNDER_RENDER_OK kavya review profile
+FOUNDER_RENDER_OK kavya review back
+FOUNDER_RENDER_OK ishita review profile
+FOUNDER_RENDER_OK ishita review back
+

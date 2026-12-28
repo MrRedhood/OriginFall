@@ -30,6 +30,14 @@ var _world_key:=""
 var _detail:Texture2D
 var _mesh:PlaneMesh
 var _detail_level:=1
+var _relief:RefCounted
+
+func set_relief(relief:RefCounted)->void:
+	# Only called at a new verified scene/source boundary, before chunks.
+	_relief=relief
+
+func ground_height(x:float,z:float)->float:
+	return _relief.height_at(x+float(origin_cell.x)*CELL_M,z+float(origin_cell.y)*CELL_M) if _relief!=null else 0.0
 
 func bind(root:Node3D,session:Session,origin:Vector2i)->void:
 	clear()
@@ -47,7 +55,7 @@ static func valid_chunk(c:Vector2i)->bool:
 
 func _position(c:Vector2i)->Vector3:
 	var offset:=c*CHUNK_SIDE-origin_cell
-	return Vector3(float(offset.x)*CELL_M+CHUNK_M*0.5,-0.1,float(offset.y)*CELL_M+CHUNK_M*0.5)
+	return Vector3(float(offset.x)*CELL_M+CHUNK_M*0.5,0.0 if _relief!=null else -0.1,float(offset.y)*CELL_M+CHUNK_M*0.5)
 
 func rebase(origin:Vector2i)->bool:
 	# Keep the render anchor exactly chunk aligned, never adjust native positions.
@@ -109,7 +117,7 @@ func set_quality(profile:String)->bool:
 		if not is_instance_valid(tile):continue
 		var m:=tile.material_override as ShaderMaterial
 		var phase:Vector4=m.get_shader_parameter("chunk_phase")
-		phase.w=float(level)
+		phase.w=float(level+4 if _relief!=null else level)
 		m.set_shader_parameter("chunk_phase",phase)
 	return true
 
@@ -118,7 +126,7 @@ func _material(terrain:int,c:Vector2i)->ShaderMaterial:
 	m.set_shader_parameter("detail_texture",_detail)
 	# 720m is divisible by all 240m/24m/8m shader periods (including
 	# directional grain scales); integer-derived phase survives rebasing.
-	m.set_shader_parameter("chunk_phase",Vector4(posmod(c.x*CHUNK_M+CHUNK_M/2,720),posmod(c.y*CHUNK_M+CHUNK_M/2,720),terrain,_detail_level))
+	m.set_shader_parameter("chunk_phase",Vector4(posmod(c.x*CHUNK_M+CHUNK_M/2,720),posmod(c.y*CHUNK_M+CHUNK_M/2,720),terrain,_detail_level+4 if _relief!=null else _detail_level))
 	return m
 
 func _install(c:Vector2i,receipt:Dictionary)->bool:
@@ -132,7 +140,9 @@ func _install(c:Vector2i,receipt:Dictionary)->bool:
 			if old not in wanted:
 				_remove(old);removed=true;break
 		if not removed:return false
-	var tile:=MeshInstance3D.new();tile.mesh=_mesh;tile.material_override=_material(terrain,c);tile.position=_position(c)
+	var model:Mesh=_relief.mesh(c) if _relief!=null else _mesh
+	if model==null:return false
+	var tile:=MeshInstance3D.new();tile.mesh=model;tile.material_override=_material(terrain,c);tile.position=_position(c)
 	tile.set_meta("native_chunk",c);tile.set_meta("native_terrain",terrain);tile.set_meta("native_travel_cost",int(receipt.travel_cost));tile.set_meta("native_world_key",_world_key)
 	_root.add_child(tile);nodes[c]=tile;max_resident=maxi(max_resident,nodes.size());return true
 
@@ -156,4 +166,4 @@ func pump(startup:bool=false)->Dictionary:
 
 func release_tree()->void:
 	nodes.clear();wanted.clear();pending.clear();_world_key=""
-	_root=null;_session=null;_mesh=null;_detail=null
+	_root=null;_session=null;_mesh=null;_detail=null;_relief=null

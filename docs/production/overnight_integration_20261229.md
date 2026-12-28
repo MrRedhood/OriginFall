@@ -616,3 +616,96 @@ owner work (3,685/3,685), ration resource icon 128x128 instead of160
 Per-ABI APK artifacts now individually downloadable instead of one
 multi-ABI 1GB archive; each exact SHA/static report bundled. Runtime
 matrix downloads only needed ABI(s), no redundant artifact duplication.
+
+### Verified v10 follow-up and v11 candidate: terrain, founder appearance, route, work/practice and render economy
+
+Actual v10 main 98c8c2a hosted integration CI 52376032001 green;
+integrated Android 52376032346 ALL 3 jobs green. The new generated
+spherical native local world actually completed API24 install, real
+touch/menu/seed 42891, five founders, day1 save, day2, and restored day1
+hash 2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca,
+same actual source digest and loaded plan, generation 10.813s,
+restore 11.345s, 174169 KiB total PSS. Ordinary API24 integrated
+23.147 process FPS/170150 KiB and API30 translated ARMv7 30.012
+process FPS/371467 KiB (prior run 35.06). These are 8s software
+emulator observations, not physical display FPS. Full independent
+strict CI 52376032156 146 classified tests (144 pass, 2 fail):
+terrain assertions 3685/3685 actually passed but prior completion
+marker was hard-coded 3684; new mobile top-navigation buttons are
+54px, prior theme test max48. Fixed exact terrain marker and
+explicit 44-56px touch-target band only for Map/Menu/Status, preserving
+all other bounds/overlap and compact controls. Actual host theme 412/412.
+Independent developer preview API24, API30 x86 and ARMv7 runtime passed.
+API30 ARM64 translator still fails launch and API35 translator reaches
+actual menu but OS fullscreen education overlays Play. New CI-only
+verified tutorial setup follows AOSP CTS immersive confirmation on
+disposable guest, restores it afterward; never affects a user phone
+and never suppresses game failures. API30 single-ABI jobs isolated;
+new integrated API35 ARM64 translated cell is a real mandatory attempt,
+not a declared success. Source reference:
+https://android.googlesource.com/platform/cts/+/master/tests/tests/systemui/src/android/systemui/cts/WindowInsetsBehaviorTests.java
+
+OriginAI route source actual main 26bf6ce6ae60a06c50632ce0baa0c15527864532,
+official gate 319 Rust tests, 2 existing ignored, C++3/3, 2062 exports,
+all native consumers, strict fmt/Clippy and 200-module audit; actual
+GitHub CI 52376307794 all four jobs passed, including Android API24/30.
+OriginFall pins this exact source and the route is the actual queued
+plan (up to 96 cells), dashed overlay never actual traveled history.
+Measured ordinary real route Om20→9 queued cells after day1; host 86/86
+ordinary route, 72/72 mapped ground route. Mapped source is still the
+actual bounded dry 9.6km local region, not whole-world OriginAI.
+Visual terrain now samples 2,401 true spherical heights with 200m
+spacing, 49×49 grid and consistent surface geometry, camera, structures,
+actors and cover; 22.28m actual seed42891 relief variation, 512 triangles
+per chunk max4608. 15,032/15,032 elevation and 23/23 actual camp/shelter
+checks. Reuse same source samples for original palette and soil moisture,
+9,604 extra bytes, existing shader uniforms/sampler, no new draw pass
+or fabricated deposits/water. Actual 5,253/5,253 checks and pixel-identical
+GLES class seam fixture. Source heights and color visual-only; native
+route costs remain discrete class; no invented river/coast or slope
+physics.
+
+Paused native HUD/cover: exact state-key refresh, bounded 128 frustum
+tests/frame, only entire non-shadowing offscreen decorative batches hidden
+and immediately restored on overview. Actual comparable host GLES 90 frames
+per view, low close 16,673→11,465 and detail close 50,356→10,588 submitted
+triangles, median paused callback 1,057→159 microseconds (detail 1,008→172).
+Exact matching frozen rendered PNGs and native hash unchanged. 31/31
+tests, actual 739 retained cover instances omitted only when all
+offscreen. No mobile FPS inference; full screen width fix for route
+label preserves next-action tooltip and management 243/243.
+
+Five existing founder appearances independently refined with real
+Blender head/neck, sculpted hair and original 512² PBR atlas; 8,412–8,712
+R0 triangles, R1 and actual 18-bone native clips exact, +1.309MB source
+GLB size, all 15 actual ETC2 maps 2.62MB. Artist binary 2,125,
+source/pose 190 and actual imported skin/pose 72,331 checks; current
+root visual registry 138 archetypes /68 groups, actual visual suite
+2572 and active budget21, early-life344, native citizen contract138.
+Still strategy-art realism, not human photographic scans; original
+five clothed body silhouettes retained this pass, further refining
+them separately. No duplicate asset count added. Matched actual gallery
+under docs/assets/previews/founder_refinement_*.jpg.
+
+Actual Work/Production desk: 17 native recipes over five tracked work
+domains, current structures/tool capacity, true voluntary work leases,
+recent work/refusal/release and shared recipe readiness, resident
+practice and opt-in existing proficiency policy. No forced employment,
+advanced professions/credentials or artificial stock. Canonical
+day35 person3 voluntarily worked proposer4's tool job, 2 days/2 useful
+units; exact replay. Separate C fixture trained practice 6 work days,
+same input/tool costs, trained split-timber completion day8 versus
+generic day9. Actual Godot68/68 and C19/19, prior management243/243.
+
+Final v11 combined immutable host stage: all eight final targeted
+native tests/fixtures green (work68+C19, management243, surface5253,
+relief15032, mapped route72, idle31, real physical input/new mapped
+save/load18). Separate current exact signed-seed test 9357/9357
+positive/negative and actual legacy source digests, and theme412/412.
+Actual fresh generated physical input test verifies same 2,401 nonflat
+height samples/source before/after exact native restore. Android
+developer probe now separately emits a short mesh/elevation receipt
+from actual rendered chunks; fixture validates observed triangle count
+and new post-day2 sequence on restore. Actual new APK/emulator matrix
+pending after v11 publication. Full catalog remains 4,240 primary
+visual IDs and 490 canonical production recipes in this commit.

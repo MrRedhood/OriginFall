@@ -4,14 +4,20 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 // uniform plus the existing original mipmapped RGB detail texture. No new
 // geometry, elevation/shoreline, deposits, species, wetness or traversal data.
 uniform sampler2D detail_texture : filter_linear_mipmap, repeat_enable;
-// xy: exact bounded metre phase; z: observed native class 1..9; w: visual detail 0..2.
+// xy: exact bounded metre phase; z: observed native class 1..9; w: visual detail 0..2, +4 for verified mapped source.
 uniform vec4 chunk_phase = vec4(0.0,0.0,1.0,1.0);
 varying vec2 detail_position;
+// Vertex data exists only on the verified mapped mesh. Reuse the packed
+// quality flag (+4) so ordinary planar material has identical math.
+varying vec4 source_surface;
+varying float source_slope;
 
 void vertex(){
     // All texture periods (240,24,8 and directional scales 1/2,3/2,2)
     // divide the 720m CPU phase, including negative native chunks.
     detail_position = VERTEX.xz + chunk_phase.xy;
+    source_surface = COLOR;
+    source_slope = length(NORMAL.xz);
 }
 
 // Base sRGB palette matches the native regional class legend. Secondary
@@ -62,12 +68,31 @@ vec3 srgb_to_linear(vec3 c) {
 
 void fragment(){
     int terrain = int(chunk_phase.z + 0.5);
-    int level = int(chunk_phase.w + 0.5);
+    int encoded_level = int(chunk_phase.w + 0.5);
+    bool mapped = encoded_level >= 4;
+    int level = mapped ? encoded_level - 4 : encoded_level;
     bool water_class = terrain == 5 || terrain == 6;
     vec3 base;
     vec3 accent;
     vec4 properties; // base roughness, contrast, optical relief, accent amount
     style(terrain, base, accent, properties);
+    float source_valid = mapped ? smoothstep(0.02, 0.25, source_surface.a) : 0.0;
+    float source_moisture = clamp((source_surface.a - 64.0/255.0)/(191.0/255.0),0.0,1.0);
+    if (mapped) {
+        // Real source palette: keep class readability and avoid showing a
+        // subcell river/coast on a native dry tile. Rock is optical slope
+        // exposure only, not a claim of actual material inventory.
+        // At two valid adjacent dry vertices, use the same source-driven
+        // recipe on both sides even if native coarse Forest/Plains IDs differ.
+        // Native class remains authoritative and is the masked-sample fallback.
+        base = mix(base, source_surface.rgb, source_valid);
+        vec3 earth = mix(vec3(0.49,0.40,0.28),source_surface.rgb*0.78,source_moisture*0.72);
+        accent = mix(accent,earth,source_valid);
+        properties = mix(properties,vec4(0.92,0.64,0.085,0.42),source_valid);
+        float rocky = smoothstep(0.18,0.52,source_slope)*source_valid;
+        base = mix(base,vec3(0.46,0.45,0.42),rocky*0.48);
+        accent = mix(accent,vec3(0.49,0.47,0.43),rocky*0.55);
+    }
     if (!OUTPUT_IS_SRGB) {
         base = srgb_to_linear(base);
         accent = srgb_to_linear(accent);
@@ -90,14 +115,21 @@ void fragment(){
     float patch = smoothstep(0.27, 0.65, broad.r);
     float speckle = smoothstep(0.22, 0.76, medium.g);
     float mix_amount = properties.w * (0.10 + patch * 0.72 + speckle * 0.18);
+    if (mapped) {
+        // Dry source estimates increase warm litter/earth showing through;
+        // humid source estimates favour the source vegetation palette.
+        mix_amount *= mix(1.0, mix(1.35,0.82,source_moisture),source_valid);
+    }
     vec3 surface_color = mix(base, accent, mix_amount);
     float near_detail = 1.0 - smoothstep(120.0, 550.0, length(VERTEX));
     float variation = (broad.r - 0.46) * 0.85 + (medium.r - 0.46) * 0.50 + (medium.g - 0.5) * 0.32;
     if (level >= 2) { variation += (fine.g - 0.5) * 0.34 * near_detail; }
+    if (mapped) { variation *= 1.0 + 0.18*source_valid; }
     ALBEDO = clamp(surface_color * (1.0 + properties.y * variation), vec3(0.0), vec3(1.0));
     // A visually smoother blue native river/lake class, not a surveyed
     // water elevation or reflection pass. Coast stays a distinct land class.
     ROUGHNESS = clamp(properties.x + (medium.b - 0.5) * (water_class ? 0.14 : 0.10), 0.20, 0.99);
+    if (mapped) { ROUGHNESS = clamp(ROUGHNESS-0.10*source_moisture*source_valid,0.20,0.99); }
     SPECULAR = water_class ? 0.40 : 0.25;
     METALLIC = 0.0;
 

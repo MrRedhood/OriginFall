@@ -4,6 +4,7 @@
 #include "society_public.h"
 #include "trade_public.h"
 #include "farm_public.h"
+#include "work_public.h"
 #include <errno.h>
 #include <inttypes.h>
 #include <stdarg.h>
@@ -105,6 +106,7 @@ static int idle_with_day(CanonicalSession *s,Json *j,uint32_t *day){
     return 1;
 }
 static int idle(CanonicalSession *s,Json *j){return idle_with_day(s,j,NULL);}
+#include "route_public.h"
 static void view(CanonicalSession *s,Json *j,char **a,int count){
     int32_t x,y;uint32_t w,h;uint64_t cursor;
     if(count!=6||!signed_text(a[1],-CELL_LIMIT,CELL_LIMIT-1,&x)||!signed_text(a[2],-CELL_LIMIT,CELL_LIMIT-1,&y)||!small(a[3],1,64,&w)||!small(a[4],1,64,&h)||!uint64_text(a[5],&cursor)||(int64_t)x+w>CELL_LIMIT||(int64_t)y+h>CELL_LIMIT){fail(j,1);return;}
@@ -530,6 +532,35 @@ static void soil_policy(CanonicalSession *s,Json *j,char **a,int count){
     add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"enabled\":%s}",s->token,day,enabled?"true":"false");
 }
 
+static void work_status(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t actor;
+    if(count!=2||!uint64_text(a[1],&actor)){fail(j,1);return;}
+    WorkPublicPage p;uint32_t st=work_collect(s->world,actor,&p);
+    if(st){fail(j,st);return;}
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"enabled\":%s,\"profiles\":%u,\"threshold\":%u,\"days\":",s->token,p.day,p.summary.enabled?"true":"false",p.summary.profiles,ORIGINAI_V20_PRACTICE_THRESHOLD);
+    u64s(j,p.summary.days,5);add(j,",\"work\":");u64s(j,p.summary.work,5);add(j,",\"bonus\":");u64s(j,p.summary.bonus,5);add(j,",\"domains\":");u32s(j,p.domains,WORK_RECIPE_COUNT);
+    add(j,",\"resident\":");
+    if(!p.actor_present)add(j,"null");
+    else{
+        add(j,"{\"id\":\"%"PRIu64"\",\"skill\":%u,\"health\":%u,\"fatigue\":%u,\"age\":%u,\"x\":%d,\"y\":%d,\"practice\":",p.actor,p.skill,p.health,p.fatigue,p.age,p.x,p.y);
+        if(!p.profile.present)add(j,"null");
+        else{
+            add(j,"{\"last_job\":\"%"PRIu64"\",\"last_day\":%u,\"last_domain\":%u,\"last_units\":%u,\"days\":",p.profile.last_job,p.profile.last_day,p.profile.last_domain,p.profile.last_units);
+            u32s(j,p.profile.days,5);add(j,",\"work\":");u32s(j,p.profile.work,5);add(j,"}");
+        }
+        add(j,"}");
+    }
+    add(j,"}");
+}
+static void work_policy(CanonicalSession *s,Json *j,char **a,int count){
+    uint32_t enabled,day;
+    if(count!=2||!small(a[1],0,1,&enabled)){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    uint32_t st=originai_v20_set_work_proficiency(s->world,enabled);
+    if(st){fail(j,st);return;}s->next=0;
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"enabled\":%s}",s->token,day,enabled?"true":"false");
+}
+
 /* ABI20 indexed native recipes are distinct from OriginFall's manual catalog.
  * No recipe, stock, skill, consent or facility is created by this projection. */
 #define RECIPE_COUNT 17u
@@ -672,6 +703,8 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"trade_cancel")){trade_cancel(s,&j,a,n);}
     else if(!strcmp(a[0],"farm_status")){farm_status(s,&j,a,n);}
     else if(!strcmp(a[0],"soil_policy")){soil_policy(s,&j,a,n);}
+    else if(!strcmp(a[0],"work_status")){work_status(s,&j,a,n);}
+    else if(!strcmp(a[0],"work_policy")){work_policy(s,&j,a,n);}
     else if(!strcmp(a[0],"recipes")){recipes(s,&j,n);}
     else if(!strcmp(a[0],"production_site")){production_site(s,&j,a,n);}
     else if(!strcmp(a[0],"processing_page")){processing_page(s,&j,a,n);}
@@ -683,6 +716,7 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
         OriginAIProgressV20 r;st=originai_v20_advance(s->world,days,budget,&r);s->next=0;
         if(st){fail(&j,st);goto done;}
         add(&j,"{\"ok\":true,\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"work\":%"PRIu32",\"births\":%"PRIu32"}",r.core.completed_day,r.core.pending_days,r.core.work_used,r.births);
+    }else if(!strcmp(a[0],"planned_route")){planned_route(s,&j,a,n);
     }else if(!strcmp(a[0],"offer")){
         uint64_t id;int32_t x,y;uint32_t reply;
         if(n!=4||!uint64_text(a[1],&id)||!id||!signed_text(a[2],-CELL_LIMIT,CELL_LIMIT-1,&x)||!signed_text(a[3],-CELL_LIMIT,CELL_LIMIT-1,&y)){fail(&j,1);goto done;}

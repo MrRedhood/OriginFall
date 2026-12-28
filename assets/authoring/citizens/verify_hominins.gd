@@ -49,7 +49,14 @@ func run():
 					ck(mat is BaseMaterial3D,rid+" imported material")
 					if mat is BaseMaterial3D:
 						var nm=str(mat.resource_name)
-						if nm.ends_with("_skin") or nm.ends_with("_hair") or nm.ends_with("_hair_variation") or nm.ends_with("_woven_overgarment") or nm.ends_with("_trouser") or nm.ends_with("_cloth_seam") or nm.ends_with("_leather"):
+						if nm.ends_with("_refined_face_hair_atlas"):
+							var founders=["CIT-SPC-000001-adult-male-01","CIT-SPC-000001-adult-female-01","CIT-SPC-000001-adult-female-02","CIT-SPC-000001-adult-female-03","CIT-SPC-000001-adult-female-04"]
+							ck(rid in founders,rid+" founder-only close atlas")
+							ck(mat.normal_enabled and mat.normal_texture!=null,rid+" atlas normal")
+							ck(mat.albedo_texture!=null and mat.roughness_texture!=null,rid+" atlas PBR")
+							for tex in [mat.albedo_texture,mat.normal_texture,mat.roughness_texture]:
+								ck(tex!=null and tex.get_width()==512 and tex.get_height()==512,rid+" bounded close atlas")
+						elif nm.ends_with("_skin") or nm.ends_with("_hair") or nm.ends_with("_hair_variation") or nm.ends_with("_woven_overgarment") or nm.ends_with("_trouser") or nm.ends_with("_cloth_seam") or nm.ends_with("_leather"):
 							ck(mat.normal_enabled and mat.normal_texture!=null,rid+" PBR normal "+nm)
 							if mat.normal_texture!=null:
 								ck(mat.normal_texture.get_width()==128 and mat.normal_texture.get_height()==128,rid+" bounded normal image "+nm)

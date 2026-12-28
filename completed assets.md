@@ -4790,3 +4790,5 @@ Distinct age-specific visual models and motions; no additional simulated people 
 | Status | Stable ID | Name | Source |
 |---|---|---|---|
 | ✅ | PFS-000104 | Camp fruit-and-nut ration stock | [Verified original Blender visual and canonical resource mapping](docs/assets/camp_fruit_nut_ration_status.md) |
+
+✅ Existing five founder R0 appearances refined (Om, Mira, Ananya, Kavya, Ishita): individually shaped original heads, skin/hair PBR, same citizen IDs, clothed bodies, skeletons, clips and existing R1 tier. No new primary asset count. [Source and verification](docs/assets/founder_refinement.md).

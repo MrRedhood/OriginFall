@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real Android API24 generated local geographic native mode, no direct callbacks."""
-import argparse,hashlib,json,re,time
+import argparse,hashlib,json,math,re,time
 from pathlib import Path
 from smoke_android_preview import APP,adb,shell,getprop,pid,logs_for_pid,tap,screenshot,install_checked_apk
 from smoke_integrated_android import wait,valid_checkpoint
@@ -22,6 +22,18 @@ def valid_mapped(state,day):
             and 1<=state.get("terrain_expected",0)<=9 and state.get("terrain_matches_plan") is True
             and state.get("visual_nodes",0)>0 and state.get("renderer")=="gl_compatibility"
             and state.get("os")=="Android" and re.fullmatch(r"[0-9a-f]{64}",state.get("hash","")) is not None)
+
+def valid_relief(receipt,state,min_sequence=0):
+    chunks=receipt.get("rendered_chunks")
+    lo,hi=receipt.get("min_m"),receipt.get("max_m")
+    return (receipt.get("day")==state.get("day") and receipt.get("hash")==state.get("hash")
+            and type(receipt.get("state_sequence")) is int and receipt["state_sequence"]>min_sequence
+            and receipt.get("source_digest")==SOURCE and receipt.get("sample_count")==2401
+            and isinstance(receipt.get("grid_sha256"),str) and re.fullmatch(r"[0-9a-f]{64}",receipt["grid_sha256"]) is not None
+            and type(chunks) is int and chunks==state.get("terrain_expected") and 1<=chunks<=9
+            and receipt.get("triangles")==512*chunks
+            and type(lo) in (int,float) and type(hi) in (int,float)
+            and math.isfinite(lo) and math.isfinite(hi) and -460000<=lo<hi<=460000)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--apk",type=Path,required=True);p.add_argument("--static-report",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
@@ -66,6 +78,7 @@ def main():
         tap(entered["buttons"]["Generate & start"])
         t=time.monotonic();initial=wait(proc,"ORIGINFALL_NATIVE_STATE ",300,lambda x:valid_mapped(x,0))
         result["generation_elapsed_s"]=round(time.monotonic()-t,3)
+        initial_relief=wait(proc,"ORIGINFALL_NATIVE_RELIEF ",30,lambda r:valid_relief(r,initial))
         screenshot(out/"generated_day0.png");tap(initial["buttons"]["+1 day"])
         day1=wait(proc,"ORIGINFALL_NATIVE_STATE ",150,lambda x:valid_mapped(x,1))
         if day1["hash"]==initial["hash"]:raise RuntimeError("Generated native day did not advance")
@@ -75,7 +88,11 @@ def main():
         day2=wait(proc,"ORIGINFALL_NATIVE_STATE ",150,lambda x:valid_mapped(x,2) and x["hash"]!=day1["hash"])
         tap(day2["buttons"]["Load"]);t=time.monotonic()
         restored=wait(proc,"ORIGINFALL_NATIVE_STATE ",300,lambda x:valid_mapped(x,1) and x["hash"]==day1["hash"] and x["sequence"]>day2["sequence"])
-        result["restore_elapsed_s"]=round(time.monotonic()-t,3);screenshot(out/"generated_restored.png")
+        result["restore_elapsed_s"]=round(time.monotonic()-t,3)
+        restored_relief=wait(proc,"ORIGINFALL_NATIVE_RELIEF ",30,lambda r:valid_relief(r,restored,day2["sequence"]))
+        if restored_relief["grid_sha256"]!=initial_relief["grid_sha256"]:raise RuntimeError("Mapped relief grid changed across checkpoint reconstruction")
+        result.update(initial_relief=initial_relief,restored_relief=restored_relief)
+        screenshot(out/"generated_restored.png")
         logs=logs_for_pid(proc)
         if re.search(r"SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|Unable to load GDExtension|SceneShaderGLES3: Program linking failed|Fragment shader active uniforms exceed",logs):raise RuntimeError("Generated-mode runtime/renderer error")
         mem=shell("dumpsys","meminfo",APP,timeout=60);(out/"meminfo.txt").write_text(mem)

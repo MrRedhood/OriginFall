@@ -18,10 +18,10 @@
         "CIT-SPC-000001-adult-male-01__R1"
       ],
       "triangles": [
-        8518,
+        8552,
         500
       ],
-      "material_count": 11,
+      "material_count": 12,
       "clips": [
         "idle",
         "walk"
@@ -57,7 +57,8 @@
         "CIT-SPC-000001-adult-male-01_fastener",
         "CIT-SPC-000001-adult-male-01_lip",
         "CIT-SPC-000001-adult-male-01_cloth_seam",
-        "CIT-SPC-000001-adult-male-01_hair_variation"
+        "CIT-SPC-000001-adult-male-01_hair_variation",
+        "CIT-SPC-000001-adult-male-01_refined_face_hair_atlas"
       ],
       "material_semantics": {
         "skin": [
@@ -75,26 +76,65 @@
         ],
         "leather": [
           "CIT-SPC-000001-adult-male-01_leather"
+        ],
+        "face_hair_atlas": [
+          "CIT-SPC-000001-adult-male-01_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/SPC-000001.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-01_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
-      "sha256": "f5080fa1f71a942c2f2117dee14feb65c7f1b79cb2347299867dd7289eb2424b",
-      "bytes": 546652,
+      "sha256": "8edec3fa09bdef9643656b7c4e969e740362085bb8af001b24916c64944c1410",
+      "bytes": 814488,
       "fictional_interpretation": false,
-      "r0_position_sha256": "5545d6e3b6304ae6413ff8fcd951afa15ed76efeacff2eccfbc6fdb9026ca581",
+      "r0_position_sha256": "79713ccf1c0e1e4e0207eca2fcfd30fe4548fafd8ad52bcadb1e4429f5a5866b",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        6598,
+        5719,
         593
       ],
       "normal_maps_embedded_bytes": [
         31107,
         15636,
-        15657
+        15657,
+        94009,
+        180553,
+        42419
       ],
-      "normal_maps_resolution": 128
+      "normal_maps_resolution": 128,
+      "source_sha256": "4824a11c06cfab355bcbf18fa0595974354e06a25c8bee4c7128488ae8780987",
+      "refined_head_atlas": [
+        {
+          "name": "om_normal",
+          "bytes": 94009,
+          "sha256": "f5b3ce78072a893f977fea3859c5a5e893a8c4feea4e9b75cd19c6d8e03b2bbf",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "om_albedo",
+          "bytes": 180553,
+          "sha256": "1d1bb453e07bb5fcca8d6a83ec509478cce857a06b5f21181cba379ead8fc4aa",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "om_roughness",
+          "bytes": 42419,
+          "sha256": "5151ff9b93fdb627e577fcb5a512b82e6320cb82ff1b565dedae7df0b46b9a84",
+          "resolution": [
+            512,
+            512
+          ]
+        }
+      ],
+      "refined_head_atlas_resolution": 512,
+      "base_source": "assets/blender/citizens/SPC-000001.blend",
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
     },
     {
       "id": "CIT-SPC-000001-adult-male-02",
@@ -206,10 +246,10 @@
         "CIT-SPC-000001-adult-female-01__R1"
       ],
       "triangles": [
-        8838,
+        8712,
         500
       ],
-      "material_count": 11,
+      "material_count": 12,
       "clips": [
         "idle",
         "walk"
@@ -245,7 +285,8 @@
         "CIT-SPC-000001-adult-female-01_fastener",
         "CIT-SPC-000001-adult-female-01_lip",
         "CIT-SPC-000001-adult-female-01_cloth_seam",
-        "CIT-SPC-000001-adult-female-01_hair_variation"
+        "CIT-SPC-000001-adult-female-01_hair_variation",
+        "CIT-SPC-000001-adult-female-01_refined_face_hair_atlas"
       ],
       "material_semantics": {
         "skin": [
@@ -263,26 +304,65 @@
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-01_leather"
+        ],
+        "face_hair_atlas": [
+          "CIT-SPC-000001-adult-female-01_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/SPC-000001.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-01_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
-      "sha256": "6d5c139d545be3ee0736d37d673d3d0704ef64b427b0cb9b20134de95fb4223c",
-      "bytes": 566232,
+      "sha256": "af9f308ef5a1e28ce306bc485791b261d43dadc66dc5ed0c252dbcc1d6283be3",
+      "bytes": 822720,
       "fictional_interpretation": false,
-      "r0_position_sha256": "37c111a8b6ddcaac2811cdac1cfd53609f14e026a06f815cbd94060760cce816",
+      "r0_position_sha256": "9e03ce716667d392594a369faba53c99e57361458a8544baffcc8a2ffc8d5884",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        6937,
+        5819,
         593
       ],
       "normal_maps_embedded_bytes": [
         31107,
         15636,
-        15657
+        15657,
+        93894,
+        182774,
+        42354
       ],
-      "normal_maps_resolution": 128
+      "normal_maps_resolution": 128,
+      "source_sha256": "d84990bd5dbd9b8574d59b3c6ff178ca336a6a9ba7e696a7795168eac8080b01",
+      "refined_head_atlas": [
+        {
+          "name": "mira_normal",
+          "bytes": 93894,
+          "sha256": "6b24bb6dffd82be8e1620dcbbbc7df13a99729d15b8a170d04b52a6d666edf17",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "mira_albedo",
+          "bytes": 182774,
+          "sha256": "83fd3377b8b8929ca1b0d67482ddd96ba553a4c42d00e4542e67fd09d85867fe",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "mira_roughness",
+          "bytes": 42354,
+          "sha256": "901eb2443c6edb34508d30935af62d36b5d7f6f6ec73fd18e037abd6b3b57a22",
+          "resolution": [
+            512,
+            512
+          ]
+        }
+      ],
+      "refined_head_atlas_resolution": 512,
+      "base_source": "assets/blender/citizens/SPC-000001.blend",
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
     },
     {
       "id": "CIT-SPC-000001-adult-female-02",
@@ -300,10 +380,10 @@
         "CIT-SPC-000001-adult-female-02__R1"
       ],
       "triangles": [
-        8294,
+        8412,
         500
       ],
-      "material_count": 11,
+      "material_count": 12,
       "clips": [
         "idle",
         "walk"
@@ -339,7 +419,8 @@
         "CIT-SPC-000001-adult-female-02_fastener",
         "CIT-SPC-000001-adult-female-02_lip",
         "CIT-SPC-000001-adult-female-02_cloth_seam",
-        "CIT-SPC-000001-adult-female-02_hair_variation"
+        "CIT-SPC-000001-adult-female-02_hair_variation",
+        "CIT-SPC-000001-adult-female-02_refined_face_hair_atlas"
       ],
       "material_semantics": {
         "skin": [
@@ -357,26 +438,65 @@
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-02_leather"
+        ],
+        "face_hair_atlas": [
+          "CIT-SPC-000001-adult-female-02_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/SPC-000001.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-02_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
-      "sha256": "268293b7aef5528b84da84e373a4baa6ab473f8d500d14eb331ae1b3db2cf5c8",
-      "bytes": 537368,
+      "sha256": "5135e15da370103df2b9fdd2b1c2157b2f86678a2850e2a0db2dfe18b51cc990",
+      "bytes": 803740,
       "fictional_interpretation": false,
-      "r0_position_sha256": "f9303d42b5c225a1f79fe742f770b57e2c2ef9ef4f2ea8cc05f56bc6ba73b8f2",
+      "r0_position_sha256": "06f745ea4e946278a878f2fc2e85554170a5ccfa6b4e6e7d54d59b5ab9783f83",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        6445,
+        5612,
         593
       ],
       "normal_maps_embedded_bytes": [
         31107,
         15636,
-        15657
+        15657,
+        93866,
+        176301,
+        42437
       ],
-      "normal_maps_resolution": 128
+      "normal_maps_resolution": 128,
+      "source_sha256": "392ebf0c28193245d21db658f940002a40818eaac81c13dc6594e5a989059dbb",
+      "refined_head_atlas": [
+        {
+          "name": "ananya_normal",
+          "bytes": 93866,
+          "sha256": "c49db634975093d41d017dcb1856a3af8bce50cc1ac7cc00f00081e769838227",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ananya_albedo",
+          "bytes": 176301,
+          "sha256": "60239379cc9013a44faf1201d39e412939c8dc38ec9850ab3fc1ad66d4126c97",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ananya_roughness",
+          "bytes": 42437,
+          "sha256": "8d6ce21b0b6f7aa01099679c148e3042a3bba0464134f5fac9436c3a72b9032d",
+          "resolution": [
+            512,
+            512
+          ]
+        }
+      ],
+      "refined_head_atlas_resolution": 512,
+      "base_source": "assets/blender/citizens/SPC-000001.blend",
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
     },
     {
       "id": "CIT-SPC-000001-adult-female-03",
@@ -394,10 +514,10 @@
         "CIT-SPC-000001-adult-female-03__R1"
       ],
       "triangles": [
-        8518,
+        8604,
         500
       ],
-      "material_count": 11,
+      "material_count": 12,
       "clips": [
         "idle",
         "walk"
@@ -433,7 +553,8 @@
         "CIT-SPC-000001-adult-female-03_fastener",
         "CIT-SPC-000001-adult-female-03_lip",
         "CIT-SPC-000001-adult-female-03_cloth_seam",
-        "CIT-SPC-000001-adult-female-03_hair_variation"
+        "CIT-SPC-000001-adult-female-03_hair_variation",
+        "CIT-SPC-000001-adult-female-03_refined_face_hair_atlas"
       ],
       "material_semantics": {
         "skin": [
@@ -451,26 +572,65 @@
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-03_leather"
+        ],
+        "face_hair_atlas": [
+          "CIT-SPC-000001-adult-female-03_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/SPC-000001.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-03_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
-      "sha256": "ed34f67015cc47fb5629c1f2ffb9194db87734559c23d1353c2ac3f50b58bd38",
-      "bytes": 549320,
+      "sha256": "443e1b1b9cde6922c4660953b3e951cf05e7c8c6805ba83b50b1d572a95856d8",
+      "bytes": 815744,
       "fictional_interpretation": false,
-      "r0_position_sha256": "e265f4b64d30eb4f05ebcf786a1d3189887c020bfaa2876a05ffb04ea6040096",
+      "r0_position_sha256": "4d0b9aaf6c5d75d526e42094530a822dbd6e4e1b566227eca10eba6c629761dd",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        6650,
+        5762,
         592
       ],
       "normal_maps_embedded_bytes": [
         31107,
         15636,
-        15657
+        15657,
+        94013,
+        179080,
+        42628
       ],
-      "normal_maps_resolution": 128
+      "normal_maps_resolution": 128,
+      "source_sha256": "24d5ab62bc6c3a6e2db4548d8ce80c13f0762b13c807cbac40fbbb2a6a26cd46",
+      "refined_head_atlas": [
+        {
+          "name": "kavya_normal",
+          "bytes": 94013,
+          "sha256": "a9066743edede8a86a52887ccf36417692ba523130ab7c1dda7e00649c0e0375",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "kavya_albedo",
+          "bytes": 179080,
+          "sha256": "67cc7ea2258568e9ce1ce1ecb3ef0c8f452cddc3bf2999387f497649f1ac880f",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "kavya_roughness",
+          "bytes": 42628,
+          "sha256": "c965b777ce90a0daad833ff8104317d5c36216ddc51ac775a9633113c5e3a363",
+          "resolution": [
+            512,
+            512
+          ]
+        }
+      ],
+      "refined_head_atlas_resolution": 512,
+      "base_source": "assets/blender/citizens/SPC-000001.blend",
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
     },
     {
       "id": "CIT-SPC-000001-adult-female-04",
@@ -488,10 +648,10 @@
         "CIT-SPC-000001-adult-female-04__R1"
       ],
       "triangles": [
-        8434,
+        8444,
         500
       ],
-      "material_count": 11,
+      "material_count": 12,
       "clips": [
         "idle",
         "walk"
@@ -527,7 +687,8 @@
         "CIT-SPC-000001-adult-female-04_fastener",
         "CIT-SPC-000001-adult-female-04_lip",
         "CIT-SPC-000001-adult-female-04_cloth_seam",
-        "CIT-SPC-000001-adult-female-04_hair_variation"
+        "CIT-SPC-000001-adult-female-04_hair_variation",
+        "CIT-SPC-000001-adult-female-04_refined_face_hair_atlas"
       ],
       "material_semantics": {
         "skin": [
@@ -545,26 +706,65 @@
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-04_leather"
+        ],
+        "face_hair_atlas": [
+          "CIT-SPC-000001-adult-female-04_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/SPC-000001.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-04_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
-      "sha256": "d7a158c0e79db202a9279739c7beaaa21b9c522c0914aa38b697ee4a194fd07f",
-      "bytes": 543892,
+      "sha256": "189b368fe2a8e45df5526cda34ecc18d60335234c4f2fdf98f2387db0d335fb9",
+      "bytes": 795852,
       "fictional_interpretation": false,
-      "r0_position_sha256": "ffc0b401af041ca12168fe8c1db5895174f1583fbbcc056af0b3a2107a402792",
+      "r0_position_sha256": "a3491653826e054764132317b056282db69e2334387b892b0934f2d936102f9e",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        6554,
+        5642,
         593
       ],
       "normal_maps_embedded_bytes": [
         31107,
         15636,
-        15657
+        15657,
+        93840,
+        166346,
+        42775
       ],
-      "normal_maps_resolution": 128
+      "normal_maps_resolution": 128,
+      "source_sha256": "8121e2853293f7d2ae480390784210c1cfc2d2ec6c072f59bb46d51370eaf22a",
+      "refined_head_atlas": [
+        {
+          "name": "ishita_normal",
+          "bytes": 93840,
+          "sha256": "4a9996b2c32655faf1356d6e3201794163ae82cadc26b854c55118b71c35e2a9",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ishita_albedo",
+          "bytes": 166346,
+          "sha256": "06c780f727d8157831c875205a41fac8f5c6e1bc867eed1b2a35b243d26fe446",
+          "resolution": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "ishita_roughness",
+          "bytes": 42775,
+          "sha256": "1bece874ac80969f12ba14aaa8d78f3b3d384fc8b23930229fa037fe6c39704f",
+          "resolution": [
+            512,
+            512
+          ]
+        }
+      ],
+      "refined_head_atlas_resolution": 512,
+      "base_source": "assets/blender/citizens/SPC-000001.blend",
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
     },
     {
       "id": "CIT-SPC-000001-child-male-01",

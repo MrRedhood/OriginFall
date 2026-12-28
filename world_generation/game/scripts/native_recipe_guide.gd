@@ -141,7 +141,7 @@ func _material_lines(names:Array,requirements:Array,available:Array=[])->Array[S
 		lines.append("%s × %d%s"%[names[i],need,"  (%d available)"%int(available[i]) if available.size()==names.size() else ""])
 	return lines
 
-func _site_blockers(recipe:Dictionary,site:Dictionary)->Array[String]:
+static func _site_blockers(recipe:Dictionary,site:Dictionary)->Array[String]:
 	var blockers:Array[String]=[]
 	if not site.get("ok",false):return ["Select an actual native settlement."]
 	var id:=int(recipe.id)
@@ -228,3 +228,18 @@ func _failure_text(result:Dictionary)->String:
 		4:return "Native storage or job capacity limit reached."
 		6:return "Native settlement stock insufficient."
 	return "Native request refused: "+str(result.get("reason","status %d"%status))
+
+
+# Read-only navigation from work management. The existing offer/cancel
+# buttons, not these selection helpers, own native production commands.
+func review_recipe(id:int)->Control:
+	if _selection==null or id<0 or id>=RECIPE_NAMES.size():return null
+	refresh()
+	_selected_recipe=id;_selection.select(id);_show_recipe()
+	return _selection
+
+func review_job(id:String)->Control:
+	if _history==null or not id.is_valid_int() or int(id)<1 or int(id)>20000:return null
+	refresh()
+	_first=int(id);_selected_job=id;refresh(true)
+	return _history if _selected_job==id else null

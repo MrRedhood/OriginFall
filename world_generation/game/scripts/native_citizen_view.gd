@@ -49,9 +49,13 @@ static func limit_for(profile:String,close:bool)->int:
 	if close:return 1
 	return LOW_VISUALS if profile=="low" else MAX_VISUALS
 
+var _relief:RefCounted
+func set_relief(relief:RefCounted)->void:_relief=relief
+
 func _position(cell:Vector2i)->Vector3:
 	var local:=cell-_origin
-	return Vector3((float(local.x)+0.5)*CELL_M,0,(float(local.y)+0.5)*CELL_M)
+	var h:float=_relief.height_at((float(cell.x)+0.5)*CELL_M,(float(cell.y)+0.5)*CELL_M) if _relief!=null else 0.0
+	return Vector3((float(local.x)+0.5)*CELL_M,h,(float(local.y)+0.5)*CELL_M)
 
 func _dispose(n:Variant)->void:
 	if not is_instance_valid(n):return

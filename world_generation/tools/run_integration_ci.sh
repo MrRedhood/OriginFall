@@ -47,6 +47,7 @@ run native-construction-desk 300 "NATIVE CONSTRUCTION DESK checks=47 failures=0"
 run native-society-panel 300 "NATIVE SOCIETY PANEL checks=45 failures=0" --script res://character_qa/verify_native_society_panel.gd
 run native-trade-panel 300 "NATIVE TRADE PANEL checks=99 failures=0" --script res://character_qa/verify_native_trade_panel.gd
 run native-farm-panel 300 "NATIVE FARM PANEL checks=73 failures=0" --script res://character_qa/verify_native_farm_panel.gd
+run native-work-panel 300 "NATIVE WORK PANEL checks=68 failures=0" --script res://character_qa/verify_native_work_panel.gd
 run native-resident-inspector 300 "NATIVE RESIDENT INSPECTOR checks=48 failures=0" --script res://character_qa/verify_native_resident_inspector.gd
 run native-onboarding-guide 300 'NATIVE ONBOARDING GUIDE' --script res://character_qa/verify_native_onboarding_guide.gd
 run native-regional-map 300 'NATIVE_REGIONAL_MAP' --script res://character_qa/verify_native_regional_map.gd
@@ -59,6 +60,12 @@ run native-generated-physical 360 'NATIVE_GENERATED_PHYSICAL' --script res://cha
 run native-generated-geography 600 'NATIVE_SEEDED_GEOGRAPHIC' --script res://character_qa/verify_native_generated_geographic_preview.gd
 run native-mapped-local 360 'NATIVE_MAPPED_PREVIEW' --script res://character_qa/verify_native_mapped_preview.gd
 run native-city-hud 240 'NATIVE_CITY_HUD' --script res://character_qa/verify_native_city_hud.gd
+run native-geographic-relief 300 'NATIVE_GEOGRAPHIC_RELIEF' --script res://character_qa/verify_native_geographic_relief.gd
+run native-mapped-surface 360 "NATIVE_MAPPED_SURFACE" --script res://character_qa/verify_native_mapped_surface.gd
+run native-mapped-relief-site 300 'MAPPED_RELIEF_SITE' --script res://character_qa/verify_mapped_relief_structures.gd
+run native-planned-route 240 'NATIVE_PLANNED_ROUTE' --script res://character_qa/verify_native_planned_route.gd
+run native-mapped-route 360 'NATIVE_MAPPED_ROUTE' --script res://character_qa/verify_native_mapped_route.gd
+run native-idle-visual-budget 240 'NATIVE_IDLE_VISUAL_BUDGET' --script res://character_qa/verify_native_idle_visual_budget.gd
 run native-physical-navigation 120 'NATIVE_PHYSICAL_NAVIGATION' --script res://character_qa/verify_native_physical_navigation.gd
 run stretched-menu-touch 90 'STRETCHED_MENU_TOUCH' --script res://tests/verify_stretched_menu_touch.gd
 run screen-geometry 90 'SCREEN_GEOMETRY' --script res://tests/verify_physical_screen_geometry.gd

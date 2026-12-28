@@ -93,7 +93,7 @@ CORE = {
 }
 SCENE = {
     "game/tests/verify_terrain_surface.gd": ("TERRAIN SURFACE checks=952 failures=0", 240),
-    "game/tests/verify_terrain_geometry.gd": ("TERRAIN GEOMETRY checks=3684 failures=0", 240),
+    "game/tests/verify_terrain_geometry.gd": ("TERRAIN GEOMETRY checks=3685 failures=0", 240),
     "tests/verify_assets.gd": ("ASSET FAILURES=0", 180),
     "tests/verify_environment_assets.gd": ("ENVIRONMENT ASSETS ", 240),
     "tests/verify_vegetation.gd": ("VEGETATION_QA:", 180),

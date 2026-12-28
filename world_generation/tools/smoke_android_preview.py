@@ -98,9 +98,9 @@ def dismiss_immersive_education(out):
     try:
         shell("uiautomator","dump",remote,timeout=25,check=False)
         xml=shell("cat",remote,timeout=15,check=False)
+        (out/"immersive-education.xml").write_text(xml[:1_000_000])
         pos=immersive_education_button(xml)
         if pos is None:return False
-        (out/"immersive-education.xml").write_text(xml)
         screenshot(out/"immersive-education-before.png")
         tap(pos)
         time.sleep(1.0)
@@ -111,6 +111,30 @@ def dismiss_immersive_education(out):
     finally:
         try:shell("rm","-f",remote,timeout=10,check=False)
         except (RuntimeError,subprocess.TimeoutExpired):pass
+
+def prepare_ci_immersive_confirmation(api):
+    """Android's first immersive-mode education is not part of game UI.
+    Match AOSP CTS's own setup on a verified disposable emulator only.
+    https://android.googlesource.com/platform/cts/+/master/tests/tests/systemui/src/android/systemui/cts/WindowInsetsBehaviorTests.java
+    """
+    if api<34:return None
+    if getprop("ro.kernel.qemu") not in ("1","true"):
+        raise RuntimeError("Refusing CI tutorial setup on a physical device")
+    key="immersive_mode_confirmations"
+    before=shell("settings","get","secure",key).strip()
+    shell("settings","put","secure",key,"confirmed")
+    after=shell("settings","get","secure",key).strip()
+    if after!="confirmed":raise RuntimeError("CI fullscreen tutorial confirmation was not accepted by guest Settings")
+    return {"previous":before,"verified":after}
+
+def restore_ci_immersive_confirmation(receipt):
+    if receipt is None:return
+    if getprop("ro.kernel.qemu") not in ("1","true"):
+        raise RuntimeError("Refusing CI tutorial cleanup on a physical device")
+    key="immersive_mode_confirmations"
+    before=receipt["previous"]
+    if before in ("","null"):shell("settings","delete","secure",key)
+    else:shell("settings","put","secure",key,before)
 
 def screenshot_world_pixels(path):
     """Inspect the known fixed-seed unobstructed world band, no image dependency.
@@ -231,7 +255,10 @@ def main():
         raise RuntimeError(reason)
     current_pid=""
     launched=False
+    education=None
     try:
+        education=prepare_ci_immersive_confirmation(api)
+        if education is not None:context["ci_fullscreen_education"]=education
         # Disposable emulator, never a physical phone. Clean old debug instance.
         if shell("pm","list","packages",APP).strip():
             result=adb("uninstall",APP,check=False)
@@ -309,5 +336,7 @@ def main():
         if current_pid:
             try:(a.output/"pid-logcat.txt").write_text(logs_for_pid(current_pid))
             except Exception as e:(a.output/"logcat-error.txt").write_text(str(e))
+        try:restore_ci_immersive_confirmation(education)
+        except Exception as e:(a.output/"immersive-cleanup-error.txt").write_text(str(e))
 
 if __name__=="__main__":main()

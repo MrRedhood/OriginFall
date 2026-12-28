@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import time
 
-from smoke_android_preview import APP, adb, shell, getprop, pid, logs_for_pid, find_marker, tap, screenshot, install_checked_apk
+from smoke_android_preview import APP, adb, shell, getprop, pid, logs_for_pid, find_marker, tap, screenshot, install_checked_apk, prepare_ci_immersive_confirmation, restore_ci_immersive_confirmation, dismiss_immersive_education
 
 def wait(process,marker,seconds=90,predicate=lambda data:True):
     return find_marker(process,marker,time.monotonic()+seconds,predicate)
@@ -53,7 +53,10 @@ def main():
     context={'schema':1,'api':api,'emulator_gpu_request':'swangle','guest_opengles_version_property':getprop('ro.opengles.version'),'apk_abi':args.expected_abi,'device_primary_abi':primary,'device_abis':abi_list,'native_bridge':bridge,'emulator':True,'translated_execution':translated,'physical_android':False,'apk_sha256':report['sha256'],'originai_ref':report['originai_ref']}
     process=''
     started=time.monotonic()
+    education=None
     try:
+        education=prepare_ci_immersive_confirmation(api)
+        if education is not None:context['ci_fullscreen_education']=education
         if shell('pm','list','packages',APP).strip():
             if 'Success' not in adb('uninstall',APP,check=False):raise RuntimeError('Could not remove CI-only package')
         install_checked_apk(args.apk,out)
@@ -65,6 +68,9 @@ def main():
             if not process:time.sleep(.5)
         if not process:raise RuntimeError('Native APK never started')
         home=wait(process,'ORIGINFALL_NATIVE_HOME ')
+        if api>=34 and dismiss_immersive_education(out):
+            context['dismissed_system_fullscreen_education']=True
+            home=wait(process,'ORIGINFALL_NATIVE_HOME ',30)
         if home.get('canonical_extension') is not True or home.get('workforce_extension') is not True or home.get('os')!='Android':
             raise RuntimeError(f'Native class registration failed: {home}')
         screenshot(out/'native_menu_home.png');tap(home['play'])
@@ -109,7 +115,11 @@ def main():
         if not context.get('ok',False):
             try:(out/'startup-full-logcat.txt').write_text(adb('logcat','-d','-b','all','-v','threadtime','-t','3000',timeout=60,check=False))
             except Exception as exc:(out/'startup-log-error.txt').write_text(str(exc))
+            try:screenshot(out/'failure_screen.png')
+            except Exception as exc:(out/'failure-screen-error.txt').write_text(str(exc))
         if process:
             try:(out/'pid-logcat.txt').write_text(logs_for_pid(process))
             except Exception as exc:(out/'logcat-error.txt').write_text(str(exc))
+        try:restore_ci_immersive_confirmation(education)
+        except Exception as exc:(out/'immersive-cleanup-error.txt').write_text(str(exc))
 if __name__=='__main__':main()

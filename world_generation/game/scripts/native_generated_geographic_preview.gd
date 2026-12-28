@@ -20,8 +20,8 @@ func _ready()->void:
 	_message("Seeded local experiment • enter an exact nonzero signed sphere seed or keep the generated one; separate per-seed saves.")
 	_update_buttons()
 
-func _update_buttons()->void:
-	super._update_buttons()
+func _update_buttons(force:bool=true)->void:
+	super._update_buttons(force)
 	if not is_instance_valid(_seed) or not is_instance_valid(_new_founders):return
 	var active:=not session.last_state.is_empty()
 	_seed.editable=not active and not _leaving and _geo_worker==null

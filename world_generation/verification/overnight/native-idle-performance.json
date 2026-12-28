@@ -1,0 +1,959 @@
+{
+  "baseline": {
+    "overview_residents": {
+      "actors": 1,
+      "animation_after": {},
+      "animation_before": {},
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 70,
+          "instances": 70,
+          "visible": true
+        },
+        "stone": {
+          "conservative_intersections": 35,
+          "instances": 35,
+          "visible": true
+        }
+      },
+      "day": 0,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 73.0,
+        "mean": 73.0,
+        "median": 73.0,
+        "n": 90,
+        "p95": 73.0
+      },
+      "elapsed_us": 10181157,
+      "frame_intervals_us": {
+        "max": 832774.0,
+        "mean": 113119.988888889,
+        "median": 86045.0,
+        "n": 90,
+        "p95": 296407.0
+      },
+      "hash": "b08f434cd1bdf16b6d1e58bd77beb0c4a96c5bd416c55ed6942a7363f1113833",
+      "hash_equal": true,
+      "mode": "overview_residents",
+      "primitives": {
+        "max": 13905.0,
+        "mean": 13905.0,
+        "median": 13905.0,
+        "n": 90,
+        "p95": 13905.0
+      },
+      "profile": "low",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 20284.0,
+          "mean": 319.846153846154,
+          "median": 19.0,
+          "n": 91,
+          "p95": 534.0
+        },
+        "buttons_us": {
+          "max": 41163.0,
+          "mean": 893.142857142857,
+          "median": 130.0,
+          "n": 91,
+          "p95": 1817.0
+        },
+        "clock_and_view_us": {
+          "max": 17234.0,
+          "mean": 419.604395604396,
+          "median": 53.0,
+          "n": 91,
+          "p95": 1528.0
+        },
+        "cover_schedule_us": {
+          "max": 53043.0,
+          "mean": 853.285714285714,
+          "median": 89.0,
+          "n": 91,
+          "p95": 1063.0
+        },
+        "cover_service_us": {
+          "max": 1034.0,
+          "mean": 25.3846153846154,
+          "median": 7.0,
+          "n": 91,
+          "p95": 103.0
+        },
+        "process_us": {
+          "max": 143677.0,
+          "mean": 2862.96703296703,
+          "median": 397.0,
+          "n": 91,
+          "p95": 6537.0
+        },
+        "structure_service_us": {
+          "max": 5321.0,
+          "mean": 103.21978021978,
+          "median": 6.0,
+          "n": 91,
+          "p95": 110.0
+        },
+        "terrain_us": {
+          "max": 4719.0,
+          "mean": 152.989010989011,
+          "median": 33.0,
+          "n": 91,
+          "p95": 655.0
+        }
+      },
+      "time_caption_calls": 91,
+      "world": "native-canonical-1"
+    },
+    "close_residents": {
+      "actors": 1,
+      "animation_after": {},
+      "animation_before": {},
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 0,
+          "instances": 70,
+          "visible": true
+        },
+        "stone": {
+          "conservative_intersections": 0,
+          "instances": 35,
+          "visible": true
+        }
+      },
+      "day": 0,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 74.0,
+        "mean": 74.0,
+        "median": 74.0,
+        "n": 90,
+        "p95": 74.0
+      },
+      "elapsed_us": 9650933,
+      "frame_intervals_us": {
+        "max": 768193.0,
+        "mean": 107152.055555556,
+        "median": 83749.0,
+        "n": 90,
+        "p95": 251397.0
+      },
+      "hash": "b08f434cd1bdf16b6d1e58bd77beb0c4a96c5bd416c55ed6942a7363f1113833",
+      "hash_equal": true,
+      "mode": "close_residents",
+      "primitives": {
+        "max": 16673.0,
+        "mean": 16673.0,
+        "median": 16673.0,
+        "n": 90,
+        "p95": 16673.0
+      },
+      "profile": "low",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 3038.0,
+          "mean": 127.0,
+          "median": 19.0,
+          "n": 91,
+          "p95": 718.0
+        },
+        "buttons_us": {
+          "max": 9612.0,
+          "mean": 827.835164835165,
+          "median": 144.0,
+          "n": 91,
+          "p95": 6257.0
+        },
+        "clock_and_view_us": {
+          "max": 14638.0,
+          "mean": 387.230769230769,
+          "median": 55.0,
+          "n": 91,
+          "p95": 767.0
+        },
+        "cover_schedule_us": {
+          "max": 5135.0,
+          "mean": 417.857142857143,
+          "median": 91.0,
+          "n": 91,
+          "p95": 3149.0
+        },
+        "cover_service_us": {
+          "max": 1130.0,
+          "mean": 26.1648351648352,
+          "median": 7.0,
+          "n": 91,
+          "p95": 13.0
+        },
+        "process_us": {
+          "max": 18612.0,
+          "mean": 2207.37362637363,
+          "median": 486.0,
+          "n": 91,
+          "p95": 12525.0
+        },
+        "structure_service_us": {
+          "max": 540.0,
+          "mean": 20.4395604395604,
+          "median": 7.0,
+          "n": 91,
+          "p95": 107.0
+        },
+        "terrain_us": {
+          "max": 12191.0,
+          "mean": 375.923076923077,
+          "median": 34.0,
+          "n": 91,
+          "p95": 1513.0
+        }
+      },
+      "time_caption_calls": 91,
+      "world": "native-canonical-1"
+    },
+    "close_settlement": {
+      "actors": 1,
+      "animation_after": {},
+      "animation_before": {},
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 0,
+          "instances": 70,
+          "visible": true
+        },
+        "stone": {
+          "conservative_intersections": 0,
+          "instances": 35,
+          "visible": true
+        }
+      },
+      "day": 3,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 78.0,
+        "mean": 78.0,
+        "median": 78.0,
+        "n": 90,
+        "p95": 78.0
+      },
+      "elapsed_us": 10449455,
+      "frame_intervals_us": {
+        "max": 1041033.0,
+        "mean": 116100.722222222,
+        "median": 68601.0,
+        "n": 90,
+        "p95": 410359.0
+      },
+      "hash": "0e750238f73b56579b08c87d64e759f3e9297209c19078f837d1f7403f709596",
+      "hash_equal": true,
+      "mode": "close_settlement",
+      "primitives": {
+        "max": 15796.0,
+        "mean": 15796.0,
+        "median": 15796.0,
+        "n": 90,
+        "p95": 15796.0
+      },
+      "profile": "low",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 3174.0,
+          "mean": 83.7142857142857,
+          "median": 18.0,
+          "n": 91,
+          "p95": 368.0
+        },
+        "buttons_us": {
+          "max": 40421.0,
+          "mean": 3069.67032967033,
+          "median": 698.0,
+          "n": 91,
+          "p95": 16560.0
+        },
+        "clock_and_view_us": {
+          "max": 14343.0,
+          "mean": 592.054945054945,
+          "median": 54.0,
+          "n": 91,
+          "p95": 1671.0
+        },
+        "cover_schedule_us": {
+          "max": 10942.0,
+          "mean": 502.032967032967,
+          "median": 86.0,
+          "n": 91,
+          "p95": 1949.0
+        },
+        "cover_service_us": {
+          "max": 199.0,
+          "mean": 14.3846153846154,
+          "median": 7.0,
+          "n": 91,
+          "p95": 11.0
+        },
+        "process_us": {
+          "max": 63354.0,
+          "mean": 4570.20879120879,
+          "median": 1057.0,
+          "n": 91,
+          "p95": 32008.0
+        },
+        "structure_service_us": {
+          "max": 296.0,
+          "mean": 15.2527472527473,
+          "median": 6.0,
+          "n": 91,
+          "p95": 40.0
+        },
+        "terrain_us": {
+          "max": 5471.0,
+          "mean": 249.450549450549,
+          "median": 36.0,
+          "n": 91,
+          "p95": 1942.0
+        }
+      },
+      "time_caption_calls": 91,
+      "world": "native-canonical-1"
+    },
+    "detail_close_settlement": {
+      "actors": 1,
+      "animation_after": {},
+      "animation_before": {},
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 0,
+          "instances": 464,
+          "visible": true
+        },
+        "stone": {
+          "conservative_intersections": 0,
+          "instances": 275,
+          "visible": true
+        }
+      },
+      "day": 3,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 78.0,
+        "mean": 78.0,
+        "median": 78.0,
+        "n": 90,
+        "p95": 78.0
+      },
+      "elapsed_us": 7980297,
+      "frame_intervals_us": {
+        "max": 501039.0,
+        "mean": 88648.3888888889,
+        "median": 63083.0,
+        "n": 90,
+        "p95": 279076.0
+      },
+      "hash": "0e750238f73b56579b08c87d64e759f3e9297209c19078f837d1f7403f709596",
+      "hash_equal": true,
+      "mode": "detail_close_settlement",
+      "primitives": {
+        "max": 50356.0,
+        "mean": 50356.0,
+        "median": 50356.0,
+        "n": 90,
+        "p95": 50356.0
+      },
+      "profile": "high",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 6715.0,
+          "mean": 129.131868131868,
+          "median": 18.0,
+          "n": 91,
+          "p95": 179.0
+        },
+        "buttons_us": {
+          "max": 105749.0,
+          "mean": 4066.81318681319,
+          "median": 607.0,
+          "n": 91,
+          "p95": 8038.0
+        },
+        "clock_and_view_us": {
+          "max": 8369.0,
+          "mean": 355.065934065934,
+          "median": 54.0,
+          "n": 91,
+          "p95": 2441.0
+        },
+        "cover_schedule_us": {
+          "max": 30303.0,
+          "mean": 547.824175824176,
+          "median": 84.0,
+          "n": 91,
+          "p95": 403.0
+        },
+        "cover_service_us": {
+          "max": 501.0,
+          "mean": 18.8351648351648,
+          "median": 7.0,
+          "n": 91,
+          "p95": 34.0
+        },
+        "process_us": {
+          "max": 127677.0,
+          "mean": 5384.7032967033,
+          "median": 1008.0,
+          "n": 91,
+          "p95": 9328.0
+        },
+        "structure_service_us": {
+          "max": 2344.0,
+          "mean": 51.7252747252747,
+          "median": 6.0,
+          "n": 91,
+          "p95": 31.0
+        },
+        "terrain_us": {
+          "max": 4697.0,
+          "mean": 180.241758241758,
+          "median": 37.0,
+          "n": 91,
+          "p95": 388.0
+        }
+      },
+      "time_caption_calls": 91,
+      "world": "native-canonical-1"
+    }
+  },
+  "candidate": {
+    "overview_residents": {
+      "actors": 1,
+      "animation_after": {
+        "animation": "",
+        "playing": false,
+        "position": 1.04166662693024
+      },
+      "animation_before": {
+        "animation": "clip_00",
+        "playing": true,
+        "position": 0.950828666666666
+      },
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 70,
+          "instances": 70,
+          "visible": true
+        },
+        "stone": {
+          "conservative_intersections": 35,
+          "instances": 35,
+          "visible": true
+        }
+      },
+      "culling": {
+        "culled_batches": 0,
+        "evaluations": 0,
+        "examined": 0,
+        "max_examined_per_frame": 0,
+        "pending": 0
+      },
+      "day": 0,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 73.0,
+        "mean": 73.0,
+        "median": 73.0,
+        "n": 90,
+        "p95": 73.0
+      },
+      "elapsed_us": 3215264,
+      "frame_intervals_us": {
+        "max": 140226.0,
+        "mean": 35703.1222222222,
+        "median": 33660.0,
+        "n": 90,
+        "p95": 63838.0
+      },
+      "hash": "b08f434cd1bdf16b6d1e58bd77beb0c4a96c5bd416c55ed6942a7363f1113833",
+      "hash_equal": true,
+      "idle_updates_applied": 0,
+      "mode": "overview_residents",
+      "primitives": {
+        "max": 13905.0,
+        "mean": 13905.0,
+        "median": 13905.0,
+        "n": 90,
+        "p95": 13905.0
+      },
+      "profile": "low",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 734.0,
+          "mean": 34.043956043956,
+          "median": 13.0,
+          "n": 91,
+          "p95": 120.0
+        },
+        "buttons_us": {
+          "max": 392.0,
+          "mean": 47.5054945054945,
+          "median": 24.0,
+          "n": 91,
+          "p95": 236.0
+        },
+        "clock_and_view_us": {
+          "max": 2706.0,
+          "mean": 80.0879120879121,
+          "median": 30.0,
+          "n": 91,
+          "p95": 240.0
+        },
+        "cover_schedule_us": {
+          "max": 222.0,
+          "mean": 27.967032967033,
+          "median": 16.0,
+          "n": 91,
+          "p95": 132.0
+        },
+        "cover_service_us": {
+          "max": 118.0,
+          "mean": 12.5934065934066,
+          "median": 7.0,
+          "n": 91,
+          "p95": 68.0
+        },
+        "process_us": {
+          "max": 2839.0,
+          "mean": 270.989010989011,
+          "median": 153.0,
+          "n": 91,
+          "p95": 889.0
+        },
+        "structure_service_us": {
+          "max": 170.0,
+          "mean": 13.0989010989011,
+          "median": 8.0,
+          "n": 91,
+          "p95": 47.0
+        },
+        "terrain_us": {
+          "max": 368.0,
+          "mean": 24.5274725274725,
+          "median": 14.0,
+          "n": 91,
+          "p95": 66.0
+        }
+      },
+      "time_caption_calls": 0,
+      "world": "native-canonical-1"
+    },
+    "close_residents": {
+      "actors": 1,
+      "animation_after": {
+        "animation": "",
+        "playing": false,
+        "position": 1.04166662693024
+      },
+      "animation_before": {
+        "animation": "clip_00",
+        "playing": true,
+        "position": 0.552900666666667
+      },
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 0,
+          "instances": 70,
+          "visible": false
+        },
+        "stone": {
+          "conservative_intersections": 0,
+          "instances": 35,
+          "visible": false
+        }
+      },
+      "culling": {
+        "culled_batches": 2,
+        "evaluations": 2,
+        "examined": 210,
+        "max_examined_per_frame": 105,
+        "pending": 0
+      },
+      "day": 0,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 72.0,
+        "mean": 72.0,
+        "median": 72.0,
+        "n": 90,
+        "p95": 72.0
+      },
+      "elapsed_us": 2893938,
+      "frame_intervals_us": {
+        "max": 137570.0,
+        "mean": 32150.7666666667,
+        "median": 29487.0,
+        "n": 90,
+        "p95": 56086.0
+      },
+      "hash": "b08f434cd1bdf16b6d1e58bd77beb0c4a96c5bd416c55ed6942a7363f1113833",
+      "hash_equal": true,
+      "idle_updates_applied": 0,
+      "mode": "close_residents",
+      "primitives": {
+        "max": 11465.0,
+        "mean": 11465.0,
+        "median": 11465.0,
+        "n": 90,
+        "p95": 11465.0
+      },
+      "profile": "low",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 846.0,
+          "mean": 54.3516483516484,
+          "median": 28.0,
+          "n": 91,
+          "p95": 151.0
+        },
+        "buttons_us": {
+          "max": 522.0,
+          "mean": 43.1318681318681,
+          "median": 23.0,
+          "n": 91,
+          "p95": 181.0
+        },
+        "clock_and_view_us": {
+          "max": 1615.0,
+          "mean": 74.2087912087912,
+          "median": 30.0,
+          "n": 91,
+          "p95": 184.0
+        },
+        "cover_schedule_us": {
+          "max": 198.0,
+          "mean": 25.2087912087912,
+          "median": 17.0,
+          "n": 91,
+          "p95": 94.0
+        },
+        "cover_service_us": {
+          "max": 331.0,
+          "mean": 12.7252747252747,
+          "median": 8.0,
+          "n": 91,
+          "p95": 10.0
+        },
+        "process_us": {
+          "max": 1737.0,
+          "mean": 266.087912087912,
+          "median": 157.0,
+          "n": 91,
+          "p95": 721.0
+        },
+        "structure_service_us": {
+          "max": 282.0,
+          "mean": 14.5494505494505,
+          "median": 8.0,
+          "n": 91,
+          "p95": 29.0
+        },
+        "terrain_us": {
+          "max": 989.0,
+          "mean": 28.9010989010989,
+          "median": 14.0,
+          "n": 91,
+          "p95": 70.0
+        }
+      },
+      "time_caption_calls": 0,
+      "world": "native-canonical-1"
+    },
+    "close_settlement": {
+      "actors": 1,
+      "animation_after": {
+        "animation": "",
+        "playing": false,
+        "position": 1.04166662693024
+      },
+      "animation_before": {
+        "animation": "",
+        "playing": false,
+        "position": 1.04166662693024
+      },
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 0,
+          "instances": 70,
+          "visible": false
+        },
+        "stone": {
+          "conservative_intersections": 0,
+          "instances": 35,
+          "visible": false
+        }
+      },
+      "culling": {
+        "culled_batches": 2,
+        "evaluations": 2,
+        "examined": 210,
+        "max_examined_per_frame": 105,
+        "pending": 0
+      },
+      "day": 3,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 76.0,
+        "mean": 76.0,
+        "median": 76.0,
+        "n": 90,
+        "p95": 76.0
+      },
+      "elapsed_us": 3160499,
+      "frame_intervals_us": {
+        "max": 85362.0,
+        "mean": 35111.5333333333,
+        "median": 32055.0,
+        "n": 90,
+        "p95": 58827.0
+      },
+      "hash": "0e750238f73b56579b08c87d64e759f3e9297209c19078f837d1f7403f709596",
+      "hash_equal": true,
+      "idle_updates_applied": 0,
+      "mode": "close_settlement",
+      "primitives": {
+        "max": 10588.0,
+        "mean": 10588.0,
+        "median": 10588.0,
+        "n": 90,
+        "p95": 10588.0
+      },
+      "profile": "low",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 690.0,
+          "mean": 54.6373626373626,
+          "median": 28.0,
+          "n": 91,
+          "p95": 158.0
+        },
+        "buttons_us": {
+          "max": 704.0,
+          "mean": 51.6043956043956,
+          "median": 23.0,
+          "n": 91,
+          "p95": 254.0
+        },
+        "clock_and_view_us": {
+          "max": 463.0,
+          "mean": 61.1428571428571,
+          "median": 29.0,
+          "n": 91,
+          "p95": 232.0
+        },
+        "cover_schedule_us": {
+          "max": 1034.0,
+          "mean": 40.6813186813187,
+          "median": 17.0,
+          "n": 91,
+          "p95": 127.0
+        },
+        "cover_service_us": {
+          "max": 363.0,
+          "mean": 15.8901098901099,
+          "median": 8.0,
+          "n": 91,
+          "p95": 57.0
+        },
+        "process_us": {
+          "max": 1530.0,
+          "mean": 268.10989010989,
+          "median": 159.0,
+          "n": 91,
+          "p95": 811.0
+        },
+        "structure_service_us": {
+          "max": 89.0,
+          "mean": 9.14285714285714,
+          "median": 8.0,
+          "n": 91,
+          "p95": 10.0
+        },
+        "terrain_us": {
+          "max": 124.0,
+          "mean": 16.6593406593407,
+          "median": 14.0,
+          "n": 91,
+          "p95": 20.0
+        }
+      },
+      "time_caption_calls": 0,
+      "world": "native-canonical-1"
+    },
+    "detail_close_settlement": {
+      "actors": 1,
+      "animation_after": {
+        "animation": "",
+        "playing": false,
+        "position": 1.04166662693024
+      },
+      "animation_before": {
+        "animation": "",
+        "playing": false,
+        "position": 1.04166662693024
+      },
+      "button_apply_calls": 91,
+      "chunk_queries": 0,
+      "chunks": 4,
+      "cover": {
+        "grass": {
+          "conservative_intersections": 0,
+          "instances": 464,
+          "visible": false
+        },
+        "stone": {
+          "conservative_intersections": 0,
+          "instances": 275,
+          "visible": false
+        }
+      },
+      "culling": {
+        "culled_batches": 2,
+        "evaluations": 5,
+        "examined": 1077,
+        "max_examined_per_frame": 128,
+        "pending": 0
+      },
+      "day": 3,
+      "day_equal": true,
+      "draw_calls": {
+        "max": 76.0,
+        "mean": 76.0,
+        "median": 76.0,
+        "n": 90,
+        "p95": 76.0
+      },
+      "elapsed_us": 4815676,
+      "frame_intervals_us": {
+        "max": 444360.0,
+        "mean": 53496.2888888889,
+        "median": 40150.0,
+        "n": 90,
+        "p95": 106553.0
+      },
+      "hash": "0e750238f73b56579b08c87d64e759f3e9297209c19078f837d1f7403f709596",
+      "hash_equal": true,
+      "idle_updates_applied": 0,
+      "mode": "detail_close_settlement",
+      "primitives": {
+        "max": 10588.0,
+        "mean": 10588.0,
+        "median": 10588.0,
+        "n": 90,
+        "p95": 10588.0
+      },
+      "profile": "high",
+      "resident_queries": 0,
+      "samples_us": {
+        "actor_service_us": {
+          "max": 1535.0,
+          "mean": 98.3956043956044,
+          "median": 30.0,
+          "n": 91,
+          "p95": 751.0
+        },
+        "buttons_us": {
+          "max": 1503.0,
+          "mean": 109.098901098901,
+          "median": 24.0,
+          "n": 91,
+          "p95": 554.0
+        },
+        "clock_and_view_us": {
+          "max": 2444.0,
+          "mean": 131.901098901099,
+          "median": 30.0,
+          "n": 91,
+          "p95": 745.0
+        },
+        "cover_schedule_us": {
+          "max": 1711.0,
+          "mean": 62.7582417582418,
+          "median": 18.0,
+          "n": 91,
+          "p95": 137.0
+        },
+        "cover_service_us": {
+          "max": 610.0,
+          "mean": 26.3186813186813,
+          "median": 8.0,
+          "n": 91,
+          "p95": 161.0
+        },
+        "process_us": {
+          "max": 9500.0,
+          "mean": 572.406593406593,
+          "median": 172.0,
+          "n": 91,
+          "p95": 1986.0
+        },
+        "structure_service_us": {
+          "max": 486.0,
+          "mean": 22.5824175824176,
+          "median": 8.0,
+          "n": 91,
+          "p95": 39.0
+        },
+        "terrain_us": {
+          "max": 2384.0,
+          "mean": 86.9450549450549,
+          "median": 14.0,
+          "n": 91,
+          "p95": 391.0
+        }
+      },
+      "time_caption_calls": 0,
+      "world": "native-canonical-1"
+    }
+  },
+  "pixel_compare": {
+    "after_draws": 76.0,
+    "after_primitives": 10588.0,
+    "before_draws": 78.0,
+    "before_primitives": 50356.0,
+    "cull": {
+      "culled_batches": 2,
+      "evaluations": 6,
+      "examined": 1816,
+      "max_examined_per_frame": 128,
+      "pending": 0
+    },
+    "hash_equal": true,
+    "pixel_identical": true
+  },
+  "method": "Actual Godot 4.8 Linux graphical GLES3.2/Mesa llvmpipe 640x320, seed 20261227, 90 frame samples each; time paused, no native query/mutation while sampling; absolute native time and resource state hashes equal. CPU times include profiling overhead. Not physical Android or uninstrumented FPS. button_apply_calls is instrumented function entries, use idle_updates_applied for actual property applications. Original authored clip_00 is one-shot in both runs; no animation code changed.",
+  "pixel_png_sha256": "4f4928a6aa78be5af1e1d16333d7a5cf74dd028c4406b8a085b31f67c05d6e62"
+}

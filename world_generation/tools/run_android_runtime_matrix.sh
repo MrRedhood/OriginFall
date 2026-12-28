@@ -16,6 +16,13 @@ run_one() {
         failed=1
     fi
 }
+if [ "$#" -eq 4 ]; then
+    case "$api:$4" in
+        24:x86_64|30:x86_64|30:armeabi-v7a|30:arm64-v8a|35:arm64-v8a) run_one "$4";;
+        *) echo "Unsupported requested CI matrix cell"; exit 2;;
+    esac
+    exit "$failed"
+fi
 if [ "$api" = 35 ]; then
     # Newer translator experiment: actual advertised ARM64 required.
     # Do not equate unsupported translation with a runtime pass.

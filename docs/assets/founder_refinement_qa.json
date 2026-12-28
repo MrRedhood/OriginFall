@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "scope": "Actual exact final founder visual replacement only, no NPC identity or simulation changes; no physical Android FPS measurements.",
+  "verified_checks": {
+    "binary_exact": 2125,
+    "blender_reopen_source": 120,
+    "blender_garment_topology": 45,
+    "blender_walk_pose_diagnostics": 25,
+    "gltf_static_full_46": 5220,
+    "godot_founder_import_exact": 72331,
+    "godot_full_46": 6074
+  },
+  "godot_cpu_skinned_points": 8400,
+  "native_r1_and_clip_samples_exact": true,
+  "body_positions_and_skinning_exact": true,
+  "registry": {
+    "archetypes": 138,
+    "shared_stage_packs": 73,
+    "stage_bytes": 72943036,
+    "stage_cap_bytes": 100663296
+  },
+  "mobile_texture_import": {
+    "new_map_count": 15,
+    "new_actual_etc2_ctex_bytes": 2622420,
+    "new_etc2_upper_bound_blocks_with_mips": 5243280,
+    "new_estimated_rgba8_mips": 20971500,
+    "new_source_glb_bytes": 1309080,
+    "all_30_base_and_refined_actual_etc2_bytes": 2787240,
+    "scope": "Disk .ctex and theoretical GPU equivalent, not measured residency."
+  },
+  "logs": {
+    "package_final.log": {
+      "sha256": "6290b499d03202b76280fb96b0141dd352ff80b2e7a7547a0b4633c44540c857",
+      "bytes": 203
+    },
+    "registry_final.log": {
+      "sha256": "b1443ab00425612edde749c0ea90cf37a14ba614620acc6b9d23c71bfbb01196",
+      "bytes": 334
+    },
+    "source_final.log": {
+      "sha256": "36043ff468b897e83ac6fb84769bfb532345908c1d9e74be051b4225f122dfbc",
+      "bytes": 1986
+    },
+    "etc2_verify.log": {
+      "sha256": "1ca72c2b601e3ddc4161009ec6006c785833ef6694ca060ab09e6cf3edb1c7e6",
+      "bytes": 162
+    },
+    "godot_review_poses.log": {
+      "sha256": "16ac79ad9de7b82507250955b2bb297242158e11b0c23c79926dbc189afbbc5c",
+      "bytes": 454
+    },
+    "godot_hominins.log": {
+      "sha256": "0fa00f7c62cbd9cdb6151c76e085812f1601b1f0d75cdd3ea69136424f3bab1e",
+      "bytes": 117
+    },
+    "citizen_stage.log": {
+      "sha256": "46b7d3ffb1573e21feb123b40cab354603d95a29ffd6c9ec1d5a0f9566b6b499",
+      "bytes": 20539
+    },
+    "render_baseline_final.log": {
+      "sha256": "8daa50d6bc4bc752923829c8ad1b742574d8f683a5ffcf18867297ce9642a62c",
+      "bytes": 57422
+    },
+    "render_review_final.log": {
+      "sha256": "a9fe8f37ef373e5e53665c4f9f83f05fa1c587ba9de5a2de4005e17ab2825de7",
+      "bytes": 59580
+    },
+    "render_silhouette_before.log": {
+      "sha256": "d0508b7684a165afb747dd27a45116f5d03086ee21a1553b40fe331a9acef7f1",
+      "bytes": 57168
+    },
+    "render_silhouette_review.log": {
+      "sha256": "91e4e6b56025c9bc8a137747538288a55fa11f89b5dc682310b5955a8bd1563c",
+      "bytes": 59614
+    }
+  },
+  "body_triangle_positions_uv_normals_exact_sets": true,
+  "actual_render_frames": 40,
+  "gallery_sha256": {
+    "founder_refinement_body.jpg": "2f79e2e738ed4135f0dca585213c42485dd5b5cb201ce22b18285c8b0c796622",
+    "founder_refinement_matched.jpg": "59cdb2a537181de8bb4f396741b65288b0f2885b1f104f8ecd5fb9e18f8bc2aa",
+    "founder_refinement_profile_back.jpg": "454f16573e8213b56b24593d72a3b46a9eadd6462c0e0c0c0cc45a1e9e5823da"
+  }
+}

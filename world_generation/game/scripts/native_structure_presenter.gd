@@ -52,11 +52,15 @@ func rebase(origin:Vector2i)->void:
 	for key in _nodes:
 		_nodes[key].position=_position(_wanted[key])
 
+var _relief:RefCounted
+func set_relief(relief:RefCounted)->void:_relief=relief
+
 func _position(r:Dictionary)->Vector3:
 	var c:Vector2i=r.cell-_origin
 	# Fixed diagram slots inside one native cell. This is not surveyed layout:
 	# show co-located shelter/storage/project separately without mesh overlap.
-	return Vector3((float(c.x)+0.5)*CELL_M+float(r.slot)*6.0,0,(float(c.y)+0.5)*CELL_M)
+	var h:float=_relief.height_at((float(r.cell.x)+0.5)*CELL_M+float(r.slot)*6.0,(float(r.cell.y)+0.5)*CELL_M) if _relief!=null else 0.0
+	return Vector3((float(c.x)+0.5)*CELL_M+float(r.slot)*6.0,h,(float(c.y)+0.5)*CELL_M)
 
 func reconcile(rows:Dictionary,world_key:String,day:int,focus:Vector2i,origin:Vector2i,view_m:float)->bool:
 	# No Session reference. Only validated completed-day native settlement rows.

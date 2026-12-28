@@ -30,6 +30,18 @@ func ready(world:Node,day:int,seconds:int=150)->bool:
   if world._geo_worker==null and int(world.session.last_state.get("day",-1))==day and int(world.session.last_state.get("pending_days",-1))==0 and not world.terrain_nodes.is_empty() and world.terrain_stream.pending.is_empty() and world.geographic_binding.is_bound():return true
   await process_frame
  return false
+func relief_receipt(w:Node)->Dictionary:
+ var relief:RefCounted=w._presentation_relief()
+ if relief==null or not relief.is_bound():return {}
+ var r:Dictionary=relief.snapshot()
+ var n:=0
+ var tris:=0
+ for tile in w.terrain_nodes.values():
+  if tile is MeshInstance3D and tile.mesh is ArrayMesh and tile.mesh.get_surface_count()==1:
+   var indices:PackedInt32Array=tile.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
+   n+=1;tris+=int(indices.size()/3)
+ if n!=w.terrain_nodes.size() or tris!=512*n:return {}
+ return r
 func run()->void:
  root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND;root.size=Vector2i(640,320)
  var m:=Menu.instantiate();root.add_child(m);current_scene=m;await frames()
@@ -50,6 +62,8 @@ func run()->void:
  ck(await ready(w,0),"Trusted worker generates actual mapped native world")
  if w.session.last_state.is_empty():m.queue_free();quit(1);return
  ck(w.session.last_state.humans==5 and w.geographic_binding.metadata.source_digest==SOURCE and w.geographic_binding.allowed.size()==9,"Five exact founders, exact generated source and nine chunks")
+ var initial_relief:=relief_receipt(w)
+ ck(initial_relief.get("sample_count")==2401 and initial_relief.get("source_digest")==SOURCE and initial_relief.get("min_m",0.0)<initial_relief.get("max_m",0.0),"Actual bounded nonflat geographic mesh and source")
  ck(await click(w._advance),"Physical day advance reachable")
  ck(await ready(w,1),"Actual native day1 completed")
  var hash1:=str(w.session.last_state.hash)
@@ -63,5 +77,6 @@ func run()->void:
   if candidate.text=="Load" and candidate.is_visible_in_tree():load_button=candidate;break
  ck(await click(load_button),"Physical Load reachable")
  ck(await ready(w,1) and w.session.last_state.hash==hash1 and w.geographic_binding.metadata.source_digest==SOURCE,"Revalidated source restores exact native checkpoint")
+ ck(relief_receipt(w)==initial_relief and not initial_relief.is_empty(),"Actual relief grid and source preserved across restore")
  print("NATIVE_GENERATED_PHYSICAL checks=",checks," failures=",failures," day1_hash=",hash1)
  m.queue_free();await frames();quit(1 if failures else 0)

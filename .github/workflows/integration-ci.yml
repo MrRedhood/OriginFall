@@ -109,6 +109,9 @@ jobs:
           cc -std=c11 -O2 -Wall -Wextra -Werror -I_originai/include world_generation/native/canonical/verify_farm_fixture.c -L_originai/target/release -loriginai -o "$RUNNER_TEMP/verify_farm_fixture"
           LD_LIBRARY_PATH="$GITHUB_WORKSPACE/_originai/target/release" "$RUNNER_TEMP/verify_farm_fixture" 2>&1 | tee "$RUNNER_TEMP/integration-reports/farm-synthetic-fixture.log"
           grep -F 'NATIVE FARM FIXTURE checks=111 failures=0' "$RUNNER_TEMP/integration-reports/farm-synthetic-fixture.log"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -I_originai/include world_generation/native/canonical/verify_work_fixture.c -L_originai/target/release -loriginai -o "$RUNNER_TEMP/verify_work_fixture"
+          LD_LIBRARY_PATH="$GITHUB_WORKSPACE/_originai/target/release" "$RUNNER_TEMP/verify_work_fixture" 2>&1 | tee "$RUNNER_TEMP/integration-reports/work-synthetic-fixture.log"
+          grep -F 'NATIVE WORK FIXTURE checks=19 failures=0' "$RUNNER_TEMP/integration-reports/work-synthetic-fixture.log"
           { echo "$GITHUB_SHA"; echo "$ORIGINAI_REF"; sha256sum _originai/target/release/liboriginai.so "$RUNNER_TEMP/libworkforce.so" "$RUNNER_TEMP/libcanonical.so"; } > "$RUNNER_TEMP/integration-reports/build-identity.txt"
       - name: Stage checked game, tests and native visual assets
         shell: bash

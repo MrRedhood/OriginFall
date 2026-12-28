@@ -209,6 +209,10 @@ jobs:
             target: google_apis
             abi: armeabi-v7a
             artifact: originfall-integrated-runtime-api30-armv7-translated
+          - api: 35
+            target: google_apis
+            abi: arm64-v8a
+            artifact: originfall-integrated-runtime-api35-arm64-translated
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

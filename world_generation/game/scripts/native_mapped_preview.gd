@@ -4,6 +4,9 @@ extends "res://game/scripts/native_canonical_preview.gd"
 ## owner. Surface is still coarse native class geometry, not full terrain.
 const Binding=preload("res://game/scripts/originai_local_geographic_binding.gd")
 var geographic_binding:=Binding.new()
+const Relief=preload("res://game/scripts/native_geographic_relief.gd")
+var _mapped_relief:RefCounted
+func _presentation_relief()->RefCounted:return _mapped_relief
 var _geo_worker:Thread
 var _geo_job:Dictionary={}
 var _cancel_geo:=false
@@ -23,7 +26,7 @@ func _ready()->void:
 	_geo_label=Label.new();_geo_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	management_panel.page(2).add_child(_geo_label)
 	_geo_label.text="MAPPED EXPERIMENT • 9.6 × 9.6 km actual sampled region. Native 100 m discrete cell centres, not a full spherical renderer."
-	_notice.text="Verified local spherical classes only. Flat local presentation: no sampled elevation or subcell crossing guarantee. Native time, capacities, ownership and citizens remain authoritative."
+	_notice.text="Verified local spherical classes only. Sampled visual relief only: slope and subcell crossing are not modeled. Native time, capacities, ownership and citizens remain authoritative."
 	# Modal verification overlay: prevents changes to an existing paused
 	# world while a candidate is built and checked on a worker.
 	var canvas:=CanvasLayer.new();canvas.layer=20;add_child(canvas)
@@ -42,8 +45,8 @@ func _ready()->void:
 func _message(msg:String)->void:
 	super._message("Mapped 9.6 km • "+msg)
 
-func _update_buttons()->void:
-	super._update_buttons()
+func _update_buttons(force:bool=true)->void:
+	super._update_buttons(force)
 	if not is_instance_valid(_seed) or not is_instance_valid(_new_founders):return
 	_seed.editable=false
 	if not _approved_mode_ready or _geo_worker!=null:_new_founders.disabled=true
@@ -71,7 +74,7 @@ func _start_verification(kind:String,directory:String,auto_camp:bool,source_seed
 	city_hud.close_details();management_panel.close_drawer()
 	geo_last_result={};_cancel_geo=false;_geo_job={"kind":kind,"directory":directory,"auto_camp":auto_camp,"source_seed":source_seed}
 	_geo_worker=Thread.new()
-	var status:=_geo_worker.start(_verification_callable(source_seed))
+	var status:=_geo_worker.start(Relief.enrich.bind(_verification_callable(source_seed)))
 	if status!=OK:_geo_worker=null;return {"ok":false,"reason":"Cannot start geography verifier"}
 	_geo_loading.text="Verifying actual OriginFall sphere seed %s and all 9,216 native cell centres. No native world is changed while checking."%source_seed
 	_geo_overlay.show();_update_buttons()
@@ -119,6 +122,9 @@ func _install_geographic_candidate(verified:Dictionary)->Dictionary:
 	# Only now replace the active session. Candidate native source and frame
 	# have one runtime world key; validated actual atlas is no longer needed
 	# after immutable frame binding, so the generation result can be freed.
+	var relief:=Relief.new()
+	if not relief.bind(verified,candidate.local_terrain_hash):return {"ok":false,"reason":"Verified geographic relief unavailable"}
+	_mapped_relief=relief
 	geographic_binding=bound;session=candidate
 	time_controller.bind(session);_time_view_dirty=false;_time_view_elapsed=0.0
 	_free_visuals();rows.clear();raw_rows.clear();selected_id=""
@@ -175,6 +181,7 @@ func _focus_camera(target:Vector3)->void:
 	if session.is_local_terrain():
 		target.x=clampf(target.x,float(-32-render_origin_cell.x)*100.0,float(64-render_origin_cell.x)*100.0-0.01)
 		target.z=clampf(target.z,float(-32-render_origin_cell.y)*100.0,float(64-render_origin_cell.y)*100.0-0.01)
+		target.y=presentation_ground_height(target.x,target.z)
 	super._focus_camera(target)
 	_update_geo_label()
 
@@ -205,7 +212,7 @@ func _update_geo_label()->void:
 	if not is_instance_valid(_geo_label) or not geographic_binding.is_bound() or _camera==null:return
 	var pos:=geographic_binding.project(camera_native_cell())
 	if pos.ok:
-		_geo_label.text="ACTUAL MAPPED SOURCE • sphere seed %s • 9.6 km square\nCamera native cell (%d,%d) → latitude %.8f°, longitude %.8f°\nClass-only native surface. No exact slope or subcell water claim."%[str(geographic_binding.metadata.planet_seed),pos.native_cell.x,pos.native_cell.y,rad_to_deg(pos.latitude_radians),rad_to_deg(pos.longitude_radians)]
+		_geo_label.text="ACTUAL MAPPED SOURCE • sphere seed %s • 9.6 km square\nCamera native cell (%d,%d) → latitude %.8f°, longitude %.8f°\n200 m sampled visual relief. Native slope cost and subcell water/travel are not modeled."%[str(geographic_binding.metadata.planet_seed),pos.native_cell.x,pos.native_cell.y,rad_to_deg(pos.latitude_radians),rad_to_deg(pos.longitude_radians)]
 
 func _exit_tree()->void:
 	if _geo_worker!=null:
