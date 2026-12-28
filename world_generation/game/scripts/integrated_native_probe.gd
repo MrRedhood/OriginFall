@@ -13,6 +13,7 @@ var _menu_candidate:=""
 var _menu_candidate_at:=0
 var _last_relief_key:Array=[]
 var _last_expansion_sig:=""
+var _last_weather_sig:=""
 
 func _ready()->void:
 	_started=Time.get_ticks_msec()
@@ -75,7 +76,7 @@ func _process(_delta:float)->void:
 	var canonical:=ClassDB.class_exists("OriginAICanonicalWorld")
 	var workforce:=ClassDB.class_exists("OriginAIWorkforce")
 	if world==null:
-		_last_relief_key.clear();_last_expansion_sig=""
+		_last_relief_key.clear();_last_expansion_sig="";_last_weather_sig=""
 		var menu:Control=active.menu
 		var play:=menu.find_child("PlayButton",true,false)
 		if play is Button and play.is_visible_in_tree() and play.size.x>1:
@@ -120,9 +121,26 @@ func _process(_delta:float)->void:
 		if world._seed.editable and world._seed.is_visible_in_tree():
 			report["seed_input"]=_center(world._seed);report["seed_text"]=world._seed.text
 	_emit("ORIGINFALL_NATIVE_STATE ",report)
+	_observe_weather(world,state)
 	if scene_name!="native_canonical_preview":
 		_observe_mapped_relief(world,state,report)
 		_observe_expansion_controls(world,report)
+
+func _observe_weather(world:Node,state:Dictionary)->void:
+	if state.is_empty() or int(state.get("pending_days",1))!=0:return
+	var r:Dictionary=world.native_weather.receipt
+	if r.is_empty() or r.get("day")!=state.get("day") or r.get("world_key")!=world.session.world_key:return
+	if world.native_weather.query_key.size()!=4 or world.native_weather.query_key[3]!=world.session.local_terrain_hash:return
+	var p=world.native_weather.effects.particles
+	var count:int=0
+	if is_instance_valid(p) and p.visible and p.multimesh!=null:
+		count=p.multimesh.visible_instance_count if p.multimesh.visible_instance_count>=0 else p.multimesh.instance_count
+	var data:Dictionary={"schema":r.schema,"day":int(r.day),"hash":str(state.hash),"source":world.session.local_terrain_hash,"x":int(r.x),"y":int(r.y),"temperature_deci_c":int(r.temperature_deci_c),"rainfall_mm":int(r.rainfall_mm),"wind_kmh":int(r.wind_kmh),"drought":r.drought,"storm":r.storm,"heat_exposure":int(r.heat_exposure),"cold_exposure":int(r.cold_exposure),"particles":count,"queries":world.session.weather_queries}
+	var sig:=JSON.stringify(data)
+	if sig==_last_weather_sig:return
+	_last_weather_sig=sig
+	data["state_sequence"]=_sequence
+	print("ORIGINFALL_NATIVE_WEATHER ",JSON.stringify(data))
 
 func _observe_expansion_controls(world:Node,report:Dictionary)->void:
 	if not world._wide_available:return

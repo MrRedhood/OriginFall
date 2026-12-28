@@ -1,0 +1,23 @@
+# Finite later regional stocks and manual processing
+
+Seven new authored processing routes use exact existing raw/output resource IDs, known station identities, active Stone Age manual knowledge, and normal resource escrow/labor/game time. No resource type or art is added.
+
+| Verified regional raw stock | Exact existing output | Actual required station |
+|---|---|---|
+| wild_fig (flora rev5), tamarind_pod (rev5), passion_fruit (rev5), sloe (rev6) | camp_dried_wild_forage | BLD-000031 Communal Fire Hearth, food.hearth; existing owned fuel required |
+| brazil_nut (rev5), macadamia_nut (rev5) | camp_fruit_nut_ration | BLD-000130 Forest Fruit and Nut Gathering Hut, food.hearth; existing owned dried forage required |
+| sequoia_log (rev5) | green_firewood | BLD-000031 Communal Fire Hearth, wood.basic |
+
+The outputs are abstract game inventory, not instructions to prepare wild plants, nuts or timber in real life. Plant identities, actual finite regional habitat, gathering reach and ownership are checked by the existing source owner. Earlier saved world flora contracts remain unchanged: the absence of a new source never grants free stock. New recipes reserve actual existing material and need an operational valid station, crew and elapsed work. Loading the catalog does not unlock later technologies, create plants or spawn production stock.
+
+The catalog grows from 505 to 512 recipes (all original 505 untouched), with 2,370 unchanged canonical resource definitions. The existing outputs gain real paths from previously connected wild regional inputs. There are 501 recipes mapped to the original defined stations, seven mapped to the two dedicated forest workplace extensions, and four still-unavailable offworld stations. Nine exact ration recipes now comprise five hearth and four dedicated forest-hut game routes; thirteen separate hearth forage-stock routes produce the intermediary and eight ration routes consume it. The preexisting dried-fruit visual remains a single primary with a distinct explicit camp-forage alias. Original ration art, icon and historical art manifest (recording first two original transactions) are unchanged. Updated current profile metadata and addition helper only upgrade exact known earlier records, validate exact canonical recipe associations, and reject divergent prior records or mismatched catalogs. Related raw PFS ingredient profiles identify actual downstream uses, not new manufacturing sources.
+
+The generic floating duckweed_biomass and azolla_biomass stocks introduced in revision 7 remain actual raw resources. The separately authored species-specific meals/composts or different raw material identities are not silently equated; an appropriate output, validated biological mapping, reachable recipe knowledge and actual independent compost/feed use require coherent separate work. Likewise, no unsafe/raw elderberry, cashew, medicinal plant, shea/kola, generic leaf treatment or unverified ebony conversion is introduced simply to increase count. These are explicit remaining production dependencies, not fake unlocked recipes.
+
+## Compatibility and evidence
+
+The exact predecessor 505 production catalog is newly byte-pinned in the existing compact cohort manifest, preserving all nine exact releases (364 through 505). The manifest remains compact at 64,697 bytes. Existing exact older recipe semantics, resource definitions, station provenance, technology, old save fingerprints, pending work, and legacy history remain valid. A new 512 recipe cannot be concealed under an earlier catalog digest. No gameplay state schema, exterior, existing ownership, or OriginAI change.
+
+The actual generated revision-7 world test obtains the seven exact preceding-revision plants/stock types from genuine finite geographical sources, starts a real earlier 505 job, saves/restores into 512, builds a genuine forest packing hut with finite construction materials, performs seven new routes using the existing work owner, saves halfway through one new drying job and verifies exact single settlement and station restrictions. The new test also asserts no fabricated taxon-specific floating stock recipe, exact raw/profile and ration/forage alias links and real external receipt provenance.
+
+Verified on Godot Linux: 175 actual gameplay checks (Day29, 28 real source receipts, sixteen ration units), 512 exact transaction fixtures, 25,994 compact cohort checks, 209 original station regression checks, 63 original imported ration model/profile checks, and 532 food profiles with 282 exact recipe relations. The official art QA retained the exact original icon, GLB, three model tiers and three actual ETC2 texture imports; no physical-device performance claim.

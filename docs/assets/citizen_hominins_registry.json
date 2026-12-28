@@ -197,10 +197,10 @@
         "CIT-SPC-000001-adult-male-02__R1"
       ],
       "triangles": [
-        8434,
+        8974,
         500
       ],
-      "material_count": 11,
+      "material_count": 14,
       "clips": [
         "idle",
         "walk"
@@ -236,7 +236,10 @@
         "CIT-SPC-000001-adult-male-02_fastener",
         "CIT-SPC-000001-adult-male-02_lip",
         "CIT-SPC-000001-adult-male-02_cloth_seam",
-        "CIT-SPC-000001-adult-male-02_hair_variation"
+        "CIT-SPC-000001-adult-male-02_hair_variation",
+        "CIT-SPC-000001-adult-male-02_practical_base_close",
+        "CIT-SPC-000001-adult-male-02_practical_outer_close",
+        "CIT-SPC-000001-adult-male-02_practical_bound_edge_close"
       ],
       "material_semantics": {
         "skin": [
@@ -250,30 +253,73 @@
         "cloth": [
           "CIT-SPC-000001-adult-male-02_woven_overgarment",
           "CIT-SPC-000001-adult-male-02_trouser",
-          "CIT-SPC-000001-adult-male-02_cloth_seam"
+          "CIT-SPC-000001-adult-male-02_cloth_seam",
+          "CIT-SPC-000001-adult-male-02_practical_base_close",
+          "CIT-SPC-000001-adult-male-02_practical_outer_close",
+          "CIT-SPC-000001-adult-male-02_practical_bound_edge_close"
         ],
         "leather": [
           "CIT-SPC-000001-adult-male-02_leather"
         ]
       },
-      "source": "assets/blender/citizens/SPC-000001.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-02_PRACTICAL_WOVEN.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-02.glb",
-      "sha256": "8f3b8eb0d8baf8f3c61e52cf1431e49826a0b34e09eacf58d1890f51841f81d0",
-      "bytes": 542948,
+      "sha256": "03ba38d268d2bc893588a08c7dd04a884c19e373fe74be80c85ab1cbd1afc1e6",
+      "bytes": 678676,
       "fictional_interpretation": false,
-      "r0_position_sha256": "8a19aa7f81e29025dbd331770b7ac445bc119b4507eda9dd3d82f1b966bc3213",
+      "r0_position_sha256": "57688315175f3f587646fe55ea0abb466fd96a867586e408a200c08d3696bb30",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        6537,
+        6961,
         592
       ],
       "normal_maps_embedded_bytes": [
         31107,
         15636,
-        15657
+        15657,
+        43980,
+        63233
       ],
-      "normal_maps_resolution": 128
+      "normal_maps_resolution": 128,
+      "source_sha256": "0886fdea33c09cacf3d596fd30d2b05b09e33375936cef4f7395f38f418d46a5",
+      "practical_garment_maps": [
+        {
+          "name": "adult-male-02_practical_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 43980,
+          "sha256": "295ab2dc6239aeb98d801492ca20b31a0b793583cf7c6bb6b26c1ac37874d9d8",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "adult-male-02_practical_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 63233,
+          "sha256": "59592b689cb0fdf9ddf371f5864dde26bb249fb6d4ef81e95d8cd0e2ad48eae9",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "practical_garment_materials": [
+        "CIT-SPC-000001-adult-male-02_practical_base_close",
+        "CIT-SPC-000001-adult-male-02_practical_outer_close",
+        "CIT-SPC-000001-adult-male-02_practical_bound_edge_close"
+      ],
+      "practical_garment_map_resolution": 256,
+      "practical_garment_style": "Fitted open-front work-ready overvest",
+      "practical_garment_baseline_commit": "f49028e3a350750c6c8eaf2e11d22bc92e618d4f",
+      "practical_garment_baseline_sha256": "8f3b8eb0d8baf8f3c61e52cf1431e49826a0b34e09eacf58d1890f51841f81d0",
+      "practical_garment_baseline_source": "assets/blender/citizens/SPC-000001.blend",
+      "practical_garment_baseline_source_sha256": "b2ec954faf8a83b9006b3f366a0bd71196dcdd32392576f69cf6356343d0cbf2"
     },
     {
       "id": "CIT-SPC-000001-adult-female-01",

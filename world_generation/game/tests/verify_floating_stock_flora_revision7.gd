@@ -7,7 +7,7 @@ const FLOAT_LOCS={
 }
 const FLOAT_RES={"PLT-000185":"duckweed_biomass","PLT-000186":"azolla_biomass"}
 func run()->void:
- ck(World.flora_contract(6)==CONTRACT6 and World.flora_contract(7)==CONTRACT7 and not World.new().new_world(SEED_OLD,8),"Exact predecessor and explicit current revision")
+ ck(World.flora_contract(6)==CONTRACT6 and World.flora_contract(7)==CONTRACT7 and not World.new().new_world(SEED_OLD,9),"Exact predecessor and explicit current revision")
  var legacy:Dictionary=BindingCatalog.for_revision(6);var newest:Dictionary=BindingCatalog.for_revision(7)
  ck(legacy.digest==CURRENT_BINDING_SHA and newest.digest==BINDING7 and newest.profiles.size()==legacy.profiles.size()+2,"Exact additive binding digests")
  for k in legacy.profiles:ck(newest.profiles[k]==legacy.profiles[k],"Immutable prior mapping")

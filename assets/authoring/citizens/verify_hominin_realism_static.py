@@ -15,22 +15,26 @@ for regrel in regs:
   ck(typ==0x4e4f534a);ck(len(g['skins'])==1 and len(g['skins'][0]['joints'])==18);ck({a['name'] for a in g['animations']}==set(r['clips']))
   ck(not any('uri' in v for v in g['buffers']))
   ck(set(r['material_names'])=={m['name'] for m in g['materials']})
-  refined=r.get('refined_head_atlas',[]);body=r.get('body_cloth_maps',[])
-  ck(len(g['images'])==3+(3 if refined else 0)+(2 if body else 0) and all(im.get('mimeType')=='image/png' and 'bufferView' in im for im in g['images']))
+  refined=r.get('refined_head_atlas',[]);body=r.get('body_cloth_maps',[]);practical=r.get('practical_garment_maps',[])
+  ck(len(g['images'])==3+(3 if refined else 0)+(2 if body else 0)+(2 if practical else 0) and all(im.get('mimeType')=='image/png' and 'bufferView' in im for im in g['images']))
   if refined:
    ck(len(refined)==3 and r.get('refined_head_atlas_resolution')==512 and r['species_id']=='SPC-000001' and r['stage']=='adult' and r['id'] in {x['appearance_id'] for x in d.get('founder_appearance_bindings',[])})
   if body:
    ck(bool(refined) and len(body)==2 and r.get('body_cloth_map_resolution')==256 and len(r.get('body_cloth_materials',[]))==3 and r['id'] in {x['appearance_id'] for x in d.get('founder_appearance_bindings',[])})
-  ck(sum('normalTexture' in m for m in g['materials'])==7+(1 if refined else 0)+(3 if body else 0))
+  if practical:
+   ck(not refined and not body and len(practical)==2 and r.get('practical_garment_map_resolution')==256 and len(r.get('practical_garment_materials',[]))==3 and r['id'] in {'CIT-SPC-000001-adult-male-02','CIT-SPC-000001-elder-male-01','CIT-SPC-000001-elder-female-01'})
+  ck(sum('normalTexture' in m for m in g['materials'])==7+(1 if refined else 0)+(3 if body else 0)+(3 if practical else 0))
   sizes=[]
   for j,im in enumerate(g['images']):
    view=g['bufferViews'][im['bufferView']];start=view.get('byteOffset',0);png=data[start:start+view['byteLength']]
    ck(png.startswith(b'\x89PNG\r\n\x1a\n'));size=struct.unpack_from('>II',png,16)
-   ck(size==((256,256) if body and j>=6 else (512,512) if refined and j>=3 else (128,128)));sizes.append(view['byteLength'])
+   ck(size==((256,256) if (body and j>=6) or (practical and j>=3) else (512,512) if refined and j>=3 else (128,128)));sizes.append(view['byteLength'])
    if refined and 3<=j<6:
     m=refined[j-3];ck(m['name']==im['name'] and m['bytes']==len(png) and m['sha256']==hashlib.sha256(png).hexdigest() and m['resolution']==list(size))
    elif body and j>=6:
     m=body[j-6];ck(m['name']==im['name'] and m['bytes']==len(png) and m['sha256']==hashlib.sha256(png).hexdigest() and m['resolution']==list(size))
+   elif practical and j>=3:
+    m=practical[j-3];ck(m['name']==im['name'] and m['bytes']==len(png) and m['sha256']==hashlib.sha256(png).hexdigest() and m['resolution']==list(size))
   def accessor_rows(index):
    a=g['accessors'][index];v=g['bufferViews'][a['bufferView']]
    comps={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[a['type']]

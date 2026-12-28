@@ -73,6 +73,8 @@ run native-mapped-committed-movement 360 'NATIVE_MAPPED_COMMITTED_MOVEMENT' --sc
 run native-mapped-woodland 600 'NATIVE_MAPPED_WOODLAND' --script res://character_qa/verify_native_mapped_woodland.gd
 run native-geographic-expansion 600 'NATIVE_GEOGRAPHIC_EXPANSION checks=37 failures=0' --script res://character_qa/verify_native_geographic_expansion.gd
 run native-expansion-touch 750 'NATIVE_EXPANSION_TOUCH checks=18 failures=0' --script res://character_qa/verify_native_expansion_touch.gd
+run native-weather-optics 120 'NATIVE_WEATHER_PRESENTATION_FIXTURES checks=36 failures=0' --script res://character_qa/verify_native_weather_presentation.gd
+run native-weather-actual 750 'NATIVE_WEATHER_ACTUAL_SCENE checks=107 failures=0' --script res://character_qa/verify_native_weather_scene.gd
 run independent-visual-reuse 300 'INDEPENDENT_VISUAL_REUSE checks=29 failures=0' --script res://character_qa/verify_independent_visual_reuse.gd
 run vegetation-uniform-dedup 300 'VEGETATION_UNIFORM_DEDUP checks=2770 failures=0' --script res://character_qa/verify_vegetation_uniform_dedup.gd
 run native-physical-navigation 120 'NATIVE_PHYSICAL_NAVIGATION' --script res://character_qa/verify_native_physical_navigation.gd

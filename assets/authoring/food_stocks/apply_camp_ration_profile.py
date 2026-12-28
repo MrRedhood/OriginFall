@@ -3,7 +3,7 @@ import json,pathlib,argparse,subprocess,hashlib
 p=argparse.ArgumentParser();p.add_argument('root',type=pathlib.Path);p.add_argument('--additions-root',type=pathlib.Path,default=pathlib.Path(__file__).resolve().parents[3]);a=p.parse_args();base=a.root/'world_generation/game/data/asset_profiles';icons=base.parent/'resource_icon_bindings.json'
 def read(f):return json.loads(f.read_text())
 def save(f,x):f.write_text(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n')
-src=a.additions_root/'docs/assets';addition=read(src/'camp_fruit_nut_ration_profile_addition.json');new=addition['records'];aliases=addition.get('alias_records',{});ico=read(src/'camp_fruit_nut_ration_icon_addition.json')
+src=a.additions_root/'docs/assets';addition=read(src/'camp_fruit_nut_ration_profile_addition.json');new=addition['records'];aliases=addition.get('alias_records',{});raw_refs=addition.get('raw_reference_records',{});ico=read(src/'camp_fruit_nut_ration_icon_addition.json')
 targets={f:read(f) for f in (base/'PFS.json',base/'index.json',icons)}
 record=targets[base/'PFS.json']['records'];index=targets[base/'index.json'];bind=targets[icons];assert len(record)==index['counts']['PFS']
 # Preserve canonical dried-fruit visual reuse, never overwrite it.
@@ -15,12 +15,20 @@ def fingerprint(row):return hashlib.sha256(json.dumps(row,sort_keys=True,ensure_
 known_ration={
  '1d4184fe5a6bc2979607769afdd268300993ad95e4c28f56e11a7f06cb3fe99b', # original two hearth routes
  '5e86e504a4bf881eb3174f4d2e8984703ba9a121b7b6ee56d9b419ff2f44cbd5', # five hearth routes
+ 'd173ae5d1d00a657fb56ab5ac2337f74b89e982281f9d60efb2535e3d8364828', # seven actual 505 ration routes
 }
 known_forage={
  '79cef050653744639f7145dc9cc6e60303ce71cfffacdd70506fbb1651c68ffb', # original four drying routes
  'f298381561ee5a6c4d44f32b90d1fe10236483301b8903ba99960594fc737cad', # nine drying routes
+ 'df0d310095e5d3c848a3a7b80e951ddf28881fca76a9231c4b931a4a87c95dd3', # nine drying and six 505 downstream routes
 }
-assert set(new)=={'PFS-000104'} and set(aliases)<= {'PFS-000072'}
+known_raw={
+ 'PFS-000006':('wild_fig','0a40695aa57f52e6a93956e58c3cdc5e1aeefc4c8ecec7c054cd55f935b9eac7'),
+ 'PFS-000008':('tamarind_pod','1ddd04d322a69f34d0619509fd4270e1cd78ec02d2ffeee93cc6192084e5ab32'),
+ 'PFS-000013':('passion_fruit','aa426dba6b4293f020b977f07207b79abe064df17fb955b70bc36e0192cb5105'),
+ 'PFS-000035':('brazil_nut','bb304a0dd19e725f4fbfdc3a9d8003a87bc8e96f24135a654b7634f53917fcea'),
+}
+assert set(new)=={'PFS-000104'} and set(aliases)<= {'PFS-000072'} and set(raw_refs)<=set(known_raw)
 catalog=read(a.root/'world_generation/data/production_catalog.json')['recipes']
 def exact_links(resource):return [r['id'] for r in catalog if resource in r['inputs'] or resource in r['outputs']]
 assert new['PFS-000104']['staged_recipe_links']==exact_links('camp_fruit_nut_ration'),'ration profile requires matching canonical catalog routes; not a recipe backport'
@@ -36,6 +44,12 @@ for k,v in aliases.items():
  assert k in record and v['resource_id']=='dried_fruit' and v.get('visual_alias_resources')==['camp_dried_wild_forage']
  if record[k]!=v:
   assert fingerprint(record[k]) in known_forage,'conflicting existing forage visual alias '+k
+  record[k]=v
+for k,v in raw_refs.items():
+ resource,prior_sha=known_raw[k]
+ assert k in record and v.get('resource_id')==resource and v.get('staged_recipe_links')==exact_links(resource),'raw profile requires exact matching canonical links'
+ if record[k]!=v:
+  assert fingerprint(record[k])==prior_sha,'conflicting existing raw stock profile '+k
   record[k]=v
 # Correct one exact previously published 160-pixel ration icon revision;
 # all unrelated records and asset/profile counts remain unchanged. Reject

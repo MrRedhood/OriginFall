@@ -3510,9 +3510,9 @@ Original mobile R0/R1 and native animation tracks retained; at most one selected
 
 ✅ Existing five founder close bodies refined separately: individual clothed silhouettes, original textile PBR and repaired connected garment intersections across 150 actual native poses. Exact face-pass art, R1, skeleton and animation channels retained. No new primary count. [Body source and QA](docs/assets/founder_body_refinement.md).
 
-## Pending exact herb seed-stock visuals (revision 8)
+## Verified exact herb seed-stock visuals (revision 8)
 
-| Status | Requested visual | Canonical resource ID | Requirement |
+| Status | Requested visual | Primary ID | Canonical source and verification |
 |---|---|---|---|
-| Pending | Nettle seed stock | nettle_seed | Exact generic nettle seed prop and icon; PLT-000042 source, no stinging-nettle alias; assign unused established PRS ID only upon art audit |
-| Pending | Plantain herb seed stock | plantain_herb_seed | Exact herb plantain seed prop and icon; PLT-000061 source, not banana; assign unused established PRS ID only upon art audit |
+| ✅ | Nettle seed stock | PRS-000201 | Exact nettle_seed, PLT-000042 source; [Blender, LOD, icon and Godot verification](docs/assets/botanical_seed_stocks_status.md) |
+| ✅ | Plantain herb seed stock | PRS-000202 | Exact plantain_herb_seed, PLT-000061 source (not banana); [Blender, LOD, icon and Godot verification](docs/assets/botanical_seed_stocks_status.md) |

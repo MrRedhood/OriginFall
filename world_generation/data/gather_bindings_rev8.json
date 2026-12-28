@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "minimum_flora_revision": 8,
+  "parent_binding_digest": "84bbdbb732b83e4c0406e4c3948a10e8060cbedfb1efeb8ab2c3e8fde06e9550",
+  "lane_additions": {
+    "PLT-000042": {
+      "lanes": {
+        "seed": "nettle_seed"
+      },
+      "evidence": {
+        "seed": "Exact generic Nettle leaf source and canonical generic Nettle seed; distinct finite mature seed bank, not leaf yield or Stinging nettle seed alias. Actual warm eligible local season only."
+      }
+    },
+    "PLT-000061": {
+      "lanes": {
+        "seed": "plantain_herb_seed"
+      },
+      "evidence": {
+        "seed": "Exact herb Plantain leaf source and Plantain herb seed; not banana or duplicate leaf stock; separate finite mature seed bank, actual warm eligible local season only."
+      }
+    }
+  }
+}

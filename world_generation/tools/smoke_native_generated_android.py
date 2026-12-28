@@ -3,7 +3,7 @@
 import argparse,hashlib,json,math,re,time
 from pathlib import Path
 from smoke_android_preview import APP,adb,shell,getprop,pid,logs_for_pid,tap,screenshot,install_checked_apk
-from smoke_integrated_android import wait,valid_checkpoint
+from smoke_integrated_android import wait,valid_checkpoint,valid_weather
 
 SOURCE="8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691"
 EXPANDED_SOURCE="b58e7a8b20ed949b88da881d75b1ba1bd5562f2fd6579c3c16569a91dd7989a8"
@@ -80,6 +80,7 @@ def main():
         tap(entered["buttons"]["Generate & start"])
         t=time.monotonic();initial=wait(proc,"ORIGINFALL_NATIVE_STATE ",300,lambda x:valid_mapped(x,0))
         result["generation_elapsed_s"]=round(time.monotonic()-t,3)
+        result["weather_initial"]=wait(proc,"ORIGINFALL_NATIVE_WEATHER ",45,lambda r:valid_weather(r,initial,SOURCE))
         initial_relief=wait(proc,"ORIGINFALL_NATIVE_RELIEF ",30,lambda r:valid_relief(r,initial))
         screenshot(out/"generated_day0.png");tap(initial["buttons"]["+1 day"])
         day1=wait(proc,"ORIGINFALL_NATIVE_STATE ",150,lambda x:valid_mapped(x,1))
@@ -117,6 +118,7 @@ def main():
         expanded_source=expanded_controls["source"]
         if expanded_source!=EXPANDED_SOURCE:raise RuntimeError("Actual expanded source differs from verified desktop sphere seed")
         expanded=wait(proc,"ORIGINFALL_NATIVE_STATE ",120,lambda x:valid_mapped(x,1,expanded_source,25))
+        result["weather_expanded"]=wait(proc,"ORIGINFALL_NATIVE_WEATHER ",45,lambda r:valid_weather(r,expanded,expanded_source,restored["sequence"]))
         expanded_relief=wait(proc,"ORIGINFALL_NATIVE_RELIEF ",60,lambda r:valid_relief(r,expanded,restored["sequence"],expanded_source,6561))
         if expanded_relief["grid_sha256"]!=EXPANDED_GRID:raise RuntimeError("Actual expanded relief grid differs from verified source")
         screenshot(out/"generated_expanded.png")
@@ -127,6 +129,7 @@ def main():
         wide_controls=wait(proc,"ORIGINFALL_NATIVE_EXPANSION ",30,lambda r:r.get("schema")==2 and r.get("day")==2 and "Load 16 km" in r.get("buttons",{}))
         tap(wide_controls["buttons"]["Load 16 km"])
         wide_restored=wait(proc,"ORIGINFALL_NATIVE_STATE ",300,lambda x:valid_mapped(x,1,expanded_source,25) and x["hash"]==expanded["hash"] and x["sequence"]>wide_day2["sequence"])
+        result["weather_wide_restored"]=wait(proc,"ORIGINFALL_NATIVE_WEATHER ",45,lambda r:valid_weather(r,wide_restored,expanded_source,wide_day2["sequence"]))
         wide_relief=wait(proc,"ORIGINFALL_NATIVE_RELIEF ",60,lambda r:valid_relief(r,wide_restored,wide_day2["sequence"],expanded_source,6561))
         if wide_relief["grid_sha256"]!=expanded_relief["grid_sha256"]:raise RuntimeError("Expanded relief changed across restore")
         screenshot(out/"generated_expanded_restored.png")

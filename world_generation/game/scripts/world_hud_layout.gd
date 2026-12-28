@@ -3,6 +3,7 @@ extends RefCounted
 ## real callbacks and the stock/clock providers expose only owner-derived values.
 const ThemeFactory=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const EconomyPanel=preload("res://game/scripts/economy_overview_panel.gd")
 const NeedsPanel=preload("res://game/scripts/world_needs_panel.gd")
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
 const GOLD:=Color("#e7c989")
@@ -48,6 +49,11 @@ var _needs_dialog:Control
 var _needs_panel:VBoxContainer
 var _needs_provider:Callable
 var _needs_navigation:Callable
+var _needs_actions:HBoxContainer
+var _economy_dialog:Control
+var _economy_panel
+var _economy_button:Button
+var _economy_navigation:Callable
 var _last_needs_update:=-1000
 var _map_button:Button
 var _advance_button:Button
@@ -204,8 +210,36 @@ func configure_needs(provider:Callable,navigate:Callable)->void:
 	_needs_dialog=view.overlay
 	_needs_panel=NeedsPanel.new();view.column.add_child(_needs_panel)
 	_needs_panel.configure(_navigate_needs)
-	_close_control(_needs_dialog,view.column)
+	_needs_actions=HBoxContainer.new();_needs_actions.add_theme_constant_override("separation",6);view.column.add_child(_needs_actions)
+	_close_control(_needs_dialog,_needs_actions)
 	_refresh_needs();_last_style_key=Vector3.ZERO;_queue_layout()
+
+func configure_economy(provider:Callable,navigate:Callable)->void:
+	if not is_instance_valid(_needs_actions):return
+	_economy_navigation=navigate
+	_economy_button=Button.new();_economy_button.name="WorldHUDEconomy";_economy_button.text="Economy"
+	_economy_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_economy_button.pressed.connect(_open_economy)
+	_needs_actions.add_child(_economy_button);_needs_actions.move_child(_economy_button,0)
+	var view:=_new_modal("Economy ledger","WorldHUDEconomyDialog")
+	_economy_dialog=view.overlay
+	# Place the visible Close beside the title, not in a second fixed
+	# vertical footer; this preserves a meaningful stock viewport on phones.
+	var title:Label=view.column.get_child(0)
+	var header:=HBoxContainer.new();header.add_theme_constant_override("separation",6);view.column.add_child(header);view.column.move_child(header,0)
+	title.reparent(header,false);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_close_control(_economy_dialog,header)
+	var close:Button=header.get_child(header.get_child_count()-1)
+	close.size_flags_horizontal=Control.SIZE_SHRINK_END
+	_economy_panel=EconomyPanel.new();view.column.add_child(_economy_panel)
+	_economy_panel.configure(provider,_navigate_economy)
+	_last_style_key=Vector3.ZERO;_queue_layout()
+
+func _open_economy()->void:
+	if is_instance_valid(_economy_dialog):_popup(_economy_dialog,Vector2(720,550))
+
+func _navigate_economy(identity:String,kind:String,id:String)->bool:
+	if not _economy_navigation.is_valid() or not _economy_navigation.call(identity,kind,id):return false
+	_economy_dialog.hide();return true
 
 func _refresh_needs()->void:
 	if not _needs_provider.is_valid() or not is_instance_valid(_needs_panel):return
@@ -357,6 +391,11 @@ func _fit_modal(dialog:Control)->void:
 	var preferred:Vector2=_modal_sizes.get(dialog,Vector2(570,310))
 	var safe:=Geometry.safe_edges(_root,Vector4(12,8,12,8))
 	var available:=Vector2(_root.size.x-safe.x-safe.z,_root.size.y-safe.y-safe.w)
+	if dialog==_economy_dialog and is_instance_valid(_economy_panel):
+		var physical_height:=available.y*Geometry.screen_from_local(_root).y.length()
+		var compact:=physical_height<400.0
+		_economy_panel.set_compact(compact)
+		if compact:preferred=available-Vector2(12,12)
 	# Assign width first so wrapped text computes its actual minimum height.
 	var target_width:=minf(preferred.x,available.x-12.0)
 	card.size=Vector2(target_width,minf(preferred.y,available.y-12.0))
@@ -367,7 +406,7 @@ func _fit_modal(dialog:Control)->void:
 
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
-	for other in [_details,_calendar,_world_dialog,_needs_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -377,7 +416,7 @@ func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_fo
 func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
-	for dialog in [_details,_calendar,_world_dialog,_needs_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -400,7 +439,7 @@ func _physical_style()->void:
 	var style_key:=Vector3(_touch,_font,_small_font)
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
-	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button]
+	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button,_economy_button]
 	all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
 	for control in all:
 		if not is_instance_valid(control):continue
@@ -419,6 +458,7 @@ func _physical_style()->void:
 	for name_label in _stock_names.values():name_label.add_theme_font_size_override("font_size",_small_font)
 	for value in _stock_cells.values():value.add_theme_font_size_override("font_size",clampi(roundi(18.0/scale),20,32))
 	if is_instance_valid(_needs_panel):_needs_panel.set_touch_style(_touch,_font)
+	if is_instance_valid(_economy_panel):_economy_panel.set_touch_style(_touch,_font)
 	for label in _popup_labels:label.add_theme_font_size_override("font_size",_font)
 	for title in _dialog_titles:title.add_theme_font_size_override("font_size",_font+4)
 	_detail_text.add_theme_font_size_override("normal_font_size",_font)
@@ -563,4 +603,4 @@ func _layout()->void:
 		map_width=minf(map_width,map_height*2.0)
 		_map.position=Vector2(left,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
 	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog,_needs_dialog]:_fit_modal(modal)
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog]:_fit_modal(modal)

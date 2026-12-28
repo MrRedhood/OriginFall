@@ -31,6 +31,14 @@ on:
       - 'world_generation/game/scripts/citizen_*'
       - 'world_generation/game/scripts/originai_citizen_page_adapter.gd'
       - 'world_generation/character_qa/verify_citizen*.gd'
+      - 'world_generation/character_qa/verify_practical_garment_presenter.gd'
+      - 'assets/authoring/citizens/practical_garments/**'
+      - 'docs/assets/practical_garment_manifest.json'
+      - 'docs/assets/botanical_seed_stocks_manifest.json'
+      - 'assets/runtime/resources/Nettle_Seed_Stock.glb'
+      - 'assets/runtime/resources/Plantain_Herb_Seed_Stock.glb'
+      - 'assets/icons/resource_stocks/*seed_stock_icon.png'
+      - 'world_generation/character_qa/verify_botanical_seed_models.gd'
       - 'world_generation/tools/stage_citizen_assets.py'
       - 'world_generation/tools/build_citizen_visual_registry.py'
 
@@ -64,6 +72,13 @@ jobs:
             /docs/assets/citizen_human_elders_registry.json
             /docs/assets/citizen_human_early_life_registry.json
             /docs/assets/founder_refinement_manifest.json
+            /docs/assets/botanical_seed_stocks_manifest.json
+            /assets/runtime/resources/Nettle_Seed_Stock.glb
+            /assets/runtime/resources/Plantain_Herb_Seed_Stock.glb
+            /assets/icons/resource_stocks/nettle_seed_stock_icon.png
+            /assets/icons/resource_stocks/plantain_herb_seed_stock_icon.png
+            /docs/assets/practical_garment_manifest.json
+            /assets/authoring/citizens/practical_garments/verify_practical_import.gd
             /docs/assets/founder_body_refinement_manifest.json
             /assets/authoring/citizens/founder_body_refinement/verify_founder_body_import.gd
             /assets/authoring/citizens/verify_citizen_motion_endpoints.py
@@ -139,7 +154,7 @@ jobs:
           mkdir -p "$project/game/scripts" "$project/game/data" "$project/character_qa"
           cp world_generation/game/scripts/{citizen_appearance_resolver,citizen_visual_presenter,citizen_render_budget,originai_citizen_page_adapter}.gd "$project/game/scripts/"
           cp world_generation/game/data/citizen_visual_registry.json "$project/game/data/"
-          cp world_generation/character_qa/{verify_citizen_visuals,verify_citizen_render_budget,verify_citizen_active_budget,verify_citizen_early_life,verify_citizen_motion_cycles}.gd "$project/character_qa/"
+          cp world_generation/character_qa/{verify_citizen_visuals,verify_citizen_render_budget,verify_citizen_active_budget,verify_citizen_early_life,verify_citizen_motion_cycles,verify_practical_garment_presenter}.gd "$project/character_qa/"
           cat > "$project/project.godot" <<'CFG'
           config_version=5
           [application]
@@ -156,7 +171,7 @@ jobs:
           export XDG_DATA_HOME="$RUNNER_TEMP/model-data" XDG_CACHE_HOME="$RUNNER_TEMP/model-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/model-config"
           mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
           timeout 600 "$GODOT_BIN" --headless --path "$MODEL_PROJECT" --editor --import 2>&1 | tee "$RUNNER_TEMP/model-reports/import.log"
-          for spec in 'verify_citizen_visuals:CITIZEN VISUAL QA' 'verify_citizen_render_budget:CITIZEN RENDER BUDGET' 'verify_citizen_active_budget:CITIZEN ACTIVE RENDER BUDGET' 'verify_citizen_early_life:CITIZEN EARLY LIFE QA' 'verify_citizen_motion_cycles:CITIZEN_MOTION_CYCLE_QA'; do
+          for spec in 'verify_citizen_visuals:CITIZEN VISUAL QA' 'verify_citizen_render_budget:CITIZEN RENDER BUDGET' 'verify_citizen_active_budget:CITIZEN ACTIVE RENDER BUDGET' 'verify_citizen_early_life:CITIZEN EARLY LIFE QA' 'verify_citizen_motion_cycles:CITIZEN_MOTION_CYCLE_QA' 'verify_practical_garment_presenter:PRACTICAL_GARMENT_PRESENTER'; do
             name="${spec%%:*}"
             marker="${spec#*:}"
             timeout 300 "$GODOT_BIN" --headless --path "$MODEL_PROJECT" --script "res://character_qa/$name.gd" 2>&1 | tee "$RUNNER_TEMP/model-reports/$name.log"
@@ -220,6 +235,58 @@ jobs:
           timeout 300 "$GODOT_BIN" --headless --path "$qa" --script res://verify_founder_body_import.gd 2>&1 | tee "$RUNNER_TEMP/model-reports/founder-body-rig.log"
           grep -E 'FOUNDER_BODY_IMPORT_QA [0-9]+ checks 0 failed' "$RUNNER_TEMP/model-reports/founder-body-rig.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/founder-body-"*.log; then exit 1; fi
+      - name: Same focused art lane -- exact practical woven garment revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=f49028e3a350750c6c8eaf2e11d22bc92e618d4f
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$base"
+          qa="$RUNNER_TEMP/practical-garment-comparison"
+          mkdir -p "$qa/before" "$qa/after"
+          cp assets/authoring/citizens/practical_garments/verify_practical_import.gd "$qa/"
+          cp docs/assets/practical_garment_manifest.json "$qa/manifest.json"
+          cp "$MODEL_PROJECT/project.godot" "$qa/project.godot"
+          python3 - "$base" "$qa" <<'PYTHON'
+          import hashlib,json,pathlib,subprocess,sys
+          base,qa=sys.argv[1],pathlib.Path(sys.argv[2])
+          manifest=json.loads((qa/"manifest.json").read_text())
+          assert manifest["baseline_commit"]==base
+          for row in manifest["records"]:
+              before=subprocess.check_output(["git","show",f"{base}:{row['repository_path']}"])
+              after=pathlib.Path(row["repository_path"]).read_bytes()
+              assert hashlib.sha256(before).hexdigest()==row["baseline_sha256"]
+              assert hashlib.sha256(after).hexdigest()==row["sha256"]
+              (qa/"before"/(row["id"]+".glb")).write_bytes(before)
+              (qa/"after"/(row["id"]+".glb")).write_bytes(after)
+          PYTHON
+          timeout 300 "$GODOT_BIN" --headless --path "$qa" --editor --import 2>&1 | tee "$RUNNER_TEMP/model-reports/practical-import.log"
+          timeout 300 "$GODOT_BIN" --headless --path "$qa" --script res://verify_practical_import.gd 2>&1 | tee "$RUNNER_TEMP/model-reports/practical-rig.log"
+          grep -E 'PRACTICAL_GARMENT_IMPORT_QA [0-9]+ checks 0 failed' "$RUNNER_TEMP/model-reports/practical-rig.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/practical-"*.log; then exit 1; fi
+      - name: Same focused art lane -- verified botanical seed stock LODs and icons
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa="$RUNNER_TEMP/botanical-seed-art"
+          mkdir -p "$qa/seed_stock_art"
+          cp "$MODEL_PROJECT/project.godot" "$qa/project.godot"
+          cp world_generation/character_qa/verify_botanical_seed_models.gd "$qa/"
+          cp docs/assets/botanical_seed_stocks_manifest.json "$qa/seed_stock_art/manifest.json"
+          python3 - "$qa" <<'PY'
+          import hashlib,json,pathlib,sys,shutil
+          qa=pathlib.Path(sys.argv[1])/"seed_stock_art"
+          for row in json.loads((qa/"manifest.json").read_text())["records"]:
+              p=pathlib.Path(row["pack"])
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==row["pack_sha256"]
+              shutil.copy2(p,qa/p.name)
+              icon=pathlib.Path(row["icon_pack"]["repository_path"])
+              assert hashlib.sha256(icon.read_bytes()).hexdigest()==row["icon_pack"]["sha256"]
+              shutil.copy2(icon,qa/icon.name)
+          PY
+          timeout 300 "$GODOT_BIN" --headless --path "$qa" --editor --import 2>&1 | tee "$RUNNER_TEMP/model-reports/botanical-seed-import.log"
+          timeout 180 "$GODOT_BIN" --headless --path "$qa" --script res://verify_botanical_seed_models.gd 2>&1 | tee "$RUNNER_TEMP/model-reports/botanical-seed-models.log"
+          grep -F 'BOTANICAL_SEED_MODELS_QA checks=3212 failures=0 imported_tiers=6' "$RUNNER_TEMP/model-reports/botanical-seed-models.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/botanical-seed-"*.log; then exit 1; fi
       - name: Same focused art lane -- exact profession prop and profile validation
         shell: bash
         run: |

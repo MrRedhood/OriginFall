@@ -110,6 +110,7 @@ var workshop_dirty:=true
 var _needs_revision:=0
 var _needs_cache_key:Array=[]
 var _needs_cache:Dictionary={}
+var _economy_ledger=preload("res://game/scripts/economy_ledger_view.gd").new()
 var workshop_view_wait:=false
 var workshop_last_day:=-1
 var ui_root:Control
@@ -292,6 +293,7 @@ func _ready()->void:
 		return {"speed":living.game_speed,"day":completed_day,"message":living.message,"calendar_target":living.calendar_target,"calendar_pending":living.calendar_target>completed_day})
 	hud_layout.configure_observation(_frame_observation_snapshot)
 	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target)
+	hud_layout.configure_economy(_economy_view,_open_economy_target)
 	hud_layout.configure_stocks(func():
 		var values:Dictionary={}
 		if workshop==null or not workshop.ready:return values
@@ -975,6 +977,60 @@ func _settlement_needs_view()->Dictionary:
 		_needs_cache["owner_key"]=owner_key;_needs_cache_key=key
 	return _needs_cache
 
+func _economy_identity()->String:
+	if workshop==null or not workshop.ready:return ""
+	var owner=workshop.construction
+	return str(owner.get_instance_id())+":"+str(owner.view_binding_revision())
+
+func _economy_settled()->bool:
+	return workshop!=null and workshop.ready and living!=null and living.ready_for_life and living.focus_job==null and living.world==world and worker==null and living._at_boundary() and workshop.synchronized(_current_game_day())
+
+func _economy_view(mode:String,query:String,offset:int)->Dictionary:
+	if mode=="close":_economy_ledger.cancel_partial();return {}
+	var settled:=_economy_settled()
+	var quotas:Array=[]
+	if settled and mode=="targets":quotas=_settlement_needs_view().get("quotas",[])
+	var view:Dictionary=_economy_ledger.page(workshop.production if workshop!=null and workshop.ready else null,_economy_identity(),settled,_current_game_day(),mode,query,offset,quotas)
+	if mode=="flows" and view.get("settled",false):
+		# At most one exact receipt lookup per displayed external row. Never
+		# scan ecology histories or infer an asset from a similar resource name.
+		for row in view.rows:
+			if row.get("kind")=="external":_economy_external_source(row)
+	return view
+
+func _economy_external_source(row:Dictionary)->void:
+	var id:String=row.id;var seed_text:=str(world.world_seed)
+	var proof:Dictionary={};var asset:=""
+	var gather_prefix:="gather:"+seed_text+":"
+	var loose_prefix:="loose:"+seed_text+":"
+	var water_prefix:="utility:rain:"+seed_text+":"
+	if id.begins_with(gather_prefix) and workshop.gathering!=null:
+		proof=workshop.gathering.receipts.get(id.substr(gather_prefix.length()),{})
+		asset=str(proof.get("asset",""))
+	elif id.begins_with(loose_prefix) and workshop.loose!=null:
+		proof=workshop.loose.receipts.get(id.substr(loose_prefix.length()),{})
+	elif id.begins_with(water_prefix) and workshop.water_service!=null:
+		proof=workshop.water_service.collections.get(id.substr(water_prefix.length()),{})
+		var instance:Dictionary=workshop.construction.get_instance(str(proof.get("instance_id","")))
+		asset=str(instance.get("definition_id",""))
+	elif id.begins_with("carcass:"+seed_text+":") and living!=null and living.ecology!=null:
+		proof=living.ecology.carcass_claims.get(id,{})
+	if proof.is_empty() or proof.get("receipt_id")!=id or row.outputs.is_empty() or proof.get("resource_id")!=row.outputs[0].id or int(proof.get("units",-1))!=int(row.outputs[0].units):return
+	row["source_id"]=str(proof.get("source_id",proof.get("instance_id","")))
+	if not asset.is_empty():row["source_asset"]=asset
+
+func _open_economy_target(identity:String,kind:String,id:String)->bool:
+	if not _economy_settled() or identity!=_economy_identity():return false
+	if kind=="quota":return _open_needs_target(identity,kind,id)
+	if kind not in ["resource","recipe","asset"] or recipe_book==null:return false
+	if map_open:_toggle_map()
+	if cultivation_panel!=null:cultivation_panel.hide()
+	if construction_panel!=null:construction_panel.hide()
+	if gather_panel!=null:gather_panel.hide()
+	if profile_panel!=null:profile_panel.close_profile()
+	if kind=="asset":return recipe_book.open_asset_reference(id)
+	return recipe_book.open_resource_reference(id) if kind=="resource" else recipe_book.open_recipe_reference(id)
+
 func _open_needs_target(owner_key:String,kind:String,id:String)->bool:
 	var view:=_settlement_needs_view()
 	if not view.get("ok",false) or view.get("owner_key")!=owner_key:return false
@@ -1073,7 +1129,7 @@ func _toggle_workshop()->void:
 	if construction_panel.visible:construction_panel.refresh()
 
 func _cultivation_species_mesh(asset:String="PLT-000027",stage:String="R1")->Mesh:
-	if asset not in ["PLT-000027","PLT-000008","PLT-000005"] or stage not in ["R1","seedling"]:return null
+	if asset not in ["PLT-000027","PLT-000008","PLT-000005","PLT-000042","PLT-000061"] or stage not in ["R1","seedling"]:return null
 	var file:String=binds.get(asset,"")
 	if file.is_empty():return null
 	var mesh:=_cached_mesh(asset,file,asset+"_"+stage)

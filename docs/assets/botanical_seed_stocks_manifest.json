@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "PRS-000201",
+      "name": "Nettle seed stock",
+      "resource_id": "nettle_seed",
+      "source_plant_id": "PLT-000042",
+      "source": "assets/blender/resources/Nettle_Seed_Stock.blend",
+      "pack": "assets/runtime/resources/Nettle_Seed_Stock.glb",
+      "lods": {
+        "R0": {
+          "mesh": "PRS-000201_R0",
+          "triangles": 1306,
+          "vertices": 739,
+          "individually_shaped_surface_seeds": 36,
+          "dimensions_m": [
+            0.13,
+            0.116,
+            0.027575
+          ]
+        },
+        "R1": {
+          "mesh": "PRS-000201_R1",
+          "triangles": 294,
+          "vertices": 174,
+          "individually_shaped_surface_seeds": 9,
+          "dimensions_m": [
+            0.13,
+            0.116,
+            0.027746
+          ]
+        },
+        "R2": {
+          "mesh": "PRS-000201_R2",
+          "triangles": 138,
+          "vertices": 81,
+          "individually_shaped_surface_seeds": 3,
+          "dimensions_m": [
+            0.13,
+            0.116,
+            0.027516
+          ]
+        }
+      },
+      "visual_policy": "Exact inventory/reference seed stock; representative seed count; no novel medical, recipe, natural-scatter or simulated stock authority.",
+      "source_sha256": "f50fe7b4b410f1f7f60f8c419f19bc5ac56b301eda6f9081a762a5472d48f92d",
+      "pack_sha256": "21cc6558a8c08ae83c1f083deb0ea0a5e3d7e4a82f5eb02d6f3edc7bb73eea55",
+      "pack_bytes": 899428,
+      "icon": {
+        "pack": "nettle_seed_stock_icon.png",
+        "rect": [
+          0,
+          0,
+          128,
+          128
+        ],
+        "asset_id": "PRS-000201"
+      },
+      "icon_pack": {
+        "repository_path": "assets/icons/resource_stocks/nettle_seed_stock_icon.png",
+        "sha256": "b374b8e8089fd46c1edc4881b2d43c3b3c0804cdeb68af557afc8eeb114a7d88"
+      },
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "name": "albedo",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 338045,
+          "sha256": "92cc420c3b0f73e88c66852ab5aa19f53b8dd17db83a1b535f2097aaf38865a8",
+          "source_bytes": 338045,
+          "source_sha256": "92cc420c3b0f73e88c66852ab5aa19f53b8dd17db83a1b535f2097aaf38865a8"
+        },
+        {
+          "kind": "normal",
+          "name": "normal",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 335185,
+          "sha256": "0528fa756678d48abc5bfb404e3bc9c262c4ba2963917c7246e935d3a3c1b054",
+          "source_bytes": 335185,
+          "source_sha256": "0528fa756678d48abc5bfb404e3bc9c262c4ba2963917c7246e935d3a3c1b054"
+        },
+        {
+          "kind": "roughness",
+          "name": "roughness",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 160078,
+          "sha256": "0b34bb9c99a5568777374a4120c96edb29d6b2832ea5b2820fed7d83ca073ce0",
+          "source_bytes": 107379,
+          "source_sha256": "7288a4e3cdaf0e97ca0bf82bd3e510e099ff3e697506d69a63fc7acb57625e1a",
+          "exact_green_sha256": "3b4305e22475daeb6550f22429f6baeb229fdabae4aef33f36f9e39757648ebb",
+          "runtime_packing": "Exact authored roughness green; constant white glTF metallic channel with metallicFactor 0."
+        }
+      ],
+      "canonical_resource_sha256": "bf8fc444393e0e859ee9d0c89f4e35da7e9b1516beda10d995ead1387bc9c2f5",
+      "canonical_source": "Nettle; Nitrogen-rich temperate soils",
+      "canonical_era": "Stone Age",
+      "canonical_catalog_use": "Herbal trade, aromatic goods, botanical research or manufacturing; no automatic medical benefit",
+      "canonical_recipe_ids": []
+    },
+    {
+      "id": "PRS-000202",
+      "name": "Plantain herb seed stock",
+      "resource_id": "plantain_herb_seed",
+      "source_plant_id": "PLT-000061",
+      "source": "assets/blender/resources/Plantain_Herb_Seed_Stock.blend",
+      "pack": "assets/runtime/resources/Plantain_Herb_Seed_Stock.glb",
+      "lods": {
+        "R0": {
+          "mesh": "PRS-000202_R0",
+          "triangles": 1114,
+          "vertices": 639,
+          "individually_shaped_surface_seeds": 34,
+          "dimensions_m": [
+            0.156021,
+            0.1175,
+            0.02368
+          ]
+        },
+        "R1": {
+          "mesh": "PRS-000202_R1",
+          "triangles": 230,
+          "vertices": 142,
+          "individually_shaped_surface_seeds": 9,
+          "dimensions_m": [
+            0.156349,
+            0.119,
+            0.023904
+          ]
+        },
+        "R2": {
+          "mesh": "PRS-000202_R2",
+          "triangles": 74,
+          "vertices": 49,
+          "individually_shaped_surface_seeds": 3,
+          "dimensions_m": [
+            0.154428,
+            0.113,
+            0.024282
+          ]
+        }
+      },
+      "visual_policy": "Exact inventory/reference seed stock; representative seed count; no novel medical, recipe, natural-scatter or simulated stock authority.",
+      "source_sha256": "4bf3134b2fefa8d84f2a5a868aa7bfbb917ccfe4fdb4f8c3b857ccd274c9696d",
+      "pack_sha256": "bda6506eb77c57884ef7ebd49658991b79a0f3b5233fbc194f8b24d187081bdb",
+      "pack_bytes": 863928,
+      "icon": {
+        "pack": "plantain_herb_seed_stock_icon.png",
+        "rect": [
+          0,
+          0,
+          128,
+          128
+        ],
+        "asset_id": "PRS-000202"
+      },
+      "icon_pack": {
+        "repository_path": "assets/icons/resource_stocks/plantain_herb_seed_stock_icon.png",
+        "sha256": "4c573e65b89f35c3584cc7ce33bba05b5d2c1285d61ba5b287d073f3fb6b922a"
+      },
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "name": "albedo",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 319927,
+          "sha256": "ea51371126fb1d2ec35cbc09d7c8cb757e49b5930c986873915d69614eaaf0be",
+          "source_bytes": 319927,
+          "source_sha256": "ea51371126fb1d2ec35cbc09d7c8cb757e49b5930c986873915d69614eaaf0be"
+        },
+        {
+          "kind": "normal",
+          "name": "normal",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 334333,
+          "sha256": "3ffe9588f2c7d316f5c34f4bf81af8db8ee64c07d1afb3e655899bdfb99acb51",
+          "source_bytes": 334333,
+          "source_sha256": "3ffe9588f2c7d316f5c34f4bf81af8db8ee64c07d1afb3e655899bdfb99acb51"
+        },
+        {
+          "kind": "roughness",
+          "name": "roughness",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 154884,
+          "sha256": "d1a8d5037393eb798ab360ee3138da8db9904bc0b47fb9d48ff040b60cc1d9e2",
+          "source_bytes": 103961,
+          "source_sha256": "386bade79615c48d0db8a93754f441b8cfcc0ff0da2e09d5cff0f9979e549223",
+          "exact_green_sha256": "0d978a14219837ecf7f519d2e8e2a20804ef4af48d0e2dfec769ec6654d469b6",
+          "runtime_packing": "Exact authored roughness green; constant white glTF metallic channel with metallicFactor 0."
+        }
+      ],
+      "canonical_resource_sha256": "1739e5b2e28d6fedf2f8481c14d6b5faa4e18fa3feb5cb3a3c3482009b31b8d1",
+      "canonical_source": "Plantain herb; Temperate meadows",
+      "canonical_era": "Stone Age",
+      "canonical_catalog_use": "Herbal trade, aromatic goods, botanical research or manufacturing; no automatic medical benefit",
+      "canonical_recipe_ids": []
+    }
+  ]
+}

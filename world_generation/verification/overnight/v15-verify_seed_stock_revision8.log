@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SEED_STOCK8_QA checks=3815 failures=0 compared_rows=1652 sow_day=140 maturity_day=240 natural_seed_observations=80 stock={ "nettle_leaf": 24, "nettle_seed": 1, "plantain_herb_seed": 1, "plantain_leaf": 24 }

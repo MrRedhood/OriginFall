@@ -22,6 +22,8 @@ var _pending_ids:Array[String]=[]
 var clock:int=0
 var _cursor:int=0
 var _pending:bool=false
+# Ephemeral read-only presentation revision; never persisted or used by simulation.
+var _economy_revision:=0
 var last_error:String=""
 var inventory:Dictionary:
 	get:return inventory_snapshot()
@@ -67,8 +69,10 @@ func _credit_fits(req:Dictionary)->bool:
 		if available(id)>MAX_STOCK-int(req[id]):return false
 	return true
 func _add(req:Dictionary)->void:
+	_economy_revision+=1
 	for id in req:_inventory[id]=available(id)+int(req[id])
 func _subtract(req:Dictionary)->void:
+	_economy_revision+=1
 	for id in req:
 		var amount:=available(id)-int(req[id])
 		if amount==0:_inventory.erase(id)
@@ -105,7 +109,7 @@ func consume_reservation(receipt_id:String)->bool:
 	return _consume(receipt_id)
 func _consume(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
-	_reservations[receipt_id].status="consumed";return true
+	_reservations[receipt_id].status="consumed";_economy_revision+=1;return true
 
 func release_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
@@ -151,6 +155,7 @@ func set_workers(job_id:String,workers:int)->bool:
 	if not _ready() or not _jobs.has(job_id) or _jobs[job_id].status not in ["running","blocked_output"]:return _fail("Job unavailable")
 	var r:=recipe(_jobs[job_id].recipe_id)
 	if workers<0 or workers>int(r.max_workers):return _fail("Worker count outside supported capacity")
+	if int(_jobs[job_id].workers)!=workers:_economy_revision+=1
 	_jobs[job_id].workers=workers;return true
 
 func cancel(job_id:String)->bool:
@@ -168,6 +173,7 @@ func _work(id:String,at:int)->void:
 		j.labor_done=mini(int(r.labor_hours),int(j.labor_done)+int(j.workers))
 	if int(j.elapsed_hours)<int(r.min_hours) or int(j.labor_done)<int(r.labor_hours):return
 	if not _credit_fits(r.outputs):
+		if j.status!="blocked_output":_economy_revision+=1
 		j.status="blocked_output";return
 	if not _consume(j.reservation_id):return
 	_add(r.outputs)
@@ -311,6 +317,7 @@ func restore(s:Dictionary)->bool:
 	for id in _jobs:
 		for k in ["workers","elapsed_hours","labor_done","started_at","completed_at"]:_jobs[id][k]=int(_jobs[id][k])
 	_active=active;_station_locks=locks;clock=int(s.clock);_pending=bool(s.pending);_pending_ids.assign(pending_list);_cursor=int(s.cursor)
+	_economy_revision+=1
 	return true
 
 ## A bounded presentation protocol; never expose escrow IDs, receipts, or full
@@ -378,3 +385,29 @@ func can_credit_external(id:String,quantity:int,receipt_id:String)->bool:
 	if not catalog.valid or _pending or receipt_id.begins_with("production:") or not _receipt_available(receipt_id):return false
 	return catalog.has_resource(id) and quantity>0 and quantity<=MAX_STOCK and available(id)<=MAX_STOCK-quantity
 
+
+## Independent economy presentation protocol. Read-only, not another ledger.
+## Index arrays are copied once per explicit modal refresh/revision, never per
+## frame; entries are examined incrementally with exact revision checks.
+func economy_revision()->int:return _economy_revision
+
+func economy_index_snapshot()->Dictionary:
+	if not catalog.valid or _pending:return {}
+	return {"revision":_economy_revision,"hour":clock,"inventory":_inventory.duplicate(),"external":_external.keys(),"reservations":_reservations.keys(),"jobs":_jobs.keys()}
+
+func economy_entry(kind:String,id:String,revision:int)->Dictionary:
+	if _pending or revision!=_economy_revision or not _id_ok(id):return {}
+	match kind:
+		"external":
+			if _external.has(id):
+				var row:Dictionary=_external[id]
+				return {"kind":"external","id":id,"hour":int(row.hour),"resource":str(row.resource),"units":int(row.quantity)}
+		"reservations":
+			if _reservations.has(id):
+				var row:Dictionary=_reservations[id]
+				return {"kind":"reservation","id":id,"hour":int(row.hour),"status":str(row.status),"requirements":row.requirements.duplicate()}
+		"jobs":
+			if _jobs.has(id):
+				var row:Dictionary=_jobs[id]
+				return {"kind":"job","id":id,"recipe_id":str(row.recipe_id),"station":str(row.station_instance),"status":str(row.status),"started_at":int(row.started_at),"completed_at":int(row.completed_at),"workers":int(row.workers)}
+	return {}

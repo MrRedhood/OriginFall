@@ -62,7 +62,15 @@ func plant_observed(id:String)->Dictionary:
 	if not _binding_matches(world,ecology,plants) or not id.begins_with("PLANT:") or id.length()>160:return {}
 	var row:Dictionary=plants.inspect_stock(id)
 	if row.is_empty():return {}
-	return {"Current growth stage":row.stage,"Remaining edible units":row.edible,"Remaining wood units":row.wood}
+	var observed:Dictionary={"Current growth stage":row.stage,"Remaining edible units":row.edible,"Remaining wood units":row.wood}
+	if world.has_method("flora_revision") and world.flora_revision()>=8 and ecology.plant_locations.has(id):
+		var loc:Dictionary=ecology.plant_locations[id]
+		if loc.asset in ["PLT-000042","PLT-000061"]:
+			var state:Dictionary=plants.view(id)
+			observed["Remaining seed units"]=int(state.seeds)
+			var f:Dictionary=world.sample(loc.lat,loc.lon,180+int(ecology.tick)/DAYS_TICKS)
+			observed["Seed harvest season"]="Suitable local seed season" if preload("res://habitats.gd").seed_stock_season_eligible(int(loc.asset.substr(4)),f) else "Outside eligible seed season"
+	return observed
 
 ## Animal inspection consumes a published drawing row, not an entity owner.
 static func animal_observed(row:Dictionary)->Dictionary:

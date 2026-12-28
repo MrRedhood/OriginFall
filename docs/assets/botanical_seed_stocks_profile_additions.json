@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "records": {
+    "PRS-000201": {
+      "name": "Nettle seed stock",
+      "category": "Resource or resource-site visual",
+      "description": "A shallow rough-carved wooden gathering dish with a dense mound of tiny flattened oval tan and olive-brown seed forms, subtle lighter shell variations and real raised seed silhouettes.",
+      "use": "Owned planting stock for the exact supported cultivation route. One owned seed establishes the corresponding herb plot; after 100 suitable in-game days the plot yields 12 corresponding leaf units once. Catalog purposes do not grant a medical effect or additional systems.",
+      "find": "Nettle leaf (PLT-000042); Nitrogen-rich temperate soils. Seed collection depends on an eligible nearby mature source, the local warm collection period and remaining finite source seed stock.",
+      "acquire": "Collect the exact corresponding mature source’s separate finite seed bank when the actual game route allows; the bank cap is three units. Existing sowing consumes one owned seed. This visual does not grant stock or multiply seeds.",
+      "status": "Verified original inventory/reference stock art and exact canonical resource icon. The number of visible seeds is illustrative, not inventory amount. No natural scatter or physical scene placement binding asserted.",
+      "source": "docs/assets/botanical_seed_stocks_status.md",
+      "appearance_role": "Planting material / propagation stock",
+      "resource_id": "nettle_seed",
+      "source_reference_id": "nettle_seed",
+      "source_name": "Nettle seed",
+      "source_plant_id": "PLT-000042",
+      "era": "Stone Age",
+      "catalog_use": "Herbal trade, aromatic goods, botanical research or manufacturing; no automatic medical benefit",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [],
+      "authoring_manifest": "docs/assets/botanical_seed_stocks_manifest.json",
+      "visual_lod_triangles": {
+        "R0": 1306,
+        "R1": 294,
+        "R2": 138
+      },
+      "visual_binding_status": "Exact canonical inventory resource icon and independently addressable 3D stock reference, no natural-scatter binding"
+    },
+    "PRS-000202": {
+      "name": "Plantain herb seed stock",
+      "category": "Resource or resource-site visual",
+      "description": "A modest folded flax-colored cloth with a separate mound of minute deep chestnut, dark-brown elongated seed forms and subtle longitudinal shell grooves; this is the herb Plantain, not banana fruit.",
+      "use": "Owned planting stock for the exact supported cultivation route. One owned seed establishes the corresponding herb plot; after 100 suitable in-game days the plot yields 12 corresponding leaf units once. Catalog purposes do not grant a medical effect or additional systems.",
+      "find": "Plantain leaf (PLT-000061); Temperate meadows. Seed collection depends on an eligible nearby mature source, the local warm collection period and remaining finite source seed stock.",
+      "acquire": "Collect the exact corresponding mature source’s separate finite seed bank when the actual game route allows; the bank cap is three units. Existing sowing consumes one owned seed. This visual does not grant stock or multiply seeds.",
+      "status": "Verified original inventory/reference stock art and exact canonical resource icon. The number of visible seeds is illustrative, not inventory amount. No natural scatter or physical scene placement binding asserted.",
+      "source": "docs/assets/botanical_seed_stocks_status.md",
+      "appearance_role": "Planting material / propagation stock",
+      "resource_id": "plantain_herb_seed",
+      "source_reference_id": "plantain_herb_seed",
+      "source_name": "Plantain herb seed",
+      "source_plant_id": "PLT-000061",
+      "era": "Stone Age",
+      "catalog_use": "Herbal trade, aromatic goods, botanical research or manufacturing; no automatic medical benefit",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [],
+      "authoring_manifest": "docs/assets/botanical_seed_stocks_manifest.json",
+      "visual_lod_triangles": {
+        "R0": 1114,
+        "R1": 230,
+        "R2": 74
+      },
+      "visual_binding_status": "Exact canonical inventory resource icon and independently addressable 3D stock reference, no natural-scatter binding"
+    }
+  }
+}

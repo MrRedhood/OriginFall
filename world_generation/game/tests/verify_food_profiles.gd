@@ -5,7 +5,7 @@ const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 func _initialize()->void:
 	var catalog=C.new();assert(catalog.valid,catalog.errors)
 	var profiles=P.new(catalog);var rows=profiles.reference_rows();assert(rows.size()==int(profiles.counts().primary_count)+int(profiles.counts().age_variant_count))
-	var tested:=0;var linked:=0;var missing:=0;var recipe_checked:=0;var visual_alias_count:=0;var ration_count:=0
+	var tested:=0;var linked:=0;var missing:=0;var recipe_checked:=0;var visual_alias_count:=0;var ration_count:=0;var seed_stocks:=0
 	for group in ["PFD","PFS","PRS","APE"]:
 		var shard=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/asset_profiles/"+group+".json"));assert(shard.records is Dictionary)
 		for key in shard.records:
@@ -26,7 +26,7 @@ func _initialize()->void:
 						var actual_ids:Array=[]
 						for recipe in recipes:actual_ids.append(recipe.id)
 						actual_ids.sort()
-						var expected_ids=["camp_dry_wild_pear","camp_dry_blackberry","camp_dry_raspberry","camp_dry_wild_strawberry","camp_dry_blueberry","camp_dry_bilberry","camp_dry_lingonberry","camp_dry_cloudberry","camp_dry_mulberry"]
+						var expected_ids=["camp_dry_wild_pear","camp_dry_blackberry","camp_dry_raspberry","camp_dry_wild_strawberry","camp_dry_blueberry","camp_dry_bilberry","camp_dry_lingonberry","camp_dry_cloudberry","camp_dry_mulberry","camp_dry_wild_fig","camp_dry_tamarind_pod","camp_dry_passion_fruit","camp_dry_sloe"]
 						expected_ids.sort()
 						assert(actual_ids==expected_ids)
 						var all_alias_ids:Array=[]
@@ -41,13 +41,20 @@ func _initialize()->void:
 				else:assert(aliases.is_empty())
 				if key=="PFS-000104":
 					assert(p.resource_id=="camp_fruit_nut_ration" and aliases.is_empty() and p.linked_resources.size()==1)
-					assert(expected_count==7 and p.staged_recipe_links==["camp_prepare_dried_fruit_nut_ration","camp_prepare_fresh_fruit_nut_ration","camp_ration_walnut","camp_ration_hickory_nut","camp_ration_pecan","forage_hut_pack_hazelnut","forage_hut_pack_walnut"] and p.find.contains("BLD-000130"))
+					assert(expected_count==9 and p.staged_recipe_links==["camp_prepare_dried_fruit_nut_ration","camp_prepare_fresh_fruit_nut_ration","camp_ration_walnut","camp_ration_hickory_nut","camp_ration_pecan","forage_hut_pack_hazelnut","forage_hut_pack_walnut","forage_hut_pack_brazil_nut","forage_hut_pack_macadamia_nut"] and p.find.contains("BLD-000130"))
 					assert(p.linked_resources[0].ends_with("(camp_fruit_nut_ration)"))
 					ration_count+=1
+				if key in ["PRS-000201","PRS-000202"]:
+					var expected_resource:String="nettle_seed" if key=="PRS-000201" else "plantain_herb_seed"
+					var expected_source:String="PLT-000042" if key=="PRS-000201" else "PLT-000061"
+					assert(p.resource_id==expected_resource and p.linked_resources.size()==1 and p.linked_resources[0].ends_with("("+expected_resource+")"))
+					assert(p.get("source_plant_id","")==expected_source and p.find.contains(expected_source))
+					assert(aliases.is_empty() and p.staged_recipe_links.is_empty() and expected_count==0)
+					seed_stocks+=1
 				assert(p.recipes.size()==expected_count)
 			else:
 				assert(p.linked_resources.is_empty() and p.recipes.is_empty());missing+=1
 			tested+=1
-	assert(tested==532 and linked==202 and missing==330 and visual_alias_count==1 and ration_count==1)
+	assert(tested==534 and linked==204 and missing==330 and visual_alias_count==1 and ration_count==1 and seed_stocks==2)
 	print("FOOD_STOCK_PROFILES_GODOT_PASS ",tested," profiles; ",linked," exact resource-backed; ",missing," explicit no canonical link; ",recipe_checked," exact input/output recipe relations; ",rows.size()," search rows; max three profile shards")
 	quit(0)

@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "baseline_commit": "f49028e3a350750c6c8eaf2e11d22bc92e618d4f",
+  "records": [
+    {
+      "id": "CIT-SPC-000001-adult-male-02",
+      "stage": "adult",
+      "visual_style": "Fitted open-front work-ready overvest",
+      "baseline_repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-02.glb",
+      "baseline_sha256": "8f3b8eb0d8baf8f3c61e52cf1431e49826a0b34e09eacf58d1890f51841f81d0",
+      "baseline_source": "assets/blender/citizens/SPC-000001.blend",
+      "baseline_source_sha256": "b2ec954faf8a83b9006b3f366a0bd71196dcdd32392576f69cf6356343d0cbf2",
+      "registry_path": "docs/assets/citizen_hominins_registry.json",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-02.glb",
+      "sha256": "03ba38d268d2bc893588a08c7dd04a884c19e373fe74be80c85ab1cbd1afc1e6",
+      "bytes": 678676,
+      "old_bytes": 542948,
+      "triangles": [
+        8974,
+        500
+      ],
+      "old_triangles": [
+        8434,
+        500
+      ],
+      "new_layer_triangles": 540,
+      "vertex_records_by_lod": [
+        6961,
+        592
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adult-male-02_woven_overgarment",
+        "CIT-SPC-000001-adult-male-02_skin",
+        "CIT-SPC-000001-adult-male-02_leather",
+        "CIT-SPC-000001-adult-male-02_trouser",
+        "CIT-SPC-000001-adult-male-02_hair",
+        "CIT-SPC-000001-adult-male-02_eye",
+        "CIT-SPC-000001-adult-male-02_iris",
+        "CIT-SPC-000001-adult-male-02_fastener",
+        "CIT-SPC-000001-adult-male-02_lip",
+        "CIT-SPC-000001-adult-male-02_cloth_seam",
+        "CIT-SPC-000001-adult-male-02_hair_variation",
+        "CIT-SPC-000001-adult-male-02_practical_base_close",
+        "CIT-SPC-000001-adult-male-02_practical_outer_close",
+        "CIT-SPC-000001-adult-male-02_practical_bound_edge_close"
+      ],
+      "material_count": 14,
+      "r0_position_sha256": "57688315175f3f587646fe55ea0abb466fd96a867586e408a200c08d3696bb30",
+      "practical_garment_maps": [
+        {
+          "name": "adult-male-02_practical_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 43980,
+          "sha256": "295ab2dc6239aeb98d801492ca20b31a0b793583cf7c6bb6b26c1ac37874d9d8",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "adult-male-02_practical_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 63233,
+          "sha256": "59592b689cb0fdf9ddf371f5864dde26bb249fb6d4ef81e95d8cd0e2ad48eae9",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "practical_garment_materials": [
+        "CIT-SPC-000001-adult-male-02_practical_base_close",
+        "CIT-SPC-000001-adult-male-02_practical_outer_close",
+        "CIT-SPC-000001-adult-male-02_practical_bound_edge_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-02_PRACTICAL_WOVEN.blend",
+      "source_sha256": "0886fdea33c09cacf3d596fd30d2b05b09e33375936cef4f7395f38f418d46a5",
+      "bind_max_error": 0.0,
+      "native_old_noncloth_r0_and_r1_arrays_exact": true,
+      "package_assertions": 467
+    },
+    {
+      "id": "CIT-SPC-000001-elder-male-01",
+      "stage": "elder",
+      "visual_style": "Short woven shoulder mantle",
+      "baseline_repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+      "baseline_sha256": "1aa6d7bef667171f0ce2eaa7c7339db818e90b4d92364329eda3228dd5148441",
+      "baseline_source": "assets/blender/citizens/SPC-000001-elders.blend",
+      "baseline_source_sha256": "bdbc76092d0c2132c92919c60f9a3c0b16f62cb9473285a3a0ba6fc27d6dd0d7",
+      "registry_path": "docs/assets/citizen_human_elders_registry.json",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+      "sha256": "383738215a218c935d702fc308b30fb400bc3c6997fd2cb0b60615e863c7920a",
+      "bytes": 673264,
+      "old_bytes": 536948,
+      "triangles": [
+        8870,
+        500
+      ],
+      "old_triangles": [
+        8294,
+        500
+      ],
+      "new_layer_triangles": 576,
+      "vertex_records_by_lod": [
+        6859,
+        594
+      ],
+      "material_names": [
+        "CIT-SPC-000001-elder-male-01_woven_overgarment",
+        "CIT-SPC-000001-elder-male-01_skin",
+        "CIT-SPC-000001-elder-male-01_leather",
+        "CIT-SPC-000001-elder-male-01_trouser",
+        "CIT-SPC-000001-elder-male-01_hair",
+        "CIT-SPC-000001-elder-male-01_eye",
+        "CIT-SPC-000001-elder-male-01_iris",
+        "CIT-SPC-000001-elder-male-01_fastener",
+        "CIT-SPC-000001-elder-male-01_lip",
+        "CIT-SPC-000001-elder-male-01_cloth_seam",
+        "CIT-SPC-000001-elder-male-01_hair_variation",
+        "CIT-SPC-000001-elder-male-01_practical_base_close",
+        "CIT-SPC-000001-elder-male-01_practical_outer_close",
+        "CIT-SPC-000001-elder-male-01_practical_bound_edge_close"
+      ],
+      "material_count": 14,
+      "r0_position_sha256": "2928630591f0bb70be03a9a606487fe05cdb603748fdafb799a20a848777316f",
+      "practical_garment_maps": [
+        {
+          "name": "elder-male-01_practical_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 43968,
+          "sha256": "3bf73480d5838407acf986977b504b3b58a3c7224de6253fd44c0603d9c67ba6",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "elder-male-01_practical_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 63215,
+          "sha256": "4fd6c783cf0f6f78d5d2c5e32dd4e554de740e0449bb9f73088c8244496759d3",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "practical_garment_materials": [
+        "CIT-SPC-000001-elder-male-01_practical_base_close",
+        "CIT-SPC-000001-elder-male-01_practical_outer_close",
+        "CIT-SPC-000001-elder-male-01_practical_bound_edge_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-elder-male-01_PRACTICAL_WOVEN.blend",
+      "source_sha256": "c939d2e5177dcd04fe36f3f2c670a99895026063b110baecf825a9ced08aaaaa",
+      "bind_max_error": 0.0,
+      "native_old_noncloth_r0_and_r1_arrays_exact": true,
+      "package_assertions": 467
+    },
+    {
+      "id": "CIT-SPC-000001-elder-female-01",
+      "stage": "elder",
+      "visual_style": "Asymmetric layered woven wrap",
+      "baseline_repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+      "baseline_sha256": "08d999f88e6c24f11c1bc55274054c89e9bef967ed1c268bdd2e12403b660c09",
+      "baseline_source": "assets/blender/citizens/SPC-000001-elders.blend",
+      "baseline_source_sha256": "bdbc76092d0c2132c92919c60f9a3c0b16f62cb9473285a3a0ba6fc27d6dd0d7",
+      "registry_path": "docs/assets/citizen_human_elders_registry.json",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+      "sha256": "f51737a7fa64ffb116dc31f372e4bd4fc8a270438c902a68dd81dc46798d1383",
+      "bytes": 678532,
+      "old_bytes": 548580,
+      "triangles": [
+        9084,
+        500
+      ],
+      "old_triangles": [
+        8518,
+        500
+      ],
+      "new_layer_triangles": 566,
+      "vertex_records_by_lod": [
+        7061,
+        593
+      ],
+      "material_names": [
+        "CIT-SPC-000001-elder-female-01_woven_overgarment",
+        "CIT-SPC-000001-elder-female-01_skin",
+        "CIT-SPC-000001-elder-female-01_leather",
+        "CIT-SPC-000001-elder-female-01_trouser",
+        "CIT-SPC-000001-elder-female-01_hair",
+        "CIT-SPC-000001-elder-female-01_eye",
+        "CIT-SPC-000001-elder-female-01_iris",
+        "CIT-SPC-000001-elder-female-01_fastener",
+        "CIT-SPC-000001-elder-female-01_lip",
+        "CIT-SPC-000001-elder-female-01_cloth_seam",
+        "CIT-SPC-000001-elder-female-01_hair_variation",
+        "CIT-SPC-000001-elder-female-01_practical_base_close",
+        "CIT-SPC-000001-elder-female-01_practical_outer_close",
+        "CIT-SPC-000001-elder-female-01_practical_bound_edge_close"
+      ],
+      "material_count": 14,
+      "r0_position_sha256": "32542c9ab10c963463769d47153305896e049fc409e25f8997082ddb839c2f0f",
+      "practical_garment_maps": [
+        {
+          "name": "elder-female-01_practical_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 42793,
+          "sha256": "94939c879574dd2985410dcc32bdd10bbf7f33c96fcdc323d89db53a9bec4c00",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "elder-female-01_practical_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 57858,
+          "sha256": "fd8894cf2e59aaf9a331140a41129759120fb1f2110ef7b0db5192e438d3f1e9",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "practical_garment_materials": [
+        "CIT-SPC-000001-elder-female-01_practical_base_close",
+        "CIT-SPC-000001-elder-female-01_practical_outer_close",
+        "CIT-SPC-000001-elder-female-01_practical_bound_edge_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-elder-female-01_PRACTICAL_WOVEN.blend",
+      "source_sha256": "5704a6cbe2e2f6529db185ca24055cea49d8d312b49df7d37996b45a6a8c0c9e",
+      "bind_max_error": 0.0,
+      "native_old_noncloth_r0_and_r1_arrays_exact": true,
+      "package_assertions": 467
+    }
+  ]
+}

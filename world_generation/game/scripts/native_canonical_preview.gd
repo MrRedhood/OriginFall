@@ -11,6 +11,7 @@ const NativePlannedRoute=preload("res://game/scripts/native_planned_route_presen
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
 const NativeRegionalMap=preload("res://game/scripts/native_regional_map.gd")
+const NativeWeather=preload("res://game/scripts/native_weather_presentation.gd")
 const NativeCover=preload("res://game/scripts/native_decorative_cover.gd")
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
@@ -65,6 +66,7 @@ var visual_jobs:Array[Dictionary]=[]
 var terrain_stream:=NativeChunkStream.new()
 var structure_presenter:=NativeStructurePresenter.new()
 var decorative_cover:=NativeCover.new()
+var native_weather:=NativeWeather.new()
 var regional_map:=NativeRegionalMap.new()
 var _regional_map_button:Button
 var _site_receipt_day:=-1
@@ -166,6 +168,7 @@ func _ready()->void:
 	env.background_mode=Environment.BG_COLOR;env.background_color=Color("#23313a");env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("#e3edf3");env.ambient_light_energy=0.8
 	environment.environment=env;add_child(environment)
 	var light:=DirectionalLight3D.new();light.rotation_degrees=Vector3(-60,-30,0);light.light_energy=1.0;add_child(light)
+	native_weather.bind(env,light,_camera)
 	_build_ui()
 	if not resolver.load_catalog():_message("Citizen registry unavailable: "+resolver.error)
 	else:_message("Start a canonical native local world or load its checkpoint.")
@@ -622,6 +625,7 @@ Native integer game units (stock/capacity; not kg):
 ".join(rows_text)]
 
 func _reset_stream()->void:
+	native_weather.reset()
 	_cover_schedule_key.clear();_button_view_key.clear()
 	structure_presenter.clear_view();decorative_cover.clear_view();regional_map.reset_world()
 	_site_receipt_day=-1;_site_receipt_world=""
@@ -779,6 +783,7 @@ func _process(delta:float)->void:
 			if not _refresh_complete():time_controller.pause()
 	_service_terrain()
 	_service_planned_route()
+	_service_native_weather()
 	_schedule_cover()
 	# Mapped canopy construction is cosmetic. Pause its bounded work while
 	# the actual native day is pending or the global map hides local scene.
@@ -838,6 +843,17 @@ func _capture_completed_movement(day:int)->Dictionary:
 	if r.cells.size()==1:_motion_note("Observed completed native day %d: no committed movement."%day)
 	else:_motion_note("Observed completed native day %d: %d actual adjacent steps. Time-compressed replay on a retained rig only; the marker is current."%[day,r.cells.size()-1])
 	return r
+
+## One immutable native local-weather query per completed day/chunk/session.
+## Map/pending work hides the effect; no climate is inferred if bridge lacks it.
+func _service_native_weather(view_shown:bool=true)->void:
+	if not is_instance_valid(_camera) or not is_instance_valid(city_hud):return
+	var cell:=camera_native_cell()
+	var chunk:=Vector2i(floori(float(cell.x)/32.0),floori(float(cell.y)/32.0))
+	var day:=int(session.last_state.get("day",-1))
+	var ready:bool=not session.last_state.is_empty() and session.last_state.get("pending_days",1)==0 and current_page.get("day",-2)==day
+	if native_weather.service(session.weather_chunk,session.world_key,day,chunk,ready,view_shown and not regional_map.visible and _graphics_focused,graphics_preferences.profile,int(current_page.get("day",-1)),session.local_terrain_hash):
+		city_hud.update_weather(native_weather.description)
 
 ## No polling at maximum detail: at most one read for changed selected
 ## id/day/state hash, and none while days are pending or the map is modal.

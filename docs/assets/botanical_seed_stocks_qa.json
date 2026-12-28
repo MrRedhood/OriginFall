@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "primary_increment": 2,
+  "noncitizen_primary_count_after": 4104,
+  "separately_checked_citizen_appearances": 138,
+  "total_unique_primary_visuals_after": 4242,
+  "dedicated_age_variants": 32,
+  "asset_profiles_after": 4136,
+  "tests": {
+    "source_checks": 79,
+    "binary_checks": 105,
+    "godot_model_checks": 3212,
+    "actual_model_tiers": 6,
+    "actual_profile_panel_checks": 26,
+    "resource_icon_references": 636,
+    "resource_icon_failures": 0,
+    "stock_profiles": 534,
+    "exact_resource_backed_stock_profiles": 204,
+    "explicitly_unlinked_stock_profiles": 330,
+    "exact_recipe_relations": 282,
+    "normalized_search_rows": 4136,
+    "icon_cache": 2,
+    "profile_shard_cache": 3,
+    "profile_updater_idempotent": true,
+    "canonical_catalog_and_PLT_unchanged": true,
+    "reproducible_glb_hashes": 2,
+    "actual_blender_render_frames": 8,
+    "static_validator_negative_cases": 3,
+    "static_validator_negative_rejected": 3
+  },
+  "texture_cost": {
+    "atlas_count": 2,
+    "map_resolution": 512,
+    "actual_etc2_files": 6,
+    "actual_etc2_ctex_bytes": 1048968,
+    "etc2_upper_bound_bytes": 2097312,
+    "uncompressed_rgba8_mip_equivalent_bytes": 8388600,
+    "raw_individual_pack_bytes": 1763356,
+    "physical_android_fps": "not measured"
+  },
+  "records": [
+    {
+      "id": "PRS-000201",
+      "resource_id": "nettle_seed",
+      "source_plant_id": "PLT-000042",
+      "lods": {
+        "R0": {
+          "mesh": "PRS-000201_R0",
+          "triangles": 1306,
+          "vertices": 739,
+          "individually_shaped_surface_seeds": 36,
+          "dimensions_m": [
+            0.13,
+            0.116,
+            0.027575
+          ]
+        },
+        "R1": {
+          "mesh": "PRS-000201_R1",
+          "triangles": 294,
+          "vertices": 174,
+          "individually_shaped_surface_seeds": 9,
+          "dimensions_m": [
+            0.13,
+            0.116,
+            0.027746
+          ]
+        },
+        "R2": {
+          "mesh": "PRS-000201_R2",
+          "triangles": 138,
+          "vertices": 81,
+          "individually_shaped_surface_seeds": 3,
+          "dimensions_m": [
+            0.13,
+            0.116,
+            0.027516
+          ]
+        }
+      },
+      "pack_sha256": "21cc6558a8c08ae83c1f083deb0ea0a5e3d7e4a82f5eb02d6f3edc7bb73eea55",
+      "source_sha256": "f50fe7b4b410f1f7f60f8c419f19bc5ac56b301eda6f9081a762a5472d48f92d",
+      "pack_bytes": 899428,
+      "icon_pack": {
+        "repository_path": "assets/icons/resource_stocks/nettle_seed_stock_icon.png",
+        "sha256": "b374b8e8089fd46c1edc4881b2d43c3b3c0804cdeb68af557afc8eeb114a7d88"
+      }
+    },
+    {
+      "id": "PRS-000202",
+      "resource_id": "plantain_herb_seed",
+      "source_plant_id": "PLT-000061",
+      "lods": {
+        "R0": {
+          "mesh": "PRS-000202_R0",
+          "triangles": 1114,
+          "vertices": 639,
+          "individually_shaped_surface_seeds": 34,
+          "dimensions_m": [
+            0.156021,
+            0.1175,
+            0.02368
+          ]
+        },
+        "R1": {
+          "mesh": "PRS-000202_R1",
+          "triangles": 230,
+          "vertices": 142,
+          "individually_shaped_surface_seeds": 9,
+          "dimensions_m": [
+            0.156349,
+            0.119,
+            0.023904
+          ]
+        },
+        "R2": {
+          "mesh": "PRS-000202_R2",
+          "triangles": 74,
+          "vertices": 49,
+          "individually_shaped_surface_seeds": 3,
+          "dimensions_m": [
+            0.154428,
+            0.113,
+            0.024282
+          ]
+        }
+      },
+      "pack_sha256": "bda6506eb77c57884ef7ebd49658991b79a0f3b5233fbc194f8b24d187081bdb",
+      "source_sha256": "4bf3134b2fefa8d84f2a5a868aa7bfbb917ccfe4fdb4f8c3b857ccd274c9696d",
+      "pack_bytes": 863928,
+      "icon_pack": {
+        "repository_path": "assets/icons/resource_stocks/plantain_herb_seed_stock_icon.png",
+        "sha256": "4c573e65b89f35c3584cc7ce33bba05b5d2c1285d61ba5b287d073f3fb6b922a"
+      }
+    }
+  ]
+}

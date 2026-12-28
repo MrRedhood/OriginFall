@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+HOUSEHOLD_PROCESSING_QA checks=254 failures=0 day=45 buildings=5 new_recipes=7 stock={ "alluvial_clay": 17, "chestnut_log": 230, "common_reed": 16, "common_reed_culm": 2, "common_reed_fiber": 2, "common_reed_leaves": 8, "common_reed_thatch": 18, "elderberry": 4, "jackfruit_tree_log": 230, "oak_branch": 6, "oak_leaf": 6, "oak_log": 470, "river_pebble": 23, "stone_pine_log": 230, "willow_twig": 1, "elderberry_seed": 2, "green_firewood": 18 } external_receipts=48

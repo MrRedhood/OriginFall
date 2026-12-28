@@ -129,6 +129,22 @@ jobs:
           python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/native-host.log" --report "$RUNNER_TEMP/integrated-reports/native-host-metrics.json" --timeout 180 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --script tests/verify_integrated_native_probe_host.gd
           grep -F 'HOST_INTEGRATED_PROBE_VERIFIED' "$RUNNER_TEMP/integrated-reports/native-host.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' "$RUNNER_TEMP/integrated-reports/native-host.log"; then exit 1; fi
+      - name: Verify independent planetary mode in the same native-enabled project
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/integrated-toolchain/env.sh"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/independent-host.log" --report "$RUNNER_TEMP/integrated-reports/independent-host-metrics.json" --timeout 240 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" -- --preview-probe-exit
+          grep -F 'ORIGINFALL_MENU_HOME ' "$RUNNER_TEMP/integrated-reports/independent-host.log"
+          grep -F 'ORIGINFALL_MENU_PLAY ' "$RUNNER_TEMP/integrated-reports/independent-host.log"
+          grep -F 'ORIGINFALL_MENU_RETURN_OK' "$RUNNER_TEMP/integrated-reports/independent-host.log"
+          python3 - "$RUNNER_TEMP/integrated-reports/independent-host.log" <<'PY'
+          import json,sys
+          from pathlib import Path
+          entries=[json.loads(line.split("ORIGINFALL_PREVIEW_PROBE_RESULT ",1)[1]) for line in Path(sys.argv[1]).read_text().splitlines() if "ORIGINFALL_PREVIEW_PROBE_RESULT " in line]
+          assert len(entries)==1 and entries[0]["ok"] is True and entries[0]["actual_menu"] is True
+          assert entries[0]["chunks"]==entries[0]["expected_chunks"] and entries[0]["missing_packs"]==0 and entries[0]["life_ready"] is True and entries[0]["workshop_ready"] is True
+          PY
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/integrated-reports/independent-host.log"; then exit 1; fi
       - name: Export and verify three single-ABI signed developer APKs
         run: |
           set -euo pipefail

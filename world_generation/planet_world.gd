@@ -24,14 +24,15 @@ const FLORA_WILD_STOCK:=4
 const FLORA_FOREST_STOCK:=5
 const FLORA_RAW_STOCK:=6
 const FLORA_FLOATING_STOCK:=7
-const FLORA_CURRENT:=FLORA_FLOATING_STOCK
+const FLORA_SEED_STOCK:=8
+const FLORA_CURRENT:=FLORA_SEED_STOCK
 const SUPPLEMENTAL_GEOGRAPHY_SCHEMA:=2
 var _flora_revision:=FLORA_LEGACY
 
 func flora_revision()->int:return _flora_revision
 
 static func flora_contract(revision:int)->String:
-	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK] else ""
+	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK,FLORA_SEED_STOCK] else ""
 
 ## Missing metadata denotes the historical revision 0. New revision metadata
 ## must be exact; unknown versions/contracts are never silently accepted.
@@ -39,7 +40,7 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	if not data.has("flora_revision") and not data.has("flora_contract"):return FLORA_LEGACY
 	var value=data.get("flora_revision")
 	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return -1
-	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK:return -1
+	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK:return -1
 	if seed==SEED or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 
@@ -69,7 +70,7 @@ func load_atlas() -> bool:
 	return atlas.size() == WIDTH * HEIGHT * RECORD and features.build(self,world_seed) and environment.build(self,world_seed)
 
 func new_world(seed:int,flora_version:int=FLORA_LEGACY,restore_revision_resolver:Callable=Callable())->bool:
-	if flora_version not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK] or (flora_version!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):return false
+	if flora_version not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK,FLORA_SEED_STOCK] or (flora_version!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):return false
 	world_seed=seed;reference_mode=false;_flora_revision=flora_version
 	for attempt in range(4):
 		var candidate_seed:=seed+attempt*7919
@@ -80,7 +81,7 @@ func new_world(seed:int,flora_version:int=FLORA_LEGACY,restore_revision_resolver
 			# different saved world cannot select our plant revision.
 			if restore_revision_resolver.is_valid():
 				var selected=restore_revision_resolver.call(seed,atlas_hash(),environment_hash())
-				if typeof(selected)!=TYPE_INT or selected not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK] or (selected!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):atlas.clear();return false
+				if typeof(selected)!=TYPE_INT or selected not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK,FLORA_SEED_STOCK] or (selected!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):atlas.clear();return false
 				_flora_revision=selected
 			return true
 	atlas.clear()
@@ -336,7 +337,7 @@ func floating_shore_witness(lat:float,lon:float,source:Dictionary)->Array:
 	return []
 
 func aquatic_shore_access(lat:float,lon:float,actor_lat:float,actor_lon:float,game_day:int)->bool:
-	if _flora_revision!=FLORA_FLOATING_STOCK or game_day<0:return false
+	if _flora_revision<FLORA_FLOATING_STOCK or game_day<0:return false
 	var source:Dictionary=sample(lat,lon,180)
 	if habitat.floating_stock_flora_eligible(source).is_empty() or not _floating_shore_geometry(lat,lon,source,actor_lat,actor_lon):return false
 	var current:Dictionary=sample(lat,lon,180+game_day)
@@ -347,7 +348,7 @@ func natural_plant_number(row:int,col:int,f:Dictionary,lat:float)->int:
 	# Positive = historical primary, negative = supplemental, 0 = empty.
 	# Scalar return avoids allocating a transient record for every grid slot.
 	if f.water!="none":
-		if _flora_revision!=FLORA_FLOATING_STOCK or reference_mode or environment_revision<=0:return 0
+		if _flora_revision<FLORA_FLOATING_STOCK or reference_mode or environment_revision<=0:return 0
 		if plant_noise(row,col,0,HabitatRules.FLOATING_STOCK_DENSITY_SALT)>HabitatRules.FLOATING_STOCK_DENSITY:return 0
 		var aquatic:Array[int]=habitat.floating_stock_flora_eligible(f)
 		if aquatic.is_empty():return 0
@@ -424,7 +425,7 @@ func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array
 			var lon:float=(col+0.15+0.7*plant_noise(row,col,0,32))*TAU/ncols-PI
 			var pos:=local_xy(lat,lon)
 			if floori(pos[0]/CHUNK_M)!=chunk.x or floori(pos[1]/CHUNK_M)!=chunk.y:continue
-			if only_floating and (_flora_revision!=FLORA_FLOATING_STOCK or plant_noise(row,col,0,HabitatRules.FLOATING_STOCK_DENSITY_SALT)>HabitatRules.FLOATING_STOCK_DENSITY):continue
+			if only_floating and (_flora_revision<FLORA_FLOATING_STOCK or plant_noise(row,col,0,HabitatRules.FLOATING_STOCK_DENSITY_SALT)>HabitatRules.FLOATING_STOCK_DENSITY):continue
 			var f:=sample(lat,lon,180) # initial distribution is independent of season
 			if only_floating and f.water!="freshwater lake":continue
 			if f.water=="none" and environment_revision>0 and row%2==0 and col%2==0:
@@ -441,7 +442,7 @@ func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array
 				if _flora_revision>=FLORA_WILD_STOCK and HabitatRules.wild_stock_number(absi(choice)):plant["supplemental_revision"]=FLORA_WILD_STOCK
 				if _flora_revision>=FLORA_FOREST_STOCK and HabitatRules.forest_stock_number(absi(choice)):plant["supplemental_revision"]=FLORA_FOREST_STOCK
 				if _flora_revision>=FLORA_RAW_STOCK and HabitatRules.raw_stock_number(absi(choice)):plant["supplemental_revision"]=FLORA_RAW_STOCK
-				if _flora_revision==FLORA_FLOATING_STOCK and HabitatRules.floating_stock_number(absi(choice)):
+				if _flora_revision>=FLORA_FLOATING_STOCK and HabitatRules.floating_stock_number(absi(choice)):
 					plant["supplemental_revision"]=FLORA_FLOATING_STOCK
 					plant["floating_stock"]=true
 					# Physical surface, never place a floating fern on the bed.
@@ -557,7 +558,7 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 				water_vertices.append(Vector3(ground_vertices[i].x,h-anchor_height,ground_vertices[i].z));water_colors.append(wc)
 	var natural:Array[Dictionary]=[]
 	if include_natural:natural=natural_instances(c,day)
-	if _flora_revision==FLORA_FLOATING_STOCK and include_natural:natural=_floating_render_rows(natural,ground_vertices,water_vertices,step)
+	if _flora_revision>=FLORA_FLOATING_STOCK and include_natural:natural=_floating_render_rows(natural,ground_vertices,water_vertices,step)
 	return {"chunk":c,"ground_vertices":ground_vertices,"ground_colors":ground_colors,"ground_conditions":ground_conditions,"ground_indices":ground_indices,"sample_day":day,"has_wet_samples":has_wet_samples,"water_vertices":water_vertices,"water_colors":water_colors,"natural":natural}
 
 ## High graphics, dry near-chunk rendering only. The coarse lattice and

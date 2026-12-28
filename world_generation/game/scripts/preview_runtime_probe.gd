@@ -96,6 +96,12 @@ func _process(_delta:float)->void:
 				_reported=true;set_process(false);print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify({"schema":1,"ok":false,"reason":"menu_input_timeout"}));get_tree().quit(1)
 			return
 		if world_node is Node:scene=world_node
+	# Integrated developer APK contains a second observational probe. This
+	# one never starts an independent timer or declares a failure for native
+	# gameplay; it resumes only when the independent planet scene is active.
+	if scene!=null and str(scene.scene_file_path).get_file().get_basename() in ["native_canonical_preview","native_mapped_preview","native_generated_geographic_preview"]:
+		_world_started=-1;_world_requested=-1;_ready_at=-1;_last_frame=0;_frame_ms.clear()
+		return
 	if scene!=null and _world_started<0:_world_started=_world_requested if _world_requested>=0 else now
 	var chunk_count:=0
 	var actor_count:=0

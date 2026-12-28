@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+COHORT_QA checks=28952 failures=0 real_ancestors=10 new_bytes=65491 synthetic_ancestors=64 synthetic_bytes=117781 large_resource_fixture_bytes=265581 synthetic_build_us=21506518 synthetic_decode_us=706698 total_us=36518458

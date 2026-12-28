@@ -42,7 +42,7 @@ func run()->void:
 	var recipes:=recipe_map(body)
 	var snapshots:Array=[]
 	check(current.valid and current.compatibility_errors.is_empty() and raw.sha256_text()==Catalog.COMPAT_SHA256,"Exact pinned current compact history validates")
-	check(m.schema==2 and m.ancestors.size()==8 and raw.to_utf8_buffer().size()<100000,"All eight exact releases, compact below 100KB")
+	check(m.schema==2 and m.ancestors.size()==10 and raw.to_utf8_buffer().size()<100000,"All ten exact releases, compact below 100KB")
 	for path in Builder.ANCESTORS:
 		var c=Catalog.new(path)
 		var fixture:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -56,7 +56,7 @@ func run()->void:
 	var regenerated:=Cohorts.build(snapshots)
 	check(json_text(regenerated)==raw,"Manifest independently rebuilt from all pinned fixtures")
 	var decoded_history:=Cohorts.decode(raw,Catalog.COMPAT_SHA256,body,recipes)
-	check(decoded_history.approved.size()==8 and decoded_history.errors.is_empty(),"Exact eight explicit accepted ancestors including 500")
+	check(decoded_history.approved.size()==10 and decoded_history.errors.is_empty(),"Exact ten explicit accepted ancestors including 512")
 	var bad:=m.duplicate(true);bad.ancestors[0].digest="f".repeat(64)
 	var tampered:=Cohorts.decode(json_text(bad),Catalog.COMPAT_SHA256,body,recipes)
 	check(tampered.approved.is_empty() and not tampered.errors.is_empty(),"Tampered saved digest mapping without repinning rejected")
@@ -78,7 +78,7 @@ func run()->void:
 	# and subsequent releases. None of the prior subsets is silently accepted.
 	var changed:=body.duplicate(true);changed.resources.camp_dried_wild_forage.uses="altered QA only"
 	var h:=Cohorts.decode(raw,Catalog.COMPAT_SHA256,changed,recipe_map(changed))
-	check(h.approved.size()==6 and not h.approved.has(m.ancestors[6].digest) and not h.approved.has(m.ancestors[7].digest),"490 resource mutation rejects 490 and 500 only")
+	check(h.approved.size()==6 and not h.approved.has(m.ancestors[6].digest) and not h.approved.has(m.ancestors[7].digest) and not h.approved.has(m.ancestors[8].digest) and not h.approved.has(m.ancestors[9].digest),"490 resource mutation rejects 490 and all dependent successors")
 	changed=body.duplicate(true);changed.resources.erase("blueberry")
 	h=Cohorts.decode(raw,Catalog.COMPAT_SHA256,changed,recipe_map(changed))
 	check(h.approved.is_empty(),"Historical resource removal rejects all ancestors that contained it")
@@ -98,7 +98,7 @@ func run()->void:
 	for r in changed.recipes:
 		if r.id=="camp_dry_blueberry":r.min_hours+=1
 	h=Cohorts.decode(raw,Catalog.COMPAT_SHA256,changed,recipe_map(changed))
-	check(h.approved.size()==7 and not h.approved.has(m.ancestors[7].digest),"Newest recipe mutation rejects only 500")
+	check(h.approved.size()==7 and not h.approved.has(m.ancestors[7].digest) and not h.approved.has(m.ancestors[8].digest),"500 recipe mutation rejects 500 and 505")
 	# Real production from exact 500 before an additive fixture catalog.
 	var historic500=Catalog.new("res://tests/fixtures/production_catalog_500.json")
 	var p=Production.new(historic500)
@@ -124,12 +124,41 @@ func run()->void:
 	check(new_recipe.credit_external("oak_branch",8,"fixture:new_camp_feedstock") and new_recipe.start("wood_camp_bundle_oak_branch","fixture:505","BLD-000121",["wood.basic"],1,"Stone Age","station:new_camp"),"New exact forest workplace production fixture")
 	var forged_recipe:Dictionary=new_recipe.snapshot();forged_recipe.catalog_digest=historic500.digest
 	check(not Production.new(current).restore(forged_recipe),"505 forest recipe cannot masquerade as 500 save")
-	# Build future-size cohorts: 56 simulated ordered additive release documents.
+	# Actual exact 505 historical new-workplace job continuation and
+	# newest recipe membership rejection under the earlier catalog.
+	var historic505=Catalog.new("res://tests/fixtures/production_catalog_505.json")
+	var source505=Production.new(historic505)
+	check(source505.credit_external("camp_dried_wild_forage",6,"fixture:505:forage") and source505.credit_external("walnut",3,"fixture:505:nut") and source505.start("forage_hut_pack_walnut","fixture:505:pending","BLD-000130",["food.hearth"],1,"Stone Age","station:old_hut"),"Exact 505 original forest-ration production fixture")
+	advance(source505,3,1)
+	var migrated505=Production.new(current)
+	check(migrated505.restore(JSON.parse_string(json_text(source505.snapshot()))) and same(source505.snapshot(),migrated505.snapshot()),"505 earlier pending job migrates into new catalog")
+	advance(source505,12,1);advance(migrated505,12,100)
+	check(same(source505.snapshot(),migrated505.snapshot()) and migrated505.audit().valid,"505 exact completed continuation")
+	var new512=Production.new(current)
+	check(new512.credit_external("sloe",6,"fixture:512:fruit") and new512.credit_external("dry_firewood",1,"fixture:512:fuel") and new512.start("camp_dry_sloe","fixture:512:new","BLD-000031",["food.hearth"],1,"Stone Age","station:hearth"),"512 exact new recipe pending")
+	var counterfeit505:Dictionary=new512.snapshot();counterfeit505.catalog_digest=historic505.digest
+	check(not Production.new(current).restore(counterfeit505),"505 digest cannot masquerade as 512 recipe")
+	var changed_station:=body.duplicate(true);changed_station.workstations["BLD-000121"]="modified QA station"
+	h=Cohorts.decode(raw,Catalog.COMPAT_SHA256,changed_station,recipe_map(changed_station))
+	check(h.approved.size()==8 and not h.approved.has(historic505.digest) and not h.approved.has(m.ancestors[9].digest),"505 station metadata mutation rejects introducing release and dependent successors")
+	var historic512=Catalog.new("res://tests/fixtures/production_catalog_512.json")
+	var source512=Production.new(historic512)
+	check(source512.credit_external("sloe",6,"fixture:512:prior:fruit") and source512.credit_external("dry_firewood",1,"fixture:512:prior:fuel") and source512.start("camp_dry_sloe","fixture:512:prior","BLD-000031",["food.hearth"],1,"Stone Age","station:prior_hearth"),"Exact 512 prior pending production")
+	advance(source512,6,1)
+	var migrated512=Production.new(current)
+	check(migrated512.restore(JSON.parse_string(json_text(source512.snapshot()))) and same(source512.snapshot(),migrated512.snapshot()),"512 exact pending historical receipt restored")
+	advance(source512,48,1);advance(migrated512,48,100)
+	check(same(source512.snapshot(),migrated512.snapshot()) and migrated512.audit().valid,"Historical 512 equivalent completed continuation")
+	var new519=Production.new(current)
+	check(new519.credit_external("common_reed",12,"fixture:519:reed") and new519.start("basket_hut_sort_whole_reed","fixture:519:new","BLD-000118",["fiber.prepare"],1,"Stone Age","station:weave"),"Current dedicated weaving recipe")
+	var counterfeit512:Dictionary=new519.snapshot();counterfeit512.catalog_digest=historic512.digest
+	check(not Production.new(current).restore(counterfeit512),"512 digest cannot conceal new 519 weaving recipe")
+	# Build future-size cohorts: 54 simulated ordered additive release documents.
 	# Structural sharing on this test harness keeps fixture copies shallow.
 	var size_start:=Time.get_ticks_usec()
 	var synthetic:=snapshots.duplicate()
 	var next:=body.duplicate(false);next.recipes=body.recipes.duplicate(false);next.resources=body.resources.duplicate(false)
-	for revision in range(8,Cohorts.MAX_ANCESTORS):
+	for revision in range(10,Cohorts.MAX_ANCESTORS):
 		next=next.duplicate(false)
 		next.recipes=next.recipes.duplicate(false);next.resources=next.resources.duplicate(false)
 		for n in range(10):
@@ -163,5 +192,5 @@ func run()->void:
 	var scale_raw:=json_text(scale_manifest)
 	var scale_result:=Cohorts.decode(scale_raw,scale_raw.sha256_text(),scale,recipe_map(scale))
 	check(not scale_manifest.is_empty() and scale.resources.size()==11300 and scale_result.approved.size()==1 and scale_result.errors.is_empty() and scale_result.resource_ranks.size()==11300,"Size-only 11,300-resource candidate fits bounded manifest")
-	print("COHORT_QA checks=",checks," failures=",failures," real_ancestors=8 new_bytes=",raw.to_utf8_buffer().size()," synthetic_ancestors=64 synthetic_bytes=",expanded_raw.to_utf8_buffer().size()," large_resource_fixture_bytes=",scale_raw.to_utf8_buffer().size()," synthetic_build_us=",build_us," synthetic_decode_us=",decode_us," total_us=",Time.get_ticks_usec()-start)
+	print("COHORT_QA checks=",checks," failures=",failures," real_ancestors=10 new_bytes=",raw.to_utf8_buffer().size()," synthetic_ancestors=64 synthetic_bytes=",expanded_raw.to_utf8_buffer().size()," large_resource_fixture_bytes=",scale_raw.to_utf8_buffer().size()," synthetic_build_us=",build_us," synthetic_decode_us=",decode_us," total_us=",Time.get_ticks_usec()-start)
 	quit(1 if failures else 0)

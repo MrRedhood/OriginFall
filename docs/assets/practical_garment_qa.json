@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "baseline_commit": "f49028e3a350750c6c8eaf2e11d22bc92e618d4f",
+  "primary_asset_increment": 0,
+  "existing_archetypes": 138,
+  "existing_groups": 68,
+  "runtime_packs": 73,
+  "staged_raw_bytes": 73903048,
+  "tests": {
+    "source_pose_assertions": 318,
+    "source_poses": 90,
+    "independent_binary_assertions": 1440,
+    "exact_graft_assertions": 1401,
+    "native_comparison_assertions": 69219,
+    "native_skin_samples": 9360,
+    "all_hominins_static_assertions": 5312,
+    "all_46_hominins_native_assertions": 6188,
+    "all_4_elders_native_assertions": 576,
+    "named_practical_presenter_assertions": 83,
+    "all_citizen_visual_assertions": 2572,
+    "active_budget_assertions": 21,
+    "motion_cycle_assertions": 6216,
+    "early_life_assertions": 344,
+    "render_budget_assertions": 322,
+    "normalized_registry_rebuild_check": "PASS",
+    "bit_identical_regenerated_glbs": 3,
+    "normalized_registry_delta_assertions": 216,
+    "unchanged_appearance_rows": 135,
+    "registry_updater_idempotent": true,
+    "original_source_topology_assertions": 27,
+    "original_source_walk_poses": 15
+  },
+  "pose_results": {
+    "baseline_nonadjacent_connected_garment_self_pairs": 2463,
+    "final_nonadjacent_connected_garment_self_pairs": 0,
+    "final_base_trouser_pairs": 0,
+    "final_outer_layer_self_pairs": 0,
+    "final_outer_layer_other_component_pairs": 0,
+    "maximum_sampled_stretch_ratio": 1.5269850305618378
+  },
+  "cost": {
+    "incremental_raw_glb_bytes": 401996,
+    "actual_new_256_etc2_texture_bytes": 262536,
+    "actual_new_texture_file_count": 6,
+    "all_three_actual_etc2_imported_bytes": 361428,
+    "all_three_actual_texture_file_count": 15,
+    "physical_android_fps": "not measured"
+  },
+  "records": [
+    {
+      "id": "CIT-SPC-000001-adult-male-02",
+      "visual_style": "Fitted open-front work-ready overvest",
+      "old_triangles": [
+        8434,
+        500
+      ],
+      "triangles": [
+        8974,
+        500
+      ],
+      "new_layer_triangles": 540,
+      "sha256": "03ba38d268d2bc893588a08c7dd04a884c19e373fe74be80c85ab1cbd1afc1e6",
+      "source_sha256": "0886fdea33c09cacf3d596fd30d2b05b09e33375936cef4f7395f38f418d46a5",
+      "baseline_sha256": "8f3b8eb0d8baf8f3c61e52cf1431e49826a0b34e09eacf58d1890f51841f81d0"
+    },
+    {
+      "id": "CIT-SPC-000001-elder-male-01",
+      "visual_style": "Short woven shoulder mantle",
+      "old_triangles": [
+        8294,
+        500
+      ],
+      "triangles": [
+        8870,
+        500
+      ],
+      "new_layer_triangles": 576,
+      "sha256": "383738215a218c935d702fc308b30fb400bc3c6997fd2cb0b60615e863c7920a",
+      "source_sha256": "c939d2e5177dcd04fe36f3f2c670a99895026063b110baecf825a9ced08aaaaa",
+      "baseline_sha256": "1aa6d7bef667171f0ce2eaa7c7339db818e90b4d92364329eda3228dd5148441"
+    },
+    {
+      "id": "CIT-SPC-000001-elder-female-01",
+      "visual_style": "Asymmetric layered woven wrap",
+      "old_triangles": [
+        8518,
+        500
+      ],
+      "triangles": [
+        9084,
+        500
+      ],
+      "new_layer_triangles": 566,
+      "sha256": "f51737a7fa64ffb116dc31f372e4bd4fc8a270438c902a68dd81dc46798d1383",
+      "source_sha256": "5704a6cbe2e2f6529db185ca24055cea49d8d312b49df7d37996b45a6a8c0c9e",
+      "baseline_sha256": "08d999f88e6c24f11c1bc55274054c89e9bef967ed1c268bdd2e12403b660c09"
+    }
+  ],
+  "results": {
+    "actual_matched_render_frames": 24,
+    "actual_native_walk_pose_frames": 6,
+    "comparison_galleries": [
+      "docs/assets/previews/practical_garments_front_angles.jpg",
+      "docs/assets/previews/practical_garments_rear_motion.jpg",
+      "docs/assets/previews/practical_garments_textiles.jpg"
+    ]
+  }
+}

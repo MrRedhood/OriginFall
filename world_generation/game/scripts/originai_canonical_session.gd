@@ -16,6 +16,8 @@ var world_key:=""
 var last_state: Dictionary={}
 var error:=""
 var chunk_queries:=0
+var weather_queries:=0
+var _weather_supported:Variant=null
 var resident_profile_queries:=0
 var _resident_cache_key:=""
 var _resident_cache:Dictionary={}
@@ -91,7 +93,7 @@ func _install(candidate:Object,expected_local:String="",allowed:Dictionary={},sc
 	if expected_local.is_empty():
 		if digest!=null:return {"ok":false,"reason":"Mapped checkpoint requires explicit geography mode"}
 	elif digest!=expected_local or not _valid_local_mask(allowed,schema):return {"ok":false,"reason":"Mapped source digest or chunk mask mismatch"}
-	_bridge=candidate;world_key=state.world_key;last_state=state.duplicate(true)
+	_bridge=candidate;world_key=state.world_key;last_state=state.duplicate(true);_weather_supported=null
 	local_terrain_hash=expected_local;_local_chunks=allowed.duplicate();local_terrain_schema=schema;_source_fault=false
 	return state
 
@@ -193,6 +195,20 @@ func chunk(x:int,y:int)->Dictionary:
 		if not Adapter._uint64_string(amount,true):return {"ok":false,"reason":"Invalid native chunk units"}
 	if receipt.get("storm_inundation")!=null and not Adapter._integer(receipt.storm_inundation,0,3):return {"ok":false,"reason":"Invalid storm proxy"}
 	return receipt
+
+## One read-only weather receipt from the current authoritative native chunk.
+## Older bridge builds return unavailable, never an inferred zero rainfall.
+func weather_chunk(chunk_coord:Vector2i)->Dictionary:
+	var x:=chunk_coord.x;var y:=chunk_coord.y
+	if x< -CHUNK_LIMIT or y< -CHUNK_LIMIT or x>=CHUNK_LIMIT or y>=CHUNK_LIMIT or not chunk_allowed(x,y):
+		return {"ok":false,"reason":"Outside native chunk/source bounds"}
+	if last_state.is_empty() or last_state.get("pending_days",1)>0:return {"ok":false,"reason":"Wait for a completed native day"}
+	if _weather_supported==null:
+		var capability:=_request("weather_contract")
+		_weather_supported=capability.get("ok",false)==true and capability.get("schema")==1
+	if _weather_supported!=true:return {"ok":false,"reason":"Native completed-day weather bridge unavailable"}
+	weather_queries+=1
+	return _request("weather %d %d"%[x,y])
 
 func entity_stats(entity_id:String)->Dictionary:
 	if not Adapter._uint64_string(entity_id):return {"ok":false,"reason":"Invalid entity ID"}

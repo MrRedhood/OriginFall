@@ -24,7 +24,7 @@
 | Priority buildings | 204 | [Priority final exterior and fibre field modules 009–010](docs/assets/priority_commercial_status_009_010.md) |
 | Rocks & Mineral Deposits | 19 | [Priority geology and mineral resources 001](docs/assets/priority_resources_status.md) |
 | Footwear and boots | 38 | [Priority footwear 002–004](docs/assets/priority_wearables_status_002_004.md) |
-| Planting stocks | 28 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md) |
+| Planting stocks | 30 | [Priority planting stocks 002](docs/assets/priority_resources_status_002.md); [Exact botanical seed stocks](docs/assets/botanical_seed_stocks_status.md) |
 | Machinery and tools | 168 | [Legacy priority historical tools and productive equipment](docs/assets/legacy_priority_tools_equipment_status.md) |
 | Apparel and components | 108 | [Legacy priority garments and handmade visual accessories](docs/assets/legacy_priority_wearables_status.md) |
 | Raw fibres and materials | 21 | [Priority raw fibres 003](docs/assets/priority_resources_status_003.md) |
@@ -42,7 +42,7 @@
 | Dedicated magic and science campuses | 15 | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
 | Civilian profession equipment | 35 | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
 | Magic physical reference props | 1 | [Verified folio and magic effect references](docs/assets/magic_visuals_status.md) |
-| **TOTAL** | **4240** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **4242** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4212,6 +4212,8 @@
 | ✅ | PRS-000198 | Asphalt mix stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | ✅ | PRS-000199 | Plywood sheet stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | ✅ | PRS-000200 | Mineral wool insulation batt stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
+| ✅ | PRS-000201 | Nettle seed stock | [Exact botanical seed stocks](docs/assets/botanical_seed_stocks_status.md) |
+| ✅ | PRS-000202 | Plantain herb seed stock | [Exact botanical seed stocks](docs/assets/botanical_seed_stocks_status.md) |
 
 
 ### Legacy priority natural landscape exteriors 014 — 15 created

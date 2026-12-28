@@ -18,6 +18,7 @@ paths = {
     "gather": "data/gather_bindings.json",
     "gather_rev6": "data/gather_bindings_rev6.json",
     "gather_rev7": "data/gather_bindings_rev7.json",
+    "gather_rev8": "data/gather_bindings_rev8.json",
     "production": "data/production_catalog.json",
     "world": "planet_world.gd",
 }
@@ -36,6 +37,13 @@ assert aquatic_overlay["schema"] == 1 and aquatic_overlay["minimum_flora_revisio
 assert aquatic_overlay["parent_binding_digest"] == "0833e639f8433f16aa9745c050a1ad72c39acbe5636159b3fa5ad89222066561"
 assert not set(gather).intersection(aquatic_overlay["profiles"])
 gather = {**gather, **aquatic_overlay["profiles"]}
+seed_overlay=json.loads(raw["gather_rev8"])
+assert seed_overlay["schema"]==1 and seed_overlay["minimum_flora_revision"]==8
+assert seed_overlay["parent_binding_digest"]=="84bbdbb732b83e4c0406e4c3948a10e8060cbedfb1efeb8ab2c3e8fde06e9550"
+for asset, addition in seed_overlay["lane_additions"].items():
+    assert asset in gather and not set(gather[asset]["lanes"]).intersection(addition["lanes"])
+    gather[asset]={"lanes":{**gather[asset]["lanes"],**addition["lanes"]},"evidence":{**gather[asset]["evidence"],**addition["evidence"]}}
+
 resources = json.loads(raw["production"])["resources"]
 wild = {int(row["id"][4:]): row for row in assets if row["id"].startswith("PLT-")}
 cultivated = [row["id"] for row in assets if row["id"].startswith("CRP-")]
@@ -129,6 +137,7 @@ print(json.dumps({
     "revision_6_additions": len(raw_stock),
     "current_possible_terrestrial_ids": len(all_candidates),
     "current_possible_freshwater_floating_ids": len(floating),
+    "revision8_added_exact_seed_lanes": len(seed_overlay["lane_additions"]),
     "current_freshwater_floating_mapped_count": sum(bool(r["mapped_lanes"]) and r["freshwater_floating_revision_7"] for r in rows),
     "current_terrestrial_candidates_with_mapped_lanes": sum(bool(r["mapped_lanes"]) and r["earliest_terrestrial_revision"] is not None for r in rows),
     "current_stone_age_mapped_with_terrestrial_candidate": sum(r["earliest_terrestrial_revision"] is not None for r in early),

@@ -130,7 +130,7 @@ func run()->void:
 	var old_state:Dictionary=old.snapshot(ecology)
 	var saved_path:="user://early_workplaces_500_old.json"
 	ck(old.save(ecology,saved_path),"Actual old expanded world saved")
-	var s=Session.new();ck(s.configure(w),"Current 505/114 owner")
+	var s=Session.new();ck(s.configure(w),"Current 519/114 owner")
 	var resumed:Dictionary=s.restore_file(saved_path)
 	ck(not resumed.is_empty() and s.construction.catalog_fingerprint()!=old_building_hash and s.production.job(pending.job_id).status=="running","Actual old expanded 112 fingerprint and 500 recipe pending work migrate")
 	if resumed.is_empty():quit(1);return
@@ -180,7 +180,7 @@ func run()->void:
 	var profiles=Profiles.new(s.catalog);profiles.construction_catalog=s.construction
 	for id in Early.IDS:
 		var profile:Dictionary=profiles.inspect(id)
-		ck(profile.status.contains("manual workplace binding") and profile.recipes.size()==(3 if id=="BLD-000121" else 2),"Actual tap profile exposes exact bound recipe station")
+		ck(profile.status.contains("manual workplace binding") and profile.recipes.size()==(6 if id=="BLD-000121" else 5),"Actual tap profile exposes exact bound recipe station")
 	var guide=Guide.new();root.add_child(guide);guide.bind(s.catalog);guide.bind_workshop(s.construction,s.production,func():return s.context(oak.lat,oak.lon));await process_frame
 	for rid in ["wood_camp_bundle_oak_branch","wood_camp_bundle_willow_branch","wood_camp_bundle_willow_twig","camp_dry_blueberry","camp_dry_bilberry","camp_dry_blueberry","camp_dry_bilberry","forage_hut_pack_hazelnut","forage_hut_pack_walnut"]:
 		var recipe:Dictionary=s.catalog.recipe(rid);var station:String=c1 if recipe.workstation=="BLD-000121" else c2 if recipe.workstation=="BLD-000130" else hearth

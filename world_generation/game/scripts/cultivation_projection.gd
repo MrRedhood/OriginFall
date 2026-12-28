@@ -60,7 +60,7 @@ func refresh(world,rows:Array,day:int,mesh_provider:Callable)->void:
 							var seed_key:=asset+"_seedling"
 							if not requested.has(seed_key):requested[seed_key]=mesh_provider.call(asset,"seedling")
 							var seed_mesh:Mesh=requested[seed_key]
-							var start:=clampf(seed_mesh.get_aabb().size.y/maxf(.01,art.mesh.get_aabb().size.y),.10,1.0) if seed_mesh!=null else .4
+							var start:=clampf(seed_mesh.get_aabb().size.y/maxf(.01,art.mesh.get_aabb().size.y),.03,1.0) if seed_mesh!=null else .4
 							art.scale=Vector3.ONE*lerpf(start,1.0,(progress-.45)/.55)
 			if art.mesh!=null:label.position.y=maxf(1.0,art.mesh.get_aabb().size.y*art.scale.y+.45)
 			else:label.position.y=1.0

@@ -141,6 +141,20 @@ static void chunk(CanonicalSession *s,Json *j,char **a,int count){
     else add(j,",\"storm_inundation\":null");
     add(j,"}");
 }
+static void weather_chunk(CanonicalSession *s,Json *j,char **a,int count){
+    int32_t x,y;
+    if(count!=3||!signed_text(a[1],-CHUNK_LIMIT,CHUNK_LIMIT-1,&x)||!signed_text(a[2],-CHUNK_LIMIT,CHUNK_LIMIT-1,&y)){fail(j,1);return;}
+#ifdef ORIGINAI_COMPLETED_WEATHER_V1
+    /* The getter already validates the completed idle day; do not call the
+     * population API (which enumerates living tiers) or hash the world. */
+    OriginAICompletedWeatherV20V1 w;uint32_t st=originai_v20_completed_weather_v1(s->world,x,y,&w);
+    if(st){fail(j,st);return;}
+    if(w.schema!=1||w.x!=x||w.y!=y||w.drought>1||w.storm>1){fail(j,2);return;}
+    add(j,"{\"ok\":true,\"schema\":1,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"x\":%"PRId32",\"y\":%"PRId32",\"temperature_deci_c\":%"PRId32",\"rainfall_mm\":%"PRIu32",\"wind_kmh\":%"PRIu32",\"drought\":%s,\"storm\":%s,\"heat_exposure\":%"PRIu32",\"cold_exposure\":%"PRIu32"}",s->token,w.day,w.x,w.y,w.temperature_deci_c,w.rainfall_mm,w.wind_kmh,w.drought?"true":"false",w.storm?"true":"false",w.heat_exposure,w.cold_exposure);
+#else
+    (void)s;fail(j,1);
+#endif
+}
 static void stats(CanonicalSession *s,Json *j,char **a,int count,int inspector){
     uint64_t id;if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}if(!idle(s,j))return;
     OriginAIEntityV20 e;OriginAIGoodsV20 g;OriginAIPopulationV20 p;uint8_t name[81];uint32_t len=0;
@@ -672,6 +686,14 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
 #endif
         goto done;
     }
+    if(!strcmp(text,"weather_contract")){
+#ifdef ORIGINAI_COMPLETED_WEATHER_V1
+        add(&j,"{\"ok\":true,\"schema\":1}");
+#else
+        add(&j,"{\"ok\":true,\"schema\":0}");
+#endif
+        goto done;
+    }
     char *a[9];int n=tokens(text,a,9);if(n<=0){fail(&j,1);goto done;}
     if(!strcmp(a[0],"start")){
         uint64_t seed;if(n!=2||s->world||!uint64_text(a[1],&seed)||originai_v20_version()!=20){fail(&j,1);goto done;}
@@ -681,6 +703,7 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"state")&&n==1){state(s,&j);}
     else if(!strcmp(a[0],"view")){view(s,&j,a,n);}
     else if(!strcmp(a[0],"chunk")){chunk(s,&j,a,n);}
+    else if(!strcmp(a[0],"weather")){weather_chunk(s,&j,a,n);}
     else if(!strcmp(a[0],"stats")){stats(s,&j,a,n,0);}
     else if(!strcmp(a[0],"resident")){stats(s,&j,a,n,1);}
     else if(!strcmp(a[0],"autonomy")){autonomy(s,&j,a,n,0);}

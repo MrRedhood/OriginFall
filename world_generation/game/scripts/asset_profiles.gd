@@ -63,13 +63,18 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
-	if not result.is_empty() and asset_id in EarlyWorkplaces.IDS and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
+	if not result.is_empty() and (asset_id in EarlyWorkplaces.IDS or asset_id=="BLD-000118") and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
 		var built:Dictionary=construction_catalog.definition(asset_id)
 		if built.get("pack_file")==EarlyWorkplaces.PACK and built.get("site_rule")=="forest_edge":
-			result["use"]="Dedicated manual branch bundling into green firewood; raw branches must already be owned." if asset_id=="BLD-000121" else "Dedicated manual packing of already-owned dried forage and nuts into abstract ration stock. No automatic gathering or nutrition."
+			result["use"]="Dedicated manual branch and named timber processing into green firewood; raw stock must already be owned." if asset_id=="BLD-000121" else "Dedicated manual packing of owned dried forage and nuts into abstract ration stock, plus a seed-only recovery route from owned elderberry. No automatic gathering, planting or nutrition."
 			result["find"]="Woodland or modeled nearby forest margin; drained, sufficiently level, surveyed clear footprint. Stone Age with existing stone-tool knowledge."
 			result["acquire"]="Reserve the exact listed stage materials and perform ordinary manual construction before using its recipe station."
 			result["status"]="Verified exterior and actual manual workplace binding; no automatic extraction, housing or storeroom capacity."
+		elif asset_id=="BLD-000118" and built.get("pack_file")=="Plant_Processing_012.glb" and built.get("site_rule")=="drained":
+			result["use"]="Actual dedicated manual reed sorting, fibre and thatch stock processing with exact other catalog fibres. Finite owned material, assigned manual labor and completed workplace required."
+			result["find"]="Clear, sufficiently level dry ground; existing Stone Age stone-tools construction requirement."
+			result["acquire"]="Complete the listed staged construction, then select an actual available recipe. No automatic stock, housing or local inventory is granted."
+			result["status"]="Verified exterior and actual manual workplace binding; recipes require real materials and time."
 	return result
 
 func recipe_lines(resource_id:String)->Array[String]:
@@ -128,13 +133,13 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			recipes.append_array(recipe_lines(id))
 			for q in production_catalog.recipes_using(id):
 				if str(q.name) not in uses:uses.append(str(q.name))
-	if production_catalog!=null and asset_id in EarlyWorkplaces.IDS and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
+	if production_catalog!=null and (asset_id in EarlyWorkplaces.IDS or asset_id=="BLD-000118") and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
 		for q in production_catalog.list_recipes("",asset_id):
 			var needs:PackedStringArray=[]
 			for input in q.inputs:needs.append(production_catalog.resource_name(input)+" × "+str(int(q.inputs[input])))
 			var gives:PackedStringArray=[]
 			for out in q.outputs:gives.append(production_catalog.resource_name(out)+" × "+str(int(q.outputs[out])))
-			recipes.append(str(q.name)+" • "+", ".join(needs)+" → "+", ".join(gives)+" | "+str(int(q.min_hours))+" game hours minimum; "+str(q.tech))
+			recipes.append(str(q.name)+" • "+", ".join(needs)+" → "+", ".join(gives)+" | "+str(int(q.min_hours))+" game hours minimum; "+str(q.era)+"; "+str(q.tech))
 	p["recipes"]=recipes
 	p["used_in"]=uses.slice(0,30)
 	p["linked_resources"]=linked

@@ -8,6 +8,9 @@ const MAX_RECEIPTS:=50000
 const REACH_M:=160.0
 const BindingCatalog=preload("res://game/scripts/gather_binding_catalog.gd")
 const PATH:=BindingCatalog.BASE_PATH
+const HabitatRules=preload("res://habitats.gd")
+const SEED_ASSETS:=["PLT-000042","PLT-000061"]
+const SEED_SEASON_ERROR:="Mature seed stock is collectible only in this species’ suitable local summer/autumn or wet season"
 const FLOATING_STOCK:=["PLT-000185","PLT-000186"]
 const SHORE_ERROR:="A reachable dry lake bank within 4 m and calm unfrozen shallow freshwater are required"
 var ecology
@@ -55,6 +58,12 @@ func _receipt_id(request_id:String)->String:
 func _failure(reason:String)->Dictionary:
 	return {"ok":false,"error":reason,"units":0}
 
+func _seasonal_seed(asset:String,loc:Dictionary,day:int)->bool:
+	if asset not in SEED_ASSETS:return true
+	if not world.has_method("flora_revision") or world.flora_revision()<8 or day<0:return false
+	var f:Dictionary=world.sample(float(loc.lat),float(loc.lon),180+day)
+	return HabitatRules.seed_stock_season_eligible(int(asset.substr(4)),f)
+
 func quote(source_id:String,kind:String,actor_lat:float,actor_lon:float,era:String,permitted:bool=false)->Dictionary:
 	if not permitted:return {"ready":false,"reason":"Explicit gathering access is required"}
 	if not _boundary():return {"ready":false,"reason":"Wait for the current simulation step"}
@@ -73,6 +82,8 @@ func quote(source_id:String,kind:String,actor_lat:float,actor_lon:float,era:Stri
 	var meta:Dictionary=production.resource(resource_id)
 	if not production.catalog.era_allows(era,meta.get("era","")):return {"ready":false,"reason":"Requires "+str(meta.get("era","supported era"))}
 	if state.stage!="mature":return {"ready":false,"reason":"Source is not mature and harvest-ready"}
+	if kind=="seed" and state.asset in SEED_ASSETS:
+		if not _seasonal_seed(state.asset,loc,int(ecology.tick)/ecology.DAY_TICKS) or int(state.get("stress",1))!=0 or not bool(state.get("habitat",{}).get("growth_active",false)):return {"ready":false,"reason":SEED_SEASON_ERROR}
 	var field:String={"edible":"edible","seed":"seeds","wood":"wood"}.get(kind,"")
 	var available_units:int=int(state.get(field,0))
 	if available_units<=0:return {"ready":false,"reason":"Source stock depleted"}
@@ -184,7 +195,7 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 	if not valid or data.get("schema")!=SCHEMA or data.get("api")!=API_VERSION or data.get("seed")!=str(world.world_seed) or data.get("binding_digest")!=binding_digest or not data.get("receipts") is Dictionary:return false
 	if data.receipts.size()>MAX_RECEIPTS or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary or not life_save.get("plants") is Dictionary or not life_save.plants.get("plants") is Dictionary:return false
 	var total_wood:=0;var seen:Dictionary={};var wood_generations:Dictionary={}
-	var yield_totals:Dictionary={};var mature_episodes:Dictionary={}
+	var yield_totals:Dictionary={};var mature_episodes:Dictionary={};var seasonal_seed_history:Dictionary={}
 	var plant_day:int=int(life_save.plants.get("clock",-1))+(1 if life_save.plants.get("pending",false) else 0)
 	if plant_day<0:return false
 	for id in data.receipts:
@@ -213,6 +224,12 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 		if r.kind in ["edible","seed"]:yield_totals[r.source_id][r.kind]=int(yield_totals[r.source_id][r.kind])+int(r.units)
 		if r.kind=="edible" and int(r.units)>int(profile.edible_capacity):return false
 		if r.kind=="seed" and int(r.units)>plants.MAX_SEEDS:return false
+		if r.kind=="seed" and r.asset in SEED_ASSETS:
+			var receipt_day:int=int(r.ecology_tick)/ecology.DAY_TICKS
+			if not _seasonal_seed(r.asset,loc,receipt_day):return false
+			if not seasonal_seed_history.has(r.source_id):seasonal_seed_history[r.source_id]=[]
+			seasonal_seed_history[r.source_id].append([receipt_day,int(r.generation),int(r.units)])
+
 		if r.kind=="wood":
 			if int(r.units)!=int(profile.wood_capacity):return false
 			# A harvested generation cannot still be a standing usable tree.
@@ -239,6 +256,17 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 		var edible_limit:int=int(profile.edible_capacity)*(generation+1)
 		if not bool(profile.annual):edible_limit+=elapsed*int(profile.edible_regen_units)
 		var seed_limit:int=1+generation+elapsed/maxi(1,int(profile.seed_interval_ticks))
+		if seasonal_seed_history.has(source_id):
+			var history:Array=seasonal_seed_history[source_id]
+			history.sort_custom(func(a,b):return int(a[0])<int(b[0]) if a[0]!=b[0] else int(a[1])<int(b[1]))
+			var previous_day:=-1;var day_units:=0;var cumulative:=0
+			for entry in history:
+				var receipt_day:=int(entry[0])
+				if receipt_day!=previous_day:day_units=0;previous_day=receipt_day
+				day_units+=int(entry[2]);cumulative+=int(entry[2])
+				var possible:int=1+int(entry[1])+(receipt_day-int(state.registered_tick))/maxi(1,int(profile.seed_interval_ticks))
+				if day_units>plants.MAX_SEEDS or cumulative>possible:return false
+
 		if int(yield_totals[source_id].edible)+int(state.edible)>edible_limit or int(yield_totals[source_id].seed)+int(state.seeds)>seed_limit:return false
 	# Prior visual-only timber cut counters may coexist; they cannot be below
 	# authoritative accepted player receipts. Full biological historical yield

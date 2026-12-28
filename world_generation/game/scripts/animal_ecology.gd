@@ -350,7 +350,7 @@ func _populate_patch(t:Vector2i,k:String)->bool:
 	var candidates:Array=[]
 	var geo:=tile_geo(t)
 	var site:Dictionary=world.sample(geo[0],geo[1],180)
-	if plants!=null and (site.water=="none" or (world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK and site.water=="freshwater lake")):
+	if plants!=null and (site.water=="none" or (world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_FLOATING_STOCK and site.water=="freshwater lake")):
 		candidates=_patch_plant_candidates(t,k)
 		var count:int=patches[k].plant_ids.size()
 		var aquatic_new:=0
@@ -381,7 +381,7 @@ func _patch_plant_candidates(t:Vector2i,k:String)->Array:
 	var g:=tile_geo(t)
 	var view=world.render_snapshot();view.set_anchor(g[0],g[1])
 	var candidates:Array=[];var seen:Dictionary={}
-	var rev7:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK
+	var rev7:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_FLOATING_STOCK
 	var floating_only:bool=rev7 and world.sample(g[0],g[1],180).water!="none"
 	for z in range(-1,1):
 		for x in range(-1,1):
@@ -443,7 +443,7 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 	var raw_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_RAW_STOCK
 	var cold_berry:bool=(wild_revision and asset in ["PLT-000006","PLT-000012","PLT-000013","PLT-000014"]) or (raw_revision and asset in ["PLT-000007","PLT-000009"])
 	var cold_leaf:bool=raw_revision and asset in ["PLT-000042","PLT-000049","PLT-000061"]
-	var floating:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK and asset in ["PLT-000185","PLT-000186"]
+	var floating:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_FLOATING_STOCK and asset in ["PLT-000185","PLT-000186"]
 	var minimum:float=5.0
 	if warm_annual:minimum=10.0
 	elif tropical:minimum=12.0
@@ -505,7 +505,7 @@ func register_plant(item:Dictionary,explicitly_selected:bool=false,automatic_flo
 	# Automatic population remains at the original 128. A caller may use the
 	# extra slots ONLY after proving a real selected procedural plant identity.
 	# The PlantEcology global population cap still applies.
-	if automatic_floating and (not item.get("floating_stock",false) or not world.has_method("flora_revision") or world.flora_revision()!=WorldFlora.FLORA_FLOATING_STOCK):return false
+	if automatic_floating and (not item.get("floating_stock",false) or not world.has_method("flora_revision") or world.flora_revision()<WorldFlora.FLORA_FLOATING_STOCK):return false
 	var cap:=MAX_TOTAL_PLANT_SOURCES if explicitly_selected else MAX_PLANT_SOURCES+MAX_AUTOMATIC_FLOATING_SOURCES if automatic_floating else MAX_PLANT_SOURCES
 	if patches[k].plant_ids.size()>=cap:
 		last_registration_error="Local finite plant source capacity reached";return false
@@ -689,7 +689,7 @@ func _nearest_forage(a:Dictionary,pr:Dictionary)->Dictionary:
 		# only narrows movement targets so a barren plant isn't an infinite loop.
 		if v.is_empty() or v.stage!="mature" or (v.get("nectar",0) if pr.forage_kind=="nectar" else v.get("edible",0))<=0:continue
 		var pp:Dictionary=plants.profiles.get(v.asset,{})
-		if v.asset in ["PLT-000185","PLT-000186"] and world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK and pr.domain not in ["freshwater","amphibious"]:continue
+		if v.asset in ["PLT-000185","PLT-000186"] and world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_FLOATING_STOCK and pr.domain not in ["freshwater","amphibious"]:continue
 		if pr.forage_kind!="any_plant" and not pr.forage_kind in pp.get("diets",[]):continue
 		var loc:Dictionary=plant_locations[id];var d:float=world.distance_m(a.lat,a.lon,loc.lat,loc.lon)
 		if d<best_d and d<240.0:best_d=d;best={"id":id,"lat":loc.lat,"lon":loc.lon,"distance":d}

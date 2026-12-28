@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "packs": {
+    "nettle_seed_stock_icon.png": {
+      "repository_path": "assets/icons/resource_stocks/nettle_seed_stock_icon.png",
+      "sha256": "b374b8e8089fd46c1edc4881b2d43c3b3c0804cdeb68af557afc8eeb114a7d88"
+    },
+    "plantain_herb_seed_stock_icon.png": {
+      "repository_path": "assets/icons/resource_stocks/plantain_herb_seed_stock_icon.png",
+      "sha256": "4c573e65b89f35c3584cc7ce33bba05b5d2c1285d61ba5b287d073f3fb6b922a"
+    }
+  },
+  "assets": {
+    "PRS-000201": {
+      "pack": "nettle_seed_stock_icon.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000201"
+    },
+    "PRS-000202": {
+      "pack": "plantain_herb_seed_stock_icon.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000202"
+    }
+  },
+  "resources": {
+    "nettle_seed": {
+      "pack": "nettle_seed_stock_icon.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000201"
+    },
+    "plantain_herb_seed": {
+      "pack": "plantain_herb_seed_stock_icon.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000202"
+    }
+  }
+}

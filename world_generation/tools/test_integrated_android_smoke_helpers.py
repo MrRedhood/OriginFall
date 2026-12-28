@@ -49,6 +49,14 @@ class InstallTests(unittest.TestCase):
             self.assertFalse(smoke.valid_founders({**base,**bad},1))
 
 class RuntimeMatrixTests(unittest.TestCase):
+    def test_actual_weather_receipt(self):
+        state={"day":1,"hash":"a"*64}
+        good={"schema":1,"day":1,"hash":"a"*64,"source":"","x":0,"y":0,"temperature_deci_c":197,"rainfall_mm":10,"wind_kmh":15,"drought":False,"storm":False,"heat_exposure":0,"cold_exposure":0,"particles":160,"queries":2,"state_sequence":7}
+        self.assertTrue(smoke.valid_weather(good,state,min_sequence=6))
+        for bad in ({"rainfall_mm":-1},{"drought":True},{"rainfall_mm":0},{"wind_kmh":96},{"state_sequence":6},{"temperature_deci_c":True},{"hash":"b"*64},{"particles":421}):
+            self.assertFalse(smoke.valid_weather({**good,**bad},state,min_sequence=6))
+        self.assertTrue(smoke.valid_weather({**good,"rainfall_mm":0,"particles":0,"drought":True},state))
+        self.assertFalse(smoke.valid_weather({**good,"rainfall_mm":0,"particles":0,"storm":True},state))
     def test_mapped_native_receipt(self):
         state={"scene":mapped.SCENE,"canonical_extension":True,"workforce_extension":True,"population":5,"day":1,"pending_days":0,"ids":["1","2","3","4","5"],"names":["Ananya","Ishita","Kavya","Mira","Om"],"terrain_expected":4,"terrain_pending":0,"terrain_matches_plan":True,"visual_nodes":1,"renderer":"gl_compatibility","os":"Android","hash":"a"*64,"geographic":{"bound":True,"validating":False,"source_digest":mapped.SOURCE,"planet_seed":mapped.SEED,"mapped_chunks":9}}
         self.assertTrue(mapped.valid_mapped(state,1))

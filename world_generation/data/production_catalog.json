@@ -32751,11 +32751,257 @@
       "min_hours": 6,
       "labor_hours": 6,
       "max_workers": 1
+    },
+    {
+      "id": "camp_dry_wild_fig",
+      "name": "Camp-dried wild fig forage stock",
+      "inputs": {
+        "wild_fig": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_tamarind_pod",
+      "name": "Camp-dried tamarind pod forage stock",
+      "inputs": {
+        "tamarind_pod": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_passion_fruit",
+      "name": "Camp-dried passion fruit forage stock",
+      "inputs": {
+        "passion_fruit": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_sloe",
+      "name": "Camp-dried sloe forage stock",
+      "inputs": {
+        "sloe": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "forage_hut_pack_brazil_nut",
+      "name": "Pack fruit-and-nut rations with brazil nut at forest hut",
+      "inputs": {
+        "camp_dried_wild_forage": 6,
+        "brazil_nut": 3
+      },
+      "outputs": {
+        "camp_fruit_nut_ration": 8
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000130",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "forage_hut_pack_macadamia_nut",
+      "name": "Pack fruit-and-nut rations with macadamia nut at forest hut",
+      "inputs": {
+        "camp_dried_wild_forage": 6,
+        "macadamia_nut": 3
+      },
+      "outputs": {
+        "camp_fruit_nut_ration": 8
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000130",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_split_sequoia_log",
+      "name": "Hand-split sequoia timber fuel at communal hearth",
+      "inputs": {
+        "sequoia_log": 10
+      },
+      "outputs": {
+        "green_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 10,
+      "max_workers": 1
+    },
+    {
+      "id": "basket_hut_sort_whole_reed",
+      "name": "Sort reed for basketry",
+      "inputs": {
+        "common_reed": 12
+      },
+      "outputs": {
+        "common_reed_culm": 9,
+        "common_reed_leaves": 2
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "basket_hut_prepare_reed_fiber",
+      "name": "Prepare reed fibre stock",
+      "inputs": {
+        "common_reed_culm": 10
+      },
+      "outputs": {
+        "common_reed_fiber": 7
+      },
+      "loss_units": 3,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "basket_hut_bundle_reed_thatch",
+      "name": "Bundle roof and repair reed stock",
+      "inputs": {
+        "common_reed_culm": 10,
+        "common_reed_fiber": 2
+      },
+      "outputs": {
+        "common_reed_thatch": 11
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 6,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "forage_hut_sort_elderberry_seed",
+      "name": "Recover elderberry seed stock (nonfood)",
+      "inputs": {
+        "elderberry": 6
+      },
+      "outputs": {
+        "elderberry_seed": 2
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000130",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "wood_camp_split_chestnut_log",
+      "name": "Prepare chestnut green fuel",
+      "inputs": {
+        "chestnut_log": 10
+      },
+      "outputs": {
+        "green_firewood": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000121",
+      "min_hours": 6,
+      "labor_hours": 7,
+      "max_workers": 1
+    },
+    {
+      "id": "wood_camp_split_stone_pine_log",
+      "name": "Prepare stone pine green fuel",
+      "inputs": {
+        "stone_pine_log": 10
+      },
+      "outputs": {
+        "green_firewood": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000121",
+      "min_hours": 6,
+      "labor_hours": 7,
+      "max_workers": 1
+    },
+    {
+      "id": "wood_camp_split_jackfruit_tree_log",
+      "name": "Prepare jackfruit-tree green fuel",
+      "inputs": {
+        "jackfruit_tree_log": 10
+      },
+      "outputs": {
+        "green_firewood": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000121",
+      "min_hours": 6,
+      "labor_hours": 7,
+      "max_workers": 1
     }
   ],
   "dependency_report": {
-    "recipe_count": 505,
-    "unique_products": 342,
+    "recipe_count": 519,
+    "unique_products": 343,
     "required_external_stock_ids": [
       "aetherstone",
       "african_mahogany_log",
@@ -32795,6 +33041,7 @@
       "blueberry",
       "boar_hide",
       "boar_meat",
+      "brazil_nut",
       "bread_wheat",
       "bread_wheat_grain",
       "breadfruit_tree_log",
@@ -32812,6 +33059,7 @@
       "chamomile_flower",
       "chanterelle_fresh_biomass",
       "chert",
+      "chestnut_log",
       "chicken_meat",
       "chickpea_seed",
       "chlorella_biomass",
@@ -32846,6 +33094,7 @@
       "echomoss",
       "einkorn_wheat",
       "einkorn_wheat_grain",
+      "elderberry",
       "elm_log",
       "emmer_wheat",
       "emmer_wheat_grain",
@@ -32890,6 +33139,7 @@
       "ignimbrite_rough_block",
       "irish_moss_thallus",
       "jackfruit_tree_jackfruit",
+      "jackfruit_tree_log",
       "jasmine_rice_grain",
       "jute_stalk",
       "kenaf_stalk",
@@ -32909,6 +33159,7 @@
       "lodgepole_pine_log",
       "lumicrystal",
       "lupin_seed",
+      "macadamia_nut",
       "mahogany_log",
       "maize",
       "mango_tree_mango",
@@ -32935,6 +33186,7 @@
       "oyster_mushroom_fresh_biomass",
       "paprika_pepper_fruit",
       "papyrus_stalk",
+      "passion_fruit",
       "peach_tree_peach",
       "pear_tree_pear",
       "pearl_millet_grain",
@@ -32979,6 +33231,7 @@
       "scots_pine_log",
       "sea_lettuce_frond",
       "seagrass_posidonia_washed_detritus",
+      "sequoia_log",
       "serpentinite",
       "sesame_seed",
       "sessile_oak_log",
@@ -32993,6 +33246,7 @@
       "silver_birch_log",
       "sisal_leaf",
       "slaked_lime",
+      "sloe",
       "soapstone",
       "sodium_carbonate",
       "sorghum",
@@ -33010,6 +33264,7 @@
       "sugarcane_stalk",
       "sunflower_seed",
       "sweet_potato_tuber",
+      "tamarind_pod",
       "taro_corm",
       "teak_log",
       "teff_grain",
@@ -33033,6 +33288,7 @@
       "whiteleg_shrimp_meat",
       "wild_apple",
       "wild_bird_meat",
+      "wild_fig",
       "wild_pear",
       "wild_rice_grain",
       "wild_strawberry",
@@ -33178,6 +33434,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 2028
+    "uncovered_resource_count": 2027
   }
 }

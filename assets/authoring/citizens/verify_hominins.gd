@@ -49,7 +49,13 @@ func run():
 					ck(mat is BaseMaterial3D,rid+" imported material")
 					if mat is BaseMaterial3D:
 						var nm=str(mat.resource_name)
-						if nm.ends_with("_body_woven_close") or nm.ends_with("_body_trouser_close") or nm.ends_with("_body_seam_close"):
+						if nm.ends_with("_practical_base_close") or nm.ends_with("_practical_outer_close") or nm.ends_with("_practical_bound_edge_close"):
+							ck(rid in ["CIT-SPC-000001-adult-male-02","CIT-SPC-000001-elder-male-01","CIT-SPC-000001-elder-female-01"],rid+" approved nonfounder fitted garment")
+							ck(mat.normal_enabled and mat.normal_texture!=null,rid+" practical normal")
+							ck(mat.albedo_texture!=null,rid+" actual woven layer albedo")
+							for tex in [mat.albedo_texture,mat.normal_texture]:
+								ck(tex!=null and tex.get_width()==256 and tex.get_height()==256,rid+" bounded fitted close garment map")
+						elif nm.ends_with("_body_woven_close") or nm.ends_with("_body_trouser_close") or nm.ends_with("_body_seam_close"):
 							var founders=["CIT-SPC-000001-adult-male-01","CIT-SPC-000001-adult-female-01","CIT-SPC-000001-adult-female-02","CIT-SPC-000001-adult-female-03","CIT-SPC-000001-adult-female-04"]
 							ck(rid in founders,rid+" founder-only close body cloth")
 							ck(mat.normal_enabled and mat.normal_texture!=null,rid+" body normal")

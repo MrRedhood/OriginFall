@@ -49,14 +49,14 @@ def main():
     if probe not in {r['path'] for r in manifest['runtime_sources']}:
         raise ValueError('Missing exact checked native observational probe')
     # The integrated APK is a normal interactive menu. The passive probe
-    # records native test progress, and excludes the independent probe's
-    # unrelated startup timer while native is active.
+    # records native test progress; retain the independent observational
+    # probe, which explicitly ignores native scenes.
     config=project/'project.godot'
     text=config.read_text()
     old='PreviewRuntimeProbe="*res://game/scripts/preview_runtime_probe.gd"'
     if text.count(old)!=1:
         raise ValueError('Unexpected preview autoload configuration')
-    config.write_text(text.replace(old,'IntegratedNativeProbe="*res://'+probe+'"'))
+    config.write_text(text.replace(old,old+'\nIntegratedNativeProbe="*res://'+probe+'"'))
     manifest['export_project_sha256']=sha256(config)
     manifest['integrated_native_preview']=True
     mf.write_text(json.dumps(manifest,indent=2))

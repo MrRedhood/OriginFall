@@ -331,7 +331,32 @@ func _regional_rules_eligible(sample:Dictionary,latitude:float,rules:Array)->Arr
 		allowed.append(int(rule[0]))
 	return allowed
 
+# Revision 8 does not add any geography or natural species. Two distinct
+# leaf/seed organs use the existing independent finite mature seed bank.
+# Game-balanced warm local summer/autumn or wet-season collection only.
+const SEED_STOCK_RULES_REV8=[[42,6.0,30.0,.30],[61,6.0,30.0,.30]]
+const SEED_STOCK_SEASONS=[1,2,4]
+const SEED_STOCK_MIN_DAYLIGHT:=8.0
+static func seed_stock_number(number:int)->bool:
+	for rule in SEED_STOCK_RULES_REV8:
+		if int(rule[0])==number:return true
+	return false
+
+static func seed_stock_season_eligible(number:int,sample:Dictionary)->bool:
+	if sample.get("water","")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity","")!="none":return false
+	var ch=sample.get("climate")
+	if not ch is Dictionary:return false
+	for value in [ch.get("temperature_c"),ch.get("humidity"),ch.get("daylight_hours")]:
+		if not (value is float or value is int) or not is_finite(float(value)):return false
+	if ch.get("season_slot",-1) not in SEED_STOCK_SEASONS or float(ch.daylight_hours)<SEED_STOCK_MIN_DAYLIGHT or bool(ch.get("freeze",true)) or bool(ch.get("drought",true)) or bool(ch.get("storm",true)):return false
+	for rule in SEED_STOCK_RULES_REV8:
+		if number==int(rule[0]) and float(ch.temperature_c)>=float(rule[1]) and float(ch.temperature_c)<=float(rule[2]) and float(ch.humidity)>=float(rule[3]):return true
+	return false
+
 static func supplemental_contract(revision:int=1)->String:
+	if revision==8:
+		return JSON.stringify({"revision":8,"algorithm":"revision7_identical_geography_additive_seed_lanes_v1","parent_contract":supplemental_contract(7),"seed_rules":SEED_STOCK_RULES_REV8,"allowed_seasons":SEED_STOCK_SEASONS,"min_daylight":SEED_STOCK_MIN_DAYLIGHT,"stock_policy":"existing_finite_mature_seed_bank_separate_leaf_organs_v1","gather_rev7_digest":GatherBindingContract.REV7_BINDING_DIGEST,"gather_rev8_sha256":GatherBindingContract.REV8_SHA256},"",true,true).sha256_text()
+
 	if revision==7:
 		return JSON.stringify({"revision":7,"algorithm":"shallow_freshwater_lake_surface_16m_grid_v1","parent_contract":supplemental_contract(6),"added_rules":FLOATING_STOCK_RULES_REV7,"density":FLOATING_STOCK_DENSITY,"density_salt":FLOATING_STOCK_DENSITY_SALT,"pick_salt":FLOATING_STOCK_PICK_SALT,"max_depth":FLOATING_MAX_DEPTH_M,"shore_reach":FLOATING_SHORE_REACH_M,"bank_height_difference":FLOATING_BANK_HEIGHT_M,"surface_margin":FLOATING_MARGIN_M,"radial_prefilter_m":8.0,"shore_witness_bearings":16,"daily_growth_policy":"floating_freshwater_dormancy_v1","automatic_admission":"legacy_then_revision2_then_revision3_then_revision4_then_revision5_then_revision6_then_revision7_full_shore_tile_four_existing_spare_slots","gather_rev6_digest":GatherBindingContract.REV6_BINDING_DIGEST,"gather_rev7_sha256":GatherBindingContract.REV7_SHA256}, "",true,true).sha256_text()
 	if revision==6:
@@ -350,6 +375,7 @@ static func supplemental_contract(revision:int=1)->String:
 	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 
 func supplemental_flora_eligible(sample:Dictionary,latitude:float,revision:int=1)->Array[int]:
+	if revision==8:return supplemental_flora_eligible(sample,latitude,7)
 	if revision==7:
 		var prior:=supplemental_flora_eligible(sample,latitude,6)
 		prior.append_array(floating_stock_flora_eligible(sample))

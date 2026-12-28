@@ -49,7 +49,12 @@ func run():
 					ck(mat is BaseMaterial3D,rid+" imported material")
 					if mat is BaseMaterial3D:
 						var nm=str(mat.resource_name)
-						if nm.ends_with("_skin") or nm.ends_with("_hair") or nm.ends_with("_hair_variation") or nm.ends_with("_woven_overgarment") or nm.ends_with("_trouser") or nm.ends_with("_cloth_seam") or nm.ends_with("_leather"):
+						if nm.ends_with("_practical_base_close") or nm.ends_with("_practical_outer_close") or nm.ends_with("_practical_bound_edge_close"):
+							ck(rid in ["CIT-SPC-000001-elder-male-01","CIT-SPC-000001-elder-female-01"],rid+" approved fitted elder garment")
+							ck(mat.normal_enabled and mat.normal_texture!=null and mat.albedo_texture!=null,rid+" actual woven layer maps")
+							for tex in [mat.albedo_texture,mat.normal_texture]:
+								ck(tex!=null and tex.get_width()==256 and tex.get_height()==256,rid+" bounded elder garment map")
+						elif nm.ends_with("_skin") or nm.ends_with("_hair") or nm.ends_with("_hair_variation") or nm.ends_with("_woven_overgarment") or nm.ends_with("_trouser") or nm.ends_with("_cloth_seam") or nm.ends_with("_leather"):
 							ck(mat.normal_enabled and mat.normal_texture!=null,rid+" PBR normal "+nm)
 							if mat.normal_texture!=null:
 								ck(mat.normal_texture.get_width()==128 and mat.normal_texture.get_height()==128,rid+" bounded normal image "+nm)

@@ -5,8 +5,25 @@ root=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else ".").resolve()
 base=root/"world_generation/game/data/asset_profiles"
 idx=json.loads((base/"index.json").read_text())
 source=(root/"completed assets.md").read_text()
-primary={m[0]:m[1] for m in re.findall(r"^\| ✅ \| ([\w-]+) \| (.*?) \|",source,re.M)}
-variants={m[0]:m[1] for m in re.findall(r"^\| ✅ age variant \| (JUV-[\w-]+) \| ([\w-]+) \|",source,re.M)}
+primary_rows=re.findall(r"^\| ✅ \| ([\w-]+) \| (.*?) \|",source,re.M)
+variant_rows=re.findall(r"^\| ✅ age variant \| (JUV-[\w-]+) \| ([\w-]+) \|",source,re.M)
+complete={m[0]:m[1] for m in primary_rows}
+variants={m[0]:m[1] for m in variant_rows}
+assert len(complete)==len(primary_rows) and len(variants)==len(variant_rows),"Duplicate completed asset or age-variant ID"
+# Citizen appearances are checked in their separate visual catalog rather
+# than the inventory/building/world asset-profile shards. Verify their exact
+# tracker membership independently; never silently drop unknown IDs.
+citizens={k for k in complete if k.startswith("CIT-")}
+catalog_path=root/"world_generation/game/data/citizen_visual_registry.json"
+if catalog_path.is_file():
+    citizen_doc=json.loads(catalog_path.read_text())
+    citizen_rows=citizen_doc["archetypes"]
+    citizen_ids={r["id"] for r in citizen_rows}
+    assert citizen_doc["schema"]==1 and len(citizen_ids)==len(citizen_rows),"Duplicate citizen appearance ID"
+    assert citizen_ids==citizens,sorted(citizen_ids^citizens)[:20]
+else:
+    assert not citizens,"Citizen tracker rows without their separate visual registry"
+primary={k:v for k,v in complete.items() if k not in citizens}
 records={}
 for k,n in idx["counts"].items():
     blob=json.loads((base/(k+".json")).read_text())
@@ -20,4 +37,4 @@ assert idx["primary_count"]==len(primary)
 assert idx["age_variant_count"]==len(variants)
 assert set(records)==set(primary)|set(variants),sorted(set(records)^set(primary)^set(variants))[:20]
 assert all(v in primary for v in variants.values())
-print(f"OriginFall profile coverage: {len(primary)} distinct primary assets, {len(variants)} dedicated age variants, {len(records)} profiles, {len(idx['counts'])} lazy groups")
+print(f"OriginFall profile coverage: {len(primary)} distinct noncitizen primary assets, {len(variants)} dedicated age variants, {len(records)} profiles, {len(idx['counts'])} lazy groups; {len(citizens)} separately checked citizen appearances; {len(complete)} total unique primary visuals")

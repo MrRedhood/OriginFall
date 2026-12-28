@@ -972,3 +972,94 @@ queued free fixed all three repeated 371/371 runs without diagnostics.
 The production native view uses the same bounded retirement helper,
 without synchronous render waits. No active appearance/recipe/source
 change; strict CI still rejects errors. V14 tests retained all assertions.
+
+## V15 — regional processing, exact seed crops, economy view and practical clothing
+
+Independent catalog 519 recipes / 2370 resource definitions; 14 additional
+working routes on top of 505. Actual 175/175 regional and 254/254 household
+checks: genuine forest/shore raw stocks, reed sorting/fiber/thatch consumed
+by an actual raised cache construction, forest fruit and nut processing,
+seed-only elderberry recovery, and existing wood camp fuel processing.
+Canonical prior recipes retained; exact ten historical cohorts, 28,952/28,952,
+compact 65,491 B manifest; no fake raw output/automatic stock.
+
+Flora revision8 uses separate mature seed banks for exact `nettle_seed`
+and `plantain_herb_seed` (herb, not banana); preserve 1,652 older signed
+spatial rows and existing rev0–7 contracts. Actual 3,815/3,815, finite
+seasonal mature seed stock, distinct leaf stock, day140 sow→day240
+finite first leaf harvest; actual seed UI15 and real original plant mesh
+projection13. Earlier irrigated rev7 save preserved; actual mixed new
+herb + prior irrigation union14/14. No newly unlocked era or fabricated
+stock. New seed props are separately tracked pending until verified art.
+
+Independent Economy dashboard is a read-only presentation of actual
+owned available/held/local stock, actual latest receipts with exact
+game-hour and source/profile/recipe navigation, and production target
+progress. Pending output explicitly not owned. Genuine 8-day
+construction/production/storage/repeat scenario 112/112, actual physical
+640×320 and 1600×720, final software GLES full 3D and 25 chunks, 6
+screenshots. Fixed compact layout after initial visual inspection; actual
+readable scroll body approximately169/340 physical px. Bounded revision
+projection, no work while closed/unchanged, no mutation of stock/authority.
+
+Three *existing* non-founder human visual archetypes refined in the
+single Blender art lane (adult male 02, elder male01, elder female01).
+Actual fitted woven vest, shoulder mantle and asymmetric wrap, all
+clothed. Source318 assertions, 90 sampled actual poses zero recorded
+garment self/undercloth/inter-component contacts vs2,463 original,
+binary1,440, actual Godot69,219 with original rig/R1 and locked clips,
+three R0 meshes8,974/8,870/9,084 tris, original R1 500 each; 6 new ETC2
+textures262,536B, +401,996 raw GLB bytes, no added primary identities.
+24 actual matched renderer views including six walk comparisons.
+Root combined presenter83, all citizen visuals, cyclic animation and
+render-budget checks pass. Historical f490 comparison re-run in the same
+single model workflow, not separate simultaneous art tasks.
+
+Integrated developer APK V13/V14 issue: all three native gameplay
+Android runtime cells had actual successful native steps; independent
+smoke then timed out because the native staging script *replaced* the
+independent observational probe. Fix retains both probes and explicitly
+suspends/reset independent-only sampling in native scenes. Exact root
+actual dual Linux stage verified native five-founder save/load and
+independent real menu→world→25/25 chunks, 40 animals, 1152 plants,
+no missing packs, return to menu. Both distinct mandatory Android ADB
+smoke paths remain; no fake success criteria. The integrated CI now
+also runs actual independent host stage verification before APK export.
+Physical low-end Android remains unverified.
+
+Native completed-day weather observer published OriginAI
+`33020999be6d9322372675cea72cb85af9d36e24`. Entire unchanged official
+gate exited0 (326 Rust passes, 2 previously ignored, strict fmt/Clippy,
+C++3/3, independent C32-seed reports, Python37, full actual shared-world
+benchmarks and traceability); first retry after environment disk-full
+disabled debug symbols only, no test weakening and release profile
+unchanged. Current exact host release sha256 5872fa28… . OriginFall
+uses one bounded actual completed native day/chunk receipt, not
+independent climate inference; no extra authoritative fields or time.
+Actual 107/107 scene and 36/36 optical fixtures, canonical day0 6mm,
+day1 3mm, day2 zero/zero particles, restored day1 receipt and hash exact.
+Mapped seed42891 actual rain and 16km same-day source change, exact
+outer chunk and actual source lineage. Matched host GLES storm/rain
+one extra draw (420/294 tris close), zero far draw, correct native
+hashes; no invented water/snow/weather direction. Actual 214,959
+agent regression checks green; root all native focused tests clean
+after correcting one misspelled test path, HUD421/management243,
+expansion37/touch18, native reuse149 and motion15. New separate short
+ADB weather receipt gate tests actual canonical and mapped native
+checkpoints, 16 host-side helper tests. Physical Android unverified.
+
+Two NEW individually named, independently placeable original Blender
+stock prop primaries PRS-000201 Nettle seed stock and PRS-000202 Plantain
+herb seed stock (exact canonical `nettle_seed` and
+`plantain_herb_seed`, source PLT-000042/061). Actual R0/R1/R2
+1306/294/138 and 1114/230/74, shared original PBR, 128px individual icons,
+actual Godot 3,212/3,212 geometry/native imports and 26/26 profiles.
+Two ✅ in both trackers. Checked unique primary count 4,242
+(4,104 noncitizen plus 138 citizen); 4,136 noncitizen profile rows
+including 32 dedicated juvenile variants. Strict validator now reconciles
+citizen registry separately (negative duplicate/missing CIT checks reject).
+Icons are active in the resource/profile lookup; prepared stock meshes
+are not fake natural scatter or automatically instantiated world stock;
+the art workflow verifies all six LODs separately to avoid adding unused
+runtime geometry to the current Android preview. No added recipe/resource
+IDs or ownership grants.

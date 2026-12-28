@@ -1,0 +1,121 @@
+
+=== package_final_all.log ===
+PRACTICAL_PACKAGE CIT-SPC-000001-adult-male-02 [8974, 500] [6961, 592] added bytes 135728 checks 467
+PRACTICAL_PACKAGE CIT-SPC-000001-elder-male-01 [8870, 500] [6859, 594] added bytes 136316 checks 467
+PRACTICAL_PACKAGE CIT-SPC-000001-elder-female-01 [9084, 500] [7061, 593] added bytes 129952 checks 467
+
+=== binary_final_verified.log ===
+PRACTICAL_BINARY CIT-SPC-000001-adult-male-02 preserved old noncloth surfaces 9 new layer triangles 540
+PRACTICAL_BINARY CIT-SPC-000001-elder-male-01 preserved old noncloth surfaces 9 new layer triangles 576
+PRACTICAL_BINARY CIT-SPC-000001-elder-female-01 preserved old noncloth surfaces 9 new layer triangles 566
+PRACTICAL_BINARY_QA 1440 checks
+
+=== source_final_verified.log ===
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-adult-male-02 base_self before 1024 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-adult-male-02 base_trouser before 0 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-adult-male-02 layer_self before 0 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-adult-male-02 layer_other before 0 after 0 max 0
+PRACTICAL_EDGE_STRETCH CIT-SPC-000001-adult-male-02 1.5269850305618378
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-male-01 base_self before 1006 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-male-01 base_trouser before 0 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-male-01 layer_self before 0 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-male-01 layer_other before 0 after 0 max 0
+PRACTICAL_EDGE_STRETCH CIT-SPC-000001-elder-male-01 1.47912872889144
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-female-01 base_self before 433 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-female-01 base_trouser before 0 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-female-01 layer_self before 0 after 0 max 0
+PRACTICAL_SOURCE_CONTACT CIT-SPC-000001-elder-female-01 layer_other before 0 after 0 max 0
+PRACTICAL_EDGE_STRETCH CIT-SPC-000001-elder-female-01 1.4003581462867254
+PRACTICAL_SOURCE_QA 318 checks
+
+=== original_source_regression.log ===
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+
+=== repro_exact.log ===
+PRACTICAL_REPRO_RUNTIME_EXACT CIT-SPC-000001-adult-male-02 03ba38d268d2bc893588a08c7dd04a884c19e373fe74be80c85ab1cbd1afc1e6
+PRACTICAL_REPRO_RUNTIME_EXACT CIT-SPC-000001-elder-male-01 383738215a218c935d702fc308b30fb400bc3c6997fd2cb0b60615e863c7920a
+PRACTICAL_REPRO_RUNTIME_EXACT CIT-SPC-000001-elder-female-01 f51737a7fa64ffb116dc31f372e4bd4fc8a270438c902a68dd81dc46798d1383
+
+=== registry_final.log ===
+PRACTICAL_GARMENT_REGISTRY_UPDATE_OK 3
+STATIC_REALISM_QA 46 5312 passed
+CITIZEN_REGISTRY_OK 138 primary archetypes 68 groups
+CITIZEN_REGISTRY_OK 138 primary archetypes 68 groups
+
+=== registry_delta.log ===
+PRACTICAL_REGISTRY_DELTA_QA 216 checks; 135 exact unchanged rows, 3 revised clothing meshes
+
+=== registry_idempotent.log ===
+PRACTICAL_GARMENT_REGISTRY_UPDATE_OK 3
+qa/stage/docs/assets/citizen_hominins_registry.json: OK
+qa/stage/docs/assets/citizen_human_elders_registry.json: OK
+
+=== etc2_verify_final.log ===
+ANDROID_TEXTURE_IMPORT verified_actual_etc2_files 15 images 2883564 RGBA8 equivalent bytes 721296 ETC2 upper bound bytes 361428 actual compressed import bytes
+
+=== godot_pose_verified.log ===
+PRACTICAL_GARMENT_IMPORTCIT-SPC-000001-adult-male-02triangles8974samples3120
+PRACTICAL_GARMENT_IMPORTCIT-SPC-000001-elder-male-01triangles8870samples3120
+PRACTICAL_GARMENT_IMPORTCIT-SPC-000001-elder-female-01triangles9084samples3120
+PRACTICAL_GARMENT_IMPORT_QA 69219 checks 0 failed
+
+=== full_hominins_final.log ===
+CITIZEN_QA 46 archetypes 6188 checks 0 failed
+
+=== full_elders_final.log ===
+CITIZEN_QA 4 archetypes 576 checks 0 failed
+
+=== practical_presenter_final.log ===
+PRACTICAL_GARMENT_PRESENTER_QA checks=83 failures=0
+
+=== final_verify_citizen_visuals.log ===
+CITIZEN VISUAL QA checks=2572 failures=0 archetypes=138 groups=68 imported_tiers=276 meshes=276 skeletons=236 animation_players=236 signatures100=100 cloth_tags_seen=498 sampled_clips=464
+
+=== final_verify_citizen_active_budget.log ===
+CITIZEN ACTIVE RENDER BUDGET checks=21 failures=0
+
+=== final_verify_citizen_motion_cycles.log ===
+CITIZEN_MOTION_CYCLE_QA checks=6216 failures=0 tiers=276 static_tiers=40 sampled_clips=464 unique_pack_clips=352 infant_rest_clips=8
+
+=== final_verify_citizen_early_life.log ===
+CITIZEN EARLY LIFE QA checks=344 failures=0 imported_tiers=24 sampled_clips=40 infant_tiers=8
+
+=== final_verify_citizen_render_budget.log ===
+CITIZEN RENDER BUDGET checks=322 failures=0
+
+=== render_final_all.log ===
+PRACTICAL_RENDER adult-male-02 before front
+PRACTICAL_RENDER adult-male-02 before threequarter
+PRACTICAL_RENDER adult-male-02 before rear
+PRACTICAL_WALK_RENDER_POSE adult-male-02 before 0.37999945878982544
+PRACTICAL_RENDER adult-male-02 before walk
+PRACTICAL_RENDER adult-male-02 after front
+PRACTICAL_RENDER adult-male-02 after threequarter
+PRACTICAL_RENDER adult-male-02 after rear
+PRACTICAL_WALK_RENDER_POSE adult-male-02 after 0.37999945878982544
+PRACTICAL_RENDER adult-male-02 after walk
+PRACTICAL_RENDER elder-male-01 before front
+PRACTICAL_RENDER elder-male-01 before threequarter
+PRACTICAL_RENDER elder-male-01 before rear
+PRACTICAL_WALK_RENDER_POSE elder-male-01 before 0.37999945878982544
+PRACTICAL_RENDER elder-male-01 before walk
+PRACTICAL_RENDER elder-male-01 after front
+PRACTICAL_RENDER elder-male-01 after threequarter
+PRACTICAL_RENDER elder-male-01 after rear
+PRACTICAL_WALK_RENDER_POSE elder-male-01 after 0.37999945878982544
+PRACTICAL_RENDER elder-male-01 after walk
+PRACTICAL_RENDER elder-female-01 before front
+PRACTICAL_RENDER elder-female-01 before threequarter
+PRACTICAL_RENDER elder-female-01 before rear
+PRACTICAL_WALK_RENDER_POSE elder-female-01 before 0.38000011444091797
+PRACTICAL_RENDER elder-female-01 before walk
+PRACTICAL_RENDER elder-female-01 after front
+PRACTICAL_RENDER elder-female-01 after threequarter
+PRACTICAL_RENDER elder-female-01 after rear
+PRACTICAL_WALK_RENDER_POSE elder-female-01 after 0.38000011444091797
+PRACTICAL_RENDER elder-female-01 after walk

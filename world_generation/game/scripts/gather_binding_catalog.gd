@@ -9,8 +9,11 @@ const REV6_SHA256:="f52442abb12c6ae5ebae5b4ccae7adc22c2210b2634034c54ad5c05310ba
 const REV6_BINDING_DIGEST:="0833e639f8433f16aa9745c050a1ad72c39acbe5636159b3fa5ad89222066561"
 const REV7_PATH:="res://data/gather_bindings_rev7.json"
 const REV7_SHA256:="bbcab657440457854dadbce02edb88118bfc2ef76c3d22f00ae50633e67ee722"
+const REV7_BINDING_DIGEST:="84bbdbb732b83e4c0406e4c3948a10e8060cbedfb1efeb8ab2c3e8fde06e9550"
+const REV8_PATH:="res://data/gather_bindings_rev8.json"
+const REV8_SHA256:="dcd2a1b3ed52dd77a0dc34b06a82f469185eac75a433c2f7e7dae2bfadf6a772"
 const SCHEMA:=1
-const LATEST_REVISION:=7
+const LATEST_REVISION:=8
 
 static func for_revision(revision:int)->Dictionary:
 	if revision<0 or revision>LATEST_REVISION:return {}
@@ -39,4 +42,16 @@ static func for_revision(revision:int)->Dictionary:
 		var row=next.profiles[asset]
 		if not row is Dictionary or not row.get("lanes") is Dictionary or row.lanes.size()!=1 or not row.lanes.get("edible") is String or not row.get("evidence") is Dictionary or not row.evidence.get("edible") is String:return {}
 		profiles[asset]=row
-	return {"profiles":profiles,"digest":(rev6_digest+":"+REV7_SHA256).sha256_text()}
+	var rev7_digest:=(rev6_digest+":"+REV7_SHA256).sha256_text()
+	if revision==7:return {"profiles":profiles,"digest":rev7_digest}
+	if rev7_digest!=REV7_BINDING_DIGEST or FileAccess.get_sha256(REV8_PATH)!=REV8_SHA256:return {}
+	var seeds=JSON.parse_string(FileAccess.get_file_as_string(REV8_PATH))
+	if not seeds is Dictionary or seeds.get("schema")!=SCHEMA or seeds.get("minimum_flora_revision")!=8 or seeds.get("parent_binding_digest")!=rev7_digest or not seeds.get("lane_additions") is Dictionary or seeds.lane_additions.is_empty():return {}
+	for asset in seeds.lane_additions:
+		if not asset is String or not profiles.has(asset) or profiles[asset].lanes.has("seed"):return {}
+		var addition=seeds.lane_additions[asset]
+		if not addition is Dictionary or not addition.get("lanes") is Dictionary or addition.lanes.size()!=1 or not addition.lanes.get("seed") is String or not addition.get("evidence") is Dictionary or not addition.evidence.get("seed") is String:return {}
+		var prior:Dictionary=profiles[asset].duplicate(true)
+		prior.lanes["seed"]=addition.lanes.seed;prior.evidence["seed"]=addition.evidence.seed
+		profiles[asset]=prior
+	return {"profiles":profiles,"digest":(rev7_digest+":"+REV8_SHA256).sha256_text()}

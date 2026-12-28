@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+WOODLAND_SOURCE seed=42891 { "forest_vertices": 2401, "named_vertices": 2401, "pool_vertices": 2401, "sha256": "a5e4001ba8c4e9b902b6ad56338aa0e12bee45e7b89e8aedc340575cd82679dc" } height=373556d3616ffcae28b2c5b0342fd5897c75175888f8bf33d1a543c6d78c1d50
+WOODLAND_SOURCE seed=-72931 { "forest_vertices": 2401, "named_vertices": 2401, "pool_vertices": 2401, "sha256": "5163621cff546d679b6eb50d93dabe4518513eed5f27fc9533792cf6ba6d56c7" } height=4b3e360b67d9af2956e22ec7ff81a8f398126dbc9164e75c121a5f577691e6b6
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=low band=0 us=12673 count=48
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=low band=1 us=18636 count=684
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=low band=2 us=9283 count=684
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=low band=3 us=12661 count=684
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=low band=4 us=72163 count=684
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=balanced band=0 us=10898 count=240
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=balanced band=1 us=202909 count=1728
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=balanced band=2 us=27295 count=1728
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=balanced band=3 us=31227 count=1728
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=balanced band=4 us=26127 count=1728
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=high band=0 us=19879 count=360
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=high band=1 us=176782 count=3100
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=high band=2 us=195890 count=3100
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=high band=3 us=557909 count=3100
+WOODLAND_LAYOUT_HOST_US seed=-72931 profile=high band=4 us=176124 count=3100
+WOODLAND_LAYOUT profile=low band=0 near=48 far=0 ground=24 cells=9 triangles=12208 attempts=52 radius=(2, 3)
+WOODLAND_LAYOUT profile=low band=1 near=48 far=636 ground=24 cells=77 triangles=16024 attempts=815 radius=(3, 5)
+WOODLAND_LAYOUT profile=low band=3 near=0 far=684 ground=24 cells=442 triangles=8136 attempts=750 radius=(8, 13)
+WOODLAND_LAYOUT profile=low band=4 near=0 far=684 ground=24 cells=597 triangles=8136 attempts=747 radius=(10, 15)
+WOODLAND_LAYOUT profile=balanced band=0 near=240 far=0 ground=34 cells=9 triangles=47340 attempts=280 radius=(2, 3)
+WOODLAND_LAYOUT profile=balanced band=1 near=240 far=1488 ground=34 cells=77 triangles=56136 attempts=2271 radius=(3, 5)
+WOODLAND_LAYOUT profile=balanced band=3 near=0 far=1728 ground=34 cells=459 triangles=16080 attempts=1913 radius=(8, 13)
+WOODLAND_LAYOUT profile=balanced band=4 near=0 far=1728 ground=34 cells=651 triangles=16080 attempts=1906 radius=(10, 15)
+WOODLAND_LAYOUT profile=high band=0 near=360 far=0 ground=54 cells=9 triangles=71536 attempts=407 radius=(2, 3)
+WOODLAND_LAYOUT profile=high band=1 near=360 far=2740 ground=54 cells=77 triangles=87976 attempts=3971 radius=(3, 5)
+WOODLAND_LAYOUT profile=high band=3 near=0 far=3100 ground=54 cells=459 triangles=27672 attempts=3424 radius=(8, 13)
+WOODLAND_LAYOUT profile=high band=4 near=0 far=3100 ground=54 cells=651 triangles=27672 attempts=3429 radius=(10, 15)
+NATIVE_MAPPED_WOODLAND checks=189269 failures=0 peak_instances={ "low": 708, "balanced": 1762, "high": 3154 } peak_triangles={ "low": 16024, "balanced": 56136, "high": 87976 } max_attempts=3971 hash=ef014485076c9c3bdeece3ab139ac7b6e8290f656f1baa78e7bad97618f2a32b

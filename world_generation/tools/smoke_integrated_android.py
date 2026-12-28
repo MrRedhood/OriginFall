@@ -31,6 +31,17 @@ def valid_checkpoint(state, day, state_hash, previous_sequence):
             and generation.isdigit() and int(generation)>0 and receipt.get("day")==day
             and receipt.get("pending_days")==0 and receipt.get("hash")==state_hash)
 
+def valid_weather(receipt,state,source="",min_sequence=0):
+    def integer(key,lo,hi):
+        v=receipt.get(key)
+        return type(v) is int and lo<=v<=hi
+    return (receipt.get("schema")==1 and receipt.get("day")==state.get("day") and receipt.get("hash")==state.get("hash") and receipt.get("source")==source and integer("x",-20000000,20000000) and integer("y",-20000000,20000000)
+            and integer("temperature_deci_c",-750,650) and integer("rainfall_mm",0,80) and integer("wind_kmh",3,95) and integer("heat_exposure",0,100) and integer("cold_exposure",0,100)
+            and type(receipt.get("drought")) is bool and type(receipt.get("storm")) is bool
+            and not (receipt["drought"] and (receipt["rainfall_mm"]!=0 or receipt["storm"])) and not (receipt["storm"] and receipt["rainfall_mm"]==0)
+            and integer("particles",0,420) and (receipt["rainfall_mm"]>0 or receipt["particles"]==0)
+            and integer("queries",1,1000000) and integer("state_sequence",min_sequence+1,1000000))
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--apk',type=Path,required=True);p.add_argument('--static-report',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
@@ -87,10 +98,12 @@ def main():
         tap(ready['buttons']['New founders'])
         initial=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,0))
         context["initial"]=initial
+        context["weather_initial"]=wait(process,"ORIGINFALL_NATIVE_WEATHER ",45,lambda r:valid_weather(r,initial))
         screenshot(out/'native_founders_day0.png')
         tap(initial['buttons']['+1 day'])
         day1=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,1))
         context["day1"]=day1
+        context["weather_day1"]=wait(process,"ORIGINFALL_NATIVE_WEATHER ",45,lambda r:valid_weather(r,day1))
         if day1['hash']==initial['hash']:raise RuntimeError('Native simulation hash did not advance')
         tap(day1['buttons']['Save'])
         saved=wait(process,'ORIGINFALL_NATIVE_STATE ',60,lambda x:valid_checkpoint(x,1,day1['hash'],day1['sequence']))
@@ -101,6 +114,7 @@ def main():
         tap(day2['buttons']['Load'])
         restored=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,1) and x['hash']==day1['hash'] and x.get('sequence',0)>day2['sequence'])
         context["restored"]=restored
+        context["weather_restored"]=wait(process,"ORIGINFALL_NATIVE_WEATHER ",45,lambda r:valid_weather(r,restored,min_sequence=day2["sequence"]))
         tap(restored['buttons']['Inspect'])
         # Day-1 screenshot: close-up choice reaches real actor model on loaded native state.
         inspected=wait(process,'ORIGINFALL_NATIVE_STATE ',90,lambda x:valid_founders(x,1) and x.get('inspect_close') is True and x.get('sequence',0)>restored['sequence'])

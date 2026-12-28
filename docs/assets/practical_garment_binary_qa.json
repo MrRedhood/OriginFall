@@ -1,0 +1,35 @@
+{
+  "checks": 1440,
+  "records": [
+    {
+      "id": "CIT-SPC-000001-adult-male-02",
+      "actual_additional_layer_triangles": 540,
+      "triangles": [
+        8974,
+        500
+      ],
+      "bytes": 678676,
+      "old_bytes": 542948
+    },
+    {
+      "id": "CIT-SPC-000001-elder-male-01",
+      "actual_additional_layer_triangles": 576,
+      "triangles": [
+        8870,
+        500
+      ],
+      "bytes": 673264,
+      "old_bytes": 536948
+    },
+    {
+      "id": "CIT-SPC-000001-elder-female-01",
+      "actual_additional_layer_triangles": 566,
+      "triangles": [
+        9084,
+        500
+      ],
+      "bytes": 678532,
+      "old_bytes": 548580
+    }
+  ]
+}

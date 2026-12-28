@@ -1,0 +1,79 @@
+
+=== bake_final.log ===
+BOTANICAL_SEED_MOUND_COVERAGE PRS-000201 0.92746 representative densely layered texture coverage
+BOTANICAL_SEED_ATLAS PRS-000201 nettle 512x512 actual original PBR tiles
+BOTANICAL_SEED_MOUND_COVERAGE PRS-000202 0.92654 representative densely layered texture coverage
+BOTANICAL_SEED_ATLAS PRS-000202 plantain 512x512 actual original PBR tiles
+
+=== create_final.log ===
+BOTANICAL_SEED_LOD PRS-000201 0 1306 739
+BOTANICAL_SEED_LOD PRS-000201 1 294 174
+BOTANICAL_SEED_LOD PRS-000201 2 138 81
+BOTANICAL_SEED_LOD PRS-000202 0 1114 639
+BOTANICAL_SEED_LOD PRS-000202 1 230 142
+BOTANICAL_SEED_LOD PRS-000202 2 74 49
+
+=== render_final.log ===
+BOTANICAL_SEED_RENDER PRS-000201 R0
+BOTANICAL_SEED_RENDER PRS-000201 R1
+BOTANICAL_SEED_RENDER PRS-000201 R2
+BOTANICAL_SEED_RENDER PRS-000201 top
+BOTANICAL_SEED_RENDER PRS-000202 R0
+BOTANICAL_SEED_RENDER PRS-000202 R1
+BOTANICAL_SEED_RENDER PRS-000202 R2
+BOTANICAL_SEED_RENDER PRS-000202 top
+
+=== metadata_verified.log ===
+BOTANICAL_SEED_METADATA_OK 2 exact resource and source-plant records; two actual 128x128 icon bindings
+
+=== binary_verified.log ===
+BOTANICAL_SEED_BINARY PRS-000201 triangles [1306, 294, 138] GLB vertex records [1225, 285, 124]
+BOTANICAL_SEED_BINARY PRS-000202 triangles [1114, 230, 74] GLB vertex records [1047, 223, 70]
+BOTANICAL_SEED_BINARY_QA 105 checks
+
+=== source_verified.log ===
+BOTANICAL_SEED_SOURCE PRS-000201 three exact editable meshes, shared packed PBR
+BOTANICAL_SEED_SOURCE PRS-000202 three exact editable meshes, shared packed PBR
+BOTANICAL_SEED_SOURCE_QA 79 checks
+
+=== etc2_verify.log ===
+ANDROID_TEXTURE_IMPORT verified_actual_etc2_files 6 images 8388600 RGBA8 equivalent bytes 2097312 ETC2 upper bound bytes 1048968 actual compressed import bytes
+
+=== godot_models.log ===
+BOTANICAL_SEED_MODELS_QA checks=3212 failures=0 imported_tiers=6
+
+=== profile_apply.log ===
+4136 exact reference rows; 348204 bytes
+BOTANICAL_SEED_PROFILE_UPDATE 2 exact new resource stock profiles and icon mappings; no canonical catalog or plant-profile mutation
+qa/profile_fixture/world_generation/data/production_catalog.json: OK
+qa/profile_fixture/world_generation/game/data/asset_profiles/PLT.json: OK
+4136 exact reference rows; 348204 bytes
+4136 exact reference rows; 348204 bytes
+BOTANICAL_SEED_PROFILE_UPDATE 0 exact new resource stock profiles and icon mappings; no canonical catalog or plant-profile mutation
+qa/profile_fixture/world_generation/game/data/asset_profiles/PRS.json: OK
+qa/profile_fixture/world_generation/game/data/asset_profiles/index.json: OK
+qa/profile_fixture/world_generation/game/data/asset_profiles/search_index.json: OK
+qa/profile_fixture/world_generation/game/data/resource_icon_bindings.json: OK
+Staged exact 23 verified icon atlases
+
+=== profile_static_verified.log ===
+OriginFall profile coverage: 4104 distinct noncitizen primary assets, 32 dedicated age variants, 4136 profiles, 64 lazy groups; 138 separately checked citizen appearances; 4242 total unique primary visuals
+
+=== verify_botanical_seed_stock_profiles.log ===
+BOTANICAL_SEED_STOCK_PROFILES_QA checks=26 failures=0
+
+=== verify_resource_icons.log ===
+RESOURCE ICON QA references=636 failures=0 cache=2
+
+=== verify_food_profiles.log ===
+FOOD_STOCK_PROFILES_GODOT_PASS 534 profiles; 204 exact resource-backed; 330 explicit no canonical link; 282 exact input/output recipe relations; 4136 search rows; max three profile shards
+
+=== repro_exact.log ===
+BOTANICAL_SEED_REPRO_EXACT PRS-000201 21cc6558a8c08ae83c1f083deb0ea0a5e3d7e4a82f5eb02d6f3edc7bb73eea55
+BOTANICAL_SEED_REPRO_EXACT PRS-000202 bda6506eb77c57884ef7ebd49658991b79a0f3b5233fbc194f8b24d187081bdb
+
+=== profile_validator_negative.log ===
+BOTANICAL_SEED_PROFILE_VALIDATOR_NEGATIVE duplicate-primary rejected
+BOTANICAL_SEED_PROFILE_VALIDATOR_NEGATIVE missing-one-citizen rejected
+BOTANICAL_SEED_PROFILE_VALIDATOR_NEGATIVE all-citizens-removed rejected
+BOTANICAL_SEED_PROFILE_VALIDATOR_NEGATIVE 3/3; exact fixture tracker restored

@@ -32,6 +32,7 @@ var details_button:Button
 var details_close_button:Button
 var details_dialog:AcceptDialog
 var _stock_detail:Label
+var _weather_detail:Label
 var _flow:HFlowContainer
 var _header:HBoxContainer
 var _icons:Dictionary={}
@@ -70,6 +71,8 @@ func configure(parent:Control)->void:
 	time_label=_long_label(content);time_label.name="NativeTimeCaption"
 	_section(content,"Selected camp inventory")
 	_stock_detail=_long_label(content)
+	_section(content,"Local weather")
+	_weather_detail=_long_label(content);_weather_detail.name="NativeWeatherDetail";_weather_detail.text="Native weather unavailable."
 	_section(content,"Latest status")
 	status_label=_long_label(content)
 	_section(content,"World scope")
@@ -146,6 +149,9 @@ func set_active(active:bool)->void:
 func update_play_icon(button:Button,playing:bool)->void:
 	var tex:=icon("pause" if playing else "play")
 	if button.icon!=tex:button.icon=tex
+
+func update_weather(message:String)->void:
+	if _weather_detail.text!=message:_weather_detail.text=message
 
 func update_status(message:String)->void:
 	if status_label.text!=message:status_label.text=message

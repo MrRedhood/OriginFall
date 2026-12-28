@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "phase": "verified_actual_etc2_files",
+  "texture_count": 6,
+  "raw_rgba8_equivalent_with_mips": 8388600,
+  "estimated_etc2_upper_bound_with_mips": 2097312,
+  "actual_etc2_ctex_bytes": 1048968,
+  "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+  "unchanged_source_glb_sha256": true,
+  "ui_icons_untouched": true,
+  "textures": [
+    {
+      "pack": "seed_stock_art/Nettle_Seed_Stock.glb",
+      "image": "seed_stock_art/Nettle_Seed_Stock_albedo.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "92cc420c3b0f73e88c66852ab5aa19f53b8dd17db83a1b535f2097aaf38865a8",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Nettle_Seed_Stock_albedo.png-ae8eef8466aa156d08a8ba3f82869de2.etc2.ctex"
+    },
+    {
+      "pack": "seed_stock_art/Nettle_Seed_Stock.glb",
+      "image": "seed_stock_art/Nettle_Seed_Stock_normal.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "0528fa756678d48abc5bfb404e3bc9c262c4ba2963917c7246e935d3a3c1b054",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Nettle_Seed_Stock_normal.png-6f5b387c3908863d3372946c21d2f113.etc2.ctex"
+    },
+    {
+      "pack": "seed_stock_art/Nettle_Seed_Stock.glb",
+      "image": "seed_stock_art/Nettle_Seed_Stock_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "0b34bb9c99a5568777374a4120c96edb29d6b2832ea5b2820fed7d83ca073ce0",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Nettle_Seed_Stock_roughness.png-d825d5bef572a1238955a6646e200d1c.etc2.ctex"
+    },
+    {
+      "pack": "seed_stock_art/Plantain_Herb_Seed_Stock.glb",
+      "image": "seed_stock_art/Plantain_Herb_Seed_Stock_albedo.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "ea51371126fb1d2ec35cbc09d7c8cb757e49b5930c986873915d69614eaaf0be",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Plantain_Herb_Seed_Stock_albedo.png-58d527b2a7480cbbe09112266de374aa.etc2.ctex"
+    },
+    {
+      "pack": "seed_stock_art/Plantain_Herb_Seed_Stock.glb",
+      "image": "seed_stock_art/Plantain_Herb_Seed_Stock_normal.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "3ffe9588f2c7d316f5c34f4bf81af8db8ee64c07d1afb3e655899bdfb99acb51",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Plantain_Herb_Seed_Stock_normal.png-26c0937460baef9374db97ed6e05614f.etc2.ctex"
+    },
+    {
+      "pack": "seed_stock_art/Plantain_Herb_Seed_Stock.glb",
+      "image": "seed_stock_art/Plantain_Herb_Seed_Stock_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "d1a8d5037393eb798ab360ee3138da8db9904bc0b47fb9d48ff040b60cc1d9e2",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Plantain_Herb_Seed_Stock_roughness.png-56d4ebe4af9fac54914177594fb83049.etc2.ctex"
+    }
+  ]
+}

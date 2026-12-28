@@ -7,7 +7,7 @@
       "description": "A modest hand-woven shallow tray containing mixed dark dried-looking berry pieces, irregular golden wild-fruit bits and warm tan hazelnut kernels. Represents a prepared camp ration stock rather than a modern plated dish, living plant or generic dried forage.",
       "use": "Canonical prepared camp food stock for future food distribution and consumption systems; the current appearance does not introduce nutrition, feeding or shelf-life mechanics.",
       "find": "Stone Age completed communal hearth (BLD-000031) or completed Forest Fruit and Nut Gathering Hut (BLD-000130), using the exact in-game ration routes and owned ingredients. Not a natural gatherable object.",
-      "acquire": "Seven exact canonical game-stock recipes use owned finite ingredients, the appropriate completed station, food.hearth knowledge and allocated manual crew: five small-batch hearth routes, two larger forest-hut packing routes. See the recipe panel for exact game transaction requirements; the visual grants no inventory or work.",
+      "acquire": "Nine exact canonical game-stock recipes use owned finite ingredients, the appropriate completed station, food.hearth knowledge and allocated manual crew: five small-batch hearth routes, four larger forest-hut packing routes. See the recipe panel for exact game transaction requirements; the visual grants no inventory or work.",
       "status": "verified visual; exact canonical game-stock reference, no new operational mechanic",
       "source": "docs/assets/camp_fruit_nut_ration_status.md",
       "resource_id": "camp_fruit_nut_ration",
@@ -19,7 +19,9 @@
         "camp_ration_hickory_nut",
         "camp_ration_pecan",
         "forage_hut_pack_hazelnut",
-        "forage_hut_pack_walnut"
+        "forage_hut_pack_walnut",
+        "forage_hut_pack_brazil_nut",
+        "forage_hut_pack_macadamia_nut"
       ],
       "appearance_role": "prepared_inventory_stock"
     }
@@ -31,7 +33,7 @@
       "description": "Mixed flat wrinkled fruit slices. Standalone harvested or processed stock, not a living plant/animal. The same checked generic dried-fruit appearance is shared by the distinct camp-dried wild forage stock; this is visual reuse only, not a new primary asset or Neolithic stock unlock.",
       "use": "Dried fruit: Dried fruit slices for preserved food inventory.",
       "find": "Mills, ovens, smokehouses, dairies (canonical source planning; not a guaranteed spawned item).",
-      "acquire": "12 exact catalog production recipes at Herbal Drying House. Requires unlocked technology, station availability, actual owned inputs and a committed output transaction. The separate Stone Age camp-dried forage stock has nine small-batch recipes at the communal hearth, using gathered fruit and finite fuel; it is used by four hearth and two forest-hut ration routes. Existing Neolithic dried-fruit recipes stay locked.",
+      "acquire": "12 exact catalog production recipes at Herbal Drying House. Requires unlocked technology, station availability, actual owned inputs and a committed output transaction. The separate Stone Age camp-dried forage stock has thirteen small-batch recipes at the communal hearth, using gathered fruit and finite fuel; it is used by four hearth and four forest-hut ration routes. Existing Neolithic dried-fruit recipes stay locked.",
       "status": "verified exterior visual; gameplay support varies",
       "source": "docs/assets/priority_food_stocks_status.md",
       "source_reference_id": "490",
@@ -74,9 +76,97 @@
           "camp_ration_hickory_nut",
           "camp_ration_pecan",
           "forage_hut_pack_hazelnut",
-          "forage_hut_pack_walnut"
+          "forage_hut_pack_walnut",
+          "camp_dry_wild_fig",
+          "camp_dry_tamarind_pod",
+          "camp_dry_passion_fruit",
+          "camp_dry_sloe",
+          "forage_hut_pack_brazil_nut",
+          "forage_hut_pack_macadamia_nut"
         ]
       }
+    }
+  },
+  "raw_reference_records": {
+    "PFS-000006": {
+      "name": "Fig harvest stock",
+      "category": "Food or ingredient stock visual",
+      "description": "Pear-shaped fig with cut seed-filled cross section. Standalone harvested or processed stock, not a living plant/animal.",
+      "use": "Wild fig: Harvested fruit and ingredient inventory for food or preserves.",
+      "find": "Tropical forests and savannas (canonical source planning; not a guaranteed spawned item).",
+      "acquire": "Exact raw game stock, conditionally gathered from a genuine reachable mature plant in the appropriate flora revision. Owned stock can be consumed as an ingredient in the linked game recipe, not manufactured by tapping the visual. No real-world preparation or nutrition claim.",
+      "status": "verified exterior visual; gameplay support varies",
+      "source": "docs/assets/priority_food_stocks_status.md",
+      "source_reference_id": "16",
+      "source_name": "Wild fig",
+      "design_source": "docs/resource_catalog.md",
+      "resource_id": "wild_fig",
+      "era": "Stone Age",
+      "catalog_use": "Food, trade",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [
+        "camp_dry_wild_fig"
+      ]
+    },
+    "PFS-000008": {
+      "name": "Tamarind pod harvest",
+      "category": "Food or ingredient stock visual",
+      "description": "Curved segmented pods. Standalone harvested or processed stock, not a living plant/animal.",
+      "use": "Tamarind pod: Harvested fruit and ingredient inventory for food or preserves.",
+      "find": "Tropical forests and savannas (canonical source planning; not a guaranteed spawned item).",
+      "acquire": "Exact raw game stock, conditionally gathered from a genuine reachable mature plant in the appropriate flora revision. Owned stock can be consumed as an ingredient in the linked game recipe, not manufactured by tapping the visual. No real-world preparation or nutrition claim.",
+      "status": "verified exterior visual; gameplay support varies",
+      "source": "docs/assets/priority_food_stocks_status.md",
+      "source_reference_id": "19",
+      "source_name": "Tamarind pod",
+      "design_source": "docs/resource_catalog.md",
+      "resource_id": "tamarind_pod",
+      "era": "Stone Age",
+      "catalog_use": "Food, trade",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [
+        "camp_dry_tamarind_pod"
+      ]
+    },
+    "PFS-000013": {
+      "name": "Passion fruit harvest stock",
+      "category": "Food or ingredient stock visual",
+      "description": "Round rind split to show pulp seeds. Standalone harvested or processed stock, not a living plant/animal.",
+      "use": "Passion fruit: Harvested fruit and ingredient inventory for food or preserves.",
+      "find": "Tropical forests and savannas (canonical source planning; not a guaranteed spawned item).",
+      "acquire": "Exact raw game stock, conditionally gathered from a genuine reachable mature plant in the appropriate flora revision. Owned stock can be consumed as an ingredient in the linked game recipe, not manufactured by tapping the visual. No real-world preparation or nutrition claim.",
+      "status": "verified exterior visual; gameplay support varies",
+      "source": "docs/assets/priority_food_stocks_status.md",
+      "source_reference_id": "24",
+      "source_name": "Passion fruit",
+      "design_source": "docs/resource_catalog.md",
+      "resource_id": "passion_fruit",
+      "era": "Stone Age",
+      "catalog_use": "Food, trade",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [
+        "camp_dry_passion_fruit"
+      ]
+    },
+    "PFS-000035": {
+      "name": "Brazil nut stock",
+      "category": "Food or ingredient stock visual",
+      "description": "Wedge-shaped angular pale kernels with skin. Standalone harvested or processed stock, not a living plant/animal.",
+      "use": "Brazil nut: Nut or kernel food-ingredient stock, distinct from growing source.",
+      "find": "Tropical forests and savannas (canonical source planning; not a guaranteed spawned item).",
+      "acquire": "Exact raw game stock, conditionally gathered from a genuine reachable mature plant in the appropriate flora revision. Owned stock can be consumed as an ingredient in the linked game recipe, not manufactured by tapping the visual. No real-world preparation or nutrition claim.",
+      "status": "verified exterior visual; gameplay support varies",
+      "source": "docs/assets/priority_food_stocks_status.md",
+      "source_reference_id": "36",
+      "source_name": "Brazil nut",
+      "design_source": "docs/resource_catalog.md",
+      "resource_id": "brazil_nut",
+      "era": "Stone Age",
+      "catalog_use": "Food, oils",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [
+        "forage_hut_pack_brazil_nut"
+      ]
     }
   }
 }
