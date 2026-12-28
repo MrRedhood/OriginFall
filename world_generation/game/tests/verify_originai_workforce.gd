@@ -19,6 +19,13 @@ func _initialize():
 	assert(api != null)
 	var roles: Array = api.professions()
 	assert(roles.size() >= 500 and roles[0].name=="Doctor")
+	assert(not api.advertise("BUILD-00000002",1,2))
+	owner._records[id].status="building"
+	assert(not api.advertise(id,1,2))
+	assert(api.tick().shifts==0)
+	for row in api.residents(0,800).rows:
+		assert(row.job==null)
+	owner._records[id].status="complete"
 	assert(not api.advertise(id,11,1))
 	assert(api.advertise(id,1,2))
 	assert(not api.advertise(id,1,2))
@@ -53,5 +60,16 @@ func _initialize():
 		assert(r.ok and r.shifts==0 and r==other.tick())
 	for row in api.residents(0,800).rows:
 		assert(row.job==null)
-	print("WORKFORCE_OK roles=",roles.size()," doctors=2 arrival closure replay")
+	owner._records.erase(id)
+	var demolished = Workforce.new()
+	assert(demolished.restore(owner,world,saved))
+	for row in demolished.residents(0,800).rows:
+		if row.job!=null:
+			assert(not row.job.workplace_available and row.job.phase!="Working")
+	for step in 6:
+		var result:Dictionary = demolished.tick()
+		assert(result.ok and result.shifts==0 and result.care==0)
+	for row in demolished.residents(0,800).rows:
+		assert(row.job==null)
+	print("WORKFORCE_OK missing unfinished incompatible demolition roles=",roles.size()," doctors=2 arrival closure replay")
 	quit()

@@ -67,6 +67,12 @@ func _length(planet: Object, path: Array) -> int:
 		return -1
 	return ceili(total)
 
+func _usable(owner: Object, id: String, site: Dictionary) -> bool:
+	if not owner.is_operational(id):
+		return false
+	var b: Dictionary = owner.get_instance(id)
+	return b.get("definition_id") == site.definition and site.path[-1] == [b.lat,b.lon] and not owner.definition(site.definition).is_empty()
+
 func advertise(id: String, role: int, places: int, via: Array = []) -> bool:
 	if not _bound() or not _owner.is_operational(id):
 		return false
@@ -75,6 +81,8 @@ func advertise(id: String, role: int, places: int, via: Array = []) -> bool:
 		return false
 	var b: Dictionary = _owner.get_instance(id)
 	var path := [_hub] + via + [[b.lat,b.lon]]
+	if not _usable(_owner,id,{"definition":b.definition_id,"path":path}):
+		return false
 	var distance := _length(_planet,path)
 	if distance < 1 or (_sites.has(id) and _sites[id].path != path):
 		return false
@@ -89,8 +97,7 @@ func tick() -> Dictionary:
 		return {"ok":false}
 	for id in _sites:
 		var site: Dictionary = _sites[id]
-		var b: Dictionary = _owner.get_instance(id)
-		var valid: bool = _owner.is_operational(id) and b.get("definition_id") == site.definition and site.path[-1] == [b.lat,b.lon]
+		var valid := _usable(_owner,id,site)
 		if valid != site.open:
 			var changed := _call_on(_session,{"op":"availability","building":id.substr(6).to_int(),"open":valid})
 			if not changed.ok:
@@ -120,6 +127,9 @@ func residents(offset: int, limit: int) -> Dictionary:
 			if not _sites.has(id):
 				return {"ok":false}
 			row.job.instance_id = id
+			row.job.workplace_available = _usable(_owner,id,_sites[id])
+			if not row.job.workplace_available and row.job.phase in ["Outbound","Working"]:
+				row.job.phase = "Suspended"
 			row.position_rad = _location(_sites[id].path,row.job.progress)
 	return result
 
@@ -149,9 +159,18 @@ func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
 		if not site is Dictionary or not site.get("path") is Array or _length(planet,site.path) != int(post.meters) or site.path[0] != data.hub:
 			return false
 		var b: Dictionary = owner.get_instance(id)
-		if b.get("definition_id") != post.definition or [b.lat,b.lon] != site.path[-1]:
+		if not b.is_empty() and (b.get("definition_id") != post.definition or [b.lat,b.lon] != site.path[-1]):
 			return false
-		checked[id] = {"path":site.path.duplicate(true),"definition":post.definition,"open":post.open}
+		# Construction is authoritative even when the snapshot predates demolition.
+		if not checked.has(id):
+			var restored := {"path":site.path.duplicate(true),"definition":post.definition}
+			var available := _usable(owner,id,restored)
+			if available != post.open:
+				var change := _call_on(candidate,{"op":"availability","building":int(post.building),"open":available})
+				if not change.ok:
+					return false
+			restored.open = available
+			checked[id] = restored
 	if checked.size() != data.sites.size():
 		return false
 	_session = candidate
