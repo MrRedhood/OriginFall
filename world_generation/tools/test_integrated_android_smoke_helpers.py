@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Test host-side install/stream acceptance only; this is not Android runtime evidence."""
 import json
+import os
 import subprocess
+import struct
+import zlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -43,5 +46,49 @@ class InstallTests(unittest.TestCase):
         self.assertTrue(smoke.valid_founders(base,1))
         for bad in [{'terrain_pending':1},{'terrain_expected':10,'terrain_chunks':10},{'terrain_chunks':0},{'terrain_matches_plan':False},{'visual_nodes':0}]:
             self.assertFalse(smoke.valid_founders({**base,**bad},1))
+
+class RuntimeMatrixTests(unittest.TestCase):
+    def test_exact_checkpoint_receipt(self):
+        h="a"*64
+        good={"day":1,"hash":h,"sequence":8,"checkpoint_receipt":{"generation":"2","day":1,"pending_days":0,"hash":h}}
+        self.assertTrue(smoke.valid_checkpoint(good,1,h,7))
+        for wrong in ({**good,"sequence":7},{**good,"checkpoint_receipt":{}},{**good,"checkpoint_receipt":{**good["checkpoint_receipt"],"hash":"b"*64}}):
+            self.assertFalse(smoke.valid_checkpoint(wrong,1,h,7))
+    def test_actual_png_world_band_parser(self):
+        def chunk(tag,data):
+            return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data)&0xffffffff)
+        width=4;height=4
+        rows=[b"\x00"+bytes([0,0,0,255, 0,0,0,255, 20,40,20,255, 20,40,20,255]) for _ in range(height)]
+        png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",width,height,8,6,0,0,0))+chunk(b"IDAT",zlib.compress(b"".join(rows)))+chunk(b"IEND",b"")
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"screen.png";path.write_bytes(png)
+            m=common.screenshot_world_pixels(path)
+            self.assertEqual(m["pixels"],8);self.assertEqual(m["exact_black_fraction"],.5)
+            self.assertEqual(m["median_luma"],0)
+            path.write_bytes(b"bad")
+            with self.assertRaises(ValueError):common.screenshot_world_pixels(path)
+    def test_launcher_receipts(self):
+        self.assertFalse(common.launch_failed("Starting: Intent{...}\nStatus: ok\nActivity: ..."))
+        self.assertTrue(common.launch_failed("Error type 3\nError: Activity class does not exist."))
+        self.assertTrue(common.launch_failed("Status: timeout"))
+    def test_all_advertised_attempts_and_nonzero_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            fake=root/"python3"
+            fake.write_text("#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$MATRIX_RECEIPT\"\ncase \"$*\" in *arm64-v8a*) exit 3;; esac\nexit 0\n")
+            fake.chmod(0o755)
+            env=dict(os.environ,PATH=str(root)+os.pathsep+os.environ["PATH"],MATRIX_RECEIPT=str(root/"calls"))
+            script=Path(__file__).with_name("run_android_runtime_matrix.sh")
+            result=subprocess.run(["bash",str(script),"30",str(root/"apk"),str(root/"out")],env=env,check=False)
+            self.assertEqual(result.returncode,1)
+            lines=(root/"calls").read_text().splitlines()
+            self.assertEqual(len(lines),3)
+            self.assertIn("x86_64",lines[0])
+            self.assertIn("arm64-v8a",lines[1])
+            self.assertIn("armeabi-v7a",lines[2])
+            (root/"calls").unlink()
+            result=subprocess.run(["bash",str(script),"24",str(root/"apk"),str(root/"out")],env=env,check=False)
+            self.assertEqual(result.returncode,0)
+            self.assertEqual(len((root/"calls").read_text().splitlines()),1)
 
 if __name__=='__main__':unittest.main()

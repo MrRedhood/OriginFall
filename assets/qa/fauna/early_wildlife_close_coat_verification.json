@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "quality": "optional single selected near-inspection close tier; no default animal mesh, skin, source texture, native clip or registry changes",
+  "new_primary_count": 0,
+  "model_count": 3,
+  "binary_checks": 13929,
+  "reopened_blender_source_checks": 108,
+  "godot_import_runtime_checks": 3775,
+  "all_automated_assertions": 17812,
+  "actual_skin_point_samples": 92775,
+  "minimum_points_per_pose": 280,
+  "max_close_vs_standard_sampled_extent_ratio": 0.99800852811151,
+  "native_clips_sampled": 45,
+  "texture_imports": {
+    "actual_etc2_ctex_bytes": 4719180,
+    "raw_rgba8_equivalent_mip_bytes": 37748724,
+    "actual_mipmapped_etc2_count": 9
+  },
+  "actual_android_platform_resource_pack": {
+    "regular_only_bytes": 4586780,
+    "regular_plus_close_bytes": 10830800,
+    "incremental_bytes": 6244020,
+    "baseline_sha256": "727138e8dcaaff7ab156dd040478f4d9ac4b5208be8165cebc43122a6fc3a34f",
+    "with_close_sha256": "89a8b872919ae872fa6d15711b1430b7557b3d0e8336d97e730ee979b8f5e0b5",
+    "actual_exported_etc2_resources": true,
+    "note": "Measured Android-targeted PCK resource payload, not a signed APK or actual device runtime. Full APK ZIP size depends on final packaging."
+  },
+  "rows": [
+    {
+      "id": "FAU-000029",
+      "close_glb_bytes": 2295528,
+      "triangle_count": 8136,
+      "glb_vertex_count": 5473,
+      "actual_godot_imported_vertices": 5492,
+      "actual_etc2_mip_bytes": 1573060,
+      "actual_imported_scene_bytes": 518656,
+      "rgba8_equivalent_mips": 12582908,
+      "packed_source_blend_bytes": 2827114,
+      "native_clip_count": 15,
+      "exact_native_channels": 1125
+    },
+    {
+      "id": "FAU-000030",
+      "close_glb_bytes": 1845568,
+      "triangle_count": 8142,
+      "glb_vertex_count": 5843,
+      "actual_godot_imported_vertices": 5915,
+      "actual_etc2_mip_bytes": 1573060,
+      "actual_imported_scene_bytes": 488451,
+      "rgba8_equivalent_mips": 12582908,
+      "packed_source_blend_bytes": 3375948,
+      "native_clip_count": 15,
+      "exact_native_channels": 1125
+    },
+    {
+      "id": "FAU-000031",
+      "close_glb_bytes": 2396064,
+      "triangle_count": 8172,
+      "glb_vertex_count": 5286,
+      "actual_godot_imported_vertices": 5292,
+      "actual_etc2_mip_bytes": 1573060,
+      "actual_imported_scene_bytes": 510362,
+      "rgba8_equivalent_mips": 12582908,
+      "packed_source_blend_bytes": 5219603,
+      "native_clip_count": 15,
+      "exact_native_channels": 1125
+    }
+  ],
+  "render_review": "Six actual matched 510x390 Cycles render frames visually inspected; original dark low-detail coat compared to updated short directional bristles/fur and preserved anatomy. Initial overlong high-contrast stripes revised. Full-size side/head review supplementary.",
+  "physical_android_fps": "unverified; no performance guarantee",
+  "apk_size": "Android-target PCK delta measured; signed APK delta not measured in this environment",
+  "actual_android_platform_zip_resource_pack": {
+    "regular_only_bytes": 4576962,
+    "regular_plus_close_bytes": 8443859,
+    "incremental_bytes": 3866897,
+    "new_compressed_etc2_bytes": 2347358,
+    "new_compressed_scene_bytes": 1511246,
+    "note": "Measured export resource ZIP, not signed APK."
+  }
+}

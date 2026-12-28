@@ -1,0 +1,72 @@
+{
+  "runtime.json": {
+    "schema": 1,
+    "api": 24,
+    "apk_abi": "x86_64",
+    "device_primary_abi": "x86_64",
+    "emulator": true,
+    "translated_execution": false,
+    "physical_android": false,
+    "apk_sha256": "19ec878b4dbbda61e2219d2cb089673072cf82bd68d9cfb9c92a625b928839a6",
+    "originai_ref": "755e27c80d099bd76c646f42335fc87c7633245d",
+    "ok": false,
+    "status": "failed",
+    "error": "Timed out waiting for ORIGINFALL_NATIVE_STATE "
+  },
+  "workflow_run": 52363979542,
+  "artifact": 18080205771,
+  "source_commit": "be5bbf4a91909839765ef401d1413a81fe4c0ec1",
+  "actual_state_markers": [
+    {
+      "sequence": 3,
+      "day": -1,
+      "population": -1,
+      "hash": "",
+      "status": "Start a canonical native local world or load its checkpoint.",
+      "terrain_chunks": 0,
+      "terrain_expected": 0,
+      "visual_nodes": 0
+    },
+    {
+      "sequence": 4,
+      "day": 0,
+      "population": 5,
+      "hash": "b08f434cd1bdf16b6d1e58bd77beb0c4a96c5bd416c55ed6942a7363f1113833",
+      "status": "Five founders arrive without supplies \u2022 voluntary camp planning enabled",
+      "terrain_chunks": 4,
+      "terrain_expected": 4,
+      "visual_nodes": 0
+    },
+    {
+      "sequence": 5,
+      "day": 0,
+      "population": 5,
+      "hash": "b08f434cd1bdf16b6d1e58bd77beb0c4a96c5bd416c55ed6942a7363f1113833",
+      "status": "Five founders arrive without supplies \u2022 voluntary camp planning enabled",
+      "terrain_chunks": 4,
+      "terrain_expected": 4,
+      "visual_nodes": 1
+    },
+    {
+      "sequence": 6,
+      "day": 1,
+      "population": 5,
+      "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+      "status": "Completed-day native view \u2022 5 represented, 0 unsupported",
+      "terrain_chunks": 4,
+      "terrain_expected": 4,
+      "visual_nodes": 1
+    },
+    {
+      "sequence": 7,
+      "day": 1,
+      "population": 5,
+      "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+      "status": "Saved completed day 1; time paused",
+      "terrain_chunks": 4,
+      "terrain_expected": 4,
+      "visual_nodes": 1
+    }
+  ],
+  "renderer_failure": "SceneShaderGLES3: Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261); actual x86 SwiftShader guest. Entry point verification is not clean rendering verification."
+}

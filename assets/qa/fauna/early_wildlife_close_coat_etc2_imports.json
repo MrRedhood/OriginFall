@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "phase": "verified_actual_etc2_files",
+  "texture_count": 9,
+  "raw_rgba8_equivalent_with_mips": 37748724,
+  "estimated_etc2_upper_bound_with_mips": 9437424,
+  "actual_etc2_ctex_bytes": 4719180,
+  "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+  "unchanged_source_glb_sha256": true,
+  "ui_icons_untouched": true,
+  "textures": [
+    {
+      "pack": "animal_assets/close/WildBoar_close.glb",
+      "image": "animal_assets/close/WildBoar_close_WildBoar_close_albedo.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "54a8e3c5fd30e139849dfaa88de4e8da724c75d5a578f1aa2f425360b97c13f6",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/WildBoar_close_WildBoar_close_albedo.png-af5ec2e4f6211678cb41fda36c71be1e.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/WildBoar_close.glb",
+      "image": "animal_assets/close/WildBoar_close_WildBoar_close_normal.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "d2748c6d52b84613d205f68441d6bc3a503e217a7883dda34e1ecb13605c9ac9",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/WildBoar_close_WildBoar_close_normal.png-1e4a824ac2ac37240479fda65c5f1e20.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/WildBoar_close.glb",
+      "image": "animal_assets/close/WildBoar_close_WildBoar_close_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "439e2107c0716dd71818eb5d784674882972562bdc11d7a3f8b2dd9e59eaef5b",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/WildBoar_close_WildBoar_close_roughness.png-19cd90d7210a5cdae73de12c1db5c1f8.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Deer_close.glb",
+      "image": "animal_assets/close/Deer_close_Deer_close_albedo.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "185f6bdbd893c12675222f64a4936e73d0323a5b9b810c077e7b951444a99f24",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Deer_close_Deer_close_albedo.png-3b6e0654424034302be43d0c866fd909.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Deer_close.glb",
+      "image": "animal_assets/close/Deer_close_Deer_close_normal.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "ac8efab4a6d8daf254cb81c4f4e512214f42406704f5177c2988a0f5ca9232e3",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Deer_close_Deer_close_normal.png-d73eba1674d9ecdb5c0beb2dcf44d465.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Deer_close.glb",
+      "image": "animal_assets/close/Deer_close_Deer_close_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "b6ab8bb4af70a15fd3732e95f9ed8e47997a4fcaf6b699748c9580281f472a7f",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Deer_close_Deer_close_roughness.png-5f142b35b2bec141ad1836727d419bda.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Rabbit_close.glb",
+      "image": "animal_assets/close/Rabbit_close_Rabbit_close_albedo.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "e592efc37e14c0b1e9944ab89a676ce1f62eed267eade638b0c1e27ebc831cb6",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Rabbit_close_Rabbit_close_albedo.png-604bcf6e99a27988e961f9d06c2864d8.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Rabbit_close.glb",
+      "image": "animal_assets/close/Rabbit_close_Rabbit_close_normal.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "7798741e0c8fec43f6694c3a8d2af2132bc63a6c15851f9af0bd071168b04066",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Rabbit_close_Rabbit_close_normal.png-190a78b2b458bc163a3a6ce232643e0c.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Rabbit_close.glb",
+      "image": "animal_assets/close/Rabbit_close_Rabbit_close_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "48b6c89c02418d22570d367fa52fe746e100b9ba91a22de27099628e3d248c0c",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Rabbit_close_Rabbit_close_roughness.png-fd41f705ef65aefd8890931b26704f73.etc2.ctex"
+    }
+  ]
+}

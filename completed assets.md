@@ -4782,3 +4782,5 @@ Distinct age-specific visual models and motions; no additional simulated people 
 | ✅ | PMC-000256 | Illuminated research folio | [Verified original Blender art](docs/assets/magic_visuals_status.md) |
 
 ✅ All ten named MAG-001–MAG-010 animated reference effects verified; only the folio is a new physical primary. Nine effect-only queue entries and three shared physical anchors do not increase the primary count. No automatic gameplay triggers.
+
+✅ Optional high-detail coat/geometry refinements: FAU-000029 wild boar, FAU-000030 deer, FAU-000031 rabbit. [Verified close-only variants](docs/assets/early_wildlife_close_coat_status.md); existing three primary IDs unchanged, not counted again.

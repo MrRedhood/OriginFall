@@ -6,6 +6,7 @@ const PREVIOUS="res://tests/fixtures/production_catalog_457.json"
 const EXACT_461="res://tests/fixtures/production_catalog_461.json"
 const EXACT_464="res://tests/fixtures/production_catalog_464.json"
 const EXACT_476="res://tests/fixtures/production_catalog_476.json"
+const EXACT_484="res://tests/fixtures/production_catalog_484.json"
 const FIXTURE="res://tests/fixtures/production_364_progressed.json"
 var failures:=0
 func check(v:bool,msg:String)->void:
@@ -21,11 +22,11 @@ func same(a:Dictionary,b:Dictionary)->bool:
 	a.erase("catalog_digest");b.erase("catalog_digest")
 	return JSON.stringify(a,"",true,true)==JSON.stringify(b,"",true,true)
 func run()->void:
-	var old=Catalog.new(OLD);var previous=Catalog.new(PREVIOUS);var latest_ancestor=Catalog.new(EXACT_461);var prior464=Catalog.new(EXACT_464);var prior476=Catalog.new(EXACT_476);var current=Catalog.new()
-	check(old.valid and previous.valid and latest_ancestor.valid and prior464.valid and prior476.valid and current.valid,"Both actual catalogs validate")
+	var old=Catalog.new(OLD);var previous=Catalog.new(PREVIOUS);var latest_ancestor=Catalog.new(EXACT_461);var prior464=Catalog.new(EXACT_464);var prior476=Catalog.new(EXACT_476);var prior484=Catalog.new(EXACT_484);var current=Catalog.new()
+	check(old.valid and previous.valid and latest_ancestor.valid and prior464.valid and prior476.valid and prior484.valid and current.valid,"Both actual catalogs validate")
 	if not old.valid or not current.valid:quit(1);return
-	check(old.list_recipes().size()==364 and previous.list_recipes().size()==457 and latest_ancestor.list_recipes().size()==461 and prior464.list_recipes().size()==464 and prior476.list_recipes().size()==476 and current.list_recipes().size()==484,"Exact baseline and expansion")
-	check(current.accepts_save_digest(old.digest) and current.accepts_save_digest(previous.digest) and current.accepts_save_digest(latest_ancestor.digest) and current.accepts_save_digest(prior464.digest) and current.accepts_save_digest(prior476.digest) and current.compatibility_errors.is_empty(),"Exact additive historical semantics: "+str(current.compatibility_errors))
+	check(old.list_recipes().size()==364 and previous.list_recipes().size()==457 and latest_ancestor.list_recipes().size()==461 and prior464.list_recipes().size()==464 and prior476.list_recipes().size()==476 and prior484.list_recipes().size()==484 and current.list_recipes().size()==490,"Exact baseline and expansion")
+	check(current.accepts_save_digest(old.digest) and current.accepts_save_digest(previous.digest) and current.accepts_save_digest(latest_ancestor.digest) and current.accepts_save_digest(prior464.digest) and current.accepts_save_digest(prior476.digest) and current.accepts_save_digest(prior484.digest) and current.compatibility_errors.is_empty(),"Exact additive historical semantics: "+str(current.compatibility_errors))
 	var e=Production.new(old)
 	check(e.credit_external("oak_log",50,"source:oak") and e.credit_external("spring_water",10,"source:water"),"Old stock")
 	check(e.reserve_inputs({"oak_log":3},"build:consumed") and e.consume_reservation("build:consumed"),"Old consumption")
@@ -127,12 +128,55 @@ func run()->void:
 	check(new484.credit_external("river_pebble",10,"484:pebbles") and new484.start("starter_hand_grade_river_gravel","484:new","BLD-000031",["stone.aggregate"],1,"Stone Age","station:hearth"),"484-specific actual recipe")
 	var forged476:Dictionary=new484.snapshot();forged476.catalog_digest=prior476.digest
 	check(not dest476.restore(forged476),"476 digest cannot contain 484-only job")
+	# Exact 484 starting snapshot now adds two new resource IDs. Preserve
+	# every old resource definition and an actual pending partial-hour job.
+	var source484=Production.new(prior484)
+	check(source484.credit_external("river_pebble",20,"484:pebbles") and source484.credit_external("oak_branch",5,"484:branches"),"Exact 484 real finite recipe inputs")
+	check(source484.start("starter_hand_grade_river_gravel","484:completed","BLD-000031",["stone.aggregate"],1,"Stone Age","station:h1"),"484-only job runs")
+	advance(source484,12,1)
+	check(source484.job("484:completed").status=="completed","Exact 484 completed job")
+	check(source484.start("starter_hand_grade_river_gravel","484:pending","BLD-000031",["stone.aggregate"],1,"Stone Age","station:h1") and source484.start("starter_hand_split_oak_branch","484:pending2","BLD-000031",["wood.basic"],1,"Stone Age","station:h2"),"484-only pending jobs")
+	check(not source484.advance_budget(13,1).complete,"484 actual partial hour")
+	var snap484:Dictionary=JSON.parse_string(JSON.stringify(source484.snapshot(),"",true,true))
+	var dest484=Production.new(current)
+	check(dest484.restore(snap484) and same(source484.snapshot(),dest484.snapshot()),"Exact 484 resource subset and partial save migration")
+	advance(source484,24,1);advance(dest484,24,100)
+	check(same(source484.snapshot(),dest484.snapshot()) and dest484.audit().valid,"Exact 484 resumable deterministic continuation")
+	for ancestor in [old,previous,latest_ancestor,prior464,prior476,prior484]:
+		check(current.save_resource_allowed(ancestor.digest,"hazelnut") and not current.save_resource_allowed(ancestor.digest,"camp_dried_wild_forage") and not current.save_resource_allowed(ancestor.digest,"camp_fruit_nut_ration"),"Old digest exact resource subset "+ancestor.digest)
+	var new490=Production.new(current)
+	check(new490.credit_external("wild_pear",6,"490:pear") and new490.credit_external("dry_firewood",1,"490:fuel") and new490.start("camp_dry_wild_pear","490:new","BLD-000031",["food.hearth"],1,"Stone Age","station:hearth"),"490 actual new recipe")
+	var forged484:Dictionary=new490.snapshot();forged484.catalog_digest=prior484.digest
+	check(not dest484.restore(forged484),"484 digest rejects 490-only pending recipe")
+	# Generic trusted external-credit API is fixture-only here; a real old
+	# save may not claim an ID introduced in the new catalog, even if conserved.
+	var raw=Production.new(current)
+	check(raw.credit_external("camp_dried_wild_forage",3,"490:new:resource"),"Actual validated current resource for adversarial save fixture")
+	var old_stock:Dictionary=raw.snapshot();old_stock.catalog_digest=prior484.digest
+	check(not dest484.restore(old_stock),"Old digest rejects new canonical inventory resource")
+	check(raw.reserve_inputs({"camp_dried_wild_forage":3},"fixture:held") and raw.consume_reservation("fixture:held"),"Fixture new stock consumed, old save inventory now empty")
+	var old_external:Dictionary=raw.snapshot();old_external.catalog_digest=prior484.digest
+	check(not dest484.restore(old_external),"Old digest rejects new resource hidden only in consumed external receipt")
+	var old_released:Dictionary=Production.new(prior484).snapshot()
+	old_released.reservations["fixture:released"]={"status":"released","requirements":{"camp_fruit_nut_ration":1},"hour":0}
+	check(not dest484.restore(old_released),"Old digest rejects new resource hidden in released non-recipe reservation")
+	# Changing only truly added metadata keeps older subsets valid; changing
+	# a single historical resource's definition invalidates all old digests.
+	var subset_changed:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/production_catalog.json"))
+	subset_changed.resources.camp_dried_wild_forage.uses="new definition changed for QA"
+	var subset_file=FileAccess.open("user://food_resource_subset_test.json",FileAccess.WRITE);subset_file.store_string(JSON.stringify(subset_changed,"",true,true));subset_file.close()
+	var subset_catalog=Catalog.new("user://food_resource_subset_test.json")
+	check(subset_catalog.valid and subset_catalog.accepts_save_digest(prior484.digest) and subset_catalog.compatibility_errors.is_empty(),"Truly added resource metadata not part of historical subsets")
+	subset_changed.resources.wild_pear.uses="old definition changed for QA"
+	subset_file=FileAccess.open("user://food_resource_subset_changed_old_test.json",FileAccess.WRITE);subset_file.store_string(JSON.stringify(subset_changed,"",true,true));subset_file.close()
+	var historical_changed=Catalog.new("user://food_resource_subset_changed_old_test.json")
+	check(historical_changed.valid and not historical_changed.accepts_save_digest(prior484.digest) and not historical_changed.accepts_save_digest(old.digest),"Changed historical resource metadata rejects ancestor")
 	var changed:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/production_catalog.json"))
 	for r in changed.recipes:
 		if r.id=="split_oak_log":r.min_hours+=1
 	var f=FileAccess.open("user://production_altered_test.json",FileAccess.WRITE);f.store_string(JSON.stringify(changed,"",true,true));f.close()
 	var altered=Catalog.new("user://production_altered_test.json")
-	check(altered.valid and not altered.accepts_save_digest(old.digest) and not altered.accepts_save_digest(previous.digest) and not altered.accepts_save_digest(latest_ancestor.digest) and not altered.accepts_save_digest(prior464.digest) and not altered.accepts_save_digest(prior476.digest),"Changed valid recipe rejects historical digest")
+	check(altered.valid and not altered.accepts_save_digest(old.digest) and not altered.accepts_save_digest(previous.digest) and not altered.accepts_save_digest(latest_ancestor.digest) and not altered.accepts_save_digest(prior464.digest) and not altered.accepts_save_digest(prior476.digest) and not altered.accepts_save_digest(prior484.digest),"Changed valid recipe rejects historical digest")
 	check(not Production.new(altered).restore(historic),"No unsafe semantic migration")
 	print("ADDITIVE_QA: old=",old.digest," current=",current.digest," preserved_state=",JSON.stringify(resumed.snapshot(),"",true,true).sha256_text()," failures=",failures)
 	quit(1 if failures else 0)

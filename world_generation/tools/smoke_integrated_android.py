@@ -23,6 +23,14 @@ def valid_founders(state,day):
             and state.get('renderer')=='gl_compatibility' and state.get('os')=='Android'
             and re.fullmatch(r'[a-fA-F0-9]{64}',state.get('hash','')) is not None)
 
+def valid_checkpoint(state, day, state_hash, previous_sequence):
+    receipt=state.get("checkpoint_receipt") or {}
+    generation=receipt.get("generation")
+    return (state.get("day")==day and state.get("hash")==state_hash
+            and state.get("sequence",0)>previous_sequence and isinstance(generation,str)
+            and generation.isdigit() and int(generation)>0 and receipt.get("day")==day
+            and receipt.get("pending_days")==0 and receipt.get("hash")==state_hash)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--apk',type=Path,required=True);p.add_argument('--static-report',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
@@ -36,7 +44,7 @@ def main():
     api=int(getprop('ro.build.version.sdk'));primary=getprop('ro.product.cpu.abi')
     if api!=24 or primary!='x86_64' or getprop('ro.kernel.qemu') not in ('1','true'):
         raise RuntimeError('Dedicated native x86_64 API24 emulator required; never a physical phone')
-    context={'schema':1,'api':api,'apk_abi':'x86_64','device_primary_abi':primary,'emulator':True,'translated_execution':False,'physical_android':False,'apk_sha256':report['sha256'],'originai_ref':report['originai_ref']}
+    context={'schema':1,'api':api,'emulator_gpu_request':'swangle','guest_opengles_version_property':getprop('ro.opengles.version'),'apk_abi':'x86_64','device_primary_abi':primary,'emulator':True,'translated_execution':False,'physical_android':False,'apk_sha256':report['sha256'],'originai_ref':report['originai_ref']}
     process=''
     started=time.monotonic()
     try:
@@ -71,7 +79,7 @@ def main():
         day1=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,1))
         if day1['hash']==initial['hash']:raise RuntimeError('Native simulation hash did not advance')
         tap(day1['buttons']['Save'])
-        saved=wait(process,'ORIGINFALL_NATIVE_STATE ',60,lambda x:x.get('day')==1 and str(x.get('status','')).startswith('Native checkpoint generation '))
+        saved=wait(process,'ORIGINFALL_NATIVE_STATE ',60,lambda x:valid_checkpoint(x,1,day1['hash'],day1['sequence']))
         tap(saved['buttons']['+1 day'])
         day2=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,2))
         tap(day2['buttons']['Load'])
@@ -82,7 +90,7 @@ def main():
         screenshot(out/'native_restored_day1.png')
         frame_sample=wait(process,'ORIGINFALL_NATIVE_FRAME_SAMPLE ',90,lambda x:x.get('hash')==restored['hash'] and x.get('day')==1 and x.get('sample_count',0)>0 and x.get('window_ms',0)>=8000)
         logs=logs_for_pid(process)
-        if re.search(r'(SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|Unable to load GDExtension)',logs):raise RuntimeError('Native game reported runtime failure')
+        if re.search(r'(SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|Unable to load GDExtension|SceneShaderGLES3: Program linking failed|Fragment shader active uniforms exceed)',logs):raise RuntimeError('Native game reported runtime/renderer failure; exact PID log retained')
         mem=shell('dumpsys','meminfo',APP,timeout=60);(out/'meminfo.txt').write_text(mem)
         match=re.search(r'TOTAL PSS:\s*(\d+)',mem) or re.search(r'^\s*TOTAL\s+(\d+)',mem,re.M)
         context.update(ok=True,status='runtime_verified',initial=initial,day1=day1,day2=day2,restored=restored,inspected=inspected,frame_observation=frame_sample,save=saved,total_pss_kib=int(match.group(1)) if match else None,elapsed_s=round(time.monotonic()-started,3),test_path='actual APK install and adb menu/touch -> five canonical founders -> advance day -> save -> advance -> restore same native hash')

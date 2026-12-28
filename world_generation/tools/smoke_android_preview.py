@@ -9,6 +9,8 @@ import json
 import hashlib
 from pathlib import Path
 import re
+import struct
+import zlib
 import subprocess
 import time
 
@@ -71,6 +73,57 @@ def screenshot(path):
         r=subprocess.run(["adb","exec-out","screencap","-p"],stdout=out,stderr=subprocess.PIPE,check=False,timeout=30)
     if r.returncode!=0 or path.stat().st_size<1000:raise RuntimeError("Emulator screenshot failed")
 
+def screenshot_world_pixels(path):
+    """Inspect the known fixed-seed unobstructed world band, no image dependency.
+    ADB screenshots are ordinary non-interlaced 8-bit RGB/RGBA PNG. Reject
+    unsupported/corrupt format explicitly rather than claiming visual success.
+    """
+    if path.stat().st_size>64*1024*1024:raise ValueError("Screenshot exceeds bounded input size")
+    blob=path.read_bytes()
+    if blob[:8]!=b"\x89PNG\r\n\x1a\n":raise ValueError("Not an ADB PNG screenshot")
+    offset=8;pixels=[];width=height=channels=0
+    while offset+12<=len(blob):
+        size=struct.unpack_from(">I",blob,offset)[0]
+        tag=blob[offset+4:offset+8];data=blob[offset+8:offset+8+size]
+        if len(data)!=size:raise ValueError("Truncated screenshot")
+        if tag==b"IHDR":
+            width,height,depth,kind,compression,filter_method,interlace=struct.unpack(">IIBBBBB",data)
+            channels={2:3,6:4}.get(kind,0)
+            if not channels or depth!=8 or compression or filter_method or interlace or not 1<=width<=4096 or not 1<=height<=4096:
+                raise ValueError("Unsupported screenshot PNG geometry")
+        elif tag==b"IDAT":pixels.append(data)
+        elif tag==b"IEND":break
+        offset+=size+12
+    if not channels:raise ValueError("Missing PNG header")
+    stride=width*channels;expected=(stride+1)*height
+    inflater=zlib.decompressobj();raw=inflater.decompress(b"".join(pixels),expected+1)
+    if len(raw)!=expected or not inflater.eof or inflater.unconsumed_tail:raise ValueError("Unexpected screenshot pixel data size")
+    previous=bytearray(stride);black=total=0;histogram=[0]*256
+    y0=int(height*.294);y1=int(height*.81875)
+    def paeth(a,b,c):
+        p=a+b-c;pa=abs(p-a);pb=abs(p-b);pc=abs(p-c)
+        return a if pa<=pb and pa<=pc else b if pb<=pc else c
+    for y in range(height):
+        base=y*(stride+1);filter_id=raw[base];row=bytearray(raw[base+1:base+1+stride])
+        if filter_id>4:raise ValueError("Unsupported PNG filter")
+        if filter_id:
+            for i in range(stride):
+                left=row[i-channels] if i>=channels else 0
+                above=previous[i];diagonal=previous[i-channels] if i>=channels else 0
+                predictor=left if filter_id==1 else above if filter_id==2 else (left+above)//2 if filter_id==3 else paeth(left,above,diagonal)
+                row[i]=(row[i]+predictor)&255
+        if y0<=y<y1:
+            for x in range(0,stride,channels):
+                r,g,b=row[x:x+3];black+=int(r==g==b==0);total+=1
+                histogram[(54*r+183*g+19*b)//256]+=1
+        previous=row
+    if not total:raise ValueError("No world pixels")
+    middle=(total+1)//2;count=0;median=0
+    for value,n in enumerate(histogram):
+        count+=n
+        if count>=middle:median=value;break
+    return {"width":width,"height":height,"crop_y":[y0,y1],"pixels":total,"exact_black_fraction":round(black/total,6),"median_luma":median}
+
 def install_checked_apk(apk,out):
     """API24 predates modern install streaming. Separate transfer and PM work.
     Record both durations and guest capacity; fail explicitly at either stage.
@@ -107,6 +160,9 @@ def install_checked_apk(apk,out):
         try:shell('rm','-f',remote,timeout=30,check=False)
         except Exception as exc:(out/'install-cleanup-error.txt').write_text(str(exc))
 
+def launch_failed(receipt):
+    return re.search(r"(?m)^(Error|Exception|Status: (?!ok\b))", receipt) is not None
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--apk",type=Path,required=True)
@@ -123,7 +179,7 @@ def main():
     primary=getprop("ro.product.cpu.abi")
     native_bridge=getprop("ro.dalvik.vm.native.bridge")
     translated=abi!=primary
-    context={"schema":1,"api":api,"device_model":getprop("ro.product.model"),"device_primary_abi":primary,"device_abis":abi_list,"apk_abi":abi,"native_bridge":native_bridge,"translated_execution":translated,"emulator":True,"physical_android":False}
+    context={"schema":1,"api":api,"emulator_gpu_request":"swangle","guest_opengles_version_property":getprop("ro.opengles.version"),"device_model":getprop("ro.product.model"),"device_primary_abi":primary,"device_abis":abi_list,"apk_abi":abi,"native_bridge":native_bridge,"translated_execution":translated,"emulator":True,"physical_android":False}
     if api!=a.expected_api:raise RuntimeError(f"Unexpected emulator API: {api}")
     if getprop("ro.kernel.qemu") not in ("1","true"):
         raise RuntimeError("This script is only for the explicitly created CI emulator, not a connected user's real phone.")
@@ -135,6 +191,7 @@ def main():
             print("ANDROID_RUNTIME_UNSUPPORTED",abi,reason);return
         raise RuntimeError(reason)
     current_pid=""
+    launched=False
     try:
         # Disposable emulator, never a physical phone. Clean old debug instance.
         if shell("pm","list","packages",APP).strip():
@@ -144,12 +201,19 @@ def main():
             if hashlib.file_digest(f,"sha256").hexdigest()!=static.get("sha256"):raise RuntimeError("APK differs from checked artifact")
         install_checked_apk(a.apk,a.output)
         adb("logcat","-c")
-        shell("am","start","-W","-n",APP+"/"+static["launcher_activity"],timeout=120)
+        # Keep the actual launcher receipt even if a translated process crashes
+        # before pidof can observe it. Previous reports could not diagnose
+        # ARM64 translation startup because the PID never existed long enough.
+        launched=True
+        launch_result=shell("am","start","-W","-n",APP+"/"+static["launcher_activity"],timeout=120)
+        (a.output/"launch.txt").write_text(launch_result)
+        if launch_failed(launch_result):
+            raise RuntimeError("Activity launcher reported failure: "+launch_result[-400:])
         start=time.monotonic()
         while time.monotonic()-start<45 and not current_pid:
             current_pid=pid()
             if not current_pid:time.sleep(.4)
-        if not current_pid:raise RuntimeError("Installed developer preview never started a process")
+        if not current_pid:raise RuntimeError("Installed developer preview did not retain a process after launch; inspect startup logcat and package ABI receipts")
         home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+90)
         screenshot(a.output/"menu_home.png")
         tap(home["play"])
@@ -171,10 +235,18 @@ def main():
         if report.get("missing_packs")!=0 or report.get("chunks")!=report.get("expected_chunks") or report.get("rendered_animals",0)<=0 or not report.get("workshop_ready"):
             raise RuntimeError(f"Scene not fully settled: {report}")
         screenshot(a.output/"reference_world.png")
+        visual=screenshot_world_pixels(a.output/"reference_world.png")
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)
-        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New; actual seeded world rendered","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"})
+        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New; actual seeded world rendered","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
+        logs=logs_for_pid(current_pid)
+        if visual["exact_black_fraction"]>0.20:
+            context["startup_verified"]=True
+            raise RuntimeError("Fixed-seed world screenshot contains excessive black rendered pixels: "+str(visual))
+        if re.search(r"(SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|SceneShaderGLES3: Program linking failed|Fragment shader active uniforms exceed)",logs):
+            context["startup_verified"]=True
+            raise RuntimeError("World initialized but Android renderer/runtime logged errors; exact PID log retained")
         (a.output/"runtime.json").write_text(json.dumps(context,indent=2))
         print("ANDROID_RUNTIME_OK",abi,api,report["elapsed_ms"],context["total_pss_kib"])
     except Exception as exc:
@@ -182,6 +254,16 @@ def main():
         (a.output/"runtime.json").write_text(json.dumps(context,indent=2))
         raise
     finally:
+        if launched and context.get("ok") is not True:
+            # CI emulator only; bounded diagnostics include no physical-device
+            # or user data. Capture crash buffers even without a live PID.
+            for filename, command in (("startup-full-logcat.txt", ("logcat","-d","-b","all","-v","threadtime","-t","3000")),
+                                      ("package-state.txt", ("shell","dumpsys","package",APP)),
+                                      ("activity-state.txt", ("shell","dumpsys","activity","activities"))):
+                try:(a.output/filename).write_text(adb(*command,timeout=60,check=False))
+                except Exception as e:(a.output/(filename+".error")).write_text(str(e))
+            try:screenshot(a.output/"failure_screen.png")
+            except Exception as e:(a.output/"failure-screen.error").write_text(str(e))
         if current_pid:
             try:(a.output/"pid-logcat.txt").write_text(logs_for_pid(current_pid))
             except Exception as e:(a.output/"logcat-error.txt").write_text(str(e))

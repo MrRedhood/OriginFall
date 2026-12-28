@@ -78,6 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 world_generation/tools/test_integrated_android_smoke_helpers.py 2>&1 | tee "$RUNNER_TEMP/coding-reports/android-smoke-helper-tests.log"
           bash world_generation/tools/run_coding_ci.sh "$GODOT_BIN" "$CODING_PROJECT" "$RUNNER_TEMP/coding-reports"
       - name: Upload coding reports
         if: always()

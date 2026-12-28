@@ -14,13 +14,22 @@ func run()->void:
 	var data=Catalog.new()
 	check(data.valid,"Catalog validation: "+str(data.errors))
 	if not data.valid:quit(1);return
-	check(data.resource_ids().size()==2368,"Exact canonical catalog IDs")
-	check(data.list_recipes().size()==484,"Exact authored 484 recipes")
+	check(data.resource_ids().size()==2370,"Exact canonical catalog IDs")
+	check(data.list_recipes().size()==490,"Exact authored 490 recipes")
 	check(data.recipes_for_output("flatbread").size()==9,"Output query")
 	check(data.list_recipes("Stone Age","BLD-000133").size()==20,"Era/station query")
 	check(data.list_recipes("Industrial","PBL-000018").size()==11 and data.workstation("PBL-000157").name=="Electronic circuit board assembly factory","Checked priority industrial station query")
 	check(data.resource("oak_log").name=="Oak log" and data.resource("oak_log").has("uses"),"Exact metadata")
 	check(data.dependency_report().cycles.is_empty(),"No cycles")
+	# Key-count validation follows the actual approved registry. Verify a
+	# dense legitimate test fixture with one finite unit of every resource.
+	var dense=Production.new(data)
+	var dense_ok:=true
+	for rid in data.resource_ids():
+		dense_ok=dense_ok and dense.credit_external(rid,1,"dense:"+rid)
+	check(dense_ok and dense.inventory_snapshot().size()==data.resource_count(),"All approved stock keys supported")
+	var dense_peer=Production.new(data)
+	check(dense_peer.restore(dense.snapshot()) and dense_peer.snapshot()==dense.snapshot() and dense_peer.audit().valid,"Dense approved resource registry save restore")
 	var copy=data.recipe("brick_from_clay");copy.inputs.clear()
 	check(not data.recipe("brick_from_clay").inputs.is_empty(),"Read-only view")
 	var e=Production.new(data)
@@ -123,5 +132,5 @@ func run()->void:
 	var empty=Production.new(data)
 	var result=empty.advance_budget(100,3)
 	check(result.clock==3 and result.work==3 and not result.complete,"Empty clock bounded")
-	print("PRODUCTION_QA: 2368 canonical resources; ",data.list_recipes().size()," recipes, ",data.dependency_report().unique_products," products, 0 dependency cycles; era/tech/station, finite stock, external receipts, construction escrow, bounded labor, pause/cancel, blocked capacity, deterministic partial save and corruption checks.")
+	print("PRODUCTION_QA: ",data.resource_ids().size()," canonical resources; ",data.list_recipes().size()," recipes, ",data.dependency_report().unique_products," products, 0 dependency cycles; era/tech/station, finite stock, external receipts, construction escrow, bounded labor, pause/cancel, blocked capacity, deterministic partial save and corruption checks.")
 	quit(1 if failures else 0)

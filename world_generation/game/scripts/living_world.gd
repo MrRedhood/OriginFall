@@ -42,6 +42,25 @@ var harvest_id:=""
 var calendar_target:=0
 var calendar_gate:Callable
 var fall_ids:Dictionary={}
+var close_inspection_id:=""
+var close_inspection_focus:=Vector2.ZERO
+const CLOSE_INSPECTION_DISTANCE_M:=45.0
+
+func set_close_inspection(id:String,focus:Vector2)->void:
+	close_inspection_id=id if focus.is_finite() else ""
+	close_inspection_focus=focus
+	# Only the currently published representative can be eligible. This is
+	# a display position, never an ecology query during materialization.
+	var eligible:=""
+	if focus_job==null and presenter!=null and not close_inspection_id.is_empty():
+		for row in actor_snapshots:
+			if row.id==close_inspection_id and displays.has(row.id):
+				var pos:Vector3=displays[row.id]
+				if Vector2(pos.x,pos.z).distance_to(focus)<=CLOSE_INSPECTION_DISTANCE_M:eligible=id
+				break
+	if presenter!=null:presenter.set_close_inspection(eligible)
+
+
 
 func _ready()->void:
 	presenter=Presenter.new();presenter.max_entities=24;presenter.set_detail_limit(12);presenter.async_pack_loading=true;add_child(presenter)
@@ -80,6 +99,7 @@ func _begin_focus()->void:
 	var s:Dictionary=world.sample(focus_lat,focus_lon,180+ecology.tick/Ecology.DAY_TICKS);climate=s.get("climate",{})
 	# Only pure RefCounted geography/stock state runs here; no SceneTree, nodes or GPU.
 	focus_job=Thread.new()
+	presenter.set_close_inspection("")
 	presenter.visible=false
 	focus_job.start(_materialize.bind(ecology,focus_lat,focus_lon))
 	message="Preparing local life"
@@ -227,6 +247,8 @@ func inspect_observed(kind:String,id:String)->Dictionary:
 	return {}
 
 func _clear_display_tracks()->void:
+	close_inspection_id=""
+	if presenter!=null:presenter.set_close_inspection("")
 	displays.clear();display_tracks.clear();visual_retry_after.clear()
 
 func _reanchor_after_calendar_jump()->void:
@@ -241,6 +263,7 @@ func _reanchor_after_calendar_jump()->void:
 
 func _present(delta:float)->void:
 	if world==null:return
+	set_close_inspection(close_inspection_id,close_inspection_focus)
 	var desired:Dictionary={}
 	var newly_created:=0
 	# This is strictly a presentation gate. Wind, UI and accepted tree
@@ -266,6 +289,7 @@ func _present(delta:float)->void:
 		displays[actor.id]=track.position
 		var snap:Dictionary=actor.duplicate()
 		var drawn:Vector3=displays[actor.id]
+		if actor.id==close_inspection_id and Vector2(drawn.x,drawn.z).distance_to(close_inspection_focus)>CLOSE_INSPECTION_DISTANCE_M:presenter.set_close_inspection("")
 		snap.visual_detail="near" if Vector2(drawn.x,drawn.z).distance_to(visual_center)<230 else "far"
 		snap.visual_paused=visual_paused
 		snap.visual_in_motion=track.in_motion

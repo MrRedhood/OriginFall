@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "animals": {
+    "FAU-000029": {
+      "repository_path": "assets/runtime/fauna/close/WildBoar_close.glb",
+      "path": "res://animal_assets/close/WildBoar_close.glb",
+      "sha256": "be839eb179b0f6ced549671a182cabfcf23e8c1fafb788f654109b879b111d05",
+      "mesh": "FAU-000029_R0C",
+      "triangles": 8136,
+      "size": 2295528
+    },
+    "FAU-000030": {
+      "repository_path": "assets/runtime/fauna/close/Deer_close.glb",
+      "path": "res://animal_assets/close/Deer_close.glb",
+      "sha256": "a4c62e3910d27405957771107b4580234cc16e4ea72a8054e221dc930f01a3e2",
+      "mesh": "FAU-000030_R0C",
+      "triangles": 8142,
+      "size": 1845568
+    },
+    "FAU-000031": {
+      "repository_path": "assets/runtime/fauna/close/Rabbit_close.glb",
+      "path": "res://animal_assets/close/Rabbit_close.glb",
+      "sha256": "0b4b9824bfa7acf55db3941e75bee5eb737c647e90bbe80f621926b121d8cd0b",
+      "mesh": "FAU-000031_R0C",
+      "triangles": 8172,
+      "size": 2396064
+    }
+  }
+}

@@ -21,6 +21,7 @@ run() {
     if [ -n "$marker" ]; then grep -F "$marker" "$reports/$name.log"; fi
 }
 run import 900 '' --editor --import
+run compatibility-light-budget 60 'COMPATIBILITY_LIGHT_BUDGET' --script res://game/tests/verify_compatibility_light_budget.gd
 run mobile-hud 240 'WORLD HUD LAYOUT' --script res://tests/verify_world_hud_layout.gd
 run premium-menu 240 'PREMIUM MOBILE MENU' --script res://tests/verify_premium_mobile_menu.gd
 run workshop-navigation 300 'MOBILE WORKSHOP NAVIGATION' --script res://tests/verify_mobile_workshop_navigation.gd
@@ -35,6 +36,7 @@ run auto-graphics-unit 90 'AUTO_GRAPHICS_UNIT' --script res://tests/verify_auto_
 run placement-touch 360 'REAL_LIVE_PLACEMENT_TOUCH' --script res://game/tests/verify_real_live_placement_touch.gd
 run building-tickets 240 'BUILDING_TICKET_TESTS' --script res://game/tests/verify_building_ticket_regression.gd
 run cross-owner-view 240 'CROSS_OWNER_VIEW_BINDING' --script res://game/tests/verify_cross_owner_view_binding.gd
+run camp-food 600 'CAMP_FOOD_QA' --script res://game/tests/verify_camp_food_routes.gd
 run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
 run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guide.gd

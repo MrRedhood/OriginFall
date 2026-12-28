@@ -201,7 +201,10 @@ jobs:
           ram-size: 3072M
           heap-size: 256M
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -partition-size 4096
+          # SwiftShader Indirect mislinks even baseline Godot Compatibility
+          # scene shaders on this guest (active uniforms exceed device limit).
+          # ANGLE software Vulkan remains software-rendered, not a phone GPU.
+          emulator-options: -no-window -gpu swangle -no-snapshot -noaudio -no-boot-anim -camera-back none -partition-size 4096
           enable-hw-keyboard: true
           disable-animations: true
           script: python3 world_generation/tools/smoke_integrated_android.py --apk "$RUNNER_TEMP/integrated-apks/OriginFall-integrated-x86_64.apk" --static-report "$RUNNER_TEMP/integrated-apks/x86_64-static.json" --output "$RUNNER_TEMP/integrated-runtime"

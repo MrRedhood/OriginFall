@@ -26,7 +26,7 @@ DATA_ROOT_FILES = {
     "vegetation_motion_bindings.json", "vegetation_lod_policy.json", "plant_ecology_profiles.json", "production_catalog.json", "site_vegetation_bounds.json",
 }
 GAME_DATA_FILES = {
-    "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json",
+    "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json", "animal_close_bindings.json",
     "animal_species.json", "juvenile_growth_scales.json", "juvenile_model_bindings.json",
     "juvenile_motion_library.json", "building_definitions.json", "building_asset_manifest.json", "campus_visual_manifest.json",
 }
@@ -126,6 +126,20 @@ def manifest_assets(project):
         if row["path"] != "res://" + target:
             raise ValueError("Animal runtime binding mismatch")
         add(str(p), target, row["sha256"])
+    # Exactly three independently loaded inspection-only fauna packs. They
+    # are never referenced by the normal adult/juvenile registries.
+    close = read_json(project / "game/data/animal_close_bindings.json")
+    close_names = {"FAU-000029":"WildBoar","FAU-000030":"Deer","FAU-000031":"Rabbit"}
+    if close.get("schema")!=1 or set(close.get("animals",{}))!=set(close_names):
+        raise ValueError("Unexpected inspection-only fauna registry")
+    for id,name in close_names.items():
+        row=close["animals"][id]
+        fname=name+"_close.glb"
+        rp="assets/runtime/fauna/close/"+fname
+        tp="animal_assets/close/"+fname
+        if row.get("repository_path")!=rp or row.get("path")!="res://"+tp or row.get("mesh")!=id+"_R0C" or type(row.get("triangles")) is not int or not 0<row["triangles"]<=8500 or not re.fullmatch(r"[a-f0-9]{64}",row.get("sha256","")) or type(row.get("size")) is not int or not 0<row["size"]<=3*1024**2:
+            raise ValueError("Invalid inspection-only fauna binding: "+id)
+        add(rp,tp,row["sha256"],row["size"])
     building = read_json(project / "game/data/building_asset_manifest.json")
     if building.get("schema") != 1:
         raise ValueError("Unsupported building manifest version")

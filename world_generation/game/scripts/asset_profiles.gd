@@ -88,6 +88,10 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			p["observed"]["Maintained connected component"]=connection.operational_component_size
 	var resource_ids:Array[String]=[]
 	if not str(p.get("resource_id","")).is_empty():resource_ids.append(str(p.resource_id))
+	# Explicit checked shared-appearance aliases only; preserve the old
+	# canonical art/resource mapping, and never authorize external stock.
+	for alias in p.get("visual_alias_resources",[]):
+		if alias is String and production_catalog!=null and production_catalog.has_resource(alias) and alias not in resource_ids:resource_ids.append(alias)
 	for id in _gather_bindings.get(asset_id,{}).get("lanes",{}).values():
 		if str(id) not in resource_ids:resource_ids.append(str(id))
 	# These are the same exact IDs the actual finite loose-source owner accepts.

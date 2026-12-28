@@ -41,11 +41,16 @@ run native-time-controller 300 'NATIVE_TIME_CONTROLLER' --script res://character
 run native-time-scene 300 'NATIVE_TIME_SCENE' --script res://character_qa/verify_native_time_scene.gd
 run native-management-ui 300 'NATIVE MANAGEMENT UI' --script res://character_qa/verify_native_management_ui.gd
 run native-supply-desk 300 "NATIVE SUPPLY DESK checks=49 failures=0" --script res://character_qa/verify_native_supply_desk.gd
+run native-knowledge 300 "NATIVE KNOWLEDGE checks=82 failures=0" --script res://character_qa/verify_native_knowledge.gd
+run native-wellbeing 300 "NATIVE WELLBEING checks=58 failures=0" --script res://character_qa/verify_native_wellbeing.gd
 run native-resident-inspector 300 "NATIVE RESIDENT INSPECTOR checks=48 failures=0" --script res://character_qa/verify_native_resident_inspector.gd
 run native-onboarding-guide 300 'NATIVE ONBOARDING GUIDE' --script res://character_qa/verify_native_onboarding_guide.gd
 run native-regional-map 300 'NATIVE_REGIONAL_MAP' --script res://character_qa/verify_native_regional_map.gd
 run native-citizen-reuse 300 'NATIVE_CITIZEN_REUSE' --script res://character_qa/verify_native_citizen_reuse.gd
 run auto-actor-hook 120 'AUTO_ACTOR_HOOK' --script res://character_qa/verify_auto_actor_combined.gd
+run close-wildlife-runtime 120 'CLOSE_WILDLIFE_RUNTIME' --script res://character_qa/verify_close_wildlife_runtime.gd
+run close-wildlife-scene 300 'CLOSE_WILDLIFE_SCENE' --script res://character_qa/verify_close_wildlife_scene.gd
+run native-city-hud 240 'NATIVE_CITY_HUD' --script res://character_qa/verify_native_city_hud.gd
 run native-physical-navigation 120 'NATIVE_PHYSICAL_NAVIGATION' --script res://character_qa/verify_native_physical_navigation.gd
 run stretched-menu-touch 90 'STRETCHED_MENU_TOUCH' --script res://tests/verify_stretched_menu_touch.gd
 run screen-geometry 90 'SCREEN_GEOMETRY' --script res://tests/verify_physical_screen_geometry.gd

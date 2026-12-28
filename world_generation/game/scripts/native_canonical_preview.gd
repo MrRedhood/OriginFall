@@ -15,12 +15,15 @@ const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeWellbeingPanel=preload("res://game/scripts/native_wellbeing_panel.gd")
+const NativeKnowledgePanel=preload("res://game/scripts/native_knowledge_panel.gd")
 const NativeSupplyDesk=preload("res://game/scripts/native_supply_desk.gd")
 const NativeRecipeGuide=preload("res://game/scripts/native_recipe_guide.gd")
 const NativeResidentInspector=preload("res://game/scripts/native_resident_inspector.gd")
 const NativeManagementPanel=preload("res://game/scripts/native_management_panel.gd")
 const NativeOnboardingGuide=preload("res://game/scripts/native_onboarding_guide.gd")
 const NativeTime=preload("res://game/scripts/native_time_controller.gd")
+const NativeCityHUD=preload("res://game/scripts/native_city_hud.gd")
 const TIME_VIEW_INTERVAL:=0.25
 const CELL_M:=100.0
 const CHUNK_M:=3200.0
@@ -65,6 +68,7 @@ var native_recipe_guide:VBoxContainer
 var selected_id:=""
 var inspect_close:=false
 var pending_step:=false
+var last_checkpoint_receipt:Dictionary={}
 var last_status:=""
 var current_page:Dictionary={}
 var _terrain_root:Node3D
@@ -73,6 +77,10 @@ var _camera:Camera3D
 var _camera_focus:=Vector3.ZERO
 var _follow_selected:=true
 var _gestures:=CameraGestures.new()
+var city_hud:PanelContainer
+var _hud_map:Button
+var _hud_stock_revision:=0
+var _hud_stock_key:Array=[]
 var _status:Label
 var _resident_list:ItemList
 var _detail:Label
@@ -100,6 +108,8 @@ var _site_list:OptionButton
 var _site_summary:Label
 var _site_detail:Label
 var _site_view_button:Button
+var native_wellbeing_panel:VBoxContainer
+var native_knowledge_panel:VBoxContainer
 var native_supply_desk:VBoxContainer
 var _resource_choice:OptionButton
 var _supply_amount:SpinBox
@@ -163,32 +173,35 @@ func _button(parent:Control,label:String,callback:Callable)->Button:
 func _build_ui()->void:
 	var layer:=CanvasLayer.new();add_child(layer)
 	var root:=Control.new();layer.add_child(root);root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.theme=UITheme.create(false,1.0)
-	var panel:=PanelContainer.new();root.add_child(panel);panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE);panel.offset_bottom=176
-	var top:=VBoxContainer.new();panel.add_child(top)
-	var headline:=Label.new();headline.text="ORIGINFALL  •  NATIVE CANONICAL SETTLEMENT";top.add_child(headline)
-	var buttons:=HBoxContainer.new();top.add_child(buttons)
-	_seed=LineEdit.new();_seed.text="20261227";_seed.placeholder_text="World seed";_seed.custom_minimum_size.x=120;buttons.add_child(_seed)
-	_new_founders=_button(buttons,"New founders",func():start_world(_seed.text,true));_new_founders.name="NativeNewFounders"
+	city_hud=NativeCityHUD.new();city_hud.configure(root)
+	var panel:=city_hud
+	var setup:HBoxContainer=city_hud.setup_group
+	_seed=LineEdit.new();_seed.text="20261227";_seed.placeholder_text="World seed";_seed.custom_minimum_size.x=120;setup.add_child(_seed);city_hud.register_touch(_seed)
+	_new_founders=city_hud.button(setup,"New founders",func():start_world(_seed.text,true));_new_founders.name="NativeNewFounders"
 	_new_founders.tooltip_text="Start five founders with voluntary settlement and camp-reserve planning enabled. Disable either in Settlement policies."
-	_save=_button(buttons,"Save",func():save_world())
-	_button(buttons,"Load",func():load_world())
-	_button(buttons,"Overview",_overview)
-	_inspect=_button(buttons,"Inspect",func():inspect_close=true;_follow_selected=true;_camera.size=8.0;refresh_visuals())
-	_button(buttons,"Menu",_request_exit)
-	var time_row:=HBoxContainer.new();time_row.name="NativeTimeControls";top.add_child(time_row)
-	_time_toggle=_button(time_row,"Play",_toggle_native_time);_time_toggle.name="NativeTimeToggle";_time_toggle.custom_minimum_size.x=82
-	_advance=_button(time_row,"+1 day",func():advance_day());_advance.name="NativeAdvanceDay";_advance.custom_minimum_size.x=112
+	UITheme.apply_primary(_new_founders)
+	var time_row:HBoxContainer=city_hud.time_group
+	_time_toggle=city_hud.button(time_row,"Play",_toggle_native_time,"play");_time_toggle.name="NativeTimeToggle";_time_toggle.custom_minimum_size.x=82
+	_advance=city_hud.button(time_row,"+1 day",func():advance_day(),"step");_advance.name="NativeAdvanceDay";_advance.custom_minimum_size.x=112
 	_time_speed=OptionButton.new();_time_speed.name="NativeTimeSpeed";_time_speed.custom_minimum_size=Vector2(172,48)
 	_time_speed.tooltip_text="Target game-day requests per real second; native work may take longer."
 	for label in NativeTime.SPEED_LABELS:_time_speed.add_item(label)
-	_time_speed.select(time_controller.speed_index());_time_speed.item_selected.connect(_select_native_speed);time_row.add_child(_time_speed)
-	_time_caption=Label.new();_time_caption.name="NativeTimeCaption";_time_caption.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_time_caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;time_row.add_child(_time_caption)
+	_time_speed.select(time_controller.speed_index());_time_speed.item_selected.connect(_select_native_speed);time_row.add_child(_time_speed);city_hud.register_touch(_time_speed)
+	var view:HBoxContainer=city_hud.view_group
+	city_hud.button(view,"Overview",_overview,"overview")
+	_inspect=city_hud.button(view,"Inspect",func():inspect_close=true;_follow_selected=true;_camera.size=8.0;refresh_visuals(),"inspect")
+	_hud_map=city_hud.button(view,"Map",open_regional_map,"map");_hud_map.name="NativeHUDMap";_hud_map.tooltip_text="Open the native regional terrain map"
+	var files:HBoxContainer=city_hud.file_group
+	_save=city_hud.button(files,"Save",func():save_world(),"save")
+	city_hud.button(files,"Load",func():load_world(),"load")
+	city_hud.button(files,"Menu",_request_exit,"menu")
+	_time_caption=city_hud.time_label
+	_status=city_hud.status_label
 	_leave_dialog=ConfirmationDialog.new();_leave_dialog.title="Return to menu?";root.add_child(_leave_dialog)
 	_leave_dialog.get_ok_button().text="Leave without saving";_leave_dialog.confirmed.connect(_confirm_leave)
 	_save_leave_button=_leave_dialog.add_button("Save & leave",true,"save_leave")
 	_leave_dialog.custom_action.connect(func(action:StringName):
 		if action==&"save_leave":_save_and_leave())
-	_status=Label.new();_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;top.add_child(_status)
 	management_panel=NativeManagementPanel.new()
 	management_panel.configure(root,panel,func():
 		if session.last_state.is_empty():return {}
@@ -235,6 +248,13 @@ func _build_ui()->void:
 	NativeManagementPanel.heading(stack,"Construction proposal")
 	_structure_choice=NativeManagementPanel.option(stack);_structure_choice.add_item("Basic shelter");_structure_choice.add_item("Basic storage")
 	_build_button=_button(stack,"Propose construction",func():propose_selected(_structure_choice.selected+1))
+	native_wellbeing_panel=NativeWellbeingPanel.new();stack.add_child(native_wellbeing_panel)
+	native_wellbeing_panel.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
+		return c,func(message):
+		_refresh_site_state();_message(message))
 	stack=management_panel.page(2)
 	NativeManagementPanel.heading(stack,"Native terrain")
 	NativeManagementPanel.hint(stack,"Move the camera to a location and inspect its current native terrain and available raw stock.")
@@ -243,6 +263,13 @@ func _build_ui()->void:
 	_chunk_detail_label=Label.new();_chunk_detail_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_chunk_detail_label.text="Inspect a native chunk for known terrain and stock.";stack.add_child(_chunk_detail_label)
 	_notice=NativeManagementPanel.hint(stack,"Native 100 m tile / 3.2 km chunk classes, streamed near camera. Flat visual surface, no native elevation data. Trees, reeds, grass and stones are decorative terrain cover only, not resources or species. Structure models are symbolic cell diagrams, not surveyed placements or exact building types. Spherical workshop inactive.")
+	native_knowledge_panel=NativeKnowledgePanel.new();stack.add_child(native_knowledge_panel)
+	native_knowledge_panel.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session;c["camera"]=camera_native_cell()
+		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
+		return c,func(message):
+		_refresh_site_state();_message(message))
 	native_recipe_guide=NativeRecipeGuide.new()
 	management_panel.page(3).add_child(native_recipe_guide)
 	native_recipe_guide.configure(func():
@@ -259,7 +286,7 @@ func _build_ui()->void:
 
 func _message(msg:String)->void:
 	last_status=msg
-	if _status!=null and _status.text!=msg:_status.text=msg
+	if is_instance_valid(city_hud):city_hud.update_status(msg)
 	_update_time_caption()
 
 func _update_time_caption()->void:
@@ -276,7 +303,19 @@ func _update_time_caption()->void:
 		text+=" • humans %d"%int(session.last_state.get("humans",0))
 		if c.mode=="blocked":text+=" • tap Play to retry"
 	if auto_graphics.enabled():text+=" • "+auto_graphics.label()
-	if _time_caption.text!=text:_time_caption.text=text
+	if is_instance_valid(city_hud):
+		city_hud.update_time(str(c.mode),int(c.completed_day),int(c.pending_days),int(session.last_state.get("humans",0)),current_page.get("day"),text,auto_graphics.label() if auto_graphics.enabled() else "")
+		_update_hud_stocks()
+
+func _update_hud_stocks()->void:
+	if not is_instance_valid(city_hud):return
+	var completed:=int(session.last_state.get("day",-1))
+	var pending:=int(session.last_state.get("pending_days",0))>0
+	var receipt_current:=_site_receipt_world==session.world_key and _site_receipt_day>=0 and not session.last_state.is_empty()
+	var key:Array=[session.world_key,selected_site_id,_site_receipt_day,completed,pending,receipt_current,_hud_stock_revision]
+	if key==_hud_stock_key:return
+	_hud_stock_key=key
+	city_hud.update_stock(settlements.get(selected_site_id,{}),_site_receipt_day,completed,pending,receipt_current)
 
 func _select_native_speed(index:int)->void:
 	if time_controller.set_speed(index):
@@ -301,6 +340,7 @@ func _toggle_native_time()->void:
 func _update_buttons()->void:
 	if _advance==null:return
 	var active:=not session.last_state.is_empty()
+	city_hud.set_active(active)
 	_seed.editable=not active and not _leaving
 	_new_founders.disabled=active or _leaving
 	pending_step=active and int(session.last_state.get("pending_days",0))>0
@@ -312,12 +352,14 @@ func _update_buttons()->void:
 	if _advance.text!=advance_caption:_advance.text=advance_caption
 	var toggle_caption:="Pause" if time_controller.is_advancing() else "Play"
 	if _time_toggle.text!=toggle_caption:_time_toggle.text=toggle_caption
+	city_hud.update_play_icon(_time_toggle,time_controller.is_advancing())
 	_time_toggle.disabled=not active or ended or _leaving
 	_time_speed.disabled=not active or ended or _leaving
 	_save.disabled=not active or _leaving
 	_update_time_caption()
 	_inspect.disabled=selected_id.is_empty()
 	_regional_map_button.disabled=not active or terrain_nodes.is_empty()
+	_hud_map.disabled=_regional_map_button.disabled
 	_suggest.disabled=not active or busy or selected_id.is_empty()
 	if _autonomy_box!=null:
 		_autonomy_box.disabled=not active or busy
@@ -337,6 +379,7 @@ func _focus_camera(target:Vector3)->void:
 		_plan_terrain();_reconcile_structures()
 
 func start_world(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
+	last_checkpoint_receipt.clear()
 	auto_graphics.reset_observation()
 	var result:=session.start(seed,enable_autonomous_camp)
 	if not result.ok:
@@ -618,6 +661,7 @@ func suggest_selected(cell:Vector2i)->Dictionary:
 	return result
 
 func save_world(directory:String=ProjectSettings.globalize_path("user://native_canonical"))->Dictionary:
+	last_checkpoint_receipt.clear()
 	auto_graphics.reset_observation()
 	_pause_native_time(false)
 	if _leaving:return {"ok":false,"reason":"Already leaving"}
@@ -625,6 +669,7 @@ func save_world(directory:String=ProjectSettings.globalize_path("user://native_c
 	var state:=session.last_state
 	if r.get("ok",false) and (r.get("hash")!=state.get("hash") or r.get("day")!=state.get("day") or r.get("pending_days")!=state.get("pending_days")):
 		r={"ok":false,"reason":"Native checkpoint receipt mismatch"}
+	if r.ok:last_checkpoint_receipt={"generation":str(r.generation),"day":int(r.day),"pending_days":int(r.pending_days),"hash":str(r.hash)}
 	_message("Saved completed day %d%s; time paused"%[int(r.day)," with pending native work" if int(r.pending_days)>0 else ""] if r.ok else "Native checkpoint failed: "+str(r))
 	return r
 
@@ -721,6 +766,7 @@ func _notification(what:int)->void:
 		_pause_native_time(false);_message("Native time paused for application background")
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
 		if regional_map.visible:regional_map.close_map()
+		elif is_instance_valid(city_hud) and city_hud.close_details():pass
 		elif is_instance_valid(onboarding_guide) and onboarding_guide.is_open():onboarding_guide.close_guide()
 		elif is_instance_valid(management_panel) and management_panel.panel.visible:management_panel.close_drawer()
 		else:_request_exit()
@@ -801,6 +847,7 @@ func _refresh_site_state()->void:
 	_refresh_site_detail();_update_buttons()
 
 func _refresh_site_detail()->void:
+	_hud_stock_revision+=1
 	if _site_detail==null:return
 	if not settlements.has(selected_site_id):
 		_site_detail.text="No native camp yet. Founders may gather, survive and choose a site independently; founding is not guaranteed.";return

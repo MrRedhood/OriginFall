@@ -18,6 +18,7 @@ from pathlib import Path
 # All timeouts include any engine/world initialization and are adjustable only
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
+    "game/tests/verify_compatibility_light_budget.gd": ("COMPATIBILITY_LIGHT_BUDGET", 60),
     "tests/verify_physical_screen_geometry.gd": ("SCREEN_GEOMETRY: 49/49 checks passed", 90),
     "tests/verify_stretched_menu_touch.gd": ("STRETCHED_MENU_TOUCH: 24/24 checks passed", 90),
     "tests/verify_auto_graphics_quality.gd": ("AUTO_GRAPHICS_UNIT checks=36 failures=0", 90),
@@ -39,6 +40,7 @@ CORE = {
     "game/tests/verify_regional_fuel_routes.gd": ("REGIONAL_FUEL_QA ", 240),
     "game/tests/verify_manual_craft_routes.gd": ("MANUAL_CRAFT_QA checks=178 failures=0", 240),
     "game/tests/verify_caldera_craft_routes.gd": ("CALDERA_CRAFT_QA checks=192 failures=0", 300),
+    "game/tests/verify_camp_food_routes.gd": ("CAMP_FOOD_QA ", 600),
     "game/tests/verify_starter_craft_routes.gd": ("STARTER_CRAFT_QA ", 360),
     "game/tests/verify_early_recipe_routes.gd": ("EARLY_ROUTE_QA ", 240),
     "tests/verify_site_vegetation_clearance.gd": ("CLEARANCE_QA ", 240),

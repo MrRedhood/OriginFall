@@ -325,3 +325,83 @@ cycles, no new art or resource inflation. Actual finite generated-world
 path and catchment, cancellation, save/reload and era locks. All 484
 transaction fixtures, exact 476 and older compatibility, and 209 station
 tests passed. Separate native and independent ownership preserved.
+
+### Actual Android 7 runtime success (fifth commit)
+Independent APK workflow 52363979216 API24 x86_64 actually installed,
+launched, tapped Play, entered seed 20261227, tapped Start New and rendered
+the settled reference world. 25/25 chunks, 40 animal entities (8 rendered),
+1,152 plants, no missing or pending packs, workshop ready. 18,891ms launch
+through settled probe, 267,713 KiB process PSS (~261 MiB). 24 startup-frame
+samples p95 104ms on software-rendered emulator: not a sustained physical
+device FPS result. Artifact 18078634039, exact APK sha256
+4e3fb4a5d65705ab34e704efe371836f97dbb1b57fefbf6a6cfe12de3b3a2309.
+This verifies the coordinate fix on actual Android 7. Native-integrated
+Android workflow is still separate; physical ARM/3GB performance unverified.
+
+### Seventh candidate: intuitive native HUD, actual progression, optional close art, Android renderer diagnosis
+Native HUD uses compact grouped time/management/camera/checkpoint controls,
+real selected-camp stocks, actual completed or pending day, accessible
+full status/Details and safe physical Close action. 421/421 real viewport
+and native gameplay checks. Exact 640x320 navigation from original menu
+to current founders, day1, structured native checkpoint receipt, day2,
+restore original hash, inspection: 17/17 physical host checks.
+
+Real native knowledge/survey system: canonical five founders begin with
+zero supplies, found their voluntary camp day3. Settler's strategic survey
+agenda at (1,0) led to two actual returned surveys with finite food/water
+expenses; research day25 consumed owned stone/fibre, two refusals,
+validated actual technology day29, station survey duration 2→1 days,
+hash 14c80eb92ed8c4270e7b6763f8335563cca51470d7ecf9ff5265b686652c59b7.
+82/82 actual game/native assertions including checkpoint replay.
+
+Camp wellbeing: actual canonical supplies/production by day52 yield two
+treated-water units; one sanitation proposal reserved then cancelled for
+exact refund; next actual resident voluntarily completes day53, consumes
+one unit, finite service expires day56; native resistance/refusals and
+deterministic replay verified. 58/58 new assertions. Separate labelled
+synthetic medical-aid fixture: 76 native residents, volunteer donor70
+assisted patient69, one medicine consumed, persisted exact aid and replay;
+not canonical founder behavior or clinical advice.
+
+Six additional early food routes, two individually defined game stocks,
+490 total recipes/110 Stone Age/2,370 canonical resources. Dedicated game
+resource food metadata/guide only, no nutrition or food-safety claims.
+Finite actual gathered fruit/nuts/fuel, day17 9 camp-dried forage and 8
+camp ration units, 207/207 actual chain checks. All 490 transactions and
+six previous exact catalog migrations passed. 8,477 historical/current
+supplemental-flora save/recovery checks passed. Dried fruit art is one
+explicit shared visual alias, not Neolithic stock unlock or new asset.
+
+Three existing adult wildlife IDs refined with original Blender R0C coat
+PBR and anatomical smoothing (boar/deer/rabbit), original R0/R1, rig and
+45 native clips unchanged. 17,812 binary, reopened Blender and actual
+import/skin assertions; actual 182 staged packs 332,563,956 bytes,
+below 377,487,360 byte cap. Android-target exported resource archive adds
+6,244,020 B uncompressed /3,866,897 B compressed; no APK/hardware claim.
+Detail + near selected adult only, one lazy-loaded close model <=8500
+triangles, exact real wildlife/ray selection (57 runtime +28 real-world
+checks), no extra ordinary scene requests. No new primary asset count.
+
+Android diagnostics: fifth API30 x86 actual installed/launched/seeded world
+43.6 s, 344,512 KiB PSS; translated ARM64 advertised ABI installed but did
+not retain a process, ARMv7 was skipped by preceding failure. Capture actual
+launch, package ABI, bounded crash log and screenshot even without a PID;
+attempt all advertised ABI tests and retain nonzero failure when any fails.
+Actual native API24 fifth opened menu, registered both native extensions,
+initialized exact five founders, advanced day1 (hash 7e6994...), saved
+day1; old smoke waited for obsolete text rather than actual receipt.
+Use exact structured generation/day/hash receipt, then real day2 and restore
+still required. Do not count prior partial run as full native pass.
+
+Both x86 SwiftShader Indirect emulators logged shader linker failures,
+including known upstream Godot/SwiftShader compiler limit error (261
+fragment uniform vectors); independent API24 startup screenshot world
+band 58.86% exact-black, median luma 0. True host same-seed Mesa GLES
+night terrain has 0% exact-black, median 46.29, and actual noon brighter;
+nine before/after images pixel-identical after conservative 2 positional
+lights/object, 8 renderable lights, 8 decal budgets. No change to solar
+logic. Switch CI software backend to ANGLE swangle (actual verification
+pending); strict visual and shader diagnostic gates now reject black
+screens or link errors, instead of equating successful process entry with
+correct rendering. Nine host helper tests cover exact save receipt, all
+ABI attempts/nonzero status, PNG black-pixel metrics and bounded installs.

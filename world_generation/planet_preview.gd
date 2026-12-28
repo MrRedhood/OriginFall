@@ -34,6 +34,16 @@ func _apply_auto_visual_profile()->void:
 	TerrainPresentation.apply_quality(material,graphics_preferences.profile)
 	if is_inside_tree():_refresh_terrain_detail()
 	if is_inside_tree():_refresh_vegetation_lod(Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M)))
+	_update_close_wildlife_inspection()
+
+# Close art is opt-in via both explicit Detail preference and actual
+# high effective quality, a close zoom, and the current visible asset card.
+func _update_close_wildlife_inspection()->void:
+	if living==null:return
+	var id:=""
+	if graphics_requested.profile=="high" and graphics_preferences.profile=="high" and zoom<=55.0 and not map_open and worker==null and is_instance_valid(profile_panel) and profile_panel.is_visible_in_tree():
+		id=str(profile_panel.current.get("instance_id",""))
+	living.set_close_inspection(id,Vector2(target.x,target.z))
 
 func _observe_auto_quality(now_us:int,eligible:bool)->void:
 	if auto_graphics.sample(now_us,eligible):_apply_auto_visual_profile()
@@ -227,6 +237,7 @@ func _ready()->void:
 	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.hide()
 	var cultivate:=Button.new();cultivate.text="Cultivate";cultivate.custom_minimum_size=Vector2(115,40);root.add_child(cultivate);cultivate.pressed.connect(_toggle_cultivation)
 	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
+	profile_panel.visibility_changed.connect(_update_close_wildlife_inspection)
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
 	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);label.add_theme_constant_override("outline_size",6);root.add_child(label)
@@ -416,6 +427,7 @@ func _process(_delta:float)->void:
 	if hud_layout!=null:hud_layout.observe_frame()
 	_camera_gestures.reconcile()
 	_flush_camera_input()
+	_update_close_wildlife_inspection()
 	_update_solar()
 	if living!=null and life_label!=null:life_label.text=living.status_text()
 	_process_workshop()
@@ -844,6 +856,7 @@ func _tap_profile(pos:Vector2)->void:
 		if cultivation_panel!=null:cultivation_panel.hide()
 		selected_natural_id=str(selected.get("instance_id",""))
 		profile_panel.open_profile(selected,_gather_actions(selected),_queue_selected_gather)
+		_update_close_wildlife_inspection()
 
 func _input(e:InputEvent)->void:
 	# Raw observation does not consume GUI events. It sees releases and extra

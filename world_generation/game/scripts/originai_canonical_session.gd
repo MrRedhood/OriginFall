@@ -328,3 +328,113 @@ func resident_profile(entity_id:String)->Dictionary:
 	if not r.resources.ok:return {"ok":false,"reason":"Invalid resident-owned inventory"}
 	_resident_cache_key=cache_key;_resident_cache=r.duplicate(true)
 	return r
+
+# Native science agenda: no direct assignment, resource creation or unlock.
+var knowledge_queries:=0
+
+func _knowledge_cell(row:Dictionary)->bool:
+	return Adapter._integer(row.get("x"),-CELL_LIMIT,CELL_LIMIT-1) and Adapter._integer(row.get("y"),-CELL_LIMIT,CELL_LIMIT-1) and Adapter._integer(row.get("resource"),0,5)
+
+func knowledge_status(site:String)->Dictionary:
+	if not Adapter._uint64_string(site) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:
+		return {"ok":false,"reason":"Wait for a completed native day and valid settlement"}
+	knowledge_queries+=1
+	var r:=_request("knowledge_status "+site)
+	if not r.ok:return r
+	var invalid:={"ok":false,"reason":"Invalid native science receipt"}
+	if not _production_receipt(r) or r.get("site")!=site or not Adapter._integer(r.get("survey_days"),1,2):return invalid
+	for key in ["archive_count","global_expeditions","global_research"]:
+		if not Adapter._integer(r.get(key),0,4294967295):return invalid
+	for key in ["observations","expeditions","research"]:
+		if not r.get(key) is Array or r[key].size()>8:return invalid
+	if r.observations.size()!=mini(8,int(r.archive_count)) or r.expeditions.size()>int(r.global_expeditions) or r.research.size()>int(r.global_research):return invalid
+	var agenda:Variant=r.get("agenda")
+	if agenda!=null and (not agenda is Dictionary or not _knowledge_cell(agenda) or not Adapter._uint64_string(agenda.get("proposer")) or not Adapter._integer(agenda.get("configured_day"),0,int(r.day))):return invalid
+	var tech:Variant=r.get("technology")
+	if tech!=null and (not tech is Dictionary or not Adapter._uint64_string(tech.get("research")) or not Adapter._integer(tech.get("learned_day"),0,int(r.day)) or tech.get("survey_days")!=1):return invalid
+	for row in r.observations:
+		if not row is Dictionary or not _knowledge_cell(row) or not Adapter._uint64_string(row.get("observer")) or not Adapter._uint64_string(row.get("expedition")) or not Adapter._uint64_string(row.get("capacity"),true) or not Adapter._uint64_string(row.get("available"),true) or not Adapter._integer(row.get("day"),0,int(r.day)):return invalid
+	for row in r.expeditions:
+		if not row is Dictionary or not _knowledge_cell(row) or not Adapter._uint64_string(row.get("id")) or not Adapter._uint64_string(row.get("actor")) or not Adapter._integer(row.get("status"),1,7) or not Adapter._integer(row.get("consent"),0,1) or not Adapter._integer(row.get("required"),1,2) or not Adapter._integer(row.get("progress"),0,int(row.required)) or not Adapter._integer(row.get("posted_day"),0,int(r.day)):return invalid
+		for key in ["route_steps","food_used","water_used"]:
+			if not Adapter._integer(row.get(key),0,4294967295):return invalid
+	for row in r.research:
+		if not row is Dictionary or not Adapter._uint64_string(row.get("id")) or not Adapter._uint64_string(row.get("lead"),true) or not Adapter._integer(row.get("status"),1,5) or not Adapter._integer(row.get("progress"),0,4) or not Adapter._integer(row.get("posted_day"),0,int(r.day)) or not Adapter._integer(row.get("refusals"),0,4294967295) or not _native_counts(row.get("reserved"),6):return invalid
+	return r
+
+func configure_knowledge(actor:String,site:String,target:Vector2i,resource:int)->Dictionary:
+	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(site) or not _knowledge_cell({"x":target.x,"y":target.y,"resource":resource}):
+		return {"ok":false,"reason":"Invalid native survey proposal"}
+	return _knowledge_write("knowledge_configure %s %s %d %d %d"%[actor,site,target.x,target.y,resource],site)
+
+func clear_knowledge(actor:String,site:String)->Dictionary:
+	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(site):
+		return {"ok":false,"reason":"Invalid native science agenda"}
+	return _knowledge_write("knowledge_clear %s %s"%[actor,site],site)
+
+func _knowledge_write(command:String,site:String)->Dictionary:
+	if last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Wait for a completed native day"}
+	var r:=_request(command)
+	if r.ok:
+		if not _production_receipt(r) or r.get("site")!=site:return {"ok":false,"reason":"Invalid native science acknowledgement"}
+		refresh_state()
+	return r
+
+# Native fictional health and communal sanitation only; no direct care setter.
+var wellbeing_queries:=0
+
+func _sanitation_row(row:Variant,day:int)->bool:
+	if not row is Dictionary:return false
+	for k in ["id","site","proposer"]:
+		if not Adapter._uint64_string(row.get(k)):return false
+	if not Adapter._uint64_string(row.get("worker"),true) or not Adapter._integer(row.get("posted_day"),0,day) or not Adapter._integer(row.get("status"),1,4) or not Adapter._integer(row.get("refusals"),0,4294967295):return false
+	if row.status==1:return row.get("ended_day")==null and row.worker=="0"
+	return Adapter._integer(row.get("ended_day"),int(row.posted_day),day) and ((row.status==2 and row.worker!="0") or (row.status!=2 and row.worker=="0"))
+
+func wellbeing_status(site:String,actor:String="0")->Dictionary:
+	if not Adapter._uint64_string(site) or not Adapter._uint64_string(actor,true) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Wait for completed native day"}
+	wellbeing_queries+=1
+	var r:=_request("wellbeing_status %s %s"%[site,actor])
+	if not r.ok:return r
+	var bad:={"ok":false,"reason":"Invalid wellbeing receipt"}
+	if not _production_receipt(r) or r.get("site")!=site or not _native_counts(r.get("global_disease"),4) or not r.get("service_today") is bool or not r.get("service_next") is bool or not Adapter._integer(r.get("reserved"),0,1):return bad
+	var humans:=0
+	for n in r.global_disease:humans+=int(n)
+	if humans!=int(last_state.get("humans",-1)):return bad
+	for k in ["potable","medicine","global_jobs"]:
+		if not Adapter._integer(r.get(k),0,4294967295):return bad
+	for k in ["global_spent","global_aid"]:
+		if not Adapter._uint64_string(r.get(k),true):return bad
+	var resident:Variant=r.get("resident")
+	if resident!=null:
+		if not resident is Dictionary or resident.get("id")!=actor or not Adapter._integer(resident.get("stage"),1,4) or not Adapter._integer(resident.get("medical_day"),0,int(r.day)) or not Adapter._uint64_string(resident.get("donated"),true) or not resident.get("medicine_used") is bool or not Adapter._integer(resident.get("medicine_owned"),0,4294967295):return bad
+		for k in ["health","injury","illness","injury_recovered","illness_recovered"]:
+			if not Adapter._integer(resident.get(k),0,100):return bad
+	for k in ["jobs","aid"]:
+		if not r.get(k) is Array or r[k].size()>8:return bad
+	for row in r.jobs:
+		if not _sanitation_row(row,int(r.day)) or row.site!=site:return bad
+	for row in r.aid:
+		if not row is Dictionary or not Adapter._uint64_string(row.get("id")) or not Adapter._uint64_string(row.get("patient")) or not Adapter._uint64_string(row.get("donor")) or not Adapter._integer(row.get("day"),0,int(r.day)) or not Adapter._integer(row.get("x"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(row.get("y"),-CELL_LIMIT,CELL_LIMIT-1):return bad
+	return r
+
+func sanitation_status(id:String)->Dictionary:
+	if not Adapter._uint64_string(id) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid sanitation job or pending day"}
+	var r:=_request("sanitation_status "+id)
+	if not r.ok:return r
+	if not _production_receipt(r) or not _sanitation_row(r.get("job"),int(r.day)) or r.job.id!=id:return {"ok":false,"reason":"Invalid native sanitation status"}
+	return r
+
+func offer_sanitation(actor:String,site:String)->Dictionary:
+	return _sanitation_write("sanitation_offer",actor,site)
+
+func cancel_sanitation(actor:String,id:String)->Dictionary:
+	return _sanitation_write("sanitation_cancel",actor,id)
+
+func _sanitation_write(command:String,actor:String,id:String)->Dictionary:
+	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(id) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid sanitation request or pending day"}
+	var r:=_request("%s %s %s"%[command,actor,id])
+	if r.ok:
+		if not _production_receipt(r) or not Adapter._uint64_string(r.get("job")) or (command=="sanitation_cancel" and r.job!=id):return {"ok":false,"reason":"Invalid sanitation acknowledgement"}
+		refresh_state()
+	return r

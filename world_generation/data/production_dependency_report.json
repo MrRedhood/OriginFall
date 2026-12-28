@@ -1,6 +1,6 @@
 {
-  "recipe_count": 484,
-  "unique_products": 340,
+  "recipe_count": 490,
+  "unique_products": 342,
   "required_external_stock_ids": [
     "aetherstone",
     "african_mahogany_log",
@@ -124,6 +124,7 @@
     "groundnut_seed",
     "halite",
     "hazel_rod",
+    "hazelnut",
     "hemp_stalk",
     "holy_basil_leaf",
     "honey",

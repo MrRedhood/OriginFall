@@ -36,6 +36,69 @@ var async_pack_loading:bool=false
 var _pending_packs:Dictionary={}
 var _failed_packs:Dictionary={}
 const MAX_PENDING_PACKS:=2
+const CLOSE_BINDINGS_PATH:="res://game/data/animal_close_bindings.json"
+const CLOSE_MAX_TRIANGLES:=8500
+const CLOSE_NAMES:={"FAU-000029":"WildBoar","FAU-000030":"Deer","FAU-000031":"Rabbit"}
+var _close_bindings:Dictionary={}
+var _close_selected_id:=""
+var _close_path:=""
+var _close_pack:PackedScene
+var _close_failed:Dictionary={}
+var _close_requests:=0
+
+func _load_close_bindings()->void:
+    var doc:=_read_json(CLOSE_BINDINGS_PATH)
+    if doc.get("schema")!=1:return
+    for id in CLOSE_NAMES:
+        var row:Dictionary=doc.get("animals",{}).get(id,{})
+        var path:="res://animal_assets/close/"+str(CLOSE_NAMES[id])+"_close.glb"
+        if row.get("path")!=path or row.get("mesh")!=id+"_R0C" or not (row.get("triangles") is float or row.get("triangles") is int):continue
+        var triangles:=int(row.triangles)
+        if triangles>0 and triangles<=CLOSE_MAX_TRIANGLES:_close_bindings[id]=row
+
+## The host supplies exactly one current selected, nearby inspection ID.
+## Dropping eligibility immediately releases the optional rig/cache. Regular
+## models use their ordinary path and do not load close resources.
+func set_close_inspection(id:String)->void:
+    if id==_close_selected_id:return
+    var old:=_close_selected_id
+    _close_selected_id=id
+    _close_path="";_close_pack=null
+    if _entities.has(old) and _entities[old].get("close",false):remove_entity(old)
+
+func _close_source(path:String)->bool:
+    return path.begins_with("res://animal_assets/close/")
+
+func _get_close_pack(path:String)->PackedScene:
+    if _close_path!=path:
+        _close_path=path;_close_pack=null
+    if _close_pack!=null:return _close_pack
+    if _close_failed.has(path) or not ResourceLoader.exists(path):return null
+    if async_pack_loading:
+        if not _pending_packs.has(path) and _pending_packs.size()<MAX_PENDING_PACKS:
+            if ResourceLoader.load_threaded_request(path,"PackedScene",false,ResourceLoader.CACHE_MODE_IGNORE)==OK:
+                _pending_packs[path]=true;_close_requests+=1
+            else:_close_failed[path]=true
+        return null
+    _close_requests+=1
+    _close_pack=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+    if _close_pack==null:_close_failed[path]=true
+    return _close_pack
+
+static func _actual_triangles(mesh:Mesh)->int:
+    if mesh==null:return -1
+    var total:=0
+    for i in mesh.get_surface_count():
+        if mesh.surface_get_primitive_type(i)!=Mesh.PRIMITIVE_TRIANGLES:return -1
+        var arrays:=mesh.surface_get_arrays(i)
+        var indices:Variant=arrays[Mesh.ARRAY_INDEX]
+        var vertices:Variant=arrays[Mesh.ARRAY_VERTEX]
+        var count:int=indices.size() if indices!=null and not indices.is_empty() else vertices.size()
+        if count%3!=0:return -1
+        @warning_ignore("integer_division")
+        total+=count/3
+    return total
+
 
 
 func _ready() -> void:
@@ -95,6 +158,7 @@ func _initialize_registry() -> bool:
                     entry["actions"][action]={"kind":"native","clip":expected}
             _juvenile_bindings[str(model_id)] = entry
             _motion[str(model_id)] = vm.get(model_id,{})
+    _load_close_bindings()
     return true
 
 func _pack(path: String) -> PackedScene:
@@ -141,7 +205,12 @@ func _process(_delta:float)->void:
         var pack:PackedScene=null
         if status!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
             pack=ResourceLoader.load_threaded_get(path) as PackedScene
-        if status==ResourceLoader.THREAD_LOAD_LOADED and pack!=null:
+        if _close_source(path):
+            # An old selection's completed request is consumed but never cached.
+            if status==ResourceLoader.THREAD_LOAD_LOADED and pack!=null:
+                if not _close_selected_id.is_empty() and _close_path==path:_close_pack=pack
+            else:_close_failed[path]=true
+        elif status==ResourceLoader.THREAD_LOAD_LOADED and pack!=null:
             _cache_pack(path,pack)
         else:_failed_packs[path]=true
         break # one resolved pack per frame
@@ -263,8 +332,8 @@ func _create_motion_player(model: Node3D, skeleton: Skeleton3D, species: String,
         return null
     return player
 
-func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
-    var pack = _pack(String(entry["path"]))
+func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:PackedScene=null) -> Dictionary:
+    var pack = supplied if supplied!=null else _pack(String(entry["path"]))
     if pack == null:
         return {}
     var instance = pack.instantiate()
@@ -283,6 +352,12 @@ func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
         _last_error = "Animal mesh node missing: " + mesh_name
         model.free()
         return {}
+    var triangles:=0
+    if close:
+        triangles=_actual_triangles(mesh.mesh)
+        if triangles<=0 or triangles>CLOSE_MAX_TRIANGLES or triangles!=int(entry.close_triangles):
+            model.free()
+            return {}
     var keep: Dictionary = {}
     _remember_ancestors(mesh, model, keep)
     var skeleton: Skeleton3D = mesh.get_node_or_null(mesh.skeleton) as Skeleton3D
@@ -330,7 +405,7 @@ func _instantiate(entry: Dictionary, near: bool) -> Dictionary:
     var local_bounds: AABB = (wrapper.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
     if near:
         _near_count += 1
-    return {"bind_bounds":local_bounds,"wrapper":wrapper,"model":model,"mesh":mesh,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
+    return {"bind_bounds":local_bounds,"wrapper":wrapper,"model":model,"mesh":mesh,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"close":close,"close_triangles":triangles,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
 
 func _play(state: Dictionary, requested: String, entry: Dictionary, action_sequence: Variant = null) -> bool:
     if not ACTIONS.has(requested) and not AGE_ACTIONS.has(requested):
@@ -462,7 +537,42 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
         if state.is_empty():
             return false
         _entities[id] = state
+    # Optional close rig replaces, never supplements, this exact already
+    # visible near adult. Preserve normal playback while async loading.
     var state: Dictionary = _entities[id]
+    var want_close:bool=id==_close_selected_id and want_near and state.near and not young and not fallback and not dedicated and desired_action!="dead" and _close_bindings.has(species)
+    if id==_close_selected_id and not want_close:
+        # Invalidate even a pending optional load if the same identity is
+        # no longer an eligible live, near adult (e.g. death or LOD change).
+        _close_path="";_close_pack=null
+    var old_position:float=-1.0
+    var old_clip:=""
+    var old_sequence:Variant=null
+    if bool(state.close)!=want_close or (state.close and state.species_id!=species):
+        var replacement:Dictionary={}
+        if want_close:
+            var binding:Dictionary=_close_bindings[species]
+            var pack:=_get_close_pack(str(binding.path))
+            if pack!=null:
+                var close_entry:=entry.duplicate()
+                close_entry.path=binding.path;close_entry.mesh=binding.mesh;close_entry.close_triangles=binding.triangles
+                replacement=_instantiate(close_entry,true,true,pack)
+                if replacement.is_empty():
+                    _close_failed[str(binding.path)]=true;_close_pack=null
+        else:
+            _close_pack=null;_close_path=""
+            replacement=_instantiate(entry,bool(state.near))
+            # If ordinary pack is not available yet, never retain HQ after
+            # selection, quality, distance or life-stage invalidation.
+            if replacement.is_empty():
+                remove_entity(id)
+                return false
+        if not replacement.is_empty():
+            var previous_player:=state.get("animation") as AnimationPlayer
+            if previous_player!=null and previous_player.is_playing():
+                old_position=previous_player.current_animation_position;old_clip=str(state.clip);old_sequence=state.action_sequence
+            remove_entity(id)
+            _entities[id]=replacement;state=replacement
     var wrapper = state["wrapper"] as Node3D
     var pose: Dictionary = WaterVisual.visual_pose(adult_id,float(snapshot.get("visual_water_depth_m",0.0)),state["bind_bounds"],visual_scale,desired_action,entry["actions"])
     wrapper.position = local_position + Vector3.UP * float(pose.offset_y)
@@ -485,6 +595,9 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
     if displayed_action!=desired_action and displayed_action in ["swim","walk"]:seq=displayed_action
     if not _play(state, displayed_action, entry, seq):
         return false
+    if old_position>=0.0 and old_clip==state.clip and old_sequence==state.action_sequence:
+        var replacement_player:=state.get("animation") as AnimationPlayer
+        if replacement_player!=null and replacement_player.is_playing():replacement_player.seek(minf(old_position,replacement_player.current_animation_length),true)
     _apply_visual_clock(state,snapshot)
     return true
 
@@ -493,6 +606,8 @@ func remove_entity(id: Variant) -> void:
     if not _entities.has(key):
         return
     var state: Dictionary = _entities[key]
+    if state.get("close",false):
+        _close_pack=null;_close_path=""
     if bool(state["near"]):
         _near_count = maxi(0, _near_count-1)
     var wrapper = state["wrapper"] as Node3D
@@ -502,6 +617,7 @@ func remove_entity(id: Variant) -> void:
     _entities.erase(key)
 
 func clear_entities() -> void:
+    set_close_inspection("")
     for id in _entities.keys():
         remove_entity(id)
 
@@ -515,10 +631,14 @@ func get_entity_visual_state(id: Variant) -> Dictionary:
     if not _entities.has(str(id)):
         return {}
     var state: Dictionary = _entities[str(id)]
-    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0),"water_mode":state.get("water_mode","unchanged"),"water_offset_y":state.get("water_offset_y",0.0),"observed_action":state.get("observed_action",state["requested"]),"visual_paused":state.get("visual_paused",false),"visual_in_motion":state.get("visual_in_motion",true),"playback_speed":state.get("playback_speed",0.0)}
+    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"close":state.close,"close_triangles":state.close_triangles,"mesh_name":str(state.mesh.name),"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0),"water_mode":state.get("water_mode","unchanged"),"water_offset_y":state.get("water_offset_y",0.0),"observed_action":state.get("observed_action",state["requested"]),"visual_paused":state.get("visual_paused",false),"visual_in_motion":state.get("visual_in_motion",true),"playback_speed":state.get("playback_speed",0.0)}
 
 func get_visual_counts() -> Dictionary:
-    return {"active":_entities.size(),"near":_near_count,"far":_entities.size()-_near_count,"cached_packs":_cache.size()}
+    var close_count:=0
+    var close_triangles:=0
+    for state in _entities.values():
+        if state.close:close_count+=1;close_triangles+=int(state.close_triangles)
+    return {"active":_entities.size(),"near":_near_count,"far":_entities.size()-_near_count,"cached_packs":_cache.size(),"close":close_count,"close_triangles":close_triangles,"close_pack_cached":_close_pack!=null,"close_requests":_close_requests,"pending_packs":_pending_packs.size()}
 
 func get_last_error() -> String:
     return _last_error

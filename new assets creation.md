@@ -3487,3 +3487,13 @@ Original exterior character art; names are supplied by OriginAI, not invented by
 - ✅ CIT-SPC-000001-elder-female-02 — SPC-000001, elder, female, variant 2
 - ✅ CIT-SPC-000001-elder-male-01 — SPC-000001, elder, male, variant 1
 - ✅ CIT-SPC-000001-elder-male-02 — SPC-000001, elder, male, variant 2
+
+## Verified model quality refinements (not new primary assets)
+
+| Status | Existing visual | Improvement |
+|---|---|---|
+| ✅ | FAU-000029 | Wild boar separate close-inspection geometry and original bristle/coat PBR |
+| ✅ | FAU-000030 | Deer separate close-inspection geometry and original fur/coat PBR |
+| ✅ | FAU-000031 | Rabbit separate close-inspection geometry and original fur/coat PBR |
+
+Original mobile R0/R1 and native animation tracks retained; at most one selected nearby adult uses the optional Close tier in Detail mode. [Source and verification](docs/assets/early_wildlife_close_coat_status.md).

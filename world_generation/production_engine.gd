@@ -38,7 +38,7 @@ func _id_ok(id:String)->bool:
 func _whole(x:Variant,lo:int,hi:int)->bool:
 	return typeof(x) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(x)) and float(x)==floorf(float(x)) and float(x)>=lo and float(x)<=hi
 func _valid_units(req:Variant,allow_empty:bool=false)->bool:
-	if not req is Dictionary or (req.is_empty() and not allow_empty) or req.size()>2368:return false
+	if not req is Dictionary or (req.is_empty() and not allow_empty) or req.size()>catalog.resource_count():return false
 	for id in req:
 		if not id is String or not catalog.has_resource(id) or not _whole(req[id],1,MAX_STOCK):return false
 	return true
@@ -239,15 +239,20 @@ func restore(s:Dictionary)->bool:
 	for key in ["inventory","external","reservations","jobs"]:
 		if not s.get(key) is Dictionary:return _fail("Invalid save map: "+key)
 	if not _valid_units(s.inventory,true) or s.external.size()+s.reservations.size()>MAX_RECEIPTS or s.jobs.size()>MAX_JOBS:return _fail("Invalid stock or record cap")
+	# Additive resources must not be forged into an earlier catalog digest.
+	for resource_id in s.inventory:
+		if not catalog.save_resource_allowed(s.catalog_digest,resource_id):return _fail("Stock absent from saved catalog")
 	var expected:Dictionary={};var active:Array[String]=[];var locks:Dictionary={};var used_job_receipts:Dictionary={}
 	for id in s.external:
 		var e=s.external[id]
 		if not id is String or not _id_ok(id) or id.begins_with("production:") or s.reservations.has(id) or not e is Dictionary:return _fail("Invalid external receipt")
-		if not e.get("resource") is String or not catalog.has_resource(e.resource) or not _whole(e.get("quantity"),1,MAX_STOCK) or not _whole(e.get("hour"),0,int(s.clock)):return _fail("Invalid external quantity")
+		if not e.get("resource") is String or not catalog.save_resource_allowed(s.catalog_digest,e.resource) or not _whole(e.get("quantity"),1,MAX_STOCK) or not _whole(e.get("hour"),0,int(s.clock)):return _fail("Invalid external quantity")
 		expected[e.resource]=int(expected.get(e.resource,0))+int(e.quantity)
 	for id in s.reservations:
 		var r=s.reservations[id]
 		if not id is String or not _id_ok(id) or not r is Dictionary or r.get("status") not in ["reserved","consumed","released"] or not _valid_units(r.get("requirements")) or not _whole(r.get("hour"),0,int(s.clock)):return _fail("Invalid reservation")
+		for resource_id in r.requirements:
+			if not catalog.save_resource_allowed(s.catalog_digest,resource_id):return _fail("Reservation stock absent from saved catalog")
 		if r.status in ["reserved","consumed"]:_sum_into(expected,r.requirements,-1)
 	var max_completion:int=int(s.clock)+(1 if s.pending else 0)
 	for id in s.jobs:

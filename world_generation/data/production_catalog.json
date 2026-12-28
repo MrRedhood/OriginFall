@@ -23696,6 +23696,26 @@
       "acquisition": "Forage identified fungus",
       "uses": "Research",
       "source_document": "docs/originfall_resource_catalog_cumulative.csv"
+    },
+    "camp_dried_wild_forage": {
+      "id": "camp_dried_wild_forage",
+      "name": "Camp-dried wild forage",
+      "category": "Prepared camp food",
+      "era": "Stone Age",
+      "source": "Small-batch fruit processing at a completed communal hearth; uses actual gathered wild pear, blackberry, raspberry or wild strawberry.",
+      "acquisition": "Complete one of the camp-drying game recipes with finite fruit, dry firewood, food.hearth knowledge and assigned crew for elapsed game time. Not a direct gatherable resource.",
+      "uses": "Intermediate game food stock for camp fruit-and-nut ration. Distinct from the higher-throughput Neolithic dried fruit stock; no real food safety, shelf-life, nutrition or consumption guarantee.",
+      "source_document": "world_generation/verification/overnight/camp_food_routes.md"
+    },
+    "camp_fruit_nut_ration": {
+      "id": "camp_fruit_nut_ration",
+      "name": "Camp fruit-and-nut ration",
+      "category": "Prepared camp food",
+      "era": "Stone Age",
+      "source": "Prepared from actual gathered hazelnuts combined with either camp-dried forage or fresh blackberry stock at a completed communal hearth.",
+      "acquisition": "Complete an abstract ration recipe using finite ingredients, food.hearth knowledge and assigned crew. Not a direct gatherable resource.",
+      "uses": "Prepared ration stock for future food distribution and consumption systems. No implemented nutrition, shelf-life, NPC feeding or real-world preparation advice.",
+      "source_document": "world_generation/verification/overnight/camp_food_routes.md"
     }
   },
   "workstations": {
@@ -32353,11 +32373,120 @@
       "min_hours": 8,
       "labor_hours": 10,
       "max_workers": 1
+    },
+    {
+      "id": "camp_dry_wild_pear",
+      "name": "Camp-dried wild pear forage stock",
+      "inputs": {
+        "wild_pear": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_blackberry",
+      "name": "Camp-dried blackberry forage stock",
+      "inputs": {
+        "blackberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_raspberry",
+      "name": "Camp-dried raspberry forage stock",
+      "inputs": {
+        "raspberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_wild_strawberry",
+      "name": "Camp-dried wild strawberry forage stock",
+      "inputs": {
+        "wild_strawberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_prepare_dried_fruit_nut_ration",
+      "name": "Prepare camp fruit-and-nut ration from dried forage",
+      "inputs": {
+        "camp_dried_wild_forage": 3,
+        "hazelnut": 2
+      },
+      "outputs": {
+        "camp_fruit_nut_ration": 4
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_prepare_fresh_fruit_nut_ration",
+      "name": "Prepare camp fruit-and-nut ration from fresh blackberry",
+      "inputs": {
+        "blackberry": 4,
+        "hazelnut": 2,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_fruit_nut_ration": 4
+      },
+      "loss_units": 3,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 1
     }
   ],
   "dependency_report": {
-    "recipe_count": 484,
-    "unique_products": 340,
+    "recipe_count": 490,
+    "unique_products": 342,
     "required_external_stock_ids": [
       "aetherstone",
       "african_mahogany_log",
@@ -32481,6 +32610,7 @@
       "groundnut_seed",
       "halite",
       "hazel_rod",
+      "hazelnut",
       "hemp_stalk",
       "holy_basil_leaf",
       "honey",

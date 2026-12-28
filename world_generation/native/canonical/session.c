@@ -232,6 +232,124 @@ static void supply_cancel(CanonicalSession *s,Json *j,char **a,int count){
     add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"task\":\"%"PRIu64"\"}",s->token,day,task);
 }
 
+/* Strategic agenda only: no direct expedition, labor or research assignment.
+ * Read bounded recent global records (then filter to selected site), plus
+ * returned local observations. No chunk-generation or resource grants. */
+static void knowledge_status(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t site;uint32_t day,archives=0,expeditions=0,researches=0,effective=0;
+    if(count!=2||!uint64_text(a[1],&site)||!site){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    OriginAIScienceAgendaV20 ag;OriginAISurveyTechnologyV20 tech;
+    uint32_t st=originai_v20_science_agenda(s->world,site,&ag);
+    if(!st)st=originai_v20_survey_technology(s->world,site,&tech);
+    if(!st)st=originai_v20_effective_survey_days(s->world,site,day,&effective);
+    if(!st)st=originai_v20_archive_count(s->world,site,&archives);
+    if(!st)st=originai_v20_expedition_count(s->world,&expeditions);
+    if(!st)st=originai_v20_research_count(s->world,&researches);
+    if(st){fail(j,st);return;}
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"site\":\"%"PRIu64"\",\"archive_count\":%u,\"global_expeditions\":%u,\"global_research\":%u,\"survey_days\":%u,\"agenda\":",s->token,day,site,archives,expeditions,researches,effective);
+    if(ag.present)add(j,"{\"proposer\":\"%"PRIu64"\",\"x\":%d,\"y\":%d,\"resource\":%u,\"configured_day\":%u}",ag.proposer,ag.target_x,ag.target_y,ag.resource,ag.configured_day);
+    else add(j,"null");
+    add(j,",\"technology\":");
+    if(tech.present)add(j,"{\"research\":\"%"PRIu64"\",\"learned_day\":%u,\"survey_days\":%u}",tech.research,tech.learned_day,tech.survey_days);
+    else add(j,"null");
+    add(j,",\"observations\":[");
+    for(uint32_t i=archives>8?archives-8:0;i<archives;i++){
+        OriginAIObservationV20 o;st=originai_v20_archive_observation(s->world,site,i,&o);
+        if(st||!o.present||o.settlement!=site){fail(j,st?st:2);return;}
+        add(j,"%s{\"expedition\":\"%"PRIu64"\",\"observer\":\"%"PRIu64"\",\"x\":%d,\"y\":%d,\"resource\":%u,\"terrain\":%u,\"day\":%u,\"available\":\"%"PRIu64"\",\"capacity\":\"%"PRIu64"\"}",i==(archives>8?archives-8:0)?"":",",o.expedition,o.observer,o.x,o.y,o.resource,o.terrain,o.day,o.available,o.capacity);
+    }
+    add(j,"],\"expeditions\":[");
+    unsigned written=0;
+    for(uint64_t id=expeditions>8?expeditions-7:1;id<=expeditions;id++){
+        OriginAIExpeditionV20 e;st=originai_v20_expedition(s->world,id,&e);
+        if(st||e.id!=id){fail(j,st?st:2);return;}
+        if(e.settlement!=site)continue;
+        add(j,"%s{\"id\":\"%"PRIu64"\",\"actor\":\"%"PRIu64"\",\"status\":%u,\"consent\":%u,\"resource\":%u,\"x\":%d,\"y\":%d,\"posted_day\":%u,\"route_steps\":%u,\"required\":%u,\"progress\":%u,\"food_used\":%u,\"water_used\":%u}",written++?",":"",id,e.actor,e.status,e.consent,e.resource,e.x,e.y,e.posted_day,e.route_steps,e.required_survey_days,e.survey_progress,e.food_used,e.water_used);
+    }
+    add(j,"],\"research\":[");written=0;
+    for(uint64_t id=researches>8?researches-7:1;id<=researches;id++){
+        OriginAIResearchV20 r;st=originai_v20_research(s->world,id,&r);
+        if(st||r.id!=id){fail(j,st?st:2);return;}
+        if(r.settlement!=site)continue;
+        add(j,"%s{\"id\":\"%"PRIu64"\",\"status\":%u,\"progress\":%u,\"posted_day\":%u,\"refusals\":%u,\"lead\":\"%"PRIu64"\",\"reserved\":",written++?",":"",id,r.status,r.progress,r.posted_day,r.refusals,r.lead);
+        u32s(j,r.reserved,6);add(j,"}");
+    }
+    add(j,"]}");
+}
+static void knowledge_agenda(CanonicalSession *s,Json *j,char **a,int count,int clear){
+    uint64_t actor,site;int32_t x=0,y=0;uint32_t resource=0,day;
+    if(count!=(clear?3:6)||!uint64_text(a[1],&actor)||!actor||!uint64_text(a[2],&site)||!site||
+       (!clear&&(!signed_text(a[3],-CELL_LIMIT,CELL_LIMIT-1,&x)||!signed_text(a[4],-CELL_LIMIT,CELL_LIMIT-1,&y)||!small(a[5],0,5,&resource)))){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    uint32_t st=clear?originai_v20_clear_science_agenda(s->world,actor,site):originai_v20_configure_science_agenda(s->world,actor,site,x,y,resource);
+    if(st){fail(j,st);return;}
+    s->next=0;
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"site\":\"%"PRIu64"\"}",s->token,day,site);
+}
+
+/* Only public fictional game health and voluntary sanitation service.
+ * Recent global records are bounded and never treated as all local events. */
+static void sanitation_row(Json *j,const OriginAISanitationV20 *r){
+    add(j,"{\"id\":\"%"PRIu64"\",\"site\":\"%"PRIu64"\",\"proposer\":\"%"PRIu64"\",\"worker\":\"%"PRIu64"\",\"posted_day\":%u,\"status\":%u,\"refusals\":%u,\"ended_day\":",r->id,r->settlement,r->proposer,r->worker,r->posted_day,r->status,r->refusals);
+    if(r->ended_present)add(j,"%u",r->ended_day);else add(j,"null");
+    add(j,"}");
+}
+static void wellbeing_status(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t site,actor;uint32_t day,number=0;
+    if(count!=3||!uint64_text(a[1],&site)||!site||!uint64_text(a[2],&actor)){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    OriginAISanitationServiceV20 service;OriginAIDiseasePopulationV20 disease;OriginAIMedicalAidSummaryV20 aid;
+    OriginAIGoodsV20 goods;OriginAISettlementV20 settlement;
+    uint32_t st=originai_v20_sanitation_service(s->world,site,&service);
+    if(!st)st=originai_v20_sanitation_count(s->world,&number);
+    if(!st)st=originai_v20_disease_population(s->world,&disease);
+    if(!st)st=originai_v20_medical_aid_summary(s->world,&aid);
+    if(!st)st=originai_v20_goods(s->world,site,&goods);
+    if(!st)st=originai_v20_settlement(s->world,site,&settlement);
+    if(st){fail(j,st);return;}
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"site\":\"%"PRIu64"\",\"potable\":%u,\"medicine\":%u,\"service_today\":%s,\"service_next\":%s,\"reserved\":%u,\"global_spent\":\"%"PRIu64"\",\"global_jobs\":%u,\"global_aid\":\"%"PRIu64"\",\"global_disease\":",s->token,day,site,goods.amounts[13],settlement.stock[5],service.active?"true":"false",service.next_day_active?"true":"false",service.reserved,service.spent_total,number,aid.total);
+    u32s(j,disease.stages,4);add(j,",\"resident\":");
+    OriginAIEntityV20 e;OriginAIMedicalVitalsV20 v;OriginAIDiseaseV20 d;OriginAIMedicalDonorV20 donor;
+    if(actor&&!originai_v20_entity(s->world,actor,&e)&&e.life==1&&e.species_kind==1&&!originai_v20_medical_vitals(s->world,actor,&v)&&!originai_v20_disease(s->world,actor,&d)&&!originai_v20_medical_donor(s->world,actor,&donor)){
+        add(j,"{\"id\":\"%"PRIu64"\",\"stage\":%u,\"health\":%u,\"injury\":%u,\"illness\":%u,\"injury_recovered\":%u,\"illness_recovered\":%u,\"medicine_used\":%s,\"medical_day\":%u,\"donated\":\"%"PRIu64"\",\"medicine_owned\":%u}",actor,d.stage,v.health,v.injury,v.illness,v.injury_recovered,v.illness_recovered,v.medicine_used?"true":"false",v.day,donor.donated,e.inventory[5]);
+    }else add(j,"null");
+    add(j,",\"jobs\":[");unsigned written=0;
+    for(uint64_t id=number>8?number-7:1;id<=number;id++){
+        OriginAISanitationV20 r;st=originai_v20_sanitation(s->world,id,&r);
+        if(st||r.id!=id){fail(j,st?st:2);return;}
+        if(r.settlement!=site)continue;
+        if(written++)add(j,",");
+        sanitation_row(j,&r);
+    }
+    add(j,"],\"aid\":[");
+    if(aid.retained){
+        uint64_t start=aid.retained>8?aid.newest_event-7:aid.oldest_event;
+        unsigned n=aid.retained>8?8:aid.retained;
+        for(unsigned i=0;i<n;i++){
+            OriginAIMedicalAidEventV20 r;st=originai_v20_medical_aid_event(s->world,start+i,&r);
+            if(st||r.id!=start+i){fail(j,st?st:2);return;}
+            add(j,"%s{\"id\":\"%"PRIu64"\",\"donor\":\"%"PRIu64"\",\"patient\":\"%"PRIu64"\",\"day\":%u,\"x\":%d,\"y\":%d}",i?",":"",r.id,r.donor,r.patient,r.day,r.x,r.y);
+        }
+    }add(j,"]}");
+}
+static void sanitation_status(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t id;uint32_t day;
+    if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    OriginAISanitationV20 r;uint32_t st=originai_v20_sanitation(s->world,id,&r);
+    if(st||r.id!=id){fail(j,st?st:2);return;}
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"job\":",s->token,day);sanitation_row(j,&r);add(j,"}");
+}
+static void sanitation_action(CanonicalSession *s,Json *j,char **a,int count,int cancel){
+    uint64_t actor,id,job=0;uint32_t day;
+    if(count!=3||!uint64_text(a[1],&actor)||!actor||!uint64_text(a[2],&id)||!id){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    uint32_t st=cancel?originai_v20_cancel_sanitation(s->world,actor,id):originai_v20_offer_sanitation(s->world,actor,id,&job);
+    if(st){fail(j,st);return;}s->next=0;
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"job\":\"%"PRIu64"\"}",s->token,day,cancel?id:job);
+}
+
 /* ABI20 indexed native recipes are distinct from OriginFall's manual catalog.
  * No recipe, stock, skill, consent or facility is created by this projection. */
 #define RECIPE_COUNT 17u
@@ -336,6 +454,13 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"supply")){supply_proposal(s,&j,a,n);}
     else if(!strcmp(a[0],"supply_status")){supply_status(s,&j,a,n);}
     else if(!strcmp(a[0],"supply_cancel")){supply_cancel(s,&j,a,n);}
+    else if(!strcmp(a[0],"knowledge_status")){knowledge_status(s,&j,a,n);}
+    else if(!strcmp(a[0],"knowledge_configure")){knowledge_agenda(s,&j,a,n,0);}
+    else if(!strcmp(a[0],"knowledge_clear")){knowledge_agenda(s,&j,a,n,1);}
+    else if(!strcmp(a[0],"wellbeing_status")){wellbeing_status(s,&j,a,n);}
+    else if(!strcmp(a[0],"sanitation_status")){sanitation_status(s,&j,a,n);}
+    else if(!strcmp(a[0],"sanitation_offer")){sanitation_action(s,&j,a,n,0);}
+    else if(!strcmp(a[0],"sanitation_cancel")){sanitation_action(s,&j,a,n,1);}
     else if(!strcmp(a[0],"recipes")){recipes(s,&j,n);}
     else if(!strcmp(a[0],"production_site")){production_site(s,&j,a,n);}
     else if(!strcmp(a[0],"processing_page")){processing_page(s,&j,a,n);}

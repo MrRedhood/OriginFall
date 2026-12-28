@@ -26,6 +26,16 @@ def main():
  # juvenile may add at most one pack; all exact paths/hashes remain checked.
  adult_pack_count=len({e["repository_path"] for e in registry["animals"].values()})
  assert adult_pack_count<=len(mapping)<=adult_pack_count+len(variants)
+ # Separate lazy inspection packs never replace a regular animal pack.
+ close=json.loads((project/'game/data/animal_close_bindings.json').read_text())
+ names={'FAU-000029':'WildBoar','FAU-000030':'Deer','FAU-000031':'Rabbit'}
+ assert close['schema']==1 and set(close['animals'])==set(names)
+ for id,name in names.items():
+  e=close['animals'][id];key='close/'+name+'_close.glb'
+  assert e['repository_path']=='assets/runtime/fauna/'+key and e['path']=='res://animal_assets/'+key and e['mesh']==id+'_R0C' and type(e['triangles']) is int and 0<e['triangles']<=8500 and type(e['size']) is int and 0<e['size']<=3*1024**2
+  src=repo/e['repository_path'];assert src.is_file() and src.stat().st_size==e['size']
+  mapping[key]=(src,e['sha256'])
+
  def sha(path):
   h=hashlib.sha256()
   with path.open('rb') as f:
@@ -41,7 +51,8 @@ def main():
   for name,(src,expected) in sorted(mapping.items()):
    target=dest/name
    if target.is_file() and sha(target)==expected:continue
-   fd,tmp=tempfile.mkstemp(prefix=name+'.',suffix='.tmp',dir=dest);os.close(fd)
+   target.parent.mkdir(parents=True,exist_ok=True)
+   fd,tmp=tempfile.mkstemp(prefix=target.name+'.',suffix='.tmp',dir=target.parent);os.close(fd)
    try:
     shutil.copyfile(src,tmp)
     if sha(Path(tmp))!=expected:raise RuntimeError('Copy integrity mismatch: '+name)

@@ -52,6 +52,8 @@ func run()->void:
  var h:=str(w.session.last_state.get("hash",""))
  ck(h.length()==64,"Exact native day-one hash")
  ck(await click(button(w,"Save")),"Physical Save reachable")
+ var receipt:Dictionary=w.last_checkpoint_receipt
+ ck(receipt.get("hash","")==h and receipt.get("day",-1)==1 and str(receipt.get("generation","")).is_valid_int() and int(receipt.generation)>0,"Actual native save receipt is verified and structured")
  ck(await click(button(w,"+1 day")),"Physical second advance reachable")
  ck(await wait_day(w,2) and w.session.last_state.hash!=h,"Actual day two differs from day one")
  ck(await click(button(w,"Load")),"Physical Load reachable")

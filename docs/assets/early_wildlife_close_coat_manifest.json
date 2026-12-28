@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "FAU-000029",
+      "species_id": "FAU-000029",
+      "name": "Adult Wild Boar",
+      "repository_path": "assets/runtime/fauna/close/WildBoar_close.glb",
+      "path": "res://animal_assets/close/WildBoar_close.glb",
+      "sha256": "be839eb179b0f6ced549671a182cabfcf23e8c1fafb788f654109b879b111d05",
+      "bytes": 2295528,
+      "mesh": "FAU-000029_R0C",
+      "triangles": 8136,
+      "vertices": 5473,
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "root_soil",
+        "alert",
+        "drink",
+        "forage_step",
+        "rest",
+        "rise",
+        "root_dig",
+        "tusk_display",
+        "charge",
+        "hurt",
+        "death"
+      ],
+      "original_repository_path": "assets/runtime/fauna/WildBoar_mobile.glb",
+      "original_sha256": "037cfe07d630b9e2b3bde77bdc860a153fb6bea67cd2166aaa90d0eb2edc3b90",
+      "source": "assets/blender/fauna/overrides/FAU-000029_CLOSE_COAT.blend",
+      "source_sha256": "20bd8ddf60a747b1bb793ce6f0303e043292f564a5aee0bda4cd284371a234b4",
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 688427,
+          "sha256": "54a8e3c5fd30e139849dfaa88de4e8da724c75d5a578f1aa2f425360b97c13f6",
+          "mipmapped_sampler": true,
+          "color_space": "sRGB"
+        },
+        {
+          "kind": "normal",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 627819,
+          "sha256": "d2748c6d52b84613d205f68441d6bc3a503e217a7883dda34e1ecb13605c9ac9",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        },
+        {
+          "kind": "roughness",
+          "width": 512,
+          "height": 512,
+          "embedded_bytes": 94517,
+          "sha256": "439e2107c0716dd71818eb5d784674882972562bdc11d7a3f8b2dd9e59eaef5b",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        }
+      ],
+      "candidate_skin_rest_error": 8.242890316978446e-07,
+      "exact_native_sample_channels": 1125,
+      "mesh_attribute_payload_bytes": 333412,
+      "texture_payload_bytes": 1410763,
+      "coat_metrics": {
+        "coverage_pixels": 312658,
+        "uv_overlaps_distinct_texels": 37,
+        "degenerate_uv_triangles": 0,
+        "vertices": 5473,
+        "triangles": 8136,
+        "bounds_min": [
+          -0.2753699719905853,
+          0.009193886071443558,
+          -0.7249640226364136
+        ],
+        "bounds_max": [
+          0.27676984667778015,
+          0.9560401439666748,
+          1.0235236883163452
+        ],
+        "matching_original_albedo_fraction": 0.9999904048513072,
+        "albedo_dimensions": [
+          1024,
+          1024
+        ],
+        "normal_dimensions": [
+          1024,
+          1024
+        ],
+        "roughness_dimensions": [
+          512,
+          512
+        ],
+        "roughness_range": [
+          0.4142446532228362,
+          0.9
+        ],
+        "albedo_srgb_mean_before": [
+          0.2945728003978729,
+          0.2454730123281479,
+          0.19123734533786774
+        ],
+        "albedo_srgb_mean_after": [
+          0.34358303558348685,
+          0.28746772402846726,
+          0.22311759140304943
+        ],
+        "mean_abs_rgb_delta": 0.04772626679629737,
+        "texture_sha256": {
+          "close_normal.png": "d2748c6d52b84613d205f68441d6bc3a503e217a7883dda34e1ecb13605c9ac9",
+          "close_roughness.png": "439e2107c0716dd71818eb5d784674882972562bdc11d7a3f8b2dd9e59eaef5b",
+          "close_albedo.png": "54a8e3c5fd30e139849dfaa88de4e8da724c75d5a578f1aa2f425360b97c13f6"
+        }
+      },
+      "godot_imported_vertices": 5492
+    },
+    {
+      "id": "FAU-000030",
+      "species_id": "FAU-000030",
+      "name": "Adult Deer",
+      "repository_path": "assets/runtime/fauna/close/Deer_close.glb",
+      "path": "res://animal_assets/close/Deer_close.glb",
+      "sha256": "a4c62e3910d27405957771107b4580234cc16e4ea72a8054e221dc930f01a3e2",
+      "bytes": 1845568,
+      "mesh": "FAU-000030_R0C",
+      "triangles": 8142,
+      "vertices": 5843,
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "graze_walk",
+        "alert",
+        "drink",
+        "freeze",
+        "rest",
+        "rise",
+        "rut_bellow",
+        "rut_display",
+        "bolt",
+        "hurt",
+        "death"
+      ],
+      "original_repository_path": "assets/runtime/fauna/Deer_mobile.glb",
+      "original_sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d",
+      "source": "assets/blender/fauna/overrides/FAU-000030_CLOSE_COAT.blend",
+      "source_sha256": "6bc95a264d7ac1c51c922df8941378d0865eacd97e9c5a88a632a8723deabe9f",
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 434276,
+          "sha256": "185f6bdbd893c12675222f64a4936e73d0323a5b9b810c077e7b951444a99f24",
+          "mipmapped_sampler": true,
+          "color_space": "sRGB"
+        },
+        {
+          "kind": "normal",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 496783,
+          "sha256": "ac8efab4a6d8daf254cb81c4f4e512214f42406704f5177c2988a0f5ca9232e3",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        },
+        {
+          "kind": "roughness",
+          "width": 512,
+          "height": 512,
+          "embedded_bytes": 24961,
+          "sha256": "b6ab8bb4af70a15fd3732e95f9ed8e47997a4fcaf6b699748c9580281f472a7f",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        }
+      ],
+      "candidate_skin_rest_error": 3.9595115595147945e-06,
+      "exact_native_sample_channels": 1125,
+      "mesh_attribute_payload_bytes": 352688,
+      "texture_payload_bytes": 956020,
+      "coat_metrics": {
+        "coverage_pixels": 196650,
+        "uv_overlaps_distinct_texels": 410,
+        "degenerate_uv_triangles": 0,
+        "vertices": 5843,
+        "triangles": 8142,
+        "bounds_min": [
+          -0.6126436591148376,
+          0.013234952464699745,
+          -0.7986464500427246
+        ],
+        "bounds_max": [
+          0.6100037693977356,
+          2.3054628372192383,
+          1.1395057439804077
+        ],
+        "matching_original_albedo_fraction": 0.9999898296465802,
+        "albedo_dimensions": [
+          1024,
+          1024
+        ],
+        "normal_dimensions": [
+          1024,
+          1024
+        ],
+        "roughness_dimensions": [
+          512,
+          512
+        ],
+        "roughness_range": [
+          0.3100000023841858,
+          0.7599999904632568
+        ],
+        "albedo_srgb_mean_before": [
+          0.42025458812713623,
+          0.313264936208725,
+          0.2242996096611023
+        ],
+        "albedo_srgb_mean_after": [
+          0.4697791411098299,
+          0.33525318702797025,
+          0.23053272516424722
+        ],
+        "mean_abs_rgb_delta": 0.030827789789379778,
+        "texture_sha256": {
+          "close_normal.png": "ac8efab4a6d8daf254cb81c4f4e512214f42406704f5177c2988a0f5ca9232e3",
+          "close_roughness.png": "b6ab8bb4af70a15fd3732e95f9ed8e47997a4fcaf6b699748c9580281f472a7f",
+          "close_albedo.png": "185f6bdbd893c12675222f64a4936e73d0323a5b9b810c077e7b951444a99f24"
+        }
+      },
+      "godot_imported_vertices": 5915
+    },
+    {
+      "id": "FAU-000031",
+      "species_id": "FAU-000031",
+      "name": "Adult Rabbit",
+      "repository_path": "assets/runtime/fauna/close/Rabbit_close.glb",
+      "path": "res://animal_assets/close/Rabbit_close.glb",
+      "sha256": "0b4b9824bfa7acf55db3941e75bee5eb737c647e90bbe80f621926b121d8cd0b",
+      "bytes": 2396064,
+      "mesh": "FAU-000031_R0C",
+      "triangles": 8172,
+      "vertices": 5286,
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earTipL",
+        "earR",
+        "earTipR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "idle",
+        "hop",
+        "bound",
+        "run",
+        "sniff",
+        "alert",
+        "forage",
+        "groom",
+        "crouch",
+        "rise",
+        "thump",
+        "ear_scan",
+        "burrow_dig",
+        "hurt",
+        "death"
+      ],
+      "original_repository_path": "assets/runtime/fauna/Rabbit_mobile.glb",
+      "original_sha256": "d6dd03244ec6d668f0a8c00b1865e1fb69a78cdc6bc8f6fa6f6e59be8a60f25d",
+      "source": "assets/blender/fauna/overrides/FAU-000031_CLOSE_COAT.blend",
+      "source_sha256": "9fa77bfa98409053c50cdc005997d05957346d19dfc099010d3c5783f1d5413e",
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 795807,
+          "sha256": "e592efc37e14c0b1e9944ab89a676ce1f62eed267eade638b0c1e27ebc831cb6",
+          "mipmapped_sampler": true,
+          "color_space": "sRGB"
+        },
+        {
+          "kind": "normal",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 703146,
+          "sha256": "7798741e0c8fec43f6694c3a8d2af2132bc63a6c15851f9af0bd071168b04066",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        },
+        {
+          "kind": "roughness",
+          "width": 512,
+          "height": 512,
+          "embedded_bytes": 15337,
+          "sha256": "48b6c89c02418d22570d367fa52fe746e100b9ba91a22de27099628e3d248c0c",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        }
+      ],
+      "candidate_skin_rest_error": 4.112720489501953e-06,
+      "exact_native_sample_channels": 1125,
+      "mesh_attribute_payload_bytes": 323904,
+      "texture_payload_bytes": 1514290,
+      "coat_metrics": {
+        "coverage_pixels": 375445,
+        "uv_overlaps_distinct_texels": 796,
+        "degenerate_uv_triangles": 0,
+        "vertices": 5286,
+        "triangles": 8172,
+        "bounds_min": [
+          -0.09425602108240128,
+          0.003115047700703144,
+          -0.22717444598674774
+        ],
+        "bounds_max": [
+          0.0945976972579956,
+          0.3335316777229309,
+          0.26738762855529785
+        ],
+        "matching_original_albedo_fraction": 1.0,
+        "albedo_dimensions": [
+          1024,
+          1024
+        ],
+        "normal_dimensions": [
+          1024,
+          1024
+        ],
+        "roughness_dimensions": [
+          512,
+          512
+        ],
+        "roughness_range": [
+          0.42267537117004395,
+          0.8199999928474426
+        ],
+        "albedo_srgb_mean_before": [
+          0.4618513882160187,
+          0.40881815552711487,
+          0.33337268233299255
+        ],
+        "albedo_srgb_mean_after": [
+          0.5209289104296463,
+          0.4563674419323981,
+          0.35929661863999207
+        ],
+        "mean_abs_rgb_delta": 0.05373911832912093,
+        "texture_sha256": {
+          "close_normal.png": "7798741e0c8fec43f6694c3a8d2af2132bc63a6c15851f9af0bd071168b04066",
+          "close_roughness.png": "48b6c89c02418d22570d367fa52fe746e100b9ba91a22de27099628e3d248c0c",
+          "close_albedo.png": "e592efc37e14c0b1e9944ab89a676ce1f62eed267eade638b0c1e27ebc831cb6"
+        }
+      },
+      "godot_imported_vertices": 5292
+    }
+  ],
+  "selection_policy": "optional selected-animal close preview only; standard R0/R1 and authority unchanged; caller-owned bounded selection budget"
+}
