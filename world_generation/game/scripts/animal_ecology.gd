@@ -35,6 +35,8 @@ var lifecycle # OriginFallAnimalLifecycle module; configured before execution
 const LifecycleModule=preload("res://game/scripts/animal_lifecycle.gd")
 const ArchiveModule=preload("res://game/scripts/ecology_archive.gd")
 var archive=ArchiveModule.new()
+const ShedStockModule=preload("res://game/scripts/wildlife_shed_stock.gd")
+var shed_stock=ShedStockModule.new()
 var profiles:Dictionary={}
 var entities:Dictionary={}
 var patches:Dictionary={}
@@ -734,6 +736,11 @@ func _expire_hand_feeds()->void:
 		if int(hand_feed_receipts[hand_feed_active[id]].issued_tick)/DAY_TICKS<tick/DAY_TICKS:
 			_resolve_hand_feed(id,"expired",tick)
 
+func _complete_stock_day()->void:
+	if tick%DAY_TICKS!=0:return
+	_expire_hand_feeds()
+	shed_stock.expire(tick/DAY_TICKS)
+
 func _consume_hand_feed(a:Dictionary)->bool:
 	if not hand_feed_active.has(a.id) or not _hand_feed_identity(a,managed_receipts):return false
 	var row:Dictionary=hand_feed_receipts[hand_feed_active[a.id]]
@@ -1033,6 +1040,7 @@ func _apply_life(a:Dictionary,out:Dictionary)->void:
 		if out.has(k):a[k]=out[k]
 
 func _lifecycle_update(a:Dictionary,pr:Dictionary,day:int)->void:
+	var previous_day:int=int(a.get("lifecycle",{}).get("last_updated_day",day))
 	var actor:=_life_input(a)
 	var partner:Dictionary={}
 	for row in _nearby(a,60):
@@ -1047,6 +1055,7 @@ func _lifecycle_update(a:Dictionary,pr:Dictionary,day:int)->void:
 	if not result.get("death_proposal",{}).is_empty():_kill(a,"old age");return
 	for proposal in result.get("birth_proposals",[]):
 		_commit_birth(a,pr,proposal,day)
+	shed_stock.emit_after_lifecycle(self,a,day,previous_day)
 
 func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)->bool:
 	if not parent.alive:return false
@@ -1145,12 +1154,12 @@ func advance_to(target_tick:int,budget:int)->Dictionary:
 			# Deterministic sorted actor processing; newly introduced animals
 			# enter the next tick. Mid-tick saves retain this order and cursor.
 			pending=entities.keys();pending.sort();cursor=0
-			if pending.is_empty():tick+=1;_expire_hand_feeds();work+=1;continue
+			if pending.is_empty():tick+=1;_complete_stock_day();work+=1;continue
 		while cursor<pending.size() and work<budget:
 			var id:String=pending[cursor];cursor+=1;work+=1
 			if entities.has(id):_update_actor(entities[id])
 		if cursor==pending.size():
-			pending.clear();cursor=0;tick+=1;_expire_hand_feeds()
+			pending.clear();cursor=0;tick+=1;_complete_stock_day()
 	return {"tick":tick,"work":work,"pending":pending.size()-cursor}
 
 ## Legacy full value copies are retained for compatibility. The visual host
@@ -1277,6 +1286,8 @@ func snapshot(include_precision:bool=true)->Dictionary:
 	var cold:Dictionary=archive.snapshot()
 	if not cold.is_empty():result["archive"]=cold
 	if include_precision:result["precision"]=_precision_snapshot()
+	var sheds:Dictionary=shed_stock.snapshot()
+	if not sheds.is_empty():result["shed_feathers"]=sheds
 	if not hand_feed_receipts.is_empty():result["hand_feed_schema"]=1;result["hand_feed_receipts"]=hand_feed_receipts.duplicate(true)
 	if not carcass_claims.is_empty():result["carcass_claim_version"]=1;result["carcass_claims"]=carcass_claims.duplicate(true)
 	return result
@@ -1546,10 +1557,11 @@ func restore(data:Dictionary)->bool:
 		if lifecycle!=null and not lifecycle.validate_actor(a):return false
 	var history=data.get("archive",{})
 	if not history is Dictionary:return false
-	var archived_care:Dictionary={};var archived_claims:Dictionary={}
+	var archived_care:Dictionary={};var archived_claims:Dictionary={};var archived_shed:Dictionary={}
 	var next_archive=ArchiveModule.new();var native_cache:Dictionary={}
 	if not next_archive.restore(history,func(id:String,a:Dictionary)->bool:
 		if a.has("care"):archived_care[id]=a
+		if a.has("shed_feather_count") or a.has("shed_feather_last_day"):archived_shed[id]=a
 		if a.has("death_tick") or a.has("carcass_player_units"):archived_claims[id]=a
 		return _cold_actor_valid(id,a,data,history,native_cache),func(id:String,row:Array)->bool:return _cold_patch_valid(id,row,data,history)):return false
 	# Resident actors must obey the same persisted native, birth and managed
@@ -1567,11 +1579,15 @@ func restore(data:Dictionary)->bool:
 		if not data.get("events") is Dictionary or death_total!=int(data.events.get("deaths",-1)):return false
 	if not _validate_claims(data,archived_claims,maxi(int(data.tick),fd*DAY_TICKS)):return false
 	if not _validate_hand_feeds(data,next_archive,maxi(int(data.tick),fd*DAY_TICKS)):return false
+	var next_shed=ShedStockModule.new()
+	var raw_shed:Variant=data.get("shed_feathers",{})
+	if not raw_shed is Dictionary or (data.has("shed_feathers") and raw_shed.is_empty()) or not next_shed.restore(raw_shed,self,data.entities,archived_shed,int(data.tick)/DAY_TICKS,maxi(fd,int(data.tick)/DAY_TICKS)):return false
 	var exact_entities:Dictionary=data.entities.duplicate(true)
 	var exact_fraction:Variant=_decode_precision(data,exact_entities)
 	if exact_fraction==null:return false
 	if plants!=null and not plants.restore(data.get("plants",{})):return false
 	archive=next_archive
+	shed_stock=next_shed
 	carcass_claims=data.get("carcass_claims",{}).duplicate(true)
 	hand_feed_receipts=data.get("hand_feed_receipts",{}).duplicate(true);hand_feed_active.clear()
 	for id in hand_feed_receipts:
@@ -1706,7 +1722,7 @@ func advance_days(target_day:int,budget:int)->Dictionary:
 			var id:String=fast_order[fast_cursor];fast_cursor+=1;work+=1
 			if entities.has(id) and entities[id].alive:_daily_actor(entities[id])
 		if fast_cursor==fast_order.size():
-			tick=fast_day*DAY_TICKS;fast_day=0;fast_cursor=0;fast_order.clear();_expire_hand_feeds()
+			tick=fast_day*DAY_TICKS;fast_day=0;fast_cursor=0;fast_order.clear();_complete_stock_day()
 			if entities.is_empty():work+=1
 		else:break
 	return {"day":tick/DAY_TICKS,"work":work,"busy":fast_day>0,"remaining":maxi(0,target_day-tick/DAY_TICKS)}

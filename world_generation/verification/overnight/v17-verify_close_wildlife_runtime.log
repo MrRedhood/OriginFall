@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAUNA_CLOSE_IMPORT FAU-000029 triangles=8136 clip=walk bones=25
+FAUNA_CLOSE_IMPORT FAU-000030 triangles=8142 clip=walk bones=25
+FAUNA_CLOSE_IMPORT FAU-000031 triangles=8172 clip=hop bones=25
+CLOSE_WILDLIFE_RUNTIME checks=57 failures=0

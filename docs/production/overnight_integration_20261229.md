@@ -1126,3 +1126,107 @@ Evidence from actual run52390610072 artifact18090289029 preserved
 in verification/overnight/v16. Android wide save/load is not verified
 until updated CI executes. OriginAI completed weather actual all-four
 GitHub CI 52392623220 passed.
+
+## V17 — original mobile navigation, material choices and detailed fauna
+
+Actual revised full-screen world menu separates four genuine modes
+(native canonical, independent planetary sandbox, checked geographic and
+seeded geographic experiments) and exact existing saves. Sticky Saves /
+Modes navigation, readable 44+ physical targets, full labels, unchanged
+save/seed/node names and behavior. Actual 146/146 headless and Mesa
+GLES, 30 genuine signal routes at 640×320,960×600,1600×720 and 100/150%
+accessibility; prior premium342, stretched24, native15, actual seeded18
+and unchanged original test_main_menu (base font18) pass. Real
+menu-managed 640px Menu physical tap opens actual leave confirmation;
+standalone test scene intentionally lacks Menu.
+
+Explicit materials for two existing Stone Age designs only:
+Raised Basket Cache original2 river pebbles vs chosen3 cobble; Basket
+Weaving Hut original4 river pebbles vs chosen5 cobble. Player picks
+actual quote, original source/definition/era/stages retained, exact chosen
+stage requirements persisted immutable, no automatic material substitution.
+Actual168/168, real finite cobble source, day23, exact escrow/cancel/replay,
+original schema3 unchanged and new4 only chosen alternative. Compact
+Site Review presents actual chosen plan, safe orientation/shortage/
+verdict, three 48px Rotate/Plan/Cancel actions alongside map/ghost,
+same owner review ticket and actual Projects on accepted order.
+62/62 actual headless and GLES with exact owner hash; existing HUD751,
+both physical phone sizes. No invented build, no changing stock rules.
+
+One new exact wild bird feather prop PRS-000203, original Blender source
+and three independently placeable LODs948/276/88, 868416B GLB, actual
+3 ETC2 maps524484B, exact 128 icon. Actual Blender40, binary53,
+Godot848 model/14 profile; static total4,243 unique primaries
+(4,105 noncitizen+138 citizen,4,137 noncitizen profiles including32 juveniles).
+Actual source game now has finite passive seasonal feather shedding
+from an existing mature wild bird, first eligible elapsed day3, mild
+dry actual land and seasonal rules; at most one/bird/game year, 14-day
+expiry, bounded active128, exact site+population identity, no automatic
+inventory. Actual ordinary wild owl/woodpecker world emitted two
+with stock0 on day3, explicit mobile HUD pickup1, exact expiry on day17
+in fork, restore and malformed receipt rejection31/31. Exact icon
+only, no unrelated poultry/down alias or new recipe/food behavior.
+
+Three existing large fauna close-only appearance refinements: horse
+PAN-000023, African elephant FAU-000001, Bengal tiger FAU-000004.
+No replacement of original standard R0/R1, original native rig/15 clips
+and all 3105 raw channels exact. 8360/8328/7146 triangles and actual
+imported 5791/5634/4958 vertices, original PBR texture detail, 9 actual
+ETC2 maps4719180B, optional GLB total6534292 B. Actual 12837 binary,
+108 Blender source,3499 Godot native skin with95760 samples and
+18 matched before/after renderer views. Root actual selected-close
+runtime132/132 and earlier adult6 gates pass; exactly nine adult
+allowlisted variants, single optional selected-near mesh/cache, no
+normal-view or far/juvenile fallback increase. No extra primary count.
+
+Mapped native ground Detail optical refinement reuses original third
+mipmapped texture sample, fixed rotated two-metre scale, no new geometry,
+textures or uniforms, only near explicit Detail. Exact controlled actual
+GLES15, surface5253, chunk295. Actual matched 9 views: identical draw/
+triangle/tile/native state hash, Performance/Balanced four views pixel
+identical, far900m at most six pixels differ by one. Close visual ground
+detail clearer. Host software timing confounded by shared load (not
+physical speedup or FPS). No fake water or traversable mixed chunks;
+actual dry source eligibility preserved.
+
+Actual integrated 10T km² source planet atlas for verified mapped modes.
+Terrain drawer shows actual regenerating equal-area 1000×500 sphere,
+actual 16,942 named geography locators (3 oceans,325 mountains,653 rivers,
+884 combined lakes incl342 freshwater,5683 forests,3452 caves,5942 rocks).
+Bounded image+coarse codes, compact named locator search, explicit
+source anchor and active checked local chart. No native discovery/
+movement/stock/inhabitants outside 9.6/16km checked source; 7894 deposit
+locations not exposed. Actual agent 142/142 and combined root 136/136 (bounded per-frame search slice count varies) including 640/960/1600/2400 physical
+tap/pinch/drag/search, Close/Back and previous viewport state, actual
+fixed/negative seed, original/wide source/save/restore exact hash
+camera/time. Normal planar mode no false globe. Actual UI bug found and
+fixed duplicate inherited Back handling, not hidden input errors.
+
+Added mandatory actual Android independent atlas smoke (same APK) and
+stage actual host physical 16/16 test: actual reference 25 chunks,
+1000×500 map texture, visible split, expanded opaque map disables
+hidden 3D only, zoom1.6, drag maintains local camera and accepted
+points0, Close resumes same local view. Separate short marker, bounded
+developer-stage observation stops on completion or time limit, no
+owner calls. Python smoke17 tests. This checks actual interaction, not
+physical phone FPS or native worldwide simulation. Android wide grid
+digest pinned exact observed API24 value repeated in V14 AND V15
+actual native run, same exact source and state, same min/max/6561.
+
+### Actual V16 Android matrix — all four jobs succeeded
+Run 52394992913 actual exact integrated developer APKs; verified native
+and independent world on API24 x86_64, API30 translated armeabi-v7a and
+API35 translated arm64-v8a. API24 real generated chart also successfully
+extended and restored separate day1 16km checkpoint, state
+54fa0b9ec6a5a6c9de0b420cfa8a6b953ee3084851925069bd415d6a0b325fdb,
+actual 6561 visual samples, exact grid68f1ae8… identical across expanded
+save/load (no skipped step). Generated-mode total PSS184056KiB.
+Native close 8-second observed process intervals: API24 26.36 FPS
+(179341KiB PSS, p95 51.861ms), translated ARMv7 50.87 FPS
+(374695KiB, p95 30.808ms), translated ARM64 28.22 FPS
+(555454KiB, p95 65.563ms). Independent world PSS280344/473192/738457KiB.
+All actual emulator runtimes passed; x86/ARM64 process interval below
+35 target, optimization continues, physical 3GB Android FPS not verified.
+Exact receipts summarized in verification/overnight/v17/v16_actual_android_matrix.json.
+V16 standalone preview and host integration also passed; latest complete
+independent CI may still be executing.

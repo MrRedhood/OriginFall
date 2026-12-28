@@ -194,8 +194,19 @@ func gather_selected_loose(ecology,item:Dictionary,resource_id:String,actor_lat:
 	if d.is_empty():return {"ok":false,"error":"No verified loose-resource source"}
 	return gather_loose(d.id,actor_lat,actor_lon,int(ecology.tick)/Ecology.DAY_TICKS)
 
+func discover_nearby(actor_lat:float,actor_lon:float)->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	if loose==null or gathering==null or not synchronized(int(gathering.ecology.tick)/Ecology.DAY_TICKS) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return out
+	out=loose.discover(actor_lat,actor_lon,ERA,true)
+	out.append_array(gathering.ecology.shed_stock.discover(gathering.ecology,actor_lat,actor_lon,production,ERA,true))
+	out.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else a.id<b.id)
+	return out
+
 func gather_loose(source_id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if loose==null or not synchronized(day):return {"ok":false,"error":"Wait for game calendar"}
+	if source_id.begins_with("SHED:"):
+		if gathering==null or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"error":"Wait for the authoritative local collection boundary"}
+		return gathering.ecology.shed_stock.collect(gathering.ecology,source_id,actor_lat,actor_lon,production,ERA,true)
 	var q:Dictionary=loose.quote(source_id,actor_lat,actor_lon,ERA,true)
 	if not q.ready:return {"ok":false,"error":q.reason}
 	var serial:=loose_serial+1
@@ -662,6 +673,11 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated)->bool:
 		if credited.has(r.receipt_id):return false
 		var external:Dictionary=s.external.get(r.receipt_id,{})
 		if external.is_empty() or external.get("resource")!=r.resource_id or int(external.get("quantity",-1))!=int(r.units) or int(external.get("hour",-1))!=int(r.production_hour):return false
+		credited[r.receipt_id]=true
+	for r in e.get("shed_feathers",{}).get("claims",{}).values():
+		if credited.has(r.receipt_id):return false
+		var external:Dictionary=s.external.get(r.receipt_id,{})
+		if external.is_empty() or external.get("resource")!=r.resource_id or int(external.get("quantity",-1))!=1 or int(external.get("hour",-1))!=int(r.production_hour):return false
 		credited[r.receipt_id]=true
 	for row in cultivated.rows.values():
 		if int(row.harvest_day)>=0:

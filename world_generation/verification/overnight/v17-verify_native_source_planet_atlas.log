@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+SOURCE_ATLAS_FIXED { "source_digest": "512d384e9eacafe5633a82dbec17270d31c2ee7f8e1dfc5462c217b121b27342", "image_sha": "28500e01a007a41b10392e646e3397d29a18e266132baf63ca90b3d074626e7d", "catalogue_sha": "8102965aa2c0594b08dd6b67e3acbbf2dc5904d9ff408f85f63afc4ef30b386b", "pixel_count": 500000, "image_bytes": 1500000, "code_bytes": 500000, "feature_count": 16942, "group_counts": [3, 325, 653, 884, 5683, 3452, 5942], "text_bytes": 1829755, "coords_bytes": 271072, "excluded_deposit_locations": 7894 }
+ATLAS_LAYOUT (640, 320) root=[P: (0.0, 0.0), S: (1200.0, 600.0)] panel=[P: (8.0, 8.0), S: (1184.0, 584.0)] map=[P: (271.0, 207.0), S: (658.0, 329.0)] list=[P: (1023.0, 311.0), S: (290.0, 272.0)] touch=89.9999953061345 compact=true
+ATLAS_LAYOUT (960, 600) root=[P: (0.0, 0.0), S: (960.0, 600.0)] panel=[P: (8.0, 8.0), S: (944.0, 584.0)] map=[P: (20.0, 127.0), S: (620.0, 310.0)] list=[P: (650.0, 231.0), S: (290.0, 272.0)] touch=48.0 compact=false
+ATLAS_LAYOUT (1600, 720) root=[P: (0.0, 0.0), S: (1333.0, 600.0)] panel=[P: (8.0, 8.0), S: (1317.0, 584.0)] map=[P: (194.5, 127.0), S: (644.0, 322.0)] list=[P: (1023.0, 231.0), S: (290.0, 272.0)] touch=48.0 compact=false
+ATLAS_LAYOUT (2400, 1080) root=[P: (0.0, 0.0), S: (1333.0, 600.0)] panel=[P: (8.0, 8.0), S: (1317.0, 584.0)] map=[P: (194.5, 127.0), S: (644.0, 322.0)] list=[P: (1023.0, 231.0), S: (290.0, 272.0)] touch=48.0 compact=false
+SOURCE_ATLAS_GENERATED { "source_digest": "b738ede659463c775a85ca998b25db8b9a2e9ec6cc79b14ca23ca611edc25b52", "image_sha": "1f44e8efef2e126b34da0350d1357fe410b444e1547409411537e7b1c7ca5b25", "catalogue_sha": "83bf4835fb943f6463e7cdf185c7ff0cfe4f13ba2a51396d9b9f20d5f3dfc1e8", "pixel_count": 500000, "image_bytes": 1500000, "code_bytes": 500000, "feature_count": 16942, "group_counts": [3, 325, 653, 884, 5683, 3452, 5942], "text_bytes": 1831711, "coords_bytes": 271072, "excluded_deposit_locations": 7894 }
+NATIVE_SOURCE_PLANET_ATLAS checks=136 failures=0

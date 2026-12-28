@@ -21,11 +21,19 @@ var _has_menu:=false
 var _render_frames:=0
 var _pending_menu_sig:=""
 var _pending_menu_at:=0
+var _map_probe_enabled:=false
+var _map_seen_expanded:=false
+var _map_probe_done:=false
+var _map_last_sig:=""
+var _map_last_at:=0
+var _map_sequence:=0
+var _map_deadline:=0
 
 func _ready()->void:
 	_started=Time.get_ticks_msec()
 	if OS.get_name()=="Android":RenderingServer.frame_post_draw.connect(func():_render_frames+=1)
 	_exit_after="--preview-probe-exit" in OS.get_cmdline_user_args()
+	_map_probe_enabled=OS.get_name()=="Android" or "--preview-map-probe" in OS.get_cmdline_user_args()
 	print("ORIGINFALL_PREVIEW_PROBE_START ",JSON.stringify({"schema":1,"renderer_requested":"gl_compatibility","os":OS.get_name(),"debug":OS.is_debug_build(),"engine":str(Engine.get_version_info().get("string",""))}))
 
 func _safe_count(value)->int:
@@ -79,8 +87,52 @@ func _menu_page(menu:Control,now:int)->void:
 func _mark_world_request()->void:
 	_world_requested=Time.get_ticks_msec()
 
+func _find_button(n:Node,caption:String)->Button:
+	if n is Button and n.text==caption and n.is_visible_in_tree():return n
+	for child in n.get_children():
+		var found:=_find_button(child,caption)
+		if found!=null:return found
+	return null
+
+func _observe_map()->void:
+	if not _map_probe_enabled or _map_probe_done:return
+	var now:=Time.get_ticks_msec()
+	if now>_map_deadline:
+		_map_probe_done=true;set_process(false);return
+	if now-_map_last_at<180:return
+	_map_last_at=now
+	var controller:=get_tree().current_scene
+	if controller==null or not str(controller.scene_file_path).ends_with("world_menu_controller.tscn"):return
+	var scene=_p(controller,"world")
+	if not scene is Node or not str(scene.scene_file_path).ends_with("planet_preview.tscn"):return
+	var map=_p(scene,"map")
+	if not map is TextureRect or map.texture==null:return
+	var visible_map:bool=map.is_visible_in_tree()
+	var world=_p(scene,"world")
+	var data:Dictionary={"seed":str(_p(world,"world_seed","")),"map_visible":visible_map,"expanded":bool(map.expanded),"hidden_3d":map.get_viewport().disable_3d,"zoom":map.overview_zoom,"center":[map.center_uv.x,map.center_uv.y],"camera":[map.camera_uv.x,map.camera_uv.y],"accepted_points":map.accepted_points,"texture":[int(map.texture.get_width()),int(map.texture.get_height())],"chunks":_safe_count(_p(scene,"chunks",{})),"buttons":{}}
+	var globe:=_p(_p(scene,"hud_layout"),"_map_button") as Button
+	if globe==null:globe=scene.find_child("WorldHUDMap",true,false) as Button
+	if globe==null:globe=_find_button(scene,"Planet map")
+	if globe!=null and globe.is_visible_in_tree() and not globe.disabled:data.buttons["Planet map"]=_center(globe)
+	if visible_map:
+		for b in [map.expand_button,map.zoom_in,map.zoom_out,map.close_button]:
+			if is_instance_valid(b) and b.is_visible_in_tree() and not b.disabled and b.size.x>1:data.buttons[b.text]=_center(b)
+		var start_pos:=ScreenGeometry.point(map,Vector2(map.size.x*.55,map.size.y*.55))
+		var end_pos:=ScreenGeometry.point(map,Vector2(map.size.x*.32,map.size.y*.48))
+		data["swipe_start"]=[roundi(start_pos.x),roundi(start_pos.y)];data["swipe_end"]=[roundi(end_pos.x),roundi(end_pos.y)]
+	var sig:=JSON.stringify(data)
+	if sig==_map_last_sig:return
+	_map_last_sig=sig
+	_map_sequence+=1;data["sequence"]=_map_sequence
+	if visible_map and map.expanded:_map_seen_expanded=true
+	print("ORIGINFALL_MAP_STATE ",JSON.stringify(data))
+	if _map_seen_expanded and not visible_map and not map.get_viewport().disable_3d:
+		_map_probe_done=true;set_process(false)
+
 func _process(_delta:float)->void:
-	if _reported:return
+	if _reported:
+		_observe_map()
+		return
 	var now:=Time.get_ticks_msec()
 	var active:=get_tree().current_scene
 	var scene:Node=active
@@ -150,7 +202,8 @@ func _process(_delta:float)->void:
 	# Collect an actual steady startup window; not physical-phone FPS or game benchmark.
 	if not timeout and (_ready_at<0 or now-_ready_at<2000 or _frame_ms.size()<16):return
 	_reported=true
-	set_process(false)
+	_map_deadline=now+180000
+	if not _map_probe_enabled or _exit_after:set_process(false)
 	var ok=scene_ready and _ready_at>=0 and _frame_ms.size()>=16
 	var sorted:=_frame_ms.duplicate();sorted.sort()
 	var p95:=float(sorted[clampi(ceili(sorted.size()*0.95)-1,0,sorted.size()-1)]) if not sorted.is_empty() else -1.0

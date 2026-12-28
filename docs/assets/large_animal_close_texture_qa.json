@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "phase": "verified_actual_etc2_files",
+  "texture_count": 9,
+  "raw_rgba8_equivalent_with_mips": 37748724,
+  "estimated_etc2_upper_bound_with_mips": 9437424,
+  "actual_etc2_ctex_bytes": 4719180,
+  "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+  "unchanged_source_glb_sha256": true,
+  "ui_icons_untouched": true,
+  "textures": [
+    {
+      "pack": "animal_assets/close/Horse_close.glb",
+      "image": "animal_assets/close/Horse_close_Horse_close_albedo.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "dc9884ff904beb390e1c434ce4b4b13fb9fa86dcc7b0db6a194ead840aed44fa",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Horse_close_Horse_close_albedo.png-3940377d3933a3a0414b5b43384ec42e.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Horse_close.glb",
+      "image": "animal_assets/close/Horse_close_Horse_close_normal.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "c0f8c9e38faf2065d1c78fb58ff90e047390cc7f83383be08fa154fac16beb4a",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Horse_close_Horse_close_normal.png-a1269f619568ea5e67d653b1dd1f7059.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Horse_close.glb",
+      "image": "animal_assets/close/Horse_close_Horse_close_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "a4597e69ecfaaedd8cf74faf5792467b13aa9b439fb645d32abec23732c75046",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Horse_close_Horse_close_roughness.png-911d461463f0871d3d090d269f31a2ac.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/African_Elephant_close.glb",
+      "image": "animal_assets/close/African_Elephant_close_African_Elephant_close_albedo.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "89be928de87f5dc484e2e6c0a769bc671d8d6c3ff7d6d5f1237d5f361891e4fe",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/African_Elephant_close_African_Elephant_close_albedo.png-578d31c646b6d1debe58382a556abde3.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/African_Elephant_close.glb",
+      "image": "animal_assets/close/African_Elephant_close_African_Elephant_close_normal.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "c402c067d163a81f190f90ae731abfb6e77991478c97fec812adc335fb82c947",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/African_Elephant_close_African_Elephant_close_normal.png-38fc8b1a7530bd88602a85645e008f6d.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/African_Elephant_close.glb",
+      "image": "animal_assets/close/African_Elephant_close_African_Elephant_close_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "948e2f788e86d64ca90e67fcef4a467b5bdd5904a7f95c4d543b18c237ee590f",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/African_Elephant_close_African_Elephant_close_roughness.png-5e3dd343b3141ab4da3b7fcb9e30e9ea.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Bengal_Tiger_close.glb",
+      "image": "animal_assets/close/Bengal_Tiger_close_Bengal_Tiger_close_albedo.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "fafa1ed2de30dfe100cfb771527dd6486fe0f5d91ea33a957afd1eb63b667a86",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Bengal_Tiger_close_Bengal_Tiger_close_albedo.png-02f6fa6c253c23902f8c31a5f282decd.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Bengal_Tiger_close.glb",
+      "image": "animal_assets/close/Bengal_Tiger_close_Bengal_Tiger_close_normal.png",
+      "width": 1024,
+      "height": 1024,
+      "source_sha256": "7795998fb0c2b460b8b7f8cc11bdf414f6ececd8bd1362ba274e9ae48a3abc82",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 5592404,
+      "etc2_upper_bound_blocks_with_mips": 1398128,
+      "actual_etc2_ctex_bytes": 699116,
+      "archive_required_path": "assets/.godot/imported/Bengal_Tiger_close_Bengal_Tiger_close_normal.png-e420dbfa094a45b0e1bd361822357414.etc2.ctex"
+    },
+    {
+      "pack": "animal_assets/close/Bengal_Tiger_close.glb",
+      "image": "animal_assets/close/Bengal_Tiger_close_Bengal_Tiger_close_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "ba4cd520555aaa6cddf317a3fa4738342ed908bc37a0b0247d63f495759497e8",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Bengal_Tiger_close_Bengal_Tiger_close_roughness.png-c2d8bf4b7698762e3cd600faad63f1f3.etc2.ctex"
+    }
+  ]
+}

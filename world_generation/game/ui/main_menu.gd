@@ -35,6 +35,8 @@ var _layout_pending:=false
 var _home_flow:BoxContainer
 var _home_hero:PanelContainer
 var _home_actions:PanelContainer
+var _saved_heading:Label
+var _play_jump:Button
 const GOLD:=Color("#d8bb85")
 const BASE_TOUCH:=60.0
 
@@ -117,10 +119,10 @@ func _adapt_layout()->void:
 		control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
 
 func _touch_height()->float:
-	var required:=BASE_TOUCH
+	var canvas_scale:=ScreenGeometry.screen_from_local(self).y.length()
+	var required:=maxf(BASE_TOUCH,44.0/canvas_scale) if canvas_scale>0.01 else BASE_TOUCH
 	if OS.get_name()=="Android":
 		var dpi:=float(DisplayServer.screen_get_dpi())
-		var canvas_scale:=ScreenGeometry.screen_from_local(self).y.length()
 		if dpi>=100 and dpi<=1000 and canvas_scale>0.01:
 			# Approximate Android 48dp from display density and physical canvas
 			# scale. The conservative logical floor still applies if unavailable.
@@ -135,6 +137,7 @@ func _clear_container(container:Container)->void:
 func _clear() -> void:
 	_responsive_rows.clear()
 	_home_flow=null;_home_hero=null;_home_actions=null
+	_saved_heading=null;_play_jump=null
 	_clear_container(body);_clear_container(_nav);_clear_container(_footer)
 	_nav.hide();_footer.hide()
 	scroll.scroll_vertical=0
@@ -161,8 +164,10 @@ func _button(text_value: String, target: Callable, node_name: String = "") -> Bu
 	if not node_name.is_empty():
 		b.name = node_name
 	b.text = text_value
+	b.add_theme_font_size_override("font_size",roundi(20.0*float(settings.menu_scale)))
 	b.custom_minimum_size.y = maxf(_touch_height(),43.0*float(settings.menu_scale))
-	b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.text_overrun_behavior=TextServer.OVERRUN_NO_TRIMMING
+	b.clip_text=false
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if node_name in ["PlayButton", "StartNewButton", "SavePreferencesButton", "NativeSettlementButton"]:
 		UI.apply_primary(b)
@@ -187,7 +192,7 @@ func _page_header(kicker:String,title:String,subtitle:String)->void:
 	_nav.show()
 	var back:=_button("‹  Back",show_home,"BackButton")
 	back.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
-	back.custom_minimum_size.x=90
+	back.custom_minimum_size.x=100
 	_nav.add_child(back)
 	var heading:=VBoxContainer.new()
 	heading.add_theme_constant_override("separation",2)
@@ -243,50 +248,71 @@ func show_home() -> void:
 	body.add_child(_label("DEVELOPMENT BUILD  •  Local saves stay on this device.",13,MUTED))
 	_adapt_layout()
 
+func _jump_worlds_saves()->void:
+	if not is_instance_valid(_saved_heading) or not is_instance_valid(_play_jump):return
+	if _play_jump.button_pressed:
+		scroll.scroll_vertical+=roundi(_saved_heading.global_position.y-scroll.global_position.y)
+		_play_jump.text="Modes"
+	else:
+		scroll.scroll_vertical=0
+		_play_jump.text="Saves (%d)"%_play_jump.get_meta("save_count",0)
+
 func show_play() -> void:
 	page=Page.PLAY
 	_clear()
-	_page_header("WORLD SELECT","Choose a world","Independent planet and native canonical settlement are separate, offline simulations. Their saves do not mix.")
-	var modes:=_flow(body,810.0)
-	var new_card:=_card(modes,true)
-	_tag(new_card,"01  /  PROCEDURAL WORLD",TEAL)
+	_page_header("WORLD SELECT","Choose a world","Offline worlds • Separate saves • Independent simulation owners")
+	# Two distinct play styles first; the bounded geographic prototypes are
+	# separate choices, not features silently bundled into canonical play.
+	var primary_modes:=_flow(body,640.0)
+	var new_card:=_card(primary_modes,true)
+	_tag(new_card,"01  /  PLANET SANDBOX",TEAL)
 	new_card.add_child(_label("Independent planet",24))
-	new_card.add_child(_label("Explore the 10 trillion km² seeded world, build and gather with the local workshop.",15,MUTED))
-	new_card.add_child(_label("World seed",15))
+	new_card.add_child(_label("Explore the seeded 10 trillion km² planet; build, gather and craft with the local workshop.",18,MUTED))
 	seed_editor=LineEdit.new()
 	seed_editor.name="WorldSeed"
-	seed_editor.placeholder_text="Leave blank for random"
+	seed_editor.placeholder_text="World seed (blank = random)"
 	seed_editor.max_length=20
+	seed_editor.add_theme_font_size_override("font_size",roundi(20.0*float(settings.menu_scale)))
 	seed_editor.custom_minimum_size.y=BASE_TOUCH
 	seed_editor.text_changed.connect(_validate_seed)
 	new_card.add_child(seed_editor)
 	start_button=_button("Start New",_start_new,"StartNewButton")
 	new_card.add_child(start_button)
-	new_card.add_child(_label("An exact nonzero signed integer reproduces a seed. Blank creates a new world.",13,MUTED))
-	var native_card:=_card(modes)
-	_tag(native_card,"02  /  ORIGINAI CANONICAL",GOLD)
+	var native_card:=_card(primary_modes,true)
+	_tag(native_card,"02  /  AUTONOMOUS FOUNDERS",GOLD)
 	native_card.add_child(_label("Native settlement",24))
-	native_card.add_child(_label("Meet the five founders. OriginAI owns their state, resources and calendar; citizens act autonomously.",15,MUTED))
-	native_card.add_child(_label("Experimental local geography and native checkpoint. Not the full procedural planet; independent saves remain separate.",14,MUTED))
+	native_card.add_child(_label("Five founders with independent agency. OriginAI owns residents, camp resources and calendar.",18,MUTED))
 	var native_button:=_button("Play native settlement",func():native_requested.emit(),"NativeSettlementButton")
 	native_button.disabled=not ClassDB.class_exists("OriginAICanonicalWorld")
 	native_card.add_child(native_button)
-	if native_button.disabled:native_card.add_child(_label("Available in a native-enabled build.",14,MUTED))
-	native_card.add_child(_label("Separate mapped-source experiment: actual sphere seed 42891, fixed verified 9.6 km local region. Class-only surface, separate save.",14,MUTED))
+	native_card.add_child(_label("Local native terrain and checkpoint, not the full sphere." if not native_button.disabled else "Requires a native-enabled build.",16,MUTED))
+	body.add_child(_label("Geographic settlement experiments",21,GOLD))
+	var geographic_modes:=_flow(body,640.0)
+	var mapped_card:=_card(geographic_modes)
+	_tag(mapped_card,"03  /  FIXED SOURCE",TEAL)
+	mapped_card.add_child(_label("Mapped local settlement",24))
+	mapped_card.add_child(_label("Verified local region, 9.6 km across, from sphere seed 42891. Class-only surface; separate checkpoint.",18,MUTED))
 	var mapped_button:=_button("Mapped local experiment",func():native_mapped_requested.emit(),"MappedNativeSettlementButton")
 	mapped_button.disabled=not NativeSession.local_terrain_available()
-	native_card.add_child(mapped_button)
-	if mapped_button.disabled:native_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
-	var seeded_card:=_card(modes)
-	_tag(seeded_card,"03  /  SEEDED LOCAL",TEAL)
+	mapped_card.add_child(mapped_button)
+	if mapped_button.disabled:mapped_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
+	var seeded_card:=_card(geographic_modes)
+	_tag(seeded_card,"04  /  CHOOSE SOURCE",TEAL)
 	seeded_card.add_child(_label("Seeded geographic settlement",24))
-	seeded_card.add_child(_label("Choose a real OriginFall sphere seed. Verify nine dry native chunks and use OriginAI for the local settlement. Separate per-seed saves; bounded class-only region.",15,MUTED))
+	seeded_card.add_child(_label("Choose an OriginFall sphere seed and verify nine dry native chunks. Bounded class-only region; per-seed checkpoints.",18,MUTED))
 	var seeded_button:=_button("Generate local settlement",func():native_seeded_requested.emit(),"SeededNativeSettlementButton")
 	seeded_button.disabled=not NativeSession.local_terrain_available()
 	seeded_card.add_child(seeded_button)
 	if seeded_button.disabled:seeded_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
 	var listing:Dictionary=storage.list_worlds()
-	body.add_child(_label("Saved independent worlds (%d)"%listing.worlds.size(),23))
+	_saved_heading=_label("Saved independent worlds (%d)"%listing.worlds.size(),23)
+	body.add_child(_saved_heading)
+	_play_jump=_button("Saves (%d)"%listing.worlds.size(),_jump_worlds_saves,"WorldSavesJumpButton")
+	_play_jump.toggle_mode=true
+	_play_jump.set_meta("save_count",listing.worlds.size())
+	_play_jump.size_flags_horizontal=Control.SIZE_SHRINK_END
+	_play_jump.custom_minimum_size.x=125*float(settings.menu_scale)
+	_nav.add_child(_play_jump)
 	body.add_child(_label("Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))
 	if listing.truncated:body.add_child(_label("The saved-world list reached its safe display limit.",14,MUTED))
 	if listing.worlds.is_empty():
@@ -305,9 +331,9 @@ func show_play() -> void:
 		if record.previous_available:
 			details.add_child(_label("Previous generation available — recovery checked on load",14,MUTED))
 		var load_button:=_button("Load World",_load_world.bind(int(record.seed)),"LoadSeed_"+str(record.seed))
-		load_button.custom_minimum_size.x=140;load_button.size_flags_horizontal=Control.SIZE_FILL
+		load_button.custom_minimum_size.x=150;load_button.size_flags_horizontal=Control.SIZE_FILL
 		line.add_child(load_button)
-	_page_feedback("Choose a seed or continue a saved world.")
+	_page_feedback("Choose a world mode or continue an independent save.")
 	_adapt_layout()
 
 func _validate_seed(text_value: String) -> void:
@@ -386,7 +412,7 @@ func show_settings() -> void:
 		control.custom_minimum_size.y=BASE_TOUCH
 	_page_feedback("Preferences are not applied until saved.")
 	var apply_button:=_button("Save Preferences",_commit_settings,"SavePreferencesButton")
-	apply_button.custom_minimum_size.x=170;apply_button.size_flags_horizontal=Control.SIZE_FILL
+	apply_button.custom_minimum_size.x=190;apply_button.size_flags_horizontal=Control.SIZE_FILL
 	_footer.add_child(apply_button)
 	_adapt_layout()
 

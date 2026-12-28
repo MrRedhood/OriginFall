@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "PRS-000203",
+      "name": "Wild bird feather",
+      "resource_id": "wild_bird_feather",
+      "source": "assets/blender/resources/Wild_Bird_Feather_Stock.blend",
+      "pack": "assets/runtime/resources/Wild_Bird_Feather_Stock.glb",
+      "lods": {
+        "R0": {
+          "mesh": "PRS-000203_R0",
+          "triangles": 948,
+          "vertices": 511,
+          "dimensions_m": [
+            0.07289,
+            0.32,
+            0.032362
+          ]
+        },
+        "R1": {
+          "mesh": "PRS-000203_R1",
+          "triangles": 276,
+          "vertices": 155,
+          "dimensions_m": [
+            0.068101,
+            0.32,
+            0.032033
+          ]
+        },
+        "R2": {
+          "mesh": "PRS-000203_R2",
+          "triangles": 88,
+          "vertices": 54,
+          "dimensions_m": [
+            0.070421,
+            0.32,
+            0.032244
+          ]
+        }
+      },
+      "visual_policy": "Representative naturally shed feather inventory and reference visual; exact stock identity, no invented animal action, no poultry/down reuse, no recipe authority.",
+      "source_sha256": "0cf9fd11300cd0593def9298f2efed1cf9d8e8aa6c7507a1220b178184be97d8",
+      "pack_sha256": "b87da1c92fe88d4fba43eaf9fd06aadb2196add59734cae064971108162e3433",
+      "pack_bytes": 868416,
+      "icon": {
+        "pack": "wild_bird_feather_stock_icon.png",
+        "rect": [
+          0,
+          0,
+          128,
+          128
+        ],
+        "asset_id": "PRS-000203"
+      },
+      "icon_pack": {
+        "repository_path": "assets/icons/resource_stocks/wild_bird_feather_stock_icon.png",
+        "sha256": "c8c3b332c602d63f00b65ba1eb57a62cd6f298c57d953e163f5c683f65207ae3"
+      },
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "name": "albedo",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 309141,
+          "sha256": "6dc48e09511fb310af75782719e5a96e2203e30b1708530441b590f8b0a3cbab",
+          "source_sha256": "6dc48e09511fb310af75782719e5a96e2203e30b1708530441b590f8b0a3cbab"
+        },
+        {
+          "kind": "normal",
+          "name": "normal",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 428772,
+          "sha256": "ef7018d4deccb7902bae96555b75ea39f950703b85895952aec17e2164420a7a",
+          "source_sha256": "ef7018d4deccb7902bae96555b75ea39f950703b85895952aec17e2164420a7a"
+        },
+        {
+          "kind": "roughness",
+          "name": "roughness",
+          "resolution": [
+            512,
+            512
+          ],
+          "bytes": 94484,
+          "sha256": "2e1f285ef8299069d8f83f784cf48483956f9196a615358b67e2fb7b975d1457",
+          "source_sha256": "05a1f20fc5ba1b05f52b53796b76c9f7bfc6b701c1b455de9c9591f01047a5be",
+          "exact_green_sha256": "a321594d826fe550ef21b23b1b5c18d2a24320ed36d3934f715a98027b35fac1"
+        }
+      ],
+      "canonical_resource_sha256": "93498a58970255693115b770f254f2c9ecd894907a5947ab33ebfafb30462c06",
+      "canonical_source": "Wild bird habitats",
+      "canonical_era": "Stone Age",
+      "canonical_catalog_use": "Food, bedding, crafting",
+      "canonical_recipe_ids": []
+    }
+  ]
+}

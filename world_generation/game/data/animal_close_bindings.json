@@ -48,6 +48,30 @@
       "mesh": "PAN-000052_R0C",
       "triangles": 8360,
       "size": 2117060
+    },
+    "PAN-000023": {
+      "repository_path": "assets/runtime/fauna/close/Horse_close.glb",
+      "path": "res://animal_assets/close/Horse_close.glb",
+      "sha256": "efa84c5ca23af9716872f1a07141178d9596a9e2f195d011beeb309f6d81a472",
+      "mesh": "PAN-000023_R0C",
+      "triangles": 8360,
+      "size": 2083648
+    },
+    "FAU-000001": {
+      "repository_path": "assets/runtime/fauna/close/African_Elephant_close.glb",
+      "path": "res://animal_assets/close/African_Elephant_close.glb",
+      "sha256": "ef8dc6c3c090b50271932bb14bba3133c8c877f07405436127ce6cc5e0b343f6",
+      "mesh": "FAU-000001_R0C",
+      "triangles": 8328,
+      "size": 2218460
+    },
+    "FAU-000004": {
+      "repository_path": "assets/runtime/fauna/close/Bengal_Tiger_close.glb",
+      "path": "res://animal_assets/close/Bengal_Tiger_close.glb",
+      "sha256": "437d65a3a999c070401eb07f4a9e6df52d2a7085d2ce3fa335e0c8b5f5570055",
+      "mesh": "FAU-000004_R0C",
+      "triangles": 7146,
+      "size": 2232184
     }
   }
 }

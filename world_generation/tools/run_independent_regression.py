@@ -37,6 +37,7 @@ CORE = {
     "tests/verify_local_basket_storage.gd": ("LOCAL BASKET QA checks=83 failures=0",300),
     "tests/verify_economy_overview.gd": ("ECONOMY_OVERVIEW checks=112 failures=0", 550),
     "tests/verify_connected_route_planning.gd": ("CONNECTED_ROUTE_QA checks=48 failures=0",320),
+    "tests/verify_compact_site_review.gd": ("COMPACT_SITE_REVIEW checks=62 failures=0",600),
     "game/tests/verify_seed_crop8_projection.gd": ("SEED_CROP8_PROJECTION ", 300),
     "game/tests/verify_seed_stock_revision8.gd": ("SEED_STOCK8_QA ", 900),
     "game/tests/verify_seed_crop8_irrigation_union.gd": ("SEED_CROP8_IRRIGATION_UNION ", 600),
@@ -69,6 +70,7 @@ CORE = {
     "game/tests/verify_processed_seed_cultivation.gd": ("PROCESSED_SEED_CULTIVATION_QA ", 1200),
     "game/tests/verify_processed_seed_irrigation_union.gd": ("PROCESSED_SEED_IRRIGATION_UNION_QA ", 900),
     "game/tests/verify_river_maintenance_workplace.gd": ("RIVER_MAINTENANCE_QA ", 900),
+    "game/tests/verify_construction_material_plans.gd": ("MATERIAL_PLANS_QA ", 900),
     "game/tests/verify_starter_craft_routes.gd": ("STARTER_CRAFT_QA ", 360),
     "game/tests/verify_early_recipe_routes.gd": ("EARLY_ROUTE_QA ", 240),
     "tests/verify_site_vegetation_clearance.gd": ("CLEARANCE_QA ", 240),
@@ -161,6 +163,7 @@ SCENE = {
     "game/tests/verify_civilian_profiles.gd": ("CIVILIAN_PROFILE_GODOT_PASS ", 120),
     "game/tests/verify_food_profiles.gd": ("FOOD_STOCK_PROFILES_GODOT_PASS ", 120),
     "game/tests/verify_botanical_seed_stock_profiles.gd": ("BOTANICAL_SEED_STOCK_PROFILES_QA checks=26 failures=0", 180),
+    "game/tests/verify_wild_feather_stock_profile.gd": ("WILD_FEATHER_STOCK_PROFILES_QA checks=14 failures=0",180),
     "game/tests/verify_new_civilian_art_profiles.gd": ("NEW_CIVILIAN_ART_PROFILES ", 120),
     "game/tests/verify_growth_visual.gd": ("GROWTH VISUAL ", 240),
     "game/tests/verify_animal_water_visual.gd": ("AQUATIC_VISUAL_QA ", 300),
@@ -180,6 +183,7 @@ SCENE = {
     "game/tests/verify_real_gather_feedback.gd": ("GATHER_FEEDBACK_QA ", 300),
     "game/tests/verify_managed_duck_care_ui.gd": ("MANAGED_DUCK_CARE_UI ", 900),
     "game/tests/verify_wildlife_observations.gd": ("WILDLIFE_OBSERVATIONS ", 900),
+    "game/tests/verify_wildlife_shed_feather.gd": ("WILDLIFE_SHED_FEATHER ", 900),
     "game/tests/verify_real_neolithic_dirt_road.gd": ("REAL_NEOLITHIC_DIRT_ROAD ", 360),
     "game/tests/verify_real_pedestrian_path.gd": ("REAL_PEDESTRIAN_PATH ", 360),
     "game/tests/verify_real_site_clearance_ui.gd": ("REAL_SITE_CLEARANCE_UI ", 360),
@@ -201,6 +205,7 @@ SCENE = {
     "tests/verify_world_hud_layout.gd": ("WORLD HUD LAYOUT ", 300),
     "tests/verify_mobile_workshop_navigation.gd": ("MOBILE WORKSHOP NAVIGATION", 300),
     "tests/verify_premium_mobile_menu.gd": ("PREMIUM MOBILE MENU", 240),
+    "tests/verify_world_select_navigation.gd": ("WORLD_SELECT_NAV checks=146 failures=0",360),
     "game/tests/verify_dedicated_campus_visuals.gd": ("CAMPUS_DEDICATED_VISUALS", 240),
     "game/tests/verify_frame_observation.gd": ("FRAME_OBSERVATION ", 180),
 }
@@ -219,7 +224,8 @@ EXCLUDED = {"tests/stub_world.gd", "tests/counting_plant_ecology.gd",
             # Required by android-integrated.yml after both extensions and
             # the stage-only instrumentation have been installed; not an
             # independent-app regression or silently skipped workflow check.
-            "tests/verify_integrated_native_probe_host.gd"}
+            "tests/verify_integrated_native_probe_host.gd",
+            "tests/verify_preview_map_probe_host.gd"}
 # Native workforce is an opt-in runtime built from OriginAI; the independent
 # app can be tested without it. Native suites remain explicitly classified and
 # run in --suite native or complete (never reported as passed by all-independent).

@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ECONOMY_STRESS receipts=10000 slices=88 max_entries=128 p95_slice_usec=19131 max_slice_usec=42613 scan_usec=350311
+ECONOMY_OWNER checks=33 failures=0
+ECONOMY_OVERVIEW checks=112 failures=0

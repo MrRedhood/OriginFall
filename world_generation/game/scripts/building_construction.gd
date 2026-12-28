@@ -4,12 +4,14 @@ extends RefCounted
 ## Quantities are canonical abstract stock units; labor by explicitly allocated player crew.
 const SCHEMA := 1 # catalog and command schema
 const SAVE_SCHEMA := 3 # cardinal orientation, exact signed decimal seed
+const MATERIAL_PLAN_SAVE_SCHEMA := 4 # only used if an explicit alternative exists
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
+const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
 const OCCUPATION_CELL_M := 4096.0
@@ -334,11 +336,36 @@ func _woodland_margin(lat:float,lon:float,day:int,sample:Dictionary)->bool:
 		if adjacent.get("water","none")=="none" and (int(adjacent.get("biome",-1)) in [1,2,3] or int(adjacent.get("landform_id",0)) in [4,5,6,7] or int(adjacent.get("forest_id",0))>0):return true
 	return false
 
-func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age",orientation_deg:Variant=0)->Dictionary:
+## Exact read-only construction design options; no user-supplied quantities.
+func construction_material_plan(definition_id:String,plan_id:String=MaterialPlans.STANDARD)->Dictionary:
+	if _stock==null or not _defs.has(definition_id):return {}
+	var plan:=MaterialPlans.details(_defs[definition_id],plan_id)
+	if plan.is_empty():return {}
+	for stage in plan.stages:
+		if not _valid_requirements(stage.materials,_stock):return {}
+	return plan
+
+func construction_material_options(definition_id:String)->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	if not _defs.has(definition_id) or _stock==null:return out
+	for row in MaterialPlans.options(_defs[definition_id]):
+		if not construction_material_plan(definition_id,str(row.id)).is_empty():out.append(row)
+	return out
+
+func _stage_materials(record:Dictionary,definition:Dictionary,index:int)->Dictionary:
+	return MaterialPlans.requirements(definition,str(record.get("material_plan",MaterialPlans.STANDARD)),index)
+
+func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD)->Dictionary:
 	if not valid_orientation(orientation_deg):return _result(false,"invalid_orientation",{"result":"prohibited","blockers":["invalid_orientation"]})
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
 		return _result(false,"invalid_definition_or_location",{"result":"prohibited","blockers":["invalid_definition_or_location"]})
 	var d:Dictionary=_defs[definition_id]
+	var selected_plan:Dictionary={}
+	var first_materials:Dictionary=d.stages[0].materials
+	if material_plan!=MaterialPlans.STANDARD:
+		selected_plan=construction_material_plan(definition_id,material_plan)
+		if selected_plan.is_empty():return _result(false,"invalid_material_plan",{"result":"prohibited","blockers":["unapproved material plan for this blueprint"]})
+		first_materials=selected_plan.stages[0].materials
 	var dims:=_site_dimensions(d,int(orientation_deg))
 	var radius:=_radius(d)
 	var site:Dictionary=Footpath.assess_site(_world,lat,lon,int(orientation_deg),day,definition_id) if Footpath.is_route(definition_id) else _world.assess_site(lat,lon,radius*2.0,day)
@@ -394,7 +421,11 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 		if _sites_overlap(candidate,a):
 			blockers.append("overlaps "+str(a.id));break
 	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
-	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(d.stages[0].materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule,"orientation_deg":int(orientation_deg),"site_width_m":float(dims[0]),"site_depth_m":float(dims[1])}
+	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(first_materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule,"orientation_deg":int(orientation_deg),"site_width_m":float(dims[0]),"site_depth_m":float(dims[1])}
+	if material_plan!=MaterialPlans.STANDARD:
+		result["material_plan"]=material_plan
+		result["material_plan_name"]=selected_plan.name
+		result["stage_materials"]=first_materials.duplicate(true)
 	if Footpath.is_route(definition_id):
 		result["path_adjacency"]=_path_neighbors_at(candidate)
 		result["path_maintained_adjacency"]=_path_neighbors_at(candidate,true)
@@ -429,17 +460,18 @@ func _sum_crew(except_id:String="")->int:
 		if k!=except_id and _records[k].status in ["planned","building","repairing"]:n+=int(_records[k].crew)
 	return n
 
-func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age",orientation_deg:Variant=0)->Dictionary:
+func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD)->Dictionary:
 	if pending_work() or day!=_day:return _result(false,"clock_busy_or_day_mismatch")
 	if not _valid_techs(techs):return _result(false,"invalid_technology_list")
 	if _records.size()>=MAX_INSTANCES:return _result(false,"building_record_capacity")
-	var s:=assess(definition_id,lat,lon,day,techs,era,orientation_deg)
+	var s:=assess(definition_id,lat,lon,day,techs,era,orientation_deg,material_plan)
 	if not s.ok:return s
 	if s.result=="conditional" and not accept_conditional:return _result(false,"conditional_site_requires_confirmation",{"assessment":s})
 	_serial+=1
 	var id:="BUILD-%08d"%_serial
 	var d:Dictionary=_defs[definition_id]
 	_records[id]={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":_day,"last_day":_day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","orientation_deg":int(orientation_deg),"accepted_techs":techs.duplicate(),"construction_era":era}
+	if material_plan!=MaterialPlans.STANDARD:_records[id]["material_plan"]=material_plan
 	_index_occupation(id)
 	return _result(true,"",{"instance":get_instance(id),"assessment":s})
 
@@ -575,7 +607,7 @@ func cancel(id:String)->Dictionary:
 	var d:Dictionary=_defs[r.definition_id]
 	var receipt_status:=""
 	if not str(r.receipt).is_empty():
-		var req:Dictionary=d.stages[int(r.stage_index)].materials
+		var req:Dictionary=_stage_materials(r,d,int(r.stage_index))
 		if not _reserved(str(r.receipt),req,"reserved") or not _stock.release_reservation(str(r.receipt)) or not _reserved(str(r.receipt),req,"released"):return _result(false,"ledger_release_failed")
 		r.receipt="";receipt_status="released"
 	r.cancelled_stage=int(r.stage_index);r.cancelled_receipt_status=receipt_status
@@ -619,13 +651,14 @@ func _work_day(r:Dictionary,day:int)->void:
 		return
 	var i:=int(r.stage_index)
 	var stage:Dictionary=d.stages[i]
+	var materials:=_stage_materials(r,d,i)
 	var rec:=_stage_receipt(str(r.id),i)
-	if not _reserve(r,rec,stage.materials):return
+	if not _reserve(r,rec,materials):return
 	r.status="building"
 	r.stage_labor=mini(int(stage.labor_hours),int(r.stage_labor)+available_work)
 	r.blocker=""
 	if int(r.stage_labor)==int(stage.labor_hours):
-		if not _consume(r,rec,stage.materials):return
+		if not _consume(r,rec,materials):return
 		r.stage_index=i+1;r.stage_labor=0
 		if int(r.stage_index)==d.stages.size():r.status="complete";r.crew=0;r.condition=MAX_CONDITION
 
@@ -677,26 +710,36 @@ func progress(id:String)->Dictionary:
 		elif i==int(r.stage_index):done+=int(r.stage_labor)
 	var stage_name:="Finished" if int(r.stage_index)>=d.stages.size() else str(d.stages[int(r.stage_index)].name)
 	var shortage:Dictionary={}
-	if r.status in ["planned","building"] and str(r.receipt).is_empty() and int(r.stage_index)<d.stages.size():shortage=_missing(d.stages[int(r.stage_index)].materials)
+	if r.status in ["planned","building"] and str(r.receipt).is_empty() and int(r.stage_index)<d.stages.size():shortage=_missing(_stage_materials(r,d,int(r.stage_index)))
 	if r.status=="repairing":stage_name="Maintenance";shortage=_missing(d.maintenance) if str(r.receipt).is_empty() else {}
 	var result:={"labor_done":done,"labor_total":total,"stage_name":stage_name,"condition_percent":float(r.condition)/100.0,"blocker":r.blocker,"material_shortage":shortage,"operational":is_operational(id),"status":r.status}
+	if r.has("material_plan"):
+		result["material_plan"]=r.material_plan
+		result["material_plan_name"]=construction_material_plan(str(r.definition_id),str(r.material_plan)).get("name","")
+		if int(r.stage_index)<d.stages.size() and r.status in ["planned","building"]:result["stage_materials"]=_stage_materials(r,d,int(r.stage_index)).duplicate(true)
 	if Footpath.is_route(str(r.definition_id)):result["path_connectivity"]=path_connectivity(id)
 	return result
 
 func snapshot()->Dictionary:
-	return {"schema_version":SAVE_SCHEMA,"catalog_fingerprint":catalog_fingerprint(),"world_seed":str(_world_seed),"day":_day,"serial":_serial,"recipe_serial":_recipe_serial,"calendar_enabled":_calendar_enabled,"calendar_offset":_calendar_offset,"crew_capacity":_crew_total,"pending":_pending.duplicate(true),"buildings":list_instances(true)}
+	var result:Dictionary={"schema_version":SAVE_SCHEMA,"catalog_fingerprint":catalog_fingerprint(),"world_seed":str(_world_seed),"day":_day,"serial":_serial,"recipe_serial":_recipe_serial,"calendar_enabled":_calendar_enabled,"calendar_offset":_calendar_offset,"crew_capacity":_crew_total,"pending":_pending.duplicate(true),"buildings":list_instances(true)}
+	for r in _records.values():
+		if r.has("material_plan"):
+			result["schema_version"]=MATERIAL_PLAN_SAVE_SCHEMA
+			result["material_plan_policy"]=MaterialPlans.POLICY
+			break
+	return result
 
 func _expected_receipts(records:Dictionary)->Dictionary:
 	var out:Dictionary={}
 	for k in records:
 		var r:Dictionary=records[k];var d:Dictionary=_defs[r.definition_id]
 		for i in int(r.stage_index):
-			out[_stage_receipt(str(r.id),i)]={"status":"consumed","requirements":d.stages[i].materials}
+			out[_stage_receipt(str(r.id),i)]={"status":"consumed","requirements":_stage_materials(r,d,i)}
 		var i:=int(r.stage_index)
 		if r.status=="cancelled" and r.cancelled_receipt_status=="released":
-			out[_stage_receipt(str(r.id),i)]={"status":"released","requirements":d.stages[i].materials}
+			out[_stage_receipt(str(r.id),i)]={"status":"released","requirements":_stage_materials(r,d,i)}
 		if r.status in ["planned","building"] and not str(r.receipt).is_empty():
-			out[_stage_receipt(str(r.id),i)]={"status":"reserved","requirements":d.stages[i].materials}
+			out[_stage_receipt(str(r.id),i)]={"status":"reserved","requirements":_stage_materials(r,d,i)}
 		for event in r.repair_log:
 			out[_repair_receipt(str(r.id),int(event.serial))]={"status":"consumed","requirements":d.maintenance}
 		if r.status=="repairing" and not str(r.receipt).is_empty():
@@ -710,6 +753,8 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	var n:=int(str(r.id).substr(6))
 	if n<1 or n>serial or str(r.id)!="BUILD-%08d"%n or not _defs.has(r.definition_id):return false
 	var d:Dictionary=_defs[r.definition_id]
+	if r.has("material_plan"):
+		if not r.material_plan is String or r.material_plan==MaterialPlans.STANDARD or construction_material_plan(str(r.definition_id),str(r.material_plan)).is_empty():return false
 	for k in ["lat","lon","height_m"]:
 		if not r.get(k,null) is float and not r.get(k,null) is int:return false
 		if not is_finite(float(r[k])):return false
@@ -787,7 +832,10 @@ func _save_seed_matches(value,version:int)->bool:
 func restore(data:Dictionary)->bool:
 	# Validate incoming building state and existing production escrow without changing either.
 	# Caller must configure same world and restore production before construction.
-	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version) not in [1,2,SAVE_SCHEMA]:return false
+	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version) not in [1,2,SAVE_SCHEMA,MATERIAL_PLAN_SAVE_SCHEMA]:return false
+	var has_plans:=int(data.schema_version)==MATERIAL_PLAN_SAVE_SCHEMA
+	if has_plans and data.get("material_plan_policy")!=MaterialPlans.POLICY:return false
+	if not has_plans and data.has("material_plan_policy"):return false
 	var incoming_fingerprint:=str(data.get("catalog_fingerprint",""))
 	var predecessor_ids:Dictionary={}
 	if incoming_fingerprint!=catalog_fingerprint():
@@ -800,13 +848,16 @@ func restore(data:Dictionary)->bool:
 	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>MAX_CREW:return false
 	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
 	var records:Dictionary={}
-	var day:=int(data.day);var used_crew:=0
+	var day:=int(data.day);var used_crew:=0;var seen_plans:=false
 	for r in data.buildings:
 		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
 		if not predecessor_ids.is_empty() and not predecessor_ids.has(r.definition_id):return false
+		if r.has("material_plan"):
+			if not has_plans:return false
+			seen_plans=true
 		var orientation:Variant=r.get("orientation_deg",0)
-		if Footpath.is_route(str(r.definition_id)) and int(data.schema_version)!=SAVE_SCHEMA:return false
-		if not valid_orientation(orientation) or (int(data.schema_version)==SAVE_SCHEMA and not r.has("orientation_deg")) or (int(data.schema_version)<SAVE_SCHEMA and int(orientation)!=0):return false
+		if Footpath.is_route(str(r.definition_id)) and int(data.schema_version)<SAVE_SCHEMA:return false
+		if not valid_orientation(orientation) or (int(data.schema_version)>=SAVE_SCHEMA and not r.has("orientation_deg")) or (int(data.schema_version)<SAVE_SCHEMA and int(orientation)!=0):return false
 		var copy:Dictionary=r.duplicate(true)
 		copy["orientation_deg"]=int(orientation)
 		for key in ["created_day","last_day","stage_index","stage_labor","crew","condition","repair_serial","repair_labor","cancelled_stage"]:copy[key]=int(copy[key])
@@ -814,6 +865,7 @@ func restore(data:Dictionary)->bool:
 		for event in copy.repair_log:event.serial=int(event.serial);event.day=int(event.day)
 		records[r.id]=copy
 		if r.status in ["planned","building","repairing"]:used_crew+=int(r.crew)
+	if has_plans!=seen_plans:return false
 	if _stock.has_method("jobs_snapshot"):
 		var compact:bool=_stock.has_method("validation_job_ids") and _stock.has_method("validation_job")
 		var actual_jobs:Dictionary={} if compact else _stock.jobs_snapshot()
@@ -1005,7 +1057,7 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 			if status=="repairing":req=d.maintenance;stage="Maintenance"
 			else:
 				var current:Dictionary=d.stages[int(r.stage_index)]
-				req=current.materials;stage=str(current.name)
+				req=_stage_materials(r,d,int(r.stage_index));stage=str(current.name)
 			if str(r.receipt).is_empty():missing=_missing(req)
 			if not missing.is_empty():priority=0;title="Missing materials"
 			elif crew==0:priority=1;title="Awaiting crew"
@@ -1058,7 +1110,8 @@ func execute_command(cmd:Dictionary)->Dictionary:
 	match str(cmd.get("action","")):
 		"place":
 			if not _valid_techs(cmd.get("techs",null)) or not cmd.get("accept_conditional",false) is bool or not cmd.get("definition_id",null) is String or not cmd.get("era","Stone Age") is String or not _whole(cmd.get("day",null)) or not (cmd.get("lat",null) is int or cmd.get("lat",null) is float) or not (cmd.get("lon",null) is int or cmd.get("lon",null) is float):return _result(false,"invalid_command")
-			return place(str(cmd.get("definition_id","")),float(cmd.lat),float(cmd.lon),int(cmd.day),cmd.techs,bool(cmd.get("accept_conditional",false)),str(cmd.get("era","Stone Age")),cmd.get("orientation_deg",0))
+			if not cmd.get("material_plan",MaterialPlans.STANDARD) is String:return _result(false,"invalid_material_plan")
+			return place(str(cmd.get("definition_id","")),float(cmd.lat),float(cmd.lon),int(cmd.day),cmd.techs,bool(cmd.get("accept_conditional",false)),str(cmd.get("era","Stone Age")),cmd.get("orientation_deg",0),str(cmd.get("material_plan",MaterialPlans.STANDARD)))
 		"set_crew":
 			if not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
 			return set_crew(str(cmd.get("instance_id","")),int(cmd.workers))

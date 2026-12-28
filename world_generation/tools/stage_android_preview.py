@@ -127,10 +127,10 @@ def manifest_assets(project):
         if row["path"] != "res://" + target:
             raise ValueError("Animal runtime binding mismatch")
         add(str(p), target, row["sha256"])
-    # Exactly six independently loaded inspection-only fauna packs. They
+    # Exactly nine independently loaded inspection-only fauna packs. They
     # are never referenced by the normal adult/juvenile registries.
     close = read_json(project / "game/data/animal_close_bindings.json")
-    close_names = {"FAU-000029":"WildBoar","FAU-000030":"Deer","FAU-000031":"Rabbit","PAN-000026":"Cattle","PAN-000051":"Sheep","PAN-000052":"DomesticGoat"}
+    close_names = {"FAU-000029":"WildBoar","FAU-000030":"Deer","FAU-000031":"Rabbit","PAN-000026":"Cattle","PAN-000051":"Sheep","PAN-000052":"DomesticGoat","PAN-000023":"Horse","FAU-000001":"African_Elephant","FAU-000004":"Bengal_Tiger"}
     if close.get("schema")!=1 or set(close.get("animals",{}))!=set(close_names):
         raise ValueError("Unexpected inspection-only fauna registry")
     for id,name in close_names.items():

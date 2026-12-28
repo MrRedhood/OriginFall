@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "records": {
+    "PRS-000203": {
+      "name": "Wild bird feather",
+      "category": "Resource or resource-site visual",
+      "description": "One original asymmetrical gently arcing gray-brown naturally shed wild feather with a fine tapered ivory-gray quill, subtle irregular crossbars and individual vane grooves. It is a generic representative, not identification of an exact wild bird.",
+      "use": "Collectible animal-derived game stock. No verified current production recipe, nutrition, hunting or other new operation is granted by this visual. Feathers are not an edible food stock.",
+      "find": "Actual eligible mature wild bird habitats including eagle, falcon, owl, raven, parrot and woodpecker families, when the existing dry local natural shedding route produces a genuine nearby site.",
+      "acquire": "Collect an actual naturally shed feather stock site within the supported local range and eligible dry conditions before expiry. No harm, invented wildlife population or guaranteed resource is implied.",
+      "status": "Verified exact canonical resource stock icon and original independently addressable 3D reference. The representative single feather visual does not set stock amount, site creation rates or physical placement. Poultry feathers and down remain distinct.",
+      "source": "docs/assets/wild_feather_stock_status.md",
+      "appearance_role": "Naturally shed wild bird feather stock",
+      "resource_id": "wild_bird_feather",
+      "source_reference_id": "wild_bird_feather",
+      "source_name": "Wild bird feather",
+      "era": "Stone Age",
+      "catalog_use": "Food, bedding, crafting",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [],
+      "authoring_manifest": "docs/assets/wild_feather_stock_manifest.json",
+      "visual_lod_triangles": {
+        "R0": 948,
+        "R1": 276,
+        "R2": 88
+      },
+      "visual_binding_status": "Exact canonical inventory resource icon and independently addressable 3D stock reference; runtime site scatter not asserted"
+    }
+  }
+}

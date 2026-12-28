@@ -24,7 +24,7 @@ func run()->void:
  var p:=Presenter.new()
  root.add_child(p)
  p.set_detail_limit(4)
- ck(p._close_bindings.size()==6 and BINDINGS.keys().all(func(id):return p._close_bindings.has(id)),"All six approved bindings, original wildlife retained")
+ ck(p._close_bindings.size()==9 and BINDINGS.keys().all(func(id):return p._close_bindings.has(id)),"All nine approved adult bindings, original wildlife retained")
  for id in BINDINGS:
   ck(show(p,id,id),"Normal near actor "+id)
   ck(p.get_entity_visual_state(id).mesh_name==id+"_R0","Original near mesh "+id)

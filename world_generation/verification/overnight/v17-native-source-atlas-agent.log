@@ -1,0 +1,98 @@
+WorkerThreadPool: 9 threads, 2 max low-priority.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+SDL: Init OK!
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+Loading resource: res://character_qa/verify_native_source_planet_atlas.gd remapped: res://character_qa/verify_native_source_planet_atlas.gd
+Loading resource: res://native_mapped_preview.tscn remapped: res://native_mapped_preview.tscn
+Loading resource: res://game/scripts/native_mapped_preview.gd remapped: res://game/scripts/native_mapped_preview.gd
+Loading resource: res://native_terrain_surface.gdshader remapped: res://native_terrain_surface.gdshader
+Completed load for: 'res://native_terrain_surface.gdshader' remapped 'res://native_terrain_surface.gdshader' at thread -1
+Loading resource: res://game/assets/terrain_detail.png remapped: res://game/assets/terrain_detail.png
+Loading resource: res://.godot/imported/terrain_detail.png-a8710e7de40a5e373368411635e4d06c.ctex remapped: res://.godot/imported/terrain_detail.png-a8710e7de40a5e373368411635e4d06c.ctex
+Completed load for: 'res://game/assets/terrain_detail.png' remapped 'res://game/assets/terrain_detail.png' at thread -1
+Loading resource: res://weather_particles.gdshader remapped: res://weather_particles.gdshader
+Completed load for: 'res://weather_particles.gdshader' remapped 'res://weather_particles.gdshader' at thread -1
+Loading resource: res://game/scripts/planet_overview_map.gdshader remapped: res://game/scripts/planet_overview_map.gdshader
+Completed load for: 'res://game/scripts/planet_overview_map.gdshader' remapped 'res://game/scripts/planet_overview_map.gdshader' at thread -1
+Completed load for: 'res://game/scripts/native_mapped_preview.gd' remapped 'res://game/scripts/native_mapped_preview.gd' at thread -1
+Completed load for: 'res://native_mapped_preview.tscn' remapped 'res://native_mapped_preview.tscn' at thread -1
+Loading resource: res://native_generated_geographic_preview.tscn remapped: res://native_generated_geographic_preview.tscn
+Loading resource: res://game/scripts/native_generated_geographic_preview.gd remapped: res://game/scripts/native_generated_geographic_preview.gd
+Completed load for: 'res://game/scripts/native_generated_geographic_preview.gd' remapped 'res://game/scripts/native_generated_geographic_preview.gd' at thread -1
+Completed load for: 'res://native_generated_geographic_preview.tscn' remapped 'res://native_generated_geographic_preview.tscn' at thread -1
+Loading resource: res://native_canonical_preview.tscn remapped: res://native_canonical_preview.tscn
+Completed load for: 'res://native_canonical_preview.tscn' remapped 'res://native_canonical_preview.tscn' at thread -1
+Completed load for: 'res://character_qa/verify_native_source_planet_atlas.gd' remapped 'res://character_qa/verify_native_source_planet_atlas.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+SOURCE_ATLAS_FIXED { "source_digest": "512d384e9eacafe5633a82dbec17270d31c2ee7f8e1dfc5462c217b121b27342", "image_sha": "28500e01a007a41b10392e646e3397d29a18e266132baf63ca90b3d074626e7d", "catalogue_sha": "8102965aa2c0594b08dd6b67e3acbbf2dc5904d9ff408f85f63afc4ef30b386b", "pixel_count": 500000, "image_bytes": 1500000, "code_bytes": 500000, "feature_count": 16942, "group_counts": [3, 325, 653, 884, 5683, 3452, 5942], "text_bytes": 1829755, "coords_bytes": 271072, "excluded_deposit_locations": 7894 }
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01.glb-56d0b8d3511887908c46e60ba6358a1f.scn remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01.glb-56d0b8d3511887908c46e60ba6358a1f.scn
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png-daec40f33143294cda8f9c25f34c34c8.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png-daec40f33143294cda8f9c25f34c34c8.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png' at thread 0
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png-7d75a32fce0c0693f62560f8c6b4185f.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png-7d75a32fce0c0693f62560f8c6b4185f.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png' at thread 0
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_albedo.png-4e72aea8d4dc42ee5e1ff0bb2f701f46.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_albedo.png-4e72aea8d4dc42ee5e1ff0bb2f701f46.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png' at thread 0
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_roughness.png-0bd063ce6662f8f100aa93c7a45d04c8.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_roughness.png-0bd063ce6662f8f100aa93c7a45d04c8.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png' at thread 0
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_normal.png-f65e0a2da8626526caf3165c4188410f.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_normal.png-f65e0a2da8626526caf3165c4188410f.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png' at thread 0
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png-4786c9325738aaa4617cbd108c4a9f8e.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png-4786c9325738aaa4617cbd108c4a9f8e.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png' at thread 0
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb' at thread 0
+ATLAS_LAYOUT (640, 320) root=[P: (0.0, 0.0), S: (1200.0, 600.0)] panel=[P: (8.0, 8.0), S: (1184.0, 584.0)] map=[P: (271.0, 207.0), S: (658.0, 329.0)] list=[P: (1023.0, 311.0), S: (290.0, 272.0)] touch=89.9999953061345 compact=true
+ATLAS_LAYOUT (960, 600) root=[P: (0.0, 0.0), S: (960.0, 600.0)] panel=[P: (8.0, 8.0), S: (944.0, 584.0)] map=[P: (20.0, 127.0), S: (620.0, 310.0)] list=[P: (650.0, 231.0), S: (290.0, 272.0)] touch=48.0 compact=false
+ATLAS_LAYOUT (1600, 720) root=[P: (0.0, 0.0), S: (1333.0, 600.0)] panel=[P: (8.0, 8.0), S: (1317.0, 584.0)] map=[P: (194.5, 127.0), S: (644.0, 322.0)] list=[P: (1023.0, 231.0), S: (290.0, 272.0)] touch=48.0 compact=false
+ATLAS_LAYOUT (2400, 1080) root=[P: (0.0, 0.0), S: (1333.0, 600.0)] panel=[P: (8.0, 8.0), S: (1317.0, 584.0)] map=[P: (194.5, 127.0), S: (644.0, 322.0)] list=[P: (1023.0, 231.0), S: (290.0, 272.0)] touch=48.0 compact=false
+Loading resource: res://natural_assets/Fiber_Woodland_Flora_015.glb remapped: res://natural_assets/Fiber_Woodland_Flora_015.glb
+Loading resource: res://.godot/imported/Fiber_Woodland_Flora_015.glb-3ea3378954f87f4baf4bb9afd6b4c7d3.scn remapped: res://.godot/imported/Fiber_Woodland_Flora_015.glb-3ea3378954f87f4baf4bb9afd6b4c7d3.scn
+Loading resource: res://natural_assets/Fiber_Woodland_Flora_015_flora_bark_fruit.jpg remapped: res://natural_assets/Fiber_Woodland_Flora_015_flora_bark_fruit.jpg
+Loading resource: res://.godot/imported/Fiber_Woodland_Flora_015_flora_bark_fruit.jpg-b61e3be99ee12ba8ab24e96eb105a487.ctex remapped: res://.godot/imported/Fiber_Woodland_Flora_015_flora_bark_fruit.jpg-b61e3be99ee12ba8ab24e96eb105a487.ctex
+Completed load for: 'res://natural_assets/Fiber_Woodland_Flora_015_flora_bark_fruit.jpg' remapped 'res://natural_assets/Fiber_Woodland_Flora_015_flora_bark_fruit.jpg' at thread 1
+Loading resource: res://natural_assets/Fiber_Woodland_Flora_015_flora_far_atlas.png remapped: res://natural_assets/Fiber_Woodland_Flora_015_flora_far_atlas.png
+Loading resource: res://.godot/imported/Fiber_Woodland_Flora_015_flora_far_atlas.png-a99913f8d9836d5a5f620e1bd51c6a3b.ctex remapped: res://.godot/imported/Fiber_Woodland_Flora_015_flora_far_atlas.png-a99913f8d9836d5a5f620e1bd51c6a3b.ctex
+Completed load for: 'res://natural_assets/Fiber_Woodland_Flora_015_flora_far_atlas.png' remapped 'res://natural_assets/Fiber_Woodland_Flora_015_flora_far_atlas.png' at thread 1
+Loading resource: res://natural_assets/Fiber_Woodland_Flora_015_flora_sprays.png remapped: res://natural_assets/Fiber_Woodland_Flora_015_flora_sprays.png
+Loading resource: res://.godot/imported/Fiber_Woodland_Flora_015_flora_sprays.png-a71042bddfb1de16d02bbbbdbbe7dfc9.ctex remapped: res://.godot/imported/Fiber_Woodland_Flora_015_flora_sprays.png-a71042bddfb1de16d02bbbbdbbe7dfc9.ctex
+Completed load for: 'res://natural_assets/Fiber_Woodland_Flora_015_flora_sprays.png' remapped 'res://natural_assets/Fiber_Woodland_Flora_015_flora_sprays.png' at thread 1
+Completed load for: 'res://natural_assets/Fiber_Woodland_Flora_015.glb' remapped 'res://natural_assets/Fiber_Woodland_Flora_015.glb' at thread 1
+SOURCE_ATLAS_GENERATED { "source_digest": "b738ede659463c775a85ca998b25db8b9a2e9ec6cc79b14ca23ca611edc25b52", "image_sha": "1f44e8efef2e126b34da0350d1357fe410b444e1547409411537e7b1c7ca5b25", "catalogue_sha": "83bf4835fb943f6463e7cdf185c7ff0cfe4f13ba2a51396d9b9f20d5f3dfc1e8", "pixel_count": 500000, "image_bytes": 1500000, "code_bytes": 500000, "feature_count": 16942, "group_counts": [3, 325, 653, 884, 5683, 3452, 5942], "text_bytes": 1831711, "coords_bytes": 271072, "excluded_deposit_locations": 7894 }
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01.glb-56d0b8d3511887908c46e60ba6358a1f.scn remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01.glb-56d0b8d3511887908c46e60ba6358a1f.scn
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png-daec40f33143294cda8f9c25f34c34c8.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png-daec40f33143294cda8f9c25f34c34c8.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_cloth_normal_128.png' at thread 2
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png-7d75a32fce0c0693f62560f8c6b4185f.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png-7d75a32fce0c0693f62560f8c6b4185f.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_skin_normal_128.png' at thread 2
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_albedo.png-4e72aea8d4dc42ee5e1ff0bb2f701f46.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_albedo.png-4e72aea8d4dc42ee5e1ff0bb2f701f46.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_albedo.png' at thread 2
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_roughness.png-0bd063ce6662f8f100aa93c7a45d04c8.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_roughness.png-0bd063ce6662f8f100aa93c7a45d04c8.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_roughness.png' at thread 2
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_normal.png-f65e0a2da8626526caf3165c4188410f.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_om_normal.png-f65e0a2da8626526caf3165c4188410f.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_om_normal.png' at thread 2
+Loading resource: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png remapped: res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png
+Loading resource: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png-4786c9325738aaa4617cbd108c4a9f8e.ctex remapped: res://.godot/imported/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png-4786c9325738aaa4617cbd108c4a9f8e.ctex
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01_originfall_citizen_hair_normal_128.png' at thread 2
+Completed load for: 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb' remapped 'res://citizen_assets/SPC-000001/CIT-SPC-000001-adult-male-01.glb' at thread 2
+NATIVE_SOURCE_PLANET_ATLAS checks=142 failures=0
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

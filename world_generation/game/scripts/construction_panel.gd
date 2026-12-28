@@ -4,7 +4,9 @@ const UITheme=preload("res://game/ui/workbench_theme.gd")
 const BasketPanel=preload("res://game/scripts/local_basket_panel.gd")
 const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
 const RoutePanel=preload("res://game/scripts/route_strip_panel.gd")
+const PlacementReview=preload("res://game/scripts/placement_review_card.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
+const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
 var _authority
@@ -29,6 +31,11 @@ var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
 var _def_picker:OptionButton
+var _material_row:HBoxContainer
+var _material_picker:OptionButton
+var _material_rows:Array=[]
+var _material_definition:=""
+var _current_material_plan:=MaterialPlans.STANDARD
 var _orientation_picker:OptionButton
 var _orientation_deg:=0
 var _path_snap:CheckBox
@@ -71,6 +78,17 @@ var _review_materials:Dictionary={}
 var _preview_cancelled:=false
 var _preview_action:Button
 var _project_progress:ProgressBar
+var _review_card
+var _review_toggle:Button
+var _review_title:Label
+var _review_close:Button
+var _review_tabs:HBoxContainer
+var _review_mode:=false
+var _review_total:Dictionary={}
+var _review_hours:=0
+var _review_plan_name:=""
+var _review_touch:=54.0
+var _review_font:=16
 signal site_preview_changed(quote:Dictionary)
 
 var _set_crew:Button
@@ -104,6 +122,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 	if authority!=_authority or production!=_production or next_revision!=_binding_revision or context_provider!=_context:
 		_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
+		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
 	_binding_revision=next_revision
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
@@ -130,12 +149,15 @@ func _guard_binding()->bool:
 func _reject_binding()->bool:
 	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1
 	_defs=[];_all_defs=[];_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
-	_current_def="";_current_instance="";_current_recipe="";_current_job="";_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
+	_current_def="";_current_instance="";_current_recipe="";_current_job="";_material_definition="";_current_material_plan=MaterialPlans.STANDARD;_material_rows=[];_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
 	_forget_review();_preview_cancelled=false
 	if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
 	_last_ok=false;_last_message="Workshop owner changed; reconnect the current world."
 	if not _ready_ui:return false
+	_set_review_mode(false)
+	_review_toggle.disabled=true
 	_condition.disabled=true
+	_material_row.hide();_material_picker.clear();_material_picker.disabled=true
 	for picker in [_def_picker,_instance_picker,_recipe_picker,_job_picker,_stock_picker,_clearance_picker]:
 		_fill(picker,[],"",func(_r):return "","Workshop unavailable")
 	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_stock_reference,_collect_water,_clearance_button]:
@@ -166,10 +188,12 @@ func _option(parent:Container,callback:Callable)->OptionButton:
 
 func _switch_tab(index:int)->void:
 	if index<0 or index>=_tab_pages.size():return
+	_set_review_mode(false)
 	if index!=_active_tab:
 		_forget_review()
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 	_active_tab=index
+	if is_instance_valid(_review_toggle):_review_toggle.visible=index==0
 	for i in _tab_pages.size():
 		_tab_pages[i].visible=i==index
 		_tab_buttons[i].set_pressed_no_signal(i==index)
@@ -191,10 +215,11 @@ func _build_ui()->void:
 	add_theme_stylebox_override("panel",UITheme.panel_box(12,10))
 	var content:=VBoxContainer.new();content.add_theme_constant_override("separation",6);add_child(content)
 	var title_row:=HBoxContainer.new();content.add_child(title_row)
-	var title:=Label.new();title.text="Settlement workshop";title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title.add_theme_font_size_override("font_size",18);title_row.add_child(title)
-	var close:=Button.new();close.text="Close";close.custom_minimum_size=Vector2(56,42);close.pressed.connect(hide);title_row.add_child(close)
+	_review_title=Label.new();_review_title.text="Workshop";_review_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_review_title.add_theme_font_size_override("font_size",18);title_row.add_child(_review_title)
+	_review_toggle=Button.new();_review_toggle.name="ReviewPlacement";_review_toggle.text="Review";_review_toggle.tooltip_text="Compact placement controls and current site quote";_review_toggle.pressed.connect(_toggle_review_mode);title_row.add_child(_review_toggle)
+	_review_close=Button.new();_review_close.text="Close";_review_close.custom_minimum_size=Vector2(56,42);_review_close.pressed.connect(hide);title_row.add_child(_review_close)
 	_message=Label.new();_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_message.max_lines_visible=2;_message.clip_text=true;content.add_child(_message)
-	var tabs:=HBoxContainer.new();content.add_child(tabs)
+	var tabs:=HBoxContainer.new();content.add_child(tabs);_review_tabs=tabs
 	var tab_names:=["Build","Projects","Craft","Stock"]
 	for i in tab_names.size():
 		var b:=Button.new();b.text=tab_names[i];b.toggle_mode=true;b.custom_minimum_size=Vector2(0,42);b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -214,6 +239,9 @@ func _build_ui()->void:
 	_role_picker.item_selected.connect(func(_index):_refresh_definitions(true))
 	_results_label=Label.new();_results_label.add_theme_color_override("font_color",UITheme.MUTED);col.add_child(_results_label)
 	_def_picker=_option(col,_select_def)
+	_material_row=HBoxContainer.new();col.add_child(_material_row)
+	var material_label:=Label.new();material_label.text="Materials";_material_row.add_child(material_label)
+	_material_picker=_option(_material_row,_select_material_plan);_material_row.hide()
 	var tip:=Label.new();tip.text="Move the map under the camera. The live footprint and arrow show the assessed site and cardinal orientation. Green = suitable; amber = caution; red = blocked; gray = waiting.";tip.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;tip.add_theme_color_override("font_color",UITheme.MUTED);col.add_child(tip)
 	var orientation_row:=HBoxContainer.new();col.add_child(orientation_row)
 	var orientation_label:=Label.new();orientation_label.text="Orientation";orientation_row.add_child(orientation_label)
@@ -241,6 +269,10 @@ func _build_ui()->void:
 	_place=_button(placement_actions,"Plan blueprint",_place_selected)
 	UITheme.apply_primary(_place)
 	_preview_action=_button(placement_actions,"Cancel preview",_toggle_site_preview)
+	_review_card=PlacementReview.new();content.add_child(_review_card)
+	_review_card.configure(_rotate_review,_plan_review,_toggle_site_preview)
+	_review_card.hide()
+	_condition.toggled.connect(func(_pressed):_sync_review_card())
 	visibility_changed.connect(_preview_visibility_changed)
 	col=_tab_pages[1]
 	_heading(col,"Construction & maintenance")
@@ -282,6 +314,12 @@ func _build_ui()->void:
 	_switch_tab(0)
 
 func set_mobile_touch_style(height:float,font:int)->void:
+	_review_touch=height;_review_font=font
+	if is_instance_valid(_review_card):_review_card.set_mobile_touch_style(height,font)
+	if is_instance_valid(_review_toggle):
+		for button in [_review_toggle,_review_close]:
+			if button.custom_minimum_size!=Vector2(height,height):button.custom_minimum_size=Vector2(height,height)
+			if button.get_theme_font_size("font_size")!=font:button.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
 
@@ -336,6 +374,7 @@ func refresh()->void:
 	_message.text="Day %s • Crew %s/%s\n%s"%[_authority.current_day(),workforce.used,workforce.capacity,_last_message]
 	_message.add_theme_color_override("font_color",UITheme.SUCCESS if _last_ok else UITheme.WARNING)
 	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
+	_sync_review_card()
 
 func _refresh_definitions(changed:bool)->void:
 	if not _guard_binding():return
@@ -349,6 +388,7 @@ func _refresh_definitions(changed:bool)->void:
 	var old:=_current_def
 	var di:=_fill(_def_picker,_defs,_current_def,func(d):return str(d.name)+" • "+str(d.era),"No matching blueprints")
 	_current_def=str(_defs[di].id) if di>=0 else ""
+	_refresh_material_choices()
 	if changed:
 		if old!=_current_def:_preview_cancelled=false;_forget_review()
 		_refresh_site()
@@ -402,6 +442,35 @@ func _site_context()->Dictionary:
 			result.lat=snap.lat;result.lon=snap.lon;result["path_snapped"]=true;result["snap_source_id"]=str(snap.source_id);result["snap_distance_m"]=float(snap.distance_m)
 	return result
 
+## Only supported existing blueprint definitions expose an alternative.
+## Choosing it is presentation state; the authoritative owner validates it
+## again and stores the immutable material plan when placing.
+func _refresh_material_choices()->void:
+	if _material_definition==_current_def:return
+	_material_definition=_current_def
+	_current_material_plan=MaterialPlans.STANDARD;_material_rows=[]
+	_material_picker.clear()
+	if not _current_def.is_empty() and _authority.has_method("construction_material_options"):
+		_material_rows=_authority.construction_material_options(_current_def)
+	for row in _material_rows:
+		_material_picker.add_item(str(row.name))
+		_material_picker.set_item_metadata(_material_picker.item_count-1,str(row.id))
+	if not _material_rows.is_empty():_material_picker.select(0)
+	_material_picker.disabled=_material_rows.size()<2
+	_material_row.visible=_material_rows.size()>1
+
+func _select_material_plan(index:int)->void:
+	if not _guard_binding() or index<0 or index>=_material_rows.size():return
+	var next:String=str(_material_rows[index].id)
+	if next==_current_material_plan:return
+	_current_material_plan=next;_preview_cancelled=false;_forget_review();_refresh_site()
+
+func _assess_material_choice(key:Dictionary)->Dictionary:
+	if _current_material_plan!=MaterialPlans.STANDARD:
+		if not _authority.has_method("construction_material_options"):return {"ok":false,"result":"prohibited","reason":"unsupported material choice","blockers":["unavailable material plan"]}
+		return _authority.assess(_current_def,key.lat,key.lon,key.day,key.techs,key.era,_orientation_deg,_current_material_plan)
+	return _authority.assess(_current_def,key.lat,key.lon,key.day,key.techs,key.era,_orientation_deg)
+
 func _review_key(c:Dictionary)->Dictionary:
 	if not c.has("lat") or not c.has("lon") or not (c.lat is float or c.lat is int) or not (c.lon is float or c.lon is int):return {}
 	var lat:=float(c.lat);var lon:=float(c.lon)
@@ -414,7 +483,7 @@ func _review_key(c:Dictionary)->Dictionary:
 	if not (day is int or day is float) or not is_finite(float(day)) or float(int(day))!=float(day) or int(day)<0:return {}
 	if not c.get("era","Stone Age") is String:return {}
 	var techs:Array=technology.duplicate();techs.sort()
-	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id",""))}
+	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"material_plan":_current_material_plan,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id",""))}
 
 func _assessment_key(a:Dictionary)->Dictionary:
 	var v:Dictionary=a.get("vegetation",{})
@@ -422,7 +491,7 @@ func _assessment_key(a:Dictionary)->Dictionary:
 	for row in v.get("obstructions",[]):
 		if row is Dictionary:
 			sources.append({"id":str(row.get("id","")),"can_attempt":bool(row.get("can_attempt_fell",false)),"reason":str(row.get("reason",""))})
-	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available),"path_adjacency":a.get("path_adjacency",[]).duplicate(),"path_maintained_adjacency":a.get("path_maintained_adjacency",[]).duplicate()}
+	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"material_plan":str(a.get("material_plan",MaterialPlans.STANDARD)),"stage_materials":a.get("stage_materials",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available),"path_adjacency":a.get("path_adjacency",[]).duplicate(),"path_maintained_adjacency":a.get("path_maintained_adjacency",[]).duplicate()}
 
 func _forget_review()->void:
 	_review_context={};_review_assessment={};_review_materials={};_selected_clearance="";_site_poll_elapsed=0.0
@@ -432,6 +501,7 @@ func _preview_visibility_changed()->void:
 	if not _ready_ui:return
 	_forget_review()
 	if not is_visible_in_tree():
+		_set_review_mode(false)
 		if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
 		_site_boundary_wait=false;_place.disabled=true;_clearance_button.disabled=true;site_preview_changed.emit({})
 	else:
@@ -476,7 +546,7 @@ func _review_matches(c:Dictionary)->bool:
 	if _preview_cancelled or _active_tab!=0 or not is_visible_in_tree() or _current_def.is_empty() or _review_context.is_empty():return false
 	var k:=_review_key(c)
 	if k!=_review_context or k.is_empty() or bool(k.clock_busy):return false
-	var a:Dictionary=_authority.assess(_current_def,k.lat,k.lon,k.day,k.techs,k.era,_orientation_deg)
+	var a:Dictionary=_assess_material_choice(k)
 	return _assessment_key(a)==_review_assessment
 
 func waiting_for_site_boundary()->bool:
@@ -486,6 +556,11 @@ func refresh_pending_site()->void:
 	if waiting_for_site_boundary():_refresh_site()
 
 func _refresh_site()->void:
+	_review_total={};_review_hours=0;_review_plan_name=""
+	_refresh_site_impl()
+	_sync_review_card()
+
+func _refresh_site_impl()->void:
 	if not _guard_binding():return
 	_site_boundary_wait=false
 	_preview_action.disabled=false
@@ -504,6 +579,8 @@ func _refresh_site()->void:
 	_clearance_detail.hide()
 	_clearance_button.hide()
 	_clearance_button.disabled=true
+	_refresh_material_choices()
+	_material_row.visible=_material_rows.size()>1 and not _preview_cancelled and _active_tab==0 and is_visible_in_tree()
 	if _active_tab!=0 or not is_visible_in_tree() or _preview_cancelled:
 		_forget_review();_place.disabled=true;_condition.disabled=true
 		if _preview_cancelled:_site_label.text="Preview cancelled. No project or stock was changed. Resume to assess the current site."
@@ -511,14 +588,22 @@ func _refresh_site()->void:
 	if _current_def.is_empty():
 		_forget_review();_site_label.text="No building selected.";_place.disabled=true;_condition.disabled=true;site_preview_changed.emit({});return
 	var d:Dictionary=_authority.definition(_current_def);var ctx:=_site_context()
+	var plan:Dictionary={}
+	var stages:Array=d.stages
+	if _current_material_plan!=MaterialPlans.STANDARD:
+		plan=_authority.construction_material_plan(_current_def,_current_material_plan) if _authority.has_method("construction_material_plan") else {}
+		if plan.is_empty():
+			_forget_review();_site_label.text="Selected material plan is unavailable. Choose another explicit design.";_place.disabled=true;_condition.disabled=true;site_preview_changed.emit({});return
+		stages=plan.stages
 	var total:Dictionary={};var hours:=0
-	for st in d.stages:
+	for st in stages:
 		hours+=int(st.labor_hours)
 		for k in st.materials:total[k]=int(total.get(k,0))+int(st.materials[k])
+	_review_total=total.duplicate();_review_hours=hours;_review_plan_name=str(plan.get("name",""))
 	var key:=_review_key(ctx)
 	if key.is_empty():
 		_forget_review();_site_label.text="Select a valid world location.\nTotal: "+str(hours)+" crew-hours\nMaterials: "+_resources(total,true);_place.disabled=true;_condition.disabled=true;site_preview_changed.emit({});return
-	var a:Dictionary=_authority.assess(_current_def,key.lat,key.lon,key.day,key.techs,key.era,_orientation_deg)
+	var a:Dictionary=_assess_material_choice(key)
 	var assessment:=_assessment_key(a)
 	if key!=_review_context or assessment!=_review_assessment:
 		_condition.set_pressed_no_signal(false);_selected_clearance=""
@@ -540,6 +625,10 @@ func _refresh_site()->void:
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
 	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	if _material_rows.size()>1:
+		var chosen_name:String=str(plan.get("name","Original materials"))
+		_site_label.text+="\nMaterial plan: "+chosen_name+" (fixed when placed). First stage: "+_resources(stages[0].materials,true)
+		if not plan.is_empty():_site_label.text+="\n"+str(plan.detail)
 	if Footpath.is_route(_current_def):
 		var adjacent:Array=a.get("path_adjacency",[])
 		var maintained:Array=a.get("path_maintained_adjacency",[])
@@ -592,6 +681,9 @@ func _refresh_instance()->void:
 	_crew.value=int(b.crew)
 	_work_label.text="%s • %s\n%s/%s crew-hours • condition %.1f%%\nCrew: %s | Missing: %s"%[str(b.status).capitalize(),p.stage_name,p.labor_done,p.labor_total,p.condition_percent,b.crew,_resources(p.material_shortage)]
 	_work_label.text+="\nOrientation: %d°"%int(b.get("orientation_deg",0))
+	if p.has("material_plan"):
+		_work_label.text+="\nMaterial plan: "+str(p.material_plan_name)+" (fixed)"
+		if p.has("stage_materials"):_work_label.text+="\nCurrent stage: "+_resources(p.stage_materials)
 	if str(b.status) in ["planned","building","complete"] and int(p.labor_total)>0:
 		_project_progress.value=clampf(float(p.labor_done)*100.0/float(p.labor_total),0,100)
 		_project_progress.show()
@@ -704,7 +796,7 @@ func _select_orientation(i:int)->void:
 	_preview_cancelled=false;_forget_review();_refresh_site()
 
 func _select_def(i:int)->void:
-	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_preview_cancelled=false;_forget_review();_refresh_site()
+	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
 func _select_instance(i:int)->void:
 	if i>=0 and i<_instances.size():_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
 func _select_recipe(i:int)->void:
@@ -737,7 +829,9 @@ func _place_selected()->void:
 	if not bool(_review_assessment.get("ok",false)):return
 	if _review_assessment.get("result")=="conditional" and not _condition.button_pressed:
 		_last_ok=false;_last_message="Accept the displayed cautions for this site before planning.";refresh();return
-	_send({"action":"place","definition_id":_current_def,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age")),"accept_conditional":_review_assessment.get("result")=="conditional" and _condition.button_pressed,"orientation_deg":_orientation_deg})
+	var action:Dictionary={"action":"place","definition_id":_current_def,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age")),"accept_conditional":_review_assessment.get("result")=="conditional" and _condition.button_pressed,"orientation_deg":_orientation_deg}
+	if _current_material_plan!=MaterialPlans.STANDARD:action["material_plan"]=_current_material_plan
+	_send(action)
 func _apply_crew()->void:_send({"action":"set_crew","instance_id":_current_instance,"workers":int(_crew.value)})
 func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
 func _repair_selected()->void:_send({"action":"repair","instance_id":_current_instance})
@@ -798,3 +892,97 @@ func focus_queue_item(kind:String,id:String)->bool:
 
 func shown_state()->Dictionary:
 	return {"definition":_current_def,"instance":_current_instance,"recipe":_current_recipe,"job":_current_job,"message":_last_message,"ok":_last_ok}
+
+func _toggle_review_mode()->void:
+	if not _guard_binding() or _active_tab!=0:return
+	if _review_mode:
+		_set_review_mode(false)
+		# Existing full details, including exact quantities, vegetation, and
+		# conditional acceptance, never disappear from the original page.
+		_reveal_site_details.call_deferred()
+	elif _route_strip_panel==null or not _route_strip_panel.active:
+		_set_review_mode(true)
+		_refresh_site()
+
+func _reveal_site_details()->void:
+	if not _review_mode and is_visible_in_tree() and _active_tab==0 and is_instance_valid(_site_label):
+		_tab_scroll.scroll_vertical+=roundi(_site_label.global_position.y-_tab_scroll.global_position.y)
+
+func _set_review_mode(enabled:bool)->void:
+	if not is_instance_valid(_review_card):return
+	_review_mode=enabled
+	_review_card.visible=enabled
+	_review_tabs.visible=not enabled
+	_tab_scroll.visible=not enabled
+	_message.visible=not enabled
+	_review_title.text="Placement" if enabled else "Workshop"
+	_review_title.remove_theme_color_override("font_color")
+	_review_title.add_theme_font_size_override("font_size",_review_font if enabled else 18)
+	_review_toggle.text="Details" if enabled else "Review"
+	_review_toggle.tooltip_text="Return to the complete site assessment and blueprint browser" if enabled else "Compact placement controls and current site quote"
+	if not enabled:_review_card.show_receipt({})
+
+func _rotate_review()->void:
+	if not _review_mode or not is_instance_valid(_review_card) or _review_card.rotate_button.disabled:return
+	var next:=(_orientation_picker.selected+1)%4
+	_orientation_picker.select(next);_select_orientation(next)
+
+func _plan_review()->void:
+	if not _review_mode or not is_instance_valid(_review_card) or _review_card.plan_button.disabled:return
+	var previous:=_current_instance
+	_place_selected()
+	# Only navigate after the original owner returned a real new instance.
+	# No additional placement, labor assignment or stock transaction.
+	if _last_ok and _last_message.begins_with("Blueprint planned") and not _current_instance.is_empty() and _current_instance!=previous:
+		_switch_tab(1)
+
+func _sync_review_card()->void:
+	if not is_instance_valid(_review_card):return
+	var route_active:bool=_route_strip_panel!=null and _route_strip_panel.active
+	_review_toggle.disabled=not _binding_current() or _current_def.is_empty() or route_active
+	if route_active and _review_mode:_set_review_mode(false)
+	if not _review_mode:return
+	var a:=_review_assessment
+	var selected:Dictionary={}
+	if _def_picker.selected>=0 and _def_picker.selected<_defs.size():
+		var definition:Dictionary=_defs[_def_picker.selected]
+		if str(definition.id)==_current_def:selected=definition
+	var status:="Waiting"
+	if _preview_cancelled:status="Paused"
+	elif not a.is_empty() and not bool(_review_context.get("clock_busy",false)) and a.get("reason")!="site_clearance_unavailable":
+		status={"suitable":"Suitable","conditional":"Caution","prohibited":"Blocked"}.get(str(a.get("result","")),"Waiting")
+	_review_title.text=status
+	_review_title.add_theme_color_override("font_color",UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK)
+	var summary:=str(selected.get("name","Choose blueprint"))+"\n%d° · %d material types · %d crew-hours"%[_orientation_deg,_review_total.size(),_review_hours]
+	if not _review_plan_name.is_empty():summary=_review_plan_name+" · "+summary
+	var shortage:Dictionary=a.get("shortage",{})
+	var cautious:=status=="Caution" and not _condition.button_pressed
+	var compact_summary:=str(selected.get("name","Choose blueprint"))+" · %d°\n"%_orientation_deg
+	if not _review_plan_name.is_empty():compact_summary+=_review_plan_name+" · "
+	if _preview_cancelled:
+		summary="No project or stock changed. Resume to assess."
+		compact_summary+="Cancelled preview only. Resume."
+	elif status=="Waiting":
+		summary="Await current site/calendar assessment."
+		compact_summary+="Await site assessment."
+	elif status=="Blocked":
+		var blocked:Array=a.get("blockers",[])
+		summary+= "\n"+str(blocked[0] if not blocked.is_empty() else "See Details for the blocked site.")
+		compact_summary+="See Details for site blockers."
+	elif cautious:
+		summary+="\nReview caution in Details before planning."
+		compact_summary+="Accept cautions in Details."
+	elif shortage.is_empty():
+		summary+="\nFirst-stage stock available; planning does not reserve it."
+		compact_summary+="First-stage stock available."
+	else:
+		var ids:Array=shortage.keys();ids.sort()
+		var resource:Dictionary=_production.resource(str(ids[0]))
+		summary+="\nFirst stage: %s %d missing%s"%[str(resource.get("name",ids[0])),int(shortage[ids[0]])," +%d more"%(ids.size()-1) if ids.size()>1 else ""]
+		compact_summary+="%s %d short%s"%[str(resource.get("name",ids[0])),int(shortage[ids[0]])," +%d more"%(ids.size()-1) if ids.size()>1 else ""]
+	# Command outcomes belong to the existing dispatcher. Preserve explicit
+	# failure/success feedback in this compact copy instead of obscuring it.
+	if not _last_message.is_empty() and not _last_ok:
+		summary=_last_message+"\n"+summary
+		compact_summary=str(selected.get("name","Choose blueprint"))+"\nReview current site in Details."
+	_review_card.show_receipt({"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})

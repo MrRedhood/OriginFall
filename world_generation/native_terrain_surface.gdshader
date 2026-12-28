@@ -13,7 +13,7 @@ varying vec4 source_surface;
 varying float source_slope;
 
 void vertex(){
-    // All texture periods (240,24,8 and directional scales 1/2,3/2,2)
+    // All texture periods (240,24,8,2 and directional scales 1/2,3/2,2)
     // divide the 720m CPU phase, including negative native chunks.
     detail_position = VERTEX.xz + chunk_phase.xy;
     source_surface = COLOR;
@@ -72,6 +72,7 @@ void fragment(){
     bool mapped = encoded_level >= 4;
     int level = mapped ? encoded_level - 4 : encoded_level;
     bool water_class = terrain == 5 || terrain == 6;
+    bool mapped_dry_detail = mapped && !water_class && level >= 2;
     vec3 base;
     vec3 accent;
     vec4 properties; // base roughness, contrast, optical relief, accent amount
@@ -85,10 +86,18 @@ void fragment(){
         // At two valid adjacent dry vertices, use the same source-driven
         // recipe on both sides even if native coarse Forest/Plains IDs differ.
         // Native class remains authoritative and is the masked-sample fallback.
-        base = mix(base, source_surface.rgb, source_valid);
         vec3 earth = mix(vec3(0.49,0.40,0.28),source_surface.rgb*0.78,source_moisture*0.72);
-        accent = mix(accent,earth,source_valid);
-        properties = mix(properties,vec4(0.92,0.64,0.085,0.42),source_valid);
+        if (mapped_dry_detail && source_valid >= 1.0) {
+            // Exact fully valid dry source recipe, independent of adjacent
+            // valid native dry class labels even under float rounding.
+            base = source_surface.rgb;
+            accent = earth;
+            properties = vec4(0.92,0.64,0.085,0.42);
+        } else {
+            base = mix(base, source_surface.rgb, source_valid);
+            accent = mix(accent,earth,source_valid);
+            properties = mix(properties,vec4(0.92,0.64,0.085,0.42),source_valid);
+        }
         float rocky = smoothstep(0.18,0.52,source_slope)*source_valid;
         base = mix(base,vec3(0.46,0.45,0.42),rocky*0.48);
         accent = mix(accent,vec3(0.49,0.47,0.43),rocky*0.55);
@@ -110,7 +119,19 @@ void fragment(){
         vec2 stretch = vec2(1.0);
         if (water_class) { stretch = vec2(0.5, 2.0); }
         else if (terrain == 8) { stretch = vec2(1.5, 1.0); }
-        fine = texture(detail_texture, detail_position * stretch / 8.0).rgb;
+        if (mapped_dry_detail) {
+            // Reuse the third lookup with fixed metre-scale UVs. Existing
+            // broad and medium bands vary the grain strength without a
+            // dependent texture lookup.
+            // All dry mapped classes use one recipe across chunk seams.
+            // 3/5, 4/5 rotation keeps integer phase periods at every
+            // 720m seam while breaking the axis-aligned tile pattern.
+            vec2 diagonal = vec2(dot(detail_position, vec2(0.6,-0.8)),
+                                 dot(detail_position, vec2(0.8,0.6)));
+            fine = texture(detail_texture, diagonal / 2.0).rgb;
+        } else {
+            fine = texture(detail_texture, detail_position * stretch / 8.0).rgb;
+        }
     }
     float patch = smoothstep(0.27, 0.65, broad.r);
     float speckle = smoothstep(0.22, 0.76, medium.g);
@@ -121,9 +142,23 @@ void fragment(){
         mix_amount *= mix(1.0, mix(1.35,0.82,source_moisture),source_valid);
     }
     vec3 surface_color = mix(base, accent, mix_amount);
-    float near_detail = 1.0 - smoothstep(120.0, 550.0, length(VERTEX));
+    float distance_m = length(VERTEX);
+    float near_detail = 1.0 - smoothstep(120.0, 550.0, distance_m);
     float variation = (broad.r - 0.46) * 0.85 + (medium.r - 0.46) * 0.50 + (medium.g - 0.5) * 0.32;
-    if (level >= 2) { variation += (fine.g - 0.5) * 0.34 * near_detail; }
+    // This is a close inspection optical ground treatment, not individual
+    // harvestable leaves, blade geometry, actual soil composition or new stock.
+    // Fade to the established broad source material at settlement/overview range.
+    float micro_weight = mapped_dry_detail ? source_valid * (1.0-smoothstep(35.0,220.0,distance_m)) : 0.0;
+    if (level >= 2 && !mapped_dry_detail) { variation += (fine.g - 0.5) * 0.34 * near_detail; }
+    if (mapped_dry_detail) {
+        float litter = smoothstep(0.40,0.69,fine.r + (medium.g-0.5)*0.26);
+        // Fixed optical earth endpoint (sRGB and preconverted linear).
+        // Source moisture controls blending; existing broad slope and
+        // roughness treatment stay unchanged. No extra pow or slope field.
+        vec3 micro_earth = OUTPUT_IS_SRGB ? vec3(0.36,0.31,0.23) : vec3(0.10654,0.07829,0.04323);
+        surface_color = mix(surface_color,micro_earth,litter*micro_weight*(0.53-0.15*source_moisture));
+        variation += micro_weight*(fine.g-0.50)*0.88;
+    }
     if (mapped) { variation *= 1.0 + 0.18*source_valid; }
     ALBEDO = clamp(surface_color * (1.0 + properties.y * variation), vec3(0.0), vec3(1.0));
     // A visually smoother blue native river/lake class, not a surveyed
@@ -138,7 +173,10 @@ void fragment(){
     // elevation claim. Distance fade keeps high-frequency marks stable.
     if (level >= 1) {
         float relief = medium.b;
-        if (level >= 2) { relief = mix(relief, fine.b, near_detail * 0.65); }
+        if (level >= 2) {
+            float fine_relief = mapped_dry_detail ? micro_weight*0.22 : near_detail*0.65;
+            relief = mix(relief, fine.b, fine_relief);
+        }
         vec3 dx = dFdx(VERTEX);
         vec3 dy = dFdy(VERTEX);
         vec3 r1 = cross(dy,NORMAL);

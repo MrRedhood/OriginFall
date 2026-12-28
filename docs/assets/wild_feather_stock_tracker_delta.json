@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "id": "PRS-000203",
+ "name": "Naturally shed wild bird feather stock",
+ "new_primary_delta": 1,
+ "completed_row": "| ✅ | PRS-000203 | Naturally shed wild bird feather stock | [Exact wild feather stock](docs/assets/wild_feather_stock_status.md) |",
+ "completed_anchor": "| ✅ | PRS-000202 | Plantain herb seed stock | [Exact botanical seed stocks](docs/assets/botanical_seed_stocks_status.md) |",
+ "category_total_row": "| Naturally shed wild feather stock | 1 | [Exact wild feather stock](docs/assets/wild_feather_stock_status.md) |",
+ "pending_row": "| Pending | Naturally shed wild bird feather stock | PRS-000203 (reserved) | Exact wild_bird_feather; individual original feather exterior and inventory icon, not poultry/down alias. Verify art before marking complete. |",
+ "checked_row": "| ✅ | Naturally shed wild bird feather stock | PRS-000203 | Exact wild_bird_feather; independently placeable original feather and canonical icon, not poultry/down alias. [Blender, Godot and profile QA](docs/assets/wild_feather_stock_status.md) |",
+ "verified_snapshot_before": 4242,
+ "verified_snapshot_after": 4243,
+ "rule": "Reconcile with latest root, only add one distinct primary and do not overwrite concurrent tracker changes."
+}

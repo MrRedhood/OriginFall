@@ -56,6 +56,7 @@ run auto-actor-hook 120 'AUTO_ACTOR_HOOK' --script res://character_qa/verify_aut
 run close-wildlife-runtime 120 'CLOSE_WILDLIFE_RUNTIME' --script res://character_qa/verify_close_wildlife_runtime.gd
 run close-wildlife-scene 300 'CLOSE_WILDLIFE_SCENE' --script res://character_qa/verify_close_wildlife_scene.gd
 run close-livestock-runtime 180 'CLOSE_LIVESTOCK_RUNTIME' --script res://character_qa/verify_close_livestock_runtime.gd
+run close-large-animals-runtime 240 'CLOSE_LARGE_ANIMAL_RUNTIME' --script res://character_qa/verify_close_large_animals_runtime.gd
 run close-livestock-scene 300 'CLOSE_LIVESTOCK_SCENE' --script res://character_qa/verify_close_livestock_scene.gd
 run native-surface-material 180 'NATIVE_SURFACE_MATERIAL' --script res://character_qa/verify_native_surface_material.gd
 run native-generated-physical 360 'NATIVE_GENERATED_PHYSICAL' --script res://character_qa/verify_native_generated_physical_navigation.gd
@@ -72,6 +73,7 @@ run native-committed-movement 360 'NATIVE_COMMITTED_MOVEMENT' --script res://cha
 run native-mapped-committed-movement 360 'NATIVE_MAPPED_COMMITTED_MOVEMENT' --script res://character_qa/verify_native_mapped_committed_movement.gd
 run native-mapped-woodland 600 'NATIVE_MAPPED_WOODLAND' --script res://character_qa/verify_native_mapped_woodland.gd
 run native-geographic-expansion 600 'NATIVE_GEOGRAPHIC_EXPANSION checks=37 failures=0' --script res://character_qa/verify_native_geographic_expansion.gd
+run native-source-planet-atlas 1000 'NATIVE_SOURCE_PLANET_ATLAS checks=' --script res://character_qa/verify_native_source_planet_atlas.gd
 run native-expansion-touch 750 'NATIVE_EXPANSION_TOUCH checks=18 failures=0' --script res://character_qa/verify_native_expansion_touch.gd
 run native-weather-optics 120 'NATIVE_WEATHER_PRESENTATION_FIXTURES checks=36 failures=0' --script res://character_qa/verify_native_weather_presentation.gd
 run native-weather-actual 750 'NATIVE_WEATHER_ACTUAL_SCENE checks=107 failures=0' --script res://character_qa/verify_native_weather_scene.gd

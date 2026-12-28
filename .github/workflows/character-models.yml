@@ -15,6 +15,12 @@ on:
       - 'assets/authoring/fauna/close_coat/**'
       - 'assets/authoring/fauna/livestock_close_coat/**'
       - 'docs/assets/livestock_close_*'
+      - 'assets/authoring/fauna/large_animal_close/**'
+      - 'docs/assets/large_animal_close_*'
+      - 'assets/runtime/resources/Wild_Bird_Feather_Stock.glb'
+      - 'assets/icons/resource_stocks/wild_bird_feather_stock_icon.png'
+      - 'docs/assets/wild_feather_stock_manifest.json'
+      - 'world_generation/character_qa/verify_wild_feather_model.gd'
       - 'docs/assets/early_wildlife_close_coat_*'
       - 'assets/authoring/magic/**'
       - 'docs/assets/magic_*'
@@ -88,6 +94,14 @@ jobs:
             /assets/runtime/magic/
             /assets/authoring/fauna/close_coat/
             /assets/authoring/fauna/livestock_close_coat/
+            /assets/authoring/fauna/large_animal_close/
+            /docs/assets/large_animal_close_manifest.json
+            /assets/runtime/fauna/Horse_Refined_mobile.glb
+            /assets/runtime/fauna/African_Elephant_mobile.glb
+            /assets/runtime/fauna/Bengal_Tiger_mobile.glb
+            /docs/assets/wild_feather_stock_manifest.json
+            /assets/runtime/resources/Wild_Bird_Feather_Stock.glb
+            /assets/icons/resource_stocks/wild_bird_feather_stock_icon.png
             /assets/runtime/fauna/Cattle_Refined_mobile.glb
             /assets/runtime/fauna/Sheep_Refined_mobile.glb
             /assets/runtime/fauna/DomesticGoat_Refined_mobile.glb
@@ -315,6 +329,37 @@ jobs:
           GODOT_BIN="$GODOT_BIN" bash assets/authoring/fauna/livestock_close_coat/run_livestock_godot_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/close-livestock.log"
           grep -F "LIVESTOCK_CLOSE_RUNTIME_PASS" "$RUNNER_TEMP/model-reports/close-livestock.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/close-livestock.log"; then exit 1; fi
+      - name: Same focused art lane -- exact large animal close rig and skin
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$GODOT_BIN" bash assets/authoring/fauna/large_animal_close/run_large_animal_godot_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/large-animal-close.log"
+          grep -F 'LARGE_ANIMAL_CLOSE_RUNTIME_PASS' "$RUNNER_TEMP/model-reports/large-animal-close.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/large-animal-close.log"; then exit 1; fi
+      - name: Same focused art lane -- verified wild feather stock LODs and icon
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa="$RUNNER_TEMP/wild-feather-art"
+          mkdir -p "$qa/wild_feather_stock_art"
+          cp "$MODEL_PROJECT/project.godot" "$qa/project.godot"
+          cp world_generation/character_qa/verify_wild_feather_model.gd "$qa/"
+          cp docs/assets/wild_feather_stock_manifest.json "$qa/wild_feather_stock_art/manifest.json"
+          python3 - "$qa" <<'PY'
+          import hashlib,json,pathlib,sys,shutil
+          qa=pathlib.Path(sys.argv[1])/"wild_feather_stock_art"
+          for row in json.loads((qa/"manifest.json").read_text())["records"]:
+              p=pathlib.Path(row["pack"])
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==row["pack_sha256"]
+              shutil.copy2(p,qa/p.name)
+              icon=pathlib.Path(row["icon_pack"]["repository_path"])
+              assert hashlib.sha256(icon.read_bytes()).hexdigest()==row["icon_pack"]["sha256"]
+              shutil.copy2(icon,qa/icon.name)
+          PY
+          timeout 300 "$GODOT_BIN" --headless --path "$qa" --editor --import 2>&1 | tee "$RUNNER_TEMP/model-reports/wild-feather-import.log"
+          timeout 180 "$GODOT_BIN" --headless --path "$qa" --script res://verify_wild_feather_model.gd 2>&1 | tee "$RUNNER_TEMP/model-reports/wild-feather-models.log"
+          grep -F 'WILD_FEATHER_MODELS_QA checks=848 failures=0 imported_tiers=3' "$RUNNER_TEMP/model-reports/wild-feather-models.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/wild-feather-"*.log; then exit 1; fi
       - name: Same focused art lane -- exact ration stock and profile
         shell: bash
         run: |

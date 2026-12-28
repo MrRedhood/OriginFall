@@ -229,7 +229,7 @@ func _ready()->void:
 	recipe_book.bind_wildlife_observations(_wildlife_reference_rows)
 	if workshop!=null and workshop.ready:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	var guide:=Button.new();guide.text="World guide";guide.position=Vector2(158,144);guide.custom_minimum_size=Vector2(125,40);root.add_child(guide);guide.pressed.connect(_toggle_recipe_book)
-	gather_panel=GatherPanel.new();root.add_child(gather_panel)
+	gather_panel=GatherPanel.new(world_icon_source);root.add_child(gather_panel)
 	gather_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	gather_panel.offset_left=-420;gather_panel.offset_right=-12;gather_panel.offset_top=142;gather_panel.offset_bottom=-12
 	gather_panel.collect_requested.connect(func(id):
@@ -1257,7 +1257,7 @@ func _process_workshop()->void:
 	if pending_discovery and living._at_boundary() and workshop.synchronized(d) and workshop.loose!=null:
 		pending_discovery=false
 		var context:=_workshop_context()
-		var found:Array=workshop.loose.discover(context.lat,context.lon,IndependentSession.ERA,true)
+		var found:Array=workshop.discover_nearby(context.lat,context.lon)
 		profile_panel.close_profile();recipe_book.hide();construction_panel.hide()
 		if cultivation_panel!=null:cultivation_panel.hide()
 		gather_panel.show_sources(found,workshop.catalog)

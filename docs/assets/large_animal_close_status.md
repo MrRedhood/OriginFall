@@ -1,0 +1,19 @@
+# OriginFall — three selected-close large animal art refinements
+
+Baseline: actual existing private main V14 `a4027e6372844aae4081d9ff256312b8c3ba3b89`. Original Horse, African elephant and Bengal tiger packs must match the SHA-256 in the manifest; this overlay adds selected-close R0C GLBs only. Existing standard R0/R1 archives, IDs, rig/animations and material data are unchanged. **Zero new primary assets.**
+
+| Exact canonical ID | New R0C model | Close triangles | Actual Godot imported vertices | Bones | Existing native clips | GLB bytes |
+|---|---|---:|---:|---:|---:|---:|
+| PAN-000023 | Horse | 8,360 | 5,791 | 25 | 15 | 2,083,648 |
+| FAU-000001 | African elephant | 8,328 | 5,634 | 21 | 15 | 2,218,460 |
+| FAU-000004 | Bengal tiger | 7,146 | 4,958 | 23 | 15 | 2,232,184 |
+
+The horse's chestnut base, muzzle, blaze and dark mane are preserved; shoulder/withers/rump contours, hoof wall and directional short-hair relief were independently refined. The African elephant keeps the native tusks, ears, trunk joints and body scale, with integrated shoulder/forehead contours and irregular continuous skin folds, fine hide relief and regional roughness. The tiger keeps its original black/orange/white stripe design; shoulder, haunch, tucked flank, rounded ears and whiskerpad appearance were refined. These are still stylized detailed game-scale models, not photorealistic scans; inherited eye and separate native component geometry remain. No claimed change to biology, animation semantics or resource systems.
+
+Each one has one PBR mesh surface, 1024² original albedo and tangent-normal maps plus a 512² roughness map, trilinear mip sampler, nonmetal material. One independently loadable R0C rig and exact 15 existing animations per model are preserved via the canonical GLB joint and animation sample arrays, including native bone names, rest transforms and inverse binds. The optional close pack is selected-near presentation only and should not be loaded by default into ordinary actors or unloaded logical cells. The binding-additions JSON is not a claim that the root runtime is already wired.
+
+Measured three new GLBs 6,534,292 bytes, all individually under 3 MiB. Actual nine ETC2 mipmapped compressed texture files: 4,719,180 bytes across the three complete packs, not RAM measurements. One selected actor at a time is the intended runtime policy; native GLES/Android hardware memory and FPS not measured by this art lane. Standard default packs remain unchanged.
+
+Verification on exact final source: Blender 4.3.2 reopens all three packed editable .blend files, 108 source checks. Binary comparison 12,837 checks, 3,105 exact original animation channels, all native components retained (13 horse, 22 elephant, 30 tiger, largest components unchanged/improved), original size and ground anchors. Godot 4.8 Compatibility actual native import and 3,499 animation/skin tests including 95,760 finite animated skin-point samples; max extent ratio 1.01377 relative to original. No failure/warning in final import/runtime/source logs. Actual 18 paired matched Blender image frames (side, 3-quarter and portrait) manually viewed; elephant texture revised after initial review and final exact maps retested. The atlas and editable source are original; no external art used.
+
+To reproduce, use the repo-native scripts in `assets/authoring/fauna/large_animal_close` with the pinned baseline. The Blender creation script emits intermediate files in the isolated root's `qa/`, the Python bake script creates original maps there, the install script embeds those maps into editable source, and the package script grafts exact canonical native samples and produces the final GLBs. Run the included QA harness using the verified baseline and read the exact manifest. Actual new catalog entries: none. Physical Android or APK latency unverified.

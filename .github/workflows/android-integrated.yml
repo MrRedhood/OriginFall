@@ -52,6 +52,7 @@ jobs:
             /world_generation/native/
             /world_generation/tools/
             /world_generation/tests/verify_integrated_native_probe_host.gd
+            /world_generation/tests/verify_preview_map_probe_host.gd
       - name: Resolve exact native and independent visual packs
         run: |
           set -euo pipefail
@@ -145,6 +146,14 @@ jobs:
           assert entries[0]["chunks"]==entries[0]["expected_chunks"] and entries[0]["missing_packs"]==0 and entries[0]["life_ready"] is True and entries[0]["workshop_ready"] is True
           PY
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/integrated-reports/independent-host.log"; then exit 1; fi
+      - name: Verify actual interactive whole-planet map in the developer stage
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/integrated-toolchain/env.sh"
+          cp world_generation/tests/verify_preview_map_probe_host.gd "$RUNNER_TEMP/integrated-export/tests/"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/planet-map-host.log" --report "$RUNNER_TEMP/integrated-reports/planet-map-host-metrics.json" --timeout 300 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --script res://tests/verify_preview_map_probe_host.gd -- --preview-map-probe
+          grep -F 'PREVIEW_MAP_PROBE_HOST checks=16 failures=0' "$RUNNER_TEMP/integrated-reports/planet-map-host.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/integrated-reports/planet-map-host.log"; then exit 1; fi
       - name: Export and verify three single-ABI signed developer APKs
         run: |
           set -euo pipefail

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "PRS-000203",
+  "resource_id": "wild_bird_feather",
+  "primary_delta": 1,
+  "triangles": [
+    948,
+    276,
+    88
+  ],
+  "glb_bytes": 868416,
+  "pack_sha256": "b87da1c92fe88d4fba43eaf9fd06aadb2196add59734cae064971108162e3433",
+  "source_sha256": "0cf9fd11300cd0593def9298f2efed1cf9d8e8aa6c7507a1220b178184be97d8",
+  "icon_sha256": "c8c3b332c602d63f00b65ba1eb57a62cd6f298c57d953e163f5c683f65207ae3",
+  "checks": {
+    "binary": 53,
+    "blender_source": 40,
+    "godot_import": 848,
+    "profile_panel": 14,
+    "resource_icon_references": 638,
+    "resource_icon_failures": 0,
+    "profile_stock_count": 535,
+    "resource_linked": 205,
+    "recipe_relations": 282,
+    "lookup_rows": 4137,
+    "static_primary_coverage": 4243,
+    "actual_etc2_bytes": 524484,
+    "actual_render_views": 4
+  },
+  "reproduction": "bit-identical GLB regenerated in separate checkout",
+  "canonical_catalog_changed": false,
+  "physical_android_tested": false,
+  "tracker_delta": {
+    "total_before": 4242,
+    "total_after": 4243,
+    "noncitizen_primary_before": 4104,
+    "noncitizen_primary_after": 4105,
+    "citizens": 138,
+    "age_variants": 32
+  },
+  "food_profile_test_baseline_sha256": "6cb9c8fe1b5ce68b29489e49a423ee5720f2ba43e469aa94c9166b03f122ad3c"
+}

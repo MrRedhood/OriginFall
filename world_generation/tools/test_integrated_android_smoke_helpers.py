@@ -49,6 +49,14 @@ class InstallTests(unittest.TestCase):
             self.assertFalse(smoke.valid_founders({**base,**bad},1))
 
 class RuntimeMatrixTests(unittest.TestCase):
+    def test_actual_planet_map_navigation(self):
+        good={"seed":"20261227","map_visible":True,"expanded":True,"hidden_3d":True,"texture":[1000,500],"center":[.5,.5],"camera":[.1465,.807],"accepted_points":0,"zoom":1.6,"chunks":25,"sequence":4}
+        self.assertTrue(common.valid_map_state(good,True,True,3))
+        for bad in ({"hidden_3d":False},{"texture":[999,500]},{"accepted_points":-1},{"center":[1.2,.5]},{"zoom":9},{"sequence":3},{"chunks":0}):
+            self.assertFalse(common.valid_map_state({**good,**bad},True,True,3))
+        self.assertTrue(common.same_map_view(good,{**good,"center":[.65,.5],"zoom":2.0}))
+        self.assertFalse(common.same_map_view(good,{**good,"accepted_points":1}))
+        self.assertFalse(common.same_map_view(good,{**good,"camera":[.2,.8]}))
     def test_actual_weather_receipt(self):
         state={"day":1,"hash":"a"*64}
         good={"schema":1,"day":1,"hash":"a"*64,"source":"","x":0,"y":0,"temperature_deci_c":197,"rainfall_mm":10,"wind_kmh":15,"drought":False,"storm":False,"heat_exposure":0,"cold_exposure":0,"particles":160,"queries":2,"state_sequence":7}

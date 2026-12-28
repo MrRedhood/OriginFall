@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LARGE_ANIMAL_CLOSE_IMPORT PAN-000023 triangles=8360 clip=walk bones=25
+LARGE_ANIMAL_CLOSE_IMPORT FAU-000001 triangles=8328 clip=walk bones=21
+LARGE_ANIMAL_CLOSE_IMPORT FAU-000004 triangles=7146 clip=walk bones=23
+CLOSE_LARGE_ANIMAL_RUNTIME checks=132 failures=0

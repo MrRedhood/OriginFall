@@ -1,0 +1,27 @@
+WILD_FEATHER_BINARY PRS-000203 triangles [948, 276, 88] GLB vertex records [538, 172, 64]
+WILD_FEATHER_BINARY_QA 53 checks
+WILD_FEATHER_SOURCE PRS-000203 three exact editable meshes, shared packed PBR
+WILD_FEATHER_SOURCE_QA 40 checks
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WILD_FEATHER_MODELS_QA checks=848 failures=0 imported_tiers=3
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WILD_FEATHER_STOCK_PROFILES_QA checks=14 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RESOURCE ICON QA references=638 failures=0 cache=2
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FOOD_STOCK_PROFILES_GODOT_PASS 535 profiles; 205 exact resource-backed; 330 explicit no canonical link; 282 exact input/output recipe relations; 4137 search rows; max three profile shards
+4137 exact reference rows; 348286 bytes
+WILD_FEATHER_PROFILE_UPDATE 1 exact new resource stock profiles and icon mappings; no canonical catalog or plant-profile mutation
+4137 exact reference rows; 348286 bytes
+WILD_FEATHER_PROFILE_UPDATE 0 exact new resource stock profiles and icon mappings; no canonical catalog or plant-profile mutation
+OriginFall profile coverage: 4105 distinct noncitizen primary assets, 32 dedicated age variants, 4137 profiles, 64 lazy groups; 138 separately checked citizen appearances; 4243 total unique primary visuals
+b87da1c92fe88d4fba43eaf9fd06aadb2196add59734cae064971108162e3433  payload/assets/runtime/resources/Wild_Bird_Feather_Stock.glb
+b87da1c92fe88d4fba43eaf9fd06aadb2196add59734cae064971108162e3433  qa/repro/assets/runtime/resources/Wild_Bird_Feather_Stock.glb
+WILD_FEATHER_RENDER PRS-000203 R0
+WILD_FEATHER_RENDER PRS-000203 R1
+WILD_FEATHER_RENDER PRS-000203 R2
+WILD_FEATHER_RENDER PRS-000203 top

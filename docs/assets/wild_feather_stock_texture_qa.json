@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "phase": "verified_actual_etc2_files",
+  "texture_count": 3,
+  "raw_rgba8_equivalent_with_mips": 4194300,
+  "estimated_etc2_upper_bound_with_mips": 1048656,
+  "actual_etc2_ctex_bytes": 524484,
+  "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+  "unchanged_source_glb_sha256": true,
+  "ui_icons_untouched": true,
+  "textures": [
+    {
+      "pack": "wild_feather_stock_art/Wild_Bird_Feather_Stock.glb",
+      "image": "wild_feather_stock_art/Wild_Bird_Feather_Stock_albedo.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "6dc48e09511fb310af75782719e5a96e2203e30b1708530441b590f8b0a3cbab",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Wild_Bird_Feather_Stock_albedo.png-06aa8b4667eafd35f5e849f7f5b86d19.etc2.ctex"
+    },
+    {
+      "pack": "wild_feather_stock_art/Wild_Bird_Feather_Stock.glb",
+      "image": "wild_feather_stock_art/Wild_Bird_Feather_Stock_normal.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "ef7018d4deccb7902bae96555b75ea39f950703b85895952aec17e2164420a7a",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Wild_Bird_Feather_Stock_normal.png-6d3c1a13f3d8822a850f0652f21aa25a.etc2.ctex"
+    },
+    {
+      "pack": "wild_feather_stock_art/Wild_Bird_Feather_Stock.glb",
+      "image": "wild_feather_stock_art/Wild_Bird_Feather_Stock_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "2e1f285ef8299069d8f83f784cf48483956f9196a615358b67e2fb7b975d1457",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Wild_Bird_Feather_Stock_roughness.png-f8a3955f23b827f68b2d0f095e21455f.etc2.ctex"
+    }
+  ]
+}

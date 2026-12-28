@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "baseline_commit": "a4027e6372844aae4081d9ff256312b8c3ba3b89",
+  "art_scope": "three existing animal IDs, optional selected-close variants only; zero new primaries",
+  "checks": {
+    "binary": 12837,
+    "blender_source": 108,
+    "godot_runtime": 3499,
+    "actual_skinned_point_samples": 95760,
+    "minimum_points_per_pose": 282,
+    "max_close_to_regular_extent_ratio": 1.01376742743311,
+    "actual_joints_by_id": {
+      "PAN-000023": 25,
+      "FAU-000001": 21,
+      "FAU-000004": 23
+    },
+    "native_clip_count_each": 15,
+    "exact_native_animation_channels": 3105,
+    "actual_etc2_textures": 9,
+    "actual_etc2_ctex_bytes": 4719180,
+    "actual_render_views": 18
+  },
+  "pack_bytes": 6534292,
+  "record_sha256": {
+    "PAN-000023": "efa84c5ca23af9716872f1a07141178d9596a9e2f195d011beeb309f6d81a472",
+    "FAU-000001": "ef8dc6c3c090b50271932bb14bba3133c8c877f07405436127ce6cc5e0b343f6",
+    "FAU-000004": "437d65a3a999c070401eb07f4a9e6df52d2a7085d2ce3fa335e0c8b5f5570055"
+  },
+  "physical_android_tested": false,
+  "quality_limit": "More detailed original strategy-game art, not photorealistic high-poly animals. Existing native eye/ear/muzzle component topology and movement limitations remain. No different spawn behavior or new species."
+}

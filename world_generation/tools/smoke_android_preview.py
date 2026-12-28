@@ -86,6 +86,43 @@ def tap(pos):
         raise RuntimeError("Invalid screen-coordinate probe")
     shell("input","tap",pos[0],pos[1])
 
+def valid_map_state(state,visible,expanded,min_sequence=0):
+    def uv(key):
+        a=state.get(key)
+        return isinstance(a,list) and len(a)==2 and all(type(v) in (float,int) and 0<=v<=1 for v in a)
+    return (state.get("seed")=="20261227" and state.get("map_visible") is visible
+            and state.get("expanded") is expanded and state.get("hidden_3d") is expanded
+            and state.get("texture")==[1000,500] and uv("center") and uv("camera")
+            and type(state.get("zoom")) in (int,float) and 1<=state["zoom"]<=8
+            and type(state.get("accepted_points")) is int and state["accepted_points"]>=0
+            and type(state.get("chunks")) is int and 1<=state["chunks"]<=25
+            and type(state.get("sequence")) is int and state["sequence"]>min_sequence)
+
+def same_map_view(a,b):
+    return a.get("camera")==b.get("camera") and a.get("accepted_points")==b.get("accepted_points")
+
+def verify_actual_planet_map(process,out):
+    marker="ORIGINFALL_MAP_STATE "
+    initial=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False) and "Planet map" in r.get("buttons",{}))
+    tap(initial["buttons"]["Planet map"])
+    split=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,False,initial["sequence"]) and "Expand" in r.get("buttons",{}))
+    screenshot(out/"planet_map_split.png")
+    tap(split["buttons"]["Expand"])
+    expanded=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,split["sequence"]) and "+" in r.get("buttons",{}))
+    if not same_map_view(split,expanded):raise RuntimeError("Opening whole planet moved the actual local viewpoint")
+    tap(expanded["buttons"]["+"])
+    zoomed=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,expanded["sequence"]) and r["zoom"]>expanded["zoom"])
+    if not same_map_view(expanded,zoomed):raise RuntimeError("Atlas zoom requested a local-world jump")
+    shell("input","swipe",*zoomed["swipe_start"],*zoomed["swipe_end"],400)
+    panned=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,zoomed["sequence"]) and r["center"]!=zoomed["center"])
+    if not same_map_view(zoomed,panned):raise RuntimeError("Atlas drag requested a local-world jump")
+    screenshot(out/"planet_map_expanded.png")
+    tap(panned["buttons"]["Close"])
+    restored=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False,panned["sequence"]))
+    if not same_map_view(panned,restored):raise RuntimeError("Closing atlas did not retain local camera viewpoint")
+    screenshot(out/"planet_map_returned.png")
+    return {"initial":initial,"split":split,"expanded":expanded,"zoomed":zoomed,"panned":panned,"restored":restored}
+
 def screenshot(path):
     path.parent.mkdir(parents=True,exist_ok=True)
     with path.open("wb") as out:
@@ -323,6 +360,7 @@ def main():
             raise RuntimeError(f"Scene not fully settled: {report}")
         screenshot(a.output/"reference_world.png")
         visual=screenshot_world_pixels(a.output/"reference_world.png")
+        context["planet_map"]=verify_actual_planet_map(current_pid,a.output)
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)

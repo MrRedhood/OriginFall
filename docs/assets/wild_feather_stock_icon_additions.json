@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "packs": {
+    "wild_bird_feather_stock_icon.png": {
+      "repository_path": "assets/icons/resource_stocks/wild_bird_feather_stock_icon.png",
+      "sha256": "c8c3b332c602d63f00b65ba1eb57a62cd6f298c57d953e163f5c683f65207ae3"
+    }
+  },
+  "assets": {
+    "PRS-000203": {
+      "pack": "wild_bird_feather_stock_icon.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000203"
+    }
+  },
+  "resources": {
+    "wild_bird_feather": {
+      "pack": "wild_bird_feather_stock_icon.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "asset_id": "PRS-000203"
+    }
+  }
+}

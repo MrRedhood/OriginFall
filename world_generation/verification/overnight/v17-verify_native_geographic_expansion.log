@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+EXPANSION_FIXED_RESULT { "ok": true, "world_key": "native-canonical-1", "scenario": 0.0, "abi": 20.0, "day": 1.0, "pending_days": 0.0, "living": 5.0, "humans": 5.0, "records": 5.0, "game_over": false, "tiers": [5.0, 0.0, 0.0, 0.0, 0.0], "loaded_chunks": 0.0, "chunk_cache_limit": 128.0, "hash": "799b00111ddf047b0cb4fdbd8f5eb850ff6fc01248656455fe2d9ac3703b6b1e", "local_terrain_hash": "f2d388323c922940ab6fcbba16f82e3c8ad9dacfc1490461faa14b1bd0155d94" }
+EXPANSION_FIXED_CHECKPOINT verification_ms=159953 state=799b00111ddf047b0cb4fdbd8f5eb850ff6fc01248656455fe2d9ac3703b6b1e source=f2d388323c922940ab6fcbba16f82e3c8ad9dacfc1490461faa14b1bd0155d94
+EXPANSION_SEEDED_RESULT { "ok": true, "world_key": "native-canonical-4", "scenario": 0.0, "abi": 20.0, "day": 0.0, "pending_days": 0.0, "living": 5.0, "humans": 5.0, "records": 5.0, "game_over": false, "tiers": [5.0, 0.0, 0.0, 0.0, 0.0], "loaded_chunks": 0.0, "chunk_cache_limit": 128.0, "hash": "eba022c8a203cdf841afaec066f715af3c225e5e4c4fa224565081eb0f7630ab", "local_terrain_hash": "2e71908f66c404eb5d8ab8accda8b924b7fc2a0f561ac1458cc28f26d2f09e49" } source=2e71908f66c404eb5d8ab8accda8b924b7fc2a0f561ac1458cc28f26d2f09e49
+NATIVE_GEOGRAPHIC_EXPANSION checks=37 failures=0

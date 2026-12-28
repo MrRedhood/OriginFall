@@ -1,0 +1,38 @@
+Pinned baseline: a4027e6372844aae4081d9ff256312b8c3ba3b89
+PAN-000023 8360 tris 5768 vertices 2083648 bytes 1125 exact channels
+FAU-000001 8328 tris 5626 vertices 2218460 bytes 945 exact channels
+FAU-000004 7146 tris 4949 vertices 2232184 bytes 1035 exact channels
+PAN-000023 exact original preserved; close tris 8360 native channels 1125
+FAU-000001 exact original preserved; close tris 8328 native channels 945
+FAU-000004 exact original preserved; close tris 7146 native channels 1035
+LARGE_ANIMAL_CLOSE_BINARY_PASS 12837 checks
+LARGE_ANIMAL_CLOSE_SOURCE_OK PAN-000023 15 actions; 3 packed textures
+LARGE_ANIMAL_CLOSE_SOURCE_OK FAU-000001 15 actions; 3 packed textures
+LARGE_ANIMAL_CLOSE_SOURCE_OK FAU-000004 15 actions; 3 packed textures
+LARGE_ANIMAL_CLOSE_SOURCE_PASS 108 checks
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LARGE_ANIMAL_IMPORT_VERTS PAN-000023 5791 8360
+LARGE_ANIMAL_IMPORT_VERTS FAU-000001 5634 8328
+LARGE_ANIMAL_IMPORT_VERTS FAU-000004 4958 7146
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LARGE_ANIMAL_CLOSE_RUNTIME_PASS 3499 checks; skin_point_samples=95760; minimum_points_per_pose=282; max_close_vs_standard_skin_extent=1.01376742743311
+LARGE_ANIMAL_RENDER_PASS PAN-000023 before threequarter
+LARGE_ANIMAL_RENDER_PASS PAN-000023 before side
+LARGE_ANIMAL_RENDER_PASS PAN-000023 after threequarter
+LARGE_ANIMAL_RENDER_PASS PAN-000023 after side
+LARGE_ANIMAL_RENDER_PASS FAU-000001 before threequarter
+LARGE_ANIMAL_RENDER_PASS FAU-000001 before side
+LARGE_ANIMAL_RENDER_PASS FAU-000001 after threequarter
+LARGE_ANIMAL_RENDER_PASS FAU-000001 after side
+LARGE_ANIMAL_RENDER_PASS FAU-000004 before threequarter
+LARGE_ANIMAL_RENDER_PASS FAU-000004 before side
+LARGE_ANIMAL_RENDER_PASS FAU-000004 after threequarter
+LARGE_ANIMAL_RENDER_PASS FAU-000004 after side
+LARGE_ANIMAL_RENDER_PASS PAN-000023 before head
+LARGE_ANIMAL_RENDER_PASS PAN-000023 after head
+LARGE_ANIMAL_RENDER_PASS FAU-000001 before head
+LARGE_ANIMAL_RENDER_PASS FAU-000004 before head
+LARGE_ANIMAL_RENDER_PASS FAU-000004 after head
+LARGE_ANIMAL_RENDER_PASS FAU-000001 after head

@@ -42,7 +42,8 @@
 | Dedicated magic and science campuses | 15 | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
 | Civilian profession equipment | 35 | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
 | Magic physical reference props | 1 | [Verified folio and magic effect references](docs/assets/magic_visuals_status.md) |
-| **TOTAL** | **4242** | **Unique primary IDs; LODs/aliases excluded** |
+| Naturally shed wild feather stock | 1 | [Exact wild feather stock](docs/assets/wild_feather_stock_status.md) |
+| **TOTAL** | **4243** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4214,6 +4215,7 @@
 | ✅ | PRS-000200 | Mineral wool insulation batt stock | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | ✅ | PRS-000201 | Nettle seed stock | [Exact botanical seed stocks](docs/assets/botanical_seed_stocks_status.md) |
 | ✅ | PRS-000202 | Plantain herb seed stock | [Exact botanical seed stocks](docs/assets/botanical_seed_stocks_status.md) |
+| ✅ | PRS-000203 | Naturally shed wild bird feather stock | [Exact wild feather stock](docs/assets/wild_feather_stock_status.md) |
 
 
 ### Legacy priority natural landscape exteriors 014 — 15 created

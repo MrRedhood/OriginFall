@@ -1,0 +1,21 @@
+{
+  "checks": 53,
+  "records": [
+    {
+      "id": "PRS-000203",
+      "triangles": [
+        948,
+        276,
+        88
+      ],
+      "gltf_vertex_records": [
+        538,
+        172,
+        64
+      ],
+      "bytes": 868416,
+      "source_bytes": 918484,
+      "icon_bytes": 7204
+    }
+  ]
+}

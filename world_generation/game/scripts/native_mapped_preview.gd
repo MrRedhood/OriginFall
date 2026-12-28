@@ -11,6 +11,14 @@ var _wide_available:=false
 var _expand_button:Button
 var _load_wide_button:Button
 const Relief=preload("res://game/scripts/native_geographic_relief.gd")
+const SourceSnapshot=preload("res://game/scripts/native_source_planet_snapshot.gd")
+const SourceOverview=preload("res://game/scripts/native_source_planet_overview.gd")
+var source_atlas:SourceSnapshot
+var source_atlas_overview:SourceOverview
+var _source_atlas_button:Button
+var source_atlas_issue:=""
+var _atlas_covered_hud:Control
+var _atlas_hud_was_visible:=false
 var _mapped_relief:RefCounted
 func _presentation_relief()->RefCounted:return _mapped_relief
 var _geo_worker:Thread
@@ -31,8 +39,11 @@ func _ready()->void:
 	_new_founders.tooltip_text="Validate the exact approved nine-chunk spherical source before starting five native founders."
 	_geo_label=Label.new();_geo_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	management_panel.page(2).add_child(_geo_label)
+	_source_atlas_button=_button(management_panel.page(2),"Source planet atlas",func():open_source_planet_atlas())
+	_source_atlas_button.tooltip_text="Browse the actual generated sphere and named geography. No native movement, stocks or discovery outside the active chart."
 	_expand_button=_button(management_panel.page(2),"Expand to 16 km",func():expand_world())
 	management_panel.page(2).move_child(_expand_button,0)
+	management_panel.page(2).move_child(_source_atlas_button,0)
 	_expand_button.tooltip_text="One explicit extension of this actual sphere chart. Existing citizens, time, resources and tasks remain native-owned. Separate expanded saves."
 	_load_wide_button=city_hud.button(city_hud.file_group,"Load 16 km",func():load_expanded_world(),"load")
 	_load_wide_button.tooltip_text="Load a separately verified expanded-region checkpoint for this source/seed."
@@ -49,6 +60,9 @@ func _ready()->void:
 	_geo_loading=Label.new();_geo_loading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_geo_loading.custom_minimum_size.x=340;col.add_child(_geo_loading)
 	_button(col,"Cancel verification",_cancel_verification)
 	_geo_overlay.hide()
+	var atlas_layer:=CanvasLayer.new();atlas_layer.layer=19;add_child(atlas_layer)
+	source_atlas_overview=SourceOverview.new();source_atlas_overview.configure(atlas_layer)
+	source_atlas_overview.closed.connect(_source_atlas_closed)
 	_approved_mode_ready=Session.local_terrain_available() and Binding.approved().get("ok",false)
 	_wide_available=Session.local_expansion_available()
 	_expand_button.visible=_wide_available;_load_wide_button.visible=_wide_available
@@ -67,6 +81,8 @@ func _update_buttons(force:bool=true)->void:
 		_expand_button.disabled=not _wide_available or not geographic_binding.is_bound() or session.local_terrain_schema!=1 or _geo_worker!=null or _leaving or pending_step
 	if is_instance_valid(_load_wide_button):
 		_load_wide_button.disabled=not _wide_available or _geo_worker!=null or _leaving
+	if is_instance_valid(_source_atlas_button):
+		_source_atlas_button.disabled=source_atlas==null or not source_atlas.is_bound_for(session.local_terrain_hash) or _geo_worker!=null or _leaving
 	if _geo_worker!=null:
 		for b in [_advance,_time_toggle,_time_speed,_save,_suggest,_regional_map_button]:
 			if is_instance_valid(b):b.disabled=true
@@ -86,6 +102,7 @@ func _new_source_binding()->Binding:return Binding.new()
 
 func _start_verification(kind:String,directory:String,auto_camp:bool,source_seed:String=Binding.PLANET_SEED)->Dictionary:
 	if _geo_worker!=null or _leaving or not _approved_mode_ready:return {"ok":false,"reason":"Mapped verification unavailable/busy"}
+	if is_instance_valid(source_atlas_overview) and source_atlas_overview.visible:source_atlas_overview.close_atlas()
 	auto_graphics.reset_observation();_pause_native_time(false)
 	if regional_map.visible:regional_map.close_map()
 	if onboarding_guide.is_open():onboarding_guide.close_guide()
@@ -97,7 +114,7 @@ func _start_verification(kind:String,directory:String,auto_camp:bool,source_seed
 	if wide:
 		_wide_cancel=ExpandedCancel.Cancellation.new()
 		check=Expanded.expand.bind(check,session.local_terrain_hash if kind=="expand" else "",_wide_cancel)
-	var status:=_geo_worker.start(Relief.enrich.bind(check))
+	var status:=_geo_worker.start(Relief.enrich.bind(SourceSnapshot.enrich.bind(check)))
 	if status!=OK:_geo_worker=null;return {"ok":false,"reason":"Cannot start geography verifier"}
 	_geo_loading.text="Verifying actual sphere seed %s and %s native cell centres. No native world is changed while checking."%[source_seed,"25,600" if wide else "9,216"]
 	_geo_overlay.show();_update_buttons()
@@ -142,6 +159,7 @@ func _process(delta:float)->void:
 		_geo_job.clear();auto_graphics.reset_observation()
 		if not geo_last_result.ok:_message("Mapped candidate refused: "+str(geo_last_result.get("reason",geo_last_result)))
 		_update_buttons();return
+	if is_instance_valid(source_atlas_overview) and source_atlas_overview.visible:return
 	super._process(delta)
 
 func _install_geographic_candidate(verified:Dictionary)->Dictionary:
@@ -163,8 +181,10 @@ func _install_geographic_candidate(verified:Dictionary)->Dictionary:
 	# after immutable frame binding, so the generation result can be freed.
 	var relief:=Relief.new()
 	if not relief.bind(verified,candidate.local_terrain_hash):return {"ok":false,"reason":"Verified geographic relief unavailable"}
+	var atlas:=_verified_source_atlas(verified,candidate.local_terrain_hash)
 	_mapped_relief=relief
 	geographic_binding=bound;session=candidate
+	_install_source_atlas(atlas,verified)
 	time_controller.bind(session);_time_view_dirty=false;_time_view_elapsed=0.0
 	_free_visuals();rows.clear();raw_rows.clear();selected_id=""
 	_reset_stream();_initial_focus_pending=true
@@ -186,17 +206,68 @@ func _install_expansion(verified:Dictionary)->Dictionary:
 	var relief:=Relief.new()
 	if not bound.bind_verified(verified,session.world_key,verified.digest) or not relief.bind(verified,verified.digest):
 		return {"ok":false,"reason":"Expanded actual frame or relief invalid"}
+	var atlas:=_verified_source_atlas(verified,verified.digest)
 	var previous:=session.local_terrain_hash
 	var cell:=camera_native_cell()
 	var result:=session.extend_local(verified.payload,previous,verified.digest,verified.allowed)
 	if not result.ok:return result
 	geographic_binding=bound;_mapped_relief=relief
+	_install_source_atlas(atlas,verified)
 	_free_visuals();rows.clear();raw_rows.clear();_reset_stream()
 	if session.chunk_allowed(floori(float(cell.x)/32.0),floori(float(cell.y)/32.0)):focus_native_cell(cell,false)
 	if not _refresh_complete():_message("Expanded native source installed; presentation refresh unavailable")
 	_update_geo_label()
 	_message("Verified 16 km local chart expanded; original source and native state preserved. Save now into its separate expanded checkpoint.")
 	return result
+
+func _verified_source_atlas(verified:Dictionary,digest:String)->SourceSnapshot:
+	var snapshot:=SourceSnapshot.new()
+	return snapshot if snapshot.bind_verified(verified,digest) else null
+
+func _install_source_atlas(atlas:SourceSnapshot,verified:Dictionary)->void:
+	if is_instance_valid(source_atlas_overview):source_atlas_overview.clear_snapshot()
+	source_atlas=atlas
+	source_atlas_issue="" if atlas!=null else str(verified.get("source_atlas_error","Compact verified source atlas unavailable"))
+	if is_instance_valid(_source_atlas_button):
+		_source_atlas_button.tooltip_text="Browse the actual generated sphere and named geography. No native movement, stocks or discovery outside the active chart." if atlas!=null else source_atlas_issue
+
+func _other_modal_open()->bool:
+	# Optional Camp Stock desk belongs to the base scene. No hard dependency
+	# on its later version and no underlying UI actions through a modal.
+	for property in get_property_list():
+		if property.name=="native_camp_stock_desk":
+			var desk:Variant=get("native_camp_stock_desk")
+			return is_instance_valid(desk) and desk.visible
+	return false
+
+func open_source_planet_atlas()->bool:
+	if _geo_worker!=null or _leaving or not geographic_binding.is_bound() or source_atlas==null or not source_atlas.is_bound_for(session.local_terrain_hash) or _other_modal_open() or (is_instance_valid(_leave_dialog) and _leave_dialog.visible):return false
+	if source_atlas_overview.visible:return true
+	if regional_map.visible:regional_map.close_map()
+	if onboarding_guide.is_open():onboarding_guide.close_guide()
+	city_hud.close_details();management_panel.close_drawer()
+	_pause_native_time(false);_gestures.reset(true);auto_graphics.reset_observation()
+	# Newer native weather presentation can explicitly suspend query/particles
+	# while the actual source atlas hides the local 3D scene.
+	if has_method("_service_native_weather"):call("_service_native_weather",false)
+	_atlas_covered_hud=city_hud.get_parent() as Control
+	if is_instance_valid(_atlas_covered_hud):
+		_atlas_hud_was_visible=_atlas_covered_hud.visible
+		_atlas_covered_hud.hide()
+	_show_local_render(false)
+	if not source_atlas_overview.open_atlas(source_atlas,session.local_terrain_hash,"16" if session.local_terrain_schema==2 else "9.6"):
+		_restore_atlas_hud();_show_local_render(true);return false
+	return true
+
+func _restore_atlas_hud()->void:
+	if is_instance_valid(_atlas_covered_hud):_atlas_covered_hud.visible=_atlas_hud_was_visible
+	_atlas_covered_hud=null
+
+func _source_atlas_closed()->void:
+	_restore_atlas_hud()
+	_show_local_render(true)
+	auto_graphics.reset_observation();_update_buttons()
+	_message("Returned to the same native chart • time paused")
 
 func save_world(directory:String="")->Dictionary:
 	if directory.is_empty():directory=_expansion_directory() if session.local_terrain_schema==2 else ProjectSettings.globalize_path(Binding.SAVE_ROOT)
@@ -217,14 +288,23 @@ func _save_and_leave(directory:String="")->void:
 	super._save_and_leave(directory)
 
 func _request_exit()->void:
+	if is_instance_valid(source_atlas_overview) and source_atlas_overview.visible:source_atlas_overview.close_atlas();return
 	if _geo_worker!=null:_cancel_verification();return
 	super._request_exit()
 
 func _input(event:InputEvent)->void:
+	if is_instance_valid(source_atlas_overview) and source_atlas_overview.visible:return
 	if _geo_worker==null:super._input(event)
 
 func _unhandled_input(event:InputEvent)->void:
+	if is_instance_valid(source_atlas_overview) and source_atlas_overview.visible:get_viewport().set_input_as_handled();return
 	if _geo_worker==null:super._unhandled_input(event)
+
+func _notification(what:int)->void:
+	# Godot dispatches notifications to every script in the inheritance chain.
+	# Base Back reaches the overridden _request_exit exactly once; explicitly
+	# calling super or closing here can open the underlying leave dialog.
+	if is_instance_valid(source_atlas_overview) and source_atlas_overview.visible and what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:source_atlas_overview.cancel_gestures()
 
 func _bound_min()->int:return -64 if session.local_terrain_schema==2 else -32
 func _bound_max()->int:return 95 if session.local_terrain_schema==2 else 63
@@ -275,8 +355,11 @@ func _update_geo_label()->void:
 	if pos.ok:
 		_geo_label.text="ACTUAL MAPPED SOURCE • sphere seed %s • %s km square\nCamera native cell (%d,%d) → latitude %.8f°, longitude %.8f°\n200 m sampled visual relief. Woodland silhouettes are illustrative, not harvestable trees. Native slope cost and subcell water/travel are not modeled."%[str(geographic_binding.metadata.planet_seed),"16" if session.local_terrain_schema==2 else "9.6",pos.native_cell.x,pos.native_cell.y,rad_to_deg(pos.latitude_radians),rad_to_deg(pos.longitude_radians)]
 	else:_geo_label.text="Mapped chart • current camera is over an unsupplied or unsupported source class; no native terrain, traversal or stock is inferred."
+	if not source_atlas_issue.is_empty():_geo_label.text+="\nSource overview unavailable: "+source_atlas_issue
 
 func _exit_tree()->void:
+	if is_instance_valid(source_atlas_overview):source_atlas_overview.close_atlas(false)
+	_restore_atlas_hud()
 	if _wide_cancel!=null:_wide_cancel.cancel()
 	if _geo_worker!=null:
 		_geo_worker.wait_to_finish();_geo_worker=null

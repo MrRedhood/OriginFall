@@ -15,6 +15,11 @@ var refresh:Button
 var message:Label
 var selected_id:=""
 var catalog
+const ResourceVisuals=preload("res://game/scripts/resource_visuals.gd")
+var visuals
+var icon:TextureRect
+func _init(icon_source=null)->void:
+	visuals=icon_source
 signal collect_requested(id:String)
 signal refresh_requested
 func _ready()->void:
@@ -27,6 +32,7 @@ func _ready()->void:
 	search=LineEdit.new();search.placeholder_text="Find a material or source";search.custom_minimum_size=Vector2(0,40);box.add_child(search);search.text_changed.connect(func(_text):_filter())
 	resource_filter=OptionButton.new();resource_filter.custom_minimum_size=Vector2(0,40);resource_filter.clip_text=true;box.add_child(resource_filter);resource_filter.item_selected.connect(func(_i):_filter())
 	list=ItemList.new();list.size_flags_vertical=Control.SIZE_EXPAND_FILL;list.custom_minimum_size=Vector2(0,130);box.add_child(list);list.item_selected.connect(_select)
+	icon=TextureRect.new();icon.custom_minimum_size=Vector2(48,48);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;box.add_child(icon);icon.hide()
 	detail=RichTextLabel.new();detail.bbcode_enabled=false;detail.scroll_active=true;detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;box.add_child(detail)
 	var buttons:=HBoxContainer.new();box.add_child(buttons)
 	collect=Button.new();collect.text="Collect up to 10 units";collect.custom_minimum_size=Vector2(0,44);collect.size_flags_horizontal=Control.SIZE_EXPAND_FILL;buttons.add_child(collect);collect.disabled=true
@@ -37,6 +43,8 @@ func _ready()->void:
 			collect_requested.emit(selected_id))
 	refresh=Button.new();refresh.text="Refresh";refresh.custom_minimum_size=Vector2(78,44);buttons.add_child(refresh);refresh.pressed.connect(func():
 		if not _pending:refresh_requested.emit())
+	visibility_changed.connect(func():
+		if not is_visible_in_tree() and icon!=null:icon.texture=null;icon.hide())
 	hide()
 
 func request_resource(id:String)->void:
@@ -61,7 +69,7 @@ func show_sources(values:Array,data)->void:
 
 func _filter()->void:
 	if list==null:return
-	shown.clear();list.clear();selected_id="";collect.disabled=true;detail.text="Select a verified reachable source."
+	shown.clear();list.clear();selected_id="";collect.disabled=true;collect.text="Collect up to 10 units";icon.texture=null;icon.hide();detail.text="Select a verified reachable source."
 	var exact:String=str(resource_filter.get_selected_metadata()) if resource_filter.selected>=0 else ""
 	var needle:=search.text.strip_edges().to_lower()
 	for row in rows:
@@ -76,5 +84,12 @@ func _select(i:int)->void:
 	if i<0 or i>=shown.size():return
 	var r:Dictionary=shown[i];selected_id=r.id
 	var meta:Dictionary=catalog.resource(r.resource_id)
-	detail.text="%s\n\n%s\n\nUses: %s\n\nAccessible stock: %d / %d game units\nSource: %s\nDistance: %.0f m\n\n%s"%[r.resource_name,meta.get("source",""),meta.get("uses",""),int(r.stock),int(r.capacity),r.evidence,float(r.distance_m),"Raw water is not potable by default." if r.kind=="water" else ("Beneath all three reed products is one shared finite aboveground pool. Collecting one reduces the other choices." if r.kind=="reed_fiber" else ("Mature bamboo only. One game stock unit may recover every 60 in-game days during healthy growth; no instant refill." if r.kind=="plant_cutting" else "Regeneration only follows the actual simulated site rules."))]
+	icon.texture=null;icon.hide()
+	if r.kind=="shed_feather":
+		if visuals==null:visuals=ResourceVisuals.new()
+		if visuals.resource_visual(r.resource_id).get("asset_id")=="PRS-000203":icon.texture=visuals.resource_icon(r.resource_id)
+		icon.visible=icon.texture!=null
+		collect.text="Collect one shed feather"
+	else:collect.text="Collect up to 10 units"
+	detail.text="%s\n\n%s\n\nUses: %s\n\nAccessible stock: %d / %d game units\nSource: %s\nDistance: %.0f m\n\n%s"%[r.resource_name,meta.get("source",""),meta.get("uses",""),int(r.stock),int(r.capacity),r.evidence,float(r.distance_m),"Raw water is not potable by default." if r.kind=="water" else ("Beneath all three reed products is one shared finite aboveground pool. Collecting one reduces the other choices." if r.kind=="reed_fiber" else ("Mature bamboo only. One game stock unit may recover every 60 in-game days during healthy growth; no instant refill." if r.kind=="plant_cutting" else ("One naturally shed unit at this recorded location; not renewed at this site. No need to touch the animal." if r.kind=="shed_feather" else "Regeneration only follows the actual simulated site rules.")))]
 	collect.disabled=_pending

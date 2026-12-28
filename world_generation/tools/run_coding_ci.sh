@@ -53,6 +53,7 @@ run household-processing 900 'HOUSEHOLD_PROCESSING_QA' --script res://game/tests
 run processed-seed-cultivation 1200 'PROCESSED_SEED_CULTIVATION_QA' --script res://game/tests/verify_processed_seed_cultivation.gd
 run processed-seed-irrigation-union 900 'PROCESSED_SEED_IRRIGATION_UNION_QA' --script res://game/tests/verify_processed_seed_irrigation_union.gd
 run river-maintenance 900 'RIVER_MAINTENANCE_QA' --script res://game/tests/verify_river_maintenance_workplace.gd
+run material-plans 900 'MATERIAL_PLANS_QA' --script res://game/tests/verify_construction_material_plans.gd
 run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
 run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guide.gd

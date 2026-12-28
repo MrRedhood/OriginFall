@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "PAN-000023",
+      "species_id": "PAN-000023",
+      "name": "Domestic horse \u2014 rigged adult",
+      "repository_path": "assets/runtime/fauna/close/Horse_close.glb",
+      "path": "res://animal_assets/close/Horse_close.glb",
+      "sha256": "efa84c5ca23af9716872f1a07141178d9596a9e2f195d011beeb309f6d81a472",
+      "bytes": 2083648,
+      "mesh": "PAN-000023_R0C",
+      "triangles": 8360,
+      "vertices": 5768,
+      "godot_imported_vertices": 5791,
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neckA",
+        "neckB",
+        "neckC",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "tailA",
+        "tailB",
+        "tailC",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw"
+      ],
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "graze_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "kick_defense",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "original_repository_path": "assets/runtime/fauna/Horse_Refined_mobile.glb",
+      "original_sha256": "ff20eaa191bc40feed484f8651a6c4310f9b7f7013d3e0801e5b7e3ae1e24d85",
+      "source": "assets/blender/fauna/overrides/PAN-000023_CLOSE_COAT.blend",
+      "source_sha256": "5cb8e1638f844996a4f9755e5a976af7b7c8e500968ba28f518e3c3f7e6c4b4b",
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 584944,
+          "sha256": "dc9884ff904beb390e1c434ce4b4b13fb9fa86dcc7b0db6a194ead840aed44fa",
+          "mipmapped_sampler": true,
+          "color_space": "sRGB"
+        },
+        {
+          "kind": "normal",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 564122,
+          "sha256": "c0f8c9e38faf2065d1c78fb58ff90e047390cc7f83383be08fa154fac16beb4a",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        },
+        {
+          "kind": "roughness",
+          "width": 512,
+          "height": 512,
+          "embedded_bytes": 30688,
+          "sha256": "a4597e69ecfaaedd8cf74faf5792467b13aa9b439fb645d32abec23732c75046",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        }
+      ],
+      "candidate_skin_rest_error": 1.604675958333246e-06,
+      "exact_native_sample_channels": 1125,
+      "mesh_attribute_payload_bytes": 350096,
+      "texture_payload_bytes": 1179754,
+      "coat_metrics": {
+        "coverage_pixels": 286759,
+        "uv_overlaps_distinct_texels": 512,
+        "degenerate_uv_triangles": 0,
+        "vertices": 5768,
+        "triangles": 8360,
+        "bounds_min": [
+          -0.45148521661758423,
+          0.018725182861089706,
+          -1.2893496751785278
+        ],
+        "bounds_max": [
+          0.4463883638381958,
+          2.3084897994995117,
+          1.7113932371139526
+        ],
+        "matching_original_albedo_fraction": 0.9997000965967938,
+        "albedo_dimensions": [
+          1024,
+          1024
+        ],
+        "normal_dimensions": [
+          1024,
+          1024
+        ],
+        "roughness_dimensions": [
+          512,
+          512
+        ],
+        "roughness_range": [
+          0.3963848352432251,
+          0.8380000591278076
+        ],
+        "albedo_srgb_mean_before": [
+          0.39964747428894043,
+          0.18988512456417084,
+          0.09748208522796631
+        ],
+        "albedo_srgb_mean_after": [
+          0.40158033474074073,
+          0.19134412433196105,
+          0.09814461480162326
+        ],
+        "mean_abs_rgb_delta": 0.014747193987356869,
+        "texture_sha256": {
+          "close_normal.png": "c0f8c9e38faf2065d1c78fb58ff90e047390cc7f83383be08fa154fac16beb4a",
+          "close_roughness.png": "a4597e69ecfaaedd8cf74faf5792467b13aa9b439fb645d32abec23732c75046",
+          "close_albedo.png": "dc9884ff904beb390e1c434ce4b4b13fb9fa86dcc7b0db6a194ead840aed44fa"
+        }
+      }
+    },
+    {
+      "id": "FAU-000001",
+      "species_id": "FAU-000001",
+      "name": "Adult male African elephant",
+      "repository_path": "assets/runtime/fauna/close/African_Elephant_close.glb",
+      "path": "res://animal_assets/close/African_Elephant_close.glb",
+      "sha256": "ef8dc6c3c090b50271932bb14bba3133c8c877f07405436127ce6cc5e0b343f6",
+      "bytes": 2218460,
+      "mesh": "FAU-000001_R0C",
+      "triangles": 8328,
+      "vertices": 5626,
+      "godot_imported_vertices": 5634,
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "head",
+        "trunk0",
+        "trunk1",
+        "trunk2",
+        "trunk3",
+        "trunk4",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontRUpper",
+        "frontRLower",
+        "hindLUpper",
+        "hindLLower",
+        "hindRUpper",
+        "hindRLower",
+        "tail0",
+        "tail1"
+      ],
+      "native_clips": [
+        "idle",
+        "walk",
+        "fast_walk",
+        "feed",
+        "drink",
+        "alert",
+        "flee",
+        "threat",
+        "defensive_swing",
+        "hurt",
+        "standing_rest",
+        "social_touch",
+        "courtship",
+        "calf_guard",
+        "death"
+      ],
+      "original_repository_path": "assets/runtime/fauna/African_Elephant_mobile.glb",
+      "original_sha256": "09f1994b50ad963f9b9f3229738f14406a245875accb5180131682f35abee692",
+      "source": "assets/blender/fauna/overrides/FAU-000001_CLOSE_COAT.blend",
+      "source_sha256": "f03f49e65ba3280cb99f12df9a3641354e745ec2ed1aa0c3df803756db7dbbb1",
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 679915,
+          "sha256": "89be928de87f5dc484e2e6c0a769bc671d8d6c3ff7d6d5f1237d5f361891e4fe",
+          "mipmapped_sampler": true,
+          "color_space": "sRGB"
+        },
+        {
+          "kind": "normal",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 757502,
+          "sha256": "c402c067d163a81f190f90ae731abfb6e77991478c97fec812adc335fb82c947",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        },
+        {
+          "kind": "roughness",
+          "width": 512,
+          "height": 512,
+          "embedded_bytes": 22396,
+          "sha256": "948e2f788e86d64ca90e67fcef4a467b5bdd5904a7f95c4d543b18c237ee590f",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        }
+      ],
+      "candidate_skin_rest_error": 7.654068213014398e-06,
+      "exact_native_sample_channels": 945,
+      "mesh_attribute_payload_bytes": 342520,
+      "texture_payload_bytes": 1459813,
+      "coat_metrics": {
+        "coverage_pixels": 349708,
+        "uv_overlaps_distinct_texels": 99,
+        "degenerate_uv_triangles": 0,
+        "vertices": 5626,
+        "triangles": 8328,
+        "bounds_min": [
+          -1.8723360300064087,
+          0.008875426836311817,
+          -2.4586524963378906
+        ],
+        "bounds_max": [
+          1.8767510652542114,
+          3.5089304447174072,
+          3.9116296768188477
+        ],
+        "matching_original_albedo_fraction": 0.9999599666007069,
+        "albedo_dimensions": [
+          1024,
+          1024
+        ],
+        "normal_dimensions": [
+          1024,
+          1024
+        ],
+        "roughness_dimensions": [
+          512,
+          512
+        ],
+        "roughness_range": [
+          0.6717999577522278,
+          0.9150000214576721
+        ],
+        "albedo_srgb_mean_before": [
+          0.19732943177223206,
+          0.17945219576358795,
+          0.15607807040214539
+        ],
+        "albedo_srgb_mean_after": [
+          0.2139438671076483,
+          0.1907900753335343,
+          0.16204988096387204
+        ],
+        "mean_abs_rgb_delta": 0.019938441625469358,
+        "texture_sha256": {
+          "close_normal.png": "c402c067d163a81f190f90ae731abfb6e77991478c97fec812adc335fb82c947",
+          "close_roughness.png": "948e2f788e86d64ca90e67fcef4a467b5bdd5904a7f95c4d543b18c237ee590f",
+          "close_albedo.png": "89be928de87f5dc484e2e6c0a769bc671d8d6c3ff7d6d5f1237d5f361891e4fe"
+        }
+      }
+    },
+    {
+      "id": "FAU-000004",
+      "species_id": "FAU-000004",
+      "name": "Adult Bengal tiger",
+      "repository_path": "assets/runtime/fauna/close/Bengal_Tiger_close.glb",
+      "path": "res://animal_assets/close/Bengal_Tiger_close.glb",
+      "sha256": "437d65a3a999c070401eb07f4a9e6df52d2a7085d2ce3fa335e0c8b5f5570055",
+      "bytes": 2232184,
+      "mesh": "FAU-000004_R0C",
+      "triangles": 7146,
+      "vertices": 4949,
+      "godot_imported_vertices": 4958,
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "earL",
+        "earR",
+        "frontLUpper",
+        "frontLLower",
+        "frontLPaw",
+        "frontRUpper",
+        "frontRLower",
+        "frontRPaw",
+        "hindLUpper",
+        "hindLLower",
+        "hindLPaw",
+        "hindRUpper",
+        "hindRLower",
+        "hindRPaw",
+        "tail0",
+        "tail1",
+        "tail2"
+      ],
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "stalk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "social_rub",
+        "roar_pose",
+        "pounce",
+        "hurt",
+        "death"
+      ],
+      "original_repository_path": "assets/runtime/fauna/Bengal_Tiger_mobile.glb",
+      "original_sha256": "b08b14daf914c90b3ca203c70757e12c179aad67d486615e5476cd79f88a118d",
+      "source": "assets/blender/fauna/overrides/FAU-000004_CLOSE_COAT.blend",
+      "source_sha256": "180546ed294153d21ff2e0bbdc2c491caa6be719aa27e607ba706dd1e9e867b5",
+      "texture_maps": [
+        {
+          "kind": "albedo",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 781161,
+          "sha256": "fafa1ed2de30dfe100cfb771527dd6486fe0f5d91ea33a957afd1eb63b667a86",
+          "mipmapped_sampler": true,
+          "color_space": "sRGB"
+        },
+        {
+          "kind": "normal",
+          "width": 1024,
+          "height": 1024,
+          "embedded_bytes": 630541,
+          "sha256": "7795998fb0c2b460b8b7f8cc11bdf414f6ececd8bd1362ba274e9ae48a3abc82",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        },
+        {
+          "kind": "roughness",
+          "width": 512,
+          "height": 512,
+          "embedded_bytes": 9924,
+          "sha256": "ba4cd520555aaa6cddf317a3fa4738342ed908bc37a0b0247d63f495759497e8",
+          "mipmapped_sampler": true,
+          "color_space": "linear"
+        }
+      ],
+      "candidate_skin_rest_error": 1.3706636536880978e-06,
+      "exact_native_sample_channels": 1035,
+      "mesh_attribute_payload_bytes": 300224,
+      "texture_payload_bytes": 1421626,
+      "coat_metrics": {
+        "coverage_pixels": 329953,
+        "uv_overlaps_distinct_texels": 555,
+        "degenerate_uv_triangles": 0,
+        "vertices": 4949,
+        "triangles": 7146,
+        "bounds_min": [
+          -0.36701861023902893,
+          -0.023333825170993805,
+          -2.0594871044158936
+        ],
+        "bounds_max": [
+          0.3669339716434479,
+          1.3180742263793945,
+          1.4176896810531616
+        ],
+        "matching_original_albedo_fraction": 0.9993968837986016,
+        "albedo_dimensions": [
+          1024,
+          1024
+        ],
+        "normal_dimensions": [
+          1024,
+          1024
+        ],
+        "roughness_dimensions": [
+          512,
+          512
+        ],
+        "roughness_range": [
+          0.5813810229301453,
+          0.8650000095367432
+        ],
+        "albedo_srgb_mean_before": [
+          0.6773635745048523,
+          0.48154789209365845,
+          0.3353692293167114
+        ],
+        "albedo_srgb_mean_after": [
+          0.6933535296708541,
+          0.49042512598716936,
+          0.33679422917495777
+        ],
+        "mean_abs_rgb_delta": 0.013973698971616875,
+        "texture_sha256": {
+          "close_normal.png": "7795998fb0c2b460b8b7f8cc11bdf414f6ececd8bd1362ba274e9ae48a3abc82",
+          "close_roughness.png": "ba4cd520555aaa6cddf317a3fa4738342ed908bc37a0b0247d63f495759497e8",
+          "close_albedo.png": "fafa1ed2de30dfe100cfb771527dd6486fe0f5d91ea33a957afd1eb63b667a86"
+        }
+      }
+    }
+  ],
+  "selection_policy": "optional selected nearby adult only; unchanged standard R0/R1; one bounded close actor; no new biological simulation or primary count",
+  "baseline_commit": "a4027e6372844aae4081d9ff256312b8c3ba3b89"
+}
