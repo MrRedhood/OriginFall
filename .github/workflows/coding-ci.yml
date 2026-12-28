@@ -15,12 +15,11 @@ on:
 
 permissions:
   contents: read
-concurrency:
-  group: originfall-coding-main
-  cancel-in-progress: true
-
 jobs:
   coding:
+    concurrency:
+      group: originfall-coding-fast-main
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -90,6 +89,9 @@ jobs:
           if-no-files-found: error
 
   complete-independent:
+    concurrency:
+      group: originfall-coding-full-main
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 85
     steps:

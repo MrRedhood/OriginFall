@@ -105,3 +105,82 @@ from APKs. Fixed test staging in full CI; both isolated repros with exact
 test-only file pass (209 and 2,034 checks). Keep the original incomplete
 full-run receipts rather than mark them passed. New full-coding job explicitly
 stages those and the two campus fixture manifests for full acceptance.
+
+## Third maintenance interval
+
+Full strict original integration-era independent sweep exposed a preexisting
+duplicate `campus_activity` observer on repeated building-presenter rebind
+even when the older assertion counts passed. Explicitly disconnect the
+previous exact callback on provider switch and teardown, using weak authority
+and source references. Actual repeated build ticket test now 91/91, cross-owner
+55/55, view boundary 46/46; strict logs contain no connection errors. Preserve
+all prior construction and transaction assertions.
+
+Second OriginFall main `fcfda999d2c2afb1bb19f4ff89c6eb15e1a6b5ff` published.
+The subsequent integrated build reached exact NDK/Godot toolchain setup but
+failed immediately because the native helper duplicated the historical
+OriginAI SHA instead of the new workflow pin. A single
+`world_generation/native/originai_ref.txt` now controls both native workflows;
+the native helper validates actual checked-out HEAD and uses that observed
+SHA in artifact metadata. Exact mismatch preflight fails with useful diagnostic.
+Re-run real integrated Android build and emulator; previous three static
+APK successes remain tied to the first commit, not this version.
+
+A native structure visual layer now uses actual approved existing primitive
+shelter/storage GLBs for generic native structures and authentic stage frames
+only when work has occurred. 237/237 actual merged Godot checks, empty
+voluntary camp correctly has no building, actual shelter day44–50 and storage
+day51–54; 24 model representatives, eight cells, two packs, measured 4,656
+stress triangles. These are clearly labeled cell-level visual symbols, not
+invented authoritative placements or exact native building definitions.
+No new primary asset count. Native resources/time and save hash unchanged.
+
+Actual OriginAI CI for 755e27c80d099bd76c646f42335fc87c7633245d:
+[52354230285](https://github.com/MrRedhood/OriginAI/actions/runs/52354230285)
+completed all four jobs successfully (host, native three-ABI probes, API24
+and API30 emulators). OriginFall host integration CI 52354778401 and focused
+coding job 52354778359 succeeded at fcfda99; the separate full regression
+job was still running. Independent developer preview 52354778259 failed
+at staging because its old sparse checkout omitted the verified terrain
+detail texture; add exact path, not an unverified texture substitution.
+Use the shared measured ADB push/package-manager installer in both APK
+smokes, with checksum verification and guest disk headroom.
+
+Original strict suite also exposed a stale internal recipe-index assertion
+(the old private _all_recipes was replaced by the real lazy RecipeWorkflow).
+Updated the test to verify hidden/unselected mode remains lazy, every prior
+sorted exact recipe ID/name and old search term survive in the richer index;
+actual 13/13 checks, 2,368 resources and 476 recipes. No intentional lazy
+loading contract relaxed.
+
+**12 new early human age archetypes** accepted (4 infant, 4 young child, 4
+adolescent) with separate age-appropriate original geometry and animations;
+no canonical births invented. Total primary register 4,203 (4,065
+noncitizen +138 citizens), 73 GLB packs/71,633,956 bytes, old 126 rows unchanged.
+Actual 4,910 authored/Blender/Godot/budget/native presentation checks passed.
+
+**Native Craft drawer:** 17 exact real native recipes and 20-row bounded job
+history with native goods, prerequisites, worker/escrow/cancellation/readiness.
+Actual seed20261227 voluntary supply stocks at day32, native worker3 begins
+work day34 and makes a real hand tool day35; no initial supply, force gather or
+fabricated station. Exact input reservation/cancel and checkpoint replay.
+Seed2 real worker refusal on day86, progress/worker/output zero. 57 native
+recipe checks and 243 four-tab mobile layout checks pass, with prior native
+structure, time, terrain and settlement tests preserved.
+
+The complete original isolated independent host sweep finished: 120/125 passed.
+All five failed/timeout causes were investigated, corrected, and directly
+retested (209/209 station checks, 2,034/2,034 advanced profiles, 91/91 ticket
+checks, 55/55 cross-owner, 13/13 lazy guide). This is **not** a retrospective
+claim that the original full suite passed; a new full CI run is required.
+Focused coding CI now includes these regression paths. Full independent and
+integrated Android runs finish their exact in-progress candidates rather than
+being canceled by every subsequent commit, while quick coding checks may
+supersede stale quick checks.
+
+Merged actual native recipe, early-life and new-session controls verification:
+57 native recipe, 74 voluntary founding (day3/hash preserved and controls lock
+after start), 243 management layout, 72 canonical gameplay, 138 native citizen
+presentation contract; all zero failures. The actual 138-model stage also
+passed 2,572 visual assertions, 344 dedicated early-life assertions, 322
+render-budget and 21 active-budget tests.

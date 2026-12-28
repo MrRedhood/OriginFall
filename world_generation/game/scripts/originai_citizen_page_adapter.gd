@@ -5,6 +5,9 @@ extends RefCounted
 ## simulation, naming or reproductive attributes are inferred here.
 const MAX_ROWS:=100
 const FOUNDERS:=["","om","mira","ananya","kavya","ishita"]
+# ABI20 stage codes. Unknown/newborn stage remains explicitly unsupported;
+# the resolver will only accept a checked exact stage/body model, never an adult substitute.
+const VISUAL_STAGES:={1:"infant",2:"young-child",3:"child",4:"adolescent",5:"adult",6:"elder"}
 static func _uint64_string(v:Variant,allow_zero:bool=false)->bool:
 	if not v is String or v.is_empty() or v.length()>20:return false
 	for c in v:
@@ -32,10 +35,10 @@ static func decode(page:Variant)->Dictionary:
 		var founder:int=int(raw.founder)
 		if founder!=0 and (page.scenario!=0 or raw.id!=str(founder) or raw.species!=1 or raw.detail!=0 or int(raw.life_stage)!=5 or raw.body!=(1 if founder==1 else 2)):
 			return {"ok":false,"reason":"Inconsistent canonical founder binding"}
-		if raw.species!=1 or raw.detail!=0 or raw.body==0 or int(raw.life_stage) not in [3,5,6]:
+		if raw.species!=1 or raw.detail!=0 or raw.body==0 or not VISUAL_STAGES.has(int(raw.life_stage)):
 			unsupported.append({"entity_id":raw.id,"display_name":raw.display_name,"reason":"No approved species/stage/body rendering mapping"});continue
 		# body 1/2 only chooses strategy art; not a biological-sex query.
-		var row:Dictionary={"entity_id":raw.id,"appearance_seed":raw.appearance_seed,"species_id":"SPC-000001","visual_stage":"adult" if raw.life_stage==5 else ("elder" if raw.life_stage==6 else "child"),"sex":"male" if raw.body==1 else "female","display_name":raw.display_name,"native_cell":Vector2i(int(raw.cell_x),int(raw.cell_y))}
+		var row:Dictionary={"entity_id":raw.id,"appearance_seed":raw.appearance_seed,"species_id":"SPC-000001","visual_stage":VISUAL_STAGES[int(raw.life_stage)],"sex":"male" if raw.body==1 else "female","display_name":raw.display_name,"native_cell":Vector2i(int(raw.cell_x),int(raw.cell_y))}
 		if founder:row.founder_key=FOUNDERS[founder]
 		rows.append(row)
 	return {"ok":true,"world_key":page.world_key,"day":int(page.day),"rows":rows,"unsupported":unsupported}

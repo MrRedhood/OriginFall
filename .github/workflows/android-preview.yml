@@ -46,6 +46,7 @@ jobs:
             /world_generation/game/data/
             /world_generation/game/scripts/
             /world_generation/game/ui/
+            /world_generation/game/assets/terrain_detail.png
             /world_generation/tools/stage_android_preview.py
             /world_generation/tools/optimize_preview_texture_imports.py
             /world_generation/tools/setup_android_preview_toolchain.sh
@@ -155,7 +156,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -205,7 +206,7 @@ jobs:
           ram-size: 3072M
           heap-size: 256M
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -partition-size 4096
           enable-hw-keyboard: true
           disable-animations: true
           script: |

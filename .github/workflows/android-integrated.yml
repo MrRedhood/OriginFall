@@ -16,12 +16,13 @@ on:
 permissions:
   contents: read
 
+# Finish actual device verification of the current exact APK before a newer
+# candidate consumes the single integrated-build lane.
 concurrency:
   group: originfall-integrated-android-main
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
-  ORIGINAI_REF: '755e27c80d099bd76c646f42335fc87c7633245d'
   NDK_REVISION: '28.2.13676358'
 
 jobs:
@@ -60,11 +61,19 @@ jobs:
           sort -u "$RUNNER_TEMP/integrated-paths" -o "$RUNNER_TEMP/integrated-paths"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/integrated-paths"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Read the single checked OriginAI commit pin
+        id: originai-pin
+        run: |
+          set -euo pipefail
+          ref=$(cat world_generation/native/originai_ref.txt)
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "ORIGINAI_REF=$ref" >> "$GITHUB_ENV"
       - name: Read pinned public native OriginAI source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: MrRedhood/OriginAI
-          ref: ${{ env.ORIGINAI_REF }}
+          ref: ${{ steps.originai-pin.outputs.ref }}
           fetch-depth: 1
           persist-credentials: false
           path: _originai

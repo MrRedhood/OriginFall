@@ -188,6 +188,76 @@ static void supply_status(CanonicalSession *s,Json *j,char **a,int count){
     add(j,"{\"ok\":true,\"id\":\"%"PRIu64"\",\"site\":\"%"PRIu64"\",\"resource\":%"PRIu32",\"state\":%"PRIu32",\"priority\":%"PRIu32",\"required\":%"PRIu32",\"progress\":%"PRIu32",\"posted_day\":%"PRIu32",\"workers\":%"PRIu32"}",t.id,t.settlement,t.resource,t.state,t.priority,t.required,t.progress,t.posted_day,t.workers);
 }
 
+/* ABI20 indexed native recipes are distinct from OriginFall's manual catalog.
+ * No recipe, stock, skill, consent or facility is created by this projection. */
+#define RECIPE_COUNT 17u
+#define PROCESSING_LIMIT 20000u
+static void recipes(CanonicalSession *s,Json *j,int count){
+    uint32_t day;if(count!=1){fail(j,1);return;}if(!idle_with_day(s,j,&day))return;
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"rows\":[",s->token,day);
+    for(uint32_t id=0;id<RECIPE_COUNT;id++){
+        OriginAIRecipeV20 r;uint32_t st=originai_v20_recipe(s->world,id,&r);
+        if(st){fail(j,st);return;}
+        add(j,"%s{\"id\":%"PRIu32",\"labor\":%"PRIu32",\"skill\":%"PRIu32",\"needs_tool\":%s,\"special\":%s,\"raw\":",id?",":"",id,r.labor,r.skill,r.needs_tool?"true":"false",r.special?"true":"false");
+        u32s(j,r.raw,6);add(j,",\"input\":");u32s(j,r.input,15);add(j,",\"output\":");u32s(j,r.output,15);add(j,"}");
+    }
+    add(j,"]}");
+}
+static void production_site(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t id;uint32_t day;
+    if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}if(!idle_with_day(s,j,&day))return;
+    OriginAISettlementV20 site;OriginAIGoodsV20 goods;OriginAIConditionV20 shelter,storage;OriginAICropV20 crop;OriginAIUtilityV20 utility;OriginAIChunkV20 terrain;
+    uint32_t st=originai_v20_settlement(s->world,id,&site);
+    if(!st)st=originai_v20_goods(s->world,id,&goods);
+    if(!st)st=originai_v20_condition(s->world,id,1,&shelter);
+    if(!st)st=originai_v20_condition(s->world,id,2,&storage);
+    if(!st)st=originai_v20_crop(s->world,id,&crop);
+    if(!st)st=originai_v20_utilities(s->world,id,&utility);
+    if(!st)st=originai_v20_chunk(s->world,(site.x<0?(site.x-31)/32:site.x/32),(site.y<0?(site.y-31)/32:site.y/32),&terrain);
+    if(st||site.id!=id){fail(j,st?st:2);return;}
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"id\":\"%"PRIu64"\",\"members\":%"PRIu32",\"cell_x\":%"PRId32",\"cell_y\":%"PRId32",\"capacity\":%"PRIu32",\"terrain\":%"PRIu32",\"tool_uses\":%"PRIu32",\"shelter_present\":%s,\"shelter_durability\":%"PRIu32",\"storage_present\":%s,\"storage_durability\":%"PRIu32",\"crop_present\":%s,\"crop_ripe\":%s,\"crop_yield\":%"PRIu32",\"heat_jobs\":%"PRIu32",\"last_heat_day\":%"PRIu32",\"raw\":",s->token,day,id,site.member_count,site.x,site.y,site.capacity,terrain.terrain,goods.tool_uses,shelter.present?"true":"false",shelter.durability,storage.present?"true":"false",storage.durability,crop.present?"true":"false",crop.ripe?"true":"false",crop.yield_units,utility.heat_jobs,utility.last_heat_day);
+    u32s(j,site.stock,6);add(j,",\"goods\":");u32s(j,goods.amounts,15);add(j,"}");
+}
+static void processing_row(Json *j,const OriginAIProcessingV20 *p){
+    add(j,"{\"id\":\"%"PRIu64"\",\"site\":\"%"PRIu64"\",\"worker\":\"%"PRIu64"\",\"recipe\":%"PRIu32",\"state\":%"PRIu32",\"priority\":%"PRIu32",\"posted_day\":%"PRIu32",\"progress\":%"PRIu32",\"required\":%"PRIu32",\"lease_until\":%"PRIu32",\"refusals\":%"PRIu32",\"releases\":%"PRIu32",\"result_units\":%"PRIu32",\"raw\":",p->id,p->settlement,p->worker,p->recipe,p->state,p->priority,p->posted_day,p->progress,p->required,p->lease_until,p->refusals,p->releases,p->result_units);
+    u32s(j,p->raw,6);add(j,",\"goods\":");u32s(j,p->goods,15);add(j,"}");
+}
+static void processing_page(CanonicalSession *s,Json *j,char **a,int count){
+    uint32_t first,limit,total,day;
+    if(count!=3||!small(a[1],0,PROCESSING_LIMIT+1,&first)||!small(a[2],1,20,&limit)){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    uint32_t st=originai_v20_processing_count(s->world,&total);
+    if(st||total>PROCESSING_LIMIT){fail(j,st?st:2);return;}
+    /* Start 0 selects latest page. Retained native IDs are contiguous. */
+    if(!first)first=total>=limit?total-limit+1:1;
+    if(first>total+1){fail(j,1);return;}
+    uint32_t end=first+limit;if(end>total+1)end=total+1;
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"first\":%"PRIu32",\"total\":%"PRIu32",\"next\":%"PRIu32",\"rows\":[",s->token,day,first,total,end<=total?end:0);
+    for(uint32_t id=first;id<end;id++){
+        OriginAIProcessingV20 p;st=originai_v20_processing(s->world,id,&p);
+        if(st||p.id!=id){fail(j,st?st:2);return;}
+        if(id!=first)add(j,",");
+        processing_row(j,&p);
+    }
+    add(j,"]}");
+}
+static void processing_offer(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t actor,site,id;uint32_t recipe,priority;
+    if(count!=5||!uint64_text(a[1],&actor)||!actor||!uint64_text(a[2],&site)||!site||!small(a[3],0,RECIPE_COUNT-1,&recipe)||!small(a[4],0,100,&priority)){fail(j,1);return;}
+    if(!idle(s,j))return;
+    uint32_t st=originai_v20_offer_processing(s->world,actor,site,recipe,priority,&id);
+    if(st){fail(j,st);return;}s->next=0;
+    add(j,"{\"ok\":true,\"job\":\"%"PRIu64"\"}",id);
+}
+static void processing_cancel(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t actor,id;
+    if(count!=3||!uint64_text(a[1],&actor)||!actor||!uint64_text(a[2],&id)||!id){fail(j,1);return;}
+    if(!idle(s,j))return;
+    uint32_t st=originai_v20_cancel_processing(s->world,actor,id);
+    if(st){fail(j,st);return;}s->next=0;
+    add(j,"{\"ok\":true,\"job\":\"%"PRIu64"\"}",id);
+}
+
 static void checkpoint(CanonicalSession *s,Json *j,const char *path,int load){
     size_t n=strlen(path);if(n<1||n>2048||path[0]!='/'||strchr(path,'\r')||strchr(path,'\n')){fail(j,1);return;}
     OriginAICheckpointReportV20 r;uint32_t st;
@@ -220,6 +290,11 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"build")){build_proposal(s,&j,a,n);}
     else if(!strcmp(a[0],"supply")){supply_proposal(s,&j,a,n);}
     else if(!strcmp(a[0],"supply_status")){supply_status(s,&j,a,n);}
+    else if(!strcmp(a[0],"recipes")){recipes(s,&j,n);}
+    else if(!strcmp(a[0],"production_site")){production_site(s,&j,a,n);}
+    else if(!strcmp(a[0],"processing_page")){processing_page(s,&j,a,n);}
+    else if(!strcmp(a[0],"processing_offer")){processing_offer(s,&j,a,n);}
+    else if(!strcmp(a[0],"processing_cancel")){processing_cancel(s,&j,a,n);}
     else if(!strcmp(a[0],"step")){
         uint32_t days,budget;OriginAIPopulationV20 p;uint32_t st=originai_v20_population(s->world,&p);
         if(n!=3||st||!small(a[1],0,1,&days)||!small(a[2],1,512,&budget)||(days&&p.pending_days)||(!days&&!p.pending_days)){fail(&j,st?st:1);goto done;}

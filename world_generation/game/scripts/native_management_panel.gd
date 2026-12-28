@@ -3,7 +3,7 @@ extends Control
 ## controls and copied counts; this helper issues no simulation commands.
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const TOUCH:=48.0
-const TAB_NAMES:=["Residents","Settlement","Terrain"]
+const TAB_NAMES:=["Residents","Settlement","Terrain","Craft"]
 var panel:PanelContainer
 var open_button:Button
 var close_button:Button

@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (28 December 2026): 4,191 distinct checked primary assets.** Includes 4,065 noncitizen primaries and 126 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). The 126 existing citizen archetypes were subsequently refined without introducing duplicate primary IDs; see the citizen visual status. Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (28 December 2026): 4,203 distinct checked primary assets.** Includes 4,065 noncitizen primaries and 138 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). The 126 existing citizen archetypes were subsequently refined without introducing duplicate primary IDs; see the citizen visual status. Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (public; visibility changed by owner)  
 **Branch:** `main`  
@@ -31,22 +31,22 @@ All 15 gameplay definitions retain their construction, wear and staffing. ✅ De
 
 ## Native human early-life visual stages
 
-Existing native lifecycle API distinguishes infant, young child and adolescent stages; they currently have no approved visual mapping. Create age-appropriate separate models with original clothing, real scale and authored appropriate animations. These are new visual IDs, not new people or reproductive mechanics. Do not infer biological sex from a presentation-body field. Add ✅ only after Blender, GLB, Android budgets and actual Godot mapping verification.
+Existing native lifecycle API distinguishes infant, young child and adolescent stages; they currently have no approved visual mapping. Create age-appropriate separate models with original clothing, real scale and authored appropriate animations. These are new visual IDs, not new people or reproductive mechanics. ✅ All 12 newly authored early-life IDs verified, with existing 126 and all five founder mappings unchanged. Do not infer biological sex from a presentation-body field. Add ✅ only after Blender, GLB, Android budgets and actual Godot mapping verification.
 
 | Pending stable ID | Visual requirement |
 |---|---|
-| CIT-SPC-000001-infant-male-01 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 1 |
-| CIT-SPC-000001-infant-male-02 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 2 |
-| CIT-SPC-000001-infant-female-01 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 1 |
-| CIT-SPC-000001-infant-female-02 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 2 |
-| CIT-SPC-000001-young-child-male-01 | Young child; age-appropriate body and gait; presentation variant 1 |
-| CIT-SPC-000001-young-child-male-02 | Young child; age-appropriate body and gait; presentation variant 2 |
-| CIT-SPC-000001-young-child-female-01 | Young child; age-appropriate body and gait; presentation variant 1 |
-| CIT-SPC-000001-young-child-female-02 | Young child; age-appropriate body and gait; presentation variant 2 |
-| CIT-SPC-000001-adolescent-male-01 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 1 |
-| CIT-SPC-000001-adolescent-male-02 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 2 |
-| CIT-SPC-000001-adolescent-female-01 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 1 |
-| CIT-SPC-000001-adolescent-female-02 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 2 |
+| ✅ CIT-SPC-000001-infant-male-01 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 1 |
+| ✅ CIT-SPC-000001-infant-male-02 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 2 |
+| ✅ CIT-SPC-000001-infant-female-01 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 1 |
+| ✅ CIT-SPC-000001-infant-female-02 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 2 |
+| ✅ CIT-SPC-000001-young-child-male-01 | Young child; age-appropriate body and gait; presentation variant 1 |
+| ✅ CIT-SPC-000001-young-child-male-02 | Young child; age-appropriate body and gait; presentation variant 2 |
+| ✅ CIT-SPC-000001-young-child-female-01 | Young child; age-appropriate body and gait; presentation variant 1 |
+| ✅ CIT-SPC-000001-young-child-female-02 | Young child; age-appropriate body and gait; presentation variant 2 |
+| ✅ CIT-SPC-000001-adolescent-male-01 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 1 |
+| ✅ CIT-SPC-000001-adolescent-male-02 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 2 |
+| ✅ CIT-SPC-000001-adolescent-female-01 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 1 |
+| ✅ CIT-SPC-000001-adolescent-female-02 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 2 |
 
 ## OriginAI magic visuals
 

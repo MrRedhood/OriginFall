@@ -200,3 +200,70 @@ func propose_supply(actor:String,site:String,resource:int,amount:int,priority:in
 func supply_status(task:String)->Dictionary:
 	if not Adapter._uint64_string(task):return {"ok":false,"reason":"Invalid native task"}
 	return _request("supply_status "+task)
+
+# Read-only indexed ABI20 production material/condition/job receipts. No
+# independent catalog amounts, direct gathering, skill setter or labor setter.
+func _native_counts(values:Variant,size:int)->bool:
+	if not values is Array or values.size()!=size:return false
+	for amount in values:
+		if not Adapter._integer(amount,0,4294967295):return false
+	return true
+
+func _production_receipt(r:Dictionary)->bool:
+	return r.get("ok",false) and r.get("world_key")==world_key and r.get("day")==last_state.get("day") and last_state.get("pending_days",1)==0
+
+func recipes_native()->Dictionary:
+	var r:=_request("recipes")
+	if not r.ok:return r
+	if not _production_receipt(r) or not r.get("rows") is Array or r.rows.size()!=17:return {"ok":false,"reason":"Invalid native recipe catalog"}
+	for i in r.rows.size():
+		var row:Variant=r.rows[i]
+		if not row is Dictionary or row.get("id")!=i or not Adapter._integer(row.get("labor"),1,1000000) or not Adapter._integer(row.get("skill"),0,100) or not row.get("needs_tool") is bool or not row.get("special") is bool or not _native_counts(row.get("raw"),6) or not _native_counts(row.get("input"),15) or not _native_counts(row.get("output"),15):
+			return {"ok":false,"reason":"Invalid native recipe row"}
+	return r
+
+func production_site(site_id:String)->Dictionary:
+	if not Adapter._uint64_string(site_id):return {"ok":false,"reason":"Invalid native settlement ID"}
+	var r:=_request("production_site "+site_id)
+	if not r.ok:return r
+	if not _production_receipt(r) or r.get("id")!=site_id or not _native_counts(r.get("raw"),6) or not _native_counts(r.get("goods"),15) or not Adapter._integer(r.get("members"),0,100000) or not Adapter._integer(r.get("cell_x"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(r.get("cell_y"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(r.get("terrain"),1,9):
+		return {"ok":false,"reason":"Invalid native production site receipt"}
+	for key in ["capacity","tool_uses","crop_yield","heat_jobs","last_heat_day"]:
+		if not Adapter._integer(r.get(key),0,4294967295):return {"ok":false,"reason":"Invalid native production site quantity"}
+	for key in ["shelter_present","storage_present","crop_present","crop_ripe"]:
+		if not r.get(key) is bool:return {"ok":false,"reason":"Invalid native production site condition"}
+	for key in ["shelter_durability","storage_durability"]:
+		if not Adapter._integer(r.get(key),0,100):return {"ok":false,"reason":"Invalid native structure durability"}
+	return r
+
+func processing_page(first:int=0,limit:int=20)->Dictionary:
+	if first<0 or first>20001 or limit<1 or limit>20:return {"ok":false,"reason":"Invalid processing page range"}
+	var r:=_request("processing_page %d %d"%[first,limit])
+	if not r.ok:return r
+	if not _production_receipt(r) or not Adapter._integer(r.get("first"),1,20001) or not Adapter._integer(r.get("total"),0,20000) or not Adapter._integer(r.get("next"),0,20000) or not r.get("rows") is Array or r.rows.size()>limit or r.first>r.total+1:
+		return {"ok":false,"reason":"Invalid native processing page"}
+	for i in r.rows.size():
+		var row:Variant=r.rows[i]
+		if not row is Dictionary or row.get("id")!=str(int(r.first)+i) or not Adapter._uint64_string(row.get("site")) or not Adapter._uint64_string(row.get("worker"),true) or not Adapter._integer(row.get("recipe"),0,16) or not Adapter._integer(row.get("state"),1,3) or not Adapter._integer(row.get("priority"),0,100) or not _native_counts(row.get("raw"),6) or not _native_counts(row.get("goods"),15):
+			return {"ok":false,"reason":"Invalid native processing row"}
+		for key in ["posted_day","progress","required","lease_until","refusals","releases","result_units"]:
+			if not Adapter._integer(row.get(key),0,4294967295):return {"ok":false,"reason":"Invalid native processing quantity"}
+		if row.progress>row.required:return {"ok":false,"reason":"Invalid native processing progress"}
+	return r
+
+func propose_processing(actor_id:String,site_id:String,recipe_id:int,priority:int=60)->Dictionary:
+	if not Adapter._uint64_string(actor_id) or not Adapter._uint64_string(site_id) or recipe_id<0 or recipe_id>16 or priority<0 or priority>100:
+		return {"ok":false,"reason":"Invalid native processing proposal"}
+	var r:=_request("processing_offer %s %s %d %d"%[actor_id,site_id,recipe_id,priority])
+	if r.ok:
+		if not Adapter._uint64_string(r.get("job")):return {"ok":false,"reason":"Invalid native processing receipt"}
+		refresh_state()
+	return r
+
+func cancel_processing(actor_id:String,job_id:String)->Dictionary:
+	if not Adapter._uint64_string(actor_id) or not Adapter._uint64_string(job_id):return {"ok":false,"reason":"Invalid native cancellation"}
+	var r:=_request("processing_cancel %s %s"%[actor_id,job_id])
+	if r.ok:
+		if r.get("job")!=job_id:return {"ok":false,"reason":"Invalid native cancellation receipt"}
+		refresh_state()
+	return r

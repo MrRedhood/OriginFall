@@ -14,6 +14,8 @@ const MANIFEST_PATH:="res://game/data/building_asset_manifest.json"
 const CAMPUS_MANIFEST_PATH:="res://game/data/campus_visual_manifest.json"
 const API_VERSION:=1
 var _source
+var _activity_authority:WeakRef
+var _activity_callable:=Callable()
 var _world_seed:=""
 var _visual_defs:Dictionary={}
 var _allowed:Dictionary={}
@@ -40,8 +42,18 @@ func bind(world,authority)->bool:
 		return bind_source(null)
 	var ok:=bind_source(source)
 	if ok and authority.has_signal("campus_activity"):
-		authority.campus_activity.connect(_campus_activity.bind(weakref(source)))
+		_activity_authority=weakref(authority)
+		_activity_callable=_campus_activity.bind(weakref(source))
+		authority.connect("campus_activity",_activity_callable)
 	return ok
+
+func _unbind_campus_activity()->void:
+	if _activity_authority!=null:
+		var prior:=_activity_authority.get_ref() as Object
+		if is_instance_valid(prior) and _activity_callable.is_valid() and prior.is_connected("campus_activity",_activity_callable):
+			prior.disconnect("campus_activity",_activity_callable)
+	_activity_authority=null
+	_activity_callable=Callable()
 
 func _campus_activity(id:String, source:WeakRef)->void:
 	if _source==null or source.get_ref()!=_source or not _visible_nodes.has(id):return
@@ -52,6 +64,7 @@ func _campus_activity(id:String, source:WeakRef)->void:
 ## Accept any conforming read-only provider. A future native adapter can implement
 ## these two methods without owning the renderer, or exposing mutable simulation.
 func bind_source(source)->bool:
+	_unbind_campus_activity()
 	clear_view()
 	_source=null;_world_seed="";_allowed={};_visual_defs={}
 	if source==null or not source is RefCounted or not source.has_method("visual_catalog") or not source.has_method("render_snapshot"):return false
@@ -198,6 +211,7 @@ func _process(_dt:float)->void:
 	_cache[f]=found;_touch(f)
 
 func _exit_tree()->void:
+	_unbind_campus_activity()
 	# The node can no longer poll. Drain exactly the currently owned ticket
 	# once; this is the only teardown path that may wait for disk IO.
 	if not _active_pack.is_empty():

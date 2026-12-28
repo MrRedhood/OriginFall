@@ -8,7 +8,9 @@ const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
+const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeRecipeGuide=preload("res://game/scripts/native_recipe_guide.gd")
 const NativeManagementPanel=preload("res://game/scripts/native_management_panel.gd")
 const NativeTime=preload("res://game/scripts/native_time_controller.gd")
 const TIME_VIEW_INTERVAL:=0.25
@@ -31,6 +33,7 @@ var marker_nodes:Dictionary={}
 var visual_nodes:Dictionary={}
 var visual_jobs:Array[Dictionary]=[]
 var terrain_stream:=NativeChunkStream.new()
+var structure_presenter:=NativeStructurePresenter.new()
 var terrain_nodes:Dictionary={}
 var render_origin_cell:=Vector2i.ZERO
 var _camera_view_dirty:=false
@@ -39,6 +42,7 @@ var chunk_detail:Dictionary={}
 var _pending_chunk_detail:Variant=null
 var _chunk_detail_label:Label
 var management_panel:Control
+var native_recipe_guide:VBoxContainer
 var selected_id:=""
 var inspect_close:=false
 var pending_step:=false
@@ -55,6 +59,7 @@ var _resident_list:ItemList
 var _detail:Label
 var _notice:Label
 var _seed:LineEdit
+var _new_founders:Button
 var _target_x:SpinBox
 var _target_y:SpinBox
 var _advance:Button
@@ -75,6 +80,7 @@ var _camp_box:CheckButton
 var _site_list:OptionButton
 var _site_summary:Label
 var _site_detail:Label
+var _site_view_button:Button
 var _resource_choice:OptionButton
 var _supply_amount:SpinBox
 var _supply_button:Button
@@ -89,6 +95,7 @@ static func native_position(cell:Vector2i)->Vector3:
 func _ready()->void:
 	_terrain_root=Node3D.new();_terrain_root.name="NativeTerrain";add_child(_terrain_root)
 	_citizens=Node3D.new();_citizens.name="NativeCitizens";add_child(_citizens)
+	structure_presenter.name="NativeStructureSymbols";add_child(structure_presenter)
 	_camera=Camera3D.new();_camera.projection=Camera3D.PROJECTION_ORTHOGONAL;_camera.size=220.0;_camera.far=12000.0;add_child(_camera)
 	_focus_camera(Vector3.ZERO)
 	var environment:=WorldEnvironment.new();var env:=Environment.new()
@@ -110,8 +117,8 @@ func _build_ui()->void:
 	var headline:=Label.new();headline.text="ORIGINFALL  •  NATIVE CANONICAL SETTLEMENT";top.add_child(headline)
 	var buttons:=HBoxContainer.new();top.add_child(buttons)
 	_seed=LineEdit.new();_seed.text="20261227";_seed.placeholder_text="World seed";_seed.custom_minimum_size.x=120;buttons.add_child(_seed)
-	var new_button:=_button(buttons,"New founders",func():start_world(_seed.text,true));new_button.name="NativeNewFounders"
-	new_button.tooltip_text="Start five founders with voluntary settlement and camp-reserve planning enabled. Disable either in Settlement policies."
+	_new_founders=_button(buttons,"New founders",func():start_world(_seed.text,true));_new_founders.name="NativeNewFounders"
+	_new_founders.tooltip_text="Start five founders with voluntary settlement and camp-reserve planning enabled. Disable either in Settlement policies."
 	_save=_button(buttons,"Save",func():save_world())
 	_button(buttons,"Load",func():load_world())
 	_button(buttons,"Overview",_overview)
@@ -161,6 +168,8 @@ func _build_ui()->void:
 	_site_summary.text="Native settlements unavailable";stack.add_child(_site_summary)
 	_site_list=NativeManagementPanel.option(stack);_site_list.item_selected.connect(func(index:int):select_site(str(_site_list.get_item_metadata(index))))
 	_site_detail=Label.new();_site_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_site_detail)
+	_site_view_button=_button(stack,"View selected site",func():
+		if settlements.has(selected_site_id):focus_native_cell(settlements[selected_site_id].native_cell))
 	NativeManagementPanel.heading(stack,"Supply proposal")
 	var supply_row:=HBoxContainer.new();stack.add_child(supply_row)
 	_resource_choice=NativeManagementPanel.option(supply_row)
@@ -177,7 +186,12 @@ func _build_ui()->void:
 	_button(stack,"Inspect terrain here",inspect_chunk_here)
 	_chunk_detail_label=Label.new();_chunk_detail_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	_chunk_detail_label.text="Inspect a native chunk for known terrain and stock.";stack.add_child(_chunk_detail_label)
-	_notice=NativeManagementPanel.hint(stack,"Native 100 m tile / 3.2 km chunk classes, streamed near camera. Flat visual surface, no native elevation data. Shared-cell markers are not invented placements. Spherical workshop inactive.")
+	_notice=NativeManagementPanel.hint(stack,"Native 100 m tile / 3.2 km chunk classes, streamed near camera. Flat visual surface, no native elevation data. Structure models are symbolic cell diagrams, not surveyed placements or exact building types. Spherical workshop inactive.")
+	native_recipe_guide=NativeRecipeGuide.new()
+	management_panel.page(3).add_child(native_recipe_guide)
+	native_recipe_guide.configure(func():
+		return {"session":session,"actor":selected_id,"site":selected_site_id,"busy":pending_step or current_page.get("day",-1)!=session.last_state.get("day",-2) or time_controller.is_advancing() or _leaving},func(message):
+		_refresh_site_state();_message(message))
 	_update_buttons()
 
 func _message(msg:String)->void:
@@ -223,6 +237,8 @@ func _toggle_native_time()->void:
 func _update_buttons()->void:
 	if _advance==null:return
 	var active:=not session.last_state.is_empty()
+	_seed.editable=not active and not _leaving
+	_new_founders.disabled=active or _leaving
 	pending_step=active and int(session.last_state.get("pending_days",0))>0
 	var stale_view:bool=active and current_page.get("day",-1)!=session.last_state.get("day")
 	var busy:bool=pending_step or stale_view
@@ -243,6 +259,7 @@ func _update_buttons()->void:
 		_camp_box.disabled=not active or busy or not _autonomy_box.button_pressed
 		_supply_button.disabled=not active or busy or selected_id.is_empty() or selected_site_id.is_empty()
 		_build_button.disabled=_supply_button.disabled
+		_site_view_button.disabled=not active or not settlements.has(selected_site_id)
 
 func _focus_camera(target:Vector3)->void:
 	if _camera==null:return
@@ -251,7 +268,8 @@ func _focus_camera(target:Vector3)->void:
 	_camera.position=target+Vector3(0,distance,distance)
 	_camera.look_at(target+Vector3(0,0.8,0))
 	_camera_view_dirty=true
-	if not session.last_state.is_empty():_plan_terrain()
+	if not session.last_state.is_empty():
+		_plan_terrain();_reconcile_structures()
 
 func start_world(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
 	var result:=session.start(seed,enable_autonomous_camp)
@@ -289,6 +307,7 @@ func _rebase_for_cell(cell:Vector2i)->void:
 	var delta:=next-render_origin_cell
 	if not terrain_stream.rebase(next):return
 	render_origin_cell=next
+	structure_presenter.rebase(next)
 	_camera_focus-=Vector3(float(delta.x)*CELL_M,0,float(delta.y)*CELL_M)
 	for key in marker_nodes:
 		if is_instance_valid(marker_nodes[key]):marker_nodes[key].position=render_position(key)+Vector3(0,3,0)
@@ -353,6 +372,7 @@ Native integer game units (stock/capacity; not kg):
 ".join(rows_text)]
 
 func _reset_stream()->void:
+	structure_presenter.clear_view()
 	render_origin_cell=Vector2i.ZERO
 	current_page={}
 	_camera_focus=Vector3.ZERO
@@ -535,6 +555,7 @@ func _process(delta:float)->void:
 			if not _refresh_complete():time_controller.pause()
 	_service_terrain()
 	_service_visuals()
+	structure_presenter.service()
 	_update_buttons()
 
 func suggest_selected(cell:Vector2i)->Dictionary:
@@ -643,10 +664,17 @@ func _resource_text(items:Array)->String:
 		if item.native_amount>0:values.append("%s %d"%[item.label,int(item.native_amount)])
 	return ", ".join(values) if not values.is_empty() else "none"
 
+func _reconcile_structures()->void:
+	if session.last_state.is_empty() or session.last_state.get("pending_days",1)>0:return
+	# Reconcile only the completed-day receipt, never a half-processed day.
+	if current_page.get("day",-1)!=session.last_state.get("day"):return
+	structure_presenter.reconcile(settlements,session.world_key,int(session.last_state.day),camera_native_cell(),render_origin_cell,_camera.size)
+
 func _refresh_site_state()->void:
 	if _site_list==null:return
 	var policy:=session.autonomy_status();var page:=session.settlement_page()
 	if not policy.ok or not page.ok:
+		structure_presenter.clear_view()
 		_site_detail.text="Native settlement data unavailable.";return
 	_autonomy_box.set_pressed_no_signal(policy.autonomy)
 	_camp_box.set_pressed_no_signal(policy.camp_reserves)
@@ -668,9 +696,14 @@ func _refresh_site_state()->void:
 		if not _cell_in_page(cell):continue
 		var marker:=Label3D.new();marker.position=render_position(cell)+Vector3(0,6,0);marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED;marker.pixel_size=0.08
 		marker.modulate=Color("#f1d5a1");marker.outline_size=8
-		marker.text="%s • %s"%[row.name,"shelter built" if row.shelter else ("project %d/%d"%[int(row.work),int(row.required)] if row.project>0 else "camp")]
+		var labels:Array[String]=[]
+		if row.shelter:labels.append("shelter")
+		if row.storage:labels.append("storage")
+		if row.project>0:labels.append("%s %d/%d"%["shelter work" if row.project==1 else "storage work",int(row.work),int(row.required)])
+		marker.text="%s • %s"%[row.name," · ".join(labels) if not labels.is_empty() else "camp"]
 		marker.set_meta("native_settlement_id",id);_citizens.add_child(marker);site_markers[id]=marker
 	_site_summary.text="Sites: %d occupied, %d vacant, %d abandoned%s"%[int(policy.occupied),int(policy.vacant),int(policy.abandoned)," (first 50 shown)" if page.next!=0 else ""]
+	_reconcile_structures()
 	_refresh_site_detail();_update_buttons()
 
 func _refresh_site_detail()->void:

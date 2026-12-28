@@ -26,7 +26,10 @@ run premium-menu 240 'PREMIUM MOBILE MENU' --script res://tests/verify_premium_m
 run workshop-navigation 300 'MOBILE WORKSHOP NAVIGATION' --script res://tests/verify_mobile_workshop_navigation.gd
 run placement-review 180 'LIVE_PLACEMENT_REVIEW' --script res://game/tests/verify_live_placement_review.gd
 run placement-touch 360 'REAL_LIVE_PLACEMENT_TOUCH' --script res://game/tests/verify_real_live_placement_touch.gd
+run building-tickets 240 'BUILDING_TICKET_TESTS' --script res://game/tests/verify_building_ticket_regression.gd
+run cross-owner-view 240 'CROSS_OWNER_VIEW_BINDING' --script res://game/tests/verify_cross_owner_view_binding.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
+run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guide.gd
 run independent-session 300 'INDEPENDENT QA' --script res://game/tests/verify_independent_session.gd
 run chronology 240 'DISTRICT_CALENDAR_FIX' --script res://game/tests/verify_originai_calendar_chronology.gd
 run save-recovery 300 'SAVE_RECOVERY_QA' --script res://game/tests/verify_save_recovery.gd

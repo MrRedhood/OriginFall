@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+NATIVE RECIPE material_day=32 worked=34 complete=35 refusals=0 worker=3 hash=7027d097d5fc1f35fa813db700c57becc1ae38ed275fcda632f0bada40552523
+NATIVE RECIPE REFUSAL day=86.0 observed=1.0
+NATIVE RECIPE WORKFLOW checks=57 failed=0

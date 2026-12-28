@@ -3,7 +3,7 @@
 The separate `OriginFall integrated Android` GitHub workflow runs on a standard
 Ubuntu runner, pinned Godot 4.8, JDK 17, Rust 1.101.0 and NDK 28.2.13676358 targeting
 Android API 24. It checks out the exact OriginFall triggering main commit and
-OriginAI commit `0a7eb56d4b4f0c1415020f26e7759e75a86a64ec`. No new OriginAI code,
+OriginAI commit pinned explicitly by workflow (current `755e27c80d099bd76c646f42335fc87c7633245d`; first integration used `0a7eb56d...`). The build script verifies the actual checkout against that exact ref and embeds it in native artifact metadata. No speculative runtime dependency,
 external runtime service, publication or permanent release signing is involved.
 The earlier independent Android workflow remains intact.
 

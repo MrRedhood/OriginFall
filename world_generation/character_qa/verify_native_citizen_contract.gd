@@ -16,7 +16,7 @@ func _initialize()->void:
 		var decoded:=Adapter.decode(scene)
 		ck(decoded.ok,"Valid native page")
 		if not decoded.ok:continue
-		var expected:int=scene.rows.filter(func(a):return int(a.life_stage) in [3,5,6]).size()
+		var expected:int=scene.rows.filter(func(a):return Adapter.VISUAL_STAGES.has(int(a.life_stage))).size()
 		ck(decoded.rows.size()==expected and decoded.unsupported.size()==scene.rows.size()-expected,"Every supported native human resolved, unsupported explicit")
 		var resolved:=resolver.resolve_batch(decoded.rows,decoded.world_key,"R0")
 		ck(resolved.ok,"Actual native IDs resolve into checked models")
@@ -46,9 +46,19 @@ func _initialize()->void:
 	ck(not Adapter.decode(invalid).ok,"Duplicate native ID rejected")
 	invalid=raw.scenes[1].duplicate(true);invalid.rows[0].founder=1
 	ck(not Adapter.decode(invalid).ok,"Synthetic founder spoof rejected")
-	invalid=raw.scenes[1].duplicate(true);invalid.rows[0].life_stage=1
+	# The real fixture remains intact; targeted native-shaped rows are
+	# synthetic contract tests and do not claim actual births or population changes.
+	invalid=raw.scenes[1].duplicate(true);invalid.rows=[invalid.rows[0].duplicate(true)];invalid.rows[0].life_stage=0
 	var unsupported:=Adapter.decode(invalid)
-	ck(unsupported.ok and unsupported.unsupported.size()>=1,"Unsupported infant explicit; no adult substitution")
+	ck(unsupported.ok and unsupported.unsupported.size()==1,"Unsupported newborn stage explicit; no adult substitution")
+	for stage in [1,2,4]:
+		var targeted:Dictionary=raw.scenes[1].duplicate(true)
+		targeted.rows=[targeted.rows[0].duplicate(true)];targeted.rows[0].life_stage=stage
+		var mapped:=Adapter.decode(targeted)
+		ck(mapped.ok and mapped.rows.size()==1 and mapped.unsupported.is_empty(),"Synthetic early-life ABI stage mapped exactly")
+		if mapped.ok and mapped.rows.size()==1:
+			var visual:=resolver.resolve(mapped.rows[0],mapped.world_key)
+			ck(visual.ok and visual.asset_id.begins_with("CIT-SPC-000001-"+str(Adapter.VISUAL_STAGES[stage])+"-"),"Only exact early-life model resolves")
 	ck(signatures.size()==37,"All 37 supported actual native humans represented including human elder")
 	print("NATIVE CITIZEN CONTRACT checks=",checks," failures=",failures," visible_signatures=",signatures.size())
 	quit(1 if failures else 0)

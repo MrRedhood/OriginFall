@@ -12,6 +12,7 @@ on:
       - 'docs/assets/citizen_*'
       - 'world_generation/game/data/citizen_visual_registry.json'
       - 'world_generation/game/scripts/citizen_*'
+      - 'world_generation/game/scripts/originai_citizen_page_adapter.gd'
       - 'world_generation/character_qa/verify_citizen*.gd'
       - 'world_generation/tools/stage_citizen_assets.py'
       - 'world_generation/tools/build_citizen_visual_registry.py'
@@ -38,11 +39,13 @@ jobs:
             /world_generation/game/scripts/citizen_appearance_resolver.gd
             /world_generation/game/scripts/citizen_visual_presenter.gd
             /world_generation/game/scripts/citizen_render_budget.gd
+            /world_generation/game/scripts/originai_citizen_page_adapter.gd
             /world_generation/character_qa/
             /world_generation/tools/stage_citizen_assets.py
             /world_generation/tools/build_citizen_visual_registry.py
             /docs/assets/citizen_hominins_registry.json
             /docs/assets/citizen_human_elders_registry.json
+            /docs/assets/citizen_human_early_life_registry.json
             /docs/assets/citizen_species_006_010/
             /docs/assets/citizen_fictional_011_015_manifest.json
       - name: Fetch only exact registered citizen GLBs
@@ -72,9 +75,9 @@ jobs:
           python3 world_generation/tools/build_citizen_visual_registry.py --repo-root "$GITHUB_WORKSPACE" --check | tee "$RUNNER_TEMP/model-reports/registry.log"
           project="$RUNNER_TEMP/character-validation"
           mkdir -p "$project/game/scripts" "$project/game/data" "$project/character_qa"
-          cp world_generation/game/scripts/{citizen_appearance_resolver,citizen_visual_presenter,citizen_render_budget}.gd "$project/game/scripts/"
+          cp world_generation/game/scripts/{citizen_appearance_resolver,citizen_visual_presenter,citizen_render_budget,originai_citizen_page_adapter}.gd "$project/game/scripts/"
           cp world_generation/game/data/citizen_visual_registry.json "$project/game/data/"
-          cp world_generation/character_qa/{verify_citizen_visuals,verify_citizen_render_budget,verify_citizen_active_budget}.gd "$project/character_qa/"
+          cp world_generation/character_qa/{verify_citizen_visuals,verify_citizen_render_budget,verify_citizen_active_budget,verify_citizen_early_life}.gd "$project/character_qa/"
           cat > "$project/project.godot" <<'CFG'
           config_version=5
           [application]
@@ -91,7 +94,7 @@ jobs:
           export XDG_DATA_HOME="$RUNNER_TEMP/model-data" XDG_CACHE_HOME="$RUNNER_TEMP/model-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/model-config"
           mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
           timeout 600 "$GODOT_BIN" --headless --path "$MODEL_PROJECT" --editor --import 2>&1 | tee "$RUNNER_TEMP/model-reports/import.log"
-          for spec in 'verify_citizen_visuals:CITIZEN VISUAL QA' 'verify_citizen_render_budget:CITIZEN RENDER BUDGET' 'verify_citizen_active_budget:CITIZEN ACTIVE RENDER BUDGET'; do
+          for spec in 'verify_citizen_visuals:CITIZEN VISUAL QA' 'verify_citizen_render_budget:CITIZEN RENDER BUDGET' 'verify_citizen_active_budget:CITIZEN ACTIVE RENDER BUDGET' 'verify_citizen_early_life:CITIZEN EARLY LIFE QA'; do
             name="${spec%%:*}"
             marker="${spec#*:}"
             timeout 300 "$GODOT_BIN" --headless --path "$MODEL_PROJECT" --script "res://character_qa/$name.gd" 2>&1 | tee "$RUNNER_TEMP/model-reports/$name.log"

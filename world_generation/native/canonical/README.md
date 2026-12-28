@@ -214,3 +214,18 @@ and save, save-and-leave while pending, cancel, and no post-confirm work.
 Existing canonical 72/72, menu 15/15, native stream 295/295, and settlement
 28/28 regressions pass. Timing policy is host-verified; Android GPU/CPU
 performance and low-end physical-device latency remain unverified.
+
+### Verified native cell-level building presentation
+
+The renderer consumes actual completed-day native settlement/site/project
+snapshots and visualizes approved existing primitive shelter and raised
+storage models as **cell-level representatives**, including construction-stage
+frames only when real native work exists. It is not a precise native footprint
+or an independent OriginFall building owner. Eight nearby cells, at most
+24 visible symbols, two immutable checked GLB packs and one asynchronous load
+or model creation per frame; no authority mutation during pan or rebase.
+Actual 237/237 checks: default voluntary camp day 3 has no fabricated building;
+real shelter work day 44–50 and separate real storage day 51–54. Stress
+rendered 4,656 triangles with bounded representatives. Checkpoint and hashes
+preserved. Host harness sh native/canonical/verify_structures.sh [matching
+OriginAI checkout] runs against an existing full staged visual project.

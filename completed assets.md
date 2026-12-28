@@ -38,9 +38,9 @@
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | Advanced civilian stock | 49 | [APE verified stock](docs/assets/advanced_civilian_stock_001_009_status.md) |
 | Early timber and fibre stock | 8 | [Verified Stone Age stock exteriors](docs/assets/early_timber_fiber_001_status.md) |
-| Citizen visual archetypes | 126 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+| Citizen visual archetypes | 138 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
 | Dedicated magic and science campuses | 15 | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
-| **TOTAL** | **4191** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **4203** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4711,3 +4711,22 @@ Original strategy-scale citizen visuals, separate from the simulated population.
 | ✅ | BLD-910013 | Wildwood Lodge | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
 | ✅ | BLD-910014 | Solar Temple | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
 | ✅ | BLD-910015 | University of Applied Science | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+
+## Human early-life visual archetypes (29 December 2026)
+
+Distinct age-specific visual models and motions; no additional simulated people or reproductive mechanics.
+
+| Status | Stable ID | Name | Source |
+|---|---|---|---|
+| ✅ | CIT-SPC-000001-adolescent-female-01 | Human adolescent female 01 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-adolescent-female-02 | Human adolescent female 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-adolescent-male-01 | Human adolescent male 01 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-adolescent-male-02 | Human adolescent male 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-infant-female-01 | Human infant female 01 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-infant-female-02 | Human infant female 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-infant-male-01 | Human infant male 01 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-infant-male-02 | Human infant male 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-young-child-female-01 | Human young child female 01 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-young-child-female-02 | Human young child female 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-young-child-male-01 | Human young child male 01 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |
+| ✅ | CIT-SPC-000001-young-child-male-02 | Human young child male 02 presentation | [Early-life verified art](docs/assets/citizen_human_early_life_status.md) |

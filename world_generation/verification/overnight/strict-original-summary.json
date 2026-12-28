@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "source": "07b04ac55dad179cf428db06a068d73f0e5c2ac6 independent host snapshot",
+  "status": "original_gate_failed; all five affected regressions subsequently rerun individually; full new CI required",
+  "total": 125,
+  "pass": 120,
+  "failures": [
+    {
+      "script": "game/tests/verify_station_expansion.gd",
+      "status": "timeout",
+      "diagnostics": {
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token": 1,
+        "SCRIPT ERROR: Invalid access to property or key 'recipe_station_coverage' on a base object of type 'Dictionary'.": 1,
+        "SCRIPT ERROR: Trying to return a value of type \"Nil\" from a function whose return type is \"Dictionary\".": 1
+      }
+    },
+    {
+      "script": "game/tests/verify_building_ticket_regression.gd",
+      "status": "fail",
+      "diagnostics": {
+        "ERROR: Signal 'campus_activity' is already connected to given callable 'Node3D(OriginFallBuildingPresenter)::_campus_activity' in that object.": 8
+      }
+    },
+    {
+      "script": "game/tests/verify_cross_owner_view_binding.gd",
+      "status": "fail",
+      "diagnostics": {
+        "ERROR: Signal 'campus_activity' is already connected to given callable 'Node3D(OriginFallBuildingPresenter)::_campus_activity' in that object.": 1
+      }
+    },
+    {
+      "script": "game/tests/verify_common_advanced_building_profiles.gd",
+      "status": "timeout",
+      "diagnostics": {
+        "ERROR: Parse JSON failed. Error at line 0: Unknown error getting token": 1,
+        "SCRIPT ERROR: Invalid access to property or key 'future_unplaceable_stations' on a base object of type 'Dictionary'.": 1,
+        "SCRIPT ERROR: Trying to return a value of type \"Nil\" from a function whose return type is \"Dictionary\".": 1
+      }
+    },
+    {
+      "script": "game/tests/verify_lazy_world_guide.gd",
+      "status": "timeout",
+      "diagnostics": {
+        "SCRIPT ERROR: Invalid access to property or key '_all_recipes' on a base object of type 'PanelContainer (OriginFallRecipeBookPanel)'.": 1
+      }
+    }
+  ]
+}

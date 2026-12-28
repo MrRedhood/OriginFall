@@ -44,7 +44,7 @@ func run()->void:
 	ck(scene.start_world("20261227").ok,"actual canonical native world")
 	await frames()
 	var drawer:Control=scene.management_panel
-	ck(is_instance_valid(drawer) and drawer.pages.size()==3 and drawer.tabs.size()==3,"three real management pages")
+	ck(is_instance_valid(drawer) and drawer.pages.size()==4 and drawer.tabs.size()==4,"four real management pages")
 	ck(scene.session.last_state.humans==5 and scene.rows.size()==5,"five actual native founders")
 	# Top controls may gain a second time row; test a real increased top
 	# rectangle in addition to the original scene's current responsive height.
@@ -57,12 +57,12 @@ func run()->void:
 		ck(drawer.scroll.size.y>30,"scroll body retains useful height "+str(screen))
 		ck(drawer.panel.size.x<=380,"bounded sidebar width "+str(screen))
 		var hash:String=scene.session.last_state.hash
-		for i in [0,1,2]:
+		for i in [0,1,2,3]:
 			var b:Button=drawer.tabs[i]
 			ck(inside(b,bounds) and b.size.y>=48,"touch-sized tabs "+str(screen))
 			await click(scene,b,func():return drawer.active_page==i)
 			ck(drawer.active_page==i,"actual tab click "+str(i)+" "+str(screen))
-			for j in 3:ck(drawer.pages[j].visible==(i==j),"only selected management page shown")
+			for j in 4:ck(drawer.pages[j].visible==(i==j),"only selected management page shown")
 			if i==0:ck(scene._resident_list.is_visible_in_tree() and scene._suggest.is_visible_in_tree() and not scene._autonomy_box.is_visible_in_tree(),"resident controls preserved")
 			if i==1:ck(scene._autonomy_box.is_visible_in_tree() and scene._camp_box.is_visible_in_tree() and scene._supply_button.is_visible_in_tree() and scene._build_button.is_visible_in_tree() and not scene._resident_list.is_visible_in_tree(),"actual settlement controls accessible")
 			if i==2:
@@ -75,6 +75,7 @@ func run()->void:
 					var deadline:=Time.get_ticks_msec()+5000
 					while scene.chunk_detail.is_empty() and Time.get_ticks_msec()<deadline:await process_frame
 					ck(scene.chunk_detail.get("ok",false) and scene._chunk_detail_label.text.contains("Native integer game units"),"terrain shows actual native chunk stock")
+			if i==3:ck(scene.native_recipe_guide.is_visible_in_tree() and scene.native_recipe_guide._offer.disabled,"native recipe guide visible; absent camp blocks proposals")
 		ck(scene.session.last_state.hash==hash,"management navigation and terrain inspection do not change native state")
 		ck(drawer.summary.text.contains("5 humans") and drawer.summary.text.contains("Day 0"),"summary sourced from real native state")
 		await click(scene,drawer.close_button,func():return not drawer.panel.visible)
@@ -85,7 +86,7 @@ func run()->void:
 		ck(scene._camera_focus!=old,"uncovered former sidebar accepts camera drag "+str(screen))
 		ck(scene.session.last_state.hash==hash,"camera does not change authoritative state")
 		await click(scene,drawer.open_button,func():return drawer.panel.visible)
-		ck(drawer.panel.visible and not drawer.open_button.visible and drawer.active_page==2,"reopen restores active page")
+		ck(drawer.panel.visible and not drawer.open_button.visible and drawer.active_page==3,"reopen restores active page")
 		await click(scene,drawer.tabs[0],func():return drawer.active_page==0)
 		# Re-centre the visible world for next iteration, without native mutation.
 		scene.focus_native_cell(Vector2i.ZERO);await frames()

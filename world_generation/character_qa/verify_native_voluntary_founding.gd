@@ -15,6 +15,7 @@ func run()->void:
 	ck(new_button!=null and not new_button.disabled,"Actual new-game UI available")
 	if new_button==null:quit(1);return
 	new_button.pressed.emit()
+	ck(new_button.disabled and not scene._seed.editable,"New-world controls locked once the active native world exists")
 	var initial:Dictionary=scene.session.last_state
 	ck(initial.get("ok",false) and initial.get("day",-1)==0 and initial.get("humans",0)==5 and initial.get("records",0)==5,"Five initial human founders, day zero")
 	var policies:Dictionary=scene.session.autonomy_status()

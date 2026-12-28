@@ -60,3 +60,20 @@ checks; children retain age-appropriate clothing and body proportions.
 - 40 Frostbound through Astral Nomad: 7,330–8,624 close / 573–698 mid triangles; 1,008 GLB checks, 600 Blender deformation checks and 605 Godot checks.
 - 61 exact runtime GLBs total 66,147,100 bytes on disk. R0 maximum 10,000, R1 maximum 1,000; six-pack cache, eight close characters and 130k active actor triangle hard ceilings. Profile-level budgets are lower. These are ceilings, not measured physical Android FPS or memory residency.
 - Authored source files and actual review images reside in the Blender and QA directories. Each existing ID remains one primary, no counts accrue from refinement, variants or shared art. Mid-tier static models are not falsely described as animated.
+
+## Early human life stages
+
+Added 12 separately authored age-appropriate human models, four each for
+infant (resting/breathing only), young child and adolescent. Fully clothed
+original proportions, PBR and authored eligible motions; no biological
+identity derived from the presentation-body selector. All 126 earlier
+visual definitions and five founder mappings remain byte-equivalent rows.
+Total now 138 checked archetypes/68 groups, 73 exact GLB packs and 71,633,956
+source bytes. Stage 0 and currently unsupported native species are still
+explicitly unbound. Existing actual native fixture's 37 identities survive
+unchanged; 1/2/4 stage mapping tested using labeled native-shaped test rows,
+not newly fabricated canonical births.
+
+Verified 1,177 binary, 336 Blender, 344 dedicated Godot, 2,572 full visual,
+322 render budget, 21 active budget and 138 native presentation checks;
+4,910 assertions passed. See [detailed early-life art QA](citizen_human_early_life_status.md).

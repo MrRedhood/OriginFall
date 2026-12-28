@@ -6,6 +6,7 @@ real buttons via adb, using screen centers observed from the developer preview p
 """
 import argparse
 import json
+import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -70,6 +71,42 @@ def screenshot(path):
         r=subprocess.run(["adb","exec-out","screencap","-p"],stdout=out,stderr=subprocess.PIPE,check=False,timeout=30)
     if r.returncode!=0 or path.stat().st_size<1000:raise RuntimeError("Emulator screenshot failed")
 
+def install_checked_apk(apk,out):
+    """API24 predates modern install streaming. Separate transfer and PM work.
+    Record both durations and guest capacity; fail explicitly at either stage.
+    Only called after dedicated-emulator/API/ABI verification in main().
+    """
+    remote='/data/local/tmp/originfall-ci.apk'
+    stats={'host_bytes':apk.stat().st_size,'method':'adb_push_then_pm_install'}
+    receipt=out/'install.json'
+    (out/'guest-data-disk.txt').write_text(shell('df','/data',timeout=30,check=False))
+    start=time.monotonic()
+    try:
+        # Large API24 APKs can spend several minutes in transfer or extraction.
+        # No streaming ambiguity, no hidden retries, and no success on timeout.
+        adb('push',apk,remote,timeout=600)
+        stats['transfer_s']=round(time.monotonic()-start,3)
+        remote_bytes=shell('wc','-c',remote,timeout=30).split()[0]
+        if not remote_bytes.isdigit() or int(remote_bytes)!=stats['host_bytes']:
+            raise RuntimeError('APK guest transfer size mismatch')
+        stats['guest_bytes']=int(remote_bytes)
+        stage=time.monotonic()
+        output=shell('pm','install','-r',remote,timeout=720)
+        stats['package_manager_s']=round(time.monotonic()-stage,3)
+        stats['package_manager_result']=output[-400:]
+        if 'Success' not in output.splitlines():
+            raise RuntimeError('APK install did not report Success: '+output[-300:])
+        if not shell('pm','path',APP,timeout=30).startswith('package:'):
+            raise RuntimeError('Package not installed after package manager response')
+        stats['ok']=True
+    except Exception as exc:
+        stats.update(ok=False,error=str(exc))
+        raise
+    finally:
+        receipt.write_text(json.dumps(stats,indent=2))
+        try:shell('rm','-f',remote,timeout=30,check=False)
+        except Exception as exc:(out/'install-cleanup-error.txt').write_text(str(exc))
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--apk",type=Path,required=True)
@@ -103,8 +140,9 @@ def main():
         if shell("pm","list","packages",APP).strip():
             result=adb("uninstall",APP,check=False)
             if "Success" not in result:raise RuntimeError("Failed to remove prior CI-only package")
-        result=adb("install",a.apk,timeout=180)
-        if "Success" not in result:raise RuntimeError("APK install did not report Success")
+        with a.apk.open("rb") as f:
+            if hashlib.file_digest(f,"sha256").hexdigest()!=static.get("sha256"):raise RuntimeError("APK differs from checked artifact")
+        install_checked_apk(a.apk,a.output)
         adb("logcat","-c")
         shell("am","start","-W","-n",APP+"/"+static["launcher_activity"],timeout=120)
         start=time.monotonic()

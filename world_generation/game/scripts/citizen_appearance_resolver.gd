@@ -6,7 +6,8 @@ const SCHEMA:=1
 const MAX_REGISTRY_BYTES:=1024*1024
 const MAX_ARCHETYPES:=512
 const MAX_VISIBLE:=100
-const STAGES:=["adult","child","elder"]
+const STAGES:=["adult","child","elder","infant","young-child","adolescent"]
+const EARLY_HUMAN_STAGES:=["infant","young-child","adolescent"]
 const SEXES:=["male","female"]
 const TIERS:=["R0","R1","R2"]
 const R0_TRIANGLES:=10000 # close inspection only
@@ -64,6 +65,7 @@ func configure(raw:Variant)->bool:
 	if raw.archetypes.is_empty() or raw.archetypes.size()>MAX_ARCHETYPES:return _fail("Invalid archetype count")
 	for a in raw.archetypes:
 		if not a is Dictionary or not _safe_species(a.get("species_id")) or a.get("stage") not in STAGES or a.get("sex") not in SEXES or not _whole(a.get("variant"),1,99):return _fail("Invalid canonical visual key")
+		if a.stage in EARLY_HUMAN_STAGES and a.species_id!="SPC-000001":return _fail("No approved nonhuman early-life model")
 		var id:String="CIT-%s-%s-%s-%02d"%[a.species_id,a.stage,a.sex,int(a.variant)]
 		if a.get("id")!=id or rows.has(id) or not a.get("lods") is Dictionary or not a.lods.has("R0"):return _fail("Duplicate or invalid asset ID")
 		for tier in a.lods:
@@ -72,6 +74,9 @@ func configure(raw:Variant)->bool:
 			var limit:int=triangle_limit(tier)
 			if not m is Dictionary or not _safe_asset_path(m.get("path")) or not _bounded_token(m.get("node")) or not _whole(m.get("triangles"),1,limit):return _fail("Invalid visual tier or triangle budget")
 			if not m.get("animations",[]) is Array or m.get("animations",[]).size()>8:return _fail("Invalid animation metadata")
+			# Infants have only authored resting/breathing motion. Do not permit
+			# a walking clip or heavier/older fallback through registry metadata.
+			if a.stage=="infant" and m.get("animations",[]) != (["idle_rest_breathing"] if tier in ["R0","R1"] else []):return _fail("Infant animation must be resting only")
 			for clip in m.get("animations",[]):
 				if not _bounded_token(clip):return _fail("Invalid animation key")
 			if m.has("visible_mesh") and not _bounded_token(m.visible_mesh):return _fail("Invalid selected mesh")

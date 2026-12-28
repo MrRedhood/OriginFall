@@ -1,0 +1,880 @@
+{
+  "schema": 1,
+  "scope": "Original clothed human early-life visual archetypes; presentation labels do not infer biology. Infants rest only. Existing citizen IDs untouched.",
+  "records": [
+    {
+      "id": "CIT-SPC-000001-infant-male-01",
+      "species_id": "SPC-000001",
+      "stage": "infant",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 0.58,
+      "visual_dimensions_m": [
+        0.2274,
+        0.6148,
+        0.1576
+      ],
+      "body_frame": 0.11,
+      "rig_family": "human_infant_rest_v1",
+      "rig_node": "CIT-SPC-000001-infant-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-infant-male-01__R0",
+        "CIT-SPC-000001-infant-male-01__R1"
+      ],
+      "triangles": [
+        4262,
+        476
+      ],
+      "clips": [
+        "idle_rest_breathing"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-infant-male-01_woven_overgarment",
+        "CIT-SPC-000001-infant-male-01_skin",
+        "CIT-SPC-000001-infant-male-01_trouser",
+        "CIT-SPC-000001-infant-male-01_hair",
+        "CIT-SPC-000001-infant-male-01_lip",
+        "CIT-SPC-000001-infant-male-01_cloth_seam"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-infant-male-01_woven_overgarment",
+          "CIT-SPC-000001-infant-male-01_trouser",
+          "CIT-SPC-000001-infant-male-01_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-male-01.glb",
+      "sha256": "896105c5103b466a63e2ac94082653663c7616cc8bfbcce2bfe9bbbd9b1071fe",
+      "bytes": 287392,
+      "r0_position_sha256": "82252ab329c04ceac5337093bc9505c50995772669627490ec24b65fe743c41c",
+      "blended_weight_vertices": [
+        138,
+        12
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-infant-male-02",
+      "species_id": "SPC-000001",
+      "stage": "infant",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 0.63,
+      "visual_dimensions_m": [
+        0.247,
+        0.6678,
+        0.1721
+      ],
+      "body_frame": 0.11,
+      "rig_family": "human_infant_rest_v1",
+      "rig_node": "CIT-SPC-000001-infant-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-infant-male-02__R0",
+        "CIT-SPC-000001-infant-male-02__R1"
+      ],
+      "triangles": [
+        4262,
+        476
+      ],
+      "clips": [
+        "idle_rest_breathing"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-infant-male-02_woven_overgarment",
+        "CIT-SPC-000001-infant-male-02_skin",
+        "CIT-SPC-000001-infant-male-02_trouser",
+        "CIT-SPC-000001-infant-male-02_lip",
+        "CIT-SPC-000001-infant-male-02_cloth_seam"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-infant-male-02_woven_overgarment",
+          "CIT-SPC-000001-infant-male-02_trouser",
+          "CIT-SPC-000001-infant-male-02_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-male-02.glb",
+      "sha256": "4f08fd24a27e9bf16ee5ef2e9932bca729495cd38d412cbc0ab4776f130d8338",
+      "bytes": 270232,
+      "r0_position_sha256": "d90581e4984ef629775edc21d454ff31cfde0c8fd02b4a948bac508c1bdda479",
+      "blended_weight_vertices": [
+        119,
+        12
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-infant-female-01",
+      "species_id": "SPC-000001",
+      "stage": "infant",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 0.6,
+      "visual_dimensions_m": [
+        0.2352,
+        0.636,
+        0.1611
+      ],
+      "body_frame": 0.11,
+      "rig_family": "human_infant_rest_v1",
+      "rig_node": "CIT-SPC-000001-infant-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-infant-female-01__R0",
+        "CIT-SPC-000001-infant-female-01__R1"
+      ],
+      "triangles": [
+        4262,
+        476
+      ],
+      "clips": [
+        "idle_rest_breathing"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-infant-female-01_woven_overgarment",
+        "CIT-SPC-000001-infant-female-01_skin",
+        "CIT-SPC-000001-infant-female-01_trouser",
+        "CIT-SPC-000001-infant-female-01_hair",
+        "CIT-SPC-000001-infant-female-01_lip",
+        "CIT-SPC-000001-infant-female-01_cloth_seam"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-infant-female-01_woven_overgarment",
+          "CIT-SPC-000001-infant-female-01_trouser",
+          "CIT-SPC-000001-infant-female-01_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-female-01.glb",
+      "sha256": "423393b331e7f0ab74ae8e4d01afa74d6e12d91d76cf9db08967fa297f5e13b9",
+      "bytes": 287080,
+      "r0_position_sha256": "cc182eaf8fceff868aa2276246f93721c8c74ed19b799f8fe1ca9898f82d963c",
+      "blended_weight_vertices": [
+        138,
+        12
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-infant-female-02",
+      "species_id": "SPC-000001",
+      "stage": "infant",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 0.56,
+      "visual_dimensions_m": [
+        0.2195,
+        0.5936,
+        0.1525
+      ],
+      "body_frame": 0.11,
+      "rig_family": "human_infant_rest_v1",
+      "rig_node": "CIT-SPC-000001-infant-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-infant-female-02__R0",
+        "CIT-SPC-000001-infant-female-02__R1"
+      ],
+      "triangles": [
+        4262,
+        476
+      ],
+      "clips": [
+        "idle_rest_breathing"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-infant-female-02_woven_overgarment",
+        "CIT-SPC-000001-infant-female-02_skin",
+        "CIT-SPC-000001-infant-female-02_trouser",
+        "CIT-SPC-000001-infant-female-02_lip",
+        "CIT-SPC-000001-infant-female-02_cloth_seam"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-infant-female-02_woven_overgarment",
+          "CIT-SPC-000001-infant-female-02_trouser",
+          "CIT-SPC-000001-infant-female-02_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-female-02.glb",
+      "sha256": "6ba8a480208fa69d84144257e269867fbe2b611ed6f65041129413b48d1bf87a",
+      "bytes": 269972,
+      "r0_position_sha256": "762b8bd3160f0705aa480901f877f97422a872935cb1d46857b19514450148a6",
+      "blended_weight_vertices": [
+        119,
+        12
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-young-child-male-01",
+      "species_id": "SPC-000001",
+      "stage": "young-child",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 0.91,
+      "visual_dimensions_m": [
+        0.3078,
+        0.1747,
+        0.9127
+      ],
+      "body_frame": 0.10404,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-young-child-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-young-child-male-01__R0",
+        "CIT-SPC-000001-young-child-male-01__R1"
+      ],
+      "triangles": [
+        8294,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-young-child-male-01_woven_overgarment",
+        "CIT-SPC-000001-young-child-male-01_skin",
+        "CIT-SPC-000001-young-child-male-01_leather",
+        "CIT-SPC-000001-young-child-male-01_trouser",
+        "CIT-SPC-000001-young-child-male-01_hair",
+        "CIT-SPC-000001-young-child-male-01_eye",
+        "CIT-SPC-000001-young-child-male-01_iris",
+        "CIT-SPC-000001-young-child-male-01_fastener",
+        "CIT-SPC-000001-young-child-male-01_lip",
+        "CIT-SPC-000001-young-child-male-01_cloth_seam",
+        "CIT-SPC-000001-young-child-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-young-child-male-01_woven_overgarment",
+          "CIT-SPC-000001-young-child-male-01_trouser",
+          "CIT-SPC-000001-young-child-male-01_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-male-01.glb",
+      "sha256": "4c5135a10c16122bf28de10f34e37b37e908e5466f4172308713181e2e838455",
+      "bytes": 537876,
+      "r0_position_sha256": "1eb38c094b258a60e9d8c13e38078fc294a4aa527ed56e498db39019aded91c9",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-young-child-male-02",
+      "species_id": "SPC-000001",
+      "stage": "young-child",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 0.97,
+      "visual_dimensions_m": [
+        0.3163,
+        0.1869,
+        0.9729
+      ],
+      "body_frame": 0.09792,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-young-child-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-young-child-male-02__R0",
+        "CIT-SPC-000001-young-child-male-02__R1"
+      ],
+      "triangles": [
+        8518,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-young-child-male-02_woven_overgarment",
+        "CIT-SPC-000001-young-child-male-02_skin",
+        "CIT-SPC-000001-young-child-male-02_leather",
+        "CIT-SPC-000001-young-child-male-02_trouser",
+        "CIT-SPC-000001-young-child-male-02_hair",
+        "CIT-SPC-000001-young-child-male-02_eye",
+        "CIT-SPC-000001-young-child-male-02_iris",
+        "CIT-SPC-000001-young-child-male-02_fastener",
+        "CIT-SPC-000001-young-child-male-02_lip",
+        "CIT-SPC-000001-young-child-male-02_cloth_seam",
+        "CIT-SPC-000001-young-child-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-young-child-male-02_woven_overgarment",
+          "CIT-SPC-000001-young-child-male-02_trouser",
+          "CIT-SPC-000001-young-child-male-02_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-male-02.glb",
+      "sha256": "17fa4ac3dc674aae96067daa769809e5f75941cdd6902e722e1a08e9c68501cb",
+      "bytes": 549124,
+      "r0_position_sha256": "939ed43d6a0f0570d0cbc62f1035f8894a7d90084a784b4a0159712e171c6cd0",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-young-child-female-01",
+      "species_id": "SPC-000001",
+      "stage": "young-child",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 0.95,
+      "visual_dimensions_m": [
+        0.3252,
+        0.1831,
+        0.9604
+      ],
+      "body_frame": 0.10608,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-young-child-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-young-child-female-01__R0",
+        "CIT-SPC-000001-young-child-female-01__R1"
+      ],
+      "triangles": [
+        8434,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-young-child-female-01_woven_overgarment",
+        "CIT-SPC-000001-young-child-female-01_skin",
+        "CIT-SPC-000001-young-child-female-01_leather",
+        "CIT-SPC-000001-young-child-female-01_trouser",
+        "CIT-SPC-000001-young-child-female-01_hair",
+        "CIT-SPC-000001-young-child-female-01_eye",
+        "CIT-SPC-000001-young-child-female-01_iris",
+        "CIT-SPC-000001-young-child-female-01_fastener",
+        "CIT-SPC-000001-young-child-female-01_lip",
+        "CIT-SPC-000001-young-child-female-01_cloth_seam",
+        "CIT-SPC-000001-young-child-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-young-child-female-01_woven_overgarment",
+          "CIT-SPC-000001-young-child-female-01_trouser",
+          "CIT-SPC-000001-young-child-female-01_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-female-01.glb",
+      "sha256": "5ee365a1e491a8c2d35d04410df0838261416b1482e91b7630ab89a7126763cc",
+      "bytes": 545452,
+      "r0_position_sha256": "11e04eef649a4117aa6d50fc4225bf2798121b0b8c7cde3f5c8f84d46b92112d",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-young-child-female-02",
+      "species_id": "SPC-000001",
+      "stage": "young-child",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 0.89,
+      "visual_dimensions_m": [
+        0.2956,
+        0.1668,
+        0.8927
+      ],
+      "body_frame": 0.10098,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-young-child-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-young-child-female-02__R0",
+        "CIT-SPC-000001-young-child-female-02__R1"
+      ],
+      "triangles": [
+        8838,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-young-child-female-02_woven_overgarment",
+        "CIT-SPC-000001-young-child-female-02_skin",
+        "CIT-SPC-000001-young-child-female-02_leather",
+        "CIT-SPC-000001-young-child-female-02_trouser",
+        "CIT-SPC-000001-young-child-female-02_hair",
+        "CIT-SPC-000001-young-child-female-02_eye",
+        "CIT-SPC-000001-young-child-female-02_iris",
+        "CIT-SPC-000001-young-child-female-02_fastener",
+        "CIT-SPC-000001-young-child-female-02_lip",
+        "CIT-SPC-000001-young-child-female-02_cloth_seam",
+        "CIT-SPC-000001-young-child-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-young-child-female-02_woven_overgarment",
+          "CIT-SPC-000001-young-child-female-02_trouser",
+          "CIT-SPC-000001-young-child-female-02_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-female-02.glb",
+      "sha256": "cd6947c84927491530c35b32c1a919587c32d3c726946b83287408b269546cdd",
+      "bytes": 566812,
+      "r0_position_sha256": "d96c6b90c5e93a21d2f9a88eb855dc9419e838e993aee3a7c96e30ed4d8b0c4a",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-adolescent-male-01",
+      "species_id": "SPC-000001",
+      "stage": "adolescent",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.49,
+      "visual_dimensions_m": [
+        0.5126,
+        0.2604,
+        1.4945
+      ],
+      "body_frame": 0.10692,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-adolescent-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adolescent-male-01__R0",
+        "CIT-SPC-000001-adolescent-male-01__R1"
+      ],
+      "triangles": [
+        8518,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adolescent-male-01_woven_overgarment",
+        "CIT-SPC-000001-adolescent-male-01_skin",
+        "CIT-SPC-000001-adolescent-male-01_leather",
+        "CIT-SPC-000001-adolescent-male-01_trouser",
+        "CIT-SPC-000001-adolescent-male-01_hair",
+        "CIT-SPC-000001-adolescent-male-01_eye",
+        "CIT-SPC-000001-adolescent-male-01_iris",
+        "CIT-SPC-000001-adolescent-male-01_fastener",
+        "CIT-SPC-000001-adolescent-male-01_lip",
+        "CIT-SPC-000001-adolescent-male-01_cloth_seam",
+        "CIT-SPC-000001-adolescent-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-adolescent-male-01_woven_overgarment",
+          "CIT-SPC-000001-adolescent-male-01_trouser",
+          "CIT-SPC-000001-adolescent-male-01_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-male-01.glb",
+      "sha256": "d44cd1a29fc0d0306c423a70d768fb0e9acb951c301056f84dbcaf552f9faa42",
+      "bytes": 547724,
+      "r0_position_sha256": "c4aad36f48d44ffc111fe83a06506e5872345f8e5a02e177b051efdafa5f4468",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-adolescent-male-02",
+      "species_id": "SPC-000001",
+      "stage": "adolescent",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.58,
+      "visual_dimensions_m": [
+        0.5265,
+        0.2692,
+        1.5847
+      ],
+      "body_frame": 0.10152,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-adolescent-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adolescent-male-02__R0",
+        "CIT-SPC-000001-adolescent-male-02__R1"
+      ],
+      "triangles": [
+        8294,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adolescent-male-02_woven_overgarment",
+        "CIT-SPC-000001-adolescent-male-02_skin",
+        "CIT-SPC-000001-adolescent-male-02_leather",
+        "CIT-SPC-000001-adolescent-male-02_trouser",
+        "CIT-SPC-000001-adolescent-male-02_hair",
+        "CIT-SPC-000001-adolescent-male-02_eye",
+        "CIT-SPC-000001-adolescent-male-02_iris",
+        "CIT-SPC-000001-adolescent-male-02_fastener",
+        "CIT-SPC-000001-adolescent-male-02_lip",
+        "CIT-SPC-000001-adolescent-male-02_cloth_seam",
+        "CIT-SPC-000001-adolescent-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-adolescent-male-02_woven_overgarment",
+          "CIT-SPC-000001-adolescent-male-02_trouser",
+          "CIT-SPC-000001-adolescent-male-02_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-male-02.glb",
+      "sha256": "16b54b6fc1a3f7c622aa8dd7e00455e263699e4bbbd509a716b937bb2e151740",
+      "bytes": 537324,
+      "r0_position_sha256": "4dabaaa67736ca448813c730fc95f48cc1fcec5fd535856e52e14fb4463bef57",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-adolescent-female-01",
+      "species_id": "SPC-000001",
+      "stage": "adolescent",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.53,
+      "visual_dimensions_m": [
+        0.5429,
+        0.271,
+        1.5468
+      ],
+      "body_frame": 0.11232,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-adolescent-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adolescent-female-01__R0",
+        "CIT-SPC-000001-adolescent-female-01__R1"
+      ],
+      "triangles": [
+        8434,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adolescent-female-01_woven_overgarment",
+        "CIT-SPC-000001-adolescent-female-01_skin",
+        "CIT-SPC-000001-adolescent-female-01_leather",
+        "CIT-SPC-000001-adolescent-female-01_trouser",
+        "CIT-SPC-000001-adolescent-female-01_hair",
+        "CIT-SPC-000001-adolescent-female-01_eye",
+        "CIT-SPC-000001-adolescent-female-01_iris",
+        "CIT-SPC-000001-adolescent-female-01_fastener",
+        "CIT-SPC-000001-adolescent-female-01_lip",
+        "CIT-SPC-000001-adolescent-female-01_cloth_seam",
+        "CIT-SPC-000001-adolescent-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-adolescent-female-01_woven_overgarment",
+          "CIT-SPC-000001-adolescent-female-01_trouser",
+          "CIT-SPC-000001-adolescent-female-01_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-female-01.glb",
+      "sha256": "4a7e8d9372884971cd2bbf40e417d8a67032e237a9ebd51f27f6ed480d09d07f",
+      "bytes": 543628,
+      "r0_position_sha256": "32134313a4962687ca898cb9aa4b44ae67400e60b10326eb254b451f2e77a155",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    },
+    {
+      "id": "CIT-SPC-000001-adolescent-female-02",
+      "species_id": "SPC-000001",
+      "stage": "adolescent",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.44,
+      "visual_dimensions_m": [
+        0.4861,
+        0.2438,
+        1.4558
+      ],
+      "body_frame": 0.10368,
+      "rig_family": "hominin_biped_early_life_v1",
+      "rig_node": "CIT-SPC-000001-adolescent-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adolescent-female-02__R0",
+        "CIT-SPC-000001-adolescent-female-02__R1"
+      ],
+      "triangles": [
+        8434,
+        500
+      ],
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adolescent-female-02_woven_overgarment",
+        "CIT-SPC-000001-adolescent-female-02_skin",
+        "CIT-SPC-000001-adolescent-female-02_leather",
+        "CIT-SPC-000001-adolescent-female-02_trouser",
+        "CIT-SPC-000001-adolescent-female-02_hair",
+        "CIT-SPC-000001-adolescent-female-02_eye",
+        "CIT-SPC-000001-adolescent-female-02_iris",
+        "CIT-SPC-000001-adolescent-female-02_fastener",
+        "CIT-SPC-000001-adolescent-female-02_lip",
+        "CIT-SPC-000001-adolescent-female-02_cloth_seam",
+        "CIT-SPC-000001-adolescent-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "cloth": [
+          "CIT-SPC-000001-adolescent-female-02_woven_overgarment",
+          "CIT-SPC-000001-adolescent-female-02_trouser",
+          "CIT-SPC-000001-adolescent-female-02_cloth_seam"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001-early-life.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-female-02.glb",
+      "sha256": "7e3315fd937fd82abe5b7049ad784c1bf550e98ff89fe735dbca5fbce3328d88",
+      "bytes": 544240,
+      "r0_position_sha256": "7bb9eb35e8c6307b7240a37570e71a606a270b203155b943c0e1f9c38645eadb",
+      "blended_weight_vertices": [
+        952,
+        84
+      ],
+      "age_appropriate_fully_clothed": true,
+      "source_sha256": "5d996999668c566b2a7d675598fc42451e0a45f84d0ea7a8d1478992ed3925fa"
+    }
+  ]
+}

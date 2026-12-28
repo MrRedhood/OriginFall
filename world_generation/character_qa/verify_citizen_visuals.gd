@@ -13,7 +13,7 @@ func _run()->void:
 	var r:=Resolver.new()
 	ck(r.load_catalog(),"Exact citizen registry parsed: "+r.error)
 	if not r.valid:quit(1);return
-	ck(r.groups.size()==62,"All 15 species adult/child groups and human elder groups represented")
+	ck(r.groups.size()==68,"All 15 species adult/child groups and human elder + early-life groups represented")
 	ck(r.founders.size()==5,"Only five distinct founder visual bindings")
 	var raw:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/citizen_visual_registry.json"))
 	var invalid:=Resolver.new();var forged:=raw.duplicate(true)

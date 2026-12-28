@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import smoke_integrated_android as smoke
+import smoke_android_preview as common
 
 class InstallTests(unittest.TestCase):
     def run_case(self, size, pm_output, push_failure=False):
@@ -22,7 +23,7 @@ class InstallTests(unittest.TestCase):
                 if args[:2]==('pm','path'):return 'package:/data/app/test.apk'
                 if args[:2]==('rm','-f'):return ''
                 raise AssertionError(args)
-            with patch.object(smoke,'shell',side_effect=shell),patch.object(smoke,'adb') as adb:
+            with patch.object(common,'shell',side_effect=shell),patch.object(common,'adb') as adb:
                 if push_failure:adb.side_effect=subprocess.TimeoutExpired('adb push',600)
                 if size==3 and pm_output=='Success' and not push_failure:
                     smoke.install_checked_apk(apk,root)

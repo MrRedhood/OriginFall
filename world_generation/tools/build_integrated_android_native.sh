@@ -3,10 +3,17 @@
 set -euo pipefail
 [[ $# == 4 ]] || { echo "Usage: $0 OriginAI-checkout OriginFall-source staged-project reports-dir" >&2; exit 2; }
 ai=$(realpath "$1"); source=$(realpath "$2"); project=$(realpath "$3"); reports=$(realpath -m "$4")
-: "${GODOT_BIN:?Set official Godot 4.8 binary}" "${ANDROID_NDK_HOME:?Set pinned NDK}"
+: "${GODOT_BIN:?Set official Godot 4.8 binary}" "${ANDROID_NDK_HOME:?Set pinned NDK}" "${ORIGINAI_REF:?Supply the exact full OriginAI commit from the workflow}"
 [[ "$source" != "$project" && -f "$project/project.godot" && ! -e "$project/native/integrated" ]]
 grep -Eq '^Pkg.Revision = 28\.2\.13676358$' "$ANDROID_NDK_HOME/source.properties"
-[[ "$(git -C "$ai" rev-parse HEAD)" == 0a7eb56d4b4f0c1415020f26e7759e75a86a64ec ]]
+if ! [[ "$ORIGINAI_REF" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "OriginAI reference must be an exact 40-character lowercase commit SHA" >&2; exit 2
+fi
+actual_ref=$(git -C "$ai" rev-parse HEAD)
+if [[ "$actual_ref" != "$ORIGINAI_REF" ]]; then
+  echo "OriginAI checkout identity mismatch: expected $ORIGINAI_REF; got $actual_ref" >&2; exit 1
+fi
+printf 'NATIVE_BUILD_ORIGINAI_REF %s\n' "$actual_ref"
 bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
 mkdir -p "$reports" "$project/native/integrated"/{linux,arm64,arm32,x86_64}
 tmp=$(mktemp -d)
@@ -59,12 +66,12 @@ for extension in canonical workforce; do
     fi
   } > "$config"
 done
-python3 - "$project" "$reports/native-libraries.json" <<'PY'
+python3 - "$project" "$reports/native-libraries.json" "$actual_ref" <<'PY'
 import hashlib,json,pathlib,sys
 root=pathlib.Path(sys.argv[1])/'native/integrated'
 rows={}
 for arch,abi in [('arm64','arm64-v8a'),('arm32','armeabi-v7a'),('x86_64','x86_64')]:
     rows[abi]={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted((root/arch).glob('*.so'))}
     assert set(rows[abi])=={'liboriginai.so','libcanonical.so','libworkforce.so'}
-pathlib.Path(sys.argv[2]).write_text(json.dumps({'schema':1,'originai_ref':'0a7eb56d4b4f0c1415020f26e7759e75a86a64ec','android_api':24,'ndk':'28.2.13676358','libraries':rows},indent=2))
+pathlib.Path(sys.argv[2]).write_text(json.dumps({'schema':1,'originai_ref':sys.argv[3],'android_api':24,'ndk':'28.2.13676358','libraries':rows},indent=2))
 PY

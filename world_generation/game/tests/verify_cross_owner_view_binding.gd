@@ -68,9 +68,11 @@ func run()->void:
 	# Generic external provider is copy-only; it need not implement owner predicates.
 	var external:=ExternalBuildingView.new();external.catalog=correct.visual_catalog();external.rows=correct.render_snapshot(lat,lon,420,48)
 	ck(view.bind_source(external) and view.refresh(lat,lon).ok,"native-style copy-only building provider unchanged")
+	ck(c.get_signal_connection_list("campus_activity").is_empty(),"switching to external view detaches native activity callback")
 	await wait_mesh(view,id,lat,lon)
 	ck(view.view_snapshot().meshes.has(id),"actual external projected mesh")
 	ck(view.bind(a,c) and view.refresh(lat,lon).ok,"rebind actual local provider")
+	ck(c.get_signal_connection_list("campus_activity").size()==1,"exactly one current local activity subscription")
 	var panel=BuildPanel.new();root.add_child(panel)
 	var ctx=func():return {"lat":lat,"lon":lon,"day":0,"techs":["stone_tools"],"era":"Stone Age"}
 	var dispatch=func(cmd):dispatch_count+=1;return c.execute_command(cmd)
