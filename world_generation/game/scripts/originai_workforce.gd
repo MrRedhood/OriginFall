@@ -1,0 +1,163 @@
+extends RefCounted
+## Optional native district. Construction retains ownership of physical buildings.
+## Paths are surveyed walking routes, in radians, from a common district hub.
+## Use arrays of two doubles rather than single-precision Vector2 coordinates.
+const EXTENSION := "res://native/workforce/workforce.gdextension"
+var _session: Object
+var _owner: Object
+var _planet: Object
+var _seed: String
+var _hub: Array
+var _sites := {}
+
+func _call_on(session: Object, payload: Dictionary) -> Dictionary:
+	var result: Variant = JSON.parse_string(session.call("request", JSON.stringify(payload)))
+	if result is Dictionary and result.get("ok") is bool:
+		return result
+	return {"ok":false, "error":"Malformed native response"}
+
+func _point(p: Array) -> bool:
+	return p.size() == 2 and (p[0] is float or p[0] is int) and (p[1] is float or p[1] is int) and is_finite(p[0]) and is_finite(p[1]) and absf(p[0]) <= PI/2 and p[1] >= -PI and p[1] < PI
+
+func _new_session() -> Object:
+	if not ClassDB.class_exists("OriginAIWorkforce"):
+		if not FileAccess.file_exists(EXTENSION):
+			return null
+		GDExtensionManager.load_extension(EXTENSION)
+	if not ClassDB.class_exists("OriginAIWorkforce"):
+		return null
+	return ClassDB.instantiate("OriginAIWorkforce")
+
+func _bound() -> bool:
+	return is_instance_valid(_session) and is_instance_valid(_owner) and is_instance_valid(_planet) and str(_planet.world_seed) == _seed and _owner.matches_view_world(_planet)
+
+func start(owner: Object, planet: Object, hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary) -> bool:
+	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or not _point(hub):
+		return false
+	var candidate := _new_session()
+	if candidate == null:
+		return false
+	var result := _call_on(candidate, {"op":"start","seed":str(planet.world_seed),"region":region,"count":count,"assets":assets,"stores":stores})
+	if not result.ok:
+		return false
+	_owner = owner
+	_planet = planet
+	_seed = str(planet.world_seed)
+	_hub = hub.duplicate()
+	_session = candidate
+	return true
+
+func professions() -> Array:
+	if not _bound():
+		return []
+	return _call_on(_session, {"op":"catalog"}).get("roles", [])
+
+func _length(planet: Object, path: Array) -> int:
+	if path.size() < 2 or path.size() > 128:
+		return -1
+	var total := 0.0
+	for i in range(path.size()):
+		if not path[i] is Array or not _point(path[i]):
+			return -1
+		if i > 0:
+			var a: Array = path[i-1]
+			var b: Array = path[i]
+			total += float(planet.distance_m(a[0],a[1],b[0],b[1]))
+	if not is_finite(total) or total <= 0 or total > 2000:
+		return -1
+	return ceili(total)
+
+func advertise(id: String, role: int, places: int, via: Array = []) -> bool:
+	if not _bound() or not _owner.is_operational(id):
+		return false
+	var serial := id.substr(6).to_int()
+	if serial <= 0 or id != "BUILD-%08d" % serial:
+		return false
+	var b: Dictionary = _owner.get_instance(id)
+	var path := [_hub] + via + [[b.lat,b.lon]]
+	var distance := _length(_planet,path)
+	if distance < 1 or (_sites.has(id) and _sites[id].path != path):
+		return false
+	var vacancy := {"building":serial,"definition":b.definition_id,"profession":role,"places":places,"meters":distance,"open":true}
+	if not _call_on(_session, {"op":"post","vacancy":vacancy}).ok:
+		return false
+	_sites[id] = {"path":path.duplicate(true),"definition":b.definition_id,"open":true}
+	return true
+
+func tick() -> Dictionary:
+	if not _bound():
+		return {"ok":false}
+	for id in _sites:
+		var site: Dictionary = _sites[id]
+		var b: Dictionary = _owner.get_instance(id)
+		var valid: bool = _owner.is_operational(id) and b.get("definition_id") == site.definition and site.path[-1] == [b.lat,b.lon]
+		if valid != site.open:
+			var changed := _call_on(_session,{"op":"availability","building":id.substr(6).to_int(),"open":valid})
+			if not changed.ok:
+				return changed
+			site.open = valid
+	return _call_on(_session, {"op":"tick"})
+
+func _location(path: Array, meters: float) -> Array:
+	for i in range(1,path.size()):
+		var a: Array = path[i-1]
+		var b: Array = path[i]
+		var length := float(_planet.distance_m(a[0],a[1],b[0],b[1]))
+		if length > 0 and meters < length:
+			var t := meters / length
+			return [lerpf(a[0],b[0],t),wrapf(a[1]+wrapf(b[1]-a[1],-PI,PI)*t,-PI,PI)]
+		meters -= length
+	return path[-1].duplicate()
+
+func residents(offset: int, limit: int) -> Dictionary:
+	if not _bound():
+		return {"ok":false}
+	var result := _call_on(_session,{"op":"view","offset":offset,"limit":limit})
+	for row in result.get("rows",[]):
+		row.position_rad = _hub.duplicate()
+		if row.job != null:
+			var id := "BUILD-%08d" % int(row.job.building)
+			if not _sites.has(id):
+				return {"ok":false}
+			row.job.instance_id = id
+			row.position_rad = _location(_sites[id].path,row.job.progress)
+	return result
+
+func checkpoint() -> Dictionary:
+	if not _bound():
+		return {}
+	var saved := _call_on(_session,{"op":"save"})
+	if not saved.ok:
+		return {}
+	return {"version":1,"seed":_seed,"hub":_hub.duplicate(),"sites":_sites.duplicate(true),"hex":saved.hex}
+
+func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
+	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or data.get("version") != 1 or data.get("seed") != str(planet.world_seed):
+		return false
+	if not data.get("hub") is Array or not _point(data.hub) or not data.get("sites") is Dictionary or not data.get("hex") is String:
+		return false
+	var candidate := _new_session()
+	if candidate == null or not _call_on(candidate,{"op":"load","hex":data.hex}).ok:
+		return false
+	var view := _call_on(candidate,{"op":"view","offset":0,"limit":1})
+	if not view.ok or view.get("seed") != str(planet.world_seed):
+		return false
+	var checked := {}
+	for post in view.posts:
+		var id := "BUILD-%08d" % int(post.building)
+		var site: Variant = data.sites.get(id)
+		if not site is Dictionary or not site.get("path") is Array or _length(planet,site.path) != int(post.meters) or site.path[0] != data.hub:
+			return false
+		var b: Dictionary = owner.get_instance(id)
+		if b.get("definition_id") != post.definition or [b.lat,b.lon] != site.path[-1]:
+			return false
+		checked[id] = {"path":site.path.duplicate(true),"definition":post.definition,"open":post.open}
+	if checked.size() != data.sites.size():
+		return false
+	_session = candidate
+	_owner = owner
+	_planet = planet
+	_seed = data.seed
+	_hub = data.hub.duplicate()
+	_sites = checked
+	return true

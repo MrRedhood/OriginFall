@@ -7,6 +7,49 @@
 **Status:** Approved category targets; asset-by-asset acceptance pending.  
 **Policy:** Preserve all previously created assets. This is a prioritized requirements register, **not** an instruction to manufacture filler assets to meet numerical quotas.
 
+## OriginAI profession equipment
+
+36 pending props added after the checkpoint above. All 258 workplace references in the 663-role catalog appear in the completed register. These props lack a named match. Check existing kits and vehicle submeshes before modeling. Reuse compatible parts where possible. Queue keys are planning references only. The workplace column gives one placement example per prop.
+
+| Pending key | Prop | Profession ID and user | Workplace |
+|---|---|---|---|
+| JOB-EQ-001 | Stethoscope | 1 · Doctor | PBL-000039 |
+| JOB-EQ-002 | Blood pressure cuff | 6 · Registered nurse | PBL-000039 |
+| JOB-EQ-003 | Defibrillator | 27 · Critical care nurse | PBL-000039 |
+| JOB-EQ-004 | Examination couch | 1 · Doctor | PBL-000039 |
+| JOB-EQ-005 | Dental chair | 37 · Dentist | PBL-000039 |
+| JOB-EQ-006 | Ultrasound console | 65 · Sonographer | PBL-000039 |
+| JOB-EQ-007 | Dialysis machine | 61 · Nephrologist | PBL-000039 |
+| JOB-EQ-008 | Optometry trial frame | 60 · Optometrist | PBL-000039 |
+| JOB-EQ-009 | Therapy bars | 45 · Physiotherapist | PBL-000039 |
+| JOB-EQ-010 | Audiometer | 48 · Audiologist | PBL-000039 |
+| JOB-EQ-011 | X-ray gantry | 64 · Radiographer | PBL-000039 |
+| JOB-EQ-012 | Pathology microscope | 69 · Pathologist | PBL-000039 |
+| JOB-EQ-013 | Laboratory centrifuge | 84 · Pharmaceutical chemist | PBL-000190 |
+| JOB-EQ-014 | Fire hose reel | 513 · Firefighter | PBL-000134 |
+| JOB-EQ-015 | Fire extinguisher | 516 · Fire prevention inspector | PBL-000134 |
+| JOB-EQ-016 | Theodolite | 284 · Land surveyor | PBL-000148 |
+| JOB-EQ-017 | Survey tripod | 260 · Mine surveyor | BLD-000182 |
+| JOB-EQ-018 | Chalkboard | 548 · Teacher | PBL-000045 |
+| JOB-EQ-019 | Gavel | 527 · Judge | BLD-006861 |
+| JOB-EQ-020 | Cash register | 447 · Cashier | PBL-000071 |
+| JOB-EQ-021 | Barcode scanner | 447 · Cashier | PBL-000071 |
+| JOB-EQ-022 | Postal scale | 484 · Mail sorter | PBL-000057 |
+| JOB-EQ-023 | Mailbag | 484 · Mail sorter | PBL-000057 |
+| JOB-EQ-024 | Broadcast microphone | 616 · Broadcaster | BLD-006981 |
+| JOB-EQ-025 | Mixing console | 617 · Radio presenter | BLD-006981 |
+| JOB-EQ-026 | Optical telescope | 576 · Astronomer | PBL-000052 |
+| JOB-EQ-027 | Weather balloon | 584 · Meteorologist | BLD-006296 |
+| JOB-EQ-028 | Soldering iron | 602 · Radio technician | PBL-000145 |
+| JOB-EQ-029 | Oscilloscope | 329 · Electrical engineer | PBL-000157 |
+| JOB-EQ-030 | Potter's wheel | 296 · Potter | BLD-000040 |
+| JOB-EQ-031 | Wheelchair | 51 · Rehabilitation nurse | PBL-000039 |
+| JOB-EQ-032 | Film camera | 621 · Camera operator | BLD-007031 |
+| JOB-EQ-033 | Violin | 627 · Musician | BLD-007011 |
+| JOB-EQ-034 | Dispatch console | 25 · Emergency dispatcher | PBL-000040 |
+| JOB-EQ-035 | Welding mask | 249 · Welder | PBL-000151 |
+| JOB-EQ-036 | Ambulance stretcher | 24 · Ambulance driver | PBL-000040 |
+
 ## Approved scope
 
 | Category | Target unique functional assets | Existing qualifying assets | Remaining |
