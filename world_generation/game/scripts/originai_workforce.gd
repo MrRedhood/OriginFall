@@ -31,13 +31,13 @@ func _new_session() -> Object:
 func _bound() -> bool:
 	return is_instance_valid(_session) and is_instance_valid(_owner) and is_instance_valid(_planet) and str(_planet.world_seed) == _seed and _owner.matches_view_world(_planet)
 
-func start(owner: Object, planet: Object, hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary) -> bool:
+func start(owner: Object, planet: Object, hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary, mode: String = "low_fantasy") -> bool:
 	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or not _point(hub):
 		return false
 	var candidate := _new_session()
 	if candidate == null:
 		return false
-	var result := _call_on(candidate, {"op":"start","seed":str(planet.world_seed),"region":region,"count":count,"assets":assets,"stores":stores})
+	var result := _call_on(candidate, {"op":"start","mode":mode,"seed":str(planet.world_seed),"region":region,"count":count,"assets":assets,"stores":stores})
 	if not result.ok:
 		return false
 	_owner = owner
@@ -180,3 +180,38 @@ func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
 	_hub = data.hub.duplicate()
 	_sites = checked
 	return true
+
+## A surveyed road graph. Junctions are lat/lon pairs in radians, including
+## the hub and entrance. Each open two-way edge is a pair of array indices.
+## Reuse this graph for multiple vacancies. No direct fallback across gaps.
+func advertise_by_road(id: String, role: int, places: int, junctions: Array, edges: Array) -> bool:
+	if not _bound() or not _owner.is_operational(id) or junctions.size()>8192 or edges.size()>32768:
+		return false
+	var b: Dictionary = _owner.get_instance(id)
+	var source := junctions.find(_hub)
+	var target := junctions.find([b.lat,b.lon])
+	if source<0 or target<0 or source==target:
+		return false
+	var graph := AStar3D.new()
+	# Unit-sphere chord distance avoids a discontinuity at the date line.
+	# Rotate the hub to zero longitude before narrowing to float vectors.
+	for i in junctions.size():
+		var p: Variant = junctions[i]
+		if not p is Array or not _point(p):
+			return false
+		var longitude: float = p[1]-_hub[1]
+		var x := cos(p[0])*cos(longitude)
+		graph.add_point(i,Vector3(x-cos(_hub[0]),cos(p[0])*sin(longitude),sin(p[0])-sin(_hub[0]))*float(_planet.RADIUS_M))
+	for edge in edges:
+		if not edge is Array or edge.size()!=2 or not edge[0] is int or not edge[1] is int:
+			return false
+		if not graph.has_point(edge[0]) or not graph.has_point(edge[1]) or edge[0]==edge[1]:
+			return false
+		graph.connect_points(edge[0],edge[1])
+	var route := graph.get_id_path(source,target)
+	if route.size()<2 or route.size()>128:
+		return false
+	var via := []
+	for i in range(1,route.size()-1):
+		via.append(junctions[route[i]])
+	return advertise(id,role,places,via)

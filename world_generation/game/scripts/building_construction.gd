@@ -846,8 +846,8 @@ func advance_calendar(target_day:int,budget:int)->Dictionary:
 	return _result(true,"",{"day":_day,"work":work,"pending":_day<target_day or pending_work(),"production_clock":int(_stock.clock)})
 
 ## The caller owns this optional simulation and advances it once per game day.
-func create_workforce(hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary) -> RefCounted:
+func create_workforce(hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary, mode: String = "low_fantasy") -> RefCounted:
 	var workforce = preload("res://game/scripts/originai_workforce.gd").new()
-	if workforce.start(self, _world, hub, region, count, assets, stores):
+	if workforce.start(self, _world, hub, region, count, assets, stores, mode):
 		return workforce
 	return null
