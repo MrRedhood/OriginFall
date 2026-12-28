@@ -5,7 +5,7 @@ const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 func _initialize()->void:
 	var catalog=C.new();assert(catalog.valid,catalog.errors)
 	var profiles=P.new(catalog);var rows=profiles.reference_rows();assert(rows.size()==int(profiles.counts().primary_count)+int(profiles.counts().age_variant_count))
-	var tested:=0;var linked:=0;var missing:=0;var recipe_checked:=0;var visual_alias_count:=0
+	var tested:=0;var linked:=0;var missing:=0;var recipe_checked:=0;var visual_alias_count:=0;var ration_count:=0
 	for group in ["PFD","PFS","PRS","APE"]:
 		var shard=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/asset_profiles/"+group+".json"));assert(shard.records is Dictionary)
 		for key in shard.records:
@@ -28,10 +28,15 @@ func _initialize()->void:
 							assert(p.recipes.any(func(line):return str(line).contains(recipe.name)))
 						expected_count+=recipes.size();visual_alias_count+=1
 				else:assert(aliases.is_empty())
+				if key=="PFS-000104":
+					assert(p.resource_id=="camp_fruit_nut_ration" and aliases.is_empty() and p.linked_resources.size()==1)
+					assert(expected_count==2 and p.staged_recipe_links==["camp_prepare_dried_fruit_nut_ration","camp_prepare_fresh_fruit_nut_ration"])
+					assert(p.linked_resources[0].ends_with("(camp_fruit_nut_ration)"))
+					ration_count+=1
 				assert(p.recipes.size()==expected_count)
 			else:
 				assert(p.linked_resources.is_empty() and p.recipes.is_empty());missing+=1
 			tested+=1
-	assert(tested==531 and linked==201 and missing==330 and visual_alias_count==1)
+	assert(tested==532 and linked==202 and missing==330 and visual_alias_count==1 and ration_count==1)
 	print("FOOD_STOCK_PROFILES_GODOT_PASS ",tested," profiles; ",linked," exact resource-backed; ",missing," explicit no canonical link; ",recipe_checked," exact input/output recipe relations; ",rows.size()," search rows; max three profile shards")
 	quit(0)

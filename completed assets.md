@@ -34,7 +34,7 @@
 | Mining-site exteriors | 15 | [Priority Gravemica cave exterior replacement](docs/assets/priority_gravemica_cave_exterior.md) |
 | Poultry products and materials | 19 | [Priority poultry products and materials 006](docs/assets/priority_resources_status_006.md) |
 | Resource and ecology supplements | 15 | [Priority resources and habitat supplements 007–009](docs/assets/priority_resources_status_007_009.md) |
-| Edible resource stocks | 103 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
+| Edible resource stocks | 104 | [Legacy priority edible harvest and processed stock visuals](docs/assets/priority_food_stocks_status.md) |
 | Raw minerals and construction stocks | 83 | [Legacy priority mineral, sediment and construction stocks 010–013](docs/assets/legacy_priority_resources_010_013.md) |
 | Advanced civilian stock | 49 | [APE verified stock](docs/assets/advanced_civilian_stock_001_009_status.md) |
 | Early timber and fibre stock | 8 | [Verified Stone Age stock exteriors](docs/assets/early_timber_fiber_001_status.md) |
@@ -42,7 +42,7 @@
 | Dedicated magic and science campuses | 15 | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
 | Civilian profession equipment | 35 | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
 | Magic physical reference props | 1 | [Verified folio and magic effect references](docs/assets/magic_visuals_status.md) |
-| **TOTAL** | **4239** | **Unique primary IDs; LODs/aliases excluded** |
+| **TOTAL** | **4240** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4784,3 +4784,9 @@ Distinct age-specific visual models and motions; no additional simulated people 
 ✅ All ten named MAG-001–MAG-010 animated reference effects verified; only the folio is a new physical primary. Nine effect-only queue entries and three shared physical anchors do not increase the primary count. No automatic gameplay triggers.
 
 ✅ Optional high-detail coat/geometry refinements: FAU-000029 wild boar, FAU-000030 deer, FAU-000031 rabbit. [Verified close-only variants](docs/assets/early_wildlife_close_coat_status.md); existing three primary IDs unchanged, not counted again.
+
+## Early camp ration stock
+
+| Status | Stable ID | Name | Source |
+|---|---|---|---|
+| ✅ | PFS-000104 | Camp fruit-and-nut ration stock | [Verified original Blender visual and canonical resource mapping](docs/assets/camp_fruit_nut_ration_status.md) |

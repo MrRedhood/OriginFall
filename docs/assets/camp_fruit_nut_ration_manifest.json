@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "PFS-000104",
+  "resource_id": "camp_fruit_nut_ration",
+  "name": "Camp fruit-and-nut ration",
+  "source": "assets/blender/food_stocks/Camp_Fruit_Nut_Ration.blend",
+  "pack": "assets/runtime/food_stocks/Camp_Fruit_Nut_Ration.glb",
+  "lods": {
+    "R0": {
+      "mesh": "PFS-000104_R0",
+      "triangles": 2672,
+      "vertices": 1412,
+      "piece_count": 37,
+      "dimensions_m": [
+        0.38573,
+        0.28616,
+        0.05997
+      ]
+    },
+    "R1": {
+      "mesh": "PFS-000104_R1",
+      "triangles": 688,
+      "vertices": 380,
+      "piece_count": 17,
+      "dimensions_m": [
+        0.382,
+        0.28057,
+        0.06597
+      ]
+    },
+    "R2": {
+      "mesh": "PFS-000104_R2",
+      "triangles": 196,
+      "vertices": 120,
+      "piece_count": 10,
+      "dimensions_m": [
+        0.382,
+        0.286,
+        0.07725
+      ]
+    }
+  },
+  "visual_policy": "Inventory/reference stock serving; no recipe authority, physiology or nutrition claim",
+  "icon": {
+    "pack": "camp_fruit_nut_ration_icon.png",
+    "rect": [
+      0,
+      0,
+      160,
+      160
+    ],
+    "asset_id": "PFS-000104"
+  },
+  "icon_pack": {
+    "repository_path": "assets/icons/food_stocks/camp_fruit_nut_ration_icon.png",
+    "sha256": "721ab9e7a2c12f885361ffa7f817ea30619de79dfeb1ffdfe0e8e0b44593ec54"
+  },
+  "source_sha256": "b9af5bf5cd0b928df6ab2be143f9c95877af383fee0b2230f82aac694991c774",
+  "pack_sha256": "8f3ccaceacfb822f974492485bd82a189f9eb577d33342c551d0745ccf6db67b",
+  "pack_bytes": 848144,
+  "canonical_recipe_ids": [
+    "camp_prepare_dried_fruit_nut_ration",
+    "camp_prepare_fresh_fruit_nut_ration"
+  ],
+  "canonical_catalog_sha256": "869f9f79e1968fff5d0886600f7b76c8a9c2ace2d7f26343b561e4cceb95bafc"
+}

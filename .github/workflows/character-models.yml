@@ -9,6 +9,9 @@ on:
       - 'assets/runtime/citizens/**'
       - 'assets/runtime/magic/**'
       - 'assets/runtime/fauna/close/**'
+      - 'assets/runtime/food_stocks/Camp_Fruit_Nut_Ration.glb'
+      - 'assets/authoring/food_stocks/*camp_ration*'
+      - 'docs/assets/camp_fruit_nut_ration_*'
       - 'assets/authoring/fauna/close_coat/**'
       - 'docs/assets/early_wildlife_close_coat_*'
       - 'assets/authoring/magic/**'
@@ -63,6 +66,13 @@ jobs:
             /assets/runtime/magic/
             /assets/authoring/fauna/close_coat/
             /assets/runtime/fauna/close/
+            /assets/runtime/food_stocks/Camp_Fruit_Nut_Ration.glb
+            /assets/authoring/food_stocks/*camp_ration*
+            /assets/icons/food_stocks/camp_fruit_nut_ration_icon.png
+            /docs/assets/camp_fruit_nut_ration_*
+            /world_generation/character_qa/verify_camp_ration_visual.gd
+            /world_generation/game/tests/verify_food_profiles.gd
+            /world_generation/game/ui/
             /assets/runtime/fauna/WildBoar_mobile.glb
             /assets/runtime/fauna/Deer_mobile.glb
             /assets/runtime/fauna/Rabbit_mobile.glb
@@ -161,6 +171,13 @@ jobs:
           GODOT_BIN="$GODOT_BIN" bash assets/authoring/fauna/close_coat/run_close_coat_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/close-wildlife.log"
           grep -F "CLOSE_COAT_RUNTIME_PASS" "$RUNNER_TEMP/model-reports/close-wildlife.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/close-wildlife.log"; then exit 1; fi
+      - name: Same focused art lane -- exact ration stock and profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$GODOT_BIN" bash assets/authoring/food_stocks/run_camp_ration_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/camp-ration.log"
+          grep -F "RATION_GODOT_PASS" "$RUNNER_TEMP/model-reports/camp-ration.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/camp-ration.log"; then exit 1; fi
       - name: Upload verified model receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -19,12 +19,33 @@ var chunk_queries:=0
 var resident_profile_queries:=0
 var _resident_cache_key:=""
 var _resident_cache:Dictionary={}
+var local_terrain_hash: String=""
+var _local_chunks:Dictionary={}
 
 static func available()->bool:
 	if not ClassDB.class_exists("OriginAICanonicalWorld"):
 		if not FileAccess.file_exists(EXTENSION):return false
 		GDExtensionManager.load_extension(EXTENSION)
 	return ClassDB.class_exists("OriginAICanonicalWorld")
+
+static func local_terrain_available()->bool:
+	if not available():return false
+	var bridge:Object=ClassDB.instantiate("OriginAICanonicalWorld")
+	if bridge==null or not bridge.has_method("request_local"):return false
+	var result:Variant=JSON.parse_string(bridge.call("request","terrain_contract"))
+	return result is Dictionary and result.get("ok",false) and result.get("schema")==1
+
+func is_local_terrain()->bool:return not local_terrain_hash.is_empty()
+
+func chunk_allowed(x:int,y:int)->bool:
+	return not is_local_terrain() or _local_chunks.has(Vector2i(x,y))
+
+static func _valid_local_mask(allowed:Dictionary)->bool:
+	if allowed.size()!=9:return false
+	for y in range(-1,2):
+		for x in range(-1,2):
+			if allowed.get(Vector2i(x,y))!=true:return false
+	return true
 
 func _request_on(bridge: Object,text: String)->Dictionary:
 	if bridge==null:return {"ok":false,"reason":"Native canonical extension unavailable"}
@@ -35,11 +56,16 @@ func _request_on(bridge: Object,text: String)->Dictionary:
 func _request(text:String)->Dictionary:
 	return _request_on(_bridge,text)
 
-func _install(candidate:Object)->Dictionary:
+func _install(candidate:Object,expected_local:String="",allowed:Dictionary={})->Dictionary:
 	var state:=_request_on(candidate,"state")
 	if not state.ok or state.get("scenario")!=0 or state.get("abi")!=20 or not state.get("world_key") is String:
 		return {"ok":false,"reason":"Invalid native canonical state"}
+	var digest:Variant=state.get("local_terrain_hash")
+	if expected_local.is_empty():
+		if digest!=null:return {"ok":false,"reason":"Mapped checkpoint requires explicit geography mode"}
+	elif digest!=expected_local or not _valid_local_mask(allowed):return {"ok":false,"reason":"Mapped source digest or chunk mask mismatch"}
 	_bridge=candidate;world_key=state.world_key;last_state=state.duplicate(true)
+	local_terrain_hash=expected_local;_local_chunks=allowed.duplicate()
 	return state
 
 func start(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
@@ -59,9 +85,20 @@ func start(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
 		if not camp.ok:return {"ok":false,"reason":"Native voluntary reserve policy unavailable"}
 	return _install(candidate)
 
+func start_local(seed:String,payload:String,digest:String,allowed:Dictionary,enable_autonomous_camp:bool=false)->Dictionary:
+	if _bridge!=null or not Adapter._uint64_string(seed,true) or digest.length()!=64 or payload.sha256_text()!=digest or not _valid_local_mask(allowed) or payload.to_utf8_buffer().size()>256*1024 or not local_terrain_available():
+		return {"ok":false,"reason":"Invalid or unavailable verified local source"}
+	var candidate:Object=ClassDB.instantiate("OriginAICanonicalWorld")
+	var result:Variant=JSON.parse_string(candidate.call("request_local",seed+"\n"+payload))
+	if not result is Dictionary or not result.get("ok",false):return {"ok":false,"reason":"Native local source rejected"}
+	if result.get("day")!=0 or result.get("humans")!=5 or result.get("records")!=5 or result.get("local_terrain_hash")!=digest:return {"ok":false,"reason":"Unexpected native mapped arrival"}
+	if enable_autonomous_camp:
+		if not _request_on(candidate,"autonomy 1").ok or not _request_on(candidate,"camp 1").ok:return {"ok":false,"reason":"Native voluntary camp policies unavailable"}
+	return _install(candidate,digest,allowed)
+
 func refresh_state()->Dictionary:
 	var s:=_request("state")
-	if not s.ok or s.get("world_key")!=world_key:return {"ok":false,"reason":"Invalid world state"}
+	if not s.ok or s.get("world_key")!=world_key or s.get("local_terrain_hash")!=(local_terrain_hash if is_local_terrain() else null):return {"ok":false,"reason":"Invalid world state or source digest"}
 	last_state=s.duplicate(true);return s
 
 func step(days:int,budget:int=32)->Dictionary:
@@ -97,8 +134,8 @@ func citizen_page(cursor:String="0",origin:Vector2i=Vector2i(VIEW_MIN,VIEW_MIN))
 
 func chunk(x:int,y:int)->Dictionary:
 	# Actual native addressable chunk limit; presentation owns its own smaller cache.
-	if x< -CHUNK_LIMIT or y< -CHUNK_LIMIT or x>=CHUNK_LIMIT or y>=CHUNK_LIMIT:
-		return {"ok":false,"reason":"Outside native chunk bounds"}
+	if x< -CHUNK_LIMIT or y< -CHUNK_LIMIT or x>=CHUNK_LIMIT or y>=CHUNK_LIMIT or not chunk_allowed(x,y):
+		return {"ok":false,"reason":"Outside native chunk/source bounds"}
 	if last_state.is_empty() or last_state.get("pending_days",1)>0:return {"ok":false,"reason":"Wait for a completed native day"}
 	chunk_queries+=1
 	var receipt:=_request("chunk %d %d"%[x,y])
@@ -135,11 +172,12 @@ func offer_travel(entity_id:String,cell:Vector2i)->Dictionary:
 	return result
 
 func save_checkpoint(directory:String)->Dictionary:
-	if _bridge==null or not directory.is_absolute_path() or directory.contains("\n") or directory.contains("\r"):return {"ok":false,"reason":"Invalid checkpoint directory"}
+	if _bridge==null or is_local_terrain() or not directory.is_absolute_path() or directory.contains("\n") or directory.contains("\r"):return {"ok":false,"reason":"Invalid planar checkpoint directory or mapped mode"}
 	if DirAccess.make_dir_recursive_absolute(directory)!=OK:return {"ok":false,"reason":"Cannot create native checkpoint directory"}
 	return _request("save "+directory)
 
 func load_checkpoint(directory:String)->Dictionary:
+	if is_local_terrain():return {"ok":false,"reason":"Mapped session cannot enter ordinary checkpoint mode"}
 	if not directory.is_absolute_path() or directory.contains("\n") or directory.contains("\r") or not available():return {"ok":false,"reason":"Native checkpoint/extension unavailable"}
 	var candidate:Object=ClassDB.instantiate("OriginAICanonicalWorld")
 	var report:=_request_on(candidate,"load "+directory)
@@ -148,6 +186,23 @@ func load_checkpoint(directory:String)->Dictionary:
 	if not state.ok or state.get("day")!=report.get("day") or state.get("pending_days")!=report.get("pending_days") or state.get("hash")!=report.get("hash"):
 		return {"ok":false,"reason":"Checkpoint receipt mismatch"}
 	var installed:=_install(candidate)
+	if installed.ok:installed["checkpoint"]=report
+	return installed
+
+func save_local_checkpoint(directory:String,digest:String)->Dictionary:
+	if _bridge==null or not is_local_terrain() or digest!=local_terrain_hash or not directory.is_absolute_path() or directory.contains("\n") or directory.contains("\r"):return {"ok":false,"reason":"Invalid mapped checkpoint"}
+	if DirAccess.make_dir_recursive_absolute(directory)!=OK:return {"ok":false,"reason":"Cannot create mapped checkpoint directory"}
+	return _request("save_local "+digest+" "+directory)
+
+func load_local_checkpoint(directory:String,digest:String,allowed:Dictionary)->Dictionary:
+	if _bridge!=null and not is_local_terrain():return {"ok":false,"reason":"Ordinary session cannot enter mapped checkpoint mode"}
+	if not directory.is_absolute_path() or directory.contains("\n") or directory.contains("\r") or digest.length()!=64 or not _valid_local_mask(allowed) or not local_terrain_available():return {"ok":false,"reason":"Mapped checkpoint/source unavailable"}
+	var candidate:Object=ClassDB.instantiate("OriginAICanonicalWorld")
+	var report:=_request_on(candidate,"load_local "+digest+" "+directory)
+	if not report.ok:return report
+	var state:=_request_on(candidate,"state")
+	if not state.ok or state.get("day")!=report.get("day") or state.get("pending_days")!=report.get("pending_days") or state.get("hash")!=report.get("hash") or state.get("local_terrain_hash")!=digest:return {"ok":false,"reason":"Mapped checkpoint/source receipt mismatch"}
+	var installed:=_install(candidate,digest,allowed)
 	if installed.ok:installed["checkpoint"]=report
 	return installed
 
@@ -436,5 +491,32 @@ func _sanitation_write(command:String,actor:String,id:String)->Dictionary:
 	var r:=_request("%s %s %s"%[command,actor,id])
 	if r.ok:
 		if not _production_receipt(r) or not Adapter._uint64_string(r.get("job")) or (command=="sanitation_cancel" and r.job!=id):return {"ok":false,"reason":"Invalid sanitation acknowledgement"}
+		refresh_state()
+	return r
+
+# Native shelter/storage condition receipt, never an independent blueprint owner.
+var construction_queries:=0
+func construction_status(site:String)->Dictionary:
+	if not Adapter._uint64_string(site) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid site or pending native day"}
+	construction_queries+=1
+	var r:=_request("construction_status "+site)
+	if not r.ok:return r
+	var bad:={"ok":false,"reason":"Invalid native construction receipt"}
+	if not _production_receipt(r) or r.get("site")!=site or not Adapter._integer(r.get("x"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(r.get("y"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(r.get("project"),0,2) or not Adapter._integer(r.get("required"),0,12) or not Adapter._integer(r.get("work"),0,int(r.required)) or not _native_counts(r.get("raw"),6):return bad
+	if (r.project==0 and (r.required!=0 or r.work!=0)) or (r.project==1 and r.required!=12) or (r.project==2 and r.required!=8):return bad
+	for k in ["capacity","members"]:
+		if not Adapter._integer(r.get(k),0,4294967295):return bad
+	if not r.get("conditions") is Array or r.conditions.size()!=2:return bad
+	for i in 2:
+		var row:Variant=r.conditions[i]
+		if row==null:continue
+		if not row is Dictionary or row.get("kind")!=i+1 or not Adapter._integer(row.get("built_day"),0,int(r.day)) or not Adapter._integer(row.get("last_inspection"),0,int(r.day)) or not Adapter._integer(row.get("durability"),0,100) or not Adapter._integer(row.get("repairs"),0,4294967295) or not _native_counts(row.get("material"),6):return bad
+	return r
+
+func cancel_construction(actor:String,site:String)->Dictionary:
+	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(site) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid construction cancellation or pending native day"}
+	var r:=_request("construction_cancel %s %s"%[actor,site])
+	if r.ok:
+		if not _production_receipt(r) or r.get("site")!=site:return {"ok":false,"reason":"Invalid native cancellation receipt"}
 		refresh_state()
 	return r

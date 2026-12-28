@@ -4,6 +4,8 @@ const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 signal start_requested(seed: int, load_existing: bool)
 signal exit_requested
 signal native_requested
+signal native_mapped_requested
+const NativeSession=preload("res://game/scripts/originai_canonical_session.gd")
 const Storage = preload("res://game/ui/menu_storage.gd")
 const GraphicsPanel = preload("res://game/scripts/preview_quality_panel.gd")
 const UI = preload("res://game/ui/workbench_theme.gd")
@@ -269,6 +271,11 @@ func show_play() -> void:
 	native_button.disabled=not ClassDB.class_exists("OriginAICanonicalWorld")
 	native_card.add_child(native_button)
 	if native_button.disabled:native_card.add_child(_label("Available in a native-enabled build.",14,MUTED))
+	native_card.add_child(_label("Separate mapped-source experiment: actual sphere seed 42891, fixed verified 9.6 km local region. Class-only surface, separate save.",14,MUTED))
+	var mapped_button:=_button("Mapped local experiment",func():native_mapped_requested.emit(),"MappedNativeSettlementButton")
+	mapped_button.disabled=not NativeSession.local_terrain_available()
+	native_card.add_child(mapped_button)
+	if mapped_button.disabled:native_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
 	var listing:Dictionary=storage.list_worlds()
 	body.add_child(_label("Saved independent worlds (%d)"%listing.worlds.size(),23))
 	body.add_child(_label("Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))

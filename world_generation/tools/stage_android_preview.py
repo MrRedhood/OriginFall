@@ -22,7 +22,7 @@ MAX_ICON_PACKS = 32
 MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
 TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
 DATA_ROOT_FILES = {
-    "planet_atlas.bin.gz", "environment_profiles.json", "natural_asset_bindings.json",
+    "planet_atlas.bin.gz", "environment_profiles.json", "natural_asset_bindings.json", "native_local_geography_receipt_v1.json",
     "vegetation_motion_bindings.json", "vegetation_lod_policy.json", "plant_ecology_profiles.json", "production_catalog.json", "site_vegetation_bounds.json",
 }
 GAME_DATA_FILES = {

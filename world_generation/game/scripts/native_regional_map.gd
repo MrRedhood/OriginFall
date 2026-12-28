@@ -15,6 +15,7 @@ const MAX_CACHE=320
 const UNKNOWN=Color("#29343b")
 const NAMES=["Plains","Forest","Hills","Mountains","Rivers","Lakes","Wetlands","Desert","Coast"]
 var checked:Dictionary={}
+var _source_limit:Dictionary={}
 var _lru:Array[Vector2i]=[]
 var _pending:Array[Vector2i]=[]
 var _failed:Dictionary={}
@@ -96,6 +97,7 @@ func reset_world()->void:
 func open_map(key:String,cell:Vector2i,tiles:Dictionary)->bool:
 	if key.is_empty():return false
 	if key!=world_key:reset_world();world_key=key
+	if not _source_limit.is_empty():extent_index=0
 	centre=Vector2i(floori(float(cell.x)/SIDE),floori(float(cell.y)/SIDE))
 	# Reuse already checked native terrain nodes (not their stock), avoiding
 	# duplicate native calls for the local known area.
@@ -117,9 +119,15 @@ func close_map()->void:
 	hide();set_process_input(false);_gesture.reset(true);_pending.clear();_drag_remainder=Vector2.ZERO
 	closed.emit()
 
+func set_source_limit(mask:Dictionary)->void:
+	_source_limit=mask.duplicate()
+	if not _source_limit.is_empty():extent_index=0
+
 func side_count()->int:return SIDES[extent_index]
 func first_chunk()->Vector2i:return centre-Vector2i.ONE*floori(float(side_count())/2.0)
 func _normalize_centre()->void:
+	if not _source_limit.is_empty():
+		centre=Vector2i(clampi(centre.x,-1,1),clampi(centre.y,-1,1));return
 	var half:=floori(float(side_count())/2.0)
 	centre=Vector2i(clampi(centre.x,-LIMIT+half,LIMIT-1-half),clampi(centre.y,-LIMIT+half,LIMIT-1-half))
 
@@ -143,6 +151,7 @@ func _plan()->void:
 	for y in s:
 		for x in s:
 			var c:=origin+Vector2i(x,y)
+			if not _source_limit.is_empty() and not _source_limit.has(c):continue
 			if checked.has(c):
 				_lru.erase(c);_lru.append(c)
 			else:_pending.append(c)
@@ -160,6 +169,7 @@ func pan_chunks(delta:Vector2i)->bool:
 	_plan();return true
 
 func _zoom(delta:int)->void:
+	if not _source_limit.is_empty():return
 	var next:=clampi(extent_index+delta,0,SIDES.size()-1)
 	if next==extent_index:return
 	extent_index=next;_normalize_centre();_drag_remainder=Vector2.ZERO;_plan()
@@ -280,10 +290,11 @@ func _update(waiting:bool=false,redraw:bool=true)->void:
 	for c in checked:
 		if _tile_visible(c):n+=1
 	var caption:="%.1f × %.1f km • 3.2 km/class tile (32 × 100 m) • %d/%d checked\nCentre chunk (%d, %d) • local markers day %s"%[side_count()*3.2,side_count()*3.2,n,side_count()*side_count(),centre.x,centre.y,"—" if _source_day<0 else str(_source_day)]
+	if not _source_limit.is_empty():caption+=" • Approved mapped area 9.6 km square; border unqueried"
 	if waiting:caption+=" • Pending native day: map queries paused"
 	elif not _failed.is_empty():caption+=" • Unavailable tiles remain unchecked"
 	if _status.text!=caption:_status.text=caption
-	_zoom_in.disabled=extent_index==0;_zoom_out.disabled=extent_index==SIDES.size()-1
+	_zoom_in.disabled=extent_index==0 or not _source_limit.is_empty();_zoom_out.disabled=extent_index==SIDES.size()-1 or not _source_limit.is_empty()
 	if redraw:_canvas.queue_redraw()
 
 func view_snapshot()->Dictionary:

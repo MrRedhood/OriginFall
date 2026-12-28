@@ -15,6 +15,7 @@ const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeConstructionDesk=preload("res://game/scripts/native_construction_desk.gd")
 const NativeWellbeingPanel=preload("res://game/scripts/native_wellbeing_panel.gd")
 const NativeKnowledgePanel=preload("res://game/scripts/native_knowledge_panel.gd")
 const NativeSupplyDesk=preload("res://game/scripts/native_supply_desk.gd")
@@ -108,13 +109,13 @@ var _site_list:OptionButton
 var _site_summary:Label
 var _site_detail:Label
 var _site_view_button:Button
+var native_construction_desk:VBoxContainer
 var native_wellbeing_panel:VBoxContainer
 var native_knowledge_panel:VBoxContainer
 var native_supply_desk:VBoxContainer
 var _resource_choice:OptionButton
 var _supply_amount:SpinBox
 var _supply_button:Button
-var _structure_choice:OptionButton
 var _build_button:Button
 
 static func native_position(cell:Vector2i)->Vector3:
@@ -156,6 +157,7 @@ func _apply_auto_visual_profile()->void:
 		# Native camera spans 3.2 km chunk classes; never use the independent
 		# planet's local camera clipping distance here.
 		Graphics.apply_preferences(graphics_preferences,get_viewport())
+		terrain_stream.set_quality(str(graphics_preferences.profile))
 		if _camera!=null:_schedule_cover()
 		if old_profile!=graphics_preferences.profile and has_method("refresh_native_visual_quality"):
 			call("refresh_native_visual_quality")
@@ -245,9 +247,13 @@ func _build_ui()->void:
 	_resource_choice=native_supply_desk.resource_choice
 	_supply_amount=native_supply_desk.amount
 	_supply_button=native_supply_desk.post_button
-	NativeManagementPanel.heading(stack,"Construction proposal")
-	_structure_choice=NativeManagementPanel.option(stack);_structure_choice.add_item("Basic shelter");_structure_choice.add_item("Basic storage")
-	_build_button=_button(stack,"Propose construction",func():propose_selected(_structure_choice.selected+1))
+	native_construction_desk=NativeConstructionDesk.new();stack.add_child(native_construction_desk)
+	native_construction_desk.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
+		return c,propose_selected,cancel_construction_selected,focus_native_cell)
+	_build_button=native_construction_desk.build_button
 	native_wellbeing_panel=NativeWellbeingPanel.new();stack.add_child(native_wellbeing_panel)
 	native_wellbeing_panel.configure(func():
 		var c:=_onboarding_state()
@@ -364,7 +370,7 @@ func _update_buttons()->void:
 	if _autonomy_box!=null:
 		_autonomy_box.disabled=not active or busy
 		_camp_box.disabled=not active or busy or not _autonomy_box.button_pressed
-		_build_button.disabled=not active or busy or selected_id.is_empty() or selected_site_id.is_empty()
+		if is_instance_valid(native_construction_desk) and native_construction_desk.is_visible_in_tree():native_construction_desk.refresh()
 		if is_instance_valid(native_supply_desk) and native_supply_desk.is_visible_in_tree():native_supply_desk.refresh()
 		_site_view_button.disabled=not active or not settlements.has(selected_site_id)
 
@@ -513,6 +519,7 @@ func _reset_stream()->void:
 	_camera_view_dirty=true
 	chunk_detail.clear();_pending_chunk_detail=null
 	if _chunk_detail_label!=null:_chunk_detail_label.text="Inspect a native chunk for known terrain and stock."
+	terrain_stream.set_quality(str(graphics_preferences.profile))
 	terrain_stream.bind(_terrain_root,session,render_origin_cell)
 	terrain_nodes=terrain_stream.nodes
 	_focus_camera(Vector3.ZERO)
@@ -891,6 +898,11 @@ func propose_selected(kind:int)->Dictionary:
 	var r:=session.propose_build(selected_id,selected_site_id,kind)
 	if r.ok:_refresh_site_state()
 	_message("Native construction proposed; material escrow and voluntary labor required" if r.ok else "Construction proposal rejected: "+str(r));return r
+func cancel_construction_selected()->Dictionary:
+	var r:=session.cancel_construction(selected_id,selected_site_id)
+	if r.ok:_refresh_site_state()
+	_message("Native construction cancelled; reserved materials returned." if r.ok else "Native construction cancellation refused: "+str(r));return r
+
 func _exit_tree()->void:
 	_gestures.reset(true)
 	# ResourceLoader owns one asynchronous citizen pack request. Drain it on

@@ -3497,3 +3497,9 @@ Original exterior character art; names are supplied by OriginAI, not invented by
 | ✅ | FAU-000031 | Rabbit separate close-inspection geometry and original fur/coat PBR |
 
 Original mobile R0/R1 and native animation tracks retained; at most one selected nearby adult uses the optional Close tier in Detail mode. [Source and verification](docs/assets/early_wildlife_close_coat_status.md).
+
+## Early camp food resource visual
+
+| Status | Canonical visual ID | Name | Intended resource |
+|---|---|---|---|
+| ✅ | PFS-000104 | Camp fruit-and-nut ration stock | camp_fruit_nut_ration (exact inventory/guide profile; no food safety/nutrition claim) |

@@ -12,6 +12,7 @@
 
 #define MAX_RESPONSE (64u*1024u)
 #define MAX_REQUEST 4096u
+#define LOCAL_RECEIPT_MAX (256u*1024u)
 #define PAGE_CAP 100u
 #define CELL_LIMIT 20000000
 #define CHUNK_LIMIT 625000
@@ -68,12 +69,31 @@ static int take_world(CanonicalSession *s,OriginAIWorldV20 *w){
 CanonicalSession *canonical_session_create(void){return calloc(1,sizeof(CanonicalSession));}
 void canonical_session_close(CanonicalSession *s){if(s){if(s->world)originai_v20_close(s->world);free(s);}}
 void canonical_response_free(char *p){free(p);}
+/* Optional additive ABI. Existing v20 engines without the new header
+ * continue to support the normal procedural canonical scene. */
+static int local_source_hash(OriginAIWorldV20 *w,uint8_t out[64]){
+#ifdef ORIGINAI_LOCAL_TERRAIN_V1
+    uint32_t st=originai_v20_local_terrain_hash_v1(w,out);
+    if(!st)return 1;
+    return st==ORIGINAI_V20_INVALID?0:-1;
+#else
+    (void)w;(void)out;return 0;
+#endif
+}
+static int hex_hash(const char *text){
+    for(size_t i=0;i<64;i++)if(!((text[i]>='0'&&text[i]<='9')||(text[i]>='a'&&text[i]<='f')))return 0;
+    return 1;
+}
 static void state(CanonicalSession *s,Json *j){
     OriginAIPopulationV20 p;OriginAIExecutionV20 execution;uint8_t hash[64];uint32_t st=originai_v20_population(s->world,&p);
     if(!st)st=originai_v20_execution(s->world,&execution);
     if(!st)st=originai_v20_hash(s->world,hash);
     if(st){fail(j,st);return;}
-    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"scenario\":0,\"abi\":20,\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"living\":%"PRIu32",\"humans\":%"PRIu32",\"records\":%"PRIu32",\"game_over\":%s,\"tiers\":",s->token,p.completed_day,p.pending_days,p.living_entities,p.living_humans,p.total_records,p.game_over?"true":"false");u32s(j,p.tiers,5);add(j,",\"loaded_chunks\":%"PRIu32",\"chunk_cache_limit\":%"PRIu32",\"hash\":",execution.loaded_chunks,execution.chunk_cache_limit);quoted(j,hash,64);add(j,"}");
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"scenario\":0,\"abi\":20,\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"living\":%"PRIu32",\"humans\":%"PRIu32",\"records\":%"PRIu32",\"game_over\":%s,\"tiers\":",s->token,p.completed_day,p.pending_days,p.living_entities,p.living_humans,p.total_records,p.game_over?"true":"false");u32s(j,p.tiers,5);add(j,",\"loaded_chunks\":%"PRIu32",\"chunk_cache_limit\":%"PRIu32",\"hash\":",execution.loaded_chunks,execution.chunk_cache_limit);quoted(j,hash,64);
+    uint8_t source[64];int local=local_source_hash(s->world,source);
+    if(local<0){fail(j,2);return;}
+    add(j,",\"local_terrain_hash\":");if(local)quoted(j,source,64);else add(j,"null");
+    add(j,"}");
 }
 static int idle_with_day(CanonicalSession *s,Json *j,uint32_t *day){
     OriginAIPopulationV20 p;uint32_t st=originai_v20_population(s->world,&p);
@@ -350,6 +370,38 @@ static void sanitation_action(CanonicalSession *s,Json *j,char **a,int count,int
     add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"job\":\"%"PRIu64"\"}",s->token,day,cancel?id:job);
 }
 
+/* Native construction at an existing settlement only. The v20 public
+ * snapshot has no task worker/refusal or construction-history query. */
+static void construction_status(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t id;uint32_t day;
+    if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    OriginAISettlementV20 site;OriginAIConditionV20 conditions[2];
+    uint32_t st=originai_v20_settlement(s->world,id,&site);
+    for(uint32_t i=0;!st&&i<2;i++)st=originai_v20_condition(s->world,id,i+1,&conditions[i]);
+    if(st||site.id!=id){fail(j,st?st:2);return;}
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"site\":\"%"PRIu64"\",\"x\":%d,\"y\":%d,\"capacity\":%u,\"members\":%u,\"project\":%u,\"work\":%u,\"required\":%u,\"raw\":",s->token,day,id,site.x,site.y,site.capacity,site.member_count,site.project_kind,site.project_work,site.project_required);
+    u32s(j,site.stock,6);add(j,",\"conditions\":[");
+    for(uint32_t i=0;i<2;i++){
+        OriginAIConditionV20 *r=&conditions[i];
+        unsigned built=i?site.storage:site.shelter;
+        if((!built)!=(!r->present)){fail(j,2);return;}
+        if(i)add(j,",");
+        if(!r->present){add(j,"null");continue;}
+        add(j,"{\"kind\":%u,\"built_day\":%u,\"durability\":%u,\"last_inspection\":%u,\"repairs\":%u,\"material\":",i+1,r->built_day,r->durability,r->last_inspection,r->repairs);
+        u32s(j,r->material,6);add(j,"}");
+    }
+    add(j,"]}");
+}
+static void construction_cancel(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t actor,id;uint32_t day;
+    if(count!=3||!uint64_text(a[1],&actor)||!actor||!uint64_text(a[2],&id)||!id){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    uint32_t st=originai_v20_cancel_build(s->world,actor,id);
+    if(st){fail(j,st);return;}s->next=0;
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"site\":\"%"PRIu64"\"}",s->token,day,id);
+}
+
 /* ABI20 indexed native recipes are distinct from OriginFall's manual catalog.
  * No recipe, stock, skill, consent or facility is created by this projection. */
 #define RECIPE_COUNT 17u
@@ -420,12 +472,19 @@ static void processing_cancel(CanonicalSession *s,Json *j,char **a,int count){
     add(j,"{\"ok\":true,\"job\":\"%"PRIu64"\"}",id);
 }
 
-static void checkpoint(CanonicalSession *s,Json *j,const char *path,int load){
+static void checkpoint(CanonicalSession *s,Json *j,const char *path,int load,const char *expected){
     size_t n=strlen(path);if(n<1||n>2048||path[0]!='/'||strchr(path,'\r')||strchr(path,'\n')){fail(j,1);return;}
     OriginAICheckpointReportV20 r;uint32_t st;
     if(load){if(s->world){fail(j,1);return;}OriginAIWorldV20 *w=NULL;st=originai_v20_checkpoint_load((const uint8_t*)path,(uint32_t)n,&w,&r);
-        if(!st&&!take_world(s,w)){fail(j,ORIGINAI_V20_NOT_CANONICAL);return;}}
-    else {if(!s->world){fail(j,1);return;}st=originai_v20_checkpoint_save(s->world,(const uint8_t*)path,(uint32_t)n,&r);}
+        if(!st){
+            uint8_t digest[64];int local=local_source_hash(w,digest);
+            if(local<0||(expected?(local!=1||memcmp(digest,expected,64)!=0):local!=0)){originai_v20_close(w);fail(j,1);return;}
+            if(!take_world(s,w)){fail(j,ORIGINAI_V20_NOT_CANONICAL);return;}
+        }}
+    else {if(!s->world){fail(j,1);return;}
+        uint8_t digest[64];int local=local_source_hash(s->world,digest);
+        if(local<0||(expected?(local!=1||memcmp(digest,expected,64)!=0):local!=0)){fail(j,1);return;}
+        st=originai_v20_checkpoint_save(s->world,(const uint8_t*)path,(uint32_t)n,&r);}
     if(st){fail(j,st);return;}if(!r.selected_present){fail(j,2);return;}
     add(j,"{\"ok\":true,\"generation\":\"%"PRIu64"\",\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"invalid_peer\":%s,\"hash\":",r.selected.generation,r.selected.completed_day,r.selected.pending_days,r.invalid_peer?"true":"false");
     quoted(j,r.selected.state_hash,64);add(j,"}");
@@ -434,8 +493,21 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     char *out=malloc(MAX_RESPONSE);if(!out)return NULL;Json j={out,0,0};
     if(!s||!input||!len||len>MAX_REQUEST||memchr(input,0,len)){fail(&j,1);return out;}
     char text[MAX_REQUEST+1];memcpy(text,input,len);text[len]='\0';
-    if(!strncmp(text,"save ",5)){checkpoint(s,&j,text+5,0);goto done;}
-    if(!strncmp(text,"load ",5)){checkpoint(s,&j,text+5,1);goto done;}
+    if(!strncmp(text,"save ",5)){checkpoint(s,&j,text+5,0,NULL);goto done;}
+    if(!strncmp(text,"load ",5)){checkpoint(s,&j,text+5,1,NULL);goto done;}
+    if(!strncmp(text,"save_local ",11)||!strncmp(text,"load_local ",11)){
+        char *arg=text+11;size_t available=strlen(arg);
+        if(available<66||arg[64]!=' '||!hex_hash(arg)){fail(&j,1);goto done;}
+        checkpoint(s,&j,arg+65,text[0]=='l',arg);goto done;
+    }
+    if(!strcmp(text,"terrain_contract")){
+#ifdef ORIGINAI_LOCAL_TERRAIN_V1
+        add(&j,"{\"ok\":true,\"schema\":1}");
+#else
+        add(&j,"{\"ok\":true,\"schema\":0}");
+#endif
+        goto done;
+    }
     char *a[7];int n=tokens(text,a,7);if(n<=0){fail(&j,1);goto done;}
     if(!strcmp(a[0],"start")){
         uint64_t seed;if(n!=2||s->world||!uint64_text(a[1],&seed)||originai_v20_version()!=20){fail(&j,1);goto done;}
@@ -461,6 +533,8 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"sanitation_status")){sanitation_status(s,&j,a,n);}
     else if(!strcmp(a[0],"sanitation_offer")){sanitation_action(s,&j,a,n,0);}
     else if(!strcmp(a[0],"sanitation_cancel")){sanitation_action(s,&j,a,n,1);}
+    else if(!strcmp(a[0],"construction_status")){construction_status(s,&j,a,n);}
+    else if(!strcmp(a[0],"construction_cancel")){construction_cancel(s,&j,a,n);}
     else if(!strcmp(a[0],"recipes")){recipes(s,&j,n);}
     else if(!strcmp(a[0],"production_site")){production_site(s,&j,a,n);}
     else if(!strcmp(a[0],"processing_page")){processing_page(s,&j,a,n);}
@@ -487,5 +561,23 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     }else fail(&j,1);
 done:
     if(j.bad)fail(&j,ORIGINAI_V20_CAPACITY);
+    return out;
+}
+
+char *canonical_session_request_local(CanonicalSession *s,const char *input,size_t len){
+    char *out=malloc(MAX_RESPONSE);if(!out)return NULL;Json j={out,0,0};
+#ifdef ORIGINAI_LOCAL_TERRAIN_V1
+    if(!s||s->world||!input||len<3||len>LOCAL_RECEIPT_MAX+21u||memchr(input,0,len)){fail(&j,1);return out;}
+    const char *separator=memchr(input,'\n',len);
+    if(!separator||separator==input||(size_t)(separator-input)>20u){fail(&j,1);return out;}
+    char seed_text[21];size_t seed_len=(size_t)(separator-input);memcpy(seed_text,input,seed_len);seed_text[seed_len]='\0';
+    uint64_t seed;size_t bytes=len-seed_len-1u;
+    if(!uint64_text(seed_text,&seed)||!bytes||bytes>LOCAL_RECEIPT_MAX){fail(&j,1);return out;}
+    OriginAIWorldV20 *w=NULL;uint32_t st=originai_v20_create_local_terrain_v1(seed,(const uint8_t*)(separator+1),(uint32_t)bytes,&w);
+    if(st||!take_world(s,w)){fail(&j,st?st:12);return out;}state(s,&j);
+    if(j.bad)fail(&j,2);
+#else
+    (void)s;(void)input;(void)len;fail(&j,1);
+#endif
     return out;
 }

@@ -405,3 +405,52 @@ pending); strict visual and shader diagnostic gates now reject black
 screens or link errors, instead of equating successful process entry with
 correct rendering. Nine host helper tests cover exact save receipt, all
 ABI attempts/nonzero status, PNG black-pixel metrics and bounded installs.
+
+### Eighth candidate: real sampled local native terrain, construction desk, detailed ration visual
+OriginAI main additive bounded terrain dependency 233b8c8a4656d4804f712eb3b39bb2e0b9f48ede
+(parent calibrated 755e27c), exact host gate exit0: 318 Rust tests, two
+existing ignored, C++3/3, strict Clippy, 2,061 ABI exports, all original
+C consumers plus new opt-in terrain receipt consumer, full prescribed
+release benchmark and 200-module traceability gate. CI 52369411515
+running, no physical Android claim. OriginFall pins this exact dependency,
+both bridges built clean separately against identical native release
+sha256 48768a237408334a8ecfe4e2ddc942773989b15c77c6ba58916a54af7df64b76.
+
+Mapped local explicit experiment uses actual sphere seed 42891, approved
+9,216 sampled 100 m native cell centres, nine adjacent 32×32 native class
+chunks (9.6 km ×9.6 km). All mapped are actual sampled Forest, not invented
+elevation/stock. Native RNG seed20261227; native canonical five founders
+remain original and independently choose movement. Actual seed sample
+revalidation on a bounded worker ~28s host; cancel and back supported,
+separate save path and exact source identity/digest required for restore,
+unmapped/mixed/ocean/saline unavailable and no stock fabricated. Ordinary
+native procedural mode and 10-trillion-km² independent globe unchanged.
+47/47 original actual mapped checks plus 26,154 integrated host checks.
+This is a bounded terrain-authority bridge, not a single whole-planet
+resource economy or physically continuous surface, not a merged save or
+real elevation/physical climate. Generalized seed selection remains a
+separate dependency-ready task.
+
+Native construction desk genuine shelter/storage cards and actual
+settlement-site camera focus, native required stock, stages, condition and
+material escrow, cancellation/refund, no false worker counts or arbitrary
+coordinate placements. Actual canonical shelter partial frame day80
+and refund; re-proposed completed day85 with real existing shell; storage
+day92 capacity100→500 only on completion, actual original exterior model,
+exact hash c7f60ddaeb7766209f6e0e67eee2306511ec62e016ae0f36154a9cf25c1d17a4.
+47/47 new checks, surrounding native regressions pass.
+
+Native terrain original shared mip texture now class-specific optical ground
+hue/grain and restrained relief. No new geometry/query/authority, no exact
+species/elevation invented. Two custom shader entries vs previous six.
+Actual real GLES3.2 class gallery variation improved; identical native state
+hash and 4 chunks/475 cover instances. 25,241 assertions across seven
+regressions. Source plus actual comparison gallery; no physical FPS claim.
+
+One new original Blender independent ration stock art PFS-000104 with
+exact camp_fruit_nut_ration resource/profile/icon, R0/R1/R2 2,672/688/196
+triangles, single 512² PBR set. Original scene and actual exported GLB
+848,144 B, 124 verified art/import checks. No gameplay bridge stock
+duplication, existing generic dried forage appearance remains one alias.
+Both tracking files now 4,240 distinct primary visual IDs, 4,134 noncitizen
+profile entries including 32 juvenile variants, 138 separate citizen models.

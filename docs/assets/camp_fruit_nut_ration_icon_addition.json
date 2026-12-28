@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "packs": {
+    "camp_fruit_nut_ration_icon.png": {
+      "repository_path": "assets/icons/food_stocks/camp_fruit_nut_ration_icon.png",
+      "sha256": "721ab9e7a2c12f885361ffa7f817ea30619de79dfeb1ffdfe0e8e0b44593ec54"
+    }
+  },
+  "assets": {
+    "PFS-000104": {
+      "pack": "camp_fruit_nut_ration_icon.png",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PFS-000104"
+    }
+  },
+  "resources": {
+    "camp_fruit_nut_ration": {
+      "pack": "camp_fruit_nut_ration_icon.png",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PFS-000104"
+    }
+  }
+}

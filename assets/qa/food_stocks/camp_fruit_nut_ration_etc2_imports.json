@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "phase": "verified_actual_etc2_files",
+  "texture_count": 3,
+  "raw_rgba8_equivalent_with_mips": 4194300,
+  "estimated_etc2_upper_bound_with_mips": 1048656,
+  "actual_etc2_ctex_bytes": 524484,
+  "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+  "unchanged_source_glb_sha256": true,
+  "ui_icons_untouched": true,
+  "textures": [
+    {
+      "pack": "ration/Camp_Fruit_Nut_Ration.glb",
+      "image": "ration/Camp_Fruit_Nut_Ration_camp_ration_albedo.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "789211a49a629316b7a2858beb1041a2f4b610a5007d977ae9aacf743fd7b6e0",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Camp_Fruit_Nut_Ration_camp_ration_albedo.png-02beaefed3fad9a4c7081f593fab3bda.etc2.ctex"
+    },
+    {
+      "pack": "ration/Camp_Fruit_Nut_Ration.glb",
+      "image": "ration/Camp_Fruit_Nut_Ration_camp_ration_normal.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "48687b860a66804c03a4e5f5b0c1054bb957752b6cab75bbd204d5e52cda5c2d",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Camp_Fruit_Nut_Ration_camp_ration_normal.png-1c11c101d6999fe30ffe58a4dd6c5fcb.etc2.ctex"
+    },
+    {
+      "pack": "ration/Camp_Fruit_Nut_Ration.glb",
+      "image": "ration/Camp_Fruit_Nut_Ration_camp_ration_roughness.png",
+      "width": 512,
+      "height": 512,
+      "source_sha256": "70aa5a973e97bcc1795857fbc856f443866f2d079242961b0bb07d3106896b0f",
+      "has_alpha": false,
+      "estimated_rgba8_with_mips": 1398100,
+      "etc2_upper_bound_blocks_with_mips": 349552,
+      "actual_etc2_ctex_bytes": 174828,
+      "archive_required_path": "assets/.godot/imported/Camp_Fruit_Nut_Ration_camp_ration_roughness.png-8901ccaf5119716789e0acd8523d2960.etc2.ctex"
+    }
+  ]
+}

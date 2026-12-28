@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "new_primary_count": 1,
+  "id": "PFS-000104",
+  "resource_id": "camp_fruit_nut_ration",
+  "binary_checks": 47,
+  "reopened_blender_checks": 36,
+  "actual_godot_checks": 41,
+  "total_assertions": 124,
+  "actual_food_profile_regression": {
+    "tested": 532,
+    "linked": 202,
+    "unlinked": 330,
+    "exact_recipe_relations": 250,
+    "shared_dried_visual_aliases": 1
+  },
+  "canonical_catalog_sha256": "869f9f79e1968fff5d0886600f7b76c8a9c2ace2d7f26343b561e4cceb95bafc",
+  "pack_bytes": 848144,
+  "source_bytes": 830486,
+  "icon_bytes": 27429,
+  "triangle_counts": {
+    "R0": 2672,
+    "R1": 688,
+    "R2": 196
+  },
+  "actual_mipmapped_etc2_files": 3,
+  "actual_etc2_mip_bytes": 524484,
+  "rgba8_equivalent_with_mips": 4194300,
+  "prior_profile_rows_preserved": 103,
+  "prior_asset_icon_rows_preserved": 406,
+  "prior_resource_icon_rows_preserved": 224,
+  "prior_icon_packs_preserved": 20,
+  "render_review": "Actual final R0, R1, R2 and top renders inspected; dense mixed serving, improved lower tier fullness, exact ground pivots. No real-world preparation, nutrition, shelf-life or measured device FPS claims.",
+  "physical_android_fps": "not verified"
+}

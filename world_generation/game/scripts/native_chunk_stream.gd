@@ -15,8 +15,7 @@ const MAX_STARTUP_QUERIES:=4
 const MAX_PUMP_QUERIES:=1
 const COLORS:=[Color("#66845a"),Color("#304d38"),Color("#93815c"),Color("#686d78"),Color("#426f8b"),Color("#305d83"),Color("#536b60"),Color("#bc9d69"),Color("#8b9b83")]
 const COSTS:=[1,2,2,3,0,0,3,2,1]
-const ROUGHNESS:=[0.88,0.93,0.91,0.87,0.31,0.26,0.73,0.84,0.77]
-const CONTRAST:=[0.55,0.65,0.58,0.48,0.22,0.17,0.36,0.45,0.43]
+const DETAIL_LEVELS:={"low":0,"balanced":1,"high":2}
 var nodes:Dictionary={}
 var wanted:Array[Vector2i]=[]
 var pending:Array[Vector2i]=[]
@@ -30,6 +29,7 @@ var _session:Session
 var _world_key:=""
 var _detail:Texture2D
 var _mesh:PlaneMesh
+var _detail_level:=1
 
 func bind(root:Node3D,session:Session,origin:Vector2i)->void:
 	clear()
@@ -97,16 +97,28 @@ func schedule(focus:Vector3,camera_size:float,aspect:float)->bool:
 			if c not in wanted:_remove(c)
 	return true
 
+# Uniform count is intentionally bounded: one shared original mipmapped
+# texture and one packed vec4. Changing effective quality never queries or
+# rebuilds native chunks; exact phase/class stay fixed on every tile.
+func set_quality(profile:String)->bool:
+	if not DETAIL_LEVELS.has(profile):return false
+	var level:=int(DETAIL_LEVELS[profile])
+	if level==_detail_level:return true
+	_detail_level=level
+	for tile in nodes.values():
+		if not is_instance_valid(tile):continue
+		var m:=tile.material_override as ShaderMaterial
+		var phase:Vector4=m.get_shader_parameter("chunk_phase")
+		phase.w=float(level)
+		m.set_shader_parameter("chunk_phase",phase)
+	return true
+
 func _material(terrain:int,c:Vector2i)->ShaderMaterial:
 	var m:=ShaderMaterial.new();m.shader=Surface
 	m.set_shader_parameter("detail_texture",_detail)
-	m.set_shader_parameter("class_tint",COLORS[terrain-1])
-	m.set_shader_parameter("base_roughness",ROUGHNESS[terrain-1])
-	m.set_shader_parameter("contrast",CONTRAST[terrain-1])
-	m.set_shader_parameter("relief_strength",0.015 if terrain in [5,6] else 0.06)
-	# 720 metres is divisible by both 48m and 8m. Exact integer modulus
-	# keeps texture phase continuous across native chunks and world rebases.
-	m.set_shader_parameter("chunk_phase",Vector2(posmod(c.x*CHUNK_M+CHUNK_M/2,720),posmod(c.y*CHUNK_M+CHUNK_M/2,720)))
+	# 720m is divisible by all 240m/24m/8m shader periods (including
+	# directional grain scales); integer-derived phase survives rebasing.
+	m.set_shader_parameter("chunk_phase",Vector4(posmod(c.x*CHUNK_M+CHUNK_M/2,720),posmod(c.y*CHUNK_M+CHUNK_M/2,720),terrain,_detail_level))
 	return m
 
 func _install(c:Vector2i,receipt:Dictionary)->bool:
