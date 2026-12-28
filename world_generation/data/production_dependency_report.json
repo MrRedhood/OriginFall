@@ -1,6 +1,6 @@
 {
-  "recipe_count": 476,
-  "unique_products": 339,
+  "recipe_count": 484,
+  "unique_products": 340,
   "required_external_stock_ids": [
     "aetherstone",
     "african_mahogany_log",
@@ -202,7 +202,7 @@
     "rhizopus_oligosporus_spore_culture",
     "rhyolite",
     "river_freshwater",
-    "river_gravel",
+    "river_pebble",
     "river_sand",
     "robusta_coffee_bean",
     "rose_hip",
@@ -415,5 +415,5 @@
     }
   ],
   "cycles": [],
-  "uncovered_resource_count": 2029
+  "uncovered_resource_count": 2028
 }

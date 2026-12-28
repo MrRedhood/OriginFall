@@ -15,6 +15,7 @@ const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeSupplyDesk=preload("res://game/scripts/native_supply_desk.gd")
 const NativeRecipeGuide=preload("res://game/scripts/native_recipe_guide.gd")
 const NativeResidentInspector=preload("res://game/scripts/native_resident_inspector.gd")
 const NativeManagementPanel=preload("res://game/scripts/native_management_panel.gd")
@@ -99,6 +100,7 @@ var _site_list:OptionButton
 var _site_summary:Label
 var _site_detail:Label
 var _site_view_button:Button
+var native_supply_desk:VBoxContainer
 var _resource_choice:OptionButton
 var _supply_amount:SpinBox
 var _supply_button:Button
@@ -221,13 +223,15 @@ func _build_ui()->void:
 	_site_detail=Label.new();_site_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_site_detail)
 	_site_view_button=_button(stack,"View selected site",func():
 		if settlements.has(selected_site_id):focus_native_cell(settlements[selected_site_id].native_cell))
-	NativeManagementPanel.heading(stack,"Supply proposal")
-	var supply_row:=HBoxContainer.new();stack.add_child(supply_row)
-	_resource_choice=NativeManagementPanel.option(supply_row)
-	for name in ["Food","Water","Wood","Stone","Fiber","Medicine"]:_resource_choice.add_item(name)
-	_resource_choice.select(2)
-	_supply_amount=NativeManagementPanel.spin(supply_row);_supply_amount.min_value=1;_supply_amount.max_value=100;_supply_amount.value=12
-	_supply_button=_button(stack,"Request supplies",func():post_supply_selected(_resource_choice.selected,int(_supply_amount.value)))
+	native_supply_desk=NativeSupplyDesk.new();stack.add_child(native_supply_desk)
+	native_supply_desk.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
+		return c,post_supply_selected,cancel_supply_selected)
+	_resource_choice=native_supply_desk.resource_choice
+	_supply_amount=native_supply_desk.amount
+	_supply_button=native_supply_desk.post_button
 	NativeManagementPanel.heading(stack,"Construction proposal")
 	_structure_choice=NativeManagementPanel.option(stack);_structure_choice.add_item("Basic shelter");_structure_choice.add_item("Basic storage")
 	_build_button=_button(stack,"Propose construction",func():propose_selected(_structure_choice.selected+1))
@@ -318,8 +322,8 @@ func _update_buttons()->void:
 	if _autonomy_box!=null:
 		_autonomy_box.disabled=not active or busy
 		_camp_box.disabled=not active or busy or not _autonomy_box.button_pressed
-		_supply_button.disabled=not active or busy or selected_id.is_empty() or selected_site_id.is_empty()
-		_build_button.disabled=_supply_button.disabled
+		_build_button.disabled=not active or busy or selected_id.is_empty() or selected_site_id.is_empty()
+		if is_instance_valid(native_supply_desk) and native_supply_desk.is_visible_in_tree():native_supply_desk.refresh()
 		_site_view_button.disabled=not active or not settlements.has(selected_site_id)
 
 func _focus_camera(target:Vector3)->void:
@@ -826,8 +830,15 @@ func post_supply_selected(resource:int,amount:int,priority:int=60)->Dictionary:
 	var r:=session.propose_supply(selected_id,selected_site_id,resource,amount,priority)
 	if r.ok:
 		_tracked_task=r.task
+		if is_instance_valid(native_supply_desk):native_supply_desk.record_task(session.world_key,r.task,selected_site_id,resource)
 		_refresh_site_state()
 	_message("Native supply task posted; workers choose whether to help" if r.ok else "Supply proposal rejected: "+str(r));return r
+
+func cancel_supply_selected(task:String)->Dictionary:
+	var r:=session.cancel_supply(selected_id,task)
+	if r.ok:_refresh_site_state()
+	_message("Native supply request cancelled; delivered stock remains communal." if r.ok else "Native cancellation refused: "+str(r))
+	return r
 
 func propose_selected(kind:int)->Dictionary:
 	var r:=session.propose_build(selected_id,selected_site_id,kind)

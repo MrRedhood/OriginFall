@@ -3,7 +3,7 @@ extends RefCounted
 ## Immutable view/index, independent of current stock authority.
 const PATH:="res://data/production_catalog.json"
 const COMPAT_PATH:="res://data/production_compatibility.json"
-const COMPAT_SHA256:="e6c1619926bab557bbba75132ec2946e7461f500a8dfa26b25404967d523ce4b"
+const COMPAT_SHA256:="0b5ada882172f4ff802fb2b4bcedf68e3765010cd00d81a8bc8eeb9ab363f38d"
 const RECIPE_FIELDS=["id","name","inputs","outputs","loss_units","era","tech","workstation","min_hours","labor_hours","max_workers"]
 var _compatible:Dictionary={}
 var compatibility_errors:Array[String]=[]
@@ -143,7 +143,7 @@ func _load_compatibility()->void:
 	if FileAccess.get_sha256(COMPAT_PATH)!=COMPAT_SHA256:
 		compatibility_errors.append("Historical compatibility manifest fingerprint failed");return
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string(COMPAT_PATH))
-	if not manifest is Dictionary or manifest.get("schema")!=1 or manifest.get("kind")!="verified_additive_ancestors" or not manifest.get("ancestors") is Array or manifest.ancestors.size()>4:
+	if not manifest is Dictionary or manifest.get("schema")!=1 or manifest.get("kind")!="verified_additive_ancestors" or not manifest.get("ancestors") is Array or manifest.ancestors.size()>5:
 		compatibility_errors.append("Historical compatibility manifest contract failed");return
 	var resource_digest:String=JSON.stringify(_data.resources,"",true,true).sha256_text()
 	for a in manifest.ancestors:

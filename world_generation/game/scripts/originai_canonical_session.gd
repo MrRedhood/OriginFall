@@ -202,12 +202,29 @@ func propose_supply(actor:String,site:String,resource:int,amount:int,priority:in
 	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(site) or resource<0 or resource>5 or amount<1 or amount>1000 or priority<0 or priority>100:
 		return {"ok":false,"reason":"Invalid native supply proposal"}
 	var r:=_request("supply %s %s %d %d %d"%[actor,site,resource,amount,priority])
-	if r.ok:refresh_state()
+	if r.ok:
+		if not Adapter._uint64_string(r.get("task")):return {"ok":false,"reason":"Invalid native supply receipt"}
+		refresh_state()
 	return r
 
 func supply_status(task:String)->Dictionary:
 	if not Adapter._uint64_string(task):return {"ok":false,"reason":"Invalid native task"}
-	return _request("supply_status "+task)
+	if last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"status":3,"reason":"Wait for completed native day"}
+	var r:=_request("supply_status "+task)
+	if not r.ok:return r
+	if not _production_receipt(r) or r.get("id")!=task or not Adapter._uint64_string(r.get("site")) or not Adapter._integer(r.get("resource"),0,5) or not Adapter._integer(r.get("state"),1,3) or not Adapter._integer(r.get("priority"),0,100) or not Adapter._integer(r.get("required"),1,1000) or not Adapter._integer(r.get("progress"),0,int(r.required)) or not Adapter._integer(r.get("posted_day"),0,int(r.day)) or not Adapter._integer(r.get("workers"),0,4):
+		return {"ok":false,"reason":"Invalid native supply status"}
+	if int(r.state)!=1 and int(r.workers)!=0:return {"ok":false,"reason":"Closed native task retains workers"}
+	return r
+
+func cancel_supply(actor:String,task:String)->Dictionary:
+	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(task):return {"ok":false,"reason":"Invalid native cancellation IDs"}
+	if last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"status":3,"reason":"Wait for completed native day"}
+	var r:=_request("supply_cancel %s %s"%[actor,task])
+	if r.ok:
+		if not _production_receipt(r) or r.get("task")!=task:return {"ok":false,"reason":"Invalid native cancellation receipt"}
+		refresh_state()
+	return r
 
 # Read-only indexed ABI20 production material/condition/job receipts. No
 # independent catalog amounts, direct gathering, skill setter or labor setter.

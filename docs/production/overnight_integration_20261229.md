@@ -302,3 +302,26 @@ Original Blender source, 11 GLBs 228,216 bytes, 941 art checks (269 actual
 Godot import/clip checks); no native trigger authority. Both trackers
 updated to 4,239 distinct primary visual IDs, 4,133 noncitizen reference
 profiles including 32 juvenile variants, plus 138 citizen archetypes.
+
+### Sixth candidate: actual settlement supply and primitive starter supply chains
+Native supply desk shows only genuine local settlement stock, existing
+shelter/storage and hand-tool requirements, eligible public native orders.
+Priority 85 wood request and priority 20 stone request tested with actual
+voluntary work; first wood delivery on day16, no low-priority stock then,
+cancellation preserves already delivered stock; stone completes day30,
+hash 0514d49b5ad664a317f8a28bfb7a968d9957b84460f2e8f51e1cb609b36eef80.
+49/49 actual native checks, 24-entry local request history, exact ID lookup
+after reload, no global census or fabricated acceptance. No new native
+engine changes. Added physical GUI navigation at 640×320 with actual native
+founder initialization, day advance, exact save/day2/load and close
+inspection, 16/16 checks with exact native day1 hash.
+
+Eight new independent workshop routes at a completed communal hearth:
+small batches of green fuel from existing finite oak/willow/bamboo sources,
+reed fibre and thatch, and grading existing river pebbles into game gravel.
+484 total recipes, 104 Stone Age, 2,368 existing resources, no dependency
+cycles, no new art or resource inflation. Actual finite generated-world
+234/234 recipe-chain tests with genuine completed hearth, construction of
+path and catchment, cancellation, save/reload and era locks. All 484
+transaction fixtures, exact 476 and older compatibility, and 209 station
+tests passed. Separate native and independent ownership preserved.

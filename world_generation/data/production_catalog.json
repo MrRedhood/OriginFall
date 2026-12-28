@@ -32215,11 +32215,149 @@
       "min_hours": 5,
       "labor_hours": 8,
       "max_workers": 2
+    },
+    {
+      "id": "starter_hand_split_oak_log",
+      "name": "Hand-split oak timber and recover bark at communal hearth",
+      "inputs": {
+        "oak_log": 10
+      },
+      "outputs": {
+        "green_firewood": 5,
+        "oak_bark": 2
+      },
+      "loss_units": 3,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 10,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_split_oak_branch",
+      "name": "Prepare a small oak branch fuel bundle at communal hearth",
+      "inputs": {
+        "oak_branch": 5
+      },
+      "outputs": {
+        "green_firewood": 3
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_split_willow_branch",
+      "name": "Prepare a small willow branch fuel bundle at communal hearth",
+      "inputs": {
+        "willow_branch": 5
+      },
+      "outputs": {
+        "green_firewood": 3
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_split_willow_twig",
+      "name": "Prepare a small willow twig fuel bundle at communal hearth",
+      "inputs": {
+        "willow_twig": 5
+      },
+      "outputs": {
+        "green_firewood": 3
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 3,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_split_bamboo_culm",
+      "name": "Prepare a small bamboo culm fuel bundle at communal hearth",
+      "inputs": {
+        "bamboo_culm": 5
+      },
+      "outputs": {
+        "green_firewood": 3
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_small_reed_fiber",
+      "name": "Separate a small reed fiber bundle at communal hearth",
+      "inputs": {
+        "common_reed_culm": 5
+      },
+      "outputs": {
+        "common_reed_fiber": 2
+      },
+      "loss_units": 3,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000031",
+      "min_hours": 3,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_small_reed_thatch",
+      "name": "Bind a small reed thatch package at communal hearth",
+      "inputs": {
+        "common_reed_culm": 5,
+        "common_reed_fiber": 1
+      },
+      "outputs": {
+        "common_reed_thatch": 4
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000031",
+      "min_hours": 3,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_grade_river_gravel",
+      "name": "Hand-grade river pebbles into coarse gravel at communal hearth",
+      "inputs": {
+        "river_pebble": 10
+      },
+      "outputs": {
+        "river_gravel": 7
+      },
+      "loss_units": 3,
+      "era": "Stone Age",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 10,
+      "max_workers": 1
     }
   ],
   "dependency_report": {
-    "recipe_count": 476,
-    "unique_products": 339,
+    "recipe_count": 484,
+    "unique_products": 340,
     "required_external_stock_ids": [
       "aetherstone",
       "african_mahogany_log",
@@ -32421,7 +32559,7 @@
       "rhizopus_oligosporus_spore_culture",
       "rhyolite",
       "river_freshwater",
-      "river_gravel",
+      "river_pebble",
       "river_sand",
       "robusta_coffee_bean",
       "rose_hip",
@@ -32634,6 +32772,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 2029
+    "uncovered_resource_count": 2028
   }
 }

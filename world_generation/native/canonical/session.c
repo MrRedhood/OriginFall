@@ -213,11 +213,23 @@ static void supply_proposal(CanonicalSession *s,Json *j,char **a,int count){
     if(st){fail(j,st);return;}add(j,"{\"ok\":true,\"task\":\"%"PRIu64"\"}",task);
 }
 static void supply_status(CanonicalSession *s,Json *j,char **a,int count){
-    uint64_t id;if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}
-    if(!idle(s,j))return;
+    uint64_t id;uint32_t day;
+    if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
     OriginAISupplyTaskV20 t;uint32_t st=originai_v20_supply_task(s->world,id,&t);
     if(st||t.id!=id){fail(j,st?st:2);return;}
-    add(j,"{\"ok\":true,\"id\":\"%"PRIu64"\",\"site\":\"%"PRIu64"\",\"resource\":%"PRIu32",\"state\":%"PRIu32",\"priority\":%"PRIu32",\"required\":%"PRIu32",\"progress\":%"PRIu32",\"posted_day\":%"PRIu32",\"workers\":%"PRIu32"}",t.id,t.settlement,t.resource,t.state,t.priority,t.required,t.progress,t.posted_day,t.workers);
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"id\":\"%"PRIu64"\",\"site\":\"%"PRIu64"\",\"resource\":%"PRIu32",\"state\":%"PRIu32",\"priority\":%"PRIu32",\"required\":%"PRIu32",\"progress\":%"PRIu32",\"posted_day\":%"PRIu32",\"workers\":%"PRIu32"}",s->token,day,t.id,t.settlement,t.resource,t.state,t.priority,t.required,t.progress,t.posted_day,t.workers);
+}
+static void supply_cancel(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t actor,task;uint32_t day;
+    if(count!=3||!uint64_text(a[1],&actor)||!actor||!uint64_text(a[2],&task)||!task){fail(j,1);return;}
+    if(!idle_with_day(s,j,&day))return;
+    /* The native owner validates that this is an open supply task and
+     * that the selected actor is a living, co-located settlement member.
+     * Already delivered stock stays owned by the settlement. */
+    uint32_t st=originai_v20_cancel_supply(s->world,actor,task);
+    if(st){fail(j,st);return;}s->next=0;
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"task\":\"%"PRIu64"\"}",s->token,day,task);
 }
 
 /* ABI20 indexed native recipes are distinct from OriginFall's manual catalog.
@@ -323,6 +335,7 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"build")){build_proposal(s,&j,a,n);}
     else if(!strcmp(a[0],"supply")){supply_proposal(s,&j,a,n);}
     else if(!strcmp(a[0],"supply_status")){supply_status(s,&j,a,n);}
+    else if(!strcmp(a[0],"supply_cancel")){supply_cancel(s,&j,a,n);}
     else if(!strcmp(a[0],"recipes")){recipes(s,&j,n);}
     else if(!strcmp(a[0],"production_site")){production_site(s,&j,a,n);}
     else if(!strcmp(a[0],"processing_page")){processing_page(s,&j,a,n);}

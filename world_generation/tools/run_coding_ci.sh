@@ -29,9 +29,13 @@ run real-neolithic-road 360 'REAL_NEOLITHIC_DIRT_ROAD' --script res://game/tests
 run path-owner 180 'PEDESTRIAN_PATH_QA' --script res://game/tests/verify_pedestrian_path.gd
 run real-path 360 'REAL_PEDESTRIAN_PATH' --script res://game/tests/verify_real_pedestrian_path.gd
 run placement-review 180 'LIVE_PLACEMENT_REVIEW' --script res://game/tests/verify_live_placement_review.gd
+run screen-geometry 90 'SCREEN_GEOMETRY' --script res://tests/verify_physical_screen_geometry.gd
+run stretched-menu 90 'STRETCHED_MENU_TOUCH' --script res://tests/verify_stretched_menu_touch.gd
+run auto-graphics-unit 90 'AUTO_GRAPHICS_UNIT' --script res://tests/verify_auto_graphics_quality.gd
 run placement-touch 360 'REAL_LIVE_PLACEMENT_TOUCH' --script res://game/tests/verify_real_live_placement_touch.gd
 run building-tickets 240 'BUILDING_TICKET_TESTS' --script res://game/tests/verify_building_ticket_regression.gd
 run cross-owner-view 240 'CROSS_OWNER_VIEW_BINDING' --script res://game/tests/verify_cross_owner_view_binding.gd
+run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
 run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guide.gd
 run independent-session 300 'INDEPENDENT QA' --script res://game/tests/verify_independent_session.gd
