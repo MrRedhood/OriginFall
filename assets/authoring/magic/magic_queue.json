@@ -1,0 +1,82 @@
+[
+  {
+    "queue_id": "MAG-001",
+    "name": "Illuminated research folio",
+    "trigger_reference": "664 \u2022 Research at the Arcane University",
+    "primary_id": "PMC-000256",
+    "effect_id": "VFX-MAG-001",
+    "reused_id": null
+  },
+  {
+    "queue_id": "MAG-002",
+    "name": "Ley charge halo around existing Solarium crystal PRS-000104",
+    "trigger_reference": "665 \u2022 Mana stored at the observatory",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-002",
+    "reused_id": "PRS-000104"
+  },
+  {
+    "queue_id": "MAG-003",
+    "name": "Restoration light",
+    "trigger_reference": "666 \u2022 Successful healing",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-003",
+    "reused_id": null
+  },
+  {
+    "queue_id": "MAG-004",
+    "name": "Crop bloom effect",
+    "trigger_reference": "667 \u2022 Harvest bonus on working farms",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-004",
+    "reused_id": null
+  },
+  {
+    "queue_id": "MAG-005",
+    "name": "Conjured water stream",
+    "trigger_reference": "668 \u2022 Water added to reserves",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-005",
+    "reused_id": null
+  },
+  {
+    "queue_id": "MAG-006",
+    "name": "Engraved tool glow",
+    "trigger_reference": "669 \u2022 Rune forging in an active workshop",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-006",
+    "reused_id": "PMC-000116"
+  },
+  {
+    "queue_id": "MAG-007",
+    "name": "Ward Bastion ring",
+    "trigger_reference": "670 \u2022 Protective ward active",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-007",
+    "reused_id": null
+  },
+  {
+    "queue_id": "MAG-008",
+    "name": "Grove spirit",
+    "trigger_reference": "671 \u2022 Spirit tending a worked grove",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-008",
+    "reused_id": null
+  },
+  {
+    "queue_id": "MAG-009",
+    "name": "Elixir vial rack",
+    "trigger_reference": "672 \u2022 Stored elixir doses",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-009",
+    "reused_id": "APE-000026"
+  },
+  {
+    "queue_id": "MAG-010",
+    "name": "Mana surge pulse",
+    "trigger_reference": "Overload event",
+    "primary_id": null,
+    "effect_id": "VFX-MAG-010",
+    "reused_id": null
+  }
+]

@@ -129,7 +129,7 @@ jobs:
           [libraries]
           linux.x86_64="res://native/canonical/libcanonical.so"
           CFG
-          cp world_generation/native/canonical/{prepare_settlement_fixture.c,verify_settlement.sh,verify_structures.sh} "$project/native/canonical/"
+          cp world_generation/native/canonical/{prepare_settlement_fixture.c,verify_settlement.sh,verify_structures.sh,prepare_population_view_benchmark.c,verify_population_view_benchmark.sh} "$project/native/canonical/"
           echo "ORIGINFALL_TEST_PROJECT=$project" >> "$GITHUB_ENV"
       - name: Actual Godot native and game regression tests
         shell: bash
@@ -142,6 +142,7 @@ jobs:
           GODOT="$GODOT_BIN" sh "$ORIGINFALL_TEST_PROJECT/native/canonical/verify_structures.sh" "$GITHUB_WORKSPACE/_originai" 2>&1 | tee "$RUNNER_TEMP/integration-reports/structure-gameplay.log"
           grep -F "NATIVE_STRUCTURE_PRESENTATION checks=237 failures=0" "$RUNNER_TEMP/integration-reports/structure-gameplay.log"
           if grep -E "SCRIPT ERROR:|^ERROR:|leaked at exit|failures=[1-9]" "$RUNNER_TEMP/integration-reports/structure-gameplay.log"; then exit 1; fi
+          GODOT="$GODOT_BIN" bash "$ORIGINFALL_TEST_PROJECT/native/canonical/verify_population_view_benchmark.sh" "$GITHUB_WORKSPACE/_originai" "$GITHUB_WORKSPACE/world_generation/tools/run_preview_measured.py" "$RUNNER_TEMP/integration-reports/population-view"
       - name: Upload real verification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

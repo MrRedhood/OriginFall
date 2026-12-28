@@ -56,7 +56,7 @@ func run()->void:
 	ck(e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"ordinary real independent owner and ecology")
 	s.set_site_async_generation(false)
 	ck(s.production.inventory_snapshot().is_empty(),"ordinary game begins with no stock")
-	ck(s.construction.definition(PathType.ID)==PathType.definition() and s.construction.definition("BLD-000038").is_empty(),"new Stone Age path only, cart road still unavailable")
+	ck(s.construction.definition(PathType.ID)==PathType.definition() and s.construction.definition(PathType.ROAD_ID)==PathType.road_definition() and not s.construction.assess(PathType.ROAD_ID,w.anchor_lat,w.anchor_lon,0,Session.TECHS,Session.ERA).ok,"Stone Age path remains available; Neolithic road catalog entry is locked")
 	harvest_rivers(w,s)
 	ck(sufficient(s),"actual finite river sources provide two path recipes")
 	if not sufficient(s):quit(1);return

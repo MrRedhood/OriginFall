@@ -94,7 +94,7 @@ func bind_source(source)->bool:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
 		if (not id.begins_with("BLD-") and not id.begins_with("PBL-")) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
-		if id==Footpath.ID:
+		if Footpath.is_route(id):
 			# The one approved gameplay-only terrain surface has no authored pack,
 			# and admits only the explicit read-only path-surface protocol.
 			if d.get("procedural_path")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
@@ -123,6 +123,8 @@ func _valid_number(v)->bool:
 
 func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 	if not raw is Dictionary or raw.get("ok")!=true or raw.get("version")!=API_VERSION or raw.get("world_seed")!=_world_seed or not raw.get("rows") is Array or raw.rows.size()>limit:return {"ok":false}
+	var pending:Variant=raw.get("pending_routes",0)
+	if not _valid_number(pending) or float(pending)!=floorf(float(pending)) or pending<0 or pending+raw.rows.size()>limit or (pending>0 and not _visual_defs.has(Footpath.ROAD_ID)):return {"ok":false}
 	var seen:Dictionary={}
 	var rows:Array=[]
 	for r in raw.rows:
@@ -145,8 +147,8 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			pos.append(float(scalar))
 		seen[id]=true
 		var row:={"id":id,"definition_id":r.definition_id,"status":r.status,"condition":int(r.condition),"distance_m":float(r.distance_m),"position":pos,"orientation_deg":int(orientation)}
-		if r.definition_id==Footpath.ID:
-			if not Footpath.valid_surface(r.get("path_surface")):return {"ok":false}
+		if Footpath.is_route(str(r.definition_id)):
+			if not Footpath.valid_surface(r.get("path_surface"),str(r.definition_id)):return {"ok":false}
 			row["path_surface"]=r.path_surface.duplicate(true)
 		elif r.has("path_surface"):return {"ok":false}
 		if r.has("labor_progress_bp"):
@@ -155,7 +157,7 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			row["labor_progress_bp"]=int(progress)
 		rows.append(row)
 	rows.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else str(a.id)<str(b.id))
-	return {"ok":true,"rows":rows}
+	return {"ok":true,"rows":rows,"pending_routes":int(pending)}
 
 func clear_view()->void:
 	# Godot does not expose request cancellation. Keep ownership of the one
@@ -318,15 +320,15 @@ func _render_footpath(row:Dictionary,pos:Vector3,yaw:float,state:String)->bool:
 		node=MeshInstance3D.new();node.name=key;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(node);_visible_nodes[key]=node
 	# Compare exact bounded sample arrays, not a collision-prone hash; rebasing
 	# changes node position but does not demand a replacement surface.
-	if node.mesh==null or node.get_meta("path_surface",[])!=row.path_surface:
-		var mesh:=Footpath.mesh_from_samples(row.path_surface)
+	if node.mesh==null or node.get_meta("route_definition_id","")!=row.definition_id or node.get_meta("path_surface",[])!=row.path_surface:
+		var mesh:=Footpath.mesh_from_samples(row.path_surface,str(row.definition_id))
 		if mesh==null:return false
-		node.mesh=mesh;node.set_meta("path_surface",row.path_surface.duplicate(true))
+		node.mesh=mesh;node.set_meta("path_surface",row.path_surface.duplicate(true));node.set_meta("route_definition_id",row.definition_id)
 		node.material_override=null
 		_apply_state(node,state)
 	elif str(_last_state.get(key,""))!=state:_apply_state(node,state)
 	node.position=pos;node.rotation.y=yaw
-	_last[key]=Footpath.ID+"_surface";_last_state[key]=state
+	_last[key]=str(row.definition_id)+"_surface";_last_state[key]=state
 	return true
 
 func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
@@ -338,7 +340,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		clear_view()
 		return {"ok":false,"reason":"invalid_building_view_snapshot"}
 	var wanted:Dictionary={}
-	var unresolved:=0
+	var unresolved:=int(result.pending_routes)
 	for row in result.rows:
 		var d:Dictionary=_visual_defs[row.definition_id]
 		var key:=str(row.id)
@@ -346,7 +348,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
-		if row.definition_id==Footpath.ID:
+		if Footpath.is_route(str(row.definition_id)):
 			if not _render_footpath(row,pos,yaw,state):unresolved+=1
 			continue
 		var asset_id:=str(d.id)+"_"+_role(row,d,row.distance_m)

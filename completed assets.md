@@ -41,7 +41,8 @@
 | Citizen visual archetypes | 138 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
 | Dedicated magic and science campuses | 15 | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
 | Civilian profession equipment | 35 | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
-| **TOTAL** | **4238** | **Unique primary IDs; LODs/aliases excluded** |
+| Magic physical reference props | 1 | [Verified folio and magic effect references](docs/assets/magic_visuals_status.md) |
+| **TOTAL** | **4239** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
@@ -4773,3 +4774,11 @@ Distinct age-specific visual models and motions; no additional simulated people 
 | ✅ | PMC-000255 | Ambulance stretcher | [Verified profession prop art](docs/assets/profession_equipment_status.md) |
 
 ✅ JOB-EQ-035 reuses WEA-000151 Welding face shield; already counted, no second primary.
+
+## Magic physical reference prop and cosmetic effects
+
+| Status | Stable ID | Name | Source |
+|---|---|---|---|
+| ✅ | PMC-000256 | Illuminated research folio | [Verified original Blender art](docs/assets/magic_visuals_status.md) |
+
+✅ All ten named MAG-001–MAG-010 animated reference effects verified; only the folio is a new physical primary. Nine effect-only queue entries and three shared physical anchors do not increase the primary count. No automatic gameplay triggers.

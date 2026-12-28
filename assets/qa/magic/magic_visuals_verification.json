@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "new_primary_count": 1,
+  "effect_only_references": 9,
+  "named_queue_count": 10,
+  "effect_clips": 10,
+  "reuse_existing_physical_anchors": 3,
+  "checks": {
+    "binary": 554,
+    "blender_source": 118,
+    "godot_runtime": 269
+  },
+  "total_checks": 941,
+  "previous_completed_ids": 4238,
+  "previous_pmc_profiles_preserved": 241,
+  "previous_icons_preserved": 405,
+  "previous_icon_packs_preserved": 19,
+  "unique_icon_cells": 11,
+  "effect_triangle_range": [
+    108,
+    360
+  ],
+  "folio_triangles": {
+    "R0": 676,
+    "R1": 196
+  },
+  "runtime_bytes": 228216,
+  "source_bytes": 1077844,
+  "icon_bytes": 202802,
+  "physical_android_fps": "not verified",
+  "render_review": "20 actual original effect frames and folio-only render inspected; actual existing crystal/tool/bottle rack composed at reference scale. Corrected double-sided geometry, smoothed arcs and rune-shaped marks near tool surface. Symbolic game-scale art, not a photorealistic particle simulation.",
+  "animation": "10 actual glTF clips with source-authored transforms; Godot preview_motion 2.0417 s imported at 24 fps and tested at 0/.5/1/1.5/2 seconds. No live simulation triggers."
+}

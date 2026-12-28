@@ -21,7 +21,7 @@ var _tab_buttons:Array[Button]=[]
 var _tab_pages:Array[VBoxContainer]=[]
 var _active_tab:=0
 var _tab_scroll:ScrollContainer
-const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths"}
+const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads"}
 var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
@@ -357,15 +357,15 @@ func _open_stock_reference()->void:
 ## still repeats authoritative validation for every command.
 func _site_context()->Dictionary:
 	var c:=_ctx()
-	if _current_def!=Footpath.ID or not c.has("lat") or not c.has("lon") or not _authority.has_method("snap_path_site"):return c
+	if not Footpath.is_route(_current_def) or not c.has("lat") or not c.has("lon") or not _authority.has_method("snap_path_site"):return c
 	# The camera remains the trusted actor location for natural gathering.
 	# A snap changes only the proposed path site, never the actor's coordinates.
 	var result:=c.duplicate(true)
 	result["actor_lat"]=c.lat;result["actor_lon"]=c.lon;result["path_snapped"]=false
 	if _path_snap.button_pressed and (c.lat is int or c.lat is float) and (c.lon is int or c.lon is float):
-		var cache_key:=[float(c.lat),float(c.lon),_orientation_deg,int(_authority.path_layout_revision())]
+		var cache_key:=[float(c.lat),float(c.lon),_orientation_deg,_current_def,int(_authority.path_layout_revision())]
 		if cache_key!=_snap_cache_key:
-			_snap_cache=_authority.snap_path_site(float(c.lat),float(c.lon),_orientation_deg);_snap_cache_key=cache_key
+			_snap_cache=_authority.snap_path_site(float(c.lat),float(c.lon),_orientation_deg,_current_def);_snap_cache_key=cache_key
 		var snap:Dictionary=_snap_cache
 		if snap.get("snapped",false):
 			result.lat=snap.lat;result.lon=snap.lon;result["path_snapped"]=true;result["snap_source_id"]=str(snap.source_id);result["snap_distance_m"]=float(snap.distance_m)
@@ -451,7 +451,7 @@ func _refresh_site()->void:
 	_preview_action.disabled=false
 	_preview_action.text="Resume preview" if _preview_cancelled else "Cancel preview"
 	_clearance_rows=[]
-	_path_snap.visible=_current_def==Footpath.ID and not _preview_cancelled and _active_tab==0 and is_visible_in_tree()
+	_path_snap.visible=Footpath.is_route(_current_def) and not _preview_cancelled and _active_tab==0 and is_visible_in_tree()
 	_clearance_picker.hide()
 	_clearance_detail.hide()
 	_clearance_button.hide()
@@ -492,10 +492,10 @@ func _refresh_site()->void:
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
 	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
-	if _current_def==Footpath.ID:
+	if Footpath.is_route(_current_def):
 		var adjacent:Array=a.get("path_adjacency",[])
 		var maintained:Array=a.get("path_maintained_adjacency",[])
-		_site_label.text+="\nPedestrian path only. Touching segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()]
+		_site_label.text+="\nNeolithic dirt road. Touching road/path segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()] if _current_def==Footpath.ROAD_ID else "\nPedestrian path only. Touching segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()]
 		if bool(ctx.get("path_snapped",false)):_site_label.text+="\nSnapped %.1f m to %s edge."%[float(ctx.get("snap_distance_m",0)),str(ctx.get("snap_source_id",""))]
 		elif _path_snap.button_pressed:_site_label.text+="\nMove within %.1f m of a neighboring path edge to snap."%Footpath.SNAP_RADIUS_M
 	if bool(key.clock_busy):_site_label.text+="\nWaiting for the current calendar work to finish."

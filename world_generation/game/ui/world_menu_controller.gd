@@ -71,6 +71,7 @@ func _return_to_menu() -> void:
 	var returning := world
 	world = null
 	returning.queue_free()
+	storage.apply_graphics(menu.settings,get_viewport())
 	menu.show()
 	menu.show_home()
 

@@ -239,3 +239,66 @@ The native and spherical geographies still are not one authoritative
 planet; native view uses exact regional planar cells, while independent
 mode preserves the 10-trillion-km² spherical atlas. All physical 3 GB
 Android FPS targets remain unverified.
+
+### Real shared-world native-to-visual stress receipt
+
+Developer-only C fixture on actual approved 755e27c native release creates
+shared synthetic worlds of 100, 1,000 and 10,000 NPCs (never canonical
+inhabitants). All remained alive over one day; default native S0 fidelity,
+bounded 512-work steps. Native one-day durations 0.004954, 0.010653 and
+0.126319 seconds respectively on the measured Linux host; exact saves
+20,822 / 182,269 / 1,777,716 bytes and native state hashes preserved across
+snapshot reads and real save/load. Native harness combined peak RSS
+56,940 KiB. Actual view pages 36 / 100 / 100, bounded distinct identities.
+Godot imports exact actor meshes against those actual ABI records; all
+three visual tiers tested, 371/371 assertions, 3.57 seconds whole headless
+harness, 99,772 KiB peak child RSS. 10k world page Performance instantiated
+16 actual actors (16,018 triangles), Balanced/Detail 16 (40,308 triangles),
+bounded six model packs. Not a GPU display, not a claim of rendering
+10,000 detailed citizens concurrently or of physical Android memory/FPS.
+Machine-readable receipt native-population-view-benchmark.json; next
+integration CI executes the exact real fixture, no application synthetic
+scenario exposed.
+
+### Fifth candidate: touch geometry, adaptive visuals and real resident details
+Fourth integrated builds succeeded across ARM64, ARMv7 and x86_64; API24 and
+independent API24/API30 actually installed and rendered the home screen,
+but the ADB Play test failed. Screenshot analysis independently identified
+the actual Play centre (258,88) vs reported logical (365,164); Godot's
+final transform was scale 0.533333 and letterbox origin (64,0).
+Explicit expand and correct root-window final-transform mapping now remove
+the bars, fix safe-area inversion and report physical input positions.
+49/49 geometry and 24/24 actual injected physical GUI touch assertions
+passed on host; the next CI must rerun real Android touch. No Android
+gameplay/FPS pass claimed yet. The prior fourth full independent suite
+passed 129/131; the exact two remaining failures were stale hardcoded
+civilian profile counts after the prop batch and a stale rainwater
+placement review after fixture material credit. The former now tests the
+original 338 plus 36 new checked reference profiles separately; the latter
+explicitly reviews the changed finite stock before the real place action.
+
+Auto graphics starts Android at Performance with default Balanced ceiling,
+sustained latency degradation and conservative recovery without changing
+any simulation state. Legacy/manual settings remain supported. Verified 36
+controller and 61 actual dual-scene checks, plus 15 native actor reuse
+integration assertions. New native presentation reconciles original rigs by
+entity identity, actual appearance and tier; four verified completed-day
+moves played authored one-shot walk in place (not reconstructed routes).
+149 real/fixture assertions, cached pages create zero extra actor builds.
+Resident inspector reads actual public identity/health, task and plan
+information; private thoughts, unavailable physiology or professions not
+invented. 48/48 actual native checks.
+
+Independent Neolithic dirt road BLD-000038: existing asset identity, genuine
+100 x 3 m terrain-following path, 80 pebbles + 200 gravel and 96 crew hours,
+bounded 51 terrain samples/refresh with 64-entry cache. 62 focused + 60 actual
+generated-world checks incl. save/restore and Stone Age bypass rejection.
+Locked in ordinary Stone Age starting game; real era progression remains
+a prerequisite.
+
+Ten named magic reference effects, one new illuminated research folio
+PMC-000256, nine effect-only references and three reused physical anchors.
+Original Blender source, 11 GLBs 228,216 bytes, 941 art checks (269 actual
+Godot import/clip checks); no native trigger authority. Both trackers
+updated to 4,239 distinct primary visual IDs, 4,133 noncitizen reference
+profiles including 32 juvenile variants, plus 138 citizen archetypes.

@@ -2,6 +2,7 @@ extends Node3D
 ## One render-only footprint projected from a *current authoritative site quote*.
 ## No building instance, collision, placement rights or stock changes.
 const MAX_SIDE_M:=2000.0
+const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const COLORS:={"suitable":Color("#8ce3ae"),"conditional":Color("#ffd081"),"prohibited":Color("#ff9185"),"pending":Color("#b6c8d8")}
 var marker:MeshInstance3D
 var orientation_marker:MeshInstance3D
@@ -42,15 +43,18 @@ func show_quote(world,quote:Dictionary,day:int)->bool:
 	# Eight unique perimeter points per ring, not duplicated terrain reads
 	# for adjacent ribbon segments. The inner ring has closed/mitered corners.
 	for i in range(4):
-		for j in range(2):
-			var a:Vector2=edges[i].lerp(edges[(i+1)%4],float(j)/2)
-			var b:Vector2=inner[i].lerp(inner[(i+1)%4],float(j)/2)
+		# Long road quotes follow the same ≤2m terrain resolution as the
+		# actual mesh. Preserve the existing exact geometry for all other sites.
+		var steps:=clampi(ceili(edges[i].distance_to(edges[(i+1)%4])/2.0),2,50) if quote.get("definition_id","")==Routes.ROAD_ID else 2
+		for j in range(steps):
+			var a:Vector2=edges[i].lerp(edges[(i+1)%4],float(j)/steps)
+			var b:Vector2=inner[i].lerp(inner[(i+1)%4],float(j)/steps)
 			var v0:=_at(world,lat,lon,a,day);var v1:=_at(world,lat,lon,b,day)
 			if not v0.is_finite() or not v1.is_finite():clear();return false
 			outer_points.append(v0);inner_points.append(v1)
 	var vertices:=PackedVector3Array()
-	for i in range(8):
-		var next:=(i+1)%8
+	for i in range(outer_points.size()):
+		var next:=(i+1)%outer_points.size()
 		var v0:=outer_points[i];var v1:=outer_points[next];var v2:=inner_points[next];var v3:=inner_points[i]
 		vertices.append_array(PackedVector3Array([v0,v1,v2,v0,v2,v3]))
 

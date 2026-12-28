@@ -16,6 +16,9 @@ var world_key:=""
 var last_state: Dictionary={}
 var error:=""
 var chunk_queries:=0
+var resident_profile_queries:=0
+var _resident_cache_key:=""
+var _resident_cache:Dictionary={}
 
 static func available()->bool:
 	if not ClassDB.class_exists("OriginAICanonicalWorld"):
@@ -82,6 +85,11 @@ func citizen_page(cursor:String="0",origin:Vector2i=Vector2i(VIEW_MIN,VIEW_MIN))
 		decoded["next"]=raw.next
 		decoded["origin"]=origin
 		for row in raw.rows:
+			if not Adapter._integer(row.get("goal"),0,12) or not Adapter._integer(row.get("plan_status"),0,4) or not Adapter._integer(row.get("purpose"),0,12) or not Adapter._integer(row.get("health"),0,100) or not Adapter._integer(row.get("fatigue"),0,100) or not row.get("purpose_continuity") is bool:
+				return {"ok":false,"reason":"Invalid public native objective fields"}
+			for key in ["age","purpose_progress","purpose_required","purpose_review_day"]:
+				if not Adapter._integer(row.get(key),0,4294967295):return {"ok":false,"reason":"Invalid public native objective count"}
+			if row.purpose_progress>row.purpose_required:return {"ok":false,"reason":"Invalid native purpose progress"}
 			if int(row.cell_x)<origin.x or int(row.cell_x)>=origin.x+VIEW_SIDE or int(row.cell_y)<origin.y or int(row.cell_y)>=origin.y+VIEW_SIDE:
 				return {"ok":false,"reason":"Native citizen outside requested rectangle"}
 		decoded["native_rows"]=raw.rows.duplicate(true)
@@ -266,4 +274,40 @@ func cancel_processing(actor_id:String,job_id:String)->Dictionary:
 	if r.ok:
 		if r.get("job")!=job_id:return {"ok":false,"reason":"Invalid native cancellation receipt"}
 		refresh_state()
+	return r
+
+
+# Detail calls are bounded to a selected native ID at a completed day. The
+# old lightweight entity_stats path remains unchanged for camera tracking.
+func resident_profile(entity_id:String)->Dictionary:
+	if not Adapter._uint64_string(entity_id):return {"ok":false,"reason":"Invalid native resident ID"}
+	if last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"status":3,"reason":"Wait for a completed native day"}
+	var cache_key:=world_key+"|"+str(last_state.get("hash",""))+"|"+entity_id
+	if cache_key==_resident_cache_key and not _resident_cache.is_empty():return _resident_cache.duplicate(true)
+	resident_profile_queries+=1
+	var r:=_request("resident "+entity_id)
+	if not r.ok:return r
+	if r.get("world_key")!=world_key or r.get("owner_id")!=entity_id or r.get("completed_day")!=last_state.get("day") or not r.get("name") is String or r.name.is_empty() or not _native_counts(r.get("raw"),6) or not _native_counts(r.get("goods"),15):
+		return {"ok":false,"reason":"Invalid native resident receipt"}
+	for key in ["health","fatigue","skill","injury","illness","injury_recovered","illness_recovered"]:
+		if not Adapter._integer(r.get(key),0,100):return {"ok":false,"reason":"Invalid native health/skill value"}
+	if not Adapter._integer(r.get("age"),0,4294967295) or not Adapter._integer(r.get("medical_day"),0,int(r.completed_day)) or not Adapter._integer(r.get("life"),1,4) or not r.get("medicine_used") is bool or not Adapter._integer(r.get("cell_x"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(r.get("cell_y"),-CELL_LIMIT,CELL_LIMIT-1):
+		return {"ok":false,"reason":"Invalid native resident fields"}
+	if r.get("destination")!=null:
+		var d:Variant=r.destination
+		if not d is Dictionary or not Adapter._integer(d.get("x"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(d.get("y"),-CELL_LIMIT,CELL_LIMIT-1):
+			return {"ok":false,"reason":"Invalid native destination"}
+	if r.get("practice")!=null:
+		var p:Variant=r.practice
+		if not p is Dictionary or not Adapter._uint64_string(p.get("last_job")) or not Adapter._integer(p.get("last_day"),0,int(r.completed_day)) or not Adapter._integer(p.get("last_domain"),0,4) or not Adapter._integer(p.get("last_units"),0,4294967295) or not _native_counts(p.get("days"),5) or not _native_counts(p.get("work"),5):
+			return {"ok":false,"reason":"Invalid native work practice record"}
+	if not Adapter._integer(r.get("processing_total"),0,20000) or not Adapter._integer(r.get("processing_window"),0,20) or int(r.processing_window)!=mini(20,int(r.processing_total)):
+		return {"ok":false,"reason":"Invalid native bounded task receipt"}
+	if r.get("active_processing")!=null:
+		var a:Variant=r.active_processing
+		if not a is Dictionary or not Adapter._uint64_string(a.get("id")) or not Adapter._uint64_string(a.get("site")) or not Adapter._integer(a.get("recipe"),0,16) or not Adapter._integer(a.get("progress"),0,4294967295) or not Adapter._integer(a.get("required"),1,4294967295) or a.progress>a.required or not Adapter._integer(a.get("lease_until"),0,4294967295):
+			return {"ok":false,"reason":"Invalid native processing lease"}
+	r["resources"]=ResourceView.project("entity",entity_id,int(r.completed_day),r.raw.map(func(x):return int(x)),r.goods.map(func(x):return int(x)))
+	if not r.resources.ok:return {"ok":false,"reason":"Invalid resident-owned inventory"}
+	_resident_cache_key=cache_key;_resident_cache=r.duplicate(true)
 	return r

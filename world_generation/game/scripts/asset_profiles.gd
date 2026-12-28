@@ -49,6 +49,8 @@ func definition(asset_id:String)->Dictionary:
 	# Gameplay-only definition, not a primary art entry or search-index count.
 	if asset_id==Footpath.ID:
 		return Footpath.profile() if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.definition() else {}
+	if asset_id==Footpath.ROAD_ID and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.road_definition():
+		return Footpath.road_profile()
 	var group_id=asset_id.get_slice("-",0)
 	if group_id in _index.get("sharded_namespaces",[]):
 		var number:=asset_id.get_slice("-",1)
@@ -79,7 +81,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	p["instance_id"]=instance_id
 	p["contract"]=1
 	p["observed"]=observed.duplicate(true)
-	if asset_id==Footpath.ID and is_instance_valid(construction_catalog) and construction_catalog.has_method("path_connectivity"):
+	if Footpath.is_route(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("path_connectivity"):
 		var connection:Dictionary=construction_catalog.path_connectivity(instance_id)
 		if not connection.is_empty():
 			p["observed"]["Touching path segments"]=connection.adjacent.size()

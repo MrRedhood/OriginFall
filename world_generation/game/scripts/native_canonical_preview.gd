@@ -6,21 +6,24 @@ signal exit_requested
 const Session=preload("res://game/scripts/originai_canonical_session.gd")
 const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
+const NativeCitizenView=preload("res://game/scripts/native_citizen_view.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
 const NativeRegionalMap=preload("res://game/scripts/native_regional_map.gd")
 const NativeCover=preload("res://game/scripts/native_decorative_cover.gd")
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
+const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
 const NativeRecipeGuide=preload("res://game/scripts/native_recipe_guide.gd")
+const NativeResidentInspector=preload("res://game/scripts/native_resident_inspector.gd")
 const NativeManagementPanel=preload("res://game/scripts/native_management_panel.gd")
 const NativeOnboardingGuide=preload("res://game/scripts/native_onboarding_guide.gd")
 const NativeTime=preload("res://game/scripts/native_time_controller.gd")
 const TIME_VIEW_INTERVAL:=0.25
 const CELL_M:=100.0
 const CHUNK_M:=3200.0
-const MAX_VISUALS:=8
+const MAX_VISUALS:=NativeCitizenView.MAX_VISUALS
 const TRAVEL_REPLIES:=["Unknown","Accepted","Refused: health","Refused: scarcity","Refused: weather","Refused: preference","Refused: no route"]
 const APPEARANCE_NAMESPACE:="originai-native-canonical"
 const TERRAIN_NAMES:=["Plains","Forest","Hills","Mountains","Rivers","Lakes","Wetlands","Desert","Coast"]
@@ -31,6 +34,7 @@ var _time_view_elapsed:=0.0
 var _leaving:=false
 var resolver:=Resolver.new()
 var presenter:=Presenter.new()
+var citizen_view:=NativeCitizenView.new()
 var rows:Dictionary={}
 var raw_rows:Dictionary={}
 var marker_nodes:Dictionary={}
@@ -43,7 +47,10 @@ var regional_map:=NativeRegionalMap.new()
 var _regional_map_button:Button
 var _site_receipt_day:=-1
 var _site_receipt_world:=""
-var graphics_preferences:Dictionary=Graphics.default_preferences()
+var graphics_requested:Dictionary=Graphics.default_preferences()
+var graphics_preferences:Dictionary=graphics_requested.duplicate(true)
+var auto_graphics:=AutoGraphics.new()
+var _graphics_focused:=true
 var terrain_nodes:Dictionary={}
 var render_origin_cell:=Vector2i.ZERO
 var _camera_view_dirty:=false
@@ -104,8 +111,14 @@ static func native_position(cell:Vector2i)->Vector3:
 	return Vector3((float(cell.x)+0.5)*CELL_M,0,(float(cell.y)+0.5)*CELL_M)
 
 func _ready()->void:
+	auto_graphics.configure(graphics_requested)
+	graphics_preferences=auto_graphics.effective_preferences()
+	Graphics.apply_preferences(graphics_preferences,get_viewport())
 	_terrain_root=Node3D.new();_terrain_root.name="NativeTerrain";add_child(_terrain_root)
 	_citizens=Node3D.new();_citizens.name="NativeCitizens";add_child(_citizens)
+	citizen_view.bind(_citizens,resolver,presenter)
+	# Preserve established scene/probe accessors as aliases to one owner.
+	marker_nodes=citizen_view.markers;visual_nodes=citizen_view.actors;visual_jobs=citizen_view.jobs
 	structure_presenter.name="NativeStructureSymbols";add_child(structure_presenter)
 	decorative_cover.name="NativeDecorativeCover";add_child(decorative_cover)
 	_camera=Camera3D.new();_camera.projection=Camera3D.PROJECTION_ORTHOGONAL;_camera.size=220.0;_camera.far=12000.0;add_child(_camera)
@@ -120,8 +133,27 @@ func _ready()->void:
 
 func set_graphics_preferences(preferences:Dictionary)->void:
 	if not Graphics.is_valid(preferences):return
-	graphics_preferences=Graphics.normalize(preferences)
-	if is_inside_tree() and _camera!=null:_schedule_cover()
+	graphics_requested=Graphics.normalize(preferences)
+	auto_graphics.configure(graphics_requested)
+	_apply_auto_visual_profile()
+
+func _apply_auto_visual_profile()->void:
+	var old_profile:=str(graphics_preferences.profile)
+	graphics_preferences=auto_graphics.effective_preferences()
+	if is_inside_tree():
+		# Native camera spans 3.2 km chunk classes; never use the independent
+		# planet's local camera clipping distance here.
+		Graphics.apply_preferences(graphics_preferences,get_viewport())
+		if _camera!=null:_schedule_cover()
+		if old_profile!=graphics_preferences.profile and has_method("refresh_native_visual_quality"):
+			call("refresh_native_visual_quality")
+		_update_time_caption()
+
+func _observe_auto_quality(now_us:int,eligible:bool)->void:
+	if auto_graphics.sample(now_us,eligible):_apply_auto_visual_profile()
+
+func _auto_quality_eligible()->bool:
+	return _graphics_focused and not _leaving and not session.last_state.is_empty() and not terrain_nodes.is_empty() and not regional_map.visible and not (is_instance_valid(_leave_dialog) and _leave_dialog.visible)
 
 func _button(parent:Control,label:String,callback:Callable)->Button:
 	var b:=Button.new();b.text=label;b.custom_minimum_size.y=48;b.pressed.connect(callback);parent.add_child(b);return b
@@ -167,6 +199,8 @@ func _build_ui()->void:
 	_resident_list.add_theme_constant_override("v_separation",28)
 	_resident_list.item_selected.connect(func(index:int):select_citizen(str(_resident_list.get_item_metadata(index))));stack.add_child(_resident_list)
 	_detail=Label.new();_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_detail)
+	_detail.visibility_changed.connect(func():
+		if _detail.is_visible_in_tree():_refresh_details(false))
 	NativeManagementPanel.heading(stack,"Travel suggestion")
 	var target:=GridContainer.new();target.columns=2;stack.add_child(target)
 	for axis in ["X","Y"]:
@@ -237,6 +271,7 @@ func _update_time_caption()->void:
 		elif int(rendered)!=int(c.completed_day) or int(c.pending_days)>0:text+=" • view day %d"%int(rendered)
 		text+=" • humans %d"%int(session.last_state.get("humans",0))
 		if c.mode=="blocked":text+=" • tap Play to retry"
+	if auto_graphics.enabled():text+=" • "+auto_graphics.label()
 	if _time_caption.text!=text:_time_caption.text=text
 
 func _select_native_speed(index:int)->void:
@@ -298,6 +333,7 @@ func _focus_camera(target:Vector3)->void:
 		_plan_terrain();_reconcile_structures()
 
 func start_world(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
+	auto_graphics.reset_observation()
 	var result:=session.start(seed,enable_autonomous_camp)
 	if not result.ok:
 		_message("Start failed: "+str(result));return result
@@ -335,10 +371,7 @@ func _rebase_for_cell(cell:Vector2i)->void:
 	render_origin_cell=next
 	structure_presenter.rebase(next);decorative_cover.rebase(next)
 	_camera_focus-=Vector3(float(delta.x)*CELL_M,0,float(delta.y)*CELL_M)
-	for key in marker_nodes:
-		if is_instance_valid(marker_nodes[key]):marker_nodes[key].position=render_position(key)+Vector3(0,3,0)
-	for id in visual_nodes:
-		if rows.has(id) and is_instance_valid(visual_nodes[id]):visual_nodes[id].position=render_position(rows[id].native_cell)
+	citizen_view.rebase(next)
 	for id in site_markers:
 		if settlements.has(id) and is_instance_valid(site_markers[id]):site_markers[id].position=render_position(settlements[id].native_cell)+Vector3(0,6,0)
 
@@ -375,6 +408,7 @@ func open_regional_map()->bool:
 
 func _show_local_render(enabled:bool)->void:
 	_terrain_root.visible=enabled;_citizens.visible=enabled
+	citizen_view.set_local_visible(enabled)
 	structure_presenter.visible=enabled;decorative_cover.visible=enabled
 
 func _update_map_markers()->void:
@@ -426,6 +460,7 @@ func _reset_stream()->void:
 	_site_receipt_day=-1;_site_receipt_world=""
 	render_origin_cell=Vector2i.ZERO
 	current_page={}
+	citizen_view.reset_world(session.world_key,render_origin_cell)
 	_camera_focus=Vector3.ZERO
 	_follow_selected=true
 	_camera_view_dirty=true
@@ -464,6 +499,7 @@ func _refresh_complete()->bool:
 	rows.clear();raw_rows.clear()
 	for raw in page.native_rows:raw_rows[raw.id]=raw
 	for row in page.rows:rows[row.entity_id]=row
+	var observed_moves:=citizen_view.observe_completed_page(session.world_key,int(page.day),rows)
 	if not rows.has(selected_id):selected_id="" if rows.is_empty() else str(rows.keys()[0])
 	if terrain_nodes.is_empty() and not _load_terrain():
 		_message("Native terrain unavailable");return false
@@ -473,7 +509,7 @@ func _refresh_complete()->bool:
 		var r:Dictionary=rows[id];var raw:Dictionary=raw_rows[id]
 		var i:=_resident_list.add_item("%s  ·  %dy  ·  (%d,%d)"%[r.display_name,int(raw.age),r.native_cell.x,r.native_cell.y]);_resident_list.set_item_metadata(i,id)
 		if id==selected_id:_resident_list.select(i)
-	_refresh_details();refresh_visuals();_refresh_site_state()
+	refresh_visuals(observed_moves);_refresh_details();_refresh_site_state()
 	_camera_view_dirty=current_page.get("origin")!=_view_origin()
 	_time_view_dirty=false;_time_view_elapsed=0.0
 	_message("Completed-day native view • %d represented, %d unsupported%s"%[rows.size(),page.unsupported.size()," • page limited" if page.next!="0" else ""])
@@ -481,22 +517,21 @@ func _refresh_complete()->bool:
 
 func _refresh_details(update_target:bool=true)->void:
 	if _detail==null:return
-	if time_controller.pending() or current_page.get("day",-1)!=session.last_state.get("day",-2):return
+	if time_controller.pending() or current_page.get("day",-1)!=session.last_state.get("day",-2):
+		_detail.text="Resident profile waits for a completed native day."
+		return
 	if selected_id.is_empty() or not rows.has(selected_id):
 		_detail.text="No supported living citizen visible.";return
 	var r:Dictionary=rows[selected_id]
-	var stock:=session.entity_stats(selected_id)
-	if not stock.ok:
-		_detail.text="%s\nNative stocks unavailable"%r.display_name;return
-	var cell:Vector2i=r.native_cell
-	var native_chunk:=Vector2i(floori(float(cell.x)/32.0),floori(float(cell.y)/32.0))
-	var terrain:="Unknown"
-	if terrain_nodes.has(native_chunk):terrain=TERRAIN_NAMES[int(terrain_nodes[native_chunk].get_meta("native_terrain"))-1]
-	var amounts:Array=[]
-	if stock.resources.ok:
-		for item in stock.resources.rows:
-			if int(item.native_amount)>0:amounts.append("%s: %d"%[item.label,int(item.native_amount)])
-	_detail.text="%s\nID %s | Age %d | Health %d\nCell (%d, %d) — %s\nNative stock (game units): %s"%[r.display_name,selected_id,int(stock.age),int(stock.health),int(stock.cell_x),int(stock.cell_y),terrain,", ".join(amounts) if not amounts.is_empty() else "none"]
+	if _detail.is_visible_in_tree():
+		var profile:=session.resident_profile(selected_id)
+		var cell:Vector2i=r.native_cell
+		var native_chunk:=Vector2i(floori(float(cell.x)/32.0),floori(float(cell.y)/32.0))
+		var terrain:="Unknown"
+		if terrain_nodes.has(native_chunk):terrain=TERRAIN_NAMES[int(terrain_nodes[native_chunk].get_meta("native_terrain"))-1]
+		_detail.text=NativeResidentInspector.describe(raw_rows.get(selected_id,{}),profile,terrain)
+		var motion_note:=citizen_view.motion_caption(selected_id)
+		if not motion_note.is_empty():_detail.text+="\n"+motion_note
 	if update_target:
 		_target_x.min_value=maxi(-Session.CELL_LIMIT,r.native_cell.x-64);_target_x.max_value=mini(Session.CELL_LIMIT-1,r.native_cell.x+64)
 		_target_y.min_value=maxi(-Session.CELL_LIMIT,r.native_cell.y-64);_target_y.max_value=mini(Session.CELL_LIMIT-1,r.native_cell.y+64)
@@ -504,69 +539,28 @@ func _refresh_details(update_target:bool=true)->void:
 
 func select_citizen(id:String)->bool:
 	if not rows.has(id):return false
-	selected_id=id;_follow_selected=true;_refresh_details();refresh_visuals();_update_buttons();return true
+	selected_id=id;_follow_selected=true;refresh_visuals();_refresh_details();_update_buttons();return true
 
 func _free_visuals()->void:
-	for n in visual_nodes.values():
-		if is_instance_valid(n):
-			n.get_parent().remove_child(n);n.queue_free()
-	visual_nodes.clear();visual_jobs.clear()
-	for m in marker_nodes.values():
-		if is_instance_valid(m):
-			m.get_parent().remove_child(m);m.queue_free()
-	marker_nodes.clear()
+	citizen_view.clear_world()
 
-func refresh_visuals()->void:
-	if _citizens==null:return
-	_free_visuals()
-	var grouped:Dictionary={}
-	for id in rows:
-		var r:Dictionary=rows[id];var cell:Vector2i=r.native_cell
-		if not grouped.has(cell):grouped[cell]=[]
-		grouped[cell].append(id)
-	for cell in grouped:
-		var ids:Array=grouped[cell];var pos:=render_position(cell)
-		var label:=Label3D.new();label.position=pos+Vector3(0,3,0);label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.pixel_size=0.06;label.outline_size=8;label.modulate=Color.WHITE
-		var names:Array[String]=[]
-		for id in ids:names.append(str(rows[id].display_name))
-		label.text=str(ids.size())+" • "+", ".join(names) if ids.size()>1 else names[0];label.set_meta("native_cell",cell);label.set_meta("entity_ids",ids.duplicate())
-		_citizens.add_child(label);marker_nodes[cell]=label
-	var ordered:Array=grouped.keys()
+func refresh_visuals(observed_moves:Dictionary={},follow_camera:bool=true)->void:
+	if _citizens==null or current_page.is_empty() or current_page.get("world_key")!=session.world_key:return
 	var focus:Vector2i=rows[selected_id].native_cell if rows.has(selected_id) else camera_native_cell()
-	ordered.sort_custom(func(a:Vector2i,b:Vector2i)->bool:
-		var da:=a.distance_squared_to(focus);var db:=b.distance_squared_to(focus)
-		return da<db if da!=db else (a.y<b.y if a.y!=b.y else a.x<b.x))
-	for cell in ordered.slice(0,1 if inspect_close else MAX_VISUALS):
-		var ids:Array=grouped[cell];var id:String=selected_id if selected_id in ids else str(ids[0])
-		var recipe:=resolver.resolve(rows[id],APPEARANCE_NAMESPACE,"R0" if inspect_close else "R1")
-		if recipe.ok:
-			visual_jobs.append({"id":id,"cell":cell,"recipe":recipe})
-	if _follow_selected and rows.has(selected_id):focus_native_cell(rows[selected_id].native_cell,true)
+	citizen_view.reconcile(rows,session.world_key,int(current_page.day),selected_id,focus,inspect_close,str(graphics_preferences.profile),APPEARANCE_NAMESPACE,observed_moves)
+	if follow_camera and _follow_selected and rows.has(selected_id):focus_native_cell(rows[selected_id].native_cell,true)
+
+func refresh_native_visual_quality()->void:
+	# Optional effective Auto quality hook; presentation-only. Pending/stale
+	# pages retain their last checked appearance until the next completed page.
+	if _leaving or session.last_state.is_empty() or time_controller.pending() or current_page.get("day",-1)!=session.last_state.get("day",-2):return
+	refresh_visuals({},false)
 
 func _service_visuals()->void:
-	if not presenter.pending.is_empty():
-		var result:=presenter.poll()
-		if result.status=="loading":return
-	if visual_jobs.is_empty():return
-	var job:Dictionary=visual_jobs[0]
-	var req:=presenter.request(job.recipe)
-	if not req.ok:
-		if req.status!="busy":visual_jobs.pop_front()
-		return
-	if req.status!="ready":return
-	visual_jobs.pop_front()
-	var made:=presenter.instantiate_ready(job.recipe)
-	if not made.ok:
-		if made.get("reason","")=="Active citizen render budget reached":visual_jobs.push_front(job)
-		return
-	var actor:Node3D=made.actor
-	actor.position=render_position(job.cell);_citizens.add_child(actor);visual_nodes[job.id]=actor
-	if actor.get_node_or_null("CitizenMotion") is AnimationPlayer:
-		var motion:AnimationPlayer=actor.get_node("CitizenMotion")
-		# Only play an explicitly authored idle clip if present, never invent walking.
-		for name in made.animation_map:
-			if str(name).to_lower().contains("idle"):
-				motion.play(made.animation_map[name]);break
+	# Drain the single immutable pack request even while the map is modal.
+	# Never instantiate a hidden or superseded completed-day view.
+	var allow_spawn:bool=not _leaving and not regional_map.visible and not current_page.is_empty() and current_page.get("world_key")==session.world_key and current_page.get("day",-1)==session.last_state.get("day",-2)
+	citizen_view.service(allow_spawn)
 
 func _handle_native_time_result(result:Dictionary)->void:
 	if not result.get("performed",false):return
@@ -593,6 +587,7 @@ func advance_day(budget:int=32)->Dictionary:
 	return result
 
 func _process(delta:float)->void:
+	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
 	if _leaving:return
 	if is_finite(delta) and delta>=0:_time_view_elapsed=minf(TIME_VIEW_INTERVAL,_time_view_elapsed+minf(delta,TIME_VIEW_INTERVAL))
 	var result:=time_controller.tick(delta)
@@ -613,11 +608,13 @@ func _process(delta:float)->void:
 
 func suggest_selected(cell:Vector2i)->Dictionary:
 	var result:=session.offer_travel(selected_id,cell)
+	if result.ok:_refresh_details(false)
 	var reply:int=int(result.get("reply",0))
 	_message("Travel suggestion: "+TRAVEL_REPLIES[reply if reply>=0 and reply<TRAVEL_REPLIES.size() else 0]+" (not a forced move)" if result.ok else "Travel suggestion rejected: "+str(result))
 	return result
 
 func save_world(directory:String=ProjectSettings.globalize_path("user://native_canonical"))->Dictionary:
+	auto_graphics.reset_observation()
 	_pause_native_time(false)
 	if _leaving:return {"ok":false,"reason":"Already leaving"}
 	var r:=session.save_checkpoint(directory)
@@ -628,6 +625,7 @@ func save_world(directory:String=ProjectSettings.globalize_path("user://native_c
 	return r
 
 func load_world(directory:String=ProjectSettings.globalize_path("user://native_canonical"))->Dictionary:
+	auto_graphics.reset_observation()
 	_pause_native_time(false)
 	if _leaving:return {"ok":false,"reason":"Already leaving"}
 	var r:=session.load_checkpoint(directory)
@@ -711,7 +709,10 @@ func _unhandled_input(event:InputEvent)->void:
 
 func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		_graphics_focused=false;auto_graphics.reset_observation()
 		_gestures.reset(true);regional_map.cancel_gestures()
+	if what in [NOTIFICATION_WM_WINDOW_FOCUS_IN,NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_APPLICATION_RESUMED]:
+		_graphics_focused=true;auto_graphics.reset_observation()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED] and time_controller.is_active():
 		_pause_native_time(false);_message("Native time paused for application background")
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
@@ -842,6 +843,7 @@ func _exit_tree()->void:
 		if ResourceLoader.load_threaded_get_status(path)!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			ResourceLoader.load_threaded_get(path)
 		presenter.pending=""
+	citizen_view.release_tree()
 	presenter.clear_cache()
 	terrain_stream.release_tree()
 	time_controller.bind(null)

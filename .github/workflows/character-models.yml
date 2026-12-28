@@ -7,6 +7,10 @@ on:
     paths:
       - '.github/workflows/character-models.yml'
       - 'assets/runtime/citizens/**'
+      - 'assets/runtime/magic/**'
+      - 'assets/authoring/magic/**'
+      - 'docs/assets/magic_*'
+      - 'world_generation/character_qa/verify_magic_visuals.gd'
       - 'assets/runtime/machinery/Profession_Equipment_*.glb'
       - 'assets/authoring/props/**'
       - 'assets/icons/machinery/profession_equipment_icons.png'
@@ -52,6 +56,15 @@ jobs:
             /docs/assets/citizen_human_elders_registry.json
             /docs/assets/citizen_human_early_life_registry.json
             /assets/authoring/props/run_profession_props_godot_qa.sh
+            /assets/authoring/magic/
+            /assets/runtime/magic/
+            /assets/runtime/resources/Priority_Resources_Minerals_007.glb
+            /assets/runtime/machinery/Priority_Machinery_fiction_tools.glb
+            /assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb
+            /assets/icons/magic/
+            /docs/assets/magic_*
+            /world_generation/data/
+            /world_generation/tools/build_asset_profile_search.py
             /assets/runtime/machinery/Profession_Equipment_*.glb
             /assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb
             /assets/icons/machinery/profession_equipment_icons.png
@@ -124,6 +137,13 @@ jobs:
           GODOT_BIN="$GODOT_BIN" bash assets/authoring/props/run_profession_props_godot_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/profession-props.log"
           grep -F "GODOT_PROP_PASS" "$RUNNER_TEMP/model-reports/profession-props.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/profession-props.log"; then exit 1; fi
+      - name: Same focused art lane -- magic visual refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$GODOT_BIN" bash assets/authoring/magic/run_magic_godot_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/magic-visuals.log"
+          grep -F "MAGIC_GODOT_PASS" "$RUNNER_TEMP/model-reports/magic-visuals.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/magic-visuals.log"; then exit 1; fi
       - name: Upload verified model receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -2,6 +2,7 @@ extends RefCounted
 ## Rendering-only settings. No world time, simulation budget, ecology, inventory,
 ## seed or save changes. Quality is explicitly chosen by the player.
 const SCHEMA:=1
+const AUTO_SCHEMA:=2
 const DEFAULT_PROFILE:="balanced"
 const PROFILE_ORDER:=["low","balanced","high"]
 const FPS_CAPS:=[35,45,60,90,120]
@@ -12,17 +13,31 @@ const QUALITY:={
 }
 
 static func default_preferences()->Dictionary:
+	# Fresh low-end Android installations are adaptive. Existing schema-one
+	# manual preferences and desktop defaults retain their explicit choice.
+	if OS.get_name()=="Android":return {"schema":AUTO_SCHEMA,"profile":DEFAULT_PROFILE,"fps_cap":60,"auto_quality":true}
 	return {"schema":SCHEMA,"profile":DEFAULT_PROFILE,"fps_cap":60}
 
 static func is_valid(raw:Variant)->bool:
-	if not raw is Dictionary or raw.size()!=3:return false
+	if not raw is Dictionary:return false
 	var value:Variant=raw.get("fps_cap")
 	var schema:Variant=raw.get("schema")
-	return (schema is int or schema is float) and schema==SCHEMA and raw.get("profile") is String and QUALITY.has(raw.profile) and (value is int or value is float) and is_finite(float(value)) and float(value)==floorf(float(value)) and int(value) in FPS_CAPS
+	if not ((schema is int or schema is float) and (schema==SCHEMA or schema==AUTO_SCHEMA) and raw.get("profile") is String and QUALITY.has(raw.profile) and (value is int or value is float) and is_finite(float(value)) and float(value)==floorf(float(value)) and int(value) in FPS_CAPS):return false
+	return (raw.size()==3 and schema==SCHEMA) or (raw.size()==4 and schema==AUTO_SCHEMA and raw.get("auto_quality") is bool)
 
 static func normalize(raw:Variant)->Dictionary:
 	if not is_valid(raw):return default_preferences()
-	return {"schema":SCHEMA,"profile":str(raw.profile),"fps_cap":int(raw.fps_cap)}
+	var result:Dictionary={"schema":int(raw.schema),"profile":str(raw.profile),"fps_cap":int(raw.fps_cap)}
+	if int(raw.schema)==AUTO_SCHEMA:result["auto_quality"]=raw.auto_quality
+	return result
+
+static func automatic(raw:Variant)->bool:
+	return is_valid(raw) and int(raw.schema)==AUTO_SCHEMA and raw.get("auto_quality",false)==true
+
+static func with_auto(raw:Variant,enabled:bool)->Dictionary:
+	var result:=normalize(raw)
+	result.schema=AUTO_SCHEMA;result["auto_quality"]=enabled
+	return result
 
 static func describe(id:String)->Dictionary:
 	return QUALITY.get(id,QUALITY[DEFAULT_PROFILE]).duplicate(true)

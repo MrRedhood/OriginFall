@@ -1,4 +1,5 @@
 extends Node
+const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Observational developer-preview startup probe. No state/stock/time changes.
 ## Included only in isolated developer APK stage. Runs once, then yields no work.
 ## Linux verification may opt in to --preview-probe-exit; normal app remains open.
@@ -38,8 +39,7 @@ func _p(value:Object,key:String,default_value=null):
 	return default_value
 
 func _center(control:Control)->Array[int]:
-	var v:Vector2=control.get_screen_transform()*(control.size*0.5)
-	return [roundi(v.x),roundi(v.y)]
+	return ScreenGeometry.center(control)
 
 func _menu_ready(sig:String,now:int)->bool:
 	if OS.get_name()!="Android":return true
@@ -57,7 +57,7 @@ func _menu_page(menu:Control,now:int)->void:
 	var settings=menu.find_child("SettingsButton",true,false)
 	var exit_button=menu.find_child("ExitButton",true,false)
 	if play is Button and settings is Button and exit_button is Button and play.visible and play.size.x>1 and settings.size.x>1 and exit_button.size.x>1:
-		var payload={"schema":1,"play":_center(play),"settings":_center(settings),"exit":_center(exit_button),"window_px":[get_window().size.x,get_window().size.y]}
+		var payload={"schema":1,"play":_center(play),"settings":_center(settings),"exit":_center(exit_button),"window_px":[get_window().size.x,get_window().size.y],"screen_geometry":ScreenGeometry.diagnostic(menu)}
 		var sig="home:"+JSON.stringify(payload)
 		if sig!=_menu_sig and _menu_ready(sig,now):
 			_menu_sig=sig;print("ORIGINFALL_MENU_HOME ",JSON.stringify(payload))
@@ -69,7 +69,7 @@ func _menu_page(menu:Control,now:int)->void:
 	if seed is LineEdit and start is Button and seed.visible and seed.size.x>1 and start.size.x>1:
 		if not start.button_down.is_connected(_mark_world_request):
 			start.button_down.connect(_mark_world_request)
-		var payload={"schema":1,"seed":_center(seed),"start":_center(start),"reference_seed_entered":seed.text=="20261227","start_enabled":not start.disabled,"window_px":[get_window().size.x,get_window().size.y]}
+		var payload={"schema":1,"seed":_center(seed),"start":_center(start),"reference_seed_entered":seed.text=="20261227","start_enabled":not start.disabled,"window_px":[get_window().size.x,get_window().size.y],"screen_geometry":ScreenGeometry.diagnostic(menu)}
 		var sig="play:"+JSON.stringify(payload)
 		if sig!=_menu_sig and _menu_ready(sig,now):
 			_menu_sig=sig;print("ORIGINFALL_MENU_PLAY ",JSON.stringify(payload))

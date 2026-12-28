@@ -1,4 +1,5 @@
 extends Control
+const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
 signal exit_requested
@@ -93,20 +94,8 @@ func _queue_layout()->void:
 func _adapt_layout()->void:
 	_layout_pending=false
 	if not is_instance_valid(_margin):return
-	var edges:Dictionary={"left":18,"right":18,"top":14,"bottom":14}
-	# Safe-area screen pixels are converted back into logical UI coordinates.
-	# Never invent insets on desktop, or apply an invalid Android safe area.
-	if OS.get_name()=="Android":
-		var safe:Rect2i=DisplayServer.get_display_safe_area()
-		if safe.size.x>0 and safe.size.y>0:
-			var inv:=get_screen_transform().affine_inverse()
-			var a:=inv*Vector2(safe.position)
-			var b:=inv*Vector2(safe.end)
-			if a.is_finite() and b.is_finite() and b.x>a.x and b.y>a.y:
-				edges.left=maxi(18,ceili(clampf(a.x,0,size.x*0.25)))
-				edges.right=maxi(18,ceili(clampf(size.x-b.x,0,size.x*0.25)))
-				edges.top=maxi(14,ceili(clampf(a.y,0,size.y*0.25)))
-				edges.bottom=maxi(14,ceili(clampf(size.y-b.y,0,size.y*0.25)))
+	var safe:=ScreenGeometry.safe_edges(self,Vector4(18,14,18,14))
+	var edges:Dictionary={"left":ceili(safe.x),"top":ceili(safe.y),"right":ceili(safe.z),"bottom":ceili(safe.w)}
 	for side in edges:_margin.add_theme_constant_override("margin_"+side,int(edges[side]))
 	var usable:=maxf(0,size.x-float(edges.left)-float(edges.right))
 	for entry in _responsive_rows:
@@ -128,7 +117,7 @@ func _touch_height()->float:
 	var required:=BASE_TOUCH
 	if OS.get_name()=="Android":
 		var dpi:=float(DisplayServer.screen_get_dpi())
-		var canvas_scale:=get_screen_transform().y.length()
+		var canvas_scale:=ScreenGeometry.screen_from_local(self).y.length()
 		if dpi>=100 and dpi<=1000 and canvas_scale>0.01:
 			# Approximate Android 48dp from display density and physical canvas
 			# scale. The conservative logical floor still applies if unavailable.

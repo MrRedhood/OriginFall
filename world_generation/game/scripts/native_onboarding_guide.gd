@@ -1,4 +1,5 @@
 extends Control
+const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Read-only guidance for the actual native world. No command dispatch,
 ## inventory creation, template settlement, forced actor or calendar change.
 const UI=preload("res://game/ui/workbench_theme.gd")
@@ -188,17 +189,11 @@ func _queue_layout()->void:
 func _layout()->void:
 	_layout_pending=false
 	if not is_inside_tree() or panel==null:return
-	var left:=8.0;var bottom:=8.0;var top:=8.0
-	if OS.get_name()=="Android":
-		var safe:=DisplayServer.get_display_safe_area()
-		if safe.size.x>0 and safe.size.y>0:
-			var inv:=get_screen_transform().affine_inverse()
-			var a:=inv*Vector2(safe.position);var b:=inv*Vector2(safe.end)
-			if a.is_finite() and b.is_finite() and b.y>a.y:
-				left=maxf(left,clampf(a.x,0,size.x*.25));bottom=maxf(bottom,clampf(size.y-b.y,0,size.y*.25))
+	var safe:=ScreenGeometry.safe_edges(self,Vector4(8,8,8,8))
+	var left:=safe.x;var top:=safe.y;var right:=safe.z;var bottom:=safe.w
 	if is_instance_valid(_top):top=maxf(top,_top.get_global_rect().end.y-get_global_rect().position.y+8)
 	var available:=maxf(1,size.y-top-bottom)
-	var w:=minf(maxf(1,size.x-left-8),clampf(size.x*.42,300.0,350.0))
+	var w:=minf(maxf(1,size.x-left-right),clampf(size.x*.42,300.0,350.0))
 	var h:=minf(330.0,available)
 	panel.position=Vector2(left,size.y-bottom-h);panel.size=Vector2(w,h)
 	open_button.position=Vector2(left,size.y-bottom-TOUCH);open_button.size=Vector2(144,TOUCH)

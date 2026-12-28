@@ -1,4 +1,5 @@
 extends Node
+const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Passive observation in isolated native-enabled developer APK; no commands,
 ## stock, clock or menu control. CI drives actual on-screen buttons via adb.
 var _last_sig:=""
@@ -17,8 +18,7 @@ func _ready()->void:
 
 
 func _center(c:Control)->Array[int]:
-	var p:Vector2=c.get_screen_transform()*(c.size*0.5)
-	return [roundi(p.x),roundi(p.y)]
+	return ScreenGeometry.center(c)
 
 func _button(node:Node,caption:String)->Button:
 	if node is Button and node.text==caption:return node
@@ -76,16 +76,16 @@ func _process(_delta:float)->void:
 		var menu:Control=active.menu
 		var play:=menu.find_child("PlayButton",true,false)
 		if play is Button and play.is_visible_in_tree() and play.size.x>1:
-			_emit("ORIGINFALL_NATIVE_HOME ",{"play":_center(play),"canonical_extension":canonical,"workforce_extension":workforce,"os":OS.get_name()})
+			_emit("ORIGINFALL_NATIVE_HOME ",{"play":_center(play),"screen_geometry":ScreenGeometry.diagnostic(menu),"canonical_extension":canonical,"workforce_extension":workforce,"os":OS.get_name()})
 			return
 		var native_button:=menu.find_child("NativeSettlementButton",true,false)
 		if native_button is Button and native_button.is_visible_in_tree() and native_button.size.x>1:
 			var scroll:ScrollContainer=menu.scroll
 			var view:=scroll.get_global_rect()
 			var center:Vector2=native_button.get_global_rect().get_center()
-			var upper:=scroll.get_screen_transform()*Vector2(scroll.size.x*0.5,scroll.size.y*0.24)
-			var lower:=scroll.get_screen_transform()*Vector2(scroll.size.x*0.5,scroll.size.y*0.80)
-			_emit("ORIGINFALL_NATIVE_PLAY ",{"native_button":_center(native_button),"enabled":not native_button.disabled,"in_scroll_view":view.has_point(center),"swipe_start":[roundi(lower.x),roundi(lower.y)],"swipe_end":[roundi(upper.x),roundi(upper.y)]})
+			var upper:=ScreenGeometry.point(scroll,Vector2(scroll.size.x*0.5,scroll.size.y*0.24))
+			var lower:=ScreenGeometry.point(scroll,Vector2(scroll.size.x*0.5,scroll.size.y*0.80))
+			_emit("ORIGINFALL_NATIVE_PLAY ",{"native_button":_center(native_button),"screen_geometry":ScreenGeometry.diagnostic(menu),"enabled":not native_button.disabled,"in_scroll_view":view.has_point(center),"swipe_start":[roundi(lower.x),roundi(lower.y)],"swipe_end":[roundi(upper.x),roundi(upper.y)]})
 		return
 	if not str(world.scene_file_path).ends_with("native_canonical_preview.tscn"):return
 	var buttons:Dictionary={}

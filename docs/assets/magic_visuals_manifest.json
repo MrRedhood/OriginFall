@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "queue_id": "MAG-001",
+      "name": "Illuminated research folio",
+      "trigger_reference": "664 \u2022 Research at the Arcane University",
+      "primary_id": "PMC-000256",
+      "effect_id": "VFX-MAG-001",
+      "reused_id": null,
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "primary": {
+        "id": "PMC-000256",
+        "pack": "assets/runtime/magic/Illuminated_Research_Folio.glb",
+        "lod_nodes": {
+          "R0": [
+            "PMC-000256_R0"
+          ],
+          "R1": [
+            "PMC-000256_R1"
+          ]
+        },
+        "triangles": {
+          "R0": 676,
+          "R1": 196
+        },
+        "sha256": "545158b1f9682f1056d620e537ad45cc1ffc6916f946884bc3414be8bf87cc7f",
+        "icon": {
+          "pack": "originfall_magic_reference_icons.png",
+          "rect": [
+            0,
+            0,
+            160,
+            160
+          ],
+          "asset_id": "PMC-000256"
+        }
+      },
+      "effect": {
+        "id": "VFX-MAG-001",
+        "root": "VFX-MAG-001",
+        "pack": "assets/runtime/magic/VFX-MAG-001.glb",
+        "mesh_nodes": [
+          "VFX-MAG-001_GLYPH",
+          "VFX-MAG-001_ILLUMINATION"
+        ],
+        "triangles": 108,
+        "materials": [
+          "amber_light",
+          "gold_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-001_GLYPH",
+          "VFX-MAG-001_ILLUMINATION"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 3,
+        "sha256": "64c7b3c908aac33809e4f8ffb32fd65fa30e061f4f114f9644dbd89c07f703d1",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "effect_reference_rect": [
+        160,
+        0,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-002",
+      "name": "Ley charge halo around existing Solarium crystal PRS-000104",
+      "trigger_reference": "665 \u2022 Mana stored at the observatory",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-002",
+      "reused_id": "PRS-000104",
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-002",
+        "root": "VFX-MAG-002",
+        "pack": "assets/runtime/magic/VFX-MAG-002.glb",
+        "mesh_nodes": [
+          "VFX-MAG-002_LEY_CROWN",
+          "VFX-MAG-002_LEY_ORBIT"
+        ],
+        "triangles": 316,
+        "materials": [
+          "cyan_light",
+          "gold_light",
+          "ice_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-002_LEY_CROWN",
+          "VFX-MAG-002_LEY_ORBIT"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 2,
+        "sha256": "b0248b00c944608d808ba89e113d7cd702342480b10e40ecb813e9b713784988",
+        "scale_relative_to_anchor": 1.8
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "verified_reuse": {
+        "id": "PRS-000104",
+        "pack": "assets/runtime/resources/Priority_Resources_Minerals_007.glb",
+        "sha256": "ce4dd25b7fcd75b824d5c6d0c48229f3ae68d13fe5ac4b714a97d1cda6522d55",
+        "lod_nodes": {
+          "R0": [
+            "PRS-000104_R0"
+          ],
+          "R1": [
+            "PRS-000104_R1"
+          ],
+          "R2": [
+            "PRS-000104_R2"
+          ]
+        },
+        "note": "Existing physical model unchanged. Relative scale is an art-reference composition only."
+      },
+      "effect_reference_rect": [
+        320,
+        0,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-003",
+      "name": "Restoration light",
+      "trigger_reference": "666 \u2022 Successful healing",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-003",
+      "reused_id": null,
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-003",
+        "root": "VFX-MAG-003",
+        "pack": "assets/runtime/magic/VFX-MAG-003.glb",
+        "mesh_nodes": [
+          "VFX-MAG-003_RESTORATION_ARCS",
+          "VFX-MAG-003_RESTORATION_HALO"
+        ],
+        "triangles": 152,
+        "materials": [
+          "jade_light",
+          "pale_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-003_RESTORATION_ARCS",
+          "VFX-MAG-003_RESTORATION_HALO"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 3,
+        "sha256": "d9f38ca38aede22816ea41f26e8071df6fadabdeb311987953eb791c34dc6884",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "effect_reference_rect": [
+        480,
+        0,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-004",
+      "name": "Crop bloom effect",
+      "trigger_reference": "667 \u2022 Harvest bonus on working farms",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-004",
+      "reused_id": null,
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-004",
+        "root": "VFX-MAG-004",
+        "pack": "assets/runtime/magic/VFX-MAG-004.glb",
+        "mesh_nodes": [
+          "VFX-MAG-004_BLOOMS",
+          "VFX-MAG-004_CANOPY_SHIMMER"
+        ],
+        "triangles": 160,
+        "materials": [
+          "gold_light",
+          "jade_light",
+          "pale_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-004_BLOOMS",
+          "VFX-MAG-004_CANOPY_SHIMMER"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 3,
+        "sha256": "ff2924e5d56663414f6323020b1ce8eb2df5aa7b5204b836bcdf5954238b695f",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "effect_reference_rect": [
+        0,
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-005",
+      "name": "Conjured water stream",
+      "trigger_reference": "668 \u2022 Water added to reserves",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-005",
+      "reused_id": null,
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-005",
+        "root": "VFX-MAG-005",
+        "pack": "assets/runtime/magic/VFX-MAG-005.glb",
+        "mesh_nodes": [
+          "VFX-MAG-005_CURVED_STREAM",
+          "VFX-MAG-005_DROPLETS",
+          "VFX-MAG-005_RIPPLE"
+        ],
+        "triangles": 204,
+        "materials": [
+          "cyan_light",
+          "ice_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-005_CURVED_STREAM",
+          "VFX-MAG-005_DROPLETS",
+          "VFX-MAG-005_RIPPLE"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 3,
+        "sha256": "6c86067f297677ccaf35f4c8593a5ee528324b03c327803d06dfc7df03a87c0d",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "effect_reference_rect": [
+        160,
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-006",
+      "name": "Engraved tool glow",
+      "trigger_reference": "669 \u2022 Rune forging in an active workshop",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-006",
+      "reused_id": "PMC-000116",
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-006",
+        "root": "VFX-MAG-006",
+        "pack": "assets/runtime/magic/VFX-MAG-006.glb",
+        "mesh_nodes": [
+          "VFX-MAG-006_RUNIC_GLYPHS",
+          "VFX-MAG-006_TOOL_ORBIT"
+        ],
+        "triangles": 156,
+        "materials": [
+          "amber_light",
+          "gold_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-006_RUNIC_GLYPHS",
+          "VFX-MAG-006_TOOL_ORBIT"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 2,
+        "sha256": "723589f4592ecd4fb5a70fac0f24f01ed89985d8d6f9c8117f23422b6720c2e1",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "verified_reuse": {
+        "id": "PMC-000116",
+        "pack": "assets/runtime/machinery/Priority_Machinery_fiction_tools.glb",
+        "sha256": "964cd6dd5198ce145ec32e771c1c15a1db4833d87438f4d7f82b024ac122bf03",
+        "lod_nodes": {
+          "R0": [
+            "PMC-000116_R0"
+          ],
+          "R1": [
+            "PMC-000116_R1"
+          ],
+          "R2": [
+            "PMC-000116_R2"
+          ]
+        },
+        "note": "Existing physical model unchanged. Relative scale is an art-reference composition only."
+      },
+      "effect_reference_rect": [
+        320,
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-007",
+      "name": "Ward Bastion ring",
+      "trigger_reference": "670 \u2022 Protective ward active",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-007",
+      "reused_id": null,
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-007",
+        "root": "VFX-MAG-007",
+        "pack": "assets/runtime/magic/VFX-MAG-007.glb",
+        "mesh_nodes": [
+          "VFX-MAG-007_WARD_INNER",
+          "VFX-MAG-007_WARD_RING"
+        ],
+        "triangles": 360,
+        "materials": [
+          "cyan_light",
+          "gold_light",
+          "ice_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-007_WARD_INNER",
+          "VFX-MAG-007_WARD_RING"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 2,
+        "sha256": "c9bcefe85208310f9da6b7e136353a68fca54a7515d4d5030ba9b7f7549af839",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "effect_reference_rect": [
+        480,
+        160,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-008",
+      "name": "Grove spirit",
+      "trigger_reference": "671 \u2022 Spirit tending a worked grove",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-008",
+      "reused_id": null,
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-008",
+        "root": "VFX-MAG-008",
+        "pack": "assets/runtime/magic/VFX-MAG-008.glb",
+        "mesh_nodes": [
+          "VFX-MAG-008_GROVE_SPIRIT",
+          "VFX-MAG-008_SPIRIT_WAKE"
+        ],
+        "triangles": 116,
+        "materials": [
+          "darkgreen_light",
+          "gold_light",
+          "jade_light",
+          "pale_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-008_GROVE_SPIRIT",
+          "VFX-MAG-008_SPIRIT_WAKE"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 3,
+        "sha256": "47b40642f756df23308c8b8be78783421bab24e00cec9833786f92981a0dd84c",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "effect_reference_rect": [
+        0,
+        320,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-009",
+      "name": "Elixir vial rack",
+      "trigger_reference": "672 \u2022 Stored elixir doses",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-009",
+      "reused_id": "APE-000026",
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-009",
+        "root": "VFX-MAG-009",
+        "pack": "assets/runtime/magic/VFX-MAG-009.glb",
+        "mesh_nodes": [
+          "VFX-MAG-009_ELIXIR_SHIMMER",
+          "VFX-MAG-009_RACK_GLOW"
+        ],
+        "triangles": 152,
+        "materials": [
+          "amber_light",
+          "violet_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-009_ELIXIR_SHIMMER",
+          "VFX-MAG-009_RACK_GLOW"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 3,
+        "sha256": "b0dcb2c004e2a60581038f502068233fda8a5d486dc9a6eb77b44b2e3dbba878",
+        "scale_relative_to_anchor": 0.36
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "verified_reuse": {
+        "id": "APE-000026",
+        "pack": "assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb",
+        "sha256": "2c1ea14bcdd728c290c0a4601a94bf464c3c80e5d2b381cdaf87c8fa4af3bf63",
+        "lod_nodes": {
+          "R0": [
+            "APE-000026_R0_MAIN"
+          ],
+          "R1": [
+            "APE-000026_R1_MAIN"
+          ],
+          "R2": [
+            "APE-000026_R2_MAIN"
+          ]
+        },
+        "note": "Existing physical model unchanged. Relative scale is an art-reference composition only."
+      },
+      "effect_reference_rect": [
+        160,
+        320,
+        160,
+        160
+      ]
+    },
+    {
+      "queue_id": "MAG-010",
+      "name": "Mana surge pulse",
+      "trigger_reference": "Overload event",
+      "primary_id": null,
+      "effect_id": "VFX-MAG-010",
+      "reused_id": null,
+      "source": "assets/blender/magic/OriginFall_Magic_Visuals.blend",
+      "effect": {
+        "id": "VFX-MAG-010",
+        "root": "VFX-MAG-010",
+        "pack": "assets/runtime/magic/VFX-MAG-010.glb",
+        "mesh_nodes": [
+          "VFX-MAG-010_SURGE_PULSE",
+          "VFX-MAG-010_SURGE_RAYS"
+        ],
+        "triangles": 264,
+        "materials": [
+          "amber_light",
+          "rose_light",
+          "violet_light"
+        ],
+        "duration_seconds": 2.0,
+        "animated_nodes": [
+          "VFX-MAG-010_SURGE_PULSE",
+          "VFX-MAG-010_SURGE_RAYS"
+        ],
+        "activation_policy": "preview / asset reference only; native triggers not connected",
+        "composition": "place relative to verified visual anchor; cosmetic effect, no authoritative state changes",
+        "clip": "preview_motion",
+        "channel_count": 3,
+        "sha256": "83d1624055edfdbbc250588b6182451bc5de626abf9ef44eccf8dd50e6ed5d71",
+        "scale_relative_to_anchor": 1.0
+      },
+      "source_sha256": "010c7a994db58a67b1a771c0196fe04fecc391b8a6d9557f5b7afd67106246f1",
+      "effect_reference_rect": [
+        320,
+        320,
+        160,
+        160
+      ]
+    }
+  ],
+  "counts": {
+    "named_queue_rows": 10,
+    "new_physical_primaries": 1,
+    "effect_definitions_including_folio_animation": 10,
+    "effect_only_named_references": 9,
+    "reused_existing_physical_models": 3
+  },
+  "rendering_policy": "Original opaque emissive mesh geometry, low triangle count, explicitly selected on-demand preview. No dynamic lights, particles, fog, gameplay event wiring or automatic activation.",
+  "icon_pack": {
+    "repository_path": "assets/icons/magic/originfall_magic_reference_icons.png",
+    "sha256": "f903bd8a52094236e054957a885f5d6c0f8afb655b3759ef2a56510a049183b4"
+  }
+}

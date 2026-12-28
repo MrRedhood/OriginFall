@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "records": {
+    "PMC-000256": {
+      "name": "Illuminated research folio",
+      "category": "Civilian magic research equipment reference",
+      "description": "A hide-bound open folio with warm metal corner details, layered parchment leaves and original abstract illuminated manuscript marks. Optional separate glowing symbol animation is a cosmetic reference.",
+      "use": "Research-library or inventory visual reference; no knowledge, spell or skill is granted by this mesh.",
+      "find": "Intended Arcane University research context (MAG-001, profession reference 664). No automatic interior placement or job binding.",
+      "acquire": "No verified acquisition, construction, recipe or magical trigger. Reference visual only.",
+      "status": "verified visual; gameplay support not implemented",
+      "source": "docs/assets/magic_visuals_status.md",
+      "queue_id": "MAG-001",
+      "appearance_role": "inventory_reference"
+    }
+  }
+}

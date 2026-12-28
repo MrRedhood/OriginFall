@@ -1,4 +1,5 @@
 extends Control
+const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Presentation-only native settlement drawer. The scene supplies existing
 ## controls and copied counts; this helper issues no simulation commands.
 const UITheme=preload("res://game/ui/workbench_theme.gd")
@@ -110,15 +111,8 @@ func _queue_layout()->void:
 func _layout()->void:
 	_pending=false
 	if panel==null or not is_inside_tree():return
-	var left:=8.0;var right:=8.0;var top:=8.0;var bottom:=8.0
-	if OS.get_name()=="Android":
-		var safe:=DisplayServer.get_display_safe_area()
-		if safe.size.x>0 and safe.size.y>0:
-			var inv:=get_screen_transform().affine_inverse()
-			var a:=inv*Vector2(safe.position);var b:=inv*Vector2(safe.end)
-			if a.is_finite() and b.is_finite() and b.x>a.x and b.y>a.y:
-				left=maxf(left,clampf(a.x,0,size.x*0.25));right=maxf(right,clampf(size.x-b.x,0,size.x*0.25))
-				top=maxf(top,clampf(a.y,0,size.y*0.25));bottom=maxf(bottom,clampf(size.y-b.y,0,size.y*0.25))
+	var safe:=ScreenGeometry.safe_edges(self,Vector4(8,8,8,8))
+	var left:=safe.x;var top:=safe.y;var right:=safe.z;var bottom:=safe.w
 	if is_instance_valid(_top_bar) and _top_bar.is_visible_in_tree():
 		top=maxf(top,_top_bar.get_global_rect().end.y-get_global_rect().position.y+8)
 	var available_width:=maxf(1,size.x-left-right)

@@ -96,7 +96,7 @@ static void view(CanonicalSession *s,Json *j,char **a,int count){
     for(uint32_t i=0;i<p.count;i++){OriginAICitizenViewRowV20 *r=&rows[i];OriginAIViewRowV20 *b=&r->base;
         if(!b->id)continue;
         if(r->name_len>80){fail(j,2);return;}
-        add(j,"%s{\"id\":\"%"PRIu64"\",\"appearance_seed\":\"%"PRIu64"\",\"species\":%"PRIu32",\"detail\":%"PRIu32",\"founder\":%"PRIu32",\"life_stage\":%"PRIu32",\"body\":%"PRIu32",\"cell_x\":%"PRId32",\"cell_y\":%"PRId32",\"age\":%"PRIu32",\"health\":%"PRIu32",\"fatigue\":%"PRIu32",\"goal\":%"PRIu32",\"purpose\":%"PRIu32",\"display_name\":",written++?",":"",b->id,r->appearance_seed,b->species,b->detail,r->founder,r->life_stage,r->presentation_body,b->x,b->y,b->age,b->health,b->fatigue,b->goal,b->purpose);
+        add(j,"%s{\"id\":\"%"PRIu64"\",\"appearance_seed\":\"%"PRIu64"\",\"species\":%"PRIu32",\"detail\":%"PRIu32",\"founder\":%"PRIu32",\"life_stage\":%"PRIu32",\"body\":%"PRIu32",\"cell_x\":%"PRId32",\"cell_y\":%"PRId32",\"age\":%"PRIu32",\"health\":%"PRIu32",\"fatigue\":%"PRIu32",\"goal\":%"PRIu32",\"plan_status\":%"PRIu32",\"purpose\":%"PRIu32",\"purpose_progress\":%"PRIu32",\"purpose_required\":%"PRIu32",\"purpose_review_day\":%"PRIu32",\"purpose_continuity\":%s,\"display_name\":",written++?",":"",b->id,r->appearance_seed,b->species,b->detail,r->founder,r->life_stage,r->presentation_body,b->x,b->y,b->age,b->health,b->fatigue,b->goal,b->status,b->purpose,b->progress,b->required,b->review_day,b->continuity?"true":"false");
         quoted(j,r->name,r->name_len);add(j,"}");
     }
     add(j,"]}");
@@ -115,7 +115,7 @@ static void chunk(CanonicalSession *s,Json *j,char **a,int count){
     else add(j,",\"storm_inundation\":null");
     add(j,"}");
 }
-static void stats(CanonicalSession *s,Json *j,char **a,int count){
+static void stats(CanonicalSession *s,Json *j,char **a,int count,int inspector){
     uint64_t id;if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}if(!idle(s,j))return;
     OriginAIEntityV20 e;OriginAIGoodsV20 g;OriginAIPopulationV20 p;uint8_t name[81];uint32_t len=0;
     uint32_t st=originai_v20_entity(s->world,id,&e);if(!st)st=originai_v20_personal_goods(s->world,id,&g);
@@ -123,7 +123,39 @@ static void stats(CanonicalSession *s,Json *j,char **a,int count){
     if(!st)st=originai_v20_population(s->world,&p);
     if(st||len>80){fail(j,st?st:2);return;}
     add(j,"{\"ok\":true,\"scope\":\"entity\",\"owner_id\":\"%"PRIu64"\",\"completed_day\":%"PRIu32",\"cell_x\":%"PRId32",\"cell_y\":%"PRId32",\"life\":%"PRIu32",\"age\":%"PRIu32",\"health\":%"PRIu32",\"name\":",id,p.completed_day,e.x,e.y,e.life,e.age_years,e.health);
-    quoted(j,name,len);add(j,",\"raw\":");u32s(j,e.inventory,6);add(j,",\"goods\":");u32s(j,g.amounts,15);add(j,"}");
+    quoted(j,name,len);add(j,",\"raw\":");u32s(j,e.inventory,6);add(j,",\"goods\":");u32s(j,g.amounts,15);
+    if(inspector){
+        /* These are explicitly public canonical v20 records. Earlier ABI
+         * detailed plan/need/lease readers reject this versioned handle. */
+        OriginAIMedicalVitalsV20 m;OriginAIWorkProfileV20 w;
+        st=originai_v20_medical_vitals(s->world,id,&m);
+        if(!st)st=originai_v20_work_profile(s->world,id,&w);
+        if(st||m.actor!=id||w.actor!=id||m.health!=e.health){fail(j,st?st:2);return;}
+        add(j,",\"world_key\":\"native-canonical-%"PRIu64"\",\"fatigue\":%"PRIu32",\"skill\":%"PRIu32",\"medical_day\":%"PRIu32",\"injury\":%"PRIu32",\"illness\":%"PRIu32",\"injury_recovered\":%"PRIu32",\"illness_recovered\":%"PRIu32",\"medicine_used\":%s,\"destination\":",s->token,e.fatigue,e.skill,m.day,m.injury,m.illness,m.injury_recovered,m.illness_recovered,m.medicine_used?"true":"false");
+        if(e.has_destination)add(j,"{\"x\":%"PRId32",\"y\":%"PRId32"}",e.destination_x,e.destination_y);
+        else add(j,"null");
+        add(j,",\"practice\":");
+        if(w.present){
+            add(j,"{\"last_job\":\"%"PRIu64"\",\"last_day\":%"PRIu32",\"last_domain\":%"PRIu32",\"last_units\":%"PRIu32",\"days\":",w.last_job,w.last_day,w.last_domain,w.last_units);
+            u32s(j,w.days,5);add(j,",\"work\":");u32s(j,w.work,5);add(j,"}");
+        }else add(j,"null");
+        /* Inspect only the newest 20 retained jobs. A direct worker lease is
+         * evidence of that request, never a claim about all occupations. */
+        uint32_t total;st=originai_v20_processing_count(s->world,&total);
+        if(st||total>20000u){fail(j,st?st:2);return;}
+        uint32_t limit=total<20u?total:20u;
+        OriginAIProcessingV20 active={0};
+        for(uint32_t i=0;i<limit;i++){
+            OriginAIProcessingV20 job;
+            st=originai_v20_processing(s->world,total-i,&job);
+            if(st){fail(j,st);return;}
+            if(job.worker==id&&job.state==ORIGINAI_V20_PROCESS_OPEN){active=job;break;}
+        }
+        add(j,",\"processing_window\":%"PRIu32",\"processing_total\":%"PRIu32",\"active_processing\":",limit,total);
+        if(active.id)add(j,"{\"id\":\"%"PRIu64"\",\"site\":\"%"PRIu64"\",\"recipe\":%"PRIu32",\"progress\":%"PRIu32",\"required\":%"PRIu32",\"lease_until\":%"PRIu32"}",active.id,active.settlement,active.recipe,active.progress,active.required,active.lease_until);
+        else add(j,"null");
+    }
+    add(j,"}");
 }
 static void autonomy(CanonicalSession *s,Json *j,char **a,int count,int camp){
     if(!idle(s,j))return;
@@ -283,7 +315,8 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"state")&&n==1){state(s,&j);}
     else if(!strcmp(a[0],"view")){view(s,&j,a,n);}
     else if(!strcmp(a[0],"chunk")){chunk(s,&j,a,n);}
-    else if(!strcmp(a[0],"stats")){stats(s,&j,a,n);}
+    else if(!strcmp(a[0],"stats")){stats(s,&j,a,n,0);}
+    else if(!strcmp(a[0],"resident")){stats(s,&j,a,n,1);}
     else if(!strcmp(a[0],"autonomy")){autonomy(s,&j,a,n,0);}
     else if(!strcmp(a[0],"camp")){autonomy(s,&j,a,n,1);}
     else if(!strcmp(a[0],"settlements")){settlement_page(s,&j,a,n);}

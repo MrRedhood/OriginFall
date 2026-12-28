@@ -41,9 +41,14 @@ func run()->void:
 	for stage in scene.workshop.construction.definition(Water.BASIN_TYPE).stages:
 		for id in stage.materials:req[id]=int(req.get(id,0))+int(stage.materials[id])
 	for id in req:ck(scene.workshop.production.credit_external(id,req[id],"fixture:water-ui:"+id),"Explicit finite fixture "+id)
+	# Planning can be enabled before materials exist. Explicit fixture credit
+	# invalidates the previous displayed shortage quote, so review it again as
+	# a player must; merely checking the enabled flag races automatic refresh.
+	panel.refresh()
 	var end:=Time.get_ticks_msec()+30000
-	while Time.get_ticks_msec()<end and panel._place.disabled:
-		panel.refresh();await create_timer(.05).timeout
+	while Time.get_ticks_msec()<end and (panel._place.disabled or not panel._review_matches(panel._site_context())):
+		await create_timer(.05).timeout;panel.refresh()
+	ck(panel._review_matches(panel._site_context()),"Actual displayed quote includes newly credited finite fixture stock")
 	ck(not panel._place.disabled,"Actual clearance/technology/site allows catchment")
 	if panel._place.disabled:print(panel._site_label.text);scene.queue_free();quit(1);return
 	panel._condition.button_pressed=true

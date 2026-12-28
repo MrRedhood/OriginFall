@@ -64,7 +64,8 @@ func configure(w,catalog_override=null)->bool:
 	catalog=catalog_override if catalog_override!=null else ProductionCatalog.new()
 	var d=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	if not d is Dictionary or not catalog.valid:return false
-	definitions=preload("res://game/scripts/pedestrian_path_catalog.gd").expand(preload("res://game/scripts/campus_catalog.gd").expand(d))
+	var routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
+	definitions=routes.expand_road(routes.expand(preload("res://game/scripts/campus_catalog.gd").expand(d)))
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -621,6 +622,13 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if not next_water.prepare_restore(raw_water):return {}
 	next_construction.set_utility_service(next_water)
 	if not next_construction.restore(data.construction):return {}
+	# This independent scenario has no authoritative era progression. A save
+	# cannot unlock the newly supported Neolithic road by importing a valid
+	# advanced construction-owner record. Future progression must have an
+	# explicit validated save/state contract before admitting these records.
+	if ERA=="Stone Age":
+		for record in next_construction.list_instances(true):
+			if record.definition_id=="BLD-000038":return {}
 	var next_plants=Plants.new(world.world_seed)
 	var next_ecology=Ecology.new()
 	if not next_ecology.initialize(world,next_plants,null,false) or not next_ecology.restore(data.ecology):return {}

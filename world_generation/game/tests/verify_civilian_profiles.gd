@@ -5,7 +5,7 @@ const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 func _initialize()->void:
 	var catalog=C.new();assert(catalog.valid,catalog.errors)
 	var profiles=P.new(catalog);var rows=profiles.reference_rows();assert(rows.size()==int(profiles.counts().primary_count)+int(profiles.counts().age_variant_count))
-	var tested:=0;var references:=0;var host_count:=0;var max_cache:=0
+	var tested:=0;var appended:=0;var references:=0;var host_count:=0;var max_cache:=0
 	for group in ["WEA","PMC","PTE","PVT","PST"]:
 		var shard=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/asset_profiles/"+group+".json"));assert(shard.records is Dictionary)
 		for key in shard.records:
@@ -19,7 +19,11 @@ func _initialize()->void:
 				for rid in p.reference_workstation_catalog_recipe_ids:
 					var r=catalog.recipe(rid);assert(not r.is_empty() and r.workstation==host);references+=1
 			if group=="WEA":assert(p.rig_fit_status=="unverified" and p.mobile_mesh_parts.size()>0)
-			max_cache=maxi(max_cache,profiles.cache_count());assert(max_cache<=3);tested+=1
-	assert(tested==338 and host_count==4 and references==44)
-	print("CIVILIAN_PROFILE_GODOT_PASS ",tested," source-specific profiles; ",host_count," exact host-only station links with ",references," catalog recipe references; zero item stock/recipe links; ",rows.size()," lookup rows; max ",max_cache," shards")
+			max_cache=maxi(max_cache,profiles.cache_count());assert(max_cache<=3)
+			if group=="PMC" and number>=221:
+				assert(number<=256 and str(p.category) in ["Civilian profession equipment reference","Civilian magic research equipment reference"])
+				appended+=1
+			else:tested+=1
+	assert(tested==338 and appended==36 and host_count==4 and references==44)
+	print("CIVILIAN_PROFILE_GODOT_PASS ",tested," original source-specific profiles + ",appended," new checked equipment references; ",host_count," exact host-only station links with ",references," catalog recipe references; zero item stock/recipe links; ",rows.size()," lookup rows; max ",max_cache," shards")
 	quit(0)

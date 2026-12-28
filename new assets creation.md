@@ -50,20 +50,20 @@ Existing native lifecycle API distinguishes infant, young child and adolescent s
 
 ## OriginAI magic visuals
 
-Pending effects for 54 magical professions. Queue keys are planning references. Use individually placeable assets and low-cost mobile variants.
+All ten individually named visual references are complete as art (one physical primary and ten optional effects; nine effect-only entries and three reused anchors). See [verified magic art](docs/assets/magic_visuals_status.md). The mention of 54 magical professions does not specify 44 additional effects. Triggers remain planning references, not implemented native state events.
 
-| Pending key | Visual | Trigger |
+| Checked queue key | Visual | Intended trigger |
 |---|---|---|
-| MAG-001 | Illuminated research folio | 664 • Research at the Arcane University |
-| MAG-002 | Ley charge halo around existing Solarium crystal PRS-000104 | 665 • Mana stored at the observatory |
-| MAG-003 | Restoration light | 666 • Successful healing |
-| MAG-004 | Crop bloom effect | 667 • Harvest bonus on working farms |
-| MAG-005 | Conjured water stream | 668 • Water added to reserves |
-| MAG-006 | Engraved tool glow | 669 • Rune forging in an active workshop |
-| MAG-007 | Ward Bastion ring | 670 • Protective ward active |
-| MAG-008 | Grove spirit | 671 • Spirit tending a worked grove |
-| MAG-009 | Elixir vial rack | 672 • Stored elixir doses |
-| MAG-010 | Mana surge pulse | Overload event |
+| ✅ MAG-001 (PMC-000256) | Illuminated research folio | 664 • Research at the Arcane University |
+| ✅ MAG-002 | Ley charge halo around existing Solarium crystal PRS-000104 | 665 • Mana stored at the observatory |
+| ✅ MAG-003 | Restoration light | 666 • Successful healing |
+| ✅ MAG-004 | Crop bloom effect | 667 • Harvest bonus on working farms |
+| ✅ MAG-005 | Conjured water stream | 668 • Water added to reserves |
+| ✅ MAG-006 | Engraved tool glow | 669 • Rune forging in an active workshop |
+| ✅ MAG-007 | Ward Bastion ring | 670 • Protective ward active |
+| ✅ MAG-008 | Grove spirit | 671 • Spirit tending a worked grove |
+| ✅ MAG-009 | Elixir vial rack | 672 • Stored elixir doses |
+| ✅ MAG-010 | Mana surge pulse | Overload event |
 
 ## OriginAI profession equipment
 

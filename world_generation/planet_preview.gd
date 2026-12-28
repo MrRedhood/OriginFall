@@ -4,8 +4,12 @@ const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
 signal world_return
 signal world_saved(seed:int,game_day:int)
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
+const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const TerrainPresentation=preload("res://game/scripts/terrain_presentation.gd")
-var graphics_preferences:Dictionary=Graphics.default_preferences()
+var graphics_requested:Dictionary=Graphics.default_preferences()
+var graphics_preferences:Dictionary=graphics_requested.duplicate(true)
+var auto_graphics:=AutoGraphics.new()
+var _graphics_focused:=true
 var requested_start_seed:=0
 var requested_restore:=false
 var menu_managed:=false
@@ -15,15 +19,31 @@ var clock_picker:OptionButton
 var local_clock_label:Label
 
 func set_graphics_preferences(preferences:Dictionary)->void:
-	if Graphics.is_valid(preferences):
-		graphics_preferences=Graphics.normalize(preferences)
-		if is_inside_tree() and camera!=null and living!=null:Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
-		_refresh_water_materials()
-		if sky_environment!=null:world_effects.reset(sky_environment,animated_water_material);last_solar_tick=-1
-		TerrainPresentation.apply_quality(material,graphics_preferences.profile)
-		if is_inside_tree():_refresh_terrain_detail()
-		if is_inside_tree():_refresh_vegetation_lod(Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M)))
-		
+	if not Graphics.is_valid(preferences):return
+	graphics_requested=Graphics.normalize(preferences)
+	auto_graphics.configure(graphics_requested)
+	_apply_auto_visual_profile()
+
+func _apply_auto_visual_profile()->void:
+	# Only the existing visual quality path; the selected ceiling stays in
+	# graphics_requested and device settings, never overwritten by observation.
+	graphics_preferences=auto_graphics.effective_preferences()
+	if is_inside_tree() and camera!=null and living!=null:Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
+	_refresh_water_materials()
+	if sky_environment!=null:world_effects.reset(sky_environment,animated_water_material);last_solar_tick=-1
+	TerrainPresentation.apply_quality(material,graphics_preferences.profile)
+	if is_inside_tree():_refresh_terrain_detail()
+	if is_inside_tree():_refresh_vegetation_lod(Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M)))
+
+func _observe_auto_quality(now_us:int,eligible:bool)->void:
+	if auto_graphics.sample(now_us,eligible):_apply_auto_visual_profile()
+
+func _auto_quality_eligible()->bool:
+	if not _graphics_focused or worker!=null or chunk_worker!=null or map_open or workshop_save!="" or not pending.is_empty() or not terrain_detail_pending.is_empty() or not decoration_queue.is_empty() or not pack_requests.is_empty():return false
+	if living==null or not living.ready_for_life or living.focus_job!=null or workshop==null or not workshop.ready or chunks.is_empty():return false
+	if (is_instance_valid(leave_dialog) and leave_dialog.visible) or (is_instance_valid(recovery_dialog) and recovery_dialog.visible) or (is_instance_valid(repair_dialog) and repair_dialog.visible):return false
+	return hud_layout==null or not hud_layout.frame_observation.running
+
 func set_requested_world(seed:int,restore:bool)->void:
 	# Controller configures this before adding the scene to the tree.
 	if is_inside_tree():return
@@ -143,6 +163,8 @@ func enable_development_fixture_before_tree()->void:
 	if not is_inside_tree():_development_fixture_mode=true
 
 func _ready()->void:
+	auto_graphics.configure(graphics_requested)
+	graphics_preferences=auto_graphics.effective_preferences()
 	# Geography preparation is pure data on the worker for both initial seed
 	# paths. Build only the selected world; never materialize a temporary
 	# reference atlas/workshop when entering a different seed.
@@ -387,9 +409,10 @@ func _update_solar()->void:
 func _frame_observation_snapshot()->Dictionary:
 	var life_ready:bool=living!=null and living.ready_for_life and living.focus_job==null
 	var detail_pending:=terrain_detail_pending.size()+(1 if chunk_worker!=null and job_detail_only else 0)
-	return {"ready":worker==null and detail_pending==0 and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_terrain_detail":detail_pending,"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
+	return {"ready":worker==null and detail_pending==0 and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"auto_quality":auto_graphics.enabled(),"quality_ceiling":auto_graphics.maximum_profile(),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_terrain_detail":detail_pending,"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
 
 func _process(_delta:float)->void:
+	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
 	if hud_layout!=null:hud_layout.observe_frame()
 	_camera_gestures.reconcile()
 	_flush_camera_input()
@@ -981,6 +1004,7 @@ func _toggle_cultivation()->void:
 	if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
 
 func _queue_world_save()->void:
+	auto_graphics.reset_observation()
 	if workshop==null or not workshop.ready:return
 	var state:Dictionary=workshop.save_status
 	if state.get("restore_generation")=="previous" or state.get("code") in ["loaded_previous","recovery_not_authorized"]:
@@ -1014,6 +1038,7 @@ func _process_workshop()->void:
 	elif cultivation_panel!=null and cultivation_panel.visible and cultivation_panel.boundary_ready!=(living._at_boundary() and workshop.synchronized(d)):cultivation_panel.refresh()
 	if workshop_status!=null and workshop.last_error.is_empty():
 		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
+		if auto_graphics.enabled():workshop_status.text+="  •  "+auto_graphics.label()
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}
 		var c:=_workshop_context()
@@ -1134,6 +1159,7 @@ func construction_inspection_candidates()->Array:
 	return building_presenter.inspection_candidates()
 
 func _start_new()->void:
+	auto_graphics.reset_observation()
 	if worker!=null or menu_managed:return
 	generation_seed=int(Time.get_unix_time_from_system())*1000+int(randi()%1000)
 	new_button.disabled=true;label.text="Generating new 10 trillion km² planet offline…"
@@ -1172,8 +1198,11 @@ func _exit_tree()->void:
 
 func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		_graphics_focused=false;auto_graphics.reset_observation()
 		_camera_gestures.reset(true)
 		if hud_layout!=null:hud_layout.interrupt_observation()
+	if what in [NOTIFICATION_WM_WINDOW_FOCUS_IN,NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_APPLICATION_RESUMED]:
+		_graphics_focused=true;auto_graphics.reset_observation()
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and menu_managed:
 		if hud_layout!=null and hud_layout.close_details_if_open():return
 		if map_open:_toggle_map()

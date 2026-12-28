@@ -40,8 +40,15 @@ run native-cover 300 'NATIVE_DECORATIVE_COVER' --script res://character_qa/verif
 run native-time-controller 300 'NATIVE_TIME_CONTROLLER' --script res://character_qa/verify_native_time_controller.gd
 run native-time-scene 300 'NATIVE_TIME_SCENE' --script res://character_qa/verify_native_time_scene.gd
 run native-management-ui 300 'NATIVE MANAGEMENT UI' --script res://character_qa/verify_native_management_ui.gd
+run native-resident-inspector 300 "NATIVE RESIDENT INSPECTOR checks=48 failures=0" --script res://character_qa/verify_native_resident_inspector.gd
 run native-onboarding-guide 300 'NATIVE ONBOARDING GUIDE' --script res://character_qa/verify_native_onboarding_guide.gd
 run native-regional-map 300 'NATIVE_REGIONAL_MAP' --script res://character_qa/verify_native_regional_map.gd
+run native-citizen-reuse 300 'NATIVE_CITIZEN_REUSE' --script res://character_qa/verify_native_citizen_reuse.gd
+run auto-actor-hook 120 'AUTO_ACTOR_HOOK' --script res://character_qa/verify_auto_actor_combined.gd
+run stretched-menu-touch 90 'STRETCHED_MENU_TOUCH' --script res://tests/verify_stretched_menu_touch.gd
+run screen-geometry 90 'SCREEN_GEOMETRY' --script res://tests/verify_physical_screen_geometry.gd
+run auto-graphics-unit 90 'AUTO_GRAPHICS_UNIT' --script res://tests/verify_auto_graphics_quality.gd
+run auto-graphics-scene 300 'AUTO_GRAPHICS_SCENE' --script res://character_qa/verify_auto_graphics_scene.gd
 run native-frame-observation 120 'NATIVE_FRAME_OBSERVATION_UNIT' --script res://character_qa/verify_native_frame_observation.gd
 run native-recipe-workflow 300 "NATIVE RECIPE WORKFLOW checks=57 failed=0" --script res://character_qa/verify_native_recipe_workflow.gd
 run native-voluntary-founding 300 'NATIVE_VOLUNTARY_FOUNDING' --script res://character_qa/verify_native_voluntary_founding.gd

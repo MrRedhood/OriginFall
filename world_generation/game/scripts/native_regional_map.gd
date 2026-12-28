@@ -1,4 +1,5 @@
 extends Control
+const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Actual checked native terrain-class map, not OriginFall spherical geography.
 ## Bounded classification receipts only -- no resource stocks, no entity
 ## discovery, no simulation commands. The scene owns the existing chunk call.
@@ -82,15 +83,8 @@ func _button(parent:Control,text:String,action:Callable)->Button:
 
 func _safe_layout()->void:
 	if _panel==null:return
-	var left:=8.0;var top:=8.0;var right:=8.0;var bottom:=8.0
-	if OS.get_name()=="Android":
-		var safe:=DisplayServer.get_display_safe_area()
-		if safe.size.x>0 and safe.size.y>0:
-			var inv:=get_screen_transform().affine_inverse()
-			var a:=inv*Vector2(safe.position);var b:=inv*Vector2(safe.end)
-			if a.is_finite() and b.is_finite() and b.x>a.x and b.y>a.y:
-				left=maxf(left,clampf(a.x,0,size.x*.25));right=maxf(right,clampf(size.x-b.x,0,size.x*.25))
-				top=maxf(top,clampf(a.y,0,size.y*.25));bottom=maxf(bottom,clampf(size.y-b.y,0,size.y*.25))
+	var safe:=ScreenGeometry.safe_edges(self,Vector4(8,8,8,8))
+	var left:=safe.x;var top:=safe.y;var right:=safe.z;var bottom:=safe.w
 	_panel.offset_left=left;_panel.offset_top=top;_panel.offset_right=-right;_panel.offset_bottom=-bottom
 
 func reset_world()->void:

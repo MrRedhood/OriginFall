@@ -10,12 +10,12 @@ var _world_ref:WeakRef
 var _owner_ref:WeakRef
 var _owner_revision:=-1
 const PATH_SURFACE_CACHE_LIMIT:=64
+const ROAD_SAMPLES_PER_REFRESH:=51 # independent from rendered road count
 var _path_surface_cache:Dictionary={}
 var _path_surface_lru:Array[String]=[]
-var _path_surface_day:=-1
 
 func configure(world,authority)->bool:
-	_world_ref=null;_owner_ref=null;_owner_revision=-1;_path_surface_cache.clear();_path_surface_lru.clear();_path_surface_day=-1
+	_world_ref=null;_owner_ref=null;_owner_revision=-1;_path_surface_cache.clear();_path_surface_lru.clear()
 	if world==null or authority==null or not world is RefCounted or not authority is RefCounted:return false
 	if not world.has_method("local_xy") or not world.has_method("distance_m") or not authority.has_method("building_view_nearest") or not authority.has_method("definitions") or not authority.has_method("matches_view_world") or not authority.has_method("view_binding_revision"):return false
 	if not authority.matches_view_world(world):return false
@@ -35,38 +35,54 @@ func visual_catalog()->Dictionary:
 		for k in ["complete","near","far","construction","damaged"]:
 			roles[k]=str(d.mesh_roles.get(k,""))
 		var entry:={"id":str(d.id),"pack_file":str(d.pack_file),"mesh_roles":roles,"state_mesh_proxy":bool(d.get("state_mesh_proxy",false))}
-		if d.id==Footpath.ID:entry["procedural_path"]=true
+		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}
 
-func _surface_for_path(world,owner,r:Dictionary)->Array:
-	var day:=int(owner.current_day())
-	if day!=_path_surface_day:
-		_path_surface_day=day;_path_surface_cache.clear();_path_surface_lru.clear()
+func _surface_for_path(world,owner,r:Dictionary,budget:Array[int])->Dictionary:
+	var route_id:=str(r.definition_id)
+	# Preserve the immutable surveyed roadbed, not 153 world samples each day.
+	var day:=int(r.created_day) if route_id==Footpath.ROAD_ID else int(owner.current_day())
 	var id:=str(r.id)
-	var identity:=[float(r.lat),float(r.lon),float(r.height_m),int(r.get("orientation_deg",0))]
-	if _path_surface_cache.has(id) and _path_surface_cache[id].identity==identity:
-		_path_surface_lru.erase(id);_path_surface_lru.append(id)
-		return _path_surface_cache[id].samples.duplicate(true)
-	var surface:=Footpath.surface_samples(world,identity[0],identity[1],identity[3],day,identity[2])
-	if not Footpath.valid_surface(surface):return []
+	var identity:=[float(r.lat),float(r.lon),float(r.height_m),int(r.get("orientation_deg",0)),route_id,day]
+	var state:Dictionary=_path_surface_cache.get(id,{})
+	if state.get("identity")!=identity:
+		state={"identity":identity,"samples":[]}
+	# Cache partial and complete rows together, bounded at 64 records. A
+	# road's cold work is explicitly resumable using the nearest-first query.
+	# This avoids 48 × 153 terrain evaluations on a single camera refresh.
+	var samples:Array=state.samples
+	var left:=Footpath.point_count(route_id)-samples.size()
+	var work:=mini(left,budget[0]) if route_id==Footpath.ROAD_ID else left
+	for count in range(work):
+		var sample:=Footpath.surface_sample(world,identity[0],identity[1],identity[3],day,identity[2],route_id,samples.size())
+		if sample.is_empty():return {"ok":false}
+		samples.append(sample)
+	if route_id==Footpath.ROAD_ID:budget[0]-=work
+	# Don't allocate an empty cache record for every queued unseen route.
+	if samples.is_empty():return {"ok":true,"pending":true}
 	_path_surface_lru.erase(id);_path_surface_lru.append(id)
-	_path_surface_cache[id]={"identity":identity,"samples":surface}
+	_path_surface_cache[id]=state
 	while _path_surface_lru.size()>PATH_SURFACE_CACHE_LIMIT:_path_surface_cache.erase(_path_surface_lru.pop_front())
-	return surface.duplicate(true)
+	if samples.size()<Footpath.point_count(route_id):return {"ok":true,"pending":true}
+	if not Footpath.valid_surface(samples,route_id):return {"ok":false}
+	return {"ok":true,"pending":false,"samples":samples.duplicate(true)}
 
 func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictionary:
 	var world=_world_ref.get_ref() if _world_ref!=null else null
 	var owner=_owner_ref.get_ref() if _owner_ref!=null else null
 	if not _binding_matches(world,owner) or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_DISTANCE_M or limit<0 or limit>MAX_VISIBLE:return {"ok":false}
 	var rows:Array=[]
+	var work_budget:Array[int]=[ROAD_SAMPLES_PER_REFRESH]
+	var pending_routes:=0
 	for r in owner.building_view_nearest(lat,lon,max_distance_m,limit):
 		var xy:Array=world.local_xy(float(r.lat),float(r.lon))
 		var row:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"orientation_deg":int(r.get("orientation_deg",0)),"distance_m":float(r.distance_m),"position":[float(xy[0]),float(r.height_m)-float(world.anchor_height),float(xy[1])]}
-		if row.definition_id==Footpath.ID:
-			var surface:=_surface_for_path(world,owner,r)
-			if not Footpath.valid_surface(surface):return {"ok":false,"reason":"path_surface_unavailable"}
-			row["path_surface"]=surface
+		if Footpath.is_route(str(row.definition_id)):
+			var projection:=_surface_for_path(world,owner,r,work_budget)
+			if not projection.ok:return {"ok":false,"reason":"path_surface_unavailable"}
+			if projection.pending:pending_routes+=1;continue
+			row["path_surface"]=projection.samples
 		# Optional scalar progress from the existing owner, selected local rows
 		# only. No stage data, receipts, new state or data mutation crosses.
 		if row.status in ["planned","building"] and owner.has_method("progress"):
@@ -74,4 +90,8 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 			if progress is Dictionary and int(progress.get("labor_total",0))>0:
 				row["labor_progress_bp"]=clampi(floori(10000.0*float(progress.labor_done)/float(progress.labor_total)),0,10000)
 		rows.append(row)
-	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"rows":rows}
+	var out:={"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"rows":rows}
+	# Preserve exact completed v1 snapshots; additive marker only when the
+	# approved long-route preparation is genuinely pending.
+	if pending_routes>0:out["pending_routes"]=pending_routes
+	return out

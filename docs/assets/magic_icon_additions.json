@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "packs": {
+    "originfall_magic_reference_icons.png": {
+      "repository_path": "assets/icons/magic/originfall_magic_reference_icons.png",
+      "sha256": "f903bd8a52094236e054957a885f5d6c0f8afb655b3759ef2a56510a049183b4"
+    }
+  },
+  "assets": {
+    "PMC-000256": {
+      "pack": "originfall_magic_reference_icons.png",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "PMC-000256"
+    }
+  }
+}
