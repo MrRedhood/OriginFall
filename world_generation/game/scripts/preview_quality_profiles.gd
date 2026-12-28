@@ -6,9 +6,9 @@ const DEFAULT_PROFILE:="balanced"
 const PROFILE_ORDER:=["low","balanced","high"]
 const FPS_CAPS:=[35,45,60,90,120]
 const QUALITY:={
-	"low":{"label":"Performance","scale":0.70,"camera_far":1500.0,"animal_near":4,"description":"Reduced 3D resolution, fewer detailed animal rigs and selected distant flora meshes."},
-	"balanced":{"label":"Balanced","scale":0.85,"camera_far":2050.0,"animal_near":8,"description":"Balanced 3D resolution and detailed animals nearby."},
-	"high":{"label":"Detail","scale":1.0,"camera_far":2500.0,"animal_near":12,"description":"Native 3D resolution, original detailed animal budget and selected central flora detail."}
+	"low":{"label":"Performance","scale":0.70,"camera_far":1500.0,"animal_near":4,"description":"Reduced 3D resolution, lightweight terrain texture, fewer detailed animal rigs and selected distant flora meshes."},
+	"balanced":{"label":"Balanced","scale":0.85,"camera_far":2050.0,"animal_near":8,"description":"Balanced resolution, layered terrain, nearby animals, depth fog, weather and sky reflection."},
+	"high":{"label":"Detail","scale":1.0,"camera_far":2500.0,"animal_near":12,"description":"Native resolution, finer nearby dry terrain, detailed life, depth fog, weather, sky reflection and highlight bloom."}
 }
 
 static func default_preferences()->Dictionary:

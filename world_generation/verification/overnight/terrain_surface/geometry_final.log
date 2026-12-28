@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TERRAIN GEOMETRY checks=3684 failures=0 high_chunks=9 live_high_elapsed_ms=918 max_live_mesh_apply_ms=4 measured=[{"base_prepare_us":30032,"changed_interior_vertices":692,"detail_prepare_us":54859,"high_mesh_commit_us":1769,"max_old_interpolation_delta_m":0.0500671714544296,"site":"snow"},{"base_prepare_us":21348,"changed_interior_vertices":698,"detail_prepare_us":74972,"high_mesh_commit_us":1902,"max_old_interpolation_delta_m":0.0586367249488831,"site":"woodland"},{"base_prepare_us":23042,"changed_interior_vertices":689,"detail_prepare_us":55671,"high_mesh_commit_us":1678,"max_old_interpolation_delta_m":0.0592767596244812,"site":"desert"}]

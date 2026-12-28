@@ -124,7 +124,7 @@ static func profile_text(profile:Dictionary)->String:
 		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units"]:caption+=" (observed biology, not inventory)"
 		_line(lines,caption,observed[key])
 	if not profile.get("linked_resources",[]).is_empty():
-		lines.append(("Catalog-linked resources (not availability or inventory)" if profile.has("plant") else "Canonical resource stock")+"\n"+", ".join(profile.linked_resources))
+		lines.append(("Catalog-linked resources (not availability or inventory)" if profile.has("plant") or profile.get("carcass_catalog_only",false) else "Canonical resource stock")+"\n"+", ".join(profile.linked_resources))
 	if not profile.get("used_in",[]).is_empty():
 		lines.append("Used in verified game recipes\n"+", ".join(profile.used_in))
 	var recipes:Array=profile.get("recipes",[])

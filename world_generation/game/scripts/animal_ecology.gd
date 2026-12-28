@@ -14,6 +14,14 @@ const MAX_PLANT_SOURCES:=128 # automatic baseline only
 const MAX_EXPLICIT_PLANT_SOURCES:=32
 const MAX_TOTAL_PLANT_SOURCES:=MAX_PLANT_SOURCES+MAX_EXPLICIT_PLANT_SOURCES
 const MAX_FILE_BYTES:=24000000
+# Explicit fictional economy conversion: one existing edible carcass game
+# unit becomes one canonical stock unit, never biological kg or food advice.
+const CARCASS_RESOURCES={"FAU-000030":"deer_meat","FAU-000031":"rabbit_meat"}
+const CARCASS_WINDOW_TICKS:=DAY_TICKS
+const CARCASS_REACH_M:=160.0
+const CARCASS_MAX_TRANSFER:=10
+const CARCASS_MAX_RECEIPTS:=50000
+var carcass_claims:Dictionary={}
 var world
 var plants # OriginFallPlantEcology: optional during isolated animal tests
 var lifecycle # OriginFallAnimalLifecycle module; configured before execution
@@ -177,16 +185,23 @@ func population_summary()->Dictionary:
 ## terminal archive validation. Abstract game units, not physical mass.
 func _carcass_capacity(a:Dictionary)->int:
 	var pr:Dictionary=profiles[a.species_id]
-	return maxi(1,int(pr.mass*(.5 if a.life_stage=="juvenile" else 1.0)*8*int(a.represented_count)))
+	return maxi(1,int(pr.mass*(.5 if a.get("life_stage")=="juvenile" else 1.0)*8*int(a.represented_count)))
 
 func _carcass_valid(a:Dictionary)->bool:
-	if not a.get("alive") is bool or not profiles.has(a.get("species_id")) or not _valid_care_integer(a.get("represented_count"),12) or int(a.represented_count)<1:return false
+	if not a.get("alive") is bool or not a.get("action") is String or not _valid_care_integer(a.get("health"),1000) or not profiles.has(a.get("species_id")) or not _valid_care_integer(a.get("represented_count"),12) or int(a.represented_count)<1:return false
 	var capacity:=_carcass_capacity(a)
 	for field in ["carcass_created","carcass_consumed","carcass_remaining"]:
 		if not _valid_care_integer(a.get(field),capacity):return false
 	if a.alive:
 		return a.health>0 and a.action!="dead" and not a.has("death_reason") and a.carcass_created==0 and a.carcass_consumed==0 and a.carcass_remaining==0
 	return a.health==0 and a.action=="dead" and a.get("death_reason") is String and not a.death_reason.is_empty() and int(a.carcass_created)==capacity and int(a.carcass_consumed)+int(a.carcass_remaining)==capacity
+
+func _claim_provenance_valid(a:Dictionary,max_tick:int)->bool:
+	if a.has("death_tick"):
+		if test_mode or a.alive or not (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")) or not CARCASS_RESOURCES.has(a.species_id) or a.get("life_stage")=="juvenile" or a.get("owner")!="" or not _valid_care_integer(a.death_tick,max_tick) or not _valid_care_integer(a.get("last_action_tick"),max_tick) or int(a.death_tick)<int(a.last_action_tick):return false
+	if a.has("carcass_player_units"):
+		if not a.has("death_tick") or not _valid_care_integer(a.carcass_player_units,int(a.carcass_consumed)) or int(a.carcass_player_units)<1:return false
+	return true
 
 func _terminal_actor(a:Dictionary)->bool:
 	return _carcass_valid(a) and not a.alive and a.carcass_remaining==0
@@ -552,7 +567,39 @@ func _kill(a:Dictionary,reason:String)->void:
 	a.alive=false;a.health=0;a.action="dead";a.goal_id=""
 	a.carcass_created=_carcass_capacity(a)
 	a.carcass_remaining=a.carcass_created;a.carcass_consumed=0;a.death_reason=reason
+	if not test_mode and CARCASS_RESOURCES.has(a.species_id) and a.life_stage!="juvenile" and str(a.owner)=="" and (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")):
+		# Daily approximation records death at its completed day boundary.
+		a.death_tick=fast_day*DAY_TICKS if fast_day>0 else tick
 	event_counts.deaths+=a.represented_count
+
+func carcass_offer(a:Dictionary)->Dictionary:
+	# Current read-only projection, no source creation and no stock grant.
+	if test_mode or a.is_empty() or not (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")) or a.alive or int(a.carcass_remaining)<=0 or not a.has("death_tick") or not CARCASS_RESOURCES.has(a.species_id) or a.owner!="" or a.life_stage=="juvenile":return {}
+	if tick<int(a.death_tick) or tick-int(a.death_tick)>=CARCASS_WINDOW_TICKS:return {}
+	return {"resource_id":CARCASS_RESOURCES[a.species_id],"available":int(a.carcass_remaining)}
+
+func collect_carcass(id:String,lat:float,lon:float,stock,era:String,permitted:bool=false)->Dictionary:
+	# Source owner commits only after the existing production stock owner
+	# accepts its unique external receipt. No independent stock reservoir.
+	var failure:={"ok":false,"error":"Carcass collection unavailable"}
+	if not permitted or not pending.is_empty() or fast_day!=0 or not plant_weather_ids.is_empty() or (plants!=null and plants.pending) or stock==null or stock.is_tick_pending() or int(stock.clock)!=tick/DAY_TICKS*24 or carcass_claims.size()>=CARCASS_MAX_RECEIPTS:return failure
+	if not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI:return failure
+	var a:Dictionary=entities.get(id,{})
+	var offer:=carcass_offer(a)
+	if offer.is_empty():return {"ok":false,"error":"No eligible existing carcass stock at the current game time"}
+	if world.distance_m(lat,lon,a.lat,a.lon)>CARCASS_REACH_M:return {"ok":false,"error":"Selected animal is outside collection reach"}
+	var rid:String=offer.resource_id
+	var meta:Dictionary=stock.resource(rid)
+	if meta.is_empty() or not stock.catalog.era_allows(era,meta.era):return failure
+	var quantity:=mini(CARCASS_MAX_TRANSFER,mini(int(offer.available),stock.MAX_STOCK-stock.available(rid)))
+	var receipt:="carcass:%s:%d"%[world.world_seed,carcass_claims.size()+1]
+	if quantity<=0 or not stock.can_credit_external(rid,quantity,receipt) or not stock.credit_external(rid,quantity,receipt):return {"ok":false,"error":"Destination stock capacity or receipt unavailable"}
+	var before:int=a.carcass_remaining
+	a.carcass_remaining-=quantity;a.carcass_consumed+=quantity;a.carcass_player_units=int(a.get("carcass_player_units",0))+quantity
+	var record:={"receipt_id":receipt,"source_id":id,"resource_id":rid,"units":quantity,"tick":tick,"production_hour":int(stock.clock),"remaining_before":before,"remaining_after":int(a.carcass_remaining)}
+	carcass_claims[receipt]=record
+	var out:=record.duplicate(true);out.ok=true
+	return out
 
 func _refill_patch(p:Dictionary)->void:
 	# Bounded renewable ecology resource on elapsed game days, not frames or
@@ -935,6 +982,8 @@ func visible_snapshots(lat:float,lon:float,radius_m:float=450.0,limit:int=24,ren
 		else:copy=entity.duplicate(true)
 		copy.species_id=entity.model_id # exact visual asset, not taxon ID
 		copy.taxon_model_id=entity.species_id
+		var offer:=carcass_offer(entity)
+		if not offer.is_empty():copy.carcass_offer=offer
 		var life:Dictionary=entity.get("lifecycle",{})
 		copy.juvenile_visual_available=life.get("juvenile_visual_available",false)
 		copy.juvenile_render_mode=life.get("juvenile_render_mode","adult")
@@ -1034,6 +1083,7 @@ func snapshot(include_precision:bool=true)->Dictionary:
 	var cold:Dictionary=archive.snapshot()
 	if not cold.is_empty():result["archive"]=cold
 	if include_precision:result["precision"]=_precision_snapshot()
+	if not carcass_claims.is_empty():result["carcass_claim_version"]=1;result["carcass_claims"]=carcass_claims.duplicate(true)
 	return result
 
 func _canonical(value):
@@ -1208,6 +1258,35 @@ func _validate_care(data:Dictionary,cold,archived_care:Dictionary,max_day:int)->
 			if r.last_play_day>=0:plays+=1
 	return sum_food<=totals.food_relief and sum_water<=totals.water_relief and sum_cost_food<=totals.food_cost and sum_cost_water<=totals.water_cost and plays<=totals.play_events
 
+func _validate_claims(data:Dictionary,archived:Dictionary,max_tick:int)->bool:
+	var raw=data.get("carcass_claims",{})
+	if not raw is Dictionary or raw.size()>CARCASS_MAX_RECEIPTS:return false
+	if raw.is_empty() and data.has("carcass_claim_version"):return false
+	if not raw.is_empty() and data.get("carcass_claim_version")!=1:return false
+	# Validate actor variant types before any receipt accesses or arithmetic.
+	for table in [data.entities,archived]:
+		for a in table.values():
+			if not _claim_provenance_valid(a,max_tick):return false
+	var totals:Dictionary={};var ends:Dictionary={};var last_tick:=-1
+	for n in range(1,raw.size()+1):
+		var receipt:="carcass:%s:%d"%[world.world_seed,n]
+		var r=raw.get(receipt)
+		if not r is Dictionary or r.size()!=8 or r.get("receipt_id")!=receipt or not r.get("source_id") is String:return false
+		var id:String=r.source_id
+		var a:Dictionary=data.entities.get(id,archived.get(id,{}))
+		if a.is_empty() or not a.has("death_tick") or not a.has("carcass_player_units") or r.get("resource_id")!=CARCASS_RESOURCES.get(a.species_id):return false
+		for field in ["remaining_before","remaining_after"]:
+			if not _valid_care_integer(r.get(field),int(a.carcass_created)):return false
+		if not _valid_care_integer(r.get("units"),CARCASS_MAX_TRANSFER) or int(r.units)<1 or int(r.remaining_before)-int(r.remaining_after)!=int(r.units):return false
+		if not _valid_care_integer(r.get("tick"),int(data.tick)) or int(r.tick)<last_tick or int(r.tick)<int(a.death_tick) or int(r.tick)-int(a.death_tick)>=CARCASS_WINDOW_TICKS or not _valid_care_integer(r.get("production_hour"),max_tick):return false
+		if int(r.production_hour)!=int(r.tick)/DAY_TICKS*24 or int(r.remaining_before)>int(ends.get(id,a.carcass_created)):return false
+		last_tick=int(r.tick);ends[id]=int(r.remaining_after);totals[id]=int(totals.get(id,0))+int(r.units)
+	for table in [data.entities,archived]:
+		for id in table:
+			var a:Dictionary=table[id]
+			if int(a.get("carcass_player_units",0))!=int(totals.get(id,0)) or int(a.carcass_remaining)>int(ends.get(id,a.carcass_created)):return false
+	return true
+
 func restore(data:Dictionary)->bool:
 	var flora:=WorldFlora.saved_flora_revision(data,int(world.world_seed))
 	var current_flora:int=world.flora_revision() if world.has_method("flora_revision") else WorldFlora.FLORA_LEGACY
@@ -1247,10 +1326,11 @@ func restore(data:Dictionary)->bool:
 		if lifecycle!=null and not lifecycle.validate_actor(a):return false
 	var history=data.get("archive",{})
 	if not history is Dictionary:return false
-	var archived_care:Dictionary={}
+	var archived_care:Dictionary={};var archived_claims:Dictionary={}
 	var next_archive=ArchiveModule.new();var native_cache:Dictionary={}
 	if not next_archive.restore(history,func(id:String,a:Dictionary)->bool:
 		if a.has("care"):archived_care[id]=a
+		if a.has("death_tick") or a.has("carcass_player_units"):archived_claims[id]=a
 		return _cold_actor_valid(id,a,data,history,native_cache),func(id:String,row:Array)->bool:return _cold_patch_valid(id,row,data,history)):return false
 	# Resident actors must obey the same persisted native, birth and managed
 	# identity contract as archived terminal actors. Validate only after the
@@ -1265,11 +1345,13 @@ func restore(data:Dictionary)->bool:
 		for a in data.entities.values():
 			if not a.alive:death_total+=int(a.represented_count)
 		if not data.get("events") is Dictionary or death_total!=int(data.events.get("deaths",-1)):return false
+	if not _validate_claims(data,archived_claims,maxi(int(data.tick),fd*DAY_TICKS)):return false
 	var exact_entities:Dictionary=data.entities.duplicate(true)
 	var exact_fraction:Variant=_decode_precision(data,exact_entities)
 	if exact_fraction==null:return false
 	if plants!=null and not plants.restore(data.get("plants",{})):return false
 	archive=next_archive
+	carcass_claims=data.get("carcass_claims",{}).duplicate(true)
 	care_totals=data.get("care_totals",_empty_care_totals()).duplicate(true)
 	entities=exact_entities;patches=data.patches.duplicate(true);pending=data.pending.duplicate(true);active=data.active.duplicate(true);plant_locations=data.plant_locations.duplicate(true)
 	# Validated immutable canonical plant anchors are exactly reconstructible.

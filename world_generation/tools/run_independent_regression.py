@@ -18,6 +18,9 @@ from pathlib import Path
 # All timeouts include any engine/world initialization and are adjustable only
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
+    "tests/verify_cultivation.gd": ("CULTIVATION_QA checks=36 failures=0", 360),
+    "tests/verify_cultivation_carcass_union.gd": ("CULTIVATION CARCASS UNION checks=16 failures=0", 360),
+    "tests/verify_cultivation_projection.gd": ("CULTIVATION_PROJECTION_QA checks=9 failures=0", 240),
     "tests/verify_production.gd": ("PRODUCTION_QA:", 180),
     "tests/verify_additive_compatibility.gd": ("ADDITIVE_QA:", 120),
     "game/tests/verify_construction.gd": ("SUMMARY ", 180),
@@ -46,6 +49,7 @@ CORE = {
     "game/tests/verify_animal_ecology.gd": ("ANIMAL ECOLOGY ", 240),
     "game/tests/verify_animal_survival_integrity.gd": ("ANIMAL SURVIVAL QA ", 180),
     "game/tests/verify_carcass_restore_integrity.gd": ("CARCASS RESTORE INTEGRITY 27 checks; 0 failures", 180),
+    "game/tests/verify_carcass_collection.gd": ("CARCASS COLLECTION QA 49 checks; 0 failures", 240),
     "game/tests/verify_live_identity.gd": ("LIVE_IDENTITY checks=20 errors=0", 360),
     "game/tests/test_lifecycle.gd": ("lifecycle checks passed", 180),
     "game/tests/verify_juvenile_expansion.gd": ("JUVENILE EXPANSION ", 180),
@@ -72,6 +76,8 @@ CORE = {
     "tests/verify_geography_build_performance.gd": ("GEOGRAPHY_BUILD_QA ", 240),
 }
 SCENE = {
+    "game/tests/verify_terrain_surface.gd": ("TERRAIN SURFACE checks=952 failures=0", 240),
+    "game/tests/verify_terrain_geometry.gd": ("TERRAIN GEOMETRY checks=3684 failures=0", 240),
     "tests/verify_assets.gd": ("ASSET FAILURES=0", 180),
     "tests/verify_environment_assets.gd": ("ENVIRONMENT ASSETS ", 240),
     "tests/verify_vegetation.gd": ("VEGETATION_QA:", 180),
@@ -80,6 +86,7 @@ SCENE = {
     "tests/verify_flora_lod_live.gd": ("FLORA_LOD_LIVE ", 360),
     "tests/verify_plant_phenology.gd": ("PHENOLOGY_QA ", 240),
     "tests/verify_water_surface.gd": ("WATER SURFACE ", 240),
+    "tests/verify_world_effects.gd": ("WORLD EFFECTS checks=151 failures=0", 240),
     "game/tests/verify_motion_live_registry.gd": ("MOTION_LIVE_REGISTRY_TESTS ", 120),
     "game/tests/verify_building_ticket_regression.gd": ("BUILDING_TICKET_TESTS ", 240),
     "game/tests/verify_failed_presenter_tickets.gd": ("mode=patched genuine_loader_failures=4", 90),

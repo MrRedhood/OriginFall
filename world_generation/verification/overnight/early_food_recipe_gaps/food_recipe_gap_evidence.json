@@ -1,0 +1,60 @@
+{
+  "catalog_sha256": "18787437020468c473e401786cdf098a10b834d6a7206fcf18cc7b0e1c1342e4",
+  "recipe_count": 476,
+  "canonical_resource_count": 2368,
+  "food_product_era_counts": {
+    "Neolithic": 14,
+    "Industrial": 10
+  },
+  "gathered_or_cultivated_stock": [
+    {
+      "id": "deer_meat",
+      "era": "Stone Age",
+      "recipe_consumers": [
+        {
+          "id": "preserve_deer_meat",
+          "era": "Neolithic",
+          "tech": "food.preserve",
+          "workstation": "BLD-000085",
+          "outputs": {
+            "smoked_meat": 6
+          }
+        },
+        {
+          "id": "camp_preserve_deer_meat",
+          "era": "Neolithic",
+          "tech": "food.preserve",
+          "workstation": "BLD-000025",
+          "outputs": {
+            "smoked_meat": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit_meat",
+      "era": "Stone Age",
+      "recipe_consumers": [
+        {
+          "id": "camp_preserve_rabbit_meat",
+          "era": "Neolithic",
+          "tech": "food.preserve",
+          "workstation": "BLD-000025",
+          "outputs": {
+            "smoked_meat": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "hazelnut",
+      "era": "Stone Age",
+      "recipe_consumers": []
+    },
+    {
+      "id": "hazel_hazelnut",
+      "era": "Stone Age",
+      "recipe_consumers": []
+    }
+  ]
+}

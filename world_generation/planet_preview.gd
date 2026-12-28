@@ -4,6 +4,7 @@ const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
 signal world_return
 signal world_saved(seed:int,game_day:int)
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
+const TerrainPresentation=preload("res://game/scripts/terrain_presentation.gd")
 var graphics_preferences:Dictionary=Graphics.default_preferences()
 var requested_start_seed:=0
 var requested_restore:=false
@@ -18,6 +19,9 @@ func set_graphics_preferences(preferences:Dictionary)->void:
 		graphics_preferences=Graphics.normalize(preferences)
 		if is_inside_tree() and camera!=null and living!=null:Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 		_refresh_water_materials()
+		if sky_environment!=null:world_effects.reset(sky_environment,animated_water_material);last_solar_tick=-1
+		TerrainPresentation.apply_quality(material,graphics_preferences.profile)
+		if is_inside_tree():_refresh_terrain_detail()
 		if is_inside_tree():_refresh_vegetation_lod(Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M)))
 		
 func set_requested_world(seed:int,restore:bool)->void:
@@ -32,6 +36,8 @@ const FloraLod=preload("res://game/scripts/vegetation_lod_policy.gd")
 const Solar=preload("res://game/scripts/solar_presentation.gd")
 var sun_light:DirectionalLight3D
 var sky_environment:Environment
+const WorldEffects=preload("res://game/scripts/world_effects.gd")
+var world_effects=WorldEffects.new()
 var last_solar_tick:=-1
 var last_solar_target:=Vector3(INF,INF,INF)
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
@@ -41,6 +47,11 @@ const Pick=preload("res://game/scripts/asset_pick.gd")
 const ProductionCatalog=preload("res://production_catalog.gd")
 const IndependentSession=preload("res://game/scripts/independent_session.gd")
 const ConstructionPanel=preload("res://game/scripts/construction_panel.gd")
+const CultivationPanel=preload("res://game/scripts/cultivation_panel.gd")
+var cultivation_panel
+const CultivationProjection=preload("res://game/scripts/cultivation_projection.gd")
+var cultivation_projection
+var cultivation_last_refresh:=-1000
 const SiteFootprint=preload("res://game/scripts/site_footprint_preview.gd")
 var site_footprint
 const BuildingPresenter=preload("res://game/scripts/building_presenter.gd")
@@ -101,7 +112,7 @@ var label:Label
 var map:TextureRect
 var target:=Vector3.ZERO
 var zoom:=260.0
-var material:=StandardMaterial3D.new()
+var material:=TerrainPresentation.create()
 var water_material:=StandardMaterial3D.new()
 const WaterSurfaceShader=preload("res://water_surface.gdshader")
 var animated_water_material:=ShaderMaterial.new()
@@ -115,6 +126,9 @@ var chunk_worker:Thread
 var stream_revision:=0
 var job_revision:=-1
 var job_cell:=Vector2i.ZERO
+var job_detail_only:=false
+var terrain_detail_pending:Array[Vector2i]=[]
+var max_terrain_detail_apply_ms:=0
 var needed_cells:Array[Vector2i]=[]
 var max_chunk_apply_ms:=0
 var max_decoration_apply_ms:=0
@@ -132,9 +146,7 @@ func _ready()->void:
 	# Geography preparation is pure data on the worker for both initial seed
 	# paths. Build only the selected world; never materialize a temporary
 	# reference atlas/workshop when entering a different seed.
-	material.vertex_color_use_as_albedo=true
-	material.roughness=0.95
-	material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	TerrainPresentation.apply_quality(material,graphics_preferences.profile)
 	_configure_water_materials()
 	sun_light=DirectionalLight3D.new()
 	sun_light.rotation_degrees=Vector3(-42,-36,0);sun_light.light_energy=1.15
@@ -156,6 +168,7 @@ func _ready()->void:
 	Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 	profile_catalog=Profiles.new(ProductionCatalog.new())
 	building_presenter=BuildingPresenter.new();add_child(building_presenter)
+	cultivation_projection=CultivationProjection.new();add_child(cultivation_projection)
 	construction_panel=ConstructionPanel.new();root.add_child(construction_panel)
 	construction_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	construction_panel.offset_left=-390;construction_panel.offset_right=-12;construction_panel.offset_top=142;construction_panel.offset_bottom=-12
@@ -179,6 +192,8 @@ func _ready()->void:
 	gather_panel.collect_requested.connect(func(id):pending_loose=id)
 	gather_panel.refresh_requested.connect(func():pending_discovery=true)
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
+	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.hide()
+	var cultivate:=Button.new();cultivate.text="Cultivate";cultivate.custom_minimum_size=Vector2(115,40);root.add_child(cultivate);cultivate.pressed.connect(_toggle_cultivation)
 	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
@@ -213,9 +228,9 @@ func _ready()->void:
 	map=TextureRect.new();map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
 	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
 	hud_layout=HUDLayout.new()
-	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby],menu_button,clock_bar,map,local_clock_label)
+	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby,cultivate],menu_button,clock_bar,map,local_clock_label)
 	hud_layout.configure_observation(_frame_observation_snapshot)
-	for card in [[construction_panel,390.0],[recipe_book,430.0],[gather_panel,420.0],[profile_panel,365.0],[atlas_panel,444.0]]:hud_layout.register_card(card[0],card[1])
+	for card in [[construction_panel,390.0],[recipe_book,430.0],[gather_panel,420.0],[profile_panel,365.0],[atlas_panel,444.0],[cultivation_panel,400.0]]:hud_layout.register_card(card[0],card[1])
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
@@ -257,6 +272,7 @@ func _toggle_map()->void:
 	if construction_panel!=null:construction_panel.hide()
 	if recipe_book!=null:recipe_book.hide()
 	if gather_panel!=null:gather_panel.hide()
+	if cultivation_panel!=null:cultivation_panel.hide()
 	if atlas_panel!=null:atlas_panel.open_atlas()
 
 func _atlas_locate(_key:String,lat:float,lon:float,seed:int)->void:
@@ -275,19 +291,24 @@ func _season()->void:
 
 func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
 	if site_footprint!=null:site_footprint.clear()
+	if cultivation_panel!=null:cultivation_panel.hide()
+	if cultivation_projection!=null:cultivation_projection.clear_view()
+	cultivation_last_refresh=-1000
 	_camera_input_dirty=false
 	if not keep_gesture:_camera_gestures.reset()
 	stream_revision+=1
 	last_solar_tick=-1
+	world_effects.reset(sky_environment,animated_water_material)
 	workshop_dirty=true
 	if profile_panel!=null:profile_panel.close_profile()
 	for node in chunks.values():node.queue_free()
-	chunks.clear();pending.clear();decoration_queue.clear();chunk_natural.clear();plant_chunks.clear();dirty_chunks.clear();falling_nodes.clear()
+	chunks.clear();pending.clear();terrain_detail_pending.clear();decoration_queue.clear();chunk_natural.clear();plant_chunks.clear();dirty_chunks.clear();falling_nodes.clear()
 	_flora_lod_groups.clear();_flora_lod_swaps.clear()
 	if living!=null:living.clear_watches();living.reset_visual_focus()
 	# Mesh resource caches are bounded to the current biome; no global asset residency.
 	meshes.clear();pack_cache.clear();wind_cache.clear()
 	world.set_anchor(lat,lon);target=Vector3.ZERO
+	TerrainPresentation.apply_anchor(material,world.world_seed,lat,lon,World.RADIUS_M)
 	if living!=null:living.focus(world,lat,lon)
 	_update_camera();_schedule()
 
@@ -315,9 +336,10 @@ func _schedule()->void:
 			if living!=null:living.unwatch_chunk(key)
 	pending.clear()
 	for key in needed:
-		if not chunks.has(key) and not (chunk_worker!=null and job_revision==stream_revision and key==job_cell):pending.append(key)
+		if not chunks.has(key) and not (chunk_worker!=null and not job_detail_only and job_revision==stream_revision and key==job_cell):pending.append(key)
 	pending.sort_custom(func(a,b):return a.distance_squared_to(c)<b.distance_squared_to(c))
 	_refresh_vegetation_lod(c)
+	_refresh_terrain_detail()
 	workshop_dirty=true
 	if living!=null:
 		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -341,6 +363,7 @@ func _update_solar()->void:
 	sky_environment.background_color=sky.sky
 	sky_environment.ambient_light_energy=float(sky.ambient_energy)
 	sky_environment.ambient_light_color=sky.ambient_color
+	world_effects.apply(graphics_preferences.profile,sky_environment,camera,animated_water_material,sky,sampled.get("climate",{}))
 	if local_clock_label!=null:
 		var hh:=floori(float(sky.local_hour));var mm:=floori((float(sky.local_hour)-hh)*60)
 		local_clock_label.text="%02d:%02d local • game day %d"%[hh,mm,tick/21600]
@@ -348,7 +371,8 @@ func _update_solar()->void:
 
 func _frame_observation_snapshot()->Dictionary:
 	var life_ready:bool=living!=null and living.ready_for_life and living.focus_job==null
-	return {"ready":worker==null and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
+	var detail_pending:=terrain_detail_pending.size()+(1 if chunk_worker!=null and job_detail_only else 0)
+	return {"ready":worker==null and detail_pending==0 and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_terrain_detail":detail_pending,"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
 
 func _process(_delta:float)->void:
 	if hud_layout!=null:hud_layout.observe_frame()
@@ -373,23 +397,80 @@ func _process(_delta:float)->void:
 	if chunk_worker!=null:
 		if chunk_worker.is_alive():return
 		var prepared=chunk_worker.wait_to_finish();chunk_worker=null
-		if job_revision==stream_revision and job_cell in needed_cells and not chunks.has(job_cell):
-			var began:=Time.get_ticks_msec()
-			_create_chunk(job_cell,prepared)
-			max_chunk_apply_ms=maxi(max_chunk_apply_ms,Time.get_ticks_msec()-began)
-			_update_camera()
+		if job_revision==stream_revision and job_cell in needed_cells:
+			if job_detail_only:
+				if chunks.has(job_cell) and _terrain_detail_wanted(job_cell):
+					var began:=Time.get_ticks_msec()
+					_apply_terrain_detail(job_cell,prepared)
+					max_terrain_detail_apply_ms=maxi(max_terrain_detail_apply_ms,Time.get_ticks_msec()-began)
+			elif not chunks.has(job_cell):
+				var began:=Time.get_ticks_msec()
+				_create_chunk(job_cell,prepared)
+				max_chunk_apply_ms=maxi(max_chunk_apply_ms,Time.get_ticks_msec()-began)
+				_update_camera()
 	if not pending.is_empty():
-		job_cell=pending.pop_front();job_revision=stream_revision
+		job_cell=pending.pop_front();job_revision=stream_revision;job_detail_only=false
 		var snapshot=world.render_snapshot()
 		chunk_worker=Thread.new()
 		chunk_worker.start(_prepare.bind(snapshot,job_cell,day))
+	elif not terrain_detail_pending.is_empty():
+		# Share the existing single worker, and prioritize baseline streaming.
+		var detail_cell:Vector2i=terrain_detail_pending.pop_front()
+		if chunks.has(detail_cell) and _terrain_detail_wanted(detail_cell):
+			job_cell=detail_cell;job_revision=stream_revision;job_detail_only=true
+			var snapshot=world.render_snapshot()
+			var base:Dictionary=chunks[detail_cell].get_meta("terrain_base_data")
+			chunk_worker=Thread.new()
+			chunk_worker.start(_prepare_terrain_detail.bind(snapshot,base))
 
 func _prepare(snapshot,c:Vector2i,d:int)->Dictionary:
 	return snapshot.prepare_chunk_data(c,d)
 
+func _prepare_terrain_detail(snapshot,base:Dictionary)->Dictionary:
+	return snapshot.prepare_ground_detail(base)
+
+func _terrain_detail_wanted(c:Vector2i)->bool:
+	var focus:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
+	var distance:=c-focus
+	return graphics_preferences.profile=="high" and maxi(absi(distance.x),absi(distance.y))<=1 and chunks.has(c) and not chunks[c].get_meta("terrain_detail_unavailable",false)
+
+func _refresh_terrain_detail()->void:
+	# Called only on stream/focus/quality changes. Max 25 holders; the
+	# retained 3x3 detailed ring is never allowed to grow.
+	terrain_detail_pending.clear()
+	for c:Vector2i in chunks.keys():
+		var holder:Node3D=chunks[c]
+		var ground:=holder.get_node_or_null("TerrainSurface") as MeshInstance3D
+		if ground==null:continue
+		var base:Mesh=holder.get_meta("terrain_base_mesh")
+		if not _terrain_detail_wanted(c):
+			if ground.mesh!=base:ground.mesh=base
+		elif ground.mesh==base and not (chunk_worker!=null and job_detail_only and job_revision==stream_revision and job_cell==c):
+			terrain_detail_pending.append(c)
+	var focus:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
+	terrain_detail_pending.sort_custom(func(a,b):return a.distance_squared_to(focus)<b.distance_squared_to(focus))
+
+func _apply_terrain_detail(c:Vector2i,prepared:Dictionary)->void:
+	var holder:Node3D=chunks[c]
+	var ground:=holder.get_node_or_null("TerrainSurface") as MeshInstance3D
+	if ground==null:return
+	if prepared.is_empty():
+		holder.set_meta("terrain_detail_unavailable",true);return
+	ground.mesh=world.mesh_from_prepared(prepared,false)
+
 func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 	var holder:=Node3D.new();holder.position=Vector3(c.x*World.CHUNK_M,0,c.y*World.CHUNK_M);add_child(holder);chunks[c]=holder
-	var ground:=MeshInstance3D.new();ground.mesh=world.mesh_from_prepared(prepared,false);ground.material_override=material;holder.add_child(ground)
+	var ground:=MeshInstance3D.new();ground.name="TerrainSurface";ground.mesh=world.mesh_from_prepared(prepared,false);ground.material_override=material;holder.add_child(ground)
+	holder.set_meta("terrain_base_mesh",ground.mesh)
+	# Compact, immutable presentation input only, no owner or natural-instance
+	# records retained. Excluding wet chunks also preserves the old shoreline.
+	holder.set_meta("terrain_detail_unavailable",prepared.has_wet_samples or not prepared.water_vertices.is_empty())
+	if not holder.get_meta("terrain_detail_unavailable"):
+		var base:Dictionary={}
+		for key in ["chunk","sample_day","ground_vertices","ground_colors","ground_conditions","ground_indices","water_vertices","has_wet_samples"]:base[key]=prepared[key]
+		base["ground_coarse_normals"]=world.coarse_ground_normals(ground.mesh)
+		holder.set_meta("terrain_base_data",base)
+	_refresh_terrain_detail()
 	var wm:=world.mesh_from_prepared(prepared,true)
 	if wm.get_surface_count()>0:
 		var water:=MeshInstance3D.new();water.name="WaterSurface";water.mesh=wm;water.material_override=_water_surface_material();holder.add_child(water)
@@ -722,6 +803,7 @@ func _tap_profile(pos:Vector2)->void:
 	var selected:=inspect_screen(pos)
 	if not selected.is_empty():
 		construction_panel.hide();recipe_book.hide();gather_panel.hide()
+		if cultivation_panel!=null:cultivation_panel.hide()
 		selected_natural_id=str(selected.get("instance_id",""))
 		profile_panel.open_profile(selected,_gather_actions(selected),_queue_selected_gather)
 
@@ -797,6 +879,13 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
+	elif str(cmd.get("action","")) in ["plant_hazel","harvest_hazel"]:
+		var ctx:=_workshop_context()
+		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
+		result=workshop.command_cultivation(living.ecology,cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
+		if result.ok:
+			living.message=str(result.reason)
+			cultivation_last_refresh=-1000
 	elif str(cmd.get("action",""))=="collect_rainwater":
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
@@ -819,6 +908,7 @@ func _open_stock_reference(resource_id:String)->void:
 
 func _toggle_recipe_book()->void:
 	if recipe_book==null:return
+	if cultivation_panel!=null:cultivation_panel.hide()
 	if gather_panel!=null:gather_panel.hide()
 	if profile_panel!=null:profile_panel.close_profile()
 	construction_panel.hide()
@@ -833,11 +923,47 @@ func _show_site_quote(quote:Dictionary)->void:
 
 func _toggle_workshop()->void:
 	if workshop==null or not workshop.ready:return
+	if cultivation_panel!=null:cultivation_panel.hide()
 	if recipe_book!=null:recipe_book.hide()
 	if gather_panel!=null:gather_panel.hide()
 	if profile_panel!=null:profile_panel.close_profile()
 	construction_panel.visible=not construction_panel.visible
 	if construction_panel.visible:construction_panel.refresh()
+
+func _cultivation_species_mesh()->Mesh:
+	var file:String=binds.get("PLT-000027","")
+	var mesh:=_cached_mesh("PLT-000027",file)
+	if mesh==null and not pack_cache.has(file):_request_decoration_pack(file)
+	return mesh
+
+func _refresh_cultivation_local(day_now:int)->void:
+	if cultivation_projection==null or workshop==null or not workshop.ready or workshop.cultivation==null:return
+	if workshop.cultivation.rows.is_empty():
+		if not cultivation_projection.visible_plots.is_empty():cultivation_projection.clear_view()
+		return
+	var now:=Time.get_ticks_msec()
+	if now-cultivation_last_refresh<500:return
+	cultivation_last_refresh=now
+	var context:=_workshop_context()
+	if not context.has("lat") or not context.has("lon"):return
+	var data:Dictionary=workshop.cultivation_view(float(context.lat),float(context.lon),day_now)
+	cultivation_projection.refresh(world,data.get("plots",[]),day_now,_cultivation_species_mesh)
+	if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
+
+func _cultivation_view()->Dictionary:
+	if workshop==null or not workshop.ready or living==null or living.focus_job!=null:return {}
+	var ctx:=_workshop_context()
+	if not ctx.has("lat") or not ctx.has("lon"):return {}
+	return workshop.cultivation_view(float(ctx.lat),float(ctx.lon),_current_game_day())
+
+func _toggle_cultivation()->void:
+	if cultivation_panel==null or workshop==null or not workshop.ready or map_open:return
+	if recipe_book!=null:recipe_book.hide()
+	if gather_panel!=null:gather_panel.hide()
+	if profile_panel!=null:profile_panel.close_profile()
+	construction_panel.hide()
+	cultivation_panel.visible=not cultivation_panel.visible
+	if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
 
 func _queue_world_save()->void:
 	if workshop==null or not workshop.ready:return
@@ -858,6 +984,7 @@ func _process_workshop()->void:
 		var result:Dictionary=workshop.advance(d,48)
 		if not result.ok and workshop_status!=null:workshop_status.text="Workshop blocked: "+str(result.get("reason",""))
 	if workshop.construction.current_day()!=old:workshop_dirty=true
+	_refresh_cultivation_local(d)
 	# A panel opened mid-budgeted ecology tick must retry once the live
 	# authority settles, even if the camera and calendar day did not change.
 	if not workshop_dirty and not workshop_view_wait and construction_panel.waiting_for_site_boundary() and living._at_boundary() and workshop.synchronized(d):construction_panel.refresh_pending_site()
@@ -867,22 +994,32 @@ func _process_workshop()->void:
 		workshop_view_wait=int(r.get("unresolved",0))>0
 		workshop_dirty=false
 		if construction_panel.visible:construction_panel.refresh()
+		if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
+	elif cultivation_panel!=null and cultivation_panel.visible and cultivation_panel.boundary_ready!=(living._at_boundary() and workshop.synchronized(d)):cultivation_panel.refresh()
 	if workshop_status!=null and workshop.last_error.is_empty():
 		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}
 		var c:=_workshop_context()
 		var is_loose:bool=str(request.kind).begins_with("loose:")
-		var result:Dictionary=workshop.gather_selected_loose(living.ecology,request.item,str(request.kind).substr(6),c.lat,c.lon) if is_loose else workshop.gather_plant(living.ecology,request.item,request.kind,c.lat,c.lon)
+		var is_carcass:bool=request.kind=="carcass"
+		var result:Dictionary
+		if is_carcass:result=workshop.collect_carcass(living.ecology,request.item.id,c.lat,c.lon)
+		elif is_loose:result=workshop.gather_selected_loose(living.ecology,request.item,str(request.kind).substr(6),c.lat,c.lon)
+		else:result=workshop.gather_plant(living.ecology,request.item,request.kind,c.lat,c.lon)
 		if result.ok:
-			if not is_loose:living.accept_gather_visual(result.source_id,result.asset,result.kind)
+			if is_carcass:living.last_published=-1
+			elif not is_loose:living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Recovered %d %s stock units"%[int(result.units),workshop.production.resource(result.resource_id).get("name",result.resource_id)]
 			workshop_dirty=true
 		else:living.message="Gathering blocked: "+str(result.get("error","Unknown blocker"))
 		# A queued action can finish after a player taps elsewhere or closes
 		# the card. Only update the precise original profile revision.
 		if profile_panel.visible and int(request.get("profile_revision",-1))==profile_panel.profile_revision and str(profile_panel.current.get("instance_id",""))==str(request.item.id):
-			profile_panel.update_action_observed(living.inspect_observed("natural",request.item.id))
+			if is_carcass:
+				var current:Dictionary=living.ecology.carcass_offer(living.ecology.entities.get(request.item.id,{}))
+				profile_panel.update_action_observed({"Carcass collectable stock (game units)":int(current.get("available",0))})
+			else:profile_panel.update_action_observed(living.inspect_observed("natural",request.item.id))
 			profile_panel.set_action_status(living.message,false,result.ok)
 	if pending_loose!="" and living._at_boundary() and workshop.synchronized(d):
 		var source:=pending_loose;pending_loose=""
@@ -895,6 +1032,7 @@ func _process_workshop()->void:
 		var context:=_workshop_context()
 		var found:Array=workshop.loose.discover(context.lat,context.lon,IndependentSession.ERA,true)
 		profile_panel.close_profile();recipe_book.hide();construction_panel.hide()
+		if cultivation_panel!=null:cultivation_panel.hide()
 		gather_panel.show_sources(found,workshop.catalog)
 	if workshop_save!="" and living._at_boundary() and workshop.synchronized(d):
 		var path:="user://originfall_world_%s.json"%world.world_seed
@@ -929,7 +1067,13 @@ func _natural_candidate(id:String)->Dictionary:
 func _gather_actions(profile:Dictionary)->Array:
 	var result:Array=[]
 	var id:String=profile.get("instance_id","")
-	if not id.begins_with("PLANT:") or workshop==null or workshop.gathering==null:return result
+	if workshop==null or workshop.gathering==null:return result
+	var observed:Dictionary=profile.get("observed",{})
+	var carcass_rid:String=observed.get("Collection resource ID","")
+	if not id.is_empty() and observed.get("Activity")=="dead" and int(observed.get("Carcass collectable stock (game units)",0))>0 and workshop.catalog.has_resource(carcass_rid):
+		result.append({"kind":"carcass","label":"Collect "+str(workshop.production.resource(carcass_rid).get("name",carcass_rid))+" (game stock)"})
+		return result
+	if not id.begins_with("PLANT:"):return result
 	var item:=_natural_candidate(id)
 	if item.is_empty():return result
 	var mapping:Dictionary=workshop.gathering.bindings.get(item.asset,{})
@@ -948,11 +1092,11 @@ func _queue_selected_gather(kind:String)->void:
 	if not pending_gather.is_empty():
 		if not profile_panel.action_pending:profile_panel.set_action_status("Another gathering request is finishing. Try again once it completes.")
 		return
-	var item:=_natural_candidate(selected_natural_id)
+	var item:Dictionary={"id":selected_natural_id} if kind=="carcass" else _natural_candidate(selected_natural_id)
 	if item.is_empty():
 		profile_panel.set_action_status("This plant is no longer in the visible area. Select it again.");return
 	if not _gather_actions(profile_panel.current).any(func(a):return a.kind==kind):
-		profile_panel.set_action_status("This collection action is not available for the selected plant.");return
+		profile_panel.set_action_status("This collection action is not available for the selected source.");return
 	pending_gather={"item":item,"kind":kind,"profile_revision":profile_panel.profile_revision}
 	living.message="Gathering request queued"
 	profile_panel.set_action_status("Gathering queued. Waiting for the current simulation step…",true)

@@ -368,18 +368,24 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 	var samples:Array[Dictionary]=[]
 	var ground_vertices:=PackedVector3Array()
 	var ground_colors:=PackedColorArray()
+	var ground_conditions:=PackedVector2Array()
 	var ground_indices:=PackedInt32Array()
 	var water_vertices:=PackedVector3Array()
 	var water_colors:=PackedColorArray()
+	var has_wet_samples:=false
 	for z in range(GRID+1):
 		for x in range(GRID+1):
 			var f:=local_sample(c.x*CHUNK_M+x*step,c.y*CHUNK_M+z*step,day)
 			samples.append(f)
+			has_wet_samples=has_wet_samples or f.water!="none"
 			var color:Color=f.get("surface_color",PALETTE[f.biome])
 			if environment_revision==0:
 				if f.water!="none":color=Color("#397f9d")
 				elif f.temp<-5:color=color.lerp(Color("#e1e8eb"),clampf(-f.temp/30.0,0,0.85))
 			ground_colors.append(color)
+			# Render-only packed UV2, from this exact already-sampled terrain vertex.
+			var climate:Dictionary=f.get("climate",{})
+			ground_conditions.append(Vector2(clampf(float(climate.get("snow_cover_m",0.0))/2.0,0.0,1.0),clampf(float(f.get("soil_moisture",f.get("moisture",0.4))),0.0,1.0)))
 			ground_vertices.append(Vector3(x*step,f.height-anchor_height,z*step))
 	for z in range(GRID):
 		for x in range(GRID):
@@ -400,7 +406,63 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 				var h:float=corner.water_height if corner.water!="none" else corner.height-.15
 				var wc:Color=corner.get("surface_color",Color("#397a98")) if corner.water!="none" else center.get("surface_color",Color("#397a98"))
 				water_vertices.append(Vector3(ground_vertices[i].x,h-anchor_height,ground_vertices[i].z));water_colors.append(wc)
-	return {"chunk":c,"ground_vertices":ground_vertices,"ground_colors":ground_colors,"ground_indices":ground_indices,"water_vertices":water_vertices,"water_colors":water_colors,"natural":natural_instances(c,day) if include_natural else []}
+	return {"chunk":c,"ground_vertices":ground_vertices,"ground_colors":ground_colors,"ground_conditions":ground_conditions,"ground_indices":ground_indices,"sample_day":day,"has_wet_samples":has_wet_samples,"water_vertices":water_vertices,"water_colors":water_colors,"natural":natural_instances(c,day) if include_natural else []}
+
+## High graphics, dry near-chunk rendering only. The coarse lattice and
+## its edge interpolation are exact, preventing gaps beside 8 m chunks.
+## This never generates extra natural instances or water, and never updates
+## a simulation owner. The caller retains the original coarse mesh.
+func prepare_ground_detail(base:Dictionary)->Dictionary:
+	var c:Vector2i=base.chunk
+	var day:int=base.sample_day
+	var grid:=GRID*2
+	var step:=float(CHUNK_M)/grid
+	var vs:=PackedVector3Array()
+	var cs:=PackedColorArray()
+	var us:=PackedVector2Array()
+	var indices:=PackedInt32Array()
+	if base.get("has_wet_samples",false) or not base.water_vertices.is_empty():return {}
+	for z in range(grid+1):
+		for x in range(grid+1):
+			var coarse_x:=x>>1;var coarse_z:=z>>1
+			var i:=coarse_z*(GRID+1)+coarse_x
+			if x%2==0 and z%2==0:
+				vs.append(base.ground_vertices[i]);cs.append(base.ground_colors[i]);us.append(base.ground_conditions[i])
+			elif x==0 or x==grid or z==0 or z==grid:
+				# Odd edge sample lies exactly on the neighbor's original edge.
+				var next:=i+1 if x%2 else i+GRID+1
+				var a:Vector3=base.ground_vertices[i];var b:Vector3=base.ground_vertices[next]
+				var ac:Color=base.ground_colors[i];var bc:Color=base.ground_colors[next]
+				var au:Vector2=base.ground_conditions[i];var bu:Vector2=base.ground_conditions[next]
+				vs.append(a.lerp(b,.5));cs.append(ac.lerp(bc,.5));us.append(au.lerp(bu,.5))
+			else:
+				var f:Dictionary=local_sample(c.x*CHUNK_M+x*step,c.y*CHUNK_M+z*step,day)
+				# A newly sampled water cell needs a correspondingly detailed
+				# surface and shoreline. Keep the exact coarse mesh instead.
+				if f.water!="none":return {}
+				var color:Color=f.get("surface_color",PALETTE[f.biome])
+				if environment_revision==0 and f.temp<-5:color=color.lerp(Color("#e1e8eb"),clampf(-f.temp/30.0,0,0.85))
+				var climate:Dictionary=f.get("climate",{})
+				vs.append(Vector3(x*step,f.height-anchor_height,z*step));cs.append(color)
+				us.append(Vector2(clampf(float(climate.get("snow_cover_m",0.0))/2.0,0.0,1.0),clampf(float(f.get("soil_moisture",f.get("moisture",0.4))),0.0,1.0)))
+	for z in range(grid):
+		for x in range(grid):
+			var a:=z*(grid+1)+x;var b:=a+1;var d:=a+grid+1;var e:=d+1
+			for i in [a,b,d,b,e,d]:indices.append(i)
+	var result:={"ground_vertices":vs,"ground_colors":cs,"ground_conditions":us,"ground_indices":indices}
+	if base.has("ground_coarse_normals"):result["ground_coarse_normals"]=base.ground_coarse_normals
+	return result
+
+func coarse_ground_normals(mesh:ArrayMesh)->PackedVector3Array:
+	# SurfaceTool reindexes. Map original coarse normals by exact lattice site,
+	# so the fine border matches the retained coarse mesh shading.
+	var arrays:=mesh.surface_get_arrays(0)
+	var result:=PackedVector3Array();result.resize((GRID+1)*(GRID+1))
+	var step:=float(CHUNK_M)/GRID
+	for i in range(arrays[Mesh.ARRAY_VERTEX].size()):
+		var p:Vector3=arrays[Mesh.ARRAY_VERTEX][i]
+		result[roundi(p.z/step)*(GRID+1)+roundi(p.x/step)]=arrays[Mesh.ARRAY_NORMAL][i]
+	return result
 
 func mesh_from_prepared(data:Dictionary,water:bool=false)->ArrayMesh:
 	# Main/render thread only: small bounded mesh construction.
@@ -409,11 +471,31 @@ func mesh_from_prepared(data:Dictionary,water:bool=false)->ArrayMesh:
 	if vs.is_empty():return ArrayMesh.new()
 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(vs.size()):
-		st.set_color(cs[i]);st.add_vertex(vs[i])
+		st.set_color(cs[i])
+		if not water:st.set_uv2(data.ground_conditions[i])
+		st.add_vertex(vs[i])
 	if not water:
 		for i in data.ground_indices:st.add_index(i)
 	st.generate_normals()
-	return st.commit()
+	var mesh:=st.commit()
+	if not water and data.has("ground_coarse_normals"):
+		var arrays:=mesh.surface_get_arrays(0)
+		var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+		var coarse:PackedVector3Array=data.ground_coarse_normals
+		var grid:=GRID*2;var step:=float(CHUNK_M)/grid
+		for j in range(normals.size()):
+			var v:Vector3=arrays[Mesh.ARRAY_VERTEX][j]
+			var x:=roundi(v.x/step);var z:=roundi(v.z/step)
+			if not (x==0 or x==grid or z==0 or z==grid):continue
+			var i:=(z>>1)*(GRID+1)+(x>>1)
+			var normal:=coarse[i]
+			if x%2:normal=normal.lerp(coarse[i+1],.5).normalized()
+			elif z%2:normal=normal.lerp(coarse[i+GRID+1],.5).normalized()
+			normals[j]=normal
+		arrays[Mesh.ARRAY_NORMAL]=normals
+		var refined:=ArrayMesh.new();refined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		return refined
+	return mesh
 
 func build_chunk(c:Vector2i,day:int=0)->ArrayMesh:
 	return mesh_from_prepared(prepare_chunk_data(c,day,false,false),false)

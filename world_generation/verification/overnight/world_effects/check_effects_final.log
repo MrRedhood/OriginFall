@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+EFFECTS fixture=snow mm_day=11.579550779193 fog=0.00091819762019 particles=331
+EFFECTS fixture=snow_cover mm_day=0.0 fog=0.00018000000273 particles=0
+EFFECTS fixture=snowstorm mm_day=18.6745272735823 fog=0.00189399998635 particles=420
+EFFECTS fixture=rain mm_day=14.0514741966335 fog=0.00101251946762 particles=382
+EFFECTS fixture=storm mm_day=17.1769043679845 fog=0.00189061812125 particles=418
+EFFECTS fixture=clear mm_day=0.0 fog=0.00018000000273 particles=0
+WORLD EFFECTS checks=151 failures=0 fixtures=6

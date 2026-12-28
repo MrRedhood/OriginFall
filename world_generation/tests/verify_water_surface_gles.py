@@ -45,20 +45,23 @@ precision highp float;
 uniform mat4 VIEW_MATRIX;
 uniform float TIME;
 uniform int mode;
+uniform float sky_reflection_strength,sun_glint_strength;
+uniform vec4 sky_reflection_color,sky_reflection_horizon,sun_reflection_color;
+uniform vec3 sun_reflection_direction;
 in vec2 water_world_xz;
 in vec3 view_point,view_normal,vertex_color;
 out vec4 frag;
 void main(){
 vec3 VERTEX=view_point;vec3 NORMAL=normalize(view_normal);
 vec4 COLOR=vec4(vertex_color,1.0);
-vec3 ALBEDO=COLOR.rgb;float ROUGHNESS=0.24,METALLIC=0.0;
+vec3 EMISSION=vec3(0.0);vec3 ALBEDO=COLOR.rgb;float ROUGHNESS=0.24,METALLIC=0.0;
 if(mode==1){
 """+fbody+"""
 }
 vec3 sun=normalize(mat3(VIEW_MATRIX)*vec3(0.50,0.84,0.25));
 float light=0.76+0.24*max(dot(NORMAL,sun),0.0);
 float gloss=(mode==2?0.0:0.1*pow(max(dot(NORMAL,sun),0.0),4.0)*(1.0-ROUGHNESS));
-frag=vec4(clamp(ALBEDO*light+gloss,0.0,1.0),1.0);}
+frag=vec4(clamp(ALBEDO*light+gloss+EMISSION,0.0,1.0),1.0);}
 """
 def shader(kind,src):
     sh=g('glCreateShader',U,U)(kind);a=C.c_char_p(src.encode())
@@ -133,7 +136,7 @@ def render(chunks,mode,time,view,mvp):
     return np.flipud(out).copy()
 meshpath=pathlib.Path(os.environ['WATER_QA_JSON'])
 fixtures=json.loads(meshpath.read_text())
-contact=Image.new('RGB',(W*3,(H+25)*len(fixtures)),(30,32,37));draw=ImageDraw.Draw(contact)
+contact=Image.new('RGB',(W*4,(H+25)*len(fixtures)),(30,32,37));draw=ImageDraw.Draw(contact)
 rows=[]
 for i,f in enumerate(fixtures):
     view,mvp=camera(f['chunks'])
@@ -153,11 +156,27 @@ for i,f in enumerate(fixtures):
     else:
         assert int(np.count_nonzero(delta))>1000,f["kind"]+" no meaningful visible change"
         assert int(delta.max())<48,f["kind"]+" excessive contrast"
-    for j,(image,label) in enumerate([(static,'static'),(t0,'animated t=0'),(t3,'animated t=3s')]):
+    # Same actual water mesh/geometry/camera, now give the added sky
+    # reflection nonzero daytime uniforms. Disable after each comparison.
+    u1("sky_reflection_strength",.62)
+    u4("sky_reflection_color",(.52,.72,.92,1))
+    u4("sky_reflection_horizon",(.65,.77,.90,1))
+    u3("sun_reflection_direction",(0,.75,-.66))
+    u4("sun_reflection_color",(1,.93,.81,1))
+    u1("sun_glint_strength",.68)
+    reflected=render(f['chunks'],1,0,view,mvp)
+    u1("sky_reflection_strength",0)
+    u1("sun_glint_strength",0)
+    reflection_delta=np.max(np.abs(reflected.astype(np.int16)-t0.astype(np.int16)),axis=2)
+    if f["kind"]=="sea ice":
+        assert np.array_equal(t0,reflected),"sea ice reflection disabled"
+    else:
+        assert int(np.count_nonzero(reflection_delta))>1000,"sky reflection visibly changes liquid"
+    for j,(image,label) in enumerate([(static,'static'),(t0,'animated t=0'),(t3,'animated t=3s'),(reflected,'analytic sky + sun')]):
         top=i*(H+25)
         contact.paste(Image.fromarray(image[:,:,:3]),(j*W,top+25))
         draw.text((j*W+8,top+5),f["kind"]+" / "+label,fill=(240,240,240))
-    rows.append({"kind":f["kind"],"landform":f["landform"],"actual_water_vertices":sum(len(c["water"]) for c in f["chunks"]),"animated_vs_static_changed_pixels":int(np.count_nonzero(detail)),"time_change_pixels":int(np.count_nonzero(delta)),"max_time_channel_delta":int(delta.max()),"static_time_invariant":True,"far_detail_faded":True})
+    rows.append({"kind":f["kind"],"landform":f["landform"],"actual_water_vertices":sum(len(c["water"]) for c in f["chunks"]),"animated_vs_static_changed_pixels":int(np.count_nonzero(detail)),"time_change_pixels":int(np.count_nonzero(delta)),"max_time_channel_delta":int(delta.max()),"static_time_invariant":True,"far_detail_faded":True,"analytic_sky_changed_pixels":int(np.count_nonzero(reflection_delta)),"analytic_sky_max_channel_delta":int(reflection_delta.max())})
 out=pathlib.Path(os.environ['WATER_QA_DIR']);out.mkdir(parents=True,exist_ok=True)
 contact.thumbnail((1800,1600));contact.save(out/'water_comparison_gles.jpg',quality=94)
 report={"renderer":driver,"version":version,"actual_godot_generated_meshes":True,"exact_shader_expressions":True,"neutral_test_lighting":True,"godot_display_renderer":False,"physical_device":False,"results":rows}

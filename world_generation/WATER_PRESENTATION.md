@@ -17,3 +17,5 @@ WATER_QA_JSON=/tmp/actual_water_mesh.json WATER_QA_DIR=/tmp/water_qa python test
 ```
 
 The second command requires developer-only Python NumPy/Pillow and a Mesa EGL/GLES3 installation; these are **not** runtime Android dependencies.
+
+**Later optional effects:** Balanced/Detail now also use an analytic sky/sun reflection on liquid water, still with no screen-texture or scene capture. This is not a true planar reflection of surrounding geometry. Existing baseline wave tests and new GLES reflection raster evidence are documented in `WORLD_EFFECTS.md`.

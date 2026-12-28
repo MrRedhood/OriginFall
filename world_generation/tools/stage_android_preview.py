@@ -19,6 +19,8 @@ MAX_ASSET_PACKS = 220  # 178 projected exact checked packs (current 148 + 18 sta
 MAX_DATA_BYTES = 24 * 1024**2
 MAX_ICON_BYTES = 8 * 1024**2
 MAX_ICON_PACKS = 32
+MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
+TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
 DATA_ROOT_FILES = {
     "planet_atlas.bin.gz", "environment_profiles.json", "natural_asset_bindings.json",
     "vegetation_motion_bindings.json", "vegetation_lod_policy.json", "plant_ecology_profiles.json", "production_catalog.json", "site_vegetation_bounds.json",
@@ -165,6 +167,17 @@ def source_paths(project):
             if not p.is_file() or p.suffix not in SOURCE_EXT or p.name.startswith(("test_", "verify_", "benchmark_")):
                 continue
             paths.append(p.relative_to(project))
+    # A single bounded original terrain material texture, not wildcard
+    # inclusion of unrelated art or development images.
+    if (project / "game/scripts/terrain_presentation.gd").is_file():
+        detail = project / TERRAIN_DETAIL_PATH
+        if not detail.is_file() or detail.is_symlink() or detail.stat().st_size > MAX_TERRAIN_DETAIL_BYTES:
+            raise ValueError("Missing or over-budget terrain detail texture")
+        with detail.open("rb") as f:
+            header = f.read(29)
+        if len(header) != 29 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR" or struct.unpack(">II",header[16:24]) != (256,256) or header[24:26] != bytes((8,2)):
+            raise ValueError("Terrain texture must be exactly 256x256 RGB8 PNG")
+        paths.append(TERRAIN_DETAIL_PATH)
     for name in sorted(DATA_ROOT_FILES):
         paths.append(Path("data") / name)
     for name in sorted(GAME_DATA_FILES):

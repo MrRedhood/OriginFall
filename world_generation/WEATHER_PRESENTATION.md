@@ -19,3 +19,5 @@ Godot 4.8 headless actual reference-planet clear/rain/snow/storm sites and live 
 | Storm | 19.7 mm/day | #697c88 |
 
 Existing solar QA passed; existing actual environment generation/seed/geography regression reported zero failures, including original atlas SHA and different deterministic seeded world; existing actual four-size 609 HUD/control/layout checks all passed. The QA palette swatches are actual recorded Environment property values visualized as swatches, not a Godot display screenshot. Actual physical Android rendering/visual quality/FPS unverified.
+
+**Later optional effects:** the pure solar/weather calculation above stays unchanged. Balanced/Detail can now apply a bounded precipitation draw batch and depth fog; Detail enables native Compatibility glow. Performance retains the original scalar-only behavior. See `WORLD_EFFECTS.md` for limitations and new exact-shader testing.

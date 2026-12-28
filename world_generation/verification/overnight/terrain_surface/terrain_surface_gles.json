@@ -1,0 +1,77 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "actual_meshes": 25,
+  "vertices_per_mesh": 289,
+  "indices_per_mesh": 1536,
+  "material_equations_compiled_from_shader": true,
+  "approximate_neutral_lighting_not_godot_screenshot": true,
+  "physical_device": false,
+  "cases": [
+    {
+      "site": "snow",
+      "light": "noon",
+      "zoom": 260,
+      "temperature": -11.8095108496911,
+      "snow": 3.0,
+      "humidity": 0.860538559732241,
+      "changed_pixels": [
+        188161,
+        188265,
+        188274
+      ]
+    },
+    {
+      "site": "snow",
+      "light": "night",
+      "zoom": 260,
+      "temperature": -11.8095108496911,
+      "snow": 3.0,
+      "humidity": 0.860538559732241,
+      "changed_pixels": [
+        179279,
+        179156,
+        179148
+      ]
+    },
+    {
+      "site": "snow",
+      "light": "noon",
+      "zoom": 80,
+      "temperature": -11.8095108496911,
+      "snow": 3.0,
+      "humidity": 0.860538559732241,
+      "changed_pixels": [
+        215526,
+        215715,
+        215752
+      ]
+    },
+    {
+      "site": "woodland",
+      "light": "noon",
+      "zoom": 80,
+      "temperature": 10.887753424536,
+      "snow": 0.0,
+      "humidity": 0.51566349594153,
+      "changed_pixels": [
+        215777,
+        215904,
+        215872
+      ]
+    },
+    {
+      "site": "desert",
+      "light": "noon",
+      "zoom": 80,
+      "temperature": 16.2781346647712,
+      "snow": 0.0,
+      "humidity": 0.179412554804544,
+      "changed_pixels": [
+        213939,
+        213766,
+        213870
+      ]
+    }
+  ]
+}

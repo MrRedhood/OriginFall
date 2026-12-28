@@ -1,6 +1,13 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 varying vec2 water_world_xz;
+// Analytic reflected sky/sun only. No scene capture, planar or screen texture.
+uniform float sky_reflection_strength = 0.0;
+uniform vec4 sky_reflection_color : source_color = vec4(0.60,0.76,0.84,1.0);
+uniform vec4 sky_reflection_horizon : source_color = vec4(0.68,0.76,0.80,1.0);
+uniform vec3 sun_reflection_direction = vec3(0.0,1.0,0.0);
+uniform vec4 sun_reflection_color : source_color = vec4(1.0,0.94,0.84,1.0);
+uniform float sun_glint_strength = 0.0;
 
 void vertex() {
     // World coordinates bridge chunk boundaries. Never displace VERTEX.
@@ -8,7 +15,7 @@ void vertex() {
 }
 
 void fragment() {
-    // Render-only broad wavelets. No texture sampling, reflections, screen
+    // Render-only broad wavelets and analytic sky reflection. No texture, screen
     // access, transparency, loops, displacement or CPU update callbacks.
     float fade = 1.0 - smoothstep(85.0, 500.0, length(VERTEX));
     // Extremely pale cyan is the existing sea-ice palette. Calm it instead
@@ -20,4 +27,14 @@ void fragment() {
     ROUGHNESS = 0.24 + fade * (0.04 * wave_b);
     METALLIC = 0.0;
     NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * vec3(0.035 * wave_a, 0.0, 0.025 * wave_b) * fade);
+    float liquid = 1.0 - smoothstep(0.69, 0.75, min(COLOR.g,COLOR.b));
+    vec3 eye = normalize(-VERTEX);
+    vec3 reflected = transpose(mat3(VIEW_MATRIX)) * reflect(-eye,NORMAL);
+    float fresnel = 0.04 + 0.96 * pow(1.0-max(dot(eye,NORMAL),0.0),5.0);
+    vec3 reflected_sky = mix(sky_reflection_horizon.rgb,sky_reflection_color.rgb,clamp(reflected.y,0.0,1.0));
+    ALBEDO = mix(ALBEDO,reflected_sky,liquid*sky_reflection_strength*clamp(fresnel*0.8+0.12,0.0,0.8));
+    // A reflected sun glint adds bright energy for actual optional bloom; it
+    // vanishes when absent direct sunlight or on the existing sea-ice palette.
+    float glint = pow(max(dot(reflected,sun_reflection_direction),0.0),100.0);
+    EMISSION = sun_reflection_color.rgb * glint * sun_glint_strength * liquid;
 }

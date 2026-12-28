@@ -1,0 +1,14 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "shader_compile_link": true,
+  "clear_changed_pixels": 0,
+  "rain_changed": 997,
+  "rain_time_changed": 1971,
+  "snow_changed": 388,
+  "snow_time_changed": 783,
+  "phase_difference": 1205,
+  "count_max": 420,
+  "actual_godot_render": false,
+  "physical_device": false
+}

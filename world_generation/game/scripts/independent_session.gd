@@ -13,6 +13,8 @@ const Gather=preload("res://game/scripts/natural_gathering.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const WaterService=preload("res://game/scripts/local_water_service.gd")
 const SiteClearance=preload("res://game/scripts/site_vegetation_assessment.gd")
+const Cultivation=preload("res://game/scripts/cultivation.gd")
+const CULTIVATION_SCHEMA:=6
 const SCHEMA:=4
 const SUPPLEMENTAL_SCHEMA:=5
 const WorldFlora=preload("res://planet_world.gd")
@@ -39,6 +41,7 @@ var _site_async_enabled:=false
 var loose
 var loose_serial:=0
 var water_service
+var cultivation
 var save_status:Dictionary={}
 var _development_fixture:=false
 var _recovery_path:=""
@@ -70,6 +73,7 @@ func configure(w,catalog_override=null)->bool:
 		water_service=WaterService.new(world,production,construction)
 		ready=water_service.valid
 		if ready:construction.set_utility_service(water_service)
+		cultivation=Cultivation.new(world,production,construction)
 	return ready
 
 func ensure_gathering(ecology)->bool:
@@ -125,6 +129,11 @@ func clear_site_obstruction(ecology,definition_id:String,site_lat:float,site_lon
 		if not receipt.ok:receipt["reason"]=str(receipt.get("error","Clearing transfer refused"))
 		return receipt
 	return {"ok":false,"reason":"Selected source no longer overlaps the proposed site; refresh assessment"}
+
+func collect_carcass(ecology,source_id:String,actor_lat:float,actor_lon:float)->Dictionary:
+	# No user-supplied resource type, quantity, owner or source coordinates.
+	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"error":"Wait for the authoritative ecology and workshop boundary"}
+	return ecology.collect_carcass(source_id,actor_lat,actor_lon,production,ERA,true)
 
 func gather_plant(ecology,item:Dictionary,kind:String,actor_lat:float,actor_lon:float)->Dictionary:
 	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS):return {"ok":false,"error":"Wait for game calendar"}
@@ -213,6 +222,22 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 		return {"ok":false,"reason":"Invalid local water command"}
 	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
+func cultivation_view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if cultivation==null:return {}
+	var result:Dictionary=cultivation.view(actor_lat,actor_lon,day)
+	result["ready"]=bool(result.ready) and synchronized(day) and (not _site_read_guard.is_valid() or bool(_site_read_guard.call()))
+	return result
+
+func command_cultivation(ecology,raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if raw.get("api")!=1 or not ensure_gathering(ecology) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for authoritative living world and workshop boundary"}
+	if int(ecology.tick)/Ecology.DAY_TICKS!=day or not ecology.pending.is_empty() or ecology.fast_day!=0 or ecology.plants.pending or int(ecology.plants.clock)!=day:return {"ok":false,"reason":"Wait for the actual ecology day boundary"}
+	match raw.get("action"):
+		"plant_hazel":
+			return cultivation.plant(actor_lat,actor_lon,day,ecology)
+		"harvest_hazel":
+			if raw.get("id") is String:return cultivation.harvest(raw.id,actor_lat,actor_lon,day)
+	return {"ok":false,"reason":"Invalid cultivation command"}
+
 func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
@@ -220,7 +245,14 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if cmd.get("action") in ["place","start_recipe"]:
 		cmd["techs"]=TECHS.duplicate()
 		cmd["era"]=ERA
-	if cmd.get("action")=="place":cmd["day"]=construction.current_day()
+	if cmd.get("action")=="place":
+		cmd["day"]=construction.current_day()
+		# Cultivation and construction share one footprint, never one another's stock.
+		var def:Dictionary=construction.definition(str(cmd.get("definition_id","")))
+		var lat=cmd.get("lat");var lon=cmd.get("lon")
+		if cultivation!=null and not def.is_empty() and typeof(lat) in [TYPE_INT,TYPE_FLOAT] and typeof(lon) in [TYPE_INT,TYPE_FLOAT]:
+			var occupied:String=cultivation.obstruction(float(lat),float(lon),construction._radius(def),expected_day)
+			if not occupied.is_empty():return {"ok":false,"reason":"Active cultivation plot "+occupied+" overlaps this construction"}
 	return construction.execute_command(cmd)
 
 func snapshot(ecology)->Dictionary:
@@ -228,6 +260,8 @@ func snapshot(ecology)->Dictionary:
 	var data:Dictionary={"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
 	if world.flora_revision()!=WorldFlora.FLORA_LEGACY:
 		data["schema"]=SUPPLEMENTAL_SCHEMA;data["flora_revision"]=world.flora_revision();data["flora_contract"]=WorldFlora.flora_contract(world.flora_revision())
+	if cultivation!=null and not cultivation.rows.is_empty():
+		data["schema"]=CULTIVATION_SCHEMA;data["cultivation"]=cultivation.snapshot()
 	return data
 
 func _clear_recovery()->void:
@@ -301,6 +335,9 @@ static func _read_verified_payload(path:String)->Dictionary:
 static func _payload_flora_revision(data:Dictionary,seed:int)->int:
 	if data.get("world_seed")!=str(seed) or data.get("preview_mode")!="independent_manual_workshop":return -1
 	var flora:=WorldFlora.saved_flora_revision(data,seed)
+	if data.get("schema")==CULTIVATION_SCHEMA:
+		return flora if data.get("cultivation") is Dictionary and not data.cultivation.is_empty() else -1
+	if data.has("cultivation"):return -1
 	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND]:
 		return flora if data.get("schema")==SUPPLEMENTAL_SCHEMA else -1
 	if flora==WorldFlora.FLORA_LEGACY and (data.get("schema")==LEGACY_SCHEMA or data.get("schema")==SCHEMA):return flora
@@ -495,7 +532,7 @@ func _ecology_shape_ok(e:Dictionary)->bool:
 		if e.managed_receipts[key]!=true or not e.managed_feed.has(key):return false
 	return true
 
-func _cross_owner_valid(data:Dictionary,water:Dictionary)->bool:
+func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated)->bool:
 	var s:Dictionary=data.production;var c:Dictionary=data.construction;var e:Dictionary=data.ecology;var l:Dictionary=data.loose
 	var day:int=int(e.tick)/Ecology.DAY_TICKS
 	var construction_day:int=int(c.day)
@@ -527,12 +564,22 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary)->bool:
 	for r in water.collections.values():
 		if credited.has(r.receipt_id):return false
 		credited[r.receipt_id]=true
+	for r in e.get("carcass_claims",{}).values():
+		if credited.has(r.receipt_id):return false
+		var external:Dictionary=s.external.get(r.receipt_id,{})
+		if external.is_empty() or external.get("resource")!=r.resource_id or int(external.get("quantity",-1))!=int(r.units) or int(external.get("hour",-1))!=int(r.production_hour):return false
+		credited[r.receipt_id]=true
+	for row in cultivated.rows.values():
+		if int(row.harvest_day)>=0:
+			var receipt:String=cultivated._harvest_receipt(row.id)
+			if credited.has(receipt):return false
+			credited[receipt]=true
 	for id in s.external:
 		if not credited.has(id) and not (_development_fixture and str(id).begins_with("fixture:")):return false
 	for id in s.jobs:
 		if not str(id).begins_with("BUILDJOB-"):return false
 	for id in s.reservations:
-		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-"):return false
+		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-") and not str(id).begins_with("cultivate:"):return false
 	return true
 
 func _restore_validated(data:Dictionary)->Dictionary:
@@ -579,8 +626,10 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if legacy:
 		if not next_water.migrate_empty(int(next_loose.clock)):return {}
 	elif not next_water.restore(raw_water):return {}
-	if not _cross_owner_valid(data,next_water.snapshot()):return {}
-	return {"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"view":view.duplicate(true)}
+	var next_cultivation=Cultivation.new(world,next_stock,next_construction)
+	if not next_cultivation.restore(data.get("cultivation",{}),int(next_construction.current_day()),data.production):return {}
+	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation):return {}
+	return {"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -589,7 +638,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 	return _apply_restored(validated,"snapshot")
 
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
-	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service
+	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;cultivation=validated.cultivation
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation

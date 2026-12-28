@@ -67,5 +67,9 @@ func plant_observed(id:String)->Dictionary:
 ## Animal inspection consumes a published drawing row, not an entity owner.
 static func animal_observed(row:Dictionary)->Dictionary:
 	var observed:Dictionary={"Observed life stage":row.get("life_stage","unknown"),"Activity":row.get("action","unknown"),"Age (game days)":int(row.get("age_days",0)),"Health":"%.0f%%"%(row.get("health",0)/10.0)}
+	var offer:Dictionary=row.get("carcass_offer",{})
+	if not offer.is_empty():
+		observed["Collection resource ID"]=offer.get("resource_id","")
+		observed["Carcass collectable stock (game units)"]=int(offer.get("available",0))
 	if row.get("represented_count",1)>1:observed["Visible group represents"]=int(row.represented_count)
 	return observed

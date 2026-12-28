@@ -5,6 +5,7 @@ extends RefCounted
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const BASE = "res://game/data/asset_profiles/"
 const CACHE_LIMIT := 3
+const AnimalEcology=preload("res://game/scripts/animal_ecology.gd")
 const LooseSource=preload("res://game/scripts/loose_sources.gd")
 var _cache:Dictionary={}
 var _order:Array[String]=[]
@@ -80,6 +81,11 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if str(id) not in resource_ids:resource_ids.append(str(id))
 	# These are the same exact IDs the actual finite loose-source owner accepts.
 	for id in LooseSource.plant_resource_ids(asset_id):
+		if id not in resource_ids:resource_ids.append(id)
+	if AnimalEcology.CARCASS_RESOURCES.has(asset_id):
+		p["carcass_catalog_only"]=true
+		p["acquire"]=str(p.get("acquire",""))+" An explicit game-stock collection action is available only on a currently eligible, selected, unowned deceased adult. No stock from live or catalog objects."
+		var id:String=AnimalEcology.CARCASS_RESOURCES[asset_id]
 		if id not in resource_ids:resource_ids.append(id)
 	# Plant profiles contain source-backed catalog intent and separate verified
 	# conditional access metadata. Do not infer authorization from an asset ID

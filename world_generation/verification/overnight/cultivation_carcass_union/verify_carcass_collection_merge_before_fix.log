@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRIPT ERROR: Invalid call. Nonexistent function 'hide' in base 'Nil'.
+          at: _tap_profile (res://planet_preview.gd:736)
+          GDScript backtrace (most recent call first):
+              [0] _tap_profile (res://planet_preview.gd:736)
+              [1] _run (res://game/tests/verify_carcass_collection.gd:97)
+ERROR: Actual ray-click dead animal opens exact profile
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] ck (res://game/tests/verify_carcass_collection.gd:16)
+       [1] _run (res://game/tests/verify_carcass_collection.gd:98)
+ERROR: Actual mapped collection button
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] ck (res://game/tests/verify_carcass_collection.gd:16)
+       [1] _run (res://game/tests/verify_carcass_collection.gd:99)

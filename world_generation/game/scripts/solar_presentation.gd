@@ -68,8 +68,8 @@ static func state(latitude:float,longitude:float,tick:int,climate:Dictionary={})
 	var weather_state:=weather(climate)
 	var cloud:float=weather_state.cloud
 	# Clear weather retains the previous values exactly. Weather changes only
-	# environment and light scalars, even in Performance graphics mode. No
-	# fog, texture, extra geometry, particle system or postprocess is created.
+	# environment and light scalars in this pure calculator; optional effects
+	# consume their result in the rendering layer, not in solar simulation.
 	var direct:=.55 if weather_state.storm else lerpf(1.0,.58,cloud)
 	var ambient:=lerpf(.24,.75,daylight)*lerpf(1.0,.86,float(weather_state.humidity))
 	var sky:=Color("#132239").lerp(Color("#a1c3d1"),daylight)

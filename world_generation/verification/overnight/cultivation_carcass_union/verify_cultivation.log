@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CULTIVATION_QA source=PLANT:1234567:45429355:21792877 lat=-0.7559766823879 lon=-2.60438068360049
+CULTIVATION_QA checks=36 failures=0 gathered=10 finite_yield=18 maturity_day=730 site=[-0.7559766823879, -2.60438067127509]

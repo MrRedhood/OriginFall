@@ -52,7 +52,10 @@ func _run()->void:
 			var l:Dictionary=life[s.species_key]
 			var expected={"species_key":s.species_key,"diet":s.diet,"maturity_days":l.maturity_days,"lifespan_days":l.max_age_days,"development_days":l.duration_days,"mode":l.mode,"timing_status":l.timing_status}
 			ck(p.lifecycle==expected and p.simulation_domain==s.domain and p.simulation_management==s.management and p.simulation_forage_lane==s.forage_kind and p.source_reference_species_key==s.species_key,"Exact authoritative lifecycle/domain/forage "+id)
-			ck(p.linked_resources.is_empty() and p.recipes.is_empty() and p.used_in.is_empty() and not p.has("resource_id"),"No direct stock/recipe link "+id)
+			if id in ["FAU-000030","FAU-000031"]:
+				var expected_stock:String="Deer meat (deer_meat)" if id=="FAU-000030" else "Rabbit meat (rabbit_meat)"
+				ck(p.linked_resources==[expected_stock] and p.recipes.is_empty() and not p.used_in.is_empty() and not p.has("resource_id") and p.get("carcass_catalog_only")==true and p.observed.is_empty() and p.acquire.contains("currently eligible"),"Exact conditional catalog link, not direct available stock "+id)
+			else:ck(p.linked_resources.is_empty() and p.recipes.is_empty() and p.used_in.is_empty() and not p.has("resource_id"),"No direct stock/recipe link "+id)
 			if p.has("planning_species_reference_id"):
 				ck(str(p.planning_species_reference_id).begins_with("FAU-") and str(p.planning_species_source_git_blob).length()==40,"Exact original wildlife planning reference "+id)
 				wildlife_plan_count+=1
