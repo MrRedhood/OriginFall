@@ -2,6 +2,8 @@ class_name OriginFallBuildingPresenter
 extends Node3D
 ## Render-only view of immutable construction snapshots. No inventory or clock writes.
 ## Load existing allowlisted packs lazily; instantiate only a chosen mesh, never a whole scene.
+const Campus = preload("res://game/scripts/campus_catalog.gd")
+const Beacon = preload("res://game/scripts/campus_beacon.gd")
 const MAX_VISIBLE:=48
 const MAX_CACHED_PACKS:=3
 const MAX_STATUS_BADGES:=8
@@ -35,7 +37,16 @@ func bind(world,authority)->bool:
 	var source:=LocalViewSource.new()
 	if not source.configure(world,authority):
 		return bind_source(null)
-	return bind_source(source)
+	var ok:=bind_source(source)
+	if ok and authority.has_signal("campus_activity"):
+		authority.campus_activity.connect(_campus_activity.bind(weakref(source)))
+	return ok
+
+func _campus_activity(id:String, source:WeakRef)->void:
+	if _source==null or source.get_ref()!=_source or not _visible_nodes.has(id):return
+	var beacon=_visible_nodes[id].get_node_or_null("CampusBeacon")
+	if beacon!=null:beacon.pulse()
+
 
 ## Accept any conforming read-only provider. A future native adapter can implement
 ## these two methods without owning the renderer, or exposing mutable simulation.
@@ -73,7 +84,7 @@ func bind_source(source)->bool:
 		for k in ["complete","near","far","construction","damaged"]:
 			if not d.mesh_roles.get(k) is String:return false
 			var role:String=d.mesh_roles[k]
-			var mesh_name:=id+"_"+role
+			var mesh_name:=Campus.exterior(id)+"_"+role
 			if not approvals[pack].has(mesh_name):return false
 			roles[k]=role;allowed[pack][mesh_name]=true
 		definitions[id]={"id":id,"pack_file":pack,"mesh_roles":roles,"state_mesh_proxy":d.state_mesh_proxy}
@@ -289,6 +300,9 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		# Existing current-signature mesh survives pack eviction; don't reload it.
 		if _visible_nodes.has(key) and str(_last.get(key,""))==asset_id:
 			_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw
+			var ornament=_visible_nodes[key].get_node_or_null("CampusBeacon")
+			if ornament!=null:
+				ornament.visible=row.status=="complete" and row.condition>=3000
 			if str(_last_state.get(key,""))!=state:_apply_state(_visible_nodes[key],state);_last_state[key]=state
 			continue
 		if not _cache.has(pack):
@@ -296,13 +310,23 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			if _visible_nodes.has(key):_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw
 			continue
 		_touch(pack)
-		var mesh:Mesh=_cache[pack].get(asset_id,null)
+		var mesh:Mesh=_cache[pack].get(Campus.exterior(d.id)+"_"+_role(row,d,row.distance_m),null)
 		if mesh==null:unresolved+=1;continue
 		var instance:MeshInstance3D
 		if _visible_nodes.has(key):instance=_visible_nodes[key]
 		else:
 			instance=MeshInstance3D.new();instance.name=key;add_child(instance);_visible_nodes[key]=instance
-		instance.mesh=mesh;instance.position=pos;instance.rotation.y=yaw;_last[key]=asset_id;_apply_state(instance,state);_last_state[key]=state
+		instance.mesh=mesh
+		if Campus.exterior(d.id)!=d.id:
+			var beacon=instance.get_node_or_null("CampusBeacon")
+			if beacon==null:
+				beacon=Beacon.new()
+				beacon.name="CampusBeacon"
+				instance.add_child(beacon)
+				beacon.build(d.id,[])
+			beacon.position.y=mesh.get_aabb().end.y
+			beacon.visible=row.status=="complete" and row.condition>=3000
+		instance.position=pos;instance.rotation.y=yaw;_last[key]=asset_id;_apply_state(instance,state);_last_state[key]=state
 		# Models are authored exterior shells at nominal size, no need to scale
 		# or duplicate their whole collection/import transforms.
 	for key in _visible_nodes.keys():

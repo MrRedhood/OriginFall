@@ -9,6 +9,11 @@ var _planet: Object
 var _seed: String
 var _hub: Array
 var _sites := {}
+var _campus_roles := {}
+var _positions := {}
+var _research := 0
+var _scan := true
+var _building_count := -1
 
 func _call_on(session: Object, payload: Dictionary) -> Dictionary:
 	var result: Variant = JSON.parse_string(session.call("request", JSON.stringify(payload)))
@@ -31,13 +36,13 @@ func _new_session() -> Object:
 func _bound() -> bool:
 	return is_instance_valid(_session) and is_instance_valid(_owner) and is_instance_valid(_planet) and str(_planet.world_seed) == _seed and _owner.matches_view_world(_planet)
 
-func start(owner: Object, planet: Object, hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary, mode: String = "low_fantasy") -> bool:
+func start(owner: Object, planet: Object, hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary) -> bool:
 	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or not _point(hub):
 		return false
 	var candidate := _new_session()
 	if candidate == null:
 		return false
-	var result := _call_on(candidate, {"op":"start","mode":mode,"seed":str(planet.world_seed),"region":region,"count":count,"assets":assets,"stores":stores})
+	var result := _call_on(candidate, {"op":"start","seed":str(planet.world_seed),"region":region,"count":count,"assets":assets,"stores":stores})
 	if not result.ok:
 		return false
 	_owner = owner
@@ -51,6 +56,47 @@ func professions() -> Array:
 	if not _bound():
 		return []
 	return _call_on(_session, {"op":"catalog"}).get("roles", [])
+
+func spellbook() -> Dictionary:
+	if not _bound():
+		return {"ok":false}
+	return _call_on(_session,{"op":"spellbook"})
+
+# Automatic vacancies are restricted to dedicated campuses in this district.
+# Explicit road postings made before the first tick take precedence.
+func _staff_campuses() -> void:
+	var total: int = _owner.instance_count(true)
+	if not _scan and _building_count == total:
+		return
+	_building_count = total
+	_scan = false
+	if _campus_roles.is_empty():
+		for role in professions():
+			for definition in role.workplaces:
+				if not definition.begins_with("BLD-910"):
+					continue
+				if not _campus_roles.has(definition):
+					_campus_roles[definition] = []
+				_campus_roles[definition].append(int(role.id))
+	for b in _owner.list_instances():
+		if not _campus_roles.has(b.definition_id):
+			continue
+		if not _owner.is_operational(b.id):
+			_scan = true
+			continue
+		var via := []
+		if _sites.has(b.id):
+			via = _sites[b.id].path.slice(1,-1)
+		var remaining := int(_owner.definition(b.definition_id).get("capacity",0))
+		for places in _positions.get(b.id,{}).values():
+			remaining -= int(places)
+		for role in _campus_roles[b.definition_id]:
+			if remaining<=0:
+				break
+			if _positions.get(b.id,{}).has(role):
+				continue
+			if advertise(b.id,role,1,via):
+				remaining-=1
 
 func _length(planet: Object, path: Array) -> int:
 	if path.size() < 2 or path.size() > 128:
@@ -86,9 +132,18 @@ func advertise(id: String, role: int, places: int, via: Array = []) -> bool:
 	var distance := _length(_planet,path)
 	if distance < 1 or (_sites.has(id) and _sites[id].path != path):
 		return false
+	if b.definition_id.begins_with("BLD-910"):
+		var used := 0
+		for filled in _positions.get(id,{}).values():
+			used += int(filled)
+		if used+places>int(_owner.definition(b.definition_id).get("capacity",0)):
+			return false
 	var vacancy := {"building":serial,"definition":b.definition_id,"profession":role,"places":places,"meters":distance,"open":true}
 	if not _call_on(_session, {"op":"post","vacancy":vacancy}).ok:
 		return false
+	if not _positions.has(id):
+		_positions[id] = {}
+	_positions[id][role] = places
 	_sites[id] = {"path":path.duplicate(true),"definition":b.definition_id,"open":true}
 	return true
 
@@ -103,7 +158,22 @@ func tick() -> Dictionary:
 			if not changed.ok:
 				return changed
 			site.open = valid
-	return _call_on(_session, {"op":"tick"})
+	_staff_campuses()
+	var report := _call_on(_session, {"op":"tick"})
+	if report.ok:
+		if _research<16 and report.magic.research>=16:
+			_scan = true
+		_research = int(report.magic.research)
+		if _owner.has_signal("campus_activity") and _owner.has_connections("campus_activity"):
+			for id in _positions:
+				if not _sites[id].open:
+					continue
+				for role in _positions[id]:
+					var index: int = role-664
+					if index>=0 and index<54 and report.spells.casts[floori(index/27.0)][index%27]>0:
+						_owner.emit_signal("campus_activity",id)
+						break
+	return report
 
 func _location(path: Array, meters: float) -> Array:
 	for i in range(1,path.size()):
@@ -139,10 +209,10 @@ func checkpoint() -> Dictionary:
 	var saved := _call_on(_session,{"op":"save"})
 	if not saved.ok:
 		return {}
-	return {"version":1,"seed":_seed,"hub":_hub.duplicate(),"sites":_sites.duplicate(true),"hex":saved.hex}
+	return {"version":2,"seed":_seed,"hub":_hub.duplicate(),"sites":_sites.duplicate(true),"hex":saved.hex}
 
 func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
-	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or data.get("version") != 1 or data.get("seed") != str(planet.world_seed):
+	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or data.get("version") not in [1,2] or data.get("seed") != str(planet.world_seed):
 		return false
 	if not data.get("hub") is Array or not _point(data.hub) or not data.get("sites") is Dictionary or not data.get("hex") is String:
 		return false
@@ -153,8 +223,12 @@ func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
 	if not view.ok or view.get("seed") != str(planet.world_seed):
 		return false
 	var checked := {}
+	var positions := {}
 	for post in view.posts:
 		var id := "BUILD-%08d" % int(post.building)
+		if not positions.has(id):
+			positions[id] = {}
+		positions[id][int(post.profession)] = int(post.places)
 		var site: Variant = data.sites.get(id)
 		if not site is Dictionary or not site.get("path") is Array or _length(planet,site.path) != int(post.meters) or site.path[0] != data.hub:
 			return false
@@ -171,7 +245,7 @@ func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
 					return false
 			restored.open = available
 			checked[id] = restored
-	if checked.size() != data.sites.size():
+	if data.version==2 and checked.size() != data.sites.size():
 		return false
 	_session = candidate
 	_owner = owner
@@ -179,6 +253,8 @@ func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
 	_seed = data.seed
 	_hub = data.hub.duplicate()
 	_sites = checked
+	_positions = positions
+	_research = int(view.magic.research)
 	return true
 
 ## A surveyed road graph. Junctions are lat/lon pairs in radians, including

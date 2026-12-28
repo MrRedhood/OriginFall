@@ -7,26 +7,48 @@
 **Status:** Approved category targets; asset-by-asset acceptance pending.  
 **Policy:** Preserve all previously created assets. This is a prioritized requirements register, **not** an instruction to manufacture filler assets to meet numerical quotas.
 
+## Dedicated magic and science campuses
+
+All 15 gameplay definitions have separate construction, wear and staffing. Bespoke models and icons remain pending. The current visual references reuse verified civilian exterior kits with animated roof ornaments. Keep the gameplay IDs when replacing the temporary exteriors.
+
+| Gameplay ID | Pending custom exterior and icon |
+|---|---|
+| BLD-910001 | Arcane University |
+| BLD-910002 | Ley Observatory |
+| BLD-910003 | Restoration Infirmary |
+| BLD-910004 | Verdant Conservatory |
+| BLD-910005 | Tidal Sanctum |
+| BLD-910006 | Runic Forge |
+| BLD-910007 | Ward Bastion |
+| BLD-910008 | Spirit Sanctuary |
+| BLD-910009 | Alchemical Dispensary |
+| BLD-910010 | Magitech Institute |
+| BLD-910011 | Battle Magic Academy |
+| BLD-910012 | Rift Watchtower |
+| BLD-910013 | Wildwood Lodge |
+| BLD-910014 | Solar Temple |
+| BLD-910015 | University of Applied Science |
+
 ## OriginAI magic visuals
 
-Pending visuals for the district simulation. These keys are queue references only. The nine new professions use completed workplaces. Keep assets individually placeable and provide a low-cost mobile variant. Hide these effects in realistic worlds.
+Pending effects for 54 magical professions. Queue keys are planning references. Use individually placeable assets and low-cost mobile variants.
 
 | Pending key | Visual | Trigger |
 |---|---|---|
-| MAG-001 | Illuminated research folio | 664 • Research at a university or library |
+| MAG-001 | Illuminated research folio | 664 • Research at the Arcane University |
 | MAG-002 | Ley charge halo around existing Solarium crystal PRS-000104 | 665 • Mana stored at the observatory |
 | MAG-003 | Restoration light | 666 • Successful healing |
 | MAG-004 | Crop bloom effect | 667 • Harvest bonus on working farms |
 | MAG-005 | Conjured water stream | 668 • Water added to reserves |
 | MAG-006 | Engraved tool glow | 669 • Rune forging in an active workshop |
-| MAG-007 | Ranger outpost ward ring | 670 • Protective ward active |
+| MAG-007 | Ward Bastion ring | 670 • Protective ward active |
 | MAG-008 | Grove spirit | 671 • Spirit tending a worked grove |
 | MAG-009 | Elixir vial rack | 672 • Stored elixir doses |
 | MAG-010 | Mana surge pulse | Overload event |
 
 ## OriginAI profession equipment
 
-36 pending props added after the checkpoint above. All 258 workplace references in the 663-role catalog appear in the completed register. These props lack a named match. Check existing kits and vehicle submeshes before modeling. Reuse compatible parts where possible. Queue keys are planning references only. The workplace column gives one placement example per prop.
+36 pending props added after the checkpoint above. All 258 original workplace references in the initial 663-role catalog appear in the completed register. These props lack a named match. Check existing kits and vehicle submeshes before modeling. Reuse compatible parts where possible. Queue keys are planning references only. The workplace column gives one placement example per prop.
 
 | Pending key | Prop | Profession ID and user | Workplace |
 |---|---|---|---|

@@ -13,27 +13,19 @@ Use professions() to obtain the persistent IDs. Call advertise(instance_id, prof
 
 Save checkpoint() alongside the matching construction save. After restoring construction, instantiate originai_workforce.gd and call restore(owner, planet, checkpoint). The headless test demonstrates the lifecycle. This provider is opt-in and the preview does not spawn workers automatically.
 
-## Magic and road routing
+## Integrated magic and technology
 
-For new districts, create_workforce takes a final mode argument. Use low_fantasy (default), high_fantasy or realistic. Legacy saves load as realistic. Mode belongs to the district save. Run the integration test with
+In an independent session call start_district(hub, region, residents, assets, stores) once with a real starting roster size and separate reserves. Construction then advances the district once per completed day and the session includes it in checkpoints. Do not tick it a second time. A standalone workforce still supports manual ticking.
+
+CampusCatalog expands the original 95 construction definitions by 15 during session setup. These buildings have independent construction and separate careers, with existing approved exterior kits, icons and animated roof markers. The presentation does not own inventory. Completed campuses automatically offer up to eight seats within the district. Use advertise_by_road before the first automatic posting for a surveyed path. The route uses indexed two-way edges, must include the hub and entrance, and is saved. Automatic postings otherwise use direct trips. Existing paths do not dynamically replan.
+
+A single world now has two persistent research tracks. Spellbook IDs 1–216 correspond to four spells for each profession from 664 through 717. Call spellbook() for all entries and known IDs. Entry fields specify the caster, resource effect, arcane and technological requirements, cost, base power and minimum interval. The staff of each profession coordinate one cast. They attempt the strongest usable spell, accounting for supplies, patients, active work, cooldown and mana. One cast slot per profession is shared across the district. Spells share 13 effect types. A working clinic and a restoration infirmary have different job lists.
+
+The Arcane University advances research and the Ley Observatory supplies mana. Introductory study and collection require no prior research. Practice opens at 16 research. Subsequent thresholds are 48, 112 and 224, with technology requirements of 24 and 80 for the last two tiers. The University of Applied Science advances technology. Technology increases output from active wells, farms and workshops at 24, 48 and 80 respectively. These are district bonuses, separate from the spatial expedition research system.
+
+Spending builds strain. At 60 strain a surge drains reserves, disperses spirits and opens a hostile rift. Battle spells and tended spirits counter rifts. Otherwise tended spirits help gather food. Legacy magic posts at ordinary buildings are retired on load. Ordinary jobs are remapped and retained.
 
     /path/to/godot --headless -s game/tests/verify_originai_magic.gd
-
-Call advertise_by_road(id,role,places,junctions,edges) to find a route across surveyed two-way roads. Include the exact district hub and building entrance in junctions. Edges contain two junction indices. Disconnected or overly long routes fail. The chosen path is saved. Changes to roads after posting do not replan existing commutes.
-
-Advertise positions 664 and 665 at compatible research sites. Each worked shift adds one research point until discovery at 16 points in low fantasy or 4 in high fantasy. Thereafter each working observer charges 4 or 12 mana per day up to 60 or 240. Advertise 666–672 after discovery. Realistic mode rejects all nine positions. The returned magic record holds district reserves and spells reports today's effects.
-
-| Role | Work performed on site |
-|---|---|
-| 666 restoration mage | Treat fatigue using a stored dose or 3 mana |
-| 667 harvest druid | Spend 3 mana per worked farm for 3 extra food |
-| 668 water conjurer | Spend 4 mana for 4 water |
-| 669 rune smith | Spend 4 mana per worked workshop for one extra tool |
-| 670 ward keeper | Spend 5 mana under strain to reduce overload risk while staffed |
-| 671 spirit warden | Summon a grove spirit for 6 mana with active tree workers. Up to eight assist food production and disperse without care |
-| 672 elixir brewer | Reserve one excess water and 2 mana per dose, up to 32 doses |
-
-Emergency wards and treatment have priority. Other spells rotate daily. Strain dissipates by three daily. At 60 strain, a surge halves mana, disperses spirits and resets strain. Services require attended shifts. Stores, wards and spirits are simulated quantities, independent of rendering.
 
 ## Android export preparation
 

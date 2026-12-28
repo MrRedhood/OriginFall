@@ -30,6 +30,7 @@ func _texture(row:Dictionary)->Texture2D:
 	var result:=AtlasTexture.new();result.atlas=img;result.region=region;return result
 
 func asset_icon(id:String)->Texture2D:
+	id=preload("res://game/scripts/campus_catalog.gd").exterior(id)
 	return _texture(index.get("assets",{}).get(id,{}))
 
 func resource_icon(id:String)->Texture2D:

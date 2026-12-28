@@ -23,6 +23,8 @@ const MAX_CONDITION := 10000
 const SAFE_NUMBER := 1000000000
 const ERA_ORDER := ["Stone Age","Neolithic","Copper Age","Bronze Age","Iron Age","Classical","Medieval","Industrial","Modern","Space Age","Far Future"]
 var _world
+var _daily_workforce:WeakRef
+signal campus_activity(id:String)
 var _stock
 var _defs: Dictionary = {}
 var _catalog: Dictionary = {}
@@ -60,6 +62,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 		if not _whole(count) or int(count)<=previous or int(count)>=catalog.records.size():return false
 		previous=int(count)
 	_utility_service=null
+	_daily_workforce=null
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
 	_records={};_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
@@ -509,6 +512,11 @@ func advance_budget(target_day:int,budget:int)->Dictionary:
 			p.cursor=int(p.cursor)+1
 			work+=1
 		else:
+			if _daily_workforce!=null:
+				var simulation=_daily_workforce.get_ref()
+				if simulation!=null:
+					var daily:Dictionary=simulation.tick()
+					if not daily.ok:return _result(false,"district_day_failed")
 			_day=int(p.day);_pending={}
 			work+=1
 	return _result(true,"",{"day":_day,"work":work,"pending":not _pending.is_empty() or _day<target_day})
@@ -846,8 +854,12 @@ func advance_calendar(target_day:int,budget:int)->Dictionary:
 	return _result(true,"",{"day":_day,"work":work,"pending":_day<target_day or pending_work(),"production_clock":int(_stock.clock)})
 
 ## The caller owns this optional simulation and advances it once per game day.
-func create_workforce(hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary, mode: String = "low_fantasy") -> RefCounted:
+func create_workforce(hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary) -> RefCounted:
 	var workforce = preload("res://game/scripts/originai_workforce.gd").new()
-	if workforce.start(self, _world, hub, region, count, assets, stores, mode):
+	if workforce.start(self, _world, hub, region, count, assets, stores):
 		return workforce
 	return null
+
+## The independent session retains the district. Advance exactly once per completed day.
+func follow_calendar(district:RefCounted)->void:
+	_daily_workforce=weakref(district) if district!=null else null

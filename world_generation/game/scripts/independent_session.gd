@@ -29,6 +29,7 @@ const TECHS=["stone_tools","wood.basic","wood.drying","stone.cut","stone.aggrega
 var catalog
 var production
 var construction
+var district:RefCounted
 var world
 var definitions:Dictionary={}
 var last_error:=""
@@ -58,11 +59,12 @@ func _init(development_fixture:bool=false)->void:
 
 func configure(w,catalog_override=null)->bool:
 	world=w
+	district=null
 	_clear_recovery();_verified_path="";_verified_token="";_verified_identity=""
 	catalog=catalog_override if catalog_override!=null else ProductionCatalog.new()
 	var d=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	if not d is Dictionary or not catalog.valid:return false
-	definitions=d
+	definitions=preload("res://game/scripts/campus_catalog.gd").expand(d)
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -75,6 +77,14 @@ func configure(w,catalog_override=null)->bool:
 		if ready:construction.set_utility_service(water_service)
 		cultivation=Cultivation.new(world,production,construction)
 	return ready
+
+## Explicit opening population and separate reserves, no fabricated settlers.
+func start_district(hub:Array, region:int, residents:int, assets:Dictionary, stores:Dictionary)->bool:
+	if not ready or district!=null or construction.pending_work():return false
+	district=construction.create_workforce(hub,region,residents,assets,stores)
+	if district==null:return false
+	construction.follow_calendar(district)
+	return true
 
 func ensure_gathering(ecology)->bool:
 	if not ready or ecology==null or ecology.world!=world:return false
@@ -262,6 +272,9 @@ func snapshot(ecology)->Dictionary:
 		data["schema"]=SUPPLEMENTAL_SCHEMA;data["flora_revision"]=world.flora_revision();data["flora_contract"]=WorldFlora.flora_contract(world.flora_revision())
 	if cultivation!=null and not cultivation.rows.is_empty():
 		data["schema"]=CULTIVATION_SCHEMA;data["cultivation"]=cultivation.snapshot()
+	if district!=null:
+		data["district"]=district.checkpoint()
+		if data.district.is_empty():return {}
 	return data
 
 func _clear_recovery()->void:
@@ -629,7 +642,12 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_cultivation=Cultivation.new(world,next_stock,next_construction)
 	if not next_cultivation.restore(data.get("cultivation",{}),int(next_construction.current_day()),data.production):return {}
 	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation):return {}
-	return {"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"view":view.duplicate(true)}
+	var next_district=null
+	if data.has("district"):
+		if not data.district is Dictionary:return {}
+		next_district=preload("res://game/scripts/originai_workforce.gd").new()
+		if not next_district.restore(next_construction,world,data.district):return {}
+	return {"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -639,6 +657,8 @@ func load_snapshot(data:Dictionary)->Dictionary:
 
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;cultivation=validated.cultivation
+	district=validated.get("district")
+	construction.follow_calendar(district)
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation
