@@ -6765,6 +6765,2242 @@
       "min_hours": 16,
       "labor_hours": 16,
       "max_workers": 1
+    },
+    {
+      "id": "expand_paper_bag",
+      "name": "Paper bag",
+      "inputs": {
+        "paper_sheet": 3
+      },
+      "outputs": {
+        "paper_bag": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_paper_envelope",
+      "name": "Paper envelope",
+      "inputs": {
+        "paper_sheet": 2
+      },
+      "outputs": {
+        "paper_envelope": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_paper_carton",
+      "name": "Paper carton",
+      "inputs": {
+        "cardboard": 3
+      },
+      "outputs": {
+        "paper_carton": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_shipping_box",
+      "name": "Shipping box",
+      "inputs": {
+        "cardboard": 4
+      },
+      "outputs": {
+        "shipping_box": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_book",
+      "name": "Book",
+      "inputs": {
+        "paper_sheet": 8,
+        "cotton_cloth": 1
+      },
+      "outputs": {
+        "book": 1
+      },
+      "loss_units": 8,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ledger_book",
+      "name": "Ledger book",
+      "inputs": {
+        "paper_sheet": 6,
+        "cardboard": 2
+      },
+      "outputs": {
+        "ledger_book": 1
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_school_exercise_book",
+      "name": "School exercise book",
+      "inputs": {
+        "paper_sheet": 5
+      },
+      "outputs": {
+        "school_exercise_book": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_pencil",
+      "name": "Wooden pencil",
+      "inputs": {
+        "pine_plank": 2,
+        "graphite_concentrate": 1
+      },
+      "outputs": {
+        "wooden_pencil": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_charcoal_drawing_stick",
+      "name": "Charcoal drawing stick",
+      "inputs": {
+        "dry_firewood": 3
+      },
+      "outputs": {
+        "charcoal_drawing_stick": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wax_candle",
+      "name": "Wax candle",
+      "inputs": {
+        "beeswax": 3,
+        "cotton_yarn": 1
+      },
+      "outputs": {
+        "wax_candle": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_mop",
+      "name": "Cotton mop",
+      "inputs": {
+        "cotton_cloth": 3,
+        "oak_branch": 1
+      },
+      "outputs": {
+        "cotton_mop": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_broom",
+      "name": "Wooden broom",
+      "inputs": {
+        "bread_wheat_straw": 3,
+        "oak_branch": 1
+      },
+      "outputs": {
+        "wooden_broom": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_scrubbing_brush",
+      "name": "Scrubbing brush",
+      "inputs": {
+        "oak_plank": 2,
+        "wild_boar_bristles": 1
+      },
+      "outputs": {
+        "scrubbing_brush": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_laundry_basket",
+      "name": "Laundry basket",
+      "inputs": {
+        "willow_branch": 5
+      },
+      "outputs": {
+        "laundry_basket": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_clothes_peg",
+      "name": "Clothes peg",
+      "inputs": {
+        "oak_plank": 2,
+        "steel_spring": 1
+      },
+      "outputs": {
+        "clothes_peg": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_coat_hanger",
+      "name": "Wooden coat hanger",
+      "inputs": {
+        "oak_plank": 2
+      },
+      "outputs": {
+        "wooden_coat_hanger": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packing_straw",
+      "name": "Packing straw",
+      "inputs": {
+        "bread_wheat_straw": 3
+      },
+      "outputs": {
+        "packing_straw": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_insulated_shipping_box",
+      "name": "Insulated shipping box",
+      "inputs": {
+        "shipping_box": 1,
+        "mineral_wool": 2
+      },
+      "outputs": {
+        "insulated_shipping_box": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_sheet",
+      "name": "Plastic sheet",
+      "inputs": {
+        "polyethylene": 4
+      },
+      "outputs": {
+        "plastic_sheet": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_film",
+      "name": "Plastic film",
+      "inputs": {
+        "polyethylene": 3
+      },
+      "outputs": {
+        "plastic_film": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_bag",
+      "name": "Plastic bag",
+      "inputs": {
+        "plastic_film": 2
+      },
+      "outputs": {
+        "plastic_bag": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_bottle",
+      "name": "Plastic bottle",
+      "inputs": {
+        "polyethylene": 3
+      },
+      "outputs": {
+        "plastic_bottle": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_storage_bin",
+      "name": "Plastic storage bin",
+      "inputs": {
+        "polypropylene": 4
+      },
+      "outputs": {
+        "plastic_storage_bin": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_food_container",
+      "name": "Plastic food container",
+      "inputs": {
+        "polypropylene": 3
+      },
+      "outputs": {
+        "plastic_food_container": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_bucket",
+      "name": "Plastic bucket",
+      "inputs": {
+        "polypropylene": 4
+      },
+      "outputs": {
+        "plastic_bucket": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_pvc_water_pipe",
+      "name": "PVC water pipe",
+      "inputs": {
+        "pvc_resin": 4
+      },
+      "outputs": {
+        "pvc_water_pipe": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_pvc_pipe_elbow",
+      "name": "PVC pipe elbow",
+      "inputs": {
+        "pvc_resin": 2
+      },
+      "outputs": {
+        "pvc_pipe_elbow": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_pvc_cable_conduit",
+      "name": "PVC cable conduit",
+      "inputs": {
+        "pvc_resin": 3
+      },
+      "outputs": {
+        "pvc_cable_conduit": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rubber_gasket",
+      "name": "Rubber gasket",
+      "inputs": {
+        "synthetic_rubber": 2
+      },
+      "outputs": {
+        "rubber_gasket": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rubber_hose",
+      "name": "Rubber hose",
+      "inputs": {
+        "synthetic_rubber": 4
+      },
+      "outputs": {
+        "rubber_hose": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rubber_belt",
+      "name": "Rubber belt",
+      "inputs": {
+        "synthetic_rubber": 3
+      },
+      "outputs": {
+        "rubber_belt": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rubber_wheel_tread",
+      "name": "Rubber wheel tread",
+      "inputs": {
+        "synthetic_rubber": 4
+      },
+      "outputs": {
+        "rubber_wheel_tread": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rubber_work_boots",
+      "name": "Rubber work boots",
+      "inputs": {
+        "synthetic_rubber": 4,
+        "cotton_cloth": 1
+      },
+      "outputs": {
+        "rubber_work_boots": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_waterproof_sheet",
+      "name": "Waterproof sheet",
+      "inputs": {
+        "plastic_film": 3,
+        "cotton_cloth": 1
+      },
+      "outputs": {
+        "waterproof_sheet": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_irrigation_tube",
+      "name": "Plastic irrigation tube",
+      "inputs": {
+        "polyethylene": 4
+      },
+      "outputs": {
+        "plastic_irrigation_tube": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_seedling_pot",
+      "name": "Plastic seedling pot",
+      "inputs": {
+        "polypropylene": 2
+      },
+      "outputs": {
+        "plastic_seedling_pot": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_plastic_greenhouse_cover",
+      "name": "Plastic greenhouse cover",
+      "inputs": {
+        "plastic_film": 6
+      },
+      "outputs": {
+        "plastic_greenhouse_cover": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_wire",
+      "name": "Steel wire",
+      "inputs": {
+        "carbon_steel": 3
+      },
+      "outputs": {
+        "steel_wire": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_mesh",
+      "name": "Steel mesh",
+      "inputs": {
+        "steel_wire": 4
+      },
+      "outputs": {
+        "steel_mesh": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_fence_panel",
+      "name": "Steel fence panel",
+      "inputs": {
+        "steel_mesh": 2,
+        "steel_frame": 1
+      },
+      "outputs": {
+        "steel_fence_panel": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_door",
+      "name": "Steel door",
+      "inputs": {
+        "steel_frame": 1,
+        "structural_steel_beam": 2,
+        "iron_hinges": 2
+      },
+      "outputs": {
+        "steel_door": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_ladder",
+      "name": "Steel ladder",
+      "inputs": {
+        "structural_steel_beam": 3,
+        "steel_bolt": 2
+      },
+      "outputs": {
+        "steel_ladder": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_staircase",
+      "name": "Steel staircase",
+      "inputs": {
+        "structural_steel_beam": 4,
+        "steel_bolt": 3
+      },
+      "outputs": {
+        "steel_staircase": 1
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_roofing_panel",
+      "name": "Steel roofing panel",
+      "inputs": {
+        "carbon_steel": 4
+      },
+      "outputs": {
+        "steel_roofing_panel": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_steel_gutter",
+      "name": "Steel gutter",
+      "inputs": {
+        "carbon_steel": 3
+      },
+      "outputs": {
+        "steel_gutter": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_copper_water_pipe",
+      "name": "Copper water pipe",
+      "inputs": {
+        "copper_ingot": 4
+      },
+      "outputs": {
+        "copper_water_pipe": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_copper_pipe_fitting",
+      "name": "Copper pipe fitting",
+      "inputs": {
+        "copper_ingot": 2
+      },
+      "outputs": {
+        "copper_pipe_fitting": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_brass_valve_body",
+      "name": "Brass valve body",
+      "inputs": {
+        "brass_ingot": 3
+      },
+      "outputs": {
+        "brass_valve_body": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_water_shutoff_valve",
+      "name": "Water shutoff valve",
+      "inputs": {
+        "brass_valve_body": 1,
+        "rubber_gasket": 1
+      },
+      "outputs": {
+        "water_shutoff_valve": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_water_tap",
+      "name": "Water tap",
+      "inputs": {
+        "brass_valve_body": 1,
+        "copper_pipe_fitting": 1
+      },
+      "outputs": {
+        "water_tap": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_water_meter_housing",
+      "name": "Water meter housing",
+      "inputs": {
+        "brass_ingot": 2,
+        "glass_pane": 1
+      },
+      "outputs": {
+        "water_meter_housing": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_water_meter",
+      "name": "Water meter",
+      "inputs": {
+        "water_meter_housing": 1,
+        "steel_gear": 1
+      },
+      "outputs": {
+        "water_meter": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_water_storage_tank",
+      "name": "Water storage tank",
+      "inputs": {
+        "steel_frame": 2,
+        "steel_roofing_panel": 4
+      },
+      "outputs": {
+        "water_storage_tank": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_water_distribution_manifold",
+      "name": "Water distribution manifold",
+      "inputs": {
+        "steel_pipe": 3,
+        "water_shutoff_valve": 2
+      },
+      "outputs": {
+        "water_distribution_manifold": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_irrigation_sprinkler",
+      "name": "Irrigation sprinkler",
+      "inputs": {
+        "plastic_irrigation_tube": 2,
+        "brass_valve_body": 1
+      },
+      "outputs": {
+        "irrigation_sprinkler": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_drip_irrigation_kit",
+      "name": "Drip irrigation kit",
+      "inputs": {
+        "plastic_irrigation_tube": 4,
+        "water_shutoff_valve": 1
+      },
+      "outputs": {
+        "drip_irrigation_kit": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_insulated_wall_panel",
+      "name": "Insulated wall panel",
+      "inputs": {
+        "plywood": 2,
+        "mineral_wool": 2
+      },
+      "outputs": {
+        "insulated_wall_panel": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_double_glazed_window",
+      "name": "Double glazed window",
+      "inputs": {
+        "glass_pane": 4,
+        "wooden_window_frame": 1
+      },
+      "outputs": {
+        "double_glazed_window": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_concrete_drainage_channel",
+      "name": "Concrete drainage channel",
+      "inputs": {
+        "concrete_mix": 5
+      },
+      "outputs": {
+        "concrete_drainage_channel": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_concrete_culvert",
+      "name": "Concrete culvert",
+      "inputs": {
+        "concrete_mix": 5,
+        "steel_rebar": 2
+      },
+      "outputs": {
+        "concrete_culvert": 1
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_concrete_paving_tile",
+      "name": "Concrete paving tile",
+      "inputs": {
+        "concrete_mix": 3
+      },
+      "outputs": {
+        "concrete_paving_tile": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_road_curb",
+      "name": "Road curb",
+      "inputs": {
+        "concrete_mix": 3
+      },
+      "outputs": {
+        "road_curb": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_road_sign",
+      "name": "Road sign",
+      "inputs": {
+        "steel_roofing_panel": 1,
+        "steel_pipe": 1
+      },
+      "outputs": {
+        "road_sign": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_street_lamp",
+      "name": "Street lamp",
+      "inputs": {
+        "steel_pipe": 2,
+        "led_emitter": 2,
+        "insulated_cable": 1
+      },
+      "outputs": {
+        "street_lamp": 1
+      },
+      "loss_units": 4,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_traffic_signal",
+      "name": "Traffic signal",
+      "inputs": {
+        "steel_pipe": 2,
+        "led_emitter": 3,
+        "control_board": 1
+      },
+      "outputs": {
+        "traffic_signal": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_pedestrian_barrier",
+      "name": "Pedestrian barrier",
+      "inputs": {
+        "steel_pipe": 3,
+        "steel_bolt": 2
+      },
+      "outputs": {
+        "pedestrian_barrier": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_railway_signal",
+      "name": "Railway signal",
+      "inputs": {
+        "steel_pipe": 2,
+        "led_emitter": 2,
+        "control_board": 1
+      },
+      "outputs": {
+        "railway_signal": 1
+      },
+      "loss_units": 4,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_hospital_bed",
+      "name": "Hospital bed",
+      "inputs": {
+        "steel_frame": 2,
+        "cotton_bedding": 2
+      },
+      "outputs": {
+        "hospital_bed": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wheelchair",
+      "name": "Wheelchair",
+      "inputs": {
+        "steel_frame": 1,
+        "steel_axle": 2,
+        "wooden_wheel": 2
+      },
+      "outputs": {
+        "wheelchair": 1
+      },
+      "loss_units": 4,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_walking_crutch",
+      "name": "Walking crutch",
+      "inputs": {
+        "aluminum_ingot": 2,
+        "rubber_gasket": 1
+      },
+      "outputs": {
+        "walking_crutch": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_stretcher",
+      "name": "Medical stretcher",
+      "inputs": {
+        "aluminum_ingot": 3,
+        "linen_cloth": 3
+      },
+      "outputs": {
+        "medical_stretcher": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_cabinet",
+      "name": "Medical cabinet",
+      "inputs": {
+        "steel_frame": 1,
+        "glass_pane": 2
+      },
+      "outputs": {
+        "medical_cabinet": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_examination_table",
+      "name": "Medical examination table",
+      "inputs": {
+        "steel_frame": 1,
+        "cotton_bedding": 1
+      },
+      "outputs": {
+        "medical_examination_table": 1
+      },
+      "loss_units": 1,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_mask",
+      "name": "Medical mask",
+      "inputs": {
+        "cotton_cloth": 2
+      },
+      "outputs": {
+        "medical_mask": 1
+      },
+      "loss_units": 1,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_gown",
+      "name": "Medical gown",
+      "inputs": {
+        "cotton_cloth": 4
+      },
+      "outputs": {
+        "medical_gown": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_supply_box",
+      "name": "Medical supply box",
+      "inputs": {
+        "plastic_storage_bin": 1,
+        "linen_bandage": 2
+      },
+      "outputs": {
+        "medical_supply_box": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_digital_thermometer",
+      "name": "Digital thermometer",
+      "inputs": {
+        "temperature_sensor": 1,
+        "control_board": 1
+      },
+      "outputs": {
+        "digital_thermometer": 1
+      },
+      "loss_units": 1,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_patient_monitor",
+      "name": "Patient monitor",
+      "inputs": {
+        "control_board": 2,
+        "digital_display": 1,
+        "temperature_sensor": 1
+      },
+      "outputs": {
+        "patient_monitor": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_refrigerator",
+      "name": "Medical refrigerator",
+      "inputs": {
+        "steel_frame": 1,
+        "electric_motor": 1,
+        "temperature_sensor": 1
+      },
+      "outputs": {
+        "medical_refrigerator": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_clinic_lighting_unit",
+      "name": "Clinic lighting unit",
+      "inputs": {
+        "led_emitter": 4,
+        "insulated_cable": 2
+      },
+      "outputs": {
+        "clinic_lighting_unit": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_medical_oxygen_cart",
+      "name": "Medical oxygen cart",
+      "inputs": {
+        "steel_frame": 1,
+        "medical_oxygen": 2,
+        "steel_axle": 1
+      },
+      "outputs": {
+        "medical_oxygen_cart": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_industrial_fan",
+      "name": "Industrial fan",
+      "inputs": {
+        "electric_motor": 1,
+        "steel_frame": 1,
+        "aluminum_ingot": 2
+      },
+      "outputs": {
+        "industrial_fan": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_industrial_blower",
+      "name": "Industrial blower",
+      "inputs": {
+        "industrial_fan": 1,
+        "steel_pipe": 2
+      },
+      "outputs": {
+        "industrial_blower": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_industrial_mixer",
+      "name": "Industrial mixer",
+      "inputs": {
+        "electric_motor": 1,
+        "steel_frame": 1,
+        "steel_axle": 1
+      },
+      "outputs": {
+        "industrial_mixer": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_concrete_mixer",
+      "name": "Concrete mixer",
+      "inputs": {
+        "industrial_mixer": 1,
+        "steel_roofing_panel": 3
+      },
+      "outputs": {
+        "concrete_mixer": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_grain_elevator",
+      "name": "Grain elevator",
+      "inputs": {
+        "mechanical_conveyor": 2,
+        "steel_frame": 2
+      },
+      "outputs": {
+        "grain_elevator": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_grain_silo",
+      "name": "Grain silo",
+      "inputs": {
+        "steel_frame": 3,
+        "steel_roofing_panel": 6
+      },
+      "outputs": {
+        "grain_silo": 1
+      },
+      "loss_units": 8,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_grain_cleaning_machine",
+      "name": "Grain cleaning machine",
+      "inputs": {
+        "steel_mesh": 2,
+        "industrial_fan": 1,
+        "mechanical_conveyor": 1
+      },
+      "outputs": {
+        "grain_cleaning_machine": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_flour_milling_machine",
+      "name": "Flour milling machine",
+      "inputs": {
+        "milling_machine": 1,
+        "steel_gear": 2
+      },
+      "outputs": {
+        "flour_milling_machine": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_oilseed_press",
+      "name": "Oilseed press",
+      "inputs": {
+        "mechanical_press": 1,
+        "steel_frame": 1
+      },
+      "outputs": {
+        "oilseed_press": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_textile_spinning_machine",
+      "name": "Textile spinning machine",
+      "inputs": {
+        "electric_motor": 1,
+        "steel_axle": 2,
+        "steel_bearing": 2
+      },
+      "outputs": {
+        "textile_spinning_machine": 1
+      },
+      "loss_units": 4,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_power_loom",
+      "name": "Power loom",
+      "inputs": {
+        "textile_spinning_machine": 1,
+        "steel_frame": 2
+      },
+      "outputs": {
+        "power_loom": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_industrial_sewing_machine",
+      "name": "Industrial sewing machine",
+      "inputs": {
+        "electric_motor": 1,
+        "steel_gear": 2,
+        "steel_frame": 1
+      },
+      "outputs": {
+        "industrial_sewing_machine": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_paper_rolling_machine",
+      "name": "Paper rolling machine",
+      "inputs": {
+        "electric_motor": 1,
+        "steel_axle": 3,
+        "steel_frame": 2
+      },
+      "outputs": {
+        "paper_rolling_machine": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cardboard_cutting_machine",
+      "name": "Cardboard cutting machine",
+      "inputs": {
+        "electric_motor": 1,
+        "steel_saw": 1,
+        "steel_frame": 1
+      },
+      "outputs": {
+        "cardboard_cutting_machine": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_bottle_filling_machine",
+      "name": "Bottle filling machine",
+      "inputs": {
+        "electric_pump": 1,
+        "mechanical_conveyor": 1,
+        "control_board": 1
+      },
+      "outputs": {
+        "bottle_filling_machine": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaging_machine",
+      "name": "Packaging machine",
+      "inputs": {
+        "mechanical_conveyor": 1,
+        "control_board": 1,
+        "steel_frame": 1
+      },
+      "outputs": {
+        "packaging_machine": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cold_storage_unit",
+      "name": "Cold storage unit",
+      "inputs": {
+        "electric_motor": 2,
+        "temperature_sensor": 1,
+        "insulated_wall_panel": 3
+      },
+      "outputs": {
+        "cold_storage_unit": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_industrial_drying_cabinet",
+      "name": "Industrial drying cabinet",
+      "inputs": {
+        "industrial_fan": 1,
+        "steel_frame": 1,
+        "temperature_sensor": 1
+      },
+      "outputs": {
+        "industrial_drying_cabinet": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_industrial_sorting_machine",
+      "name": "Industrial sorting machine",
+      "inputs": {
+        "mechanical_conveyor": 1,
+        "control_board": 1,
+        "temperature_sensor": 1
+      },
+      "outputs": {
+        "industrial_sorting_machine": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_stone_cutting_machine",
+      "name": "Stone cutting machine",
+      "inputs": {
+        "electric_motor": 2,
+        "steel_saw": 2,
+        "steel_frame": 2
+      },
+      "outputs": {
+        "stone_cutting_machine": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rock_screening_machine",
+      "name": "Rock screening machine",
+      "inputs": {
+        "steel_mesh": 3,
+        "electric_motor": 1,
+        "steel_frame": 2
+      },
+      "outputs": {
+        "rock_screening_machine": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_mining_conveyor",
+      "name": "Mining conveyor",
+      "inputs": {
+        "mechanical_conveyor": 2,
+        "steel_frame": 2,
+        "rubber_belt": 2
+      },
+      "outputs": {
+        "mining_conveyor": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_mine_ventilation_unit",
+      "name": "Mine ventilation unit",
+      "inputs": {
+        "industrial_blower": 2,
+        "steel_pipe": 3
+      },
+      "outputs": {
+        "mine_ventilation_unit": 1
+      },
+      "loss_units": 4,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_mine_drainage_pump",
+      "name": "Mine drainage pump",
+      "inputs": {
+        "electric_pump": 2,
+        "steel_pipe": 3
+      },
+      "outputs": {
+        "mine_drainage_pump": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_canned_tomato",
+      "name": "Canned tomato",
+      "inputs": {
+        "tomato": 3,
+        "steel_roofing_panel": 1
+      },
+      "outputs": {
+        "canned_tomato": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_canned_corn",
+      "name": "Canned corn",
+      "inputs": {
+        "maize": 3,
+        "steel_roofing_panel": 1
+      },
+      "outputs": {
+        "canned_corn": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_canned_peas",
+      "name": "Canned peas",
+      "inputs": {
+        "pea": 3,
+        "steel_roofing_panel": 1
+      },
+      "outputs": {
+        "canned_peas": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_canned_chicken",
+      "name": "Canned chicken",
+      "inputs": {
+        "chicken_meat": 3,
+        "steel_roofing_panel": 1
+      },
+      "outputs": {
+        "canned_chicken": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_bottled_apple_juice",
+      "name": "Bottled apple juice",
+      "inputs": {
+        "cultivated_apple": 3,
+        "plastic_bottle": 1
+      },
+      "outputs": {
+        "bottled_apple_juice": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_bottled_mango_juice",
+      "name": "Bottled mango juice",
+      "inputs": {
+        "mango_tree_mango": 3,
+        "plastic_bottle": 1
+      },
+      "outputs": {
+        "bottled_mango_juice": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_bottled_lemon_drink",
+      "name": "Bottled lemon drink",
+      "inputs": {
+        "lemon_drink": 2,
+        "plastic_bottle": 1
+      },
+      "outputs": {
+        "bottled_lemon_drink": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_rice",
+      "name": "Packaged rice",
+      "inputs": {
+        "rice": 4,
+        "paper_bag": 1
+      },
+      "outputs": {
+        "packaged_rice": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_flour",
+      "name": "Packaged flour",
+      "inputs": {
+        "wheat_flour": 4,
+        "paper_bag": 1
+      },
+      "outputs": {
+        "packaged_flour": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_lentils",
+      "name": "Packaged lentils",
+      "inputs": {
+        "lentil": 4,
+        "paper_bag": 1
+      },
+      "outputs": {
+        "packaged_lentils": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_sugar",
+      "name": "Packaged sugar",
+      "inputs": {
+        "refined_sugar": 4,
+        "paper_bag": 1
+      },
+      "outputs": {
+        "packaged_sugar": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_tea",
+      "name": "Packaged tea",
+      "inputs": {
+        "tea_plant_leaf": 3,
+        "paper_carton": 1
+      },
+      "outputs": {
+        "packaged_tea": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_coffee",
+      "name": "Packaged coffee",
+      "inputs": {
+        "roasted_coffee": 3,
+        "paper_bag": 1
+      },
+      "outputs": {
+        "packaged_coffee": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_biscuits",
+      "name": "Packaged biscuits",
+      "inputs": {
+        "oat_cookies": 3,
+        "paper_carton": 1
+      },
+      "outputs": {
+        "packaged_biscuits": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_potato_chips",
+      "name": "Packaged potato chips",
+      "inputs": {
+        "potato_chips": 3,
+        "plastic_bag": 1
+      },
+      "outputs": {
+        "packaged_potato_chips": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_frozen_vegetables",
+      "name": "Frozen vegetables",
+      "inputs": {
+        "carrot": 2,
+        "pea": 2,
+        "plastic_bag": 1
+      },
+      "outputs": {
+        "frozen_vegetables": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_frozen_chicken",
+      "name": "Frozen chicken",
+      "inputs": {
+        "chicken_meat": 4,
+        "plastic_bag": 1
+      },
+      "outputs": {
+        "frozen_chicken": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_frozen_fish",
+      "name": "Frozen fish",
+      "inputs": {
+        "common_carp_meat": 4,
+        "plastic_bag": 1
+      },
+      "outputs": {
+        "frozen_fish": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_bottled_vegetable_oil",
+      "name": "Bottled vegetable oil",
+      "inputs": {
+        "vegetable_oil": 3,
+        "plastic_bottle": 1
+      },
+      "outputs": {
+        "bottled_vegetable_oil": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_packaged_milk_powder",
+      "name": "Packaged milk powder",
+      "inputs": {
+        "milk_powder": 3,
+        "paper_carton": 1
+      },
+      "outputs": {
+        "packaged_milk_powder": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
     }
   ],
   "remaining_categories": [
@@ -10187,6 +12423,1256 @@
       "name": "Lunar habitat module",
       "category": "Space infrastructure",
       "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "paper_bag": {
+      "id": "paper_bag",
+      "name": "Paper bag",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "paper_envelope": {
+      "id": "paper_envelope",
+      "name": "Paper envelope",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "paper_carton": {
+      "id": "paper_carton",
+      "name": "Paper carton",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "shipping_box": {
+      "id": "shipping_box",
+      "name": "Shipping box",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "book": {
+      "id": "book",
+      "name": "Book",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ledger_book": {
+      "id": "ledger_book",
+      "name": "Ledger book",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "school_exercise_book": {
+      "id": "school_exercise_book",
+      "name": "School exercise book",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_pencil": {
+      "id": "wooden_pencil",
+      "name": "Wooden pencil",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "charcoal_drawing_stick": {
+      "id": "charcoal_drawing_stick",
+      "name": "Charcoal drawing stick",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wax_candle": {
+      "id": "wax_candle",
+      "name": "Wax candle",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_mop": {
+      "id": "cotton_mop",
+      "name": "Cotton mop",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_broom": {
+      "id": "wooden_broom",
+      "name": "Wooden broom",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "scrubbing_brush": {
+      "id": "scrubbing_brush",
+      "name": "Scrubbing brush",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "laundry_basket": {
+      "id": "laundry_basket",
+      "name": "Laundry basket",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "clothes_peg": {
+      "id": "clothes_peg",
+      "name": "Clothes peg",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_coat_hanger": {
+      "id": "wooden_coat_hanger",
+      "name": "Wooden coat hanger",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packing_straw": {
+      "id": "packing_straw",
+      "name": "Packing straw",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "insulated_shipping_box": {
+      "id": "insulated_shipping_box",
+      "name": "Insulated shipping box",
+      "category": "Packaging and household supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_sheet": {
+      "id": "plastic_sheet",
+      "name": "Plastic sheet",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_film": {
+      "id": "plastic_film",
+      "name": "Plastic film",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_bag": {
+      "id": "plastic_bag",
+      "name": "Plastic bag",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_bottle": {
+      "id": "plastic_bottle",
+      "name": "Plastic bottle",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_storage_bin": {
+      "id": "plastic_storage_bin",
+      "name": "Plastic storage bin",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_food_container": {
+      "id": "plastic_food_container",
+      "name": "Plastic food container",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_bucket": {
+      "id": "plastic_bucket",
+      "name": "Plastic bucket",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "pvc_water_pipe": {
+      "id": "pvc_water_pipe",
+      "name": "PVC water pipe",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "pvc_pipe_elbow": {
+      "id": "pvc_pipe_elbow",
+      "name": "PVC pipe elbow",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "pvc_cable_conduit": {
+      "id": "pvc_cable_conduit",
+      "name": "PVC cable conduit",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rubber_gasket": {
+      "id": "rubber_gasket",
+      "name": "Rubber gasket",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rubber_hose": {
+      "id": "rubber_hose",
+      "name": "Rubber hose",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rubber_belt": {
+      "id": "rubber_belt",
+      "name": "Rubber belt",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rubber_wheel_tread": {
+      "id": "rubber_wheel_tread",
+      "name": "Rubber wheel tread",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rubber_work_boots": {
+      "id": "rubber_work_boots",
+      "name": "Rubber work boots",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "waterproof_sheet": {
+      "id": "waterproof_sheet",
+      "name": "Waterproof sheet",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_irrigation_tube": {
+      "id": "plastic_irrigation_tube",
+      "name": "Plastic irrigation tube",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_seedling_pot": {
+      "id": "plastic_seedling_pot",
+      "name": "Plastic seedling pot",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "plastic_greenhouse_cover": {
+      "id": "plastic_greenhouse_cover",
+      "name": "Plastic greenhouse cover",
+      "category": "Plastics and rubber",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_wire": {
+      "id": "steel_wire",
+      "name": "Steel wire",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_mesh": {
+      "id": "steel_mesh",
+      "name": "Steel mesh",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_fence_panel": {
+      "id": "steel_fence_panel",
+      "name": "Steel fence panel",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_door": {
+      "id": "steel_door",
+      "name": "Steel door",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_ladder": {
+      "id": "steel_ladder",
+      "name": "Steel ladder",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_staircase": {
+      "id": "steel_staircase",
+      "name": "Steel staircase",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_roofing_panel": {
+      "id": "steel_roofing_panel",
+      "name": "Steel roofing panel",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "steel_gutter": {
+      "id": "steel_gutter",
+      "name": "Steel gutter",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "copper_water_pipe": {
+      "id": "copper_water_pipe",
+      "name": "Copper water pipe",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "copper_pipe_fitting": {
+      "id": "copper_pipe_fitting",
+      "name": "Copper pipe fitting",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "brass_valve_body": {
+      "id": "brass_valve_body",
+      "name": "Brass valve body",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "water_shutoff_valve": {
+      "id": "water_shutoff_valve",
+      "name": "Water shutoff valve",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "water_tap": {
+      "id": "water_tap",
+      "name": "Water tap",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "water_meter_housing": {
+      "id": "water_meter_housing",
+      "name": "Water meter housing",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "water_meter": {
+      "id": "water_meter",
+      "name": "Water meter",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "water_storage_tank": {
+      "id": "water_storage_tank",
+      "name": "Water storage tank",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "water_distribution_manifold": {
+      "id": "water_distribution_manifold",
+      "name": "Water distribution manifold",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "irrigation_sprinkler": {
+      "id": "irrigation_sprinkler",
+      "name": "Irrigation sprinkler",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "drip_irrigation_kit": {
+      "id": "drip_irrigation_kit",
+      "name": "Drip irrigation kit",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "insulated_wall_panel": {
+      "id": "insulated_wall_panel",
+      "name": "Insulated wall panel",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "double_glazed_window": {
+      "id": "double_glazed_window",
+      "name": "Double glazed window",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "concrete_drainage_channel": {
+      "id": "concrete_drainage_channel",
+      "name": "Concrete drainage channel",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "concrete_culvert": {
+      "id": "concrete_culvert",
+      "name": "Concrete culvert",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "concrete_paving_tile": {
+      "id": "concrete_paving_tile",
+      "name": "Concrete paving tile",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "road_curb": {
+      "id": "road_curb",
+      "name": "Road curb",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "road_sign": {
+      "id": "road_sign",
+      "name": "Road sign",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "street_lamp": {
+      "id": "street_lamp",
+      "name": "Street lamp",
+      "category": "Construction and utilities",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "traffic_signal": {
+      "id": "traffic_signal",
+      "name": "Traffic signal",
+      "category": "Construction and utilities",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "pedestrian_barrier": {
+      "id": "pedestrian_barrier",
+      "name": "Pedestrian barrier",
+      "category": "Construction and utilities",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "railway_signal": {
+      "id": "railway_signal",
+      "name": "Railway signal",
+      "category": "Construction and utilities",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "hospital_bed": {
+      "id": "hospital_bed",
+      "name": "Hospital bed",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wheelchair": {
+      "id": "wheelchair",
+      "name": "Wheelchair",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "walking_crutch": {
+      "id": "walking_crutch",
+      "name": "Walking crutch",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_stretcher": {
+      "id": "medical_stretcher",
+      "name": "Medical stretcher",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_cabinet": {
+      "id": "medical_cabinet",
+      "name": "Medical cabinet",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_examination_table": {
+      "id": "medical_examination_table",
+      "name": "Medical examination table",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_mask": {
+      "id": "medical_mask",
+      "name": "Medical mask",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_gown": {
+      "id": "medical_gown",
+      "name": "Medical gown",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_supply_box": {
+      "id": "medical_supply_box",
+      "name": "Medical supply box",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "digital_thermometer": {
+      "id": "digital_thermometer",
+      "name": "Digital thermometer",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "patient_monitor": {
+      "id": "patient_monitor",
+      "name": "Patient monitor",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_refrigerator": {
+      "id": "medical_refrigerator",
+      "name": "Medical refrigerator",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "clinic_lighting_unit": {
+      "id": "clinic_lighting_unit",
+      "name": "Clinic lighting unit",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "medical_oxygen_cart": {
+      "id": "medical_oxygen_cart",
+      "name": "Medical oxygen cart",
+      "category": "Medical equipment",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "industrial_fan": {
+      "id": "industrial_fan",
+      "name": "Industrial fan",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "industrial_blower": {
+      "id": "industrial_blower",
+      "name": "Industrial blower",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "industrial_mixer": {
+      "id": "industrial_mixer",
+      "name": "Industrial mixer",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "concrete_mixer": {
+      "id": "concrete_mixer",
+      "name": "Concrete mixer",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "grain_elevator": {
+      "id": "grain_elevator",
+      "name": "Grain elevator",
+      "category": "Industrial machinery",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "grain_silo": {
+      "id": "grain_silo",
+      "name": "Grain silo",
+      "category": "Industrial machinery",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "grain_cleaning_machine": {
+      "id": "grain_cleaning_machine",
+      "name": "Grain cleaning machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "flour_milling_machine": {
+      "id": "flour_milling_machine",
+      "name": "Flour milling machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "oilseed_press": {
+      "id": "oilseed_press",
+      "name": "Oilseed press",
+      "category": "Industrial machinery",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "textile_spinning_machine": {
+      "id": "textile_spinning_machine",
+      "name": "Textile spinning machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "power_loom": {
+      "id": "power_loom",
+      "name": "Power loom",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "industrial_sewing_machine": {
+      "id": "industrial_sewing_machine",
+      "name": "Industrial sewing machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "paper_rolling_machine": {
+      "id": "paper_rolling_machine",
+      "name": "Paper rolling machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cardboard_cutting_machine": {
+      "id": "cardboard_cutting_machine",
+      "name": "Cardboard cutting machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "bottle_filling_machine": {
+      "id": "bottle_filling_machine",
+      "name": "Bottle filling machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaging_machine": {
+      "id": "packaging_machine",
+      "name": "Packaging machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cold_storage_unit": {
+      "id": "cold_storage_unit",
+      "name": "Cold storage unit",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "industrial_drying_cabinet": {
+      "id": "industrial_drying_cabinet",
+      "name": "Industrial drying cabinet",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "industrial_sorting_machine": {
+      "id": "industrial_sorting_machine",
+      "name": "Industrial sorting machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "stone_cutting_machine": {
+      "id": "stone_cutting_machine",
+      "name": "Stone cutting machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rock_screening_machine": {
+      "id": "rock_screening_machine",
+      "name": "Rock screening machine",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "mining_conveyor": {
+      "id": "mining_conveyor",
+      "name": "Mining conveyor",
+      "category": "Industrial machinery",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "mine_ventilation_unit": {
+      "id": "mine_ventilation_unit",
+      "name": "Mine ventilation unit",
+      "category": "Industrial machinery",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "mine_drainage_pump": {
+      "id": "mine_drainage_pump",
+      "name": "Mine drainage pump",
+      "category": "Industrial machinery",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "canned_tomato": {
+      "id": "canned_tomato",
+      "name": "Canned tomato",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "canned_corn": {
+      "id": "canned_corn",
+      "name": "Canned corn",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "canned_peas": {
+      "id": "canned_peas",
+      "name": "Canned peas",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "canned_chicken": {
+      "id": "canned_chicken",
+      "name": "Canned chicken",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "bottled_apple_juice": {
+      "id": "bottled_apple_juice",
+      "name": "Bottled apple juice",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "bottled_mango_juice": {
+      "id": "bottled_mango_juice",
+      "name": "Bottled mango juice",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "bottled_lemon_drink": {
+      "id": "bottled_lemon_drink",
+      "name": "Bottled lemon drink",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_rice": {
+      "id": "packaged_rice",
+      "name": "Packaged rice",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_flour": {
+      "id": "packaged_flour",
+      "name": "Packaged flour",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_lentils": {
+      "id": "packaged_lentils",
+      "name": "Packaged lentils",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_sugar": {
+      "id": "packaged_sugar",
+      "name": "Packaged sugar",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_tea": {
+      "id": "packaged_tea",
+      "name": "Packaged tea",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_coffee": {
+      "id": "packaged_coffee",
+      "name": "Packaged coffee",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_biscuits": {
+      "id": "packaged_biscuits",
+      "name": "Packaged biscuits",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_potato_chips": {
+      "id": "packaged_potato_chips",
+      "name": "Packaged potato chips",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "frozen_vegetables": {
+      "id": "frozen_vegetables",
+      "name": "Frozen vegetables",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "frozen_chicken": {
+      "id": "frozen_chicken",
+      "name": "Frozen chicken",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "frozen_fish": {
+      "id": "frozen_fish",
+      "name": "Frozen fish",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "bottled_vegetable_oil": {
+      "id": "bottled_vegetable_oil",
+      "name": "Bottled vegetable oil",
+      "category": "Food processing",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "packaged_milk_powder": {
+      "id": "packaged_milk_powder",
+      "name": "Packaged milk powder",
+      "category": "Food processing",
+      "era": "Industrial",
       "source": "Production",
       "acquisition": "Crafting",
       "uses": "Civilian economy",
