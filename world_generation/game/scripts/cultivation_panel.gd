@@ -6,10 +6,18 @@ const UITheme=preload("res://game/ui/workbench_theme.gd")
 var provider:Callable
 var dispatch:Callable
 var choices:OptionButton
+var crop_choices:OptionButton
+var crop_options:Array=[]
+var selected_asset:="PLT-000027"
+var overview:Label
+var crop_ready:=false
 var details:Label
 var status:Label
 var plant_button:Button
 var harvest_button:Button
+var irrigation_button:Button
+var raw_rainwater:=0
+var irrigation_supported:=false
 var current_rows:Array=[]
 var selected:=""
 var boundary_ready:=false
@@ -29,18 +37,22 @@ func _build_ui()->void:
 	col.add_theme_constant_override("separation",8)
 	scroll.add_child(col)
 	var heading:=Label.new()
-	heading.text="Cultivation • Hazel orchard trial"
+	heading.text="Local cultivation • orchards and berry plots"
 	heading.add_theme_font_size_override("font_size",18)
 	heading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(heading)
-	var overview:=Label.new()
+	overview=Label.new()
 	overview.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	overview.text="Gather an actual raw hazelnut from wild hazel in suitable woodland. Plant at the current camera centre on clear, suitable ground. The first crop takes 730 in-game days and yields 18 stock units. Collect within the following 365 in-game days. One harvest only in this local trial."
+	overview.text="Plant owned whole raw stock as one game propagule at the current camera centre. Actual stock, suitable clear ground and in-game growing time are required. No free seeds. One finite first harvest."
 	col.add_child(overview)
+	crop_choices=OptionButton.new()
+	crop_choices.custom_minimum_size=Vector2(0,44)
+	crop_choices.item_selected.connect(_select_crop)
+	col.add_child(crop_choices)
 	plant_button=Button.new()
 	plant_button.custom_minimum_size=Vector2(0,44)
 	plant_button.text="Plant one owned hazelnut here"
-	plant_button.pressed.connect(func():_act({"api":1,"action":"plant_hazel"}))
+	plant_button.pressed.connect(func():_act({"api":1,"action":"plant_hazel"} if selected_asset=="PLT-000027" else {"api":1,"action":"plant_crop","asset":selected_asset}))
 	col.add_child(plant_button)
 	choices=OptionButton.new()
 	choices.custom_minimum_size=Vector2(0,44)
@@ -52,8 +64,12 @@ func _build_ui()->void:
 	harvest_button=Button.new()
 	harvest_button.custom_minimum_size=Vector2(0,44)
 	harvest_button.text="Collect selected mature plot"
-	harvest_button.pressed.connect(func():_act({"api":1,"action":"harvest_hazel","id":selected}))
+	harvest_button.pressed.connect(func():_act({"api":1,"action":"harvest_plot","id":selected}))
 	col.add_child(harvest_button)
+	irrigation_button=Button.new();irrigation_button.custom_minimum_size=Vector2(0,44)
+	irrigation_button.text="Water selected berry (1 raw rainwater)"
+	irrigation_button.pressed.connect(func():_act({"api":1,"action":"irrigate_crop","id":selected}))
+	col.add_child(irrigation_button)
 	var update:=Button.new()
 	update.custom_minimum_size=Vector2(0,44)
 	update.text="Refresh plots near current location"
@@ -72,14 +88,27 @@ func refresh()->void:
 	if plant_button==null:return
 	var v:Dictionary=provider.call() if provider.is_valid() else {}
 	boundary_ready=bool(v.get("ready",false))
-	plant_button.disabled=not boundary_ready or int(v.get("available",0))<1 or int(v.get("history_count",0))>=int(v.get("max_history",0))
-	plant_button.text="Plant owned hazelnut here • %d available"%int(v.get("available",0))
+	raw_rainwater=int(v.get("raw_rainwater",0));irrigation_supported=bool(v.get("irrigation_supported",false))
+	irrigation_button.visible=irrigation_supported
+	irrigation_button.text="Water selected berry • %d raw rainwater owned"%raw_rainwater
+	crop_ready=boundary_ready and int(v.get("history_count",0))<int(v.get("max_history",0))
+	crop_options=v.get("crops",[])
+	crop_choices.clear()
+	var crop_index:=0
+	for i in crop_options.size():
+		var crop:Dictionary=crop_options[i]
+		crop_choices.add_item("%s • %d owned"%[crop.name,int(crop.available)])
+		if crop.asset==selected_asset:crop_index=i
+	if crop_options.is_empty():
+		crop_choices.add_item("No available crop routes");crop_choices.disabled=true;plant_button.disabled=true
+	else:
+		crop_choices.disabled=false;crop_choices.select(crop_index);_select_crop(crop_index)
 	current_rows=v.get("plots",[])
 	choices.clear()
 	var index:=-1
 	for i in current_rows.size():
 		var row:Dictionary=current_rows[i]
-		choices.add_item("%s • %s • %.0fm"%[row.id,row.state,row.distance_m])
+		choices.add_item("%s • %s • %s • %.0fm"%[row.id,row.get("name","Hazel"),row.state,row.distance_m])
 		if row.id==selected:index=i
 	if current_rows.is_empty():
 		choices.add_item("No plots within 160m")
@@ -91,17 +120,34 @@ func refresh()->void:
 		choices.select(index)
 	_select(index)
 	if not boundary_ready:
-		harvest_button.disabled=true
+		harvest_button.disabled=true;irrigation_button.disabled=true
 		details.text+="\nWaiting for the game calendar."
 	if int(v.get("flora_revision",-1))==0 and int(v.get("available",0))<1:details.text+="\nThis legacy flora world has no natural hazel distribution; use a newly seeded world."
 
 func _select(index:int)->void:
 	if index<0 or index>=current_rows.size():
-		selected="";details.text="No nearby cultivation plot.";harvest_button.disabled=true;return
+		selected="";details.text="No nearby cultivation plot.";harvest_button.disabled=true;irrigation_button.disabled=true;return
 	var row:Dictionary=current_rows[index]
 	selected=row.id
-	details.text="Planted day %d • First crop day %d\nLast harvest day %d\n%s"%[row.planted_day,row.mature_day,int(row.window_end)-1,"%d days remaining"%int(row.days_remaining) if row.state=="growing" else str(row.state).capitalize()]
+	if row.has("asset"):
+		details.text="%s • planted day %d\n%d/%d suitable days • %s"%[row.name,row.planted_day,row.growth_days,row.required_days,row.state.capitalize()]
+		if int(row.mature_day)>=0:details.text+="\nFirst crop day %d • collect through day %d"%[row.mature_day,int(row.window_end)-1]
+		elif row.state=="growing":
+			details.text+="\nWeather or winter pauses growth; attempt ends on day %d."%int(row.deadline_day)
+			if row.get("watered_tomorrow",false):details.text+="\nAlready watered for tomorrow only."
+			elif irrigation_supported:details.text+="\nOwned basin rainwater may help tomorrow only if moisture is limiting and weather otherwise suitable."
+	else:details.text="Planted day %d • First crop day %d\nLast harvest day %d\n%s"%[row.planted_day,row.mature_day,int(row.window_end)-1,"%d days remaining"%int(row.days_remaining) if row.state=="growing" else str(row.state).capitalize()]
 	harvest_button.disabled=not boundary_ready or row.state!="ready"
+	irrigation_button.disabled=not boundary_ready or not irrigation_supported or raw_rainwater<1 or not row.has("asset") or row.state!="growing" or bool(row.get("watered_tomorrow",false))
+
+func _select_crop(index:int)->void:
+	if index<0 or index>=crop_options.size():plant_button.disabled=true;return
+	var crop:Dictionary=crop_options[index];selected_asset=crop.asset
+	plant_button.disabled=not crop_ready or int(crop.available)<1
+	plant_button.text="Plant owned %s here • %d available"%[str(crop.name).to_lower(),int(crop.available)]
+	if crop.suitable_days:
+		overview.text="%s: consumes one owned whole raw fruit as an abstract game propagule. %d suitable in-game days, pausing for winter or poor natural moisture; one finite %d-unit first harvest within %d days of maturity. No separate seed grant or Neolithic farm unlock."%[crop.name,crop.growth,crop.yield,crop.window]
+	else:overview.text="Gather an actual raw hazelnut from wild hazel; plant on suitable clear woodland ground. Original orchard trial: first crop in 730 in-game days, 18 stock units, collect within 365 days. One harvest only."
 
 func _act(command:Dictionary)->void:
 	var result:Dictionary=dispatch.call(command) if dispatch.is_valid() else {"ok":false,"reason":"No current world"}

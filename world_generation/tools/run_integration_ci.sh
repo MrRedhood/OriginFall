@@ -71,6 +71,10 @@ run native-idle-visual-budget 240 'NATIVE_IDLE_VISUAL_BUDGET' --script res://cha
 run native-committed-movement 360 'NATIVE_COMMITTED_MOVEMENT' --script res://character_qa/verify_native_committed_movement.gd
 run native-mapped-committed-movement 360 'NATIVE_MAPPED_COMMITTED_MOVEMENT' --script res://character_qa/verify_native_mapped_committed_movement.gd
 run native-mapped-woodland 600 'NATIVE_MAPPED_WOODLAND' --script res://character_qa/verify_native_mapped_woodland.gd
+run native-geographic-expansion 600 'NATIVE_GEOGRAPHIC_EXPANSION checks=37 failures=0' --script res://character_qa/verify_native_geographic_expansion.gd
+run native-expansion-touch 750 'NATIVE_EXPANSION_TOUCH checks=18 failures=0' --script res://character_qa/verify_native_expansion_touch.gd
+run independent-visual-reuse 300 'INDEPENDENT_VISUAL_REUSE checks=29 failures=0' --script res://character_qa/verify_independent_visual_reuse.gd
+run vegetation-uniform-dedup 300 'VEGETATION_UNIFORM_DEDUP checks=2770 failures=0' --script res://character_qa/verify_vegetation_uniform_dedup.gd
 run native-physical-navigation 120 'NATIVE_PHYSICAL_NAVIGATION' --script res://character_qa/verify_native_physical_navigation.gd
 run stretched-menu-touch 90 'STRETCHED_MENU_TOUCH' --script res://tests/verify_stretched_menu_touch.gd
 run screen-geometry 90 'SCREEN_GEOMETRY' --script res://tests/verify_physical_screen_geometry.gd

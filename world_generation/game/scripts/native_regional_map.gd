@@ -97,7 +97,7 @@ func reset_world()->void:
 func open_map(key:String,cell:Vector2i,tiles:Dictionary)->bool:
 	if key.is_empty():return false
 	if key!=world_key:reset_world();world_key=key
-	if not _source_limit.is_empty():extent_index=0
+	if not _source_limit.is_empty():extent_index=_source_extent()
 	centre=Vector2i(floori(float(cell.x)/SIDE),floori(float(cell.y)/SIDE))
 	# Reuse already checked native terrain nodes (not their stock), avoiding
 	# duplicate native calls for the local known area.
@@ -121,7 +121,12 @@ func close_map()->void:
 
 func set_source_limit(mask:Dictionary)->void:
 	_source_limit=mask.duplicate()
-	if not _source_limit.is_empty():extent_index=0
+	if not _source_limit.is_empty():extent_index=_source_extent()
+
+func _source_extent()->int:
+	for c in _source_limit:
+		if absi(c.x)>1 or absi(c.y)>1:return 1
+	return 0
 
 func side_count()->int:return SIDES[extent_index]
 func first_chunk()->Vector2i:return centre-Vector2i.ONE*floori(float(side_count())/2.0)

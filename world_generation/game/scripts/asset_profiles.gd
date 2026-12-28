@@ -2,6 +2,7 @@ class_name OriginFallAssetProfiles
 extends RefCounted
 ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
 ## Load at most three group_ids; do not eagerly load all art or metadata.
+const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const BASE = "res://game/data/asset_profiles/"
@@ -61,7 +62,15 @@ func definition(asset_id:String)->Dictionary:
 		if not number.is_valid_int() or int(number)<0:return {}
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
-	return row.duplicate(true)
+	var result:=row.duplicate(true)
+	if not result.is_empty() and asset_id in EarlyWorkplaces.IDS and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
+		var built:Dictionary=construction_catalog.definition(asset_id)
+		if built.get("pack_file")==EarlyWorkplaces.PACK and built.get("site_rule")=="forest_edge":
+			result["use"]="Dedicated manual branch bundling into green firewood; raw branches must already be owned." if asset_id=="BLD-000121" else "Dedicated manual packing of already-owned dried forage and nuts into abstract ration stock. No automatic gathering or nutrition."
+			result["find"]="Woodland or modeled nearby forest margin; drained, sufficiently level, surveyed clear footprint. Stone Age with existing stone-tool knowledge."
+			result["acquire"]="Reserve the exact listed stage materials and perform ordinary manual construction before using its recipe station."
+			result["status"]="Verified exterior and actual manual workplace binding; no automatic extraction, housing or storeroom capacity."
+	return result
 
 func recipe_lines(resource_id:String)->Array[String]:
 	var result:Array[String]=[]
@@ -119,6 +128,13 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			recipes.append_array(recipe_lines(id))
 			for q in production_catalog.recipes_using(id):
 				if str(q.name) not in uses:uses.append(str(q.name))
+	if production_catalog!=null and asset_id in EarlyWorkplaces.IDS and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
+		for q in production_catalog.list_recipes("",asset_id):
+			var needs:PackedStringArray=[]
+			for input in q.inputs:needs.append(production_catalog.resource_name(input)+" × "+str(int(q.inputs[input])))
+			var gives:PackedStringArray=[]
+			for out in q.outputs:gives.append(production_catalog.resource_name(out)+" × "+str(int(q.outputs[out])))
+			recipes.append(str(q.name)+" • "+", ".join(needs)+" → "+", ".join(gives)+" | "+str(int(q.min_hours))+" game hours minimum; "+str(q.tech))
 	p["recipes"]=recipes
 	p["used_in"]=uses.slice(0,30)
 	p["linked_resources"]=linked

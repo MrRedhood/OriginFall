@@ -68,6 +68,7 @@ func _dispose(n:Variant)->void:
 func _drop_actor(id:String)->void:
 	if _replay_id==id:_replay_id=""
 	if actors.has(id):
+		if is_instance_valid(actors[id]):OriginFallCitizenVisualPresenter.retire_overrides(actors[id])
 		_dispose(actors[id]);actors.erase(id);drop_count+=1
 	_records.erase(id)
 

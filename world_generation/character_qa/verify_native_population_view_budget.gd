@@ -69,9 +69,19 @@ func run()->void:
 			ck(active.actors==actors.size() and active.actors==plan.actors and active.triangles<=plan.worst_case_triangles and active.close==plan.close,"Actual imported meshes respect computed caps")
 			ck(presenter.packs.size()<=Presenter.MAX_PACKS,"Actual six-pack LRU bound")
 			print("NATIVE_POPULATION_VIEW_METRIC ",JSON.stringify({"population":expected,"bounded_native_page":int(scenario.page_records),"supported":records.size(),"quality":quality,"actual_actors":active.actors,"close_actors":active.close,"actual_triangles":active.triangles,"model_packs":presenter.packs.size(),"presentation_setup_ms":float(Time.get_ticks_usec()-started)/1000.0,"native_hash":scenario.native_hash}))
-			for actor in actors:actor.free()
+			# Match actual NativeCitizenView disposal: detach instances before
+			# queuing destruction, then let Godot flush the render lifecycle
+			# before releasing shared mesh/material cache references.
+			for actor in actors:
+				Presenter.retire_overrides(actor)
+				container.remove_child(actor)
+				actor.queue_free()
+			await process_frame
+			await process_frame
 			ck(presenter.active_budget().actors==0,"No retained active objects after teardown")
 			presenter.clear_cache()
-	container.free()
+	container.queue_free()
+	await process_frame
+	await process_frame
 	print("NATIVE_POPULATION_VIEW_BUDGET checks=",checks," failures=",failures)
 	quit(1 if failures else 0)

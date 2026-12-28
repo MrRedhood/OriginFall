@@ -1,0 +1,71 @@
+extends VBoxContainer
+## UI-only cache lots. No local stock state or authority.
+const UITheme=preload("res://game/ui/workbench_theme.gd")
+var caption:Label
+var stock_picker:OptionButton
+var amount:SpinBox
+var deposit:Button
+var lot_picker:OptionButton
+var retrieve:Button
+var _send:Callable
+var _view:Dictionary={}
+func configure(dispatch:Callable)->void:
+	_send=dispatch
+	add_theme_constant_override("separation",5)
+	var title:=Label.new();title.text="Local basket cache";title.add_theme_color_override("font_color",UITheme.INK);add_child(title)
+	caption=Label.new();caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;caption.add_theme_color_override("font_color",UITheme.MUTED);add_child(caption)
+	stock_picker=_picker("CacheDepositResource")
+	amount=SpinBox.new();amount.name="CacheDepositAmount";amount.min_value=1;amount.max_value=10;amount.value=5;amount.step=1;amount.prefix="Units ";amount.custom_minimum_size.y=48;add_child(amount)
+	deposit=_button("Store selected units","CacheDeposit",_deposit)
+	lot_picker=_picker("CacheStoredLot")
+	retrieve=_button("Retrieve selected lot","CacheRetrieve",_retrieve)
+	stock_picker.item_selected.connect(func(_i):_controls())
+	lot_picker.item_selected.connect(func(_i):_controls())
+	hide()
+func set_mobile_touch_style(height:float,font:int)->void:
+	for control in [stock_picker,amount,deposit,lot_picker,retrieve]:
+		if is_instance_valid(control):
+			control.custom_minimum_size.y=maxf(48.0,height)
+			control.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(caption):caption.add_theme_font_size_override("font_size",font)
+
+func _picker(node_name:String)->OptionButton:
+	var p:=OptionButton.new();p.name=node_name;p.fit_to_longest_item=false;p.custom_minimum_size.y=48;p.size_flags_horizontal=Control.SIZE_EXPAND_FILL;add_child(p);return p
+func _button(label:String,node_name:String,action:Callable)->Button:
+	var b:=Button.new();b.name=node_name;b.text=label;b.custom_minimum_size.y=48;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;add_child(b);b.pressed.connect(action);return b
+func _fill(picker:OptionButton,rows:Array,formatter:Callable,empty:String)->void:
+	var selected:=str(picker.get_selected_metadata()) if picker.selected>=0 else ""
+	picker.clear()
+	for row in rows:
+		picker.add_item(str(formatter.call(row)));picker.set_item_metadata(picker.item_count-1,row.id)
+		if str(row.id)==selected:picker.select(picker.item_count-1)
+	if rows.is_empty():
+		picker.add_item(empty);picker.select(0);picker.disabled=true
+	else:
+		if picker.selected<0:picker.select(0)
+		picker.disabled=false
+func update_view(view:Dictionary)->void:
+	if view==_view:return
+	_view=view.duplicate(true)
+	visible=not view.is_empty()
+	if not visible:return
+	caption.text="%d / %d abstract stock units · separate from available stock. Dry compact materials only. Retrieve whole stored lots before crafting or building."%[view.used,view.capacity]
+	if not view.ready:caption.text+="\n"+str(view.reason)
+	_fill(stock_picker,view.choices,func(row):return "%s · %d owned"%[row.name,row.available],"No eligible available stock")
+	_fill(lot_picker,view.lots,func(row):return "%s · %d stored"%[row.name,row.units],"No stored lots")
+	_controls()
+func _controls()->void:
+	if _view.is_empty():return
+	var choices:Array=_view.choices;var lots:Array=_view.lots
+	var can_store:bool=_view.ready and stock_picker.selected>=0 and stock_picker.selected<choices.size()
+	var can_retrieve:bool=_view.ready and lot_picker.selected>=0 and lot_picker.selected<lots.size() and lots[lot_picker.selected].can_retrieve
+	deposit.disabled=not can_store;stock_picker.disabled=not can_store;amount.editable=can_store
+	if can_store:amount.max_value=int(choices[stock_picker.selected].max_units)
+	retrieve.disabled=not can_retrieve;lot_picker.disabled=lots.is_empty() or not _view.ready
+	retrieve.tooltip_text="Free space in available stock before retrieving this lot." if _view.ready and not lots.is_empty() and not can_retrieve else "Return this exact lot to available stock."
+func _deposit()->void:
+	if deposit.disabled or not _send.is_valid():return
+	_send.call({"action":"cache_deposit","instance_id":_view.id,"resource_id":str(stock_picker.get_selected_metadata()),"units":int(amount.value),"serial":int(_view.next_serial)})
+func _retrieve()->void:
+	if retrieve.disabled or not _send.is_valid():return
+	_send.call({"action":"cache_retrieve","instance_id":_view.id,"lot_id":str(lot_picker.get_selected_metadata())})

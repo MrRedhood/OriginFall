@@ -259,6 +259,23 @@ func instantiate_ready(recipe:Dictionary)->Dictionary:
 	_touch(path)
 	return {"ok":true,"actor":actor,"animation_map":copied.map}
 
+static func retire_overrides(actor:Node3D)->void:
+	# Per-instance override RIDs must detach while the instance still
+	# has a valid mesh. Retain their Resource references until the
+	# queued actor is actually destroyed; no render-thread wait per actor.
+	var held:Array[Material]=[]
+	var stack:Array[Node]=[actor]
+	var visited:=0
+	while not stack.is_empty() and visited<MAX_NODES:
+		var n:Node=stack.pop_back();visited+=1
+		if n is MeshInstance3D and n.mesh!=null:
+			for j in n.mesh.get_surface_count():
+				var m:Material=n.get_surface_override_material(j)
+				if m!=null:
+					held.append(m);n.set_surface_override_material(j,null)
+		for child in n.get_children():stack.append(child)
+	if not held.is_empty():actor.set_meta("retired_material_refs",held)
+
 func clear_cache()->void:
 	# The caller owns returned actors; clearing loader references never removes a living identity.
 	packs.clear();pack_order.clear();materials.clear();material_order.clear()

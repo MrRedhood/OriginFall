@@ -7,6 +7,7 @@ const SAVE_SCHEMA := 3 # cardinal orientation, exact signed decimal seed
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
+const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
@@ -32,6 +33,7 @@ var _stock
 var _defs: Dictionary = {}
 var _catalog: Dictionary = {}
 var _records: Dictionary = {}
+var _basket_storage=BasketStorage.new()
 var _serial := 0
 var _recipe_serial := 0
 var _day := 0
@@ -68,7 +70,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_daily_workforce=null
 	_district_tick_target=-1
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
-	_records={};_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	_records={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
 	_site_clearance_required=false
 	_site_clearance=Callable()
@@ -174,7 +176,7 @@ func _valid_def(r:Dictionary,production)->bool:
 	if not _whole(r.get("wear_per_day",null)) or int(r.wear_per_day)<=0 or int(r.wear_per_day)>MAX_CONDITION:return false
 	if not _whole(r.get("capacity",null)) or int(r.capacity)<0:return false
 	if not r.get("techs",null) is Array or not r.get("stages",null) is Array or r.stages.is_empty() or r.stages.size()>16 or not _valid_requirements(r.get("maintenance",null),production):return false
-	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge","freshwater_margin"]:return false
+	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge","freshwater_margin","forest_edge"]:return false
 	if Footpath.is_route(id):
 		# Only exact allowlisted terrain-following routes can omit a runtime GLB.
 		if r!=Footpath.definition_for(id):return false
@@ -319,6 +321,18 @@ func _missing(requirements:Dictionary)->Dictionary:
 		if deficit>0:lacking[k]=deficit
 	return lacking
 
+## A modeled woodland or local margin; the ordinary vegetation survey
+## separately verifies a cleared footprint and stock must still be gathered.
+func _woodland_margin(lat:float,lon:float,day:int,sample:Dictionary)->bool:
+	if sample.get("water","none")=="none" and (int(sample.get("biome",-1)) in [1,2,3] or int(sample.get("landform_id",0)) in [4,5,6,7] or int(sample.get("forest_id",0))>0):return true
+	if not _world.has_method("geodesic"):return false
+	for dir in [Vector2(32,0),Vector2(-32,0),Vector2(0,32),Vector2(0,-32)]:
+		var pt:Array=_world.geodesic(lat,lon,dir.x,dir.y)
+		if pt.size()!=2:continue
+		var adjacent:Dictionary=_world.sample(pt[0],pt[1],day)
+		if adjacent.get("water","none")=="none" and (int(adjacent.get("biome",-1)) in [1,2,3] or int(adjacent.get("landform_id",0)) in [4,5,6,7] or int(adjacent.get("forest_id",0))>0):return true
+	return false
+
 func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age",orientation_deg:Variant=0)->Dictionary:
 	if not valid_orientation(orientation_deg):return _result(false,"invalid_orientation",{"result":"prohibited","blockers":["invalid_orientation"]})
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
@@ -344,6 +358,10 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 		"drained":
 			if moisture>0.82:blockers.append("saturated ground")
 			elif moisture>0.67:cautions.append("damp ground may accelerate wear")
+		"forest_edge":
+			if not _woodland_margin(lat,lon,day,sample):blockers.append("requires woodland or nearby forest margin")
+			if moisture>0.82:blockers.append("saturated woodland footing")
+			elif moisture>0.67:cautions.append("damp woodland footing may accelerate wear")
 		"dry":
 			if moisture>0.70:blockers.append("dry workshop ground required" if d.role=="processing" else "earthen masonry requires dry ground")
 			elif moisture>0.50:cautions.append("moist soil requires upkeep")
@@ -691,6 +709,14 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 		if not r.get(k,null) is float and not r.get(k,null) is int:return false
 		if not is_finite(float(r[k])):return false
 	if not _coord_valid(float(r.lat),float(r.lon)):return false
+	if d.site_rule=="forest_edge":
+		if not _whole(r.get("created_day",null)) or int(r.created_day)<0 or int(r.created_day)>day:return false
+		var original_day:int=int(r.created_day)
+		var original_sample:Dictionary=_world.sample(float(r.lat),float(r.lon),original_day)
+		var site:Dictionary=_world.assess_site(float(r.lat),float(r.lon),_radius(d)*2.0,original_day)
+		var slope:=float(site.get("slope_degrees",INF))
+		var moisture:=float(site.get("max_moisture",original_sample.get("soil_moisture",original_sample.get("moisture",0.5))))
+		if not _woodland_margin(float(r.lat),float(r.lon),original_day,original_sample) or bool(site.get("submerged",true)) or site.get("result","prohibited")=="prohibited" or not is_finite(slope) or slope<0 or slope>float(d.max_slope_deg) or not is_finite(moisture) or moisture>0.82 or absf(float(original_sample.get("height",INF))-float(r.height_m))>.05:return false
 	if Footpath.is_route(str(r.definition_id)):
 		if not valid_orientation(r.get("orientation_deg",0)) or not _whole(r.get("created_day",null)) or int(r.created_day)<0 or int(r.created_day)>day:return false
 		var historical:=Footpath.assess_site(_world,float(r.lat),float(r.lon),int(r.get("orientation_deg",0)),int(r.created_day),str(r.definition_id))
@@ -837,6 +863,9 @@ func restore(data:Dictionary)->bool:
 		var all_receipt_ids:Array=_stock.validation_reservation_ids() if _stock.has_method("validation_reservation_ids") else _stock.reservations_snapshot().keys()
 		for receipt in all_receipt_ids:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
+	var basket=BasketStorage.new()
+	if not basket.restore(_stock,records,day,int(data.calendar_offset)):return false
+	_basket_storage=basket
 	_records=records;_occupied_cells.clear();_occupation_rank=0;_path_layout_revision+=1
 	for id in _records:_index_occupation(id)
 	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
@@ -873,6 +902,18 @@ func _water_provider():
 func local_water_view(instance_id:String,lat:float,lon:float,day:int)->Dictionary:
 	var utility=_water_provider()
 	return utility.view(instance_id,lat,lon,day) if utility!=null else {}
+
+func local_cache_view(id:String,lat:float,lon:float,day:int)->Dictionary:
+	return _basket_storage.view(_world,_stock,_records.get(id,{}),is_operational(id),_cache_boundary(day),lat,lon)
+
+func _cache_boundary(day:int)->bool:
+	return day==_day and not pending_work() and not _stock.is_tick_pending() and int(_stock.clock)==_calendar_offset+_day*24
+
+func transfer_local_cache(raw:Dictionary,lat:float,lon:float,day:int)->Dictionary:
+	if raw.get("api")!=1 or not raw.get("instance_id") is String:return _result(false,"Invalid cache command.")
+	if not _stock.has_method("validation_reservation_ids"):return _result(false,"Storage unavailable for this backend.")
+	var id:String=raw.instance_id
+	return _basket_storage.transfer(_world,_stock,_records.get(id,{}),is_operational(id),_cache_boundary(day),raw,lat,lon)
 
 func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
@@ -929,11 +970,19 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 	if limit<0 or limit>NEEDS_LIMIT or _stock==null or not _stock.has_method("active_jobs") or pending_work() or (_stock.has_method("is_tick_pending") and _stock.is_tick_pending()):
 		return {"ok":false,"reason":"Workshop has not completed its current work boundary."}
 	var rows:Array[Dictionary]=[]
-	var projects:=0;var production:=0;var attention:=0;var repair_needs:=0
+	var projects:=0;var production:=0;var attention:=0;var repair_needs:=0;var cache_count:=0;var cache_used:=0;var cache_full:=0;var cache_rows:=0
 	for r in _records.values():
 		var status:String=r.status
 		if status=="cancelled":continue
 		var d:Dictionary=_defs[r.definition_id]
+		if r.definition_id==BasketStorage.TYPE_ID and status in ["complete","repairing"]:
+			var stored:Dictionary=_basket_storage.summary(r.id)
+			cache_count+=1;cache_used+=int(stored.used)
+			if int(stored.used)>0:
+				var full:bool=int(stored.used)==BasketStorage.CAPACITY
+				cache_rows+=1
+				if full:cache_full+=1;attention+=1
+				_needs_offer(rows,{"kind":"cache","id":str(r.id),"name":str(d.name),"title":"Cache full" if full else "Stock stored locally","stage":"%d/%d units (not available to craft)"%[stored.used,stored.capacity],"priority":1 if full else 3,"crew":0,"missing":[],"more_missing":0},limit)
 		var priority:=3;var title:="";var missing:Dictionary={};var stage:=""
 		var crew:=int(r.crew)
 		if status in ["planned","building","repairing"]:
@@ -976,7 +1025,7 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 	# Damaged completed buildings requiring repairs are additional needs,
 	# not counted as active construction projects.
 	return {"ok":true,"day":_day,"projects":projects,"production":production,"repair_needs":repair_needs,
-		"attention":attention,"matches":projects+production+repair_needs,"rows":rows}
+		"attention":attention,"matches":projects+production+repair_needs+cache_rows,"cache_count":cache_count,"cache_used":cache_used,"cache_full":cache_full,"rows":rows}
 
 func workforce_snapshot()->Dictionary:
 	var used:=_sum_crew()

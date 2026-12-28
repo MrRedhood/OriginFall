@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+NATIVE_SEEDED_GEOGRAPHIC checks=9357 failures=0 positive_digest=8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691 negative_digest=b738ede659463c775a85ca998b25db8b9a2e9ec6cc79b14ca23ca611edc25b52 host_ms=[46403, 31571, 43490, 42771, 45434] positive_anchor=[-544477520177, -493190731645] negative_anchor=[-544477520177, -1479650824872]

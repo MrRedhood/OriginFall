@@ -12,6 +12,7 @@ var _render_frames:=0
 var _menu_candidate:=""
 var _menu_candidate_at:=0
 var _last_relief_key:Array=[]
+var _last_expansion_sig:=""
 
 func _ready()->void:
 	_started=Time.get_ticks_msec()
@@ -74,7 +75,7 @@ func _process(_delta:float)->void:
 	var canonical:=ClassDB.class_exists("OriginAICanonicalWorld")
 	var workforce:=ClassDB.class_exists("OriginAIWorkforce")
 	if world==null:
-		_last_relief_key.clear()
+		_last_relief_key.clear();_last_expansion_sig=""
 		var menu:Control=active.menu
 		var play:=menu.find_child("PlayButton",true,false)
 		if play is Button and play.is_visible_in_tree() and play.size.x>1:
@@ -119,7 +120,27 @@ func _process(_delta:float)->void:
 		if world._seed.editable and world._seed.is_visible_in_tree():
 			report["seed_input"]=_center(world._seed);report["seed_text"]=world._seed.text
 	_emit("ORIGINFALL_NATIVE_STATE ",report)
-	if scene_name!="native_canonical_preview":_observe_mapped_relief(world,state,report)
+	if scene_name!="native_canonical_preview":
+		_observe_mapped_relief(world,state,report)
+		_observe_expansion_controls(world,report)
+
+func _observe_expansion_controls(world:Node,report:Dictionary)->void:
+	if not world._wide_available:return
+	var drawer=world.management_panel
+	var data:Dictionary={"schema":world.session.local_terrain_schema,"day":report.day,"source":report.geographic.source_digest,"parent":str(world.geographic_binding.metadata.get("parent_sha256","")),"validating":report.geographic.validating,"buttons":{}}
+	for b in [drawer.open_button,drawer.tabs[2],world._load_wide_button,world._expand_button]:
+		if not is_instance_valid(b) or not b.is_visible_in_tree() or b.disabled or b.size.x<1:continue
+		if b==world._expand_button and not drawer.scroll.get_global_rect().has_point(b.get_global_rect().get_center()):continue
+		data.buttons[b.text]=_center(b)
+	if drawer.panel.visible and drawer.active_page==2:
+		var scroll:ScrollContainer=drawer.scroll
+		var a:=ScreenGeometry.point(scroll,Vector2(scroll.size.x*.5,scroll.size.y*.82))
+		var z:=ScreenGeometry.point(scroll,Vector2(scroll.size.x*.5,scroll.size.y*.24))
+		data["swipe_start"]=[roundi(a.x),roundi(a.y)];data["swipe_end"]=[roundi(z.x),roundi(z.y)]
+	var sig:=JSON.stringify(data)
+	if sig==_last_expansion_sig:return
+	_last_expansion_sig=sig
+	print("ORIGINFALL_NATIVE_EXPANSION ",sig)
 
 func _observe_mapped_relief(world:Node,state:Dictionary,report:Dictionary)->void:
 	# Separate short marker avoids Android's 1KiB record limit. Inspect

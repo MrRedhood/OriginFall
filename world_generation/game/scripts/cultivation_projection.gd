@@ -1,6 +1,6 @@
 class_name OriginFallCultivationProjection
 extends Node3D
-## Render-only local view: maximum 24 active plots, one reused species mesh.
+## Render-only local view: maximum 24 active plots, shared exact species meshes.
 ## A label identifies the planted site until germination or when art is absent.
 ## No stock, simulation, calendar, or growth authority is owned here.
 const MAX_VISIBLE:=24
@@ -15,8 +15,7 @@ func clear_view()->void:
 
 func refresh(world,rows:Array,day:int,mesh_provider:Callable)->void:
 	var expected:Dictionary={}
-	var mature_mesh:Mesh=null
-	var requested:=false
+	var requested:Dictionary={}
 	for row in rows:
 		if expected.size()>=MAX_VISIBLE:break
 		if row.get("state") not in ["growing","ready"]:continue
@@ -39,20 +38,35 @@ func refresh(world,rows:Array,day:int,mesh_provider:Callable)->void:
 			visible_plots[id]=node
 		var art:=node.get_node("SpeciesArt") as MeshInstance3D
 		var label:=node.get_node("PlotLabel") as Label3D
-		var age:=clampi(day-int(row.planted_day),0,MATURITY_DAYS)
-		if age>=GERMINATION_DAYS:
-			if art.mesh==null and mesh_provider.is_valid():
-				if not requested:
-					requested=true;mature_mesh=mesh_provider.call()
-				art.mesh=mature_mesh
-			if art.mesh!=null:
-				# Actual species geometry, child scale derived from simulated age.
-				var factor:=lerpf(.12,1.0,float(age-GERMINATION_DAYS)/float(MATURITY_DAYS-GERMINATION_DAYS))
-				art.scale=Vector3.ONE*factor
-				label.position.y=maxf(1.0,art.mesh.get_aabb().size.y*factor+.45)
+		var asset:String=row.get("asset","PLT-000027")
+		var required:=int(row.get("required_days",MATURITY_DAYS));var germ:=int(row.get("germination_days",GERMINATION_DAYS))
+		var age:=clampi(int(row.get("growth_days",day-int(row.planted_day))),0,required)
+		if age>=germ:
+			var progress:=float(age-germ)/float(required-germ)
+			if asset=="PLT-000027":
+				if art.mesh==null and mesh_provider.is_valid():
+					if not requested.has(asset):requested[asset]=mesh_provider.call()
+					art.mesh=requested[asset]
+				if art.mesh!=null:art.scale=Vector3.ONE*lerpf(.12,1.0,progress)
+			else:
+				var stage:="seedling" if progress<.45 else "R1"
+				var key:=asset+"_"+stage
+				if mesh_provider.is_valid():
+					if not requested.has(key):requested[key]=mesh_provider.call(asset,stage)
+					if requested[key]!=null:
+						art.mesh=requested[key]
+						if stage=="seedling":art.scale=Vector3.ONE*lerpf(.45,1.0,progress/.45)
+						else:
+							var seed_key:=asset+"_seedling"
+							if not requested.has(seed_key):requested[seed_key]=mesh_provider.call(asset,"seedling")
+							var seed_mesh:Mesh=requested[seed_key]
+							var start:=clampf(seed_mesh.get_aabb().size.y/maxf(.01,art.mesh.get_aabb().size.y),.10,1.0) if seed_mesh!=null else .4
+							art.scale=Vector3.ONE*lerpf(start,1.0,(progress-.45)/.55)
+			if art.mesh!=null:label.position.y=maxf(1.0,art.mesh.get_aabb().size.y*art.scale.y+.45)
 			else:label.position.y=1.0
-		else:label.position.y=1.0
-		label.text="%s • %s"%[id,"Hazel harvest ready" if row.state=="ready" else "%d days to first crop"%int(row.days_remaining)]
+		else:
+			art.mesh=null;label.position.y=1.0
+		label.text="%s • %s"%[id,str(row.get("name","Hazel"))+" harvest ready" if row.state=="ready" else "%d %sdays to first crop"%[int(row.days_remaining),"suitable " if row.has("asset") else ""]]
 	for id in visible_plots.keys():
 		if not expected.has(id):
 			visible_plots[id].queue_free();visible_plots.erase(id)

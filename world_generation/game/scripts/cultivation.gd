@@ -5,6 +5,19 @@ extends RefCounted
 ## harvest can be recovered. No automatic inventory credit or on-view growth.
 ## No OriginAI, labor/farm economy, crop-era unlock, or repeat orchard yields.
 const SCHEMA:=1
+const MULTI_SCHEMA:=2
+const IRRIGATION_SCHEMA:=3
+const IRRIGATION_POLICY:="hand_local_basin_rainwater_one_day_v1"
+const RAINWATER:="rainwater"
+const MOISTURE_BONUS:=.18 # abstract local game moisture, not real watering amount
+const MAX_IRRIGATION_RECEIPTS:=4096
+const BERRY_POLICY:="berry_suitable_days_v1"
+# Exact existing seed-bearing raw fruit game stock; no separate seed grant.
+# Maximum dormant attempt span bounds replay and active plot occupation.
+const BERRY_CROPS={
+ "PLT-000008":{"resource":"wild_strawberry","name":"Wild strawberry","growth":100,"germ":10,"yield":12,"deadline":730,"window":30,"minimum":5.0,"maximum":30.0,"moisture":.32},
+ "PLT-000005":{"resource":"raspberry","name":"Raspberry","growth":730,"germ":10,"yield":12,"deadline":2190,"window":45,"minimum":5.0,"maximum":28.0,"moisture":.35}
+}
 const ASSET:="PLT-000027"
 const RESOURCE:="hazelnut"
 const MATURITY_DAYS:=730
@@ -20,11 +33,16 @@ const MAX_GAME_DAY:=40000000
 var world
 var stock
 var construction
+var utility # same existing non-potable rainwater service, not a second owner
+var irrigation_receipts:Dictionary={}
+var collection_used:Dictionary={} # derived counts by original local collection receipt
 var rows:Dictionary={}
 var valid:=false
+var berry_valid:=false
+var weather_bases:Dictionary={} # derived per-plot only, never persisted
 
-func _init(w,p,c)->void:
-	world=w;stock=p;construction=c
+func _init(w,p,c,water_service=null)->void:
+	world=w;stock=p;construction=c;utility=water_service
 	valid=world!=null and stock!=null and construction!=null and stock.catalog.valid and stock.catalog.has_resource(RESOURCE)
 	if valid:
 		var profiles=JSON.parse_string(FileAccess.get_file_as_string("res://data/plant_ecology_profiles.json"))
@@ -32,6 +50,10 @@ func _init(w,p,c)->void:
 		# This explicitly versioned trial uses the established hazel lifecycle.
 		# A future changed catalog must be reviewed rather than shifting save age.
 		valid=profile.get("growth_ticks")==MATURITY_DAYS and profile.get("germination_days")==GERMINATION_DAYS and profile.get("edible_capacity")==YIELD_UNITS and profile.get("time_unit")=="simulated_day" and not bool(profile.get("annual",true))
+		berry_valid=valid and world.has_method("flora_revision") and world.get("environment_revision") is int and int(world.get("environment_revision"))>0 and world.flora_revision()>=1
+		for asset in BERRY_CROPS:
+			var crop:Dictionary=BERRY_CROPS[asset];var berry_profile:Dictionary=profiles.get(asset,{})
+			if not stock.catalog.has_resource(crop.resource) or stock.catalog.resource(crop.resource).get("era")!="Stone Age" or berry_profile.get("growth_ticks")!=crop.growth or berry_profile.get("germination_days")!=crop.germ or berry_profile.get("edible_capacity")!=crop.yield or berry_profile.get("time_unit")!="simulated_day":berry_valid=false
 
 func _whole(value:Variant,lo:int,hi:int)->bool:
 	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and floorf(float(value))==float(value) and value>=lo and value<=hi
@@ -43,8 +65,15 @@ func _id(serial:int)->String:return "PLOT-%05d"%serial
 func _seed_receipt(id:String)->String:return "cultivate:%s:%s:seed"%[world.world_seed,id]
 func _harvest_receipt(id:String)->String:return "cultivate:%s:%s:harvest"%[world.world_seed,id]
 
+func _crop(row:Dictionary)->Dictionary:return BERRY_CROPS.get(str(row.get("asset","")),{})
+func _row_resource(row:Dictionary)->String:return str(_crop(row).get("resource",RESOURCE))
+func _row_yield(row:Dictionary)->int:return int(_crop(row).get("yield",YIELD_UNITS))
 func _state(row:Dictionary,day:int)->String:
 	if int(row.harvest_day)>=0:return "harvested"
+	var crop:=_crop(row)
+	if not crop.is_empty():
+		if int(row.mature_day)>=0:return "expired" if day>=int(row.mature_day)+int(crop.window) else "ready"
+		return "expired" if int(row.checked_day)>=int(row.planted_day)+int(crop.deadline) else "growing"
 	var mature_day:=int(row.planted_day)+MATURITY_DAYS
 	if day<mature_day:return "growing"
 	if day>=mature_day+HARVEST_WINDOW_DAYS:return "expired"
@@ -52,8 +81,120 @@ func _state(row:Dictionary,day:int)->String:
 
 func _active(row:Dictionary,day:int)->bool:return _state(row,day) in ["growing","ready"]
 
+func synchronized(day:int)->bool:
+	for row in rows.values():
+		if not _crop(row).is_empty() and _state(row,day)=="growing" and int(row.checked_day)<day:return false
+	return true
+
+# Reuse the authoritative climate calculation from immutable local baseline
+# geography. Actual daily sample_base temperature has the same seasonal
+# expression; soil_moisture is exactly climate humidity in this environment.
+# The new crops accept only stable, dry terrestrial lowland envelopes.
+func _weather_base(lat:float,lon:float)->Dictionary:
+	var b:Dictionary=world.sample_base(lat,lon,180)
+	return {"height":b.height,"moisture":b.moisture,"annual_temp":world.field(world.cell(lat,lon)).temp}
+
+func _weather(lat:float,lon:float,day:int,base:Dictionary)->Dictionary:
+	var model_day:=180+day
+	var b:Dictionary={"height":base.height,"moisture":base.moisture,"temp":float(base.annual_temp)+cos(TAU*(model_day%365)/365.0)*sin(lat)*-15.0}
+	return world.environment.climate(world,lat,lon,model_day,b)
+
+func _growing_weather(crop:Dictionary,ch:Dictionary,watered:bool=false)->bool:
+	var moisture:=minf(1.0,float(ch.humidity)+(MOISTURE_BONUS if watered else 0.0))
+	return float(ch.temperature_c)>=float(crop.minimum) and float(ch.temperature_c)<=float(crop.maximum) and moisture>=float(crop.moisture) and float(ch.daylight_hours)>=6.0 and int(ch.season_slot)!=3 and not ch.freeze and (not ch.drought or watered) and not ch.storm
+
+func _water_key(id:String,benefit_day:int)->String:return id+":"+str(benefit_day)
+func _water_debit(id:String,benefit_day:int)->String:return "cultivate:%s:%s:water:%d"%[world.world_seed,id,benefit_day]
+func _water_supported()->bool:return berry_valid and utility!=null and utility.valid and stock.catalog.has_resource(RAINWATER)
+func _conditional_water_day(row:Dictionary,benefit_day:int,base:Dictionary)->bool:
+	var crop:=_crop(row)
+	if crop.is_empty():return false
+	var ch:=_weather(float(row.lat),float(row.lon),benefit_day,base)
+	# Only a moisture-limited day otherwise within the exact crop's
+	# temperature/light/season/storm envelope can benefit.
+	return not _growing_weather(crop,ch) and _growing_weather(crop,ch,true)
+
+# Manual local irrigation is linked to an actual original raw water
+# collection from a basin within local dry-land reach of the plot. The
+# shared inventory still owns all stock; this conservative provenance
+# bound prevents claiming an unlimited nearby supply from one old unit.
+func _local_collection(row:Dictionary,day:int)->String:
+	var selected:="";var best_distance:=INF;var best_day:=MAX_GAME_DAY;var best_serial:=2147483647
+	var routes:Dictionary={}
+	for id in utility.collections:
+		var receipt:Dictionary=utility.collections[id]
+		if int(receipt.day)>day or int(collection_used.get(id,0))>=int(receipt.units):continue
+		var basin:String=receipt.instance_id
+		if not routes.has(basin):
+			var site:Array=utility._basin_pos(basin)
+			var dist:float=world.distance_m(float(site[0]),float(site[1]),row.lat,row.lon) if site.size()==2 else INF
+			routes[basin]=dist if dist<=REACH_M and utility._local_land_route(site,[row.lat,row.lon],day) else INF
+		var d:float=routes[basin]
+		if not is_finite(d):continue
+		var serial:=int(str(id).get_slice(":",1))
+		if d<best_distance or (d==best_distance and (int(receipt.day)<best_day or (int(receipt.day)==best_day and serial<best_serial))):
+			selected=id;best_distance=d;best_day=int(receipt.day);best_serial=serial
+	return selected
+
+func irrigation_quote(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if not _boundary(day) or not _water_supported() or not utility._boundary(day):return {"ok":false,"reason":"Wait for actual completed crop and rainwater calendar"}
+	if not rows.has(id) or _crop(rows[id]).is_empty():return {"ok":false,"reason":"Hand irrigation is available only for the new berry plots"}
+	var row:Dictionary=rows[id]
+	if _state(row,day)!="growing" or int(row.checked_day)!=day:return {"ok":false,"reason":"Select a growing plot at a completed calendar boundary"}
+	if not _coords(actor_lat,actor_lon) or not utility._local_land_route([actor_lat,actor_lon],[row.lat,row.lon],day):return {"ok":false,"reason":"A reachable local dry-land route to the plot is required"}
+	if utility.collections.is_empty() or stock.available(RAINWATER)<1:return {"ok":false,"reason":"Collect one actual owned raw rainwater unit from a completed basin first"}
+	var benefit:=day+1
+	if benefit>MAX_GAME_DAY or benefit>int(row.planted_day)+int(_crop(row).deadline):return {"ok":false,"reason":"Plot growth attempt will end before watering can benefit"}
+	if irrigation_receipts.has(_water_key(id,benefit)):return {"ok":false,"reason":"This plot is already watered for that game day"}
+	if irrigation_receipts.size()>=MAX_IRRIGATION_RECEIPTS:return {"ok":false,"reason":"Hand irrigation receipt history limit reached"}
+	if not weather_bases.has(id):weather_bases[id]=_weather_base(float(row.lat),float(row.lon))
+	if not _conditional_water_day(row,benefit,weather_bases[id]):return {"ok":false,"reason":"Tomorrow is either naturally moist enough or blocked by temperature, season, storm or severe dryness; no beneficial watering"}
+	var collection:=_local_collection(row,day)
+	if collection.is_empty():return {"ok":false,"reason":"A genuine prior raw-water collection from a nearby reachable basin is required; no distant or exhausted collection provenance"}
+	return {"ok":true,"id":id,"benefit_day":benefit,"collection_id":collection,"units":1,"reason":"One owned raw rainwater unit can help tomorrow's otherwise suitable dry growth day"}
+
+func irrigate(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	var q:=irrigation_quote(id,actor_lat,actor_lon,day)
+	if not q.ok:return q
+	var benefit:int=q.benefit_day;var debit:=_water_debit(id,benefit)
+	if not stock.reserve_inputs({RAINWATER:1},debit):return {"ok":false,"reason":stock.last_error}
+	if not stock.consume_reservation(debit):
+		stock.release_reservation(debit);return {"ok":false,"reason":"Raw rainwater debit refused"}
+	irrigation_receipts[_water_key(id,benefit)]={"plot_id":id,"issued_day":day,"benefit_day":benefit,"actor_lat_bits":utility._hex(actor_lat),"actor_lon_bits":utility._hex(actor_lon),"collection_id":q.collection_id}
+	collection_used[q.collection_id]=int(collection_used.get(q.collection_id,0))+1
+	return {"ok":true,"id":id,"benefit_day":benefit,"units":1,"reason":"Used one owned raw rainwater unit for plot growth on game day "+str(benefit)+" only"}
+
+func advance_budget(day:int,budget:int)->Dictionary:
+	var work:=0
+	if not valid or day<0 or day>MAX_GAME_DAY:return {"complete":false,"work":0}
+	var ids:=rows.keys();ids.sort()
+	for id in ids:
+		var row:Dictionary=rows[id];var crop:=_crop(row)
+		if crop.is_empty() or _state(row,day)!="growing" or int(row.checked_day)>=day:continue
+		if work>=budget:return {"complete":false,"work":work}
+		var next:=int(row.checked_day)+1
+		if next!=day:return {"complete":false,"work":work}
+		if not weather_bases.has(id):weather_bases[id]=_weather_base(float(row.lat),float(row.lon))
+		if _growing_weather(crop,_weather(float(row.lat),float(row.lon),next,weather_bases[id]),irrigation_receipts.has(_water_key(id,next))):row.growth_days=int(row.growth_days)+1
+		row.checked_day=next;work+=1
+		if int(row.growth_days)>=int(crop.growth):
+			row.mature_day=next;weather_bases.erase(id)
+		elif next>=int(row.planted_day)+int(crop.deadline):weather_bases.erase(id)
+	return {"complete":synchronized(day),"work":work}
+
 func _boundary(day:int)->bool:
-	return valid and day>=0 and day<=MAX_GAME_DAY and construction.current_day()==day and not construction.pending_work() and not stock.is_tick_pending() and stock.clock==day*24
+	return valid and day>=0 and day<=MAX_GAME_DAY and construction.current_day()==day and not construction.pending_work() and not stock.is_tick_pending() and stock.clock==day*24 and synchronized(day)
+
+func _berry_site(asset:String,lat:float,lon:float,day:int)->String:
+	if not berry_valid or not BERRY_CROPS.has(asset):return "Requires a supported seeded flora world and exact available crop"
+	if not _coords(lat,lon):return "Invalid site coordinates"
+	var f:Dictionary=world.sample(lat,lon,180)
+	if int(asset.substr(4)) not in world.habitat.supplemental_flora_eligible(f,lat,1) or float(f.get("soil_fertility",0))<.40 or f.get("salinity","")!="none":return "Crop requires its suitable dry native soil, elevation and moisture envelope"
+	var site:Dictionary=world.assess_site(lat,lon,RADIUS_M*2.0,180+day)
+	if site.get("result")!="suitable":return "Planting requires stable dry low-slope ground without a marked hazard"
+	var current:Dictionary=world.sample(lat,lon,180+day)
+	if not _growing_weather(BERRY_CROPS[asset],current.climate):return "Wait for a suitable growing season, temperature and natural soil moisture"
+	return ""
 
 func _physical_site(lat:float,lon:float,day:int)->String:
 	if not _coords(lat,lon):return "Invalid site coordinates"
@@ -112,6 +253,28 @@ func plant(lat:float,lon:float,day:int,ecology)->Dictionary:
 	rows[id]={"id":id,"lat":lat,"lon":lon,"planted_day":day,"harvest_day":-1}
 	return {"ok":true,"id":id,"reason":"Planted one owned hazelnut","mature_day":day+MATURITY_DAYS}
 
+func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
+	if not _boundary(day) or not synchronized(day):return {"ok":false,"reason":"Wait for the authoritative game calendar"}
+	if ecology==null or ecology.world!=world:return {"ok":false,"reason":"No authoritative living world"}
+	if not berry_valid or not BERRY_CROPS.has(asset):return {"ok":false,"reason":"No authorized Stone Age seed-bearing crop route (Neolithic seeds remain locked)"}
+	var crop:Dictionary=BERRY_CROPS[asset];var resource:String=crop.resource
+	if stock.available(resource)<1:return {"ok":false,"reason":"Gather an owned whole raw "+str(crop.name)+" before planting"}
+	if day>MAX_GAME_DAY-int(crop.deadline)-int(crop.window) or rows.size()>=MAX_RECORDS:return {"ok":false,"reason":"Cultivation history or supported calendar limit reached"}
+	var active:=0
+	for row in rows.values():
+		if _active(row,day):active+=1
+	if active>=MAX_ACTIVE:return {"ok":false,"reason":"Active cultivation limit reached"}
+	var site:=_berry_site(asset,lat,lon,day)
+	if not site.is_empty():return {"ok":false,"reason":site}
+	if not construction.vegetation_occupation(lat,lon,RADIUS_M).is_empty() or not obstruction(lat,lon,RADIUS_M,day).is_empty() or _natural_obstruction(lat,lon,ecology):return {"ok":false,"reason":"Choose an empty suitable plot clear of construction and natural plants"}
+	var id:=_id(rows.size()+1);var reservation:=_seed_receipt(id)
+	if not stock.reserve_inputs({resource:1},reservation):return {"ok":false,"reason":stock.last_error}
+	if not stock.consume_reservation(reservation):
+		stock.release_reservation(reservation);return {"ok":false,"reason":"Propagule consumption refused"}
+	rows[id]={"id":id,"lat":lat,"lon":lon,"planted_day":day,"harvest_day":-1,"asset":asset,"growth_days":0,"checked_day":day,"mature_day":-1}
+	weather_bases[id]=_weather_base(lat,lon)
+	return {"ok":true,"id":id,"reason":"Planted one owned raw "+str(crop.name)+" game propagule","suitable_days_required":int(crop.growth)}
+
 func harvest(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if not _boundary(day):return {"ok":false,"reason":"Wait for the authoritative game calendar"}
 	if not _coords(actor_lat,actor_lon) or not rows.has(id):return {"ok":false,"reason":"Unknown plot or invalid viewpoint"}
@@ -119,10 +282,11 @@ func harvest(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if world.distance_m(actor_lat,actor_lon,float(row.lat),float(row.lon))>REACH_M:return {"ok":false,"reason":"Plot is outside local reach"}
 	if _state(row,day)!="ready":return {"ok":false,"reason":"Plot not ready, already collected, or harvest window expired"}
 	var receipt:=_harvest_receipt(id)
-	if not stock.can_credit_external(RESOURCE,YIELD_UNITS,receipt):return {"ok":false,"reason":"Destination stock or receipt capacity unavailable"}
-	if not stock.credit_external(RESOURCE,YIELD_UNITS,receipt):return {"ok":false,"reason":stock.last_error}
+	var resource:=_row_resource(row);var units:=_row_yield(row)
+	if not stock.can_credit_external(resource,units,receipt):return {"ok":false,"reason":"Destination stock or receipt capacity unavailable"}
+	if not stock.credit_external(resource,units,receipt):return {"ok":false,"reason":stock.last_error}
 	row.harvest_day=day
-	return {"ok":true,"id":id,"units":YIELD_UNITS,"reason":"Recovered finite first harvest"}
+	return {"ok":true,"id":id,"units":units,"reason":"Recovered finite first harvest"}
 
 func view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	var all:Array=[]
@@ -131,53 +295,136 @@ func view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 			var dist:float=world.distance_m(actor_lat,actor_lon,float(row.lat),float(row.lon))
 			if dist>REACH_M:continue
 			var state:=_state(row,day)
-			all.append({"id":row.id,"state":state,"distance_m":dist,"lat":row.lat,"lon":row.lon,"planted_day":row.planted_day,"mature_day":int(row.planted_day)+MATURITY_DAYS,"days_remaining":maxi(0,int(row.planted_day)+MATURITY_DAYS-day),"window_end":int(row.planted_day)+MATURITY_DAYS+HARVEST_WINDOW_DAYS})
-	return {"available":stock.available(RESOURCE) if valid else 0,"ready":_boundary(day),"plots":all,"history_count":rows.size(),"max_history":MAX_RECORDS,"maturity_days":MATURITY_DAYS,"yield_units":YIELD_UNITS,"flora_revision":world.flora_revision() if valid else -1}
+			var crop:=_crop(row)
+			if crop.is_empty():
+				all.append({"id":row.id,"state":state,"distance_m":dist,"lat":row.lat,"lon":row.lon,"planted_day":row.planted_day,"mature_day":int(row.planted_day)+MATURITY_DAYS,"days_remaining":maxi(0,int(row.planted_day)+MATURITY_DAYS-day),"window_end":int(row.planted_day)+MATURITY_DAYS+HARVEST_WINDOW_DAYS})
+			else:
+				all.append({"id":row.id,"state":state,"distance_m":dist,"lat":row.lat,"lon":row.lon,"planted_day":row.planted_day,"mature_day":row.mature_day,"days_remaining":maxi(0,int(crop.growth)-int(row.growth_days)),"window_end":int(row.mature_day)+int(crop.window) if int(row.mature_day)>=0 else -1,"asset":row.asset,"name":crop.name,"growth_days":row.growth_days,"required_days":crop.growth,"germination_days":crop.germ,"deadline_day":int(row.planted_day)+int(crop.deadline),"watered_tomorrow":irrigation_receipts.has(_water_key(row.id,day+1))})
+	var crop_options:Array=[{"asset":ASSET,"resource":RESOURCE,"name":"Hazelnut","available":stock.available(RESOURCE) if valid else 0,"growth":MATURITY_DAYS,"yield":YIELD_UNITS,"suitable_days":false}]
+	if berry_valid:
+		for asset in BERRY_CROPS:
+			var crop:Dictionary=BERRY_CROPS[asset];crop_options.append({"asset":asset,"resource":crop.resource,"name":crop.name,"available":stock.available(crop.resource),"growth":crop.growth,"yield":crop.yield,"suitable_days":true,"deadline":crop.deadline,"window":crop.window})
+	return {"crops":crop_options,"raw_rainwater":stock.available(RAINWATER) if _water_supported() else 0,"irrigation_supported":_water_supported(),"available":stock.available(RESOURCE) if valid else 0,"ready":_boundary(day),"plots":all,"history_count":rows.size(),"max_history":MAX_RECORDS,"maturity_days":MATURITY_DAYS,"yield_units":YIELD_UNITS,"flora_revision":world.flora_revision() if valid and world.has_method("flora_revision") else -1}
 
 func snapshot()->Dictionary:
+	if not irrigation_receipts.is_empty():return {"schema":IRRIGATION_SCHEMA,"policy":BERRY_POLICY,"irrigation_policy":IRRIGATION_POLICY,"rows":rows.duplicate(true),"irrigation":irrigation_receipts.duplicate(true)}
+	for row in rows.values():
+		if not _crop(row).is_empty():return {"schema":MULTI_SCHEMA,"policy":BERRY_POLICY,"rows":rows.duplicate(true)}
 	return {"schema":SCHEMA,"species":ASSET,"resource":RESOURCE,"rows":rows.duplicate(true)}
 
-func restore(raw:Dictionary,day:int,production_data:Dictionary)->bool:
-	# Restore on detached owners only. Verify exact seed debit, exact harvest
-	# credit, time and world location; no orphan cultivation ledger entries.
-	var records:Dictionary={}
+func _occupation_end(row:Dictionary)->int:
+	if int(row.harvest_day)>=0:return int(row.harvest_day)
+	var crop:=_crop(row)
+	if crop.is_empty():return int(row.planted_day)+MATURITY_DAYS+HARVEST_WINDOW_DAYS
+	if int(row.mature_day)>=0:return int(row.mature_day)+int(crop.window)
+	return int(row.planted_day)+int(crop.deadline)
+
+func _valid_berry_history(row:Dictionary,day:int,service_day:int,waters:Dictionary={})->bool:
+	var crop:=_crop(row);var planted:=int(row.planted_day)
+	if crop.is_empty() or not berry_valid or row.size()!=9:return false
+	if planted>MAX_GAME_DAY-int(crop.deadline)-int(crop.window):return false
+	if not _whole(row.get("growth_days"),0,int(crop.growth)) or not _whole(row.get("checked_day"),planted,mini(service_day,planted+int(crop.deadline))) or not _whole(row.get("mature_day"),-1,int(row.checked_day)):return false
+	var checked:=int(row.checked_day);var mature:=int(row.mature_day)
+	if mature>=0 and (mature!=checked or int(row.growth_days)!=int(crop.growth)):return false
+	if mature<0 and (int(row.growth_days)>=int(crop.growth) or (checked<planted+int(crop.deadline) and checked<service_day-1)):return false
+	if int(row.harvest_day)>=0 and (int(row.harvest_day)>service_day or mature<0 or int(row.harvest_day)<mature or int(row.harvest_day)>=mature+int(crop.window)):return false
+	if not _berry_site(row.asset,float(row.lat),float(row.lon),planted).is_empty():return false
+	# Exact deterministic weather replay is bounded by this crop's maximum
+	# permitted attempt span. Never trust a serialized suitable-day counter.
+	var base:=_weather_base(float(row.lat),float(row.lon));var growth:=0;var first_mature:=-1
+	for d in range(planted+1,checked+1):
+		if _growing_weather(crop,_weather(float(row.lat),float(row.lon),d,base),waters.has(_water_key(row.id,d))):growth+=1
+		if growth>=int(crop.growth):first_mature=d;break
+	return growth==int(row.growth_days) and first_mature==mature
+
+func _valid_water_receipts(raw:Dictionary,plot_rows:Dictionary,service_day:int)->bool:
+	if not _water_supported() or utility.collections.is_empty() or raw.is_empty() or raw.size()>MAX_IRRIGATION_RECEIPTS:return false
+	var bases:Dictionary={};var used:Dictionary={}
+	for key in raw:
+		var receipt=raw[key]
+		if not key is String or not receipt is Dictionary or receipt.size()!=6 or not receipt.get("plot_id") is String or not plot_rows.has(receipt.plot_id):return false
+		var row=plot_rows[receipt.plot_id]
+		if not row is Dictionary or row.get("id")!=receipt.plot_id or _crop(row).is_empty() or not _whole(row.get("planted_day"),0,service_day) or not _whole(row.get("checked_day"),int(row.planted_day),service_day) or not _whole(row.get("mature_day"),-1,int(row.checked_day)):return false
+		if typeof(row.get("lat")) not in [TYPE_INT,TYPE_FLOAT] or typeof(row.get("lon")) not in [TYPE_INT,TYPE_FLOAT] or not _coords(float(row.lat),float(row.lon)):return false
+		if not _whole(receipt.get("issued_day"),int(row.planted_day),mini(service_day,int(row.checked_day))) or not _whole(receipt.get("benefit_day"),1,service_day+1):return false
+		var issued:=int(receipt.issued_day);var benefit:=int(receipt.benefit_day)
+		if benefit!=issued+1 or benefit>int(row.planted_day)+int(_crop(row).deadline) or (int(row.mature_day)>=0 and benefit>int(row.mature_day)) or key!=_water_key(receipt.plot_id,benefit):return false
+		var actor_lat=utility._from_hex(receipt.get("actor_lat_bits"));var actor_lon=utility._from_hex(receipt.get("actor_lon_bits"))
+		if actor_lat==null or actor_lon==null or not _coords(float(actor_lat),float(actor_lon)):return false
+		if not utility._local_land_route([actor_lat,actor_lon],[row.lat,row.lon],issued):return false
+		if not receipt.get("collection_id") is String or not utility.collections.has(receipt.collection_id):return false
+		var collection:Dictionary=utility.collections[receipt.collection_id]
+		var basin_site:Array=utility._basin_pos(collection.instance_id)
+		if int(collection.day)>issued or basin_site.size()!=2 or not utility._local_land_route(basin_site,[row.lat,row.lon],issued):return false
+		used[receipt.collection_id]=int(used.get(receipt.collection_id,0))+1
+		if used[receipt.collection_id]>int(collection.units):return false
+		if not bases.has(row.id):bases[row.id]=_weather_base(float(row.lat),float(row.lon))
+		if not _conditional_water_day(row,benefit,bases[row.id]):return false
+		var debit:Dictionary=stock.reservation(_water_debit(receipt.plot_id,benefit))
+		if debit.get("status")!="consumed" or debit.get("requirements")!={RAINWATER:1} or debit.get("hour")!=issued*24:return false
+	return true
+
+func restore(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-1)->bool:
+	# Detached-owner preflight. Old hazel-only schema remains byte-compatible.
+	# New mixed rows independently revalidate exact species, climate history,
+	# debit, harvest receipt, and bounded active footprint.
+	var records:Dictionary={};var waters:Dictionary={}
+	if service_day<0:service_day=day
 	if not raw.is_empty():
-		if not valid or raw.size()!=4 or raw.get("schema")!=SCHEMA or raw.get("species")!=ASSET or raw.get("resource")!=RESOURCE or not raw.get("rows") is Dictionary or raw.rows.is_empty() or raw.rows.size()>MAX_RECORDS:return false
-		var last_day:=-1
+		var watered:bool=raw.get("schema")==IRRIGATION_SCHEMA
+		var multi:bool=raw.get("schema")==MULTI_SCHEMA or watered
+		if not valid or not raw.get("rows") is Dictionary or raw.rows.is_empty() or raw.rows.size()>MAX_RECORDS:return false
+		if watered:
+			if raw.size()!=5 or raw.get("policy")!=BERRY_POLICY or raw.get("irrigation_policy")!=IRRIGATION_POLICY or not raw.get("irrigation") is Dictionary or not _valid_water_receipts(raw.irrigation,raw.rows,service_day):return false
+			for key in raw.irrigation:
+				var r:Dictionary=raw.irrigation[key]
+				waters[key]={"plot_id":r.plot_id,"issued_day":int(r.issued_day),"benefit_day":int(r.benefit_day),"actor_lat_bits":r.actor_lat_bits,"actor_lon_bits":r.actor_lon_bits,"collection_id":r.collection_id}
+		elif multi:
+			if raw.size()!=3 or raw.get("policy")!=BERRY_POLICY or not berry_valid:return false
+		elif raw.size()!=4 or raw.get("schema")!=SCHEMA or raw.get("species")!=ASSET or raw.get("resource")!=RESOURCE:return false
+		var last_day:=-1;var seen_berry:=false
 		for n in range(1,raw.rows.size()+1):
 			var id:=_id(n)
 			var row:Variant=raw.rows.get(id)
-			if not row is Dictionary or row.size()!=5 or row.get("id")!=id:return false
-			if not _whole(row.get("planted_day"),maxi(0,last_day),mini(day,MAX_GAME_DAY-MATURITY_DAYS-HARVEST_WINDOW_DAYS)) or not _whole(row.get("harvest_day"),-1,day):return false
+			if not row is Dictionary or row.get("id")!=id:return false
+			if not _whole(row.get("planted_day"),maxi(0,last_day),day) or not _whole(row.get("harvest_day"),-1,day):return false
 			if typeof(row.get("lat")) not in [TYPE_INT,TYPE_FLOAT] or typeof(row.get("lon")) not in [TYPE_INT,TYPE_FLOAT]:return false
-			var planted:=int(row.planted_day)
-			var harvest_date:=int(row.harvest_day)
-			var lat:=float(row.lat);var lon:=float(row.lon)
-			if not _physical_site(lat,lon,planted).is_empty() or _natural_obstruction(lat,lon):return false
+			var planted:=int(row.planted_day);var harvest_date:=int(row.harvest_day);var lat:=float(row.lat);var lon:=float(row.lon)
+			var crop:=_crop(row)
+			if row.has("asset"):
+				if not multi or not _valid_berry_history(row,day,service_day,waters):return false
+				seen_berry=true
+			else:
+				if row.size()!=5 or planted>MAX_GAME_DAY-MATURITY_DAYS-HARVEST_WINDOW_DAYS or not _physical_site(lat,lon,planted).is_empty():return false
+				if harvest_date>=0 and (harvest_date<planted+MATURITY_DAYS or harvest_date>=planted+MATURITY_DAYS+HARVEST_WINDOW_DAYS):return false
+			if _natural_obstruction(lat,lon):return false
 			var debit:Dictionary=stock.reservation(_seed_receipt(id))
-			if debit.get("status")!="consumed" or debit.get("requirements")!={RESOURCE:1} or debit.get("hour")!=planted*24:return false
+			if debit.get("status")!="consumed" or debit.get("requirements")!={_row_resource(row):1} or debit.get("hour")!=planted*24:return false
 			var credit:Dictionary=production_data.get("external",{}).get(_harvest_receipt(id),{})
 			if harvest_date>=0:
-				if harvest_date<planted+MATURITY_DAYS or harvest_date>=planted+MATURITY_DAYS+HARVEST_WINDOW_DAYS or credit.get("resource")!=RESOURCE or credit.get("quantity")!=YIELD_UNITS or credit.get("hour")!=harvest_date*24:return false
+				if credit.get("resource")!=_row_resource(row) or credit.get("quantity")!=_row_yield(row) or credit.get("hour")!=harvest_date*24:return false
 			elif not credit.is_empty():return false
-			# Historical planting order cannot have overlapped an active plot.
 			var active:=0
 			for previous in records.values():
-				var previous_end:int=int(previous.harvest_day) if int(previous.harvest_day)>=0 else int(previous.planted_day)+MATURITY_DAYS+HARVEST_WINDOW_DAYS
-				if previous_end<=planted:continue
+				if _occupation_end(previous)<=planted:continue
 				active+=1
 				if world.distance_m(lat,lon,float(previous.lat),float(previous.lon))<2.0*RADIUS_M+1.0:return false
 			if active>=MAX_ACTIVE:return false
 			var copy:Dictionary={"id":id,"lat":lat,"lon":lon,"planted_day":planted,"harvest_day":harvest_date}
+			if not crop.is_empty():
+				copy.merge({"asset":row.asset,"growth_days":int(row.growth_days),"checked_day":int(row.checked_day),"mature_day":int(row.mature_day)})
 			if _active(copy,day) and not construction.vegetation_occupation(lat,lon,RADIUS_M).is_empty():return false
 			records[id]=copy;last_day=planted
+		if multi!=seen_berry:return false
 	var expected_debits:Dictionary={};var expected_credits:Dictionary={}
 	for row in records.values():
 		expected_debits[_seed_receipt(row.id)]=true
 		if int(row.harvest_day)>=0:expected_credits[_harvest_receipt(row.id)]=true
+	for watered in waters.values():expected_debits[_water_debit(watered.plot_id,int(watered.benefit_day))]=true
 	for receipt in production_data.get("reservations",{}):
 		if str(receipt).begins_with("cultivate:") and not expected_debits.has(receipt):return false
 	for receipt in production_data.get("external",{}):
 		if str(receipt).begins_with("cultivate:") and not expected_credits.has(receipt):return false
-	rows=records
+	rows=records;irrigation_receipts=waters.duplicate(true);weather_bases.clear();collection_used.clear()
+	for watered in waters.values():collection_used[watered.collection_id]=int(collection_used.get(watered.collection_id,0))+1
 	return true

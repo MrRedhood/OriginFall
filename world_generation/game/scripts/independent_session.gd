@@ -4,6 +4,7 @@ extends RefCounted
 ## and construction owners are not a second OriginAI engine. View consumers see
 ## copies of stable IDs + versioned commands. A future adapter must replace these
 ## local owners, never run two authoritative ledgers for the same stock.
+const RouteStrip=preload("res://game/scripts/route_strip_planner.gd")
 const ProductionCatalog=preload("res://production_catalog.gd")
 const Production=preload("res://production_engine.gd")
 const Construction=preload("res://game/scripts/building_construction.gd")
@@ -68,7 +69,7 @@ func configure(w,catalog_override=null)->bool:
 	var d=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	if not d is Dictionary or not catalog.valid:return false
 	var routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
-	definitions=routes.expand_road(routes.expand(preload("res://game/scripts/campus_catalog.gd").expand(d)))
+	definitions=preload("res://game/scripts/early_workplace_catalog.gd").expand(routes.expand_road(routes.expand(preload("res://game/scripts/campus_catalog.gd").expand(d))))
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -79,7 +80,7 @@ func configure(w,catalog_override=null)->bool:
 		water_service=WaterService.new(world,production,construction)
 		ready=water_service.valid
 		if ready:construction.set_utility_service(water_service)
-		cultivation=Cultivation.new(world,production,construction)
+		cultivation=Cultivation.new(world,production,construction,water_service)
 		quotas=Quota.new(construction,production,TECHS,ERA)
 	return ready
 
@@ -188,7 +189,7 @@ func context(lat:float,lon:float)->Dictionary:
 	return {"lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":TECHS.duplicate(),"era":ERA,"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
 
 func _base_synchronized(day:int)->bool:
-	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending
+	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending and (cultivation==null or cultivation.synchronized(day))
 
 func synchronized(day:int)->bool:
 	return _base_synchronized(day) and (quotas==null or quotas.settled(day))
@@ -209,7 +210,7 @@ func advance(day:int,budget:int=48)->Dictionary:
 	# Never advance buildings beyond a local source/service day's obligation.
 	# This keeps climate, wear and haul reconciliation on the same real day.
 	var step_day:int=construction.current_day()
-	if water_service.clock==step_day and not water_service.pending and (loose==null or (loose.clock==step_day and not loose.pending)):
+	if water_service.clock==step_day and not water_service.pending and (loose==null or (loose.clock==step_day and not loose.pending)) and (cultivation==null or cultivation.synchronized(step_day)):
 		step_day=mini(day,step_day+1)
 	if construction.pending_work():step_day=construction.current_day()+1
 	if step_day>day or day<construction.current_day():return {"ok":false,"reason":"Invalid calendar target"}
@@ -224,6 +225,11 @@ func advance(day:int,budget:int=48)->Dictionary:
 	if not construction.pending_work() and construction.current_day()==step_day and (loose==null or (loose.clock==step_day and not loose.pending)) and water_service.clock<step_day:
 		if budget-used<=0:r["pending"]=true;return r
 		var q:Dictionary=water_service.advance_budget(step_day,budget-used)
+		used+=int(q.work);r["work"]=used
+		if not q.complete:r["pending"]=true;return r
+	if cultivation!=null and water_service.clock==step_day and not water_service.pending and not construction.pending_work() and construction.current_day()==step_day and not cultivation.synchronized(step_day):
+		if budget-used<=0:r["pending"]=true;return r
+		var q:Dictionary=cultivation.advance_budget(step_day,budget-used)
 		used+=int(q.work);r["work"]=used
 		if not q.complete:r["pending"]=true;return r
 	if _base_synchronized(step_day) and quotas!=null and not quotas.settled(step_day) and budget-used>0:
@@ -268,13 +274,30 @@ func command_cultivation(ecology,raw:Dictionary,actor_lat:float,actor_lon:float,
 	match raw.get("action"):
 		"plant_hazel":
 			return cultivation.plant(actor_lat,actor_lon,day,ecology)
+		"plant_crop":
+			if raw.get("asset") is String:return cultivation.plant_crop(raw.asset,actor_lat,actor_lon,day,ecology)
 		"harvest_hazel":
+			if raw.get("id") is String and not cultivation.rows.get(raw.id,{}).has("asset"):return cultivation.harvest(raw.id,actor_lat,actor_lon,day)
+		"harvest_plot":
 			if raw.get("id") is String:return cultivation.harvest(raw.id,actor_lat,actor_lon,day)
+		"irrigate_crop":
+			if raw.get("id") is String:return cultivation.irrigate(raw.id,actor_lat,actor_lon,day)
 	return {"ok":false,"reason":"Invalid cultivation command"}
+
+func route_strip_quote(request:Dictionary,day:int)->Dictionary:
+	if (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"pending":true,"reason":"Wait for authoritative living world and workshop boundary","rows":[]}
+	return RouteStrip.quote(self,request,day)
+
+func command_local_cache(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the authoritative world and workshop boundary"}
+	return construction.transfer_local_cache(raw,actor_lat,actor_lon,day)
 
 func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
+	if raw.get("action")=="plan_route_strip":
+		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
+		return RouteStrip.submit(self,raw,expected_day)
 	var cmd:=raw.duplicate(true)
 	if cmd.get("action") in ["quota_set","quota_pause","quota_resume","quota_stop"]:
 		if quotas==null or district!=null:return {"ok":false,"reason":"Repeat rules are available only in the independent manual workshop"}
@@ -630,7 +653,7 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated)->bool:
 	for id in s.jobs:
 		if not str(id).begins_with("BUILDJOB-"):return false
 	for id in s.reservations:
-		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-") and not str(id).begins_with("cultivate:"):return false
+		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-") and not str(id).begins_with("cultivate:") and not str(id).begins_with("cache:"):return false
 	return true
 
 func _restore_validated(data:Dictionary)->Dictionary:
@@ -684,8 +707,8 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if legacy:
 		if not next_water.migrate_empty(int(next_loose.clock)):return {}
 	elif not next_water.restore(raw_water):return {}
-	var next_cultivation=Cultivation.new(world,next_stock,next_construction)
-	if not next_cultivation.restore(data.get("cultivation",{}),int(next_construction.current_day()),data.production):return {}
+	var next_cultivation=Cultivation.new(world,next_stock,next_construction,next_water)
+	if not next_cultivation.restore(data.get("cultivation",{}),int(next_construction.current_day()),data.production,int(next_water.clock)):return {}
 	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation):return {}
 	var next_quota=Quota.new(next_construction,next_stock,TECHS,ERA)
 	var base_settled:bool=not next_construction.pending_work() and not next_stock.is_tick_pending() and next_loose.clock==next_construction.current_day() and not next_loose.pending and next_water.clock==next_construction.current_day() and not next_water.pending

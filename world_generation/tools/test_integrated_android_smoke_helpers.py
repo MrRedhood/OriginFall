@@ -54,6 +54,16 @@ class RuntimeMatrixTests(unittest.TestCase):
         self.assertTrue(mapped.valid_mapped(state,1))
         for bad in ({"mapped_chunks":8},{"planet_seed":"1"},{"source_digest":"b"*64},{"validating":True}):
             self.assertFalse(mapped.valid_mapped({**state,"geographic":{**state["geographic"],**bad}},1))
+    def test_expanded_relief_receipt(self):
+        source="b"*64
+        state={"scene":mapped.SCENE,"canonical_extension":True,"workforce_extension":True,"population":5,"day":1,"pending_days":0,"ids":["1","2","3","4","5"],"names":["Ananya","Ishita","Kavya","Mira","Om"],"terrain_expected":4,"terrain_pending":0,"terrain_matches_plan":True,"visual_nodes":1,"renderer":"gl_compatibility","os":"Android","hash":"a"*64,"geographic":{"bound":True,"validating":False,"source_digest":source,"planet_seed":mapped.SEED,"mapped_chunks":25}}
+        self.assertTrue(mapped.valid_mapped(state,1,source,25))
+        self.assertFalse(mapped.valid_mapped(state,1))
+        receipt={"day":1,"hash":"a"*64,"state_sequence":9,"source_digest":source,"sample_count":6561,"grid_sha256":"c"*64,"rendered_chunks":4,"triangles":2048,"min_m":-8.0,"max_m":50.0}
+        self.assertTrue(mapped.valid_relief(receipt,state,8,source,6561))
+        self.assertFalse(mapped.valid_relief(receipt,state,8,source,2401))
+        self.assertFalse(mapped.valid_relief(receipt,state,9,source,6561))
+        self.assertFalse(mapped.valid_relief({**receipt,"triangles":2560},state,8,source,6561))
     def test_actual_relief_receipt(self):
         state={"day":1,"hash":"a"*64,"terrain_expected":4}
         receipt={"day":1,"hash":"a"*64,"source_digest":mapped.SOURCE,"grid_sha256":"b"*64,"state_sequence":7,"sample_count":2401,"min_m":-10.0,"max_m":12.0,"rendered_chunks":4,"triangles":2048}

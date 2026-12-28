@@ -20,25 +20,28 @@ func run()->void:
  var resource_id:String=manifest.resource_id;var aid:String=manifest.id
  ck(catalog.has_resource(resource_id) and catalog.resource_name(resource_id)==manifest.name,"actual resource identity")
  var recipes=catalog.recipes_for_output(resource_id)
- ck(recipes.size()==5,"exact five real in-game ration alternatives")
+ ck(recipes.size()==7,"exact seven real in-game ration alternatives")
  var expected=manifest.canonical_recipe_ids.duplicate()
  var regional={"camp_ration_walnut":"walnut","camp_ration_hickory_nut":"hickory_nut","camp_ration_pecan":"pecan"}
- expected.append_array(regional.keys());expected.sort()
+ var hut={"forage_hut_pack_hazelnut":"hazelnut","forage_hut_pack_walnut":"walnut"}
+ expected.append_array(regional.keys());expected.append_array(hut.keys());expected.sort()
  var actual:Array=[]
  for r:Dictionary in recipes:
   actual.append(r.id)
-  ck(r.outputs.size()==1 and r.outputs.has(resource_id) and int(r.outputs[resource_id])==4 and r.era=="Stone Age" and r.workstation=="BLD-000031" and r.tech=="food.hearth","unchanged actual game transaction requirement")
+  ck(r.outputs.size()==1 and r.outputs.has(resource_id) and int(r.outputs[resource_id])==(8 if hut.has(r.id) else 4) and r.era=="Stone Age" and r.workstation==("BLD-000130" if hut.has(r.id) else "BLD-000031") and r.tech=="food.hearth","exact actual game transaction requirements for assigned station")
   if r.id=="camp_prepare_dried_fruit_nut_ration":
    ck(r.inputs.size()==2 and int(r.inputs.get("camp_dried_wild_forage",0))==3 and int(r.inputs.get("hazelnut",0))==2 and int(r.loss_units)==1 and int(r.min_hours)==4 and int(r.labor_hours)==4 and int(r.max_workers)==1,"exact dried game-stock transaction")
   elif r.id=="camp_prepare_fresh_fruit_nut_ration":
    ck(r.inputs.size()==3 and int(r.inputs.get("blackberry",0))==4 and int(r.inputs.get("hazelnut",0))==2 and int(r.inputs.get("dry_firewood",0))==1 and int(r.loss_units)==3 and int(r.min_hours)==6 and int(r.labor_hours)==6 and int(r.max_workers)==1,"exact fresh game-stock transaction")
   elif regional.has(r.id):
    ck(r.inputs.size()==2 and int(r.inputs.get("camp_dried_wild_forage",0))==3 and int(r.inputs.get(regional[r.id],0))==2 and int(r.loss_units)==1 and int(r.min_hours)==4 and int(r.labor_hours)==4 and int(r.max_workers)==1,"exact regional finite ration transaction "+r.id)
+  elif hut.has(r.id):
+   ck(r.inputs.size()==2 and int(r.inputs.get("camp_dried_wild_forage",0))==6 and int(r.inputs.get(hut[r.id],0))==3 and int(r.loss_units)==1 and int(r.min_hours)==6 and int(r.labor_hours)==6 and int(r.max_workers)==1,"exact forest hut finite packing transaction "+r.id)
   else:ck(false,"unexpected ration recipe")
- actual.sort();ck(actual==expected,"exact five recipe IDs")
+ actual.sort();ck(actual==expected,"exact seven recipe IDs")
  var profiles=Profiles.new(catalog);var v:Dictionary=profiles.inspect(aid)
  ck(v.resource_id==resource_id and v.name==manifest.name and v.linked_resources.size()==1 and v.linked_resources[0].ends_with("("+resource_id+")"),"exact primary profile, no aliases")
- ck(v.get("visual_alias_resources",[]).is_empty() and v.recipes.size()==5,"one ration profile, five actual recipes")
+ ck(v.get("visual_alias_resources",[]).is_empty() and v.recipes.size()==7 and v.staged_recipe_links.size()==7 and v.find.contains("BLD-000130"),"one ration profile and seven exact routes at two real stations")
  for r in recipes:ck(v.recipes.any(func(line):return str(line).contains(r.name)),"real recipe presentation")
  var txt= ProfilePanel.profile_text(v);ck(txt.contains(v.description) and txt.contains(v.use) and txt.contains(v.acquire) and txt.contains(aid),"player tap profile fields")
  var seen:=false
@@ -73,5 +76,5 @@ func run()->void:
   ck(duplicate!=null and duplicate.mesh==mesh,tier+" independently placeable extracted mesh")
   duplicate.free()
  scene.queue_free()
- print("RATION_GODOT_PASS " if failures==0 else "RATION_GODOT_FAIL ",checks," checks; exact resource profile, icon, five real recipes, 3 independent model tiers")
+ print("RATION_GODOT_PASS " if failures==0 else "RATION_GODOT_FAIL ",checks," checks; exact resource profile, icon, seven real recipes, 3 independent model tiers")
  quit(1 if failures else 0)

@@ -955,6 +955,7 @@ func _setup_workshop()->void:
 	building_presenter.bind(world,workshop.construction)
 	profile_catalog.construction_catalog=workshop.construction
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
+	construction_panel.bind_route_planner(_route_strip_quote)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
@@ -986,6 +987,10 @@ func _open_needs_target(owner_key:String,kind:String,id:String)->bool:
 	construction_panel.show()
 	return true
 
+func _route_strip_quote(request:Dictionary)->Dictionary:
+	if workshop==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"pending":true,"reason":"Wait for the local world and workshop boundary","rows":[]}
+	return workshop.route_strip_quote(request,_current_game_day())
+
 func _workshop_context()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -1010,13 +1015,17 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
-	elif str(cmd.get("action","")) in ["plant_hazel","harvest_hazel"]:
+	elif str(cmd.get("action","")) in ["plant_hazel","harvest_hazel","plant_crop","harvest_plot","irrigate_crop"]:
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
 		result=workshop.command_cultivation(living.ecology,cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 		if result.ok:
 			living.message=str(result.reason)
 			cultivation_last_refresh=-1000
+	elif str(cmd.get("action","")) in ["cache_deposit","cache_retrieve"]:
+		var ctx:=_workshop_context()
+		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
+		result=workshop.command_local_cache(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action",""))=="collect_rainwater":
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
@@ -1050,7 +1059,9 @@ func _show_site_quote(quote:Dictionary)->void:
 	if site_footprint==null:return
 	if not construction_panel.visible or map_open or worker!=null or quote.is_empty():
 		site_footprint.clear();return
-	site_footprint.show_quote(world,quote,day)
+	if quote.has("strip"):
+		site_footprint.show_strip(world,quote.strip,day)
+	else:site_footprint.show_quote(world,quote,day)
 
 func _toggle_workshop()->void:
 	if workshop==null or not workshop.ready:return
@@ -1061,9 +1072,11 @@ func _toggle_workshop()->void:
 	construction_panel.visible=not construction_panel.visible
 	if construction_panel.visible:construction_panel.refresh()
 
-func _cultivation_species_mesh()->Mesh:
-	var file:String=binds.get("PLT-000027","")
-	var mesh:=_cached_mesh("PLT-000027",file)
+func _cultivation_species_mesh(asset:String="PLT-000027",stage:String="R1")->Mesh:
+	if asset not in ["PLT-000027","PLT-000008","PLT-000005"] or stage not in ["R1","seedling"]:return null
+	var file:String=binds.get(asset,"")
+	if file.is_empty():return null
+	var mesh:=_cached_mesh(asset,file,asset+"_"+stage)
 	if mesh==null and not pack_cache.has(file):_request_decoration_pack(file)
 	return mesh
 
@@ -1188,6 +1201,7 @@ func _process_workshop()->void:
 				building_presenter.bind(world,workshop.construction)
 				profile_catalog.construction_catalog=workshop.construction
 				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
+				construction_panel.bind_route_planner(_route_strip_quote)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})

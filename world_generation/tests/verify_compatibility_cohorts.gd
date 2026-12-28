@@ -94,11 +94,14 @@ func run()->void:
 	changed=body.duplicate(true);changed.source_sha256="f".repeat(64)
 	h=Cohorts.decode(raw,Catalog.COMPAT_SHA256,changed,recipe_map(changed))
 	check(h.approved.is_empty(),"Historical source digest mutation rejects all")
-	changed=body.duplicate(true);changed.recipes[-1].min_hours+=1
+	changed=body.duplicate(true)
+	for r in changed.recipes:
+		if r.id=="camp_dry_blueberry":r.min_hours+=1
 	h=Cohorts.decode(raw,Catalog.COMPAT_SHA256,changed,recipe_map(changed))
 	check(h.approved.size()==7 and not h.approved.has(m.ancestors[7].digest),"Newest recipe mutation rejects only 500")
 	# Real production from exact 500 before an additive fixture catalog.
-	var p=Production.new(current)
+	var historic500=Catalog.new("res://tests/fixtures/production_catalog_500.json")
+	var p=Production.new(historic500)
 	check(p.credit_external("blueberry",12,"fixture:fruit") and p.credit_external("dry_firewood",2,"fixture:fuel") and p.start("camp_dry_blueberry","job:500","BLD-000031",["food.hearth"],1,"Stone Age","station:0"),"500 actual production pending")
 	advance(p,24,1)
 	var saved:Dictionary=JSON.parse_string(json_text(p.snapshot()))
@@ -107,14 +110,20 @@ func run()->void:
 	var fictional_record:Dictionary=future.resources.blueberry.duplicate(true);fictional_record.id="qa_future_stock";fictional_record.name="QA future fixture stock";future.resources.qa_future_stock=fictional_record
 	var path:="user://cohort_future_500_fixture.json";write_catalog(path,future)
 	var upgraded=Catalog.new(path);var p2=Production.new(upgraded)
-	check(upgraded.valid and upgraded.accepts_save_digest(current.digest) and not upgraded.save_resource_allowed(current.digest,"qa_future_stock"),"500 exact saved catalog accepted after additive fixture")
+	check(upgraded.valid and upgraded.accepts_save_digest(historic500.digest) and not upgraded.save_resource_allowed(historic500.digest,"qa_future_stock"),"500 exact saved catalog accepted after additive fixture")
 	check(p2.restore(saved) and same(p.snapshot(),p2.snapshot()),"500 exact partial production save")
 	advance(p,49,1);advance(p2,49,100)
 	check(same(p.snapshot(),p2.snapshot()) and p2.audit().valid,"500 deterministic different-budget replay")
 	var forgery=Production.new(upgraded)
 	check(forgery.credit_external("qa_future_stock",1,"fixture:new"),"Future fixture stock")
-	var forged:Dictionary=forgery.snapshot();forged.catalog_digest=current.digest
+	var forged:Dictionary=forgery.snapshot();forged.catalog_digest=historic500.digest
 	check(not p2.restore(forged),"Future stock cannot masquerade as 500 save")
+	# A real newly introduced forest-workplace receipt must not be
+	# accepted as a historical 500-catalog pending job.
+	var new_recipe=Production.new(current)
+	check(new_recipe.credit_external("oak_branch",8,"fixture:new_camp_feedstock") and new_recipe.start("wood_camp_bundle_oak_branch","fixture:505","BLD-000121",["wood.basic"],1,"Stone Age","station:new_camp"),"New exact forest workplace production fixture")
+	var forged_recipe:Dictionary=new_recipe.snapshot();forged_recipe.catalog_digest=historic500.digest
+	check(not Production.new(current).restore(forged_recipe),"505 forest recipe cannot masquerade as 500 save")
 	# Build future-size cohorts: 56 simulated ordered additive release documents.
 	# Structural sharing on this test harness keeps fixture copies shallow.
 	var size_start:=Time.get_ticks_usec()

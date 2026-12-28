@@ -1,7 +1,9 @@
 class_name OriginFallConstructionPanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const BasketPanel=preload("res://game/scripts/local_basket_panel.gd")
 const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
+const RoutePanel=preload("res://game/scripts/route_strip_panel.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
@@ -30,6 +32,8 @@ var _def_picker:OptionButton
 var _orientation_picker:OptionButton
 var _orientation_deg:=0
 var _path_snap:CheckBox
+var _route_strip_panel
+var _route_quote_provider:Callable
 var _snap_cache_key:Array=[]
 var _snap_cache:Dictionary={}
 var _instance_picker:OptionButton
@@ -72,6 +76,9 @@ signal site_preview_changed(quote:Dictionary)
 var _set_crew:Button
 var _cancel:Button
 var _repair:Button
+var _basket_panel
+var _basket_poll_elapsed:=0.0
+var _basket_poll_key:Array=[]
 var _water_label:RichTextLabel
 var _collect_water:Button
 var _start:Button
@@ -96,6 +103,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 	var next_revision:=int(authority.view_binding_revision()) if authority.has_method("view_binding_revision") else -1
 	if authority!=_authority or production!=_production or next_revision!=_binding_revision or context_provider!=_context:
 		_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
+		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
 	_binding_revision=next_revision
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
@@ -124,6 +132,7 @@ func _reject_binding()->bool:
 	_defs=[];_all_defs=[];_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
 	_current_def="";_current_instance="";_current_recipe="";_current_job="";_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
 	_forget_review();_preview_cancelled=false
+	if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
 	_last_ok=false;_last_message="Workshop owner changed; reconnect the current world."
 	if not _ready_ui:return false
 	_condition.disabled=true
@@ -134,6 +143,7 @@ func _reject_binding()->bool:
 	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
 	if _quota_panel!=null:_quota_panel.hide()
+	if _basket_panel!=null:_basket_panel.update_view({})
 	_message.text=_last_message;_message.add_theme_color_override("font_color",UITheme.WARNING)
 	site_preview_changed.emit({})
 	return false
@@ -156,7 +166,9 @@ func _option(parent:Container,callback:Callable)->OptionButton:
 
 func _switch_tab(index:int)->void:
 	if index<0 or index>=_tab_pages.size():return
-	if index!=_active_tab:_forget_review()
+	if index!=_active_tab:
+		_forget_review()
+		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 	_active_tab=index
 	for i in _tab_pages.size():
 		_tab_pages[i].visible=i==index
@@ -213,6 +225,10 @@ func _build_ui()->void:
 		_orientation_picker.select(next);_select_orientation(next))
 	_path_snap=CheckBox.new();_path_snap.text="Snap to nearby path edge";_path_snap.custom_minimum_size.y=42;_path_snap.button_pressed=true;_path_snap.hide();col.add_child(_path_snap)
 	_path_snap.toggled.connect(func(_enabled):_forget_review();_refresh_site())
+	_route_strip_panel=RoutePanel.new();col.add_child(_route_strip_panel)
+	_route_strip_panel.configure(_site_context,_ctx,_send)
+	_route_strip_panel.mode_changed.connect(_refresh_site)
+	_route_strip_panel.quote_changed.connect(func(quote):site_preview_changed.emit(quote))
 	_site_label=_info(col,70)
 	_clearance_picker=_option(col,_select_clearance)
 	_clearance_detail=_info(col,42)
@@ -230,6 +246,7 @@ func _build_ui()->void:
 	_heading(col,"Construction & maintenance")
 	_instance_picker=_option(col,_select_instance)
 	_work_label=_info(col,70)
+	_basket_panel=BasketPanel.new();col.add_child(_basket_panel);_basket_panel.configure(_send)
 	_project_progress=ProgressBar.new();_project_progress.min_value=0;_project_progress.max_value=100;_project_progress.show_percentage=true;_project_progress.custom_minimum_size.y=18;col.add_child(_project_progress);_project_progress.hide()
 	var workers_row:=HBoxContainer.new();col.add_child(workers_row)
 	var wl:=Label.new();wl.text="Work crew";workers_row.add_child(wl)
@@ -263,6 +280,16 @@ func _build_ui()->void:
 	_stock_reference.disabled=true
 	_button(col,"Refresh",refresh)
 	_switch_tab(0)
+
+func set_mobile_touch_style(height:float,font:int)->void:
+	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
+	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
+
+func bind_route_planner(provider:Callable)->void:
+	_route_quote_provider=provider
+	if _route_strip_panel!=null:
+		_route_strip_panel.bind_provider(provider)
+		_refresh_site()
 
 func _ctx()->Dictionary:
 	if not _guard_binding() or not _context.is_valid():return {}
@@ -405,6 +432,7 @@ func _preview_visibility_changed()->void:
 	if not _ready_ui:return
 	_forget_review()
 	if not is_visible_in_tree():
+		if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
 		_site_boundary_wait=false;_place.disabled=true;_clearance_button.disabled=true;site_preview_changed.emit({})
 	else:
 		_preview_cancelled=false
@@ -417,6 +445,14 @@ func _toggle_site_preview()->void:
 	_refresh_site()
 
 func _process(delta:float)->void:
+	if is_visible_in_tree() and _active_tab==1 and _binding_current() and _basket_panel.visible:
+		_basket_poll_elapsed+=delta
+		if _basket_poll_elapsed>=0.5:
+			_basket_poll_elapsed=0.0
+			var c:=_ctx()
+			var key:Array=[c.get("lat"),c.get("lon"),c.get("day"),c.get("quota_boundary")]
+			if key!=_basket_poll_key:_refresh_cache()
+	if _route_strip_panel!=null and _route_strip_panel.active:return
 	if not is_visible_in_tree() or _active_tab!=0 or _preview_cancelled or _current_def.is_empty() or not _ready_ui or not _guard_binding():return
 	_site_poll_elapsed+=delta
 	if _site_poll_elapsed<SITE_POLL_SECONDS:return
@@ -456,6 +492,14 @@ func _refresh_site()->void:
 	_preview_action.text="Resume preview" if _preview_cancelled else "Cancel preview"
 	_clearance_rows=[]
 	_path_snap.visible=Footpath.is_route(_current_def) and not _preview_cancelled and _active_tab==0 and is_visible_in_tree()
+	if _route_strip_panel!=null:
+		_route_strip_panel.select_definition(_current_def,_orientation_deg,not _preview_cancelled and _active_tab==0 and is_visible_in_tree())
+		if _route_strip_panel.active:
+			_forget_review();_place.disabled=true;_condition.disabled=true
+			_clearance_rows=[];_clearance_picker.hide();_clearance_detail.hide();_clearance_button.hide();_clearance_button.disabled=true
+			_site_label.text="Connected route preview active. Endpoints are fixed after review; cancel to resume a single blueprint."
+			_preview_action.disabled=true
+			return
 	_clearance_picker.hide()
 	_clearance_detail.hide()
 	_clearance_button.hide()
@@ -525,8 +569,20 @@ func _refresh_site()->void:
 	_place.text="Plan with caution" if str(a.get("result",""))=="conditional" and bool(a.ok) else "Plan blueprint"
 	_place.disabled=not bool(a.ok) or _authority.pending_work()
 
+func _refresh_cache()->void:
+	if _basket_panel==null:return
+	var c:=_ctx()
+	_basket_poll_key=[c.get("lat"),c.get("lon"),c.get("day"),c.get("quota_boundary")]
+	if _current_instance.is_empty() or not _authority.has_method("local_cache_view") or not c.has("lat") or not c.has("lon") or not _authority.has_method("get_instance") or _authority.get_instance(_current_instance).get("definition_id")!="BLD-000021":
+		_basket_panel.update_view({});return
+	var view:Dictionary=_authority.local_cache_view(_current_instance,float(c.lat),float(c.lon),int(c.get("day",_authority.current_day())))
+	if not view.is_empty() and not c.get("quota_boundary",true):
+		view["ready"]=false;view["reason"]="Wait for the current workshop day to finish."
+	_basket_panel.update_view(view)
+
 func _refresh_instance()->void:
 	if not _guard_binding():return
+	_refresh_cache()
 	_project_progress.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _current_instance.is_empty():
@@ -664,6 +720,8 @@ func _send(action:Dictionary)->void:
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
+	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve"]:_last_message=str(r.get("reason","Storage transfer accepted."))
+	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))
 	if _last_ok and str(action.action)=="collect_rainwater":_last_message="Collected %d raw rainwater units (not potable)."%int(r.get("units",0))
 	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."
 	if r.has("instance"):_current_instance=str(r.instance.id)
@@ -718,9 +776,9 @@ func select_active_job(id:String)->bool:
 # No project/recipe start, crew assignment or dispatch happens here.
 func focus_queue_item(kind:String,id:String)->bool:
 	if not _guard_binding():return false
-	if kind=="project":
+	if kind in ["project","cache"]:
 		var b:Dictionary=_authority.get_instance(id)
-		if b.is_empty() or b.status=="cancelled":return false
+		if b.is_empty() or b.status=="cancelled" or (kind=="cache" and b.definition_id!="BLD-000021"):return false
 		refresh()
 		if not select_building_instance(id):return false
 		_switch_tab(1);return true

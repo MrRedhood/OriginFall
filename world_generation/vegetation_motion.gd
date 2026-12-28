@@ -5,6 +5,13 @@ const WIND_SHADER=preload("res://vegetation_wind.gdshader")
 # A cached mesh can be evicted while a live MultiMesh still references it.
 # Weak refs preserve weather updates without retaining evicted geometry.
 var _active_motion_meshes:Dictionary={}
+# Pre-index only materials created by this motion owner. Both registry lists
+# are weak, so a dropped mesh/texture set is never retained by presentation.
+var _motion_materials:Dictionary={}
+var _weather_dirty:Dictionary={} # new or explicitly overridden live meshes
+var _last_wind:float=-INF
+var _last_direction:=Vector2(INF,INF)
+var _last_enabled:Variant=null
 var _last_season:=Vector2(-1,-1)
 const AUTUMN_PIGMENT={
 	"gold":Vector3(1.42,.82,.24),"copper":Vector3(1.38,.53,.20),"red":Vector3(1.62,.39,.22)
@@ -24,7 +31,7 @@ func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1", geometric_r
 	var response: Vector3=RESPONSE.get(binding.kind,RESPONSE.herb)
 	if binding.form in ["tree_baobab","giant_sequoia","ironroot_tree"]:response.x*=.55
 	if binding.form in ["willow","reed","mistcap_reed"]:response.x*=1.25
-	var motion_enabled:=false
+	var motion_materials:Array[WeakRef]=[]
 	for s in range(mesh.get_surface_count()):
 		var original=source.surface_get_material(s)
 		if not original is StandardMaterial3D:continue
@@ -53,8 +60,12 @@ func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1", geometric_r
 		mat.set_shader_parameter("response_exponent",response.y)
 		mat.set_shader_parameter("flutter",response.z)
 		mesh.surface_set_material(s,mat)
-		motion_enabled=true
-	if motion_enabled:_active_motion_meshes[mesh.get_instance_id()]=weakref(mesh)
+		motion_materials.append(weakref(mat))
+	if not motion_materials.is_empty():
+		var identity:=mesh.get_instance_id()
+		_active_motion_meshes[identity]=weakref(mesh)
+		_motion_materials[identity]=motion_materials
+		_weather_dirty[identity]=true # new material set has not seen shared wind
 	return mesh
 
 # Local-year day is a render input calculated by the existing deterministic
@@ -74,7 +85,16 @@ func update_weather(mesh: Mesh, weather: Dictionary, visual_seconds: float, enab
 	var wind:=clampf(float(weather.get("wind_m_s",0.0)),0,45)
 	var bearing:=float(weather.get("wind_bearing_rad",0.0))
 	var season:=seasonal_appearance(weather)
-	_apply_weather(mesh,wind,Vector2(sin(bearing),-cos(bearing)),fposmod(visual_seconds,4096.0),enabled,season,true)
+	var direction:=Vector2(sin(bearing),-cos(bearing))
+	# The rare explicit per-mesh update retains the old full behavior. Mark
+	# an override dirty so the next common pass restores exact shared wind
+	# even when the global weather itself did not change.
+	_apply_weather(mesh,wind,direction,fposmod(visual_seconds,4096.0),enabled,season,true)
+	if mesh!=null:
+		var identity:=mesh.get_instance_id()
+		if _active_motion_meshes.has(identity) and _active_motion_meshes[identity].get_ref()==mesh:
+			if wind!=_last_wind or direction!=_last_direction or enabled!=_last_enabled:_weather_dirty[identity]=true
+			else:_weather_dirty.erase(identity)
 	if season!=_last_season:_last_season=Vector2(-1,-1)
 
 func update_active_weather(weather: Dictionary, visual_seconds:float, enabled:bool=true)->void:
@@ -85,15 +105,40 @@ func update_active_weather(weather: Dictionary, visual_seconds:float, enabled:bo
 	var seconds:=fposmod(visual_seconds,4096.0)
 	var season:=seasonal_appearance(weather)
 	var season_changed:=season!=_last_season
-	_last_season=season
+	var direction_changed:=direction!=_last_direction
+	var wind_changed:=wind!=_last_wind
+	var enabled_changed:bool=enabled!=_last_enabled
+	_last_season=season;_last_direction=direction;_last_wind=wind;_last_enabled=enabled
+	# Most rendered frames only advance the existing explicit shader clock.
+	# No per-mesh comparison, surface material lookup, or unchanged uniform
+	# write is needed until shared weather or a dirty/new mesh changes.
+	var time_only:=not (direction_changed or wind_changed or enabled_changed or season_changed) and _weather_dirty.is_empty()
 	for id in _active_motion_meshes.keys():
-		var mesh:=_active_motion_meshes[id].get_ref() as Mesh
-		if mesh==null:
-			_active_motion_meshes.erase(id)
+		if _active_motion_meshes[id].get_ref()==null:
+			_active_motion_meshes.erase(id);_motion_materials.erase(id);_weather_dirty.erase(id)
 			continue
-		_apply_weather(mesh,wind,direction,seconds,enabled,season,season_changed)
+		var materials:Array=_motion_materials[id]
+		if time_only:
+			for ref in materials:
+				var mat:=ref.get_ref() as ShaderMaterial
+				if mat!=null:mat.set_shader_parameter("visual_seconds",seconds)
+			continue
+		var dirty:=_weather_dirty.has(id)
+		for ref in materials:
+			var mat:=ref.get_ref() as ShaderMaterial
+			if mat==null:continue
+			if dirty or direction_changed:mat.set_shader_parameter("wind_direction",direction)
+			if dirty or wind_changed:mat.set_shader_parameter("wind_m_s",wind)
+			# Never suppress visual time, including when simulation is paused.
+			mat.set_shader_parameter("visual_seconds",seconds)
+			if dirty or enabled_changed:mat.set_shader_parameter("moving",enabled)
+			if season_changed and mat.get_shader_parameter("seasonal_canopy"):
+				mat.set_shader_parameter("canopy_fraction",season.x)
+				mat.set_shader_parameter("autumn_amount",season.y)
+		if dirty:_weather_dirty.erase(id)
 
 func _apply_weather(mesh:Mesh,wind:float,direction:Vector2,seconds:float,enabled:bool,season:Vector2,season_changed:bool)->void:
+	if mesh==null:return
 	for s in range(mesh.get_surface_count()):
 		var mat=mesh.surface_get_material(s)
 		if not mat is ShaderMaterial or mat.shader!=WIND_SHADER:continue

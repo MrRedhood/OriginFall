@@ -25,6 +25,10 @@ var _surface:=PackedByteArray()
 var _woodland:=PackedByteArray()
 var _source_digest:=""
 var datum_m:=0.0
+var _side:=SIDE
+var _min_m:=MIN_M
+var _max_m:=MAX_M
+var _extent:=1
 
 static func enrich(verify:Callable)->Dictionary:
 	var result:Dictionary=verify.call()
@@ -36,28 +40,31 @@ static func enrich(verify:Callable)->Dictionary:
 	var sample:Dictionary=planet.sample(lat,lon,0)
 	var datum:=float(sample.get("height",NAN))
 	if not is_finite(datum):return Binding._error("Actual relief datum unavailable")
-	var heights:=PackedFloat32Array();heights.resize(SIDE*SIDE)
-	var surface:=PackedByteArray();surface.resize(SIDE*SIDE*4)
-	var woodland:=PackedByteArray();woodland.resize(SIDE*SIDE)
-	for z in SIDE:
-		for x in SIDE:
+	var extent:=2 if r.get("schema")==2 else 1
+	var side:=(2*extent+1)*CHUNK_STEPS+1
+	var min_m:=-extent*3200
+	var heights:=PackedFloat32Array();heights.resize(side*side)
+	var surface:=PackedByteArray();surface.resize(side*side*4)
+	var woodland:=PackedByteArray();woodland.resize(side*side)
+	for z in side:
+		for x in side:
 			# A native cell centre is rendered at +50m from its edge. The
 			# chart anchor is centre (0,0), never the renderer's corner.
-			var geo:=planet.geodesic(lat,lon,float(MIN_M+x*STEP)-HALF_CELL,-(float(MIN_M+z*STEP)-HALF_CELL))
+			var geo:=planet.geodesic(lat,lon,float(min_m+x*STEP)-HALF_CELL,-(float(min_m+z*STEP)-HALF_CELL))
 			var actual:=planet.sample(geo[0],geo[1],0)
 			var h:=float(actual.get("height",NAN))
 			if not is_finite(h) or absf(h)>230000.0:return Binding._error("Actual relief sample unavailable")
-			heights[z*SIDE+x]=h-datum
-			var dry:bool=actual.get("water","")=="none" and actual.get("biome",-1) in [1,2,3,4]
+			heights[z*side+x]=h-datum
+			var dry:bool=actual.get("water","")=="none" and actual.get("biome",-1) in ([1,2,3,4,6,9,11,12] if extent==2 else [1,2,3,4])
 			var moisture:=float(actual.get("soil_moisture",NAN))
 			var palette:Variant=actual.get("surface_color")
-			var at:=(z*SIDE+x)*4
+			var at:=(z*side+x)*4
 			if dry and int(actual.biome) in [1,2,3]:
 				var mask:=WOODLAND_FOREST
 				if int(actual.get("forest_id",0))>0:mask|=WOODLAND_NAMED
 				if int(actual.biome)==3:mask|=WOODLAND_CONIFER
 				for model in actual.get("vegetation_pool",[]):mask|=int(WOODLAND_POOL.get(int(model),0))
-				woodland[z*SIDE+x]=mask
+				woodland[z*side+x]=mask
 			if dry and palette is Color and is_finite(moisture) and moisture>=0.0 and moisture<=1.0:
 				surface[at]=roundi(clampf(palette.r,0.0,1.0)*255)
 				surface[at+1]=roundi(clampf(palette.g,0.0,1.0)*255)
@@ -72,7 +79,10 @@ static func enrich(verify:Callable)->Dictionary:
 func bind(result:Dictionary,digest:String)->bool:
 	_heights.clear();_surface.clear();_woodland.clear();_source_digest=""
 	var r:Variant=result.get("presentation_relief")
-	if not r is Dictionary or digest.is_empty() or r.get("source_digest")!=digest or not r.get("heights") is PackedFloat32Array or r.heights.size()!=SIDE*SIDE or not r.get("surface_rgba") is PackedByteArray or r.surface_rgba.size()!=SIDE*SIDE*4 or not r.get("woodland") is PackedByteArray or r.woodland.size()!=SIDE*SIDE or not is_finite(float(r.get("datum_m",NAN))):return false
+	var receipt:Variant=result.get("receipt",{})
+	var extent:=2 if receipt is Dictionary and receipt.get("schema")==2 else 1
+	var side:=(2*extent+1)*CHUNK_STEPS+1
+	if not r is Dictionary or digest.is_empty() or r.get("source_digest")!=digest or not r.get("heights") is PackedFloat32Array or r.heights.size()!=side*side or not r.get("surface_rgba") is PackedByteArray or r.surface_rgba.size()!=side*side*4 or not r.get("woodland") is PackedByteArray or r.woodland.size()!=side*side or not is_finite(float(r.get("datum_m",NAN))):return false
 	for h in r.heights:
 		if not is_finite(h) or absf(h)>460000.0:return false
 	for i in range(3,r.surface_rgba.size(),4):
@@ -81,17 +91,18 @@ func bind(result:Dictionary,digest:String)->bool:
 		var mask:int=r.woodland[i]
 		if mask>127 or (mask!=0 and ((mask&WOODLAND_FOREST)==0 or r.surface_rgba[i*4+3]<64)):return false
 	_heights=r.heights;_surface=r.surface_rgba;_woodland=r.woodland;_source_digest=digest;datum_m=float(r.datum_m)
+	_extent=extent;_side=side;_min_m=-extent*3200;_max_m=(extent+1)*3200
 	return true
 
-func is_bound()->bool:return _heights.size()==SIDE*SIDE and _surface.size()==SIDE*SIDE*4 and _woodland.size()==SIDE*SIDE
+func is_bound()->bool:return _heights.size()==_side*_side and _surface.size()==_side*_side*4 and _woodland.size()==_side*_side
 func digest()->String:return _source_digest
 
-func _h(x:int,z:int)->float:return _heights[z*SIDE+x]
+func _h(x:int,z:int)->float:return _heights[z*_side+x]
 
 func height_at(x:float,z:float)->float:
-	if not is_bound() or not is_finite(x) or not is_finite(z) or x<MIN_M or x>MAX_M or z<MIN_M or z>MAX_M:return 0.0
-	var gx:=(x-MIN_M)/STEP;var gz:=(z-MIN_M)/STEP
-	var ix:=mini(floori(gx),SIDE-2);var iz:=mini(floori(gz),SIDE-2)
+	if not is_bound() or not is_finite(x) or not is_finite(z) or x<_min_m or x>_max_m or z<_min_m or z>_max_m:return 0.0
+	var gx:=(x-_min_m)/STEP;var gz:=(z-_min_m)/STEP
+	var ix:=mini(floori(gx),_side-2);var iz:=mini(floori(gz),_side-2)
 	var u:=gx-ix;var v:=gz-iz
 	# Exactly the same diagonal and barycentric planes used by mesh().
 	var a:=_h(ix,iz);var b:=_h(ix+1,iz);var c:=_h(ix,iz+1);var d:=_h(ix+1,iz+1)
@@ -101,15 +112,15 @@ func height_at(x:float,z:float)->float:
 # Exact supported grid mask at the corners (diagnostic); conservative
 # intersection of all four points is the only interior eligibility.
 func woodland_vertex(x:int,z:int)->int:
-	if not is_bound() or x<0 or z<0 or x>=SIDE or z>=SIDE:return 0
-	return int(_woodland[z*SIDE+x])
+	if not is_bound() or x<0 or z<0 or x>=_side or z>=_side:return 0
+	return int(_woodland[z*_side+x])
 
 func woodland_at(x:float,z:float)->int:
-	if not is_bound() or not is_finite(x) or not is_finite(z) or x<MIN_M or x>MAX_M or z<MIN_M or z>MAX_M:return 0
-	var ix:=mini(floori((x-MIN_M)/STEP),SIDE-2)
-	var iz:=mini(floori((z-MIN_M)/STEP),SIDE-2)
-	var at:=iz*SIDE+ix
-	return int(_woodland[at])&int(_woodland[at+1])&int(_woodland[at+SIDE])&int(_woodland[at+SIDE+1])
+	if not is_bound() or not is_finite(x) or not is_finite(z) or x<_min_m or x>_max_m or z<_min_m or z>_max_m:return 0
+	var ix:=mini(floori((x-_min_m)/STEP),_side-2)
+	var iz:=mini(floori((z-_min_m)/STEP),_side-2)
+	var at:=iz*_side+ix
+	return int(_woodland[at])&int(_woodland[at+1])&int(_woodland[at+_side])&int(_woodland[at+_side+1])
 
 func woodland_snapshot()->Dictionary:
 	if not is_bound():return {}
@@ -122,8 +133,8 @@ func woodland_snapshot()->Dictionary:
 	return {"forest_vertices":forest,"named_vertices":named,"pool_vertices":match_pool,"sha256":_woodland.hex_encode().sha256_text()}
 
 func surface_at_vertex(x:int,z:int)->Color:
-	if not is_bound() or x<0 or x>=SIDE or z<0 or z>=SIDE:return Color(0.45,0.43,0.38,0)
-	var i:=(z*SIDE+x)*4
+	if not is_bound() or x<0 or x>=_side or z<0 or z>=_side:return Color(0.45,0.43,0.38,0)
+	var i:=(z*_side+x)*4
 	return Color8(_surface[i],_surface[i+1],_surface[i+2],_surface[i+3])
 
 func surface_snapshot()->Dictionary:
@@ -132,19 +143,19 @@ func surface_snapshot()->Dictionary:
 	for i in range(3,_surface.size(),4):
 		if _surface[i]>=64:
 			dry+=1;lo=mini(lo,_surface[i]);hi=maxi(hi,_surface[i])
-	return {"dry":dry,"masked":SIDE*SIDE-dry,"min_moisture":float(lo-64)/191.0 if dry>0 else 0.0,"max_moisture":float(hi-64)/191.0 if dry>0 else 0.0,"sha256":_surface.hex_encode().sha256_text()}
+	return {"dry":dry,"masked":_side*_side-dry,"min_moisture":float(lo-64)/191.0 if dry>0 else 0.0,"max_moisture":float(hi-64)/191.0 if dry>0 else 0.0,"sha256":_surface.hex_encode().sha256_text()}
 
 func normal_at(x:int,z:int)->Vector3:
-	var xl:=maxi(0,x-1);var xr:=mini(SIDE-1,x+1)
-	var zl:=maxi(0,z-1);var zr:=mini(SIDE-1,z+1)
+	var xl:=maxi(0,x-1);var xr:=mini(_side-1,x+1)
+	var zl:=maxi(0,z-1);var zr:=mini(_side-1,z+1)
 	var dx:=(_h(xr,z)-_h(xl,z))/float((xr-xl)*STEP)
 	var dz:=(_h(x,zr)-_h(x,zl))/float((zr-zl)*STEP)
 	return Vector3(-dx,1,-dz).normalized()
 
 func mesh(chunk:Vector2i)->ArrayMesh:
-	if not is_bound() or chunk.x< -1 or chunk.x>1 or chunk.y< -1 or chunk.y>1:return null
+	if not is_bound() or chunk.x< -_extent or chunk.x>_extent or chunk.y< -_extent or chunk.y>_extent:return null
 	var vs:=PackedVector3Array();var ns:=PackedVector3Array();var idx:=PackedInt32Array();var colors:=PackedColorArray()
-	var base:=(chunk+Vector2i.ONE)*CHUNK_STEPS
+	var base:=(chunk+Vector2i.ONE*_extent)*CHUNK_STEPS
 	for z in CHUNK_STEPS+1:
 		for x in CHUNK_STEPS+1:
 			vs.append(Vector3(x*STEP-1600,_h(base.x+x,base.y+z),z*STEP-1600))

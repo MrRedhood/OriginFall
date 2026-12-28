@@ -9,6 +9,8 @@ var orientation_marker:MeshInstance3D
 var _material:StandardMaterial3D
 var current:Dictionary={}
 var updates:=0
+var _strip_markers:Array[Node3D]=[]
+const MAX_STRIP_SEGMENTS:=8
 
 func _ready()->void:
 	marker=MeshInstance3D.new();marker.name="QuotedSiteOutline";marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -21,8 +23,29 @@ func clear()->void:
 	current={}
 	if is_instance_valid(marker):marker.hide()
 	if is_instance_valid(orientation_marker):orientation_marker.hide()
+	for outline in _strip_markers:
+		if is_instance_valid(outline):outline.clear();outline.hide()
+
+func show_strip(world,rows:Array,day:int)->bool:
+	if rows.is_empty() or rows.size()>MAX_STRIP_SEGMENTS:
+		clear();return false
+	if is_instance_valid(marker):marker.hide()
+	if is_instance_valid(orientation_marker):orientation_marker.hide()
+	while _strip_markers.size()<rows.size():
+		var outline:Node3D=get_script().new()
+		add_child(outline);_strip_markers.append(outline)
+	for i in _strip_markers.size():
+		var outline=_strip_markers[i]
+		if i>=rows.size():outline.clear();outline.hide();continue
+		if not rows[i] is Dictionary or not outline.show_quote(world,rows[i],day):
+			clear();return false
+		outline.show()
+	current={"strip":rows.duplicate(true),"day":day,"seed":str(world.world_seed)};updates+=1
+	return true
 
 func show_quote(world,quote:Dictionary,day:int)->bool:
+	for outline in _strip_markers:
+		if is_instance_valid(outline):outline.clear();outline.hide()
 	if marker==null or world==null or not quote.get("lat") is float or not quote.get("lon") is float or not quote.get("status") in COLORS or not quote.get("orientation_deg") in [0,90,180,270]:
 		clear();return false
 	var w:=float(quote.get("width_m",0));var d:=float(quote.get("depth_m",0))

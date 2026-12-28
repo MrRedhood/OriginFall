@@ -49,18 +49,21 @@ func start_world(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
 func _active_seed()->String:
 	return str(geographic_binding.metadata.planet_seed) if geographic_binding.is_bound() else _seed.text
 
+func _expansion_seed()->String:return _active_seed()
+func _expansion_directory()->String:return Expanded.directory_for(_active_seed(),true)
+
 func _resolve_directory(directory:String)->String:
-	return Generated.directory_for(_active_seed()) if directory.is_empty() else directory
+	return (_expansion_directory() if session.local_terrain_schema==2 else Generated.directory_for(_active_seed())) if directory.is_empty() else directory
 
 func _reserved_directory(directory:String)->bool:
 	var clean:=directory.simplify_path()
-	for reserved in ["user://native_canonical",Binding.SAVE_ROOT]:
+	for reserved in ["user://native_canonical",Binding.SAVE_ROOT,Expanded.FIXED_SAVE_ROOT]:
 		var protected_root:=ProjectSettings.globalize_path(reserved).simplify_path()
 		if clean==protected_root or clean.begins_with(protected_root+"/"):return true
 	return false
 
 func load_world(directory:String="")->Dictionary:
-	var resolved:=_resolve_directory(directory)
+	var resolved:=Generated.directory_for(_active_seed()) if directory.is_empty() else directory
 	if _geo_worker!=null or _leaving or resolved.is_empty() or _reserved_directory(resolved):return {"ok":false,"reason":"Separate seeded checkpoint unavailable or verification busy"}
 	var seed:=Generated.load_manifest_seed(resolved)
 	if seed.is_empty() or seed!=_active_seed():
@@ -70,7 +73,7 @@ func load_world(directory:String="")->Dictionary:
 
 func save_world(directory:String="")->Dictionary:
 	var resolved:=_resolve_directory(directory)
-	if resolved.is_empty() or _reserved_directory(resolved):return {"ok":false,"reason":"Seeded checkpoint directory unavailable or reserved"}
+	if resolved.is_empty() or _reserved_directory(resolved) or (session.local_terrain_schema==2 and resolved.simplify_path()==Generated.directory_for(_active_seed()).simplify_path()):return {"ok":false,"reason":"Seeded checkpoint directory unavailable or reserved"}
 	return super.save_world(resolved)
 
 func _save_and_leave(directory:String="")->void:

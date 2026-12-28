@@ -20,6 +20,8 @@ var resident_profile_queries:=0
 var _resident_cache_key:=""
 var _resident_cache:Dictionary={}
 var local_terrain_hash: String=""
+var local_terrain_schema:=1
+var _source_fault:=false
 var _local_chunks:Dictionary={}
 
 static func available()->bool:
@@ -35,17 +37,41 @@ static func local_terrain_available()->bool:
 	var result:Variant=JSON.parse_string(bridge.call("request","terrain_contract"))
 	return result is Dictionary and result.get("ok",false) and result.get("schema")==1
 
+static func local_expansion_available()->bool:
+	if not local_terrain_available():return false
+	var bridge:Object=ClassDB.instantiate("OriginAICanonicalWorld")
+	var result:Variant=JSON.parse_string(bridge.call("request","terrain_contract"))
+	return result is Dictionary and result.get("ok",false) and result.get("expansion")==2
+
 func is_local_terrain()->bool:return not local_terrain_hash.is_empty()
 
 func chunk_allowed(x:int,y:int)->bool:
 	return not is_local_terrain() or _local_chunks.has(Vector2i(x,y))
 
-static func _valid_local_mask(allowed:Dictionary)->bool:
-	if allowed.size()!=9:return false
+static func _valid_local_mask(allowed:Dictionary,schema:int=1)->bool:
+	if schema==1 and allowed.size()!=9:return false
+	if schema==2:
+		if allowed.size()<10 or allowed.size()>25:return false
+		for c in allowed:
+			if not c is Vector2i or absi(c.x)>2 or absi(c.y)>2 or allowed[c]!=true:return false
+	elif schema!=1:return false
 	for y in range(-1,2):
 		for x in range(-1,2):
 			if allowed.get(Vector2i(x,y))!=true:return false
 	return true
+
+static func _expanded_mask_matches(payload:String,allowed:Dictionary,prior:String)->bool:
+	var receipt:Variant=JSON.parse_string(payload)
+	if not receipt is Dictionary or receipt.get("schema")!=2 or receipt.get("parent_sha256")!=prior or not receipt.get("chunks") is Array or receipt.chunks.size()!=25:return false
+	var known:=0
+	for i in 25:
+		var row:Variant=receipt.chunks[i]
+		var x:=i/5-2;var y:=i%5-2
+		if not row is Dictionary or row.get("x")!=x or row.get("y")!=y or row.get("classification") not in ["Plains","Forest","Hills","Mountains","Rivers","Lakes","Wetlands","Desert","Coast","Unmapped"]:return false
+		var visible:bool=row.classification!="Unmapped"
+		if visible!=allowed.has(Vector2i(x,y)):return false
+		if visible:known+=1
+	return known==allowed.size()
 
 func _request_on(bridge: Object,text: String)->Dictionary:
 	if bridge==null:return {"ok":false,"reason":"Native canonical extension unavailable"}
@@ -54,18 +80,19 @@ func _request_on(bridge: Object,text: String)->Dictionary:
 	return raw
 
 func _request(text:String)->Dictionary:
+	if _source_fault:return {"ok":false,"reason":"Native source receipt fault; recover validated saved world"}
 	return _request_on(_bridge,text)
 
-func _install(candidate:Object,expected_local:String="",allowed:Dictionary={})->Dictionary:
+func _install(candidate:Object,expected_local:String="",allowed:Dictionary={},schema:int=1)->Dictionary:
 	var state:=_request_on(candidate,"state")
 	if not state.ok or state.get("scenario")!=0 or state.get("abi")!=20 or not state.get("world_key") is String:
 		return {"ok":false,"reason":"Invalid native canonical state"}
 	var digest:Variant=state.get("local_terrain_hash")
 	if expected_local.is_empty():
 		if digest!=null:return {"ok":false,"reason":"Mapped checkpoint requires explicit geography mode"}
-	elif digest!=expected_local or not _valid_local_mask(allowed):return {"ok":false,"reason":"Mapped source digest or chunk mask mismatch"}
+	elif digest!=expected_local or not _valid_local_mask(allowed,schema):return {"ok":false,"reason":"Mapped source digest or chunk mask mismatch"}
 	_bridge=candidate;world_key=state.world_key;last_state=state.duplicate(true)
-	local_terrain_hash=expected_local;_local_chunks=allowed.duplicate()
+	local_terrain_hash=expected_local;_local_chunks=allowed.duplicate();local_terrain_schema=schema;_source_fault=false
 	return state
 
 func start(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
@@ -95,6 +122,26 @@ func start_local(seed:String,payload:String,digest:String,allowed:Dictionary,ena
 	if enable_autonomous_camp:
 		if not _request_on(candidate,"autonomy 1").ok or not _request_on(candidate,"camp 1").ok:return {"ok":false,"reason":"Native voluntary camp policies unavailable"}
 	return _install(candidate,digest,allowed)
+
+func extend_local(payload:String,prior:String,digest:String,allowed:Dictionary)->Dictionary:
+	if _bridge==null or not is_local_terrain() or local_terrain_schema!=1 or prior!=local_terrain_hash or digest.length()!=64 or payload.sha256_text()!=digest or not _valid_local_mask(allowed,2) or payload.to_utf8_buffer().size()>256*1024 or not local_expansion_available() or int(last_state.get("pending_days",-1))!=0:
+		return {"ok":false,"reason":"Local expansion unavailable, invalid or busy"}
+	if not _expanded_mask_matches(payload,allowed,prior):return {"ok":false,"reason":"Expansion source and checked chunk mask mismatch"}
+	var before:=last_state.duplicate(true)
+	var result:Variant=JSON.parse_string(_bridge.call("request_local","extend:"+prior+"\n"+payload))
+	if not result is Dictionary or not result.get("ok",false):
+		# The native command might have committed before response rendering
+		# failed. Only a verified state receipt can prove rejection unchanged.
+		var observed:=_request_on(_bridge,"state")
+		if observed.get("ok",false) and observed.get("world_key")==world_key and observed.get("local_terrain_hash")==prior and observed.get("hash")==before.get("hash"):
+			return {"ok":false,"reason":"Native expansion rejected; previous source unchanged"}
+		result=observed
+	if not result.get("ok",false) or result.get("world_key")!=world_key or result.get("day")!=before.get("day") or result.get("pending_days")!=0 or result.get("humans")!=before.get("humans") or result.get("records")!=before.get("records") or result.get("local_terrain_hash")!=digest:
+		_source_fault=true
+		return {"ok":false,"reason":"Unexpected native expansion receipt; stop and restore previous saved source"}
+	local_terrain_hash=digest;local_terrain_schema=2;_local_chunks=allowed.duplicate();last_state=result.duplicate(true)
+	_resident_cache_key="";_resident_cache.clear()
+	return result
 
 func refresh_state()->Dictionary:
 	var s:=_request("state")
@@ -194,15 +241,15 @@ func save_local_checkpoint(directory:String,digest:String)->Dictionary:
 	if DirAccess.make_dir_recursive_absolute(directory)!=OK:return {"ok":false,"reason":"Cannot create mapped checkpoint directory"}
 	return _request("save_local "+digest+" "+directory)
 
-func load_local_checkpoint(directory:String,digest:String,allowed:Dictionary)->Dictionary:
+func load_local_checkpoint(directory:String,digest:String,allowed:Dictionary,schema:int=1)->Dictionary:
 	if _bridge!=null and not is_local_terrain():return {"ok":false,"reason":"Ordinary session cannot enter mapped checkpoint mode"}
-	if not directory.is_absolute_path() or directory.contains("\n") or directory.contains("\r") or digest.length()!=64 or not _valid_local_mask(allowed) or not local_terrain_available():return {"ok":false,"reason":"Mapped checkpoint/source unavailable"}
+	if not directory.is_absolute_path() or directory.contains("\n") or directory.contains("\r") or digest.length()!=64 or not _valid_local_mask(allowed,schema) or not local_terrain_available() or (schema==2 and not local_expansion_available()):return {"ok":false,"reason":"Mapped checkpoint/source unavailable"}
 	var candidate:Object=ClassDB.instantiate("OriginAICanonicalWorld")
 	var report:=_request_on(candidate,"load_local "+digest+" "+directory)
 	if not report.ok:return report
 	var state:=_request_on(candidate,"state")
 	if not state.ok or state.get("day")!=report.get("day") or state.get("pending_days")!=report.get("pending_days") or state.get("hash")!=report.get("hash") or state.get("local_terrain_hash")!=digest:return {"ok":false,"reason":"Mapped checkpoint/source receipt mismatch"}
-	var installed:=_install(candidate,digest,allowed)
+	var installed:=_install(candidate,digest,allowed,schema)
 	if installed.ok:installed["checkpoint"]=report
 	return installed
 

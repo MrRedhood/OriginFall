@@ -39,6 +39,7 @@ func update_view(view:Dictionary)->void:
 		_summary.text=str(view.get("reason","Workshop preparing…"))
 		return
 	_summary.text="Day %d  •  %d requiring attention\nProjects %d · Craft %d · Repairs %d"%[view.day,view.attention,view.projects,view.production,view.repair_needs]
+	if int(view.get("cache_count",0))>0:_summary.text+="\nLocal caches %d · %d stored · %d full"%[view.cache_count,view.cache_used,view.cache_full]
 	var quotas:Array=view.get("quotas",[])
 	if not quotas.is_empty():
 		_summary.text+="
@@ -68,7 +69,7 @@ Repeat stock targets %d"%quotas.size()
 			var shortage:=_small_label("Stage missing: "+", ".join(names),UITheme.MUTED)
 			shortage.tooltip_text=_summary.tooltip_text
 			col.add_child(shortage)
-		var detail:=Button.new();detail.name="WorldNeeds_"+str(row.id);detail.text="Project details" if row.kind=="project" else "Craft details";detail.custom_minimum_size.y=_touch;detail.add_theme_font_size_override("font_size",_font);col.add_child(detail);rows.append(detail)
+		var detail:=Button.new();detail.name="WorldNeeds_"+str(row.id);detail.text="Project details" if row.kind=="project" else ("Open cache" if row.kind=="cache" else "Craft details");detail.custom_minimum_size.y=_touch;detail.add_theme_font_size_override("font_size",_font);col.add_child(detail);rows.append(detail)
 		detail.pressed.connect(_open.bind(str(view.owner_key),str(row.kind),str(row.id)))
 func _open(owner_key:String,kind:String,id:String)->void:
 	if not _navigate.is_valid() or not _navigate.call(owner_key,kind,id):

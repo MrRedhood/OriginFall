@@ -662,7 +662,11 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     }
     if(!strcmp(text,"terrain_contract")){
 #ifdef ORIGINAI_LOCAL_TERRAIN_V1
+#ifdef ORIGINAI_V20_HAS_LOCAL_TERRAIN_EXPANSION_V2
+        add(&j,"{\"ok\":true,\"schema\":1,\"expansion\":2}");
+#else
         add(&j,"{\"ok\":true,\"schema\":1}");
+#endif
 #else
         add(&j,"{\"ok\":true,\"schema\":0}");
 #endif
@@ -741,6 +745,16 @@ done:
 char *canonical_session_request_local(CanonicalSession *s,const char *input,size_t len){
     char *out=malloc(MAX_RESPONSE);if(!out)return NULL;Json j={out,0,0};
 #ifdef ORIGINAI_LOCAL_TERRAIN_V1
+#ifdef ORIGINAI_V20_HAS_LOCAL_TERRAIN_EXPANSION_V2
+    if(s&&s->world&&input&&len>72u&&len<=LOCAL_RECEIPT_MAX+72u&&!memchr(input,0,len)&&!memcmp(input,"extend:",7)&&input[71]=='\n'){
+        char prior[65];memcpy(prior,input+7,64);prior[64]='\0';
+        if(!hex_hash(prior)){fail(&j,1);return out;}
+        uint32_t st=originai_v20_extend_local_terrain_v2(s->world,(const uint8_t*)prior,(const uint8_t*)(input+72),(uint32_t)(len-72u));
+        if(st){fail(&j,st);return out;}
+        state(s,&j);if(j.bad)fail(&j,2);
+        return out;
+    }
+#endif
     if(!s||s->world||!input||len<3||len>LOCAL_RECEIPT_MAX+21u||memchr(input,0,len)){fail(&j,1);return out;}
     const char *separator=memchr(input,'\n',len);
     if(!separator||separator==input||(size_t)(separator-input)>20u){fail(&j,1);return out;}

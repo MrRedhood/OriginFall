@@ -5,6 +5,7 @@ Only active runtime scripts/manifest data and exact referenced GLB packs are cop
 Developer QA/master artwork and unrelated assets are excluded. The generated project
 contains an observational startup probe; the actual planet_preview remains main_scene.
 """
+from early_workplace_manifest import load_early_workplaces
 import argparse
 import hashlib
 import json
@@ -28,7 +29,7 @@ DATA_ROOT_FILES = {
 GAME_DATA_FILES = {
     "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json", "animal_close_bindings.json",
     "animal_species.json", "juvenile_growth_scales.json", "juvenile_model_bindings.json",
-    "juvenile_motion_library.json", "building_definitions.json", "building_asset_manifest.json", "campus_visual_manifest.json",
+    "juvenile_motion_library.json", "building_definitions.json", "building_asset_manifest.json", "campus_visual_manifest.json", "early_workplaces.json",
 }
 SOURCE_EXT = {".gd", ".gdshader", ".tscn", ".tres"}
 NATURAL_ROOTS = {"flora", "resources", "terrain", "crops"}
@@ -161,7 +162,11 @@ def manifest_assets(project):
             raise ValueError("Campus visual pack collision")
         campus_files.add(row["file"]);covered_ids.update(ids);covered_meshes.update(meshes)
     if covered_ids!=campus_ids or covered_meshes!=campus_meshes:raise ValueError("Incomplete campus visual catalog")
-    for row in building["packs"]+campus["packs"]:
+    early=load_early_workplaces(project)
+    for row in early["visual_manifest"]["packs"]:
+        if row["file"] in campus_files or row["repository_path"] in expected_packs:
+            raise ValueError("Early workplace pack collision")
+    for row in building["packs"]+campus["packs"]+early["visual_manifest"]["packs"]:
         p = safe_rel(row["repository_path"])
         if p.parts[:3] != ("assets", "runtime", "buildings") or (len(p.parts) == 5 and p.parts[3] != "priority"):
             raise ValueError(f"Invalid building pack root {p}")

@@ -3509,3 +3509,10 @@ Original mobile R0/R1 and native animation tracks retained; at most one selected
 ✅ Existing cattle PAN-000026, sheep PAN-000051 and domestic goat PAN-000052: dedicated close-inspection coat/shape/PBR improvements; original R0/R1 packs, identity and all 15 clips retained; no new primary count. [Source and QA](docs/assets/livestock_close_coat.md).
 
 ✅ Existing five founder close bodies refined separately: individual clothed silhouettes, original textile PBR and repaired connected garment intersections across 150 actual native poses. Exact face-pass art, R1, skeleton and animation channels retained. No new primary count. [Body source and QA](docs/assets/founder_body_refinement.md).
+
+## Pending exact herb seed-stock visuals (revision 8)
+
+| Status | Requested visual | Canonical resource ID | Requirement |
+|---|---|---|---|
+| Pending | Nettle seed stock | nettle_seed | Exact generic nettle seed prop and icon; PLT-000042 source, no stinging-nettle alias; assign unused established PRS ID only upon art audit |
+| Pending | Plantain herb seed stock | plantain_herb_seed | Exact herb plantain seed prop and icon; PLT-000061 source, not banana; assign unused established PRS ID only upon art audit |

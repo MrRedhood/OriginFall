@@ -64,7 +64,7 @@ func run()->void:
 			if not current.is_empty():accessible_plants+=1
 			active_actions+=current.size();locked_actions+=later.size()
 			var panel_text:=ProfilePanel.profile_text(p)
-			ck(panel_text.contains("Biological capacity (not player inventory)") and p.observed.is_empty() and p.acquire.contains("No player planting command"),"Static profile never claims owned stock or planting "+aid)
+			ck(panel_text.contains("Biological capacity (not player inventory)") and p.observed.is_empty() and (p.acquire.contains("Local Cultivation") if aid in ["PLT-000005","PLT-000008","PLT-000027"] else p.acquire.contains("No player planting command")),"Static profile truthful about owned stock and exact planting routes "+aid)
 			if not p.linked_resources.is_empty():ck(panel_text.contains("Catalog-linked resources (not availability or inventory)"),"Catalog links do not imply access "+aid)
 			if not natural:ck(p.acquire.contains("No playable source") and current.is_empty(),"Unspawnable plant has no action claim "+aid)
 			if generation=="supplemental_revision_1":ck(p.find.contains("revisions 1 and 2") and p.find.contains("Historical revision 0 and reference worlds"),"Exact conditional revision "+aid)

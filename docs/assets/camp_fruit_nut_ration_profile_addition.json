@@ -6,8 +6,8 @@
       "category": "Food or ingredient stock visual",
       "description": "A modest hand-woven shallow tray containing mixed dark dried-looking berry pieces, irregular golden wild-fruit bits and warm tan hazelnut kernels. Represents a prepared camp ration stock rather than a modern plated dish, living plant or generic dried forage.",
       "use": "Canonical prepared camp food stock for future food distribution and consumption systems; the current appearance does not introduce nutrition, feeding or shelf-life mechanics.",
-      "find": "Stone Age completed communal hearth (BLD-000031), using the exact in-game ration routes and owned gathered ingredients. Not a natural gatherable object.",
-      "acquire": "Five exact canonical game-stock recipes use owned finite ingredients, a completed hearth, food.hearth knowledge and assigned crew. See the recipe panel for verified game transaction requirements; the visual grants no inventory or work.",
+      "find": "Stone Age completed communal hearth (BLD-000031) or completed Forest Fruit and Nut Gathering Hut (BLD-000130), using the exact in-game ration routes and owned ingredients. Not a natural gatherable object.",
+      "acquire": "Seven exact canonical game-stock recipes use owned finite ingredients, the appropriate completed station, food.hearth knowledge and allocated manual crew: five small-batch hearth routes, two larger forest-hut packing routes. See the recipe panel for exact game transaction requirements; the visual grants no inventory or work.",
       "status": "verified visual; exact canonical game-stock reference, no new operational mechanic",
       "source": "docs/assets/camp_fruit_nut_ration_status.md",
       "resource_id": "camp_fruit_nut_ration",
@@ -17,9 +17,66 @@
         "camp_prepare_fresh_fruit_nut_ration",
         "camp_ration_walnut",
         "camp_ration_hickory_nut",
-        "camp_ration_pecan"
+        "camp_ration_pecan",
+        "forage_hut_pack_hazelnut",
+        "forage_hut_pack_walnut"
       ],
       "appearance_role": "prepared_inventory_stock"
+    }
+  },
+  "alias_records": {
+    "PFS-000072": {
+      "name": "Dried fruit stock",
+      "category": "Food or ingredient stock visual",
+      "description": "Mixed flat wrinkled fruit slices. Standalone harvested or processed stock, not a living plant/animal. The same checked generic dried-fruit appearance is shared by the distinct camp-dried wild forage stock; this is visual reuse only, not a new primary asset or Neolithic stock unlock.",
+      "use": "Dried fruit: Dried fruit slices for preserved food inventory.",
+      "find": "Mills, ovens, smokehouses, dairies (canonical source planning; not a guaranteed spawned item).",
+      "acquire": "12 exact catalog production recipes at Herbal Drying House. Requires unlocked technology, station availability, actual owned inputs and a committed output transaction. The separate Stone Age camp-dried forage stock has nine small-batch recipes at the communal hearth, using gathered fruit and finite fuel; it is used by four hearth and two forest-hut ration routes. Existing Neolithic dried-fruit recipes stay locked.",
+      "status": "verified exterior visual; gameplay support varies",
+      "source": "docs/assets/priority_food_stocks_status.md",
+      "source_reference_id": "490",
+      "source_name": "Dried fruit",
+      "design_source": "docs/resource_catalog.md",
+      "resource_id": "dried_fruit",
+      "era": "Neolithic",
+      "catalog_use": "Food, preservation",
+      "catalog_source": "docs/originfall_resource_catalog_cumulative.csv",
+      "staged_recipe_links": [
+        "dry_apple_tree_apple",
+        "dry_blackberry",
+        "dry_blueberry",
+        "dry_date_palm_date",
+        "dry_jackfruit_tree_jackfruit",
+        "dry_mango_tree_mango",
+        "dry_peach_tree_peach",
+        "dry_pear_tree_pear",
+        "dry_raspberry",
+        "dry_wild_apple",
+        "dry_wild_pear",
+        "dry_wild_strawberry"
+      ],
+      "visual_alias_resources": [
+        "camp_dried_wild_forage"
+      ],
+      "staged_alias_recipe_links": {
+        "camp_dried_wild_forage": [
+          "camp_dry_wild_pear",
+          "camp_dry_blackberry",
+          "camp_dry_raspberry",
+          "camp_dry_wild_strawberry",
+          "camp_prepare_dried_fruit_nut_ration",
+          "camp_dry_blueberry",
+          "camp_dry_bilberry",
+          "camp_dry_lingonberry",
+          "camp_dry_cloudberry",
+          "camp_dry_mulberry",
+          "camp_ration_walnut",
+          "camp_ration_hickory_nut",
+          "camp_ration_pecan",
+          "forage_hut_pack_hazelnut",
+          "forage_hut_pack_walnut"
+        ]
+      }
     }
   }
 }

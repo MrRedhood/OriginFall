@@ -51,7 +51,7 @@ static void invoke(void *unused,GDExtensionClassInstancePtr s,const GDExtensionC
     void *input=NULL,*result=NULL;
     get_variant_to_type_constructor(GDEXTENSION_VARIANT_TYPE_STRING)(&input,(GDExtensionVariantPtr)args[0]);
     int64_t length=string_to_utf8_chars(&input,NULL,0);
-    int64_t cap=local?(256LL*1024LL+21LL):4096LL;
+    int64_t cap=local?(256LL*1024LL+72LL):4096LL;
     char *buf=length>0 && length<=cap?malloc((size_t)length):NULL;
     char *response=NULL;
     if(buf){

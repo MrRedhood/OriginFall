@@ -29,13 +29,19 @@ func _initialize()->void:
 						var expected_ids=["camp_dry_wild_pear","camp_dry_blackberry","camp_dry_raspberry","camp_dry_wild_strawberry","camp_dry_blueberry","camp_dry_bilberry","camp_dry_lingonberry","camp_dry_cloudberry","camp_dry_mulberry"]
 						expected_ids.sort()
 						assert(actual_ids==expected_ids)
+						var all_alias_ids:Array=[]
+						for candidate in catalog.list_recipes():
+							if candidate.inputs.has(alias) or candidate.outputs.has(alias):all_alias_ids.append(candidate.id)
+						assert(p.staged_alias_recipe_links.get(alias)==all_alias_ids)
+						for rid in all_alias_ids:
+							var q=catalog.recipe(rid);assert(q.inputs.has(alias) or q.outputs.has(alias));recipe_checked+=1
 						for recipe in recipes:
 							assert(p.recipes.any(func(line):return str(line).contains(recipe.name)))
 						expected_count+=recipes.size();visual_alias_count+=1
 				else:assert(aliases.is_empty())
 				if key=="PFS-000104":
 					assert(p.resource_id=="camp_fruit_nut_ration" and aliases.is_empty() and p.linked_resources.size()==1)
-					assert(expected_count==5 and p.staged_recipe_links==["camp_prepare_dried_fruit_nut_ration","camp_prepare_fresh_fruit_nut_ration","camp_ration_walnut","camp_ration_hickory_nut","camp_ration_pecan"])
+					assert(expected_count==7 and p.staged_recipe_links==["camp_prepare_dried_fruit_nut_ration","camp_prepare_fresh_fruit_nut_ration","camp_ration_walnut","camp_ration_hickory_nut","camp_ration_pecan","forage_hut_pack_hazelnut","forage_hut_pack_walnut"] and p.find.contains("BLD-000130"))
 					assert(p.linked_resources[0].ends_with("(camp_fruit_nut_ration)"))
 					ration_count+=1
 				assert(p.recipes.size()==expected_count)

@@ -8,6 +8,8 @@ on:
       - '.github/workflows/android-preview.yml'
       - 'world_generation/export_presets.cfg'
       - 'world_generation/tools/stage_android_preview.py'
+      - 'world_generation/tools/early_workplace_manifest.py'
+      - 'world_generation/game/data/early_workplaces.json'
       - 'world_generation/tools/optimize_preview_texture_imports.py'
       - 'world_generation/tools/run_preview_measured.py'
       - 'world_generation/tools/setup_android_preview_toolchain.sh'
@@ -49,6 +51,7 @@ jobs:
             /world_generation/game/ui/
             /world_generation/game/assets/terrain_detail.png
             /world_generation/tools/stage_android_preview.py
+            /world_generation/tools/early_workplace_manifest.py
             /world_generation/tools/optimize_preview_texture_imports.py
             /world_generation/tools/setup_android_preview_toolchain.sh
             /world_generation/tools/run_preview_measured.py

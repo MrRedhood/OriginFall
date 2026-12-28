@@ -1,0 +1,26 @@
+# Local hand irrigation for the independent berry trial
+Stone Age independent OriginFall only; no OriginAI, no new primary art, no crop-era unlock, no autonomous water generation or traffic/transport system.
+
+## Actual finite player action
+A growing Wild strawberry (PLT-000008) or Raspberry (PLT-000005) plot may be manually watered using one owned raw rainwater game unit, originally collected from a completed nearby basin. The plot must be within the player's actual local dry-land route, and the original collection's recorded basin must also be within an actual reachable 160 m route of the plot. A local provenance cap counts irrigation against the genuine original collection's finite units; the existing production inventory remains the sole stock owner. There is no separately invented water or automatic haul.
+
+The current synchronized game day is the issue day. The action can benefit only the next game's growth day. A deterministic local weather query verifies an otherwise suitable day with limited natural moisture; the bounded +0.18 game soil-moisture adjustment can satisfy the existing crop threshold. It does not override frost, winter, daylight, excessive temperature, storm or extreme dryness. If natural moisture already meets the crop's requirements or watering cannot help, the action is refused without spending inventory. This is an abstract game unit/benefit, not liters, real irrigation instructions, or a climate override.
+
+Actual stock debit:
+- Resolve exact locally reachable original rainwater collection receipt, without claiming beyond its recorded units.
+- Reserve and consume exactly one existing rainwater unit using the existing transaction owner.
+- Record one receipt for exact plot and next benefit day. No immediate growth, no rewatering that same benefit day, no later-day carryover, no automatic debit.
+- Crop scheduler consumes that day's one eligible growth step under the existing bounded work budget, preserving checked-day chronology and partial-step replay.
+
+The local crop panel shows owned raw rainwater and optional hand watering for a selected growing berry. Legacy hazel orchard trial does not gain irrigation or change its original calendar-grown behavior. No potable-water claim or fictional water infrastructure.
+
+## Persistence and conservation
+A world without any hand irrigation receipt retains the original schema 1 hazel / schema 2 berry cultivation snapshot. Any actual hand irrigation writes nested schema 3 with explicit hand_local_basin_rainwater_one_day_v1 policy; no flora revision, old save wrapper or production catalog changes. Receipt records retain precise actor coordinates using the existing basin double-bit codec, original local collection ID, issued and benefit game days. Restore validates exact consumed stock receipt, original collection existence/chronology/quantity cap and both historical local dry routes, then replays the actual crop weather and one day's eligible moisture modifier. Derived collection counts are rebuilt, never a second stock ledger. At most 4,096 historical watering receipts are accepted; current plot/history bounds unchanged.
+
+The current independent inventory is fungible owned stock and not a per-citizen physical cargo simulation. A local original collection witness and its remaining irrigation entitlement deliberately prevent distant or repeated invented water supply; actual global stock debit additionally prevents resource duplication. No claimed carrier simulation, pipe network, or real-world irrigation guidance.
+
+## Actual verification site
+Seed 1234567, flora revision 7; actual clear plot at atlas cell 106070 (−0.61138240760065, −2.69862808943363). The completed actual catchment is 16m east of the plot. True gathered river materials, oak branches, reeds and processed thatch construct the ordinary basin. At day 83, its captured stock was 38 raw game units; the actual collection yielded 10. Next day 84 is moisture-limited (0.3194575, below 0.32), otherwise eligible. A genuine paired unwatered control and manually watered owner compare the actual growth and conservation. This is a host simulation test, not physical Android FPS verification.
+
+Actual isolated host core test: 167/167 clean. A second genuine moisture-limited berry plot in a distant eligible region (atlas cell 108074) could not consume this owned rainwater because there was no local collection witness near it. The real local day 84 added exactly one suitable growth day versus the paired unwatered owner; no immediate growth, no next-day carryover, no automatic extra debit. Ninety-two actual game weather samples with frost, winter or storm remained blocked even with the moisture modifier. Actual existing UI dispatcher watering button spent one unit and blocked duplicate same-day watering; actor/collection/date tampering, orphan water debit and pending/post-benefit serialized state were checked. Physical Android and full multi-citizen hauling are not claimed.
+Previous non-irrigated berry suite 789/789, legacy hazel 36/36, expiry 8/8, flora profile truth 2,511/2,511, existing local water utility 141/141 and ordinary water bootstrap 50/50 pass; strict regression runner unit tests 8/8. The latest berry suite and both utility suites were rerun after final irrigation receipt changes. No physical device measurements.

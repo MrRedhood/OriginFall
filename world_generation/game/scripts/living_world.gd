@@ -27,6 +27,12 @@ var actor_snapshots:Array[Dictionary]=[]
 var displays:Dictionary={}
 var display_tracks:Dictionary={}
 var visual_retry_after:Dictionary={}
+# Small render-only receipt per currently represented actor: no authoritative
+# state, no retained model resources, no extra simulation snapshots.
+var _visual_receipts:Dictionary={}
+var _visual_publication:=0
+var visual_reuses:=0
+var visual_applications:=0
 var watched_by_chunk:Dictionary={}
 var watched_candidates:Dictionary={}
 var visual_stages:Dictionary={}
@@ -222,6 +228,7 @@ func _apply_save()->void:
 
 func _publish()->void:
 	if ecology==null:return
+	_visual_publication+=1
 	# The host owns scheduling; the drawing provider receives only a safe
 	# read window. The presenter and asset UI never query entity ownership.
 	var projection:Dictionary=_view_source.wildlife_snapshot(focus_lat,focus_lon,450,24)
@@ -249,7 +256,7 @@ func inspect_observed(kind:String,id:String)->Dictionary:
 func _clear_display_tracks()->void:
 	close_inspection_id=""
 	if presenter!=null:presenter.set_close_inspection("")
-	displays.clear();display_tracks.clear();visual_retry_after.clear()
+	displays.clear();display_tracks.clear();visual_retry_after.clear();_visual_receipts.clear()
 
 func _reanchor_after_calendar_jump()->void:
 	# An explicit multi-day advance is a discontinuity, not a route to
@@ -287,20 +294,34 @@ func _present(delta:float)->void:
 		var track:Dictionary=display_tracks[actor.id]
 		RenderMotion.step(track,next,bearing,last_published,delta,game_speed,Ecology.TICK_SECONDS,visual_paused,str(actor.action))
 		displays[actor.id]=track.position
-		var snap:Dictionary=actor.duplicate()
 		var drawn:Vector3=displays[actor.id]
+		var heading:float=float(track.bearing)
+		var in_motion:bool=track.in_motion
 		if actor.id==close_inspection_id and Vector2(drawn.x,drawn.z).distance_to(close_inspection_focus)>CLOSE_INSPECTION_DISTANCE_M:presenter.set_close_inspection("")
-		snap.visual_detail="near" if Vector2(drawn.x,drawn.z).distance_to(visual_center)<230 else "far"
+		var want_near:=Vector2(drawn.x,drawn.z).distance_to(visual_center)<230.0
+		var previous:Variant=_visual_receipts.get(actor.id)
+		# AnimationPlayer continues to advance its own authored clip. Skip
+		# only repeated identical transform/resolution writes, not the render
+		# interpolation or any biological tick. An active close inspection
+		# always follows the original replacement/async loading path.
+		if close_inspection_id.is_empty() and previous!=null and previous.publication==_visual_publication and previous.position==drawn and previous.bearing==heading and previous.want_near==want_near and previous.paused==visual_paused and previous.in_motion==in_motion and presenter.retains_normal_visual(actor.id,want_near,previous.token):
+			visual_reuses+=1
+			continue
+		var snap:Dictionary=actor.duplicate()
+		snap.visual_detail="near" if want_near else "far"
 		snap.visual_paused=visual_paused
-		snap.visual_in_motion=track.in_motion
-		if not presenter.show_entity(snap,displays[actor.id],float(track.bearing),actor.action):
-			displays.erase(actor.id);display_tracks.erase(actor.id)
+		snap.visual_in_motion=in_motion
+		visual_applications+=1
+		if not presenter.show_entity(snap,drawn,heading,actor.action):
+			displays.erase(actor.id);display_tracks.erase(actor.id);_visual_receipts.erase(actor.id)
 			visual_retry_after[actor.id]=visual_seconds+(0.12 if presenter.get_last_error().begins_with("Preparing") else 2.0)
-		else:visual_retry_after.erase(actor.id)
+		else:
+			visual_retry_after.erase(actor.id)
+			_visual_receipts[actor.id]={"publication":_visual_publication,"position":drawn,"bearing":heading,"want_near":want_near,"paused":visual_paused,"in_motion":in_motion,"token":presenter.normal_visual_token(actor.id)}
 	for id in visual_retry_after.keys():
 		if not desired.has(id):visual_retry_after.erase(id)
 	for id in displays.keys():
-		if not desired.has(id):presenter.remove_entity(id);displays.erase(id);display_tracks.erase(id)
+		if not desired.has(id):presenter.remove_entity(id);displays.erase(id);display_tracks.erase(id);_visual_receipts.erase(id)
 	placed_animals=displays.size()
 
 func _process(delta:float)->void:

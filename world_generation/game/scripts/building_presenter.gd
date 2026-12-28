@@ -2,6 +2,7 @@ class_name OriginFallBuildingPresenter
 extends Node3D
 ## Render-only view of immutable construction snapshots. No inventory or clock writes.
 ## Load existing allowlisted packs lazily; instantiate only a chosen mesh, never a whole scene.
+const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const Campus = preload("res://game/scripts/campus_catalog.gd")
 const Footpath = preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Beacon = preload("res://game/scripts/campus_beacon.gd")
@@ -77,8 +78,10 @@ func bind_source(source)->bool:
 	if not manifest is Dictionary or manifest.get("schema")!=1 or not manifest.get("packs") is Array:return false
 	var campus_manifest=JSON.parse_string(FileAccess.get_file_as_string(CAMPUS_MANIFEST_PATH))
 	if not campus_manifest is Dictionary or campus_manifest.get("schema")!=1 or campus_manifest.get("kind")!="dedicated_campus_visual_packs" or not campus_manifest.get("packs") is Array:return false
+	var early:=EarlyWorkplaces.data()
+	if early.is_empty():return false
 	var approvals:Dictionary={}
-	for pack in manifest.packs+campus_manifest.packs:
+	for pack in manifest.packs+campus_manifest.packs+early.visual_manifest.packs:
 		if not pack is Dictionary or not pack.get("file") is String or not pack.get("mesh_names") is Array:return false
 		var name:String=pack.file
 		if name.get_file()!=name or not name.ends_with(".glb") or approvals.has(name):return false

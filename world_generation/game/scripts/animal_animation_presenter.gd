@@ -461,6 +461,29 @@ func _apply_visual_clock(state: Dictionary, snapshot: Dictionary) -> void:
     state["visual_in_motion"]=moving
     state["playback_speed"]=speed
 
+## The host has already established that every published visual input is
+## unchanged. Reuse only a still-owned normal wrapper with the exact tier
+## the existing show_entity() allocation rule would choose now. Optional
+## close rigs and missing/queued nodes must use the original full path.
+func normal_visual_token(id:String)->int:
+    if not _entities.has(id):return 0
+    var raw:Variant=_entities[id].get("wrapper")
+    if not is_instance_valid(raw) or not raw is Node3D:return 0
+    var wrapper:=raw as Node3D
+    return wrapper.get_instance_id() if not wrapper.is_queued_for_deletion() else 0
+
+func retains_normal_visual(id: String, want_near: bool, token:int) -> bool:
+    if not _entities.has(id) or id==_close_selected_id:return false
+    var state:Dictionary=_entities[id]
+    if bool(state["close"]):return false
+    var raw:Variant=state.get("wrapper")
+    if not is_instance_valid(raw) or not raw is Node3D:return false
+    var wrapper:=raw as Node3D
+    if wrapper.is_queued_for_deletion() or wrapper.get_parent()!=self or wrapper.get_instance_id()!=token:return false
+    var previous_near:bool=state["near"]
+    var near:bool=want_near and (_near_count<max_near or (previous_near and _near_count<=max_near))
+    return previous_near==near
+
 ## snapshot.id is the authoritative stable ID; snapshot.species_id is exact FAU-/PAN-ID.
 ## bearing radians clockwise from +Z toward +X. local_position is render-local metres.
 ## snapshot.visual_detail may be "far" to request static distance LOD. No simulation writes.

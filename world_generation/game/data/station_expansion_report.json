@@ -3,7 +3,7 @@
   "total_definition_count": 95,
   "actual_station_types": 73,
   "recipe_station_coverage": 496,
-  "total_recipes": 500,
+  "total_recipes": 505,
   "new_station_operation_blocked_count": 28,
   "recipes_linked_to_new_blocked_station": 97,
   "new_station_abstract_ready_count": 18,
@@ -140,5 +140,8 @@
   "pack_count": 30,
   "required_mesh_count": 451,
   "asset_bytes": 73185628,
-  "note": "Station coverage means exact buildable terrestrial definition, not full machine utility operation. Future/sealed environments are excluded from buildable definition registry."
+  "note": "Station coverage means exact buildable terrestrial definition, not full machine utility operation. Future/sealed environments are excluded from buildable definition registry.",
+  "early_workplace_extension_count": 2,
+  "early_workplace_recipe_coverage": 5,
+  "runtime_station_coverage": 501
 }

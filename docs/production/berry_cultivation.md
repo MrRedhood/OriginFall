@@ -1,0 +1,27 @@
+# Local berry cultivation: finite first-crop trials
+Independent OriginFall only; no OriginAI changes, no free inventory, no new primary visual assets, no Neolithic unlock.
+
+## Two actual reachable Stone Age propagation routes
+| Existing exact source | Owned raw game stock consumed | In-game suitable growth days | First harvest | Collection window |
+|---|---|---:|---:|---:|
+| PLT-000008 Wild strawberry | 1 wild_strawberry | 100 (existing germination 10) | 12 units once | 30 days from maturity |
+| PLT-000005 Raspberry | 1 raspberry | 730 (existing germination 10) | 12 units once | 45 days from maturity |
+
+Each raw whole fruit unit is a game-abstract seed-bearing propagule, not guaranteed biological germination, real planting directions, or a newly invented separate seed resource. Collect genuine mature procedural fruit first. No crops or seeds appear automatically in storage. Named Neolithic-only crop/seed routes remain unavailable in the independent Stone Age workshop.
+
+Plant on the current actual camera-centre clear location through Cultivation. Suitable native regional climate and actual dry terrain, soil fertility, stable low-slope ground and current planting season are checked. Existing construction, natural plants and active cultivation footprints cannot overlap. Current natural soil moisture, temperature, daylight, winter, drought and storms determine each subsequent suitable game day; insufficient conditions pause progress. No claim of irrigated growth, fertilization, agricultural workers, repeated harvest or artificial seed production. Unmatured attempts expire at 730 days (strawberry), or 2190 days (raspberry), preventing indefinite plot occupation and bounding verification. Mature plots must be collected within the crop-specific finite window.
+
+## Ownership, scheduler and persistence
+All propagation inputs use the existing production reservation → consume transaction, and harvest uses the existing exact external credit receipt. The same plot cannot credit twice. Budgeted daily crop work runs after the current local water-service day and prior to the next synchronized production day; at most 24 active plots, one sample per due plot. On incomplete work, the exact per-plot checked day remains persisted, and next work continues without skipped or repeated days. Older hazel-only plots retain their original 730 calendar days, 18-unit first harvest and 365-day window, unchanged row schema and exact resource ownership.
+
+A mixed cultivation snapshot uses nested schema 2 and explicit berry_suitable_days_v1 policy; preexisting outer independent save and flora revision contracts remain unchanged. Legacy hazel rows are preserved as schema 1 shapes alongside new rows. New growth counters are revalidated against deterministic actual geographic climate replay bounded by maximum crop attempt span; unsupported species, forged planting/harvest dates and over-capacity stock are rejected. Existing source and receipt ownership remains in its single authoritative owner.
+
+## Original art and UI
+Select exact available crop in the existing Cultivation panel. The profile of each wild source links to this real route. Actual existing Wild_Fruits_Flora_001.glb seedling and mature art are selected per species, interpolate visual size according to only accumulated suitable days, and disappear when the finite plot ends. No large new meshes, textures or model packs. Physical-device performance and horticultural fidelity beyond game balancing are not claimed.
+
+## Actual isolated host verification
+Generated seed 1234567, flora revision 7, actual canonical source IDs PLANT:1234567:45429358:21792888 (wild strawberry) and PLANT:1234567:45429356:21792877 (raspberry). Both actual clear sites sowable at game day 105; strawberry reached 100 suitable days on day 205; raspberry reached 730 suitable days on day 1608, with 773 weather/winter-paused days. The fast climate replay matched daily full-world climate results exactly in the representative tested sites.
+
+The core owner and UI dispatcher suite passed 789 checks (including honest source acquisition, exact stock accounting, blocked unsuitable winter sowing, exact legacy/mixed save state, real one-work-unit partially processed day and disk restore, forged growth/species/chronology rejection, and both finite harvests); old hazel 36, old projection 9, old cultivation/carcass union 16, actual original berry seedling/mature projection 12, and flora profile truth 2,511 passed. Actual physical Android FPS not measured. These are host assertions, not a game-wide certification.
+The separate actual expiry suite passed 8/8: strawberry ready on day 234, expired on day 235, harvest refused with stock unchanged at 9, and the expired state survived serialized restore. The full loaded-world UI smoke uses a distinct genuinely warm source on day zero so it need not fast-forward a large unrelated resident ecology merely to verify the player controls.
+Live loaded-world UI smoke passed 13/13 against genuine warm source PLANT:1234567:95296658:106690281, day-zero actual clear plot, one stock unit spent, actual germination day 10 and original imported seedling model visible. The headless camera-ray did not select that tiny asset; the test selected its actual instantiated streamed mesh via the profile helper, then exercised the real player-facing buttons and calendar. This is not physical touch-device validation.

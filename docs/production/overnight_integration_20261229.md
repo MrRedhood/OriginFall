@@ -915,3 +915,60 @@ relying on a separate standalone package. Native expansion main
 full gate green, bounded native 3×3→5×5 contract next integration slice
 not in V13 pin. No physical Android or completed whole-planet authority
 claim.
+
+## V14 — real 16 km integrated local map, finite cultivation, storage and construction
+
+OriginAI main pin `496fff3f1c243cffeff16d3a0cd3e58be43e631b`:
+[actual all-four-job CI](https://github.com/MrRedhood/OriginAI/actions/runs/52387142794),
+324 Rust passes, 2 previously ignored, C++3/3, 2065 exported symbols. One
+explicit expansion of the existing actual 9.6 km chart to a 16 km chart
+(25 checked 3.2 km chunks, exact old 9 central chunks and source lineage).
+Native time/population/identity/stock/tasks retained; mixed outer native
+terrain blocked, no fabricated stock. Separate v1/v2 checkpoint; current
+native rendering still at most nine local loaded chunks. This is not
+whole-planet native simulation or subcell slope/travel. Actual 37/37
+source/transaction/restore tests and 18/18 physical mouse UI at 640×320
+(seed42891, source b58e7a8…; 6,561-sample relief grid fef2ab5…,
+exact day-one restore 54fa0b9…). A real Android ADB extension/save/load
+gate is included; completion depends on actual workflow results.
+
+Independent mode: two actual existing woodland workplaces, wood camp and
+forest gathering hut. Five recipe additions (505 total, 2370 resources),
+including owned raw stock and existing real station requirements. Root
+actual 262/262, 505 exhaustive transaction fixtures, exact historical
+cohort gate, updated 7 ration / 9 dried forage checks. No new asset count
+for existing workplace visuals. Local basket cache (83/83, actual
+local deposit/retrieval, capacity25, no second inventory), bounded
+connected footpath planner (48/48, explicit placement, no free grants)
+with small-screen physical controls. Both fixtures retested clean after
+merged crop-capability guard; legacy stub worlds remain valid.
+
+Actual berry horticulture consumes one owned existing fruit propagule
+and uses 100/730 suitable simulated days, bounded finite first harvest
+12; no automatic full orchard. Scoped one-day hand irrigation spends
+owned local finite collected rainwater, only under suitable conditions,
+retains prior hazel and old schemas. Actual berry789/789, projection,
+expiry, real UI and irrigation167/167 tests; common owner advances
+cultivation before daily quota processing. Two genuinely missing herb
+seed-stock art props placed in creation queue, not yet counted.
+
+Independent actor visual cache reuse (29/29 root; same pose/playhead,
+skip idle duplicate presentation updates, no altered biology). Prior
+paired host medians 71–74% fewer forced-full visual application costs;
+identical matched GLES view and draw/triangle evidence. Vegetation
+uniform dedup (2770/2770 root, same GPU appearance and wind phase),
+observed host p50 low9 vs13µs and high bounded checks, no additional
+shader/mesh or stock. Android physical performance remains unverified.
+V14 root 25 focused test scripts exit0, additional 18 mouse UI checks,
+strict Android helper15/15. Exact raw receipts under verification/overnight.
+
+V13 remote host-integration diagnostic (run 52387817008): actual
+371/371 shared-world visual-budget assertions passed, but Godot dummy
+renderer emitted three material-null errors on teardown. Reproduced on
+root with actual 100/1,000/10,000 populations (not masked). Releasing
+per-instance overrides while the mesh is still valid, holding the material
+resource until queued node destruction, and performing ordinary detach +
+queued free fixed all three repeated 371/371 runs without diagnostics.
+The production native view uses the same bounded retirement helper,
+without synchronous render waits. No active appearance/recipe/source
+change; strict CI still rejects errors. V14 tests retained all assertions.
