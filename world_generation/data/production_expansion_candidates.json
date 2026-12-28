@@ -1,0 +1,647 @@
+{
+  "schema": 1,
+  "status": "staged_candidates_not_runtime_registered",
+  "base_catalog_blob": "cd6d0f1b8a4d9c318f9365cfb511366f78d46e6c",
+  "notes": "Abstract game quantities and workstation assignments are provisional; review station capabilities, canonical source coverage, save digest compatibility and CI before merging. Recycling needs separate cycle-aware ledger.",
+  "recipes": [
+    {
+      "id": "expand_linen_bandage",
+      "name": "Prepare Linen bandage",
+      "inputs": {
+        "linen_cloth": 2
+      },
+      "outputs": {
+        "linen_bandage": 1
+      },
+      "loss_units": 1,
+      "era": "Classical",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000421",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_sterile_gauze",
+      "name": "Prepare Sterile gauze",
+      "inputs": {
+        "cotton_cloth": 2
+      },
+      "outputs": {
+        "sterile_gauze": 1
+      },
+      "loss_units": 1,
+      "era": "Modern",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000421",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_herbal_poultice",
+      "name": "Prepare Herbal poultice",
+      "inputs": {
+        "plantain_leaf": 2
+      },
+      "outputs": {
+        "herbal_poultice": 1
+      },
+      "loss_units": 1,
+      "era": "Classical",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000421",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_surgical_steel_instrument",
+      "name": "Prepare Surgical steel instrument",
+      "inputs": {
+        "stainless_steel": 2
+      },
+      "outputs": {
+        "surgical_steel_instrument": 1
+      },
+      "loss_units": 1,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_radiation_shielding_panel",
+      "name": "Prepare Radiation shielding panel",
+      "inputs": {
+        "space_grade_aluminum_panel": 2,
+        "lead_ingot": 2
+      },
+      "outputs": {
+        "radiation_shielding_panel": 1
+      },
+      "loss_units": 3,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cast_iron",
+      "name": "Prepare Cast iron",
+      "inputs": {
+        "pig_iron": 2
+      },
+      "outputs": {
+        "cast_iron": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_tool_steel",
+      "name": "Prepare Tool steel",
+      "inputs": {
+        "carbon_steel": 2
+      },
+      "outputs": {
+        "tool_steel": 1
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_capacitor",
+      "name": "Prepare Capacitor",
+      "inputs": {
+        "copper_wire": 2,
+        "glass_pane": 1
+      },
+      "outputs": {
+        "capacitor": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "electric.civilian_parts",
+      "workstation": "BLD-000928",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_resistor",
+      "name": "Prepare Resistor",
+      "inputs": {
+        "copper_wire": 2,
+        "carbon_steel": 1
+      },
+      "outputs": {
+        "resistor": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "electric.civilian_parts",
+      "workstation": "BLD-000928",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_enoki_dried_biomass",
+      "name": "Prepare Enoki dried biomass",
+      "inputs": {
+        "enoki_fresh_biomass": 3
+      },
+      "outputs": {
+        "enoki_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_maitake_dried_biomass",
+      "name": "Prepare Maitake dried biomass",
+      "inputs": {
+        "maitake_fresh_biomass": 3
+      },
+      "outputs": {
+        "maitake_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_lion_mane_mushroom_dried_biomass",
+      "name": "Prepare Lion mane mushroom dried biomass",
+      "inputs": {
+        "lion_mane_mushroom_fresh_biomass": 3
+      },
+      "outputs": {
+        "lion_mane_mushroom_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_reishi_dried_biomass",
+      "name": "Prepare Reishi dried biomass",
+      "inputs": {
+        "reishi_fresh_biomass": 3
+      },
+      "outputs": {
+        "reishi_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_turkey_tail_dried_biomass",
+      "name": "Prepare Turkey tail dried biomass",
+      "inputs": {
+        "turkey_tail_fresh_biomass": 3
+      },
+      "outputs": {
+        "turkey_tail_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_chaga_dried_biomass",
+      "name": "Prepare Chaga dried biomass",
+      "inputs": {
+        "chaga_fresh_biomass": 3
+      },
+      "outputs": {
+        "chaga_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_black_trumpet_dried_biomass",
+      "name": "Prepare Black trumpet dried biomass",
+      "inputs": {
+        "black_trumpet_fresh_biomass": 3
+      },
+      "outputs": {
+        "black_trumpet_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_morel_dried_biomass",
+      "name": "Prepare Morel dried biomass",
+      "inputs": {
+        "morel_fresh_biomass": 3
+      },
+      "outputs": {
+        "morel_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_black_truffle_dried_biomass",
+      "name": "Prepare Black truffle dried biomass",
+      "inputs": {
+        "black_truffle_fresh_biomass": 3
+      },
+      "outputs": {
+        "black_truffle_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_white_truffle_dried_biomass",
+      "name": "Prepare White truffle dried biomass",
+      "inputs": {
+        "white_truffle_fresh_biomass": 3
+      },
+      "outputs": {
+        "white_truffle_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_matsutake_dried_biomass",
+      "name": "Prepare Matsutake dried biomass",
+      "inputs": {
+        "matsutake_fresh_biomass": 3
+      },
+      "outputs": {
+        "matsutake_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wood_ear_dried_biomass",
+      "name": "Prepare Wood ear dried biomass",
+      "inputs": {
+        "wood_ear_fresh_biomass": 3
+      },
+      "outputs": {
+        "wood_ear_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_blewit_dried_biomass",
+      "name": "Prepare Blewit dried biomass",
+      "inputs": {
+        "blewit_fresh_biomass": 3
+      },
+      "outputs": {
+        "blewit_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_saffron_milk_cap_dried_biomass",
+      "name": "Prepare Saffron milk cap dried biomass",
+      "inputs": {
+        "saffron_milk_cap_fresh_biomass": 3
+      },
+      "outputs": {
+        "saffron_milk_cap_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_hedgehog_mushroom_dried_biomass",
+      "name": "Prepare Hedgehog mushroom dried biomass",
+      "inputs": {
+        "hedgehog_mushroom_fresh_biomass": 3
+      },
+      "outputs": {
+        "hedgehog_mushroom_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_chicken_of_the_woods_dried_biomass",
+      "name": "Prepare Chicken of the woods dried biomass",
+      "inputs": {
+        "chicken_of_the_woods_fresh_biomass": 3
+      },
+      "outputs": {
+        "chicken_of_the_woods_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cauliflower_mushroom_dried_biomass",
+      "name": "Prepare Cauliflower mushroom dried biomass",
+      "inputs": {
+        "cauliflower_mushroom_fresh_biomass": 3
+      },
+      "outputs": {
+        "cauliflower_mushroom_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_shaggy_mane_dried_biomass",
+      "name": "Prepare Shaggy mane dried biomass",
+      "inputs": {
+        "shaggy_mane_fresh_biomass": 3
+      },
+      "outputs": {
+        "shaggy_mane_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_paddy_straw_mushroom_dried_biomass",
+      "name": "Prepare Paddy straw mushroom dried biomass",
+      "inputs": {
+        "paddy_straw_mushroom_fresh_biomass": 3
+      },
+      "outputs": {
+        "paddy_straw_mushroom_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_nameko_dried_biomass",
+      "name": "Prepare Nameko dried biomass",
+      "inputs": {
+        "nameko_fresh_biomass": 3
+      },
+      "outputs": {
+        "nameko_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_pioppino_dried_biomass",
+      "name": "Prepare Pioppino dried biomass",
+      "inputs": {
+        "pioppino_fresh_biomass": 3
+      },
+      "outputs": {
+        "pioppino_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_tremella_dried_biomass",
+      "name": "Prepare Tremella dried biomass",
+      "inputs": {
+        "tremella_fresh_biomass": 3
+      },
+      "outputs": {
+        "tremella_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cordyceps_militaris_dried_biomass",
+      "name": "Prepare Cordyceps militaris dried biomass",
+      "inputs": {
+        "cordyceps_militaris_fresh_biomass": 3
+      },
+      "outputs": {
+        "cordyceps_militaris_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_penicillium_chrysogenum_dried_biomass",
+      "name": "Prepare Penicillium chrysogenum dried biomass",
+      "inputs": {
+        "penicillium_chrysogenum_fresh_biomass": 3
+      },
+      "outputs": {
+        "penicillium_chrysogenum_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_aspergillus_oryzae_dried_biomass",
+      "name": "Prepare Aspergillus oryzae dried biomass",
+      "inputs": {
+        "aspergillus_oryzae_fresh_biomass": 3
+      },
+      "outputs": {
+        "aspergillus_oryzae_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_saccharomyces_cerevisiae_dried_biomass",
+      "name": "Prepare Saccharomyces cerevisiae dried biomass",
+      "inputs": {
+        "saccharomyces_cerevisiae_fresh_biomass": 3
+      },
+      "outputs": {
+        "saccharomyces_cerevisiae_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rhizopus_oligosporus_dried_biomass",
+      "name": "Prepare Rhizopus oligosporus dried biomass",
+      "inputs": {
+        "rhizopus_oligosporus_fresh_biomass": 3
+      },
+      "outputs": {
+        "rhizopus_oligosporus_dried_biomass": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    }
+  ],
+  "remaining_categories": [
+    "Indian and international cooked meals",
+    "clothing and footwear",
+    "furniture",
+    "hand tools",
+    "agricultural machinery",
+    "industrial machinery",
+    "mining equipment",
+    "hand carts, bullock carts and horse carts",
+    "roads and pathways",
+    "vehicles",
+    "railways",
+    "ships",
+    "aircraft",
+    "medical supplies",
+    "household goods",
+    "paper",
+    "chemicals and plastics",
+    "electronics",
+    "robotics",
+    "spacecraft",
+    "fictional materials and machinery",
+    "recycling and waste processing"
+  ]
+}
