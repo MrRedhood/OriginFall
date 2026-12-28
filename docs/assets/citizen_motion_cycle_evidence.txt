@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BASELINE_PLAYBACK CIT-SPC-000001-adult-male-01 R0 idle duration=1.04166662693024 playing_after_1.2_cycles=false loop_mode=0
+BASELINE_PLAYBACK CIT-SPC-000001-adult-male-01 R0 walk duration=1.04166662693024 playing_after_1.2_cycles=false loop_mode=0
+BASELINE_PLAYBACK CIT-SPC-000001-adult-male-01 R1 idle duration=1.04166662693024 playing_after_1.2_cycles=false loop_mode=0
+BASELINE_PLAYBACK CIT-SPC-000001-adult-male-01 R1 walk duration=1.04166662693024 playing_after_1.2_cycles=false loop_mode=0
+CITIZEN_MOTION_CYCLE_QA checks=21 failures=0 tiers=2 static_tiers=0 sampled_clips=0 unique_pack_clips=0 infant_rest_clips=0
+CITIZEN_GLB_CYCLE_ENDPOINTS 352 distinct registered pack/clips 18864 transform channels max_difference=4.408649326e-18 PASS
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CITIZEN_MOTION_CYCLE_QA checks=6216 failures=0 tiers=276 static_tiers=40 sampled_clips=464 unique_pack_clips=352 infant_rest_clips=8
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CITIZEN VISUAL QA checks=2572 failures=0 archetypes=138 groups=68 imported_tiers=276 meshes=276 skeletons=236 animation_players=236 signatures100=100 cloth_tags_seen=492 sampled_clips=464
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CITIZEN ACTIVE RENDER BUDGET checks=21 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CITIZEN EARLY LIFE QA checks=344 failures=0 imported_tiers=24 sampled_clips=40 infant_tiers=8
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CITIZEN RENDER BUDGET checks=322 failures=0

@@ -68,6 +68,9 @@ run native-mapped-relief-site 300 'MAPPED_RELIEF_SITE' --script res://character_
 run native-planned-route 240 'NATIVE_PLANNED_ROUTE' --script res://character_qa/verify_native_planned_route.gd
 run native-mapped-route 360 'NATIVE_MAPPED_ROUTE' --script res://character_qa/verify_native_mapped_route.gd
 run native-idle-visual-budget 240 'NATIVE_IDLE_VISUAL_BUDGET' --script res://character_qa/verify_native_idle_visual_budget.gd
+run native-committed-movement 360 'NATIVE_COMMITTED_MOVEMENT' --script res://character_qa/verify_native_committed_movement.gd
+run native-mapped-committed-movement 360 'NATIVE_MAPPED_COMMITTED_MOVEMENT' --script res://character_qa/verify_native_mapped_committed_movement.gd
+run native-mapped-woodland 600 'NATIVE_MAPPED_WOODLAND' --script res://character_qa/verify_native_mapped_woodland.gd
 run native-physical-navigation 120 'NATIVE_PHYSICAL_NAVIGATION' --script res://character_qa/verify_native_physical_navigation.gd
 run stretched-menu-touch 90 'STRETCHED_MENU_TOUCH' --script res://tests/verify_stretched_menu_touch.gd
 run screen-geometry 90 'SCREEN_GEOMETRY' --script res://tests/verify_physical_screen_geometry.gd

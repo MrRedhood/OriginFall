@@ -8,6 +8,7 @@ const BASE = "res://game/data/asset_profiles/"
 const CACHE_LIMIT := 3
 const AnimalEcology=preload("res://game/scripts/animal_ecology.gd")
 const LooseSource=preload("res://game/scripts/loose_sources.gd")
+const BindingCatalog=preload("res://game/scripts/gather_binding_catalog.gd")
 var _cache:Dictionary={}
 var _order:Array[String]=[]
 var _index:Dictionary={}
@@ -21,8 +22,11 @@ func _init(catalog=null)->void:
 	production_catalog=catalog
 	var parsed=JSON.parse_string(FileAccess.get_file_as_string(BASE+"index.json"))
 	if parsed is Dictionary and parsed.get("schema")==1:_index=parsed
-	var gathered=JSON.parse_string(FileAccess.get_file_as_string("res://data/gather_bindings.json"))
-	if gathered is Dictionary and gathered.get("schema")==1:_gather_bindings=gathered.get("profiles",{})
+	# Static catalog links describe possible newer-world stock, never
+	# authorization; the world-specific owner gates the actual mapping.
+	var gathered:Dictionary=BindingCatalog.for_revision(BindingCatalog.LATEST_REVISION)
+	if gathered.is_empty():gathered=BindingCatalog.for_revision(0)
+	_gather_bindings=gathered.get("profiles",{})
 
 func _group(group_id:String)->Dictionary:
 	if not _index.get("counts",{}).has(group_id):return {}

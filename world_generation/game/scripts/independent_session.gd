@@ -15,6 +15,8 @@ const WaterService=preload("res://game/scripts/local_water_service.gd")
 const SiteClearance=preload("res://game/scripts/site_vegetation_assessment.gd")
 const Cultivation=preload("res://game/scripts/cultivation.gd")
 const CULTIVATION_SCHEMA:=6
+const QUOTA_SCHEMA:=7
+const Quota=preload("res://game/scripts/production_quota.gd")
 const SCHEMA:=4
 const SUPPLEMENTAL_SCHEMA:=5
 const WorldFlora=preload("res://planet_world.gd")
@@ -43,6 +45,7 @@ var loose
 var loose_serial:=0
 var water_service
 var cultivation
+var quotas
 var save_status:Dictionary={}
 var _development_fixture:=false
 var _recovery_path:=""
@@ -77,11 +80,12 @@ func configure(w,catalog_override=null)->bool:
 		ready=water_service.valid
 		if ready:construction.set_utility_service(water_service)
 		cultivation=Cultivation.new(world,production,construction)
+		quotas=Quota.new(construction,production,TECHS,ERA)
 	return ready
 
 ## Explicit opening population and separate reserves, no fabricated settlers.
 func start_district(hub:Array, region:int, residents:int, assets:Dictionary, stores:Dictionary)->bool:
-	if not ready or district!=null or construction.pending_work():return false
+	if not ready or district!=null or construction.pending_work() or (quotas!=null and not quotas.rows.is_empty()):return false
 	district=construction.create_workforce(hub,region,residents,assets,stores)
 	if district==null:return false
 	if not construction.follow_calendar(district):
@@ -181,14 +185,27 @@ func gather_loose(source_id:String,actor_lat:float,actor_lon:float,day:int)->Dic
 	return result
 
 func context(lat:float,lon:float)->Dictionary:
-	return {"lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":TECHS.duplicate(),"era":ERA}
+	return {"lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":TECHS.duplicate(),"era":ERA,"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
+
+func _base_synchronized(day:int)->bool:
+	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending
 
 func synchronized(day:int)->bool:
-	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending
+	return _base_synchronized(day) and (quotas==null or quotas.settled(day))
+
+func quota_view()->Array[Dictionary]:
+	return quotas.view() if quotas!=null and district==null and synchronized(construction.current_day()) else []
 
 func advance(day:int,budget:int=48)->Dictionary:
 	if not ready or budget<=0:return {"ok":false,"reason":"Workshop not initialized or invalid budget"}
+	if day<construction.current_day():return {"ok":false,"reason":"Invalid calendar target"}
 	if synchronized(day):return {"ok":true,"day":day,"pending":false}
+	var current:int=construction.current_day()
+	# Finish an interrupted repeat pass before the next production day; it
+	# consumes the same caller-owned budget and cannot re-run earlier rows.
+	if _base_synchronized(current) and quotas!=null and not quotas.settled(current):
+		var daily:Dictionary=quotas.advance(current,budget)
+		return {"ok":daily.ok,"reason":daily.get("reason",""),"day":current,"work":daily.work,"pending":not synchronized(day)}
 	# Never advance buildings beyond a local source/service day's obligation.
 	# This keeps climate, wear and haul reconciliation on the same real day.
 	var step_day:int=construction.current_day()
@@ -209,6 +226,10 @@ func advance(day:int,budget:int=48)->Dictionary:
 		var q:Dictionary=water_service.advance_budget(step_day,budget-used)
 		used+=int(q.work);r["work"]=used
 		if not q.complete:r["pending"]=true;return r
+	if _base_synchronized(step_day) and quotas!=null and not quotas.settled(step_day) and budget-used>0:
+		var daily:Dictionary=quotas.advance(step_day,budget-used)
+		if not daily.ok:return daily
+		r["work"]=used+int(daily.work)
 	r["pending"]=not synchronized(day)
 	return r
 
@@ -255,6 +276,14 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
 	var cmd:=raw.duplicate(true)
+	if cmd.get("action") in ["quota_set","quota_pause","quota_resume","quota_stop"]:
+		if quotas==null or district!=null:return {"ok":false,"reason":"Repeat rules are available only in the independent manual workshop"}
+		return quotas.command(cmd,expected_day)
+	if cmd.get("action")=="cancel_recipe":
+		var job:Dictionary=production.job(str(cmd.get("job_id","")))
+		var result:Dictionary=construction.execute_command(cmd)
+		if result.ok and quotas!=null:quotas.manual_job_cancelled(job)
+		return result
 	if cmd.get("action") in ["place","start_recipe"]:
 		cmd["techs"]=TECHS.duplicate()
 		cmd["era"]=ERA
@@ -275,6 +304,8 @@ func snapshot(ecology)->Dictionary:
 		data["schema"]=SUPPLEMENTAL_SCHEMA;data["flora_revision"]=world.flora_revision();data["flora_contract"]=WorldFlora.flora_contract(world.flora_revision())
 	if cultivation!=null and not cultivation.rows.is_empty():
 		data["schema"]=CULTIVATION_SCHEMA;data["cultivation"]=cultivation.snapshot()
+	if quotas!=null and not quotas.rows.is_empty():
+		data["schema"]=QUOTA_SCHEMA;data["quotas"]=quotas.snapshot()
 	if district!=null:
 		data["district"]=district.checkpoint()
 		if data.district.is_empty():return {}
@@ -351,10 +382,14 @@ static func _read_verified_payload(path:String)->Dictionary:
 static func _payload_flora_revision(data:Dictionary,seed:int)->int:
 	if data.get("world_seed")!=str(seed) or data.get("preview_mode")!="independent_manual_workshop":return -1
 	var flora:=WorldFlora.saved_flora_revision(data,seed)
+	if data.get("schema")==QUOTA_SCHEMA:
+		if not data.get("quotas") is Dictionary or data.quotas.is_empty() or data.has("district") or (data.has("cultivation") and (not data.cultivation is Dictionary or data.cultivation.is_empty())):return -1
+		return flora
+	if data.has("quotas"):return -1
 	if data.get("schema")==CULTIVATION_SCHEMA:
 		return flora if data.get("cultivation") is Dictionary and not data.cultivation.is_empty() else -1
 	if data.has("cultivation"):return -1
-	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK,WorldFlora.FLORA_FOREST_STOCK]:
+	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK,WorldFlora.FLORA_FOREST_STOCK,WorldFlora.FLORA_RAW_STOCK,WorldFlora.FLORA_FLOATING_STOCK]:
 		return flora if data.get("schema")==SUPPLEMENTAL_SCHEMA else -1
 	if flora==WorldFlora.FLORA_LEGACY and (data.get("schema")==LEGACY_SCHEMA or data.get("schema")==SCHEMA):return flora
 	return -1
@@ -652,13 +687,16 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_cultivation=Cultivation.new(world,next_stock,next_construction)
 	if not next_cultivation.restore(data.get("cultivation",{}),int(next_construction.current_day()),data.production):return {}
 	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation):return {}
+	var next_quota=Quota.new(next_construction,next_stock,TECHS,ERA)
+	var base_settled:bool=not next_construction.pending_work() and not next_stock.is_tick_pending() and next_loose.clock==next_construction.current_day() and not next_loose.pending and next_water.clock==next_construction.current_day() and not next_water.pending
+	if not next_quota.restore(data.get("quotas",{}),base_settled):return {}
 	var next_district=null
 	if data.has("district"):
 		if not data.district is Dictionary:return {}
 		next_district=preload("res://game/scripts/originai_workforce.gd").new()
 		if not next_district.restore(next_construction,world,data.district,true):return {}
 		if not next_construction.follow_calendar(next_district):return {}
-	return {"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"view":view.duplicate(true)}
+	return {"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"quotas":next_quota,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -667,7 +705,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 	return _apply_restored(validated,"snapshot")
 
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
-	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;cultivation=validated.cultivation
+	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;cultivation=validated.cultivation;quotas=validated.quotas
 	district=validated.get("district")
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.

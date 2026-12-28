@@ -1,0 +1,2440 @@
+{
+  "checks": 1285,
+  "records": [
+    {
+      "id": "CIT-SPC-000001-adult-male-01",
+      "baseline": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0383595008118696,
+          "edge_stretch_max": 1.0604780581984126
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0403597320053508,
+          "edge_stretch_max": 1.07024199398826
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 31,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0511025912312446,
+          "edge_stretch_max": 1.2495415371825473
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 35,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0957529995955653,
+          "edge_stretch_max": 1.4875315407459007
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 35,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1429185287539603,
+          "edge_stretch_max": 1.7283060330416273
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 36,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1927512066672605,
+          "edge_stretch_max": 1.9143054145856675
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 37,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2461234070306704,
+          "edge_stretch_max": 1.9887540426160424
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 36,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2221544871827148,
+          "edge_stretch_max": 1.949203627082445
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 36,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1765196421827857,
+          "edge_stretch_max": 1.8398672012688724
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 36,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1321805672866456,
+          "edge_stretch_max": 1.6749192353889997
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 32,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0921636984128402,
+          "edge_stretch_max": 1.4690966090488353
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 31,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0493751890834648,
+          "edge_stretch_max": 1.2382129155424437
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0383595008118696,
+          "edge_stretch_max": 1.0604780581984126
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 34,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0491057171348024,
+          "edge_stretch_max": 1.2350033631482689
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 30,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.082994001258465,
+          "edge_stretch_max": 1.4964198045737669
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 28,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1208032527136988,
+          "edge_stretch_max": 1.74418002169342
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 30,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1613409205159988,
+          "edge_stretch_max": 1.9488104488675118
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 32,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1893591739214013,
+          "edge_stretch_max": 2.086554225473383
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 34,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1975349978200296,
+          "edge_stretch_max": 2.1367252435511483
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 32,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1811608367245188,
+          "edge_stretch_max": 2.0424373513706247
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 30,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.136239722960913,
+          "edge_stretch_max": 1.8099211075222217
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 30,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0863480361405566,
+          "edge_stretch_max": 1.5181604560195872
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 34,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0505903792913414,
+          "edge_stretch_max": 1.2472506329360158
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 32,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.040163013418942,
+          "edge_stretch_max": 1.063962487740725
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0383595008118696,
+          "edge_stretch_max": 1.0604780581984126
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000045731007854,
+          "edge_stretch_max": 1.0000055737082825
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0026058921541188,
+          "edge_stretch_max": 1.0130302021207371
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0052794242932483,
+          "edge_stretch_max": 1.0260417021027946
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0026058921541188,
+          "edge_stretch_max": 1.0130302021207371
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 33,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000045731007854,
+          "edge_stretch_max": 1.0000055737082825
+        }
+      ],
+      "refined": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.043754816140268,
+          "edge_stretch_max": 1.056254669242974
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0429443500346274,
+          "edge_stretch_max": 1.0586327511617135
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0576795863301014,
+          "edge_stretch_max": 1.1456057027872666
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1111074893207313,
+          "edge_stretch_max": 1.2872945216826375
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1735416555960223,
+          "edge_stretch_max": 1.432887074727654
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2399161379160293,
+          "edge_stretch_max": 1.5465565808567956
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2598299965688506,
+          "edge_stretch_max": 1.59229709239499
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2492456957600553,
+          "edge_stretch_max": 1.5679822898755447
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2195583886632244,
+          "edge_stretch_max": 1.5009560427573814
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1603343990159662,
+          "edge_stretch_max": 1.4004389649105837
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1066788988237584,
+          "edge_stretch_max": 1.2762332086838348
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0564509404095117,
+          "edge_stretch_max": 1.1389251293250515
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.043754816140268,
+          "edge_stretch_max": 1.056254669242974
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0525972683441407,
+          "edge_stretch_max": 1.1285733435864085
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0910394222489421,
+          "edge_stretch_max": 1.2746603958116642
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1350264784513981,
+          "edge_stretch_max": 1.4169687901280854
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1767391095992186,
+          "edge_stretch_max": 1.5369394514258956
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2039993105671698,
+          "edge_stretch_max": 1.6187296231814565
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2175069668149447,
+          "edge_stretch_max": 1.6486988735954413
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.192787634152732,
+          "edge_stretch_max": 1.59244933173338
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1464523172383263,
+          "edge_stretch_max": 1.4552978594826824
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0949109933364105,
+          "edge_stretch_max": 1.2870033137006454
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0532120891104055,
+          "edge_stretch_max": 1.1353214784985999
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0431640129282491,
+          "edge_stretch_max": 1.0574978679666283
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.043754816140268,
+          "edge_stretch_max": 1.056254669242974
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000039841656871,
+          "edge_stretch_max": 1.0000045651681697
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0025292942803254,
+          "edge_stretch_max": 1.0136215189106987
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0051269355094739,
+          "edge_stretch_max": 1.0272245327626996
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0025292942803254,
+          "edge_stretch_max": 1.0136215189106987
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000039841656871,
+          "edge_stretch_max": 1.0000045651681697
+        }
+      ]
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-01",
+      "baseline": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0290723834990019,
+          "edge_stretch_max": 1.0467795297147484
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 8,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0340209706239576,
+          "edge_stretch_max": 1.0552688053268884
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 15,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.047695417403888,
+          "edge_stretch_max": 1.1966042944506794
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 17,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0919052136911864,
+          "edge_stretch_max": 1.5548678635191175
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1371311309116099,
+          "edge_stretch_max": 1.9907197977734907
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1859213156970814,
+          "edge_stretch_max": 2.351378270690039
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2016855982820376,
+          "edge_stretch_max": 2.4992895534767974
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1933027832449734,
+          "edge_stretch_max": 2.4205069289056946
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1686361930763438,
+          "edge_stretch_max": 2.2053224352526803
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1271615531651396,
+          "edge_stretch_max": 1.8903106261558307
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 17,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0886524601850263,
+          "edge_stretch_max": 1.523772871210039
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 15,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0461422718099693,
+          "edge_stretch_max": 1.1846533589913713
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0290723834990019,
+          "edge_stretch_max": 1.0467795297147484
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 15,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.045735042863124,
+          "edge_stretch_max": 1.3360950444617001
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 14,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0812140853380496,
+          "edge_stretch_max": 1.7051805901330994
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1221395315249554,
+          "edge_stretch_max": 2.0495736540855996
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1527355179967813,
+          "edge_stretch_max": 2.331116794754968
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1741920114931166,
+          "edge_stretch_max": 2.519533153260403
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1895541577503994,
+          "edge_stretch_max": 2.5879642882050953
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1666145011005158,
+          "edge_stretch_max": 2.459261186787725
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.131346999159237,
+          "edge_stretch_max": 2.1402730242585806
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 14,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0866024649438248,
+          "edge_stretch_max": 1.7356017095033545
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 15,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.04782675645196,
+          "edge_stretch_max": 1.3535231184757242
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.032162342512428,
+          "edge_stretch_max": 1.0913444141587711
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0290723834990019,
+          "edge_stretch_max": 1.0467795297147484
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.000001467529071,
+          "edge_stretch_max": 1.000003551023564
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.002536275763331,
+          "edge_stretch_max": 1.0136263862606532
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.00514270693794,
+          "edge_stretch_max": 1.027221997797855
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.002536275763331,
+          "edge_stretch_max": 1.0136263862606532
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.000001467529071,
+          "edge_stretch_max": 1.000003551023564
+        }
+      ],
+      "refined": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.031298115744735,
+          "edge_stretch_max": 1.0402882194311616
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0326066328329648,
+          "edge_stretch_max": 1.04197393198426
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0457074381845743,
+          "edge_stretch_max": 1.1371521555519988
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0919724725358064,
+          "edge_stretch_max": 1.2727820568051487
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.13758037888789,
+          "edge_stretch_max": 1.4136026180516428
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.176515833041584,
+          "edge_stretch_max": 1.5242809633214036
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1918747732726356,
+          "edge_stretch_max": 1.5689623123623937
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1825549194933087,
+          "edge_stretch_max": 1.5451998661500728
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1634805140472986,
+          "edge_stretch_max": 1.4798172840332817
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1274805454644676,
+          "edge_stretch_max": 1.3821182325870278
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.088493855791074,
+          "edge_stretch_max": 1.2621351933043952
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0449943800710126,
+          "edge_stretch_max": 1.130801858311613
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.031298115744735,
+          "edge_stretch_max": 1.0402882194311616
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0423358385335426,
+          "edge_stretch_max": 1.1115075559238952
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.075482566118702,
+          "edge_stretch_max": 1.2246969350936805
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1125623027022111,
+          "edge_stretch_max": 1.3409734528081956
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.153315017010846,
+          "edge_stretch_max": 1.450321052602652
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1757951039315273,
+          "edge_stretch_max": 1.5261971788248199
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1823010615318137,
+          "edge_stretch_max": 1.554221649642701
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1700076891705393,
+          "edge_stretch_max": 1.5017168288811893
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.126102969558109,
+          "edge_stretch_max": 1.3756170571827528
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0784553924899727,
+          "edge_stretch_max": 1.2339188846534523
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0429974248196636,
+          "edge_stretch_max": 1.116953033732244
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0310410845594227,
+          "edge_stretch_max": 1.0416829595551698
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.031298115744735,
+          "edge_stretch_max": 1.0402882194311616
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.000001461624561,
+          "edge_stretch_max": 1.0000037438041003
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0024493756387707,
+          "edge_stretch_max": 1.0141031613746923
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.004941315464192,
+          "edge_stretch_max": 1.0281804748489614
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0024493756387707,
+          "edge_stretch_max": 1.0141031613746923
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.000001461624561,
+          "edge_stretch_max": 1.0000037438041003
+        }
+      ]
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-02",
+      "baseline": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0296607775891535,
+          "edge_stretch_max": 1.0501087060226206
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0353542868071217,
+          "edge_stretch_max": 1.0522142953504472
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 15,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0499046939575272,
+          "edge_stretch_max": 1.1779966124448815
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 17,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0951922705047283,
+          "edge_stretch_max": 1.4995738487927583
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.140486100066996,
+          "edge_stretch_max": 1.8944951234773035
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2026327484066657,
+          "edge_stretch_max": 2.2233657664117104
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2250436674097593,
+          "edge_stretch_max": 2.358614673971358
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2109238923171097,
+          "edge_stretch_max": 2.2865491709043417
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1787430621737476,
+          "edge_stretch_max": 2.0900127313679673
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1310708454991782,
+          "edge_stretch_max": 1.803231788634628
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 17,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0918025567282346,
+          "edge_stretch_max": 1.4715414885017228
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 15,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0476752275186343,
+          "edge_stretch_max": 1.1673944317767908
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0296607775891535,
+          "edge_stretch_max": 1.0501087060226206
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 17,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.045305356745,
+          "edge_stretch_max": 1.2994242876652318
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0725073853271332,
+          "edge_stretch_max": 1.636862800697096
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.111091413630887,
+          "edge_stretch_max": 1.9555419041367799
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1579542300792565,
+          "edge_stretch_max": 2.2176216001435223
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1786442179209196,
+          "edge_stretch_max": 2.393527814941893
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1852924223902315,
+          "edge_stretch_max": 2.4574998969454525
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.172730471828766,
+          "edge_stretch_max": 2.3372206452731974
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1215336792714339,
+          "edge_stretch_max": 2.039851467075768
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0753988813146287,
+          "edge_stretch_max": 1.6648894631204167
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 17,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.045636553476009,
+          "edge_stretch_max": 1.315223365742039
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0347072725639779,
+          "edge_stretch_max": 1.0801824050189566
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0296607775891535,
+          "edge_stretch_max": 1.0501087060226206
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000043897406812,
+          "edge_stretch_max": 1.00000517878997
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0026717926417756,
+          "edge_stretch_max": 1.0144006899117712
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.005410913572634,
+          "edge_stretch_max": 1.0287748661684795
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0026717926417756,
+          "edge_stretch_max": 1.0144006899117712
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 20,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000043897406812,
+          "edge_stretch_max": 1.00000517878997
+        }
+      ],
+      "refined": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0315368142751244,
+          "edge_stretch_max": 1.041838335599969
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0328577175773719,
+          "edge_stretch_max": 1.043586323752564
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.048525169109432,
+          "edge_stretch_max": 1.1308440500201322
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0939513021100682,
+          "edge_stretch_max": 1.2598500964287884
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1525189187207492,
+          "edge_stretch_max": 1.3936240567591682
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2051069987115808,
+          "edge_stretch_max": 1.4987024789763252
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2241094985688044,
+          "edge_stretch_max": 1.5411163790417837
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.213103498304121,
+          "edge_stretch_max": 1.5185603389622722
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.188088010247028,
+          "edge_stretch_max": 1.4564927903839264
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1358384658988923,
+          "edge_stretch_max": 1.3637231294099432
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0892692569719855,
+          "edge_stretch_max": 1.249732320744484
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0469448877829908,
+          "edge_stretch_max": 1.1248002692676347
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0315368142751244,
+          "edge_stretch_max": 1.041838335599969
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.043412153654148,
+          "edge_stretch_max": 1.0846251136406062
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0849887960028002,
+          "edge_stretch_max": 1.1822814890520517
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.126800713515836,
+          "edge_stretch_max": 1.2881156430800873
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1600878693914178,
+          "edge_stretch_max": 1.3807265763394396
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1826506714596727,
+          "edge_stretch_max": 1.445207371207074
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1908829797818672,
+          "edge_stretch_max": 1.4690694876645887
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1754164150909896,
+          "edge_stretch_max": 1.4243817287481726
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1371155494665206,
+          "edge_stretch_max": 1.3174142295586657
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0880879812981914,
+          "edge_stretch_max": 1.1912474308420913
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0446871095297772,
+          "edge_stretch_max": 1.0887959925280088
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0305806457666493,
+          "edge_stretch_max": 1.042209704916612
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0315368142751244,
+          "edge_stretch_max": 1.041838335599969
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.000003509486449,
+          "edge_stretch_max": 1.0000041960097008
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0025928735369387,
+          "edge_stretch_max": 1.0141033894203104
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0052553751415154,
+          "edge_stretch_max": 1.0281931459877982
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0025928735369387,
+          "edge_stretch_max": 1.0141033894203104
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.000003509486449,
+          "edge_stretch_max": 1.0000041960097008
+        }
+      ]
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-03",
+      "baseline": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.025892745740685,
+          "edge_stretch_max": 1.0452339909612445
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0325092763866783,
+          "edge_stretch_max": 1.0687439685408628
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0470525488469085,
+          "edge_stretch_max": 1.2479846139507715
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0870197734854956,
+          "edge_stretch_max": 1.5544804418815554
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1875460358884884,
+          "edge_stretch_max": 2.073222324234094
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2937077620678716,
+          "edge_stretch_max": 2.5042663706535344
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.3217394248231344,
+          "edge_stretch_max": 2.680966727909928
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.3080627385175985,
+          "edge_stretch_max": 2.586859224122839
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.249771813674799,
+          "edge_stretch_max": 2.329718676153512
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.136713381090955,
+          "edge_stretch_max": 1.9532879654424309
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0819619771964517,
+          "edge_stretch_max": 1.5178272946075104
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0456809773298976,
+          "edge_stretch_max": 1.2365389696401161
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.025892745740685,
+          "edge_stretch_max": 1.0452339909612445
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0428032888423797,
+          "edge_stretch_max": 1.3328557963591732
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 8,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0725960555493093,
+          "edge_stretch_max": 1.7121019303803826
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1185229086757782,
+          "edge_stretch_max": 2.1357953745726883
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1462044251512207,
+          "edge_stretch_max": 2.5198890852957985
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1786238607501818,
+          "edge_stretch_max": 2.780251864381853
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1914513697658837,
+          "edge_stretch_max": 2.8752659083356513
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1675350339113186,
+          "edge_stretch_max": 2.6967440820866595
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1269312744661424,
+          "edge_stretch_max": 2.2586925014247745
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 8,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0765446180314164,
+          "edge_stretch_max": 1.7436227804932387
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0447452914538529,
+          "edge_stretch_max": 1.3505897742940145
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0299558208429769,
+          "edge_stretch_max": 1.0880357132154108
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.025892745740685,
+          "edge_stretch_max": 1.0452339909612445
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000003008495397,
+          "edge_stretch_max": 1.0000009880682337
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0023802731639753,
+          "edge_stretch_max": 1.0127128662596152
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0048306332325447,
+          "edge_stretch_max": 1.0254096231145429
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0023802731639753,
+          "edge_stretch_max": 1.0127128662596152
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 6,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000003008495397,
+          "edge_stretch_max": 1.0000009880682337
+        }
+      ],
+      "refined": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0299033053792122,
+          "edge_stretch_max": 1.041669654931279
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0311456427687977,
+          "edge_stretch_max": 1.0434175764680556
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.048700998333486,
+          "edge_stretch_max": 1.1445813630762456
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.096653857853497,
+          "edge_stretch_max": 1.2883301584668825
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1520082530279019,
+          "edge_stretch_max": 1.4379685711009622
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2329175324195052,
+          "edge_stretch_max": 1.5557250892787098
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2640627323484548,
+          "edge_stretch_max": 1.603287052067896
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2512168863434052,
+          "edge_stretch_max": 1.5779916981142137
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1955452838697125,
+          "edge_stretch_max": 1.5084047892667294
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.139899835991261,
+          "edge_stretch_max": 1.404490559870355
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0922334938613434,
+          "edge_stretch_max": 1.2770304059396969
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0472796795644195,
+          "edge_stretch_max": 1.1378648930684854
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0299033053792122,
+          "edge_stretch_max": 1.041669654931279
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.043412105505912,
+          "edge_stretch_max": 1.1515533581242414
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.081728380070901,
+          "edge_stretch_max": 1.303549070295395
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1309683051306705,
+          "edge_stretch_max": 1.4421031203850279
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1615638982674574,
+          "edge_stretch_max": 1.5547032461852692
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1895098203138519,
+          "edge_stretch_max": 1.6299576459292766
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2029044238501079,
+          "edge_stretch_max": 1.6572850149144316
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1779205483650097,
+          "edge_stretch_max": 1.6058865053389455
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1403958530583986,
+          "edge_stretch_max": 1.478411696833273
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0867336611990943,
+          "edge_stretch_max": 1.3158562754697574
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0453879448937153,
+          "edge_stretch_max": 1.1589064755190877
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0300641447764778,
+          "edge_stretch_max": 1.044015835174913
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0299033053792122,
+          "edge_stretch_max": 1.041669654931279
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000003274952542,
+          "edge_stretch_max": 1.0000016377422412
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.002450332445108,
+          "edge_stretch_max": 1.013547337073386
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0049639333314775,
+          "edge_stretch_max": 1.0270743527691142
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.002450332445108,
+          "edge_stretch_max": 1.013547337073386
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000003274952542,
+          "edge_stretch_max": 1.0000016377422412
+        }
+      ]
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-04",
+      "baseline": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0292437236913459,
+          "edge_stretch_max": 1.0480486675987624
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 8,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.033903498304553,
+          "edge_stretch_max": 1.06034984349228
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 15,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0543537692571436,
+          "edge_stretch_max": 1.218307520032911
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1041249432234788,
+          "edge_stretch_max": 1.5350601988801897
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1825030341374263,
+          "edge_stretch_max": 2.0299658600549892
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2394508331176795,
+          "edge_stretch_max": 2.4422768340951233
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.260879784982193,
+          "edge_stretch_max": 2.6114798060806397
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2494707686500401,
+          "edge_stretch_max": 2.5213455971827465
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 19,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.218234738904537,
+          "edge_stretch_max": 2.275212187236813
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 18,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1636459960687433,
+          "edge_stretch_max": 1.9154045606447996
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 16,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0999778265570266,
+          "edge_stretch_max": 1.5001532837373575
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 14,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.054044727788065,
+          "edge_stretch_max": 1.2081925957104815
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0292437236913459,
+          "edge_stretch_max": 1.0480486675987624
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0478407786437796,
+          "edge_stretch_max": 1.2880098286037458
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 12,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.091296014164315,
+          "edge_stretch_max": 1.6280438195514042
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 9,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.142518636232102,
+          "edge_stretch_max": 2.0588041997709188
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1985380730219457,
+          "edge_stretch_max": 2.4250615269960263
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2279498307277894,
+          "edge_stretch_max": 2.673915277601717
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2387333739968267,
+          "edge_stretch_max": 2.7648103524171863
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.218496300211712,
+          "edge_stretch_max": 2.594057609536345
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 14,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1605730850756064,
+          "edge_stretch_max": 2.1758479830693713
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 12,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0946618585748968,
+          "edge_stretch_max": 1.664888030153711
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 11,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.049122903277603,
+          "edge_stretch_max": 1.303426705243609
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0321054419980258,
+          "edge_stretch_max": 1.075910769191863
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0292437236913459,
+          "edge_stretch_max": 1.0480486675987624
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000022734417249,
+          "edge_stretch_max": 1.0000150825280594
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0025367354185069,
+          "edge_stretch_max": 1.0134800423696178
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0051425765814304,
+          "edge_stretch_max": 1.0269515403494018
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0025367354185069,
+          "edge_stretch_max": 1.0134800423696178
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 13,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000022734417249,
+          "edge_stretch_max": 1.0000150825280594
+        }
+      ],
+      "refined": [
+        {
+          "clip": "walk",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0315165945346825,
+          "edge_stretch_max": 1.0432387121226605
+        },
+        {
+          "clip": "walk",
+          "frame": 2,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0328393981419683,
+          "edge_stretch_max": 1.044987632054943
+        },
+        {
+          "clip": "walk",
+          "frame": 3,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0523709127263632,
+          "edge_stretch_max": 1.1531511026101946
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1023715139065544,
+          "edge_stretch_max": 1.3040846365460361
+        },
+        {
+          "clip": "walk",
+          "frame": 5,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1752870605230672,
+          "edge_stretch_max": 1.4602846267433478
+        },
+        {
+          "clip": "walk",
+          "frame": 6,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2301692736828653,
+          "edge_stretch_max": 1.5827339081573126
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2500769380152845,
+          "edge_stretch_max": 1.6320989288768442
+        },
+        {
+          "clip": "walk",
+          "frame": 8,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.239487059855365,
+          "edge_stretch_max": 1.6058520910444196
+        },
+        {
+          "clip": "walk",
+          "frame": 9,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2103859723097348,
+          "edge_stretch_max": 1.5335689724542874
+        },
+        {
+          "clip": "walk",
+          "frame": 10,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.156862195376825,
+          "edge_stretch_max": 1.4254024621364625
+        },
+        {
+          "clip": "walk",
+          "frame": 11,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0984908633262742,
+          "edge_stretch_max": 1.2922574898128742
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0499960389454277,
+          "edge_stretch_max": 1.1460750812611065
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0315165945346825,
+          "edge_stretch_max": 1.0432387121226605
+        },
+        {
+          "clip": "walk",
+          "frame": 14,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0457540527869316,
+          "edge_stretch_max": 1.1516108095708766
+        },
+        {
+          "clip": "walk",
+          "frame": 15,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0919099019207472,
+          "edge_stretch_max": 1.3036554516053205
+        },
+        {
+          "clip": "walk",
+          "frame": 16,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1295108897883397,
+          "edge_stretch_max": 1.4422471143871638
+        },
+        {
+          "clip": "walk",
+          "frame": 17,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1672314440004936,
+          "edge_stretch_max": 1.5548741904028263
+        },
+        {
+          "clip": "walk",
+          "frame": 18,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1933264264889292,
+          "edge_stretch_max": 1.6301443663628417
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.2029683746652025,
+          "edge_stretch_max": 1.657477187017363
+        },
+        {
+          "clip": "walk",
+          "frame": 20,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1849070166369733,
+          "edge_stretch_max": 1.6060692090086914
+        },
+        {
+          "clip": "walk",
+          "frame": 21,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.1414925512166127,
+          "edge_stretch_max": 1.4785634206353517
+        },
+        {
+          "clip": "walk",
+          "frame": 22,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0953035809297798,
+          "edge_stretch_max": 1.3159653265204703
+        },
+        {
+          "clip": "walk",
+          "frame": 23,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0476196249595107,
+          "edge_stretch_max": 1.1589681592757413
+        },
+        {
+          "clip": "walk",
+          "frame": 24,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0310348732262322,
+          "edge_stretch_max": 1.0450569370786569
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0315165945346825,
+          "edge_stretch_max": 1.0432387121226605
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000021031522648,
+          "edge_stretch_max": 1.0000042233958337
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.002477066741028,
+          "edge_stretch_max": 1.0139604962612057
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0049459779700947,
+          "edge_stretch_max": 1.0279041305214125
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.002477066741028,
+          "edge_stretch_max": 1.0139604962612057
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "nonadjacent_garment_triangle_overlaps": 0,
+          "tunic_trouser_overlaps": 0,
+          "edge_stretch_p99": 1.0000021031522648,
+          "edge_stretch_max": 1.0000042233958337
+        }
+      ]
+    }
+  ]
+}

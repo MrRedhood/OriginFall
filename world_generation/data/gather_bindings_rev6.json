@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "minimum_flora_revision": 6,
+  "base_sha256": "24faed53819e091a8e455b16e58a0967b9ae79fc80723e360064a392054b8191",
+  "profiles": {
+    "PLT-000007": {
+      "name": "Elderberry",
+      "lanes": {
+        "edible": "elderberry"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000009": {
+      "name": "Sloe",
+      "lanes": {
+        "edible": "sloe"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000037": {
+      "name": "Cashew nut",
+      "lanes": {
+        "edible": "cashew_nut"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000039": {
+      "name": "Shea nut",
+      "lanes": {
+        "edible": "shea_nut"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000040": {
+      "name": "Kola nut",
+      "lanes": {
+        "edible": "kola_nut"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000042": {
+      "name": "Nettle leaf",
+      "lanes": {
+        "edible": "nettle_leaf"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000049": {
+      "name": "Sorrel leaf",
+      "lanes": {
+        "edible": "sorrel_leaf"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000061": {
+      "name": "Plantain leaf",
+      "lanes": {
+        "edible": "plantain_leaf"
+      },
+      "evidence": {
+        "edible": "Exact existing plant profile resource_id and existing nonzero finite biological raw-stock capacity; independent world revision 6 only, no ingestion or processing implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    }
+  }
+}

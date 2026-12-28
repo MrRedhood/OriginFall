@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+WORLD_HUD_TARGET (640, 320) {"aspect":4,"origin":[0.0,0.0],"scale":[0.533333361148834,0.533333361148834],"viewport_logical":[1200.0,600.0],"window_origin":[0,0],"window_px":[640,320]}
+WORLD_HUD_TARGET (1600, 720) {"aspect":4,"origin":[0.0,0.0],"scale":[1.20030009746552,1.20000004768372],"viewport_logical":[1333.0,600.0],"window_origin":[0,0],"window_px":[1600,720]}
+WORLD HUD LAYOUT checks=751 failures=0 sizes=[{"clock":[514.142883300781,546.0,184.285705566406,48.0],"construction":[560.0,128.0,390.0,410.0],"hud_bottom":120.0,"size":[960,600]},{"clock":[766.857116699219,666.0,206.714294433594,48.0],"construction":[880.0,128.0,390.0,530.0],"hud_bottom":120.0,"size":[1280,720]},{"clock":[422.714294433594,446.0,161.428588867188,48.0],"construction":[400.0,128.0,390.0,310.0],"hud_bottom":120.0,"size":[800,500]},{"clock":[431.666656494141,372.0,163.666656494141,48.0],"construction":[320.0,128.0,390.0,236.0],"hud_bottom":120.0,"size":[720,480]}]

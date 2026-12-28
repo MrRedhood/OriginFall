@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+FLORA_PROFILE_TRUTH checks=2511 failures=0 totals={ "terrestrial_legacy": 50, "supplemental_revision_1": 8, "supplemental_revision_4": 10, "supplemental_revision_6": 8, "catalog_only": 177, "supplemental_revision_5": 7, "supplemental_revision_3": 3, "supplemental_revision_2": 4, "supplemental_revision_7_aquatic": 2, "marine_candidate_only": 2, "crop_catalog": 22 } actionable=59 actions=68 later=2

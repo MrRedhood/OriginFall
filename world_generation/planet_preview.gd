@@ -89,6 +89,7 @@ const BuildingPresenter=preload("res://game/scripts/building_presenter.gd")
 const RecipeBook=preload("res://game/scripts/recipe_book_panel.gd")
 const GatherPanel=preload("res://game/scripts/nearby_gather_panel.gd")
 const AtlasPanel=preload("res://game/scripts/planet_atlas_panel.gd")
+const OverviewMap=preload("res://game/scripts/planet_overview_map.gd")
 var atlas_panel
 var gather_panel
 var pending_discovery:=false
@@ -143,7 +144,7 @@ var chunks:Dictionary={}
 var pending:Array[Vector2i]=[]
 var camera:Camera3D
 var label:Label
-var map:TextureRect
+var map:OverviewMap
 var target:=Vector3.ZERO
 var zoom:=260.0
 var material:=TerrainPresentation.create()
@@ -275,8 +276,14 @@ func _ready()->void:
 	clock_picker.select(2);clock_bar.add_child(clock_picker)
 	clock_picker.item_selected.connect(func(i):living.game_speed=[0.0,1.0,8.0,30.0,120.0][i])
 	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
-	map=TextureRect.new();map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.gui_input.connect(_map_click)
-	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
+	map=OverviewMap.new();map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.configure_toolbar(root)
+	map.point_requested.connect(func(lat:float,lon:float):_atlas_locate("map",lat,lon,world.world_seed))
+	map.close_requested.connect(_toggle_map)
+	map.browser_visibility_requested.connect(func(show_browser:bool):
+		if show_browser:atlas_panel.open_atlas()
+		else:atlas_panel.hide()
+		if hud_layout!=null:hud_layout._queue_layout())
+	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false;map.reset_browser())
 	hud_layout=HUDLayout.new()
 	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby,cultivate],menu_button,clock_bar,map,local_clock_label)
 	hud_layout.configure_time(func():
@@ -323,11 +330,12 @@ func _initial_focus()->void:
 func _toggle_map()->void:
 	_camera_gestures.reset()
 	if map_open:
-		map_open=false;map.visible=false
+		map_open=false;map.visible=false;map.reset_browser()
 		if atlas_panel!=null:atlas_panel.close_atlas()
 		return
 	if worker!=null or world.atlas.is_empty():return
-	map_open=true;map.visible=true
+	var current:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	map.set_world_view(current[0],current[1]);map_open=true;map.visible=true
 	if profile_panel!=null:profile_panel.close_profile()
 	if construction_panel!=null:construction_panel.hide()
 	if recipe_book!=null:recipe_book.hide()
@@ -339,12 +347,6 @@ func _atlas_locate(_key:String,lat:float,lon:float,seed:int)->void:
 	if worker!=null or world.atlas.is_empty() or living.focus_job!=null or seed!=world.world_seed:return
 	_jump(lat,lon)
 	if map_open:_toggle_map()
-
-func _map_click(event:InputEvent)->void:
-	if worker!=null or world.atlas.is_empty():return
-	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
-		var uv:Vector2=event.position/map.size
-		_atlas_locate("map",asin(clampf(1-2*uv.y,-1,1)),uv.x*TAU-PI,world.world_seed)
 
 func _season()->void:
 	if living!=null:living.request_days(91)
@@ -583,7 +585,14 @@ func _queue_life_decorations(c:Vector2i,holder:Node3D)->void:
 		item.growth_scale=v.get("growth_scale",1.0)
 		var lod_eligible:bool=v.state=="mature" and mesh_name==asset+"_R1" and float(item.growth_scale)>=.999 and vegetation_bindings.has(asset) and flora_lod.has_variants(asset)
 		if not groups.has(key):groups[key]={"asset":asset,"mesh":mesh_name,"falling":falling,"lod_eligible":lod_eligible,"items":[]}
-		groups[key].items.append(item)
+		if item.get("floating_stock",false):
+			# Multiple actual original mat meshes, one stable source identity.
+			# Rebuilt together from its single authoritative lifecycle.
+			for position in item.get("floating_visual_positions",[]):
+				var fragment:=item.duplicate(true)
+				fragment.position=position;fragment.erase("floating_visual_positions")
+				groups[key].items.append(fragment)
+		else:groups[key].items.append(item)
 	for key in groups:
 		var group:Dictionary=groups[key]
 		decoration_queue.append({"cell":c,"revision":stream_revision,"holder":holder,"id":group.asset,"mesh_name":group.mesh,"falling":group.falling,"lod_eligible":group.lod_eligible,"items":group.items})
@@ -904,6 +913,7 @@ func _input(e:InputEvent)->void:
 	# Raw observation does not consume GUI events. It sees releases and extra
 	# fingers even when a Control consumes the dispatched event.
 	_camera_gestures.observe(e)
+	if map_open and is_instance_valid(map):map.observe_raw(e)
 
 func _unhandled_input(e:InputEvent)->void:
 	# UI owns input first; pending generation and open atlas own no 3D gestures.
@@ -960,6 +970,7 @@ func _settlement_needs_view()->Dictionary:
 	var key:Array=[owner_key,owner.current_day(),_needs_revision,workshop_dirty]
 	if key!=_needs_cache_key:
 		_needs_cache=owner.settlement_needs_snapshot()
+		_needs_cache["quotas"]=workshop.quota_view()
 		_needs_cache["owner_key"]=owner_key;_needs_cache_key=key
 	return _needs_cache
 
@@ -1101,10 +1112,11 @@ func _process_workshop()->void:
 	workshop.ensure_gathering(living.ecology)
 	if (not had_clearance and workshop.site_clearance!=null) or workshop.poll_site_clearance():workshop_dirty=true
 	var old:int=workshop.construction.current_day()
-	if not workshop.synchronized(d):
+	var was_boundary:bool=workshop.synchronized(d)
+	if not was_boundary:
 		var result:Dictionary=workshop.advance(d,48)
 		if not result.ok and workshop_status!=null:workshop_status.text="Workshop blocked: "+str(result.get("reason",""))
-	if workshop.construction.current_day()!=old:workshop_dirty=true
+	if workshop.construction.current_day()!=old or (not was_boundary and workshop.synchronized(d)):workshop_dirty=true
 	_refresh_cultivation_local(d)
 	# A panel opened mid-budgeted ecology tick must retry once the live
 	# authority settles, even if the camera and calendar day did not change.
@@ -1288,6 +1300,7 @@ func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		_graphics_focused=false;auto_graphics.reset_observation()
 		_camera_gestures.reset(true)
+		if is_instance_valid(map):map.cancel_contacts()
 		if hud_layout!=null:hud_layout.interrupt_observation()
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_IN,NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_APPLICATION_RESUMED]:
 		_graphics_focused=true;auto_graphics.reset_observation()
@@ -1296,7 +1309,8 @@ func _notification(what:int)->void:
 		if map_open:_toggle_map()
 		elif profile_panel!=null and profile_panel.visible:profile_panel.close_profile()
 		elif construction_panel!=null and construction_panel.visible:construction_panel.hide()
-		elif recipe_book!=null and recipe_book.visible:recipe_book.hide()
+		elif recipe_book!=null and recipe_book.visible:
+			if not recipe_book.handle_back():recipe_book.hide()
 		elif gather_panel!=null and gather_panel.visible:gather_panel.hide()
 		elif cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.hide()
 		elif is_instance_valid(leave_dialog) and worker==null:leave_dialog.popup_centered()

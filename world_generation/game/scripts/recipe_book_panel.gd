@@ -1,5 +1,6 @@
 class_name OriginFallRecipeBookPanel
 extends PanelContainer
+const DependencyPanel=preload("res://game/scripts/recipe_dependency_panel.gd")
 const Workflow=preload("res://game/scripts/recipe_workflow.gd")
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
@@ -30,6 +31,7 @@ var station_choices:OptionButton
 var station_button:Button
 signal gathering_requested(resource_id:String)
 signal recipe_workshop_requested(instance_id:String,recipe_id:String)
+signal layout_requested
 var _all_assets:Array[Dictionary]=[]
 var _asset_rows_loaded:=false
 var _resource_rows_loaded:=false
@@ -45,6 +47,13 @@ var visuals
 var icon:TextureRect
 var _icon_asset_id:=""
 var _icon_resources:Array[String]=[]
+var dependency:VBoxContainer
+var dependency_button:Button
+var browser_scroll:ScrollContainer
+var _browser:VBoxContainer
+var _header_title:Label
+var _close_button:Button
+var _touch_style:=Vector2.ZERO
 
 func _init(icon_source=null)->void:
 	visuals=icon_source if icon_source!=null else ResourceVisuals.new()
@@ -76,6 +85,7 @@ func bind(data)->void:
 	# The guide is optional. Do not eagerly traverse all 2,368 resource
 	# records and 461 recipe definitions on every world-launch request.
 	catalog=data
+	if is_instance_valid(dependency):dependency.model.bind(catalog,asset_catalog,visuals);_leave_dependency(false)
 	_workflow.bind(data);_all_resources.clear();_all_assets.clear();_filtered.clear()
 	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false
 	_needs_filter=true;selected_id="";_reset_icon_selection()
@@ -108,17 +118,20 @@ func open_guide()->void:
 func _ready()->void:
 	ready_ui=true
 	add_theme_stylebox_override("panel",UITheme.panel_box(12,10))
-	var col:=VBoxContainer.new();col.add_theme_constant_override("separation",6);add_child(col)
-	var header:=HBoxContainer.new();col.add_child(header)
-	var title:=Label.new();title.text="World reference guide";title.add_theme_font_size_override("font_size",21);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(title)
-	var close:=Button.new();close.text="Close";close.custom_minimum_size=Vector2(60,42);header.add_child(close);close.pressed.connect(hide)
+	var wrapper:=VBoxContainer.new();wrapper.add_theme_constant_override("separation",6);add_child(wrapper)
+	var header:=HBoxContainer.new();header.add_theme_constant_override("separation",4);wrapper.add_child(header)
+	_header_title=Label.new();_header_title.text="World guide";_header_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_header_title.add_theme_font_size_override("font_size",21);_header_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(_header_title)
+	dependency_button=Button.new();dependency_button.name="WorldGuideChain";dependency_button.text="Chain";dependency_button.tooltip_text="Explore exact recipe ingredients, sources and production routes";dependency_button.custom_minimum_size=Vector2(48,48);dependency_button.disabled=true;header.add_child(dependency_button);dependency_button.pressed.connect(_toggle_dependency)
+	_close_button=Button.new();_close_button.text="Close";_close_button.custom_minimum_size=Vector2(60,48);header.add_child(_close_button);_close_button.pressed.connect(hide)
+	browser_scroll=ScrollContainer.new();browser_scroll.name="WorldGuideBrowseScroll";browser_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;browser_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;browser_scroll.custom_minimum_size.y=56;wrapper.add_child(browser_scroll)
+	var col:=VBoxContainer.new();col.add_theme_constant_override("separation",6);col.size_flags_horizontal=Control.SIZE_EXPAND_FILL;col.size_flags_vertical=Control.SIZE_EXPAND_FILL;browser_scroll.add_child(col);_browser=col
 	mode=OptionButton.new();mode.add_item("Resources");mode.add_item("Recipes");mode.add_item("Assets");mode.custom_minimum_size=Vector2(0,42);col.add_child(mode);mode.item_selected.connect(func(_i):_filter())
-	search=LineEdit.new();search.placeholder_text="Search resources, recipes, stations or IDs";search.max_length=160;search.custom_minimum_size=Vector2(0,40);col.add_child(search)
+	search=LineEdit.new();search.placeholder_text="Search name or ID";search.tooltip_text="Search resources, recipes, stations or exact IDs";search.max_length=160;search.custom_minimum_size=Vector2(0,40);col.add_child(search)
 	timer=Timer.new();timer.one_shot=true;timer.wait_time=.16;add_child(timer);timer.timeout.connect(_filter)
 	search.text_changed.connect(func(_value):timer.start())
 	workflow_row=HBoxContainer.new();col.add_child(workflow_row)
-	era_filter=OptionButton.new();era_filter.custom_minimum_size=Vector2(0,40);era_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;era_filter.clip_text=true;workflow_row.add_child(era_filter);era_filter.item_selected.connect(func(_i):_filter())
-	station_filter=OptionButton.new();station_filter.custom_minimum_size=Vector2(0,40);station_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;station_filter.clip_text=true;workflow_row.add_child(station_filter);station_filter.item_selected.connect(func(_i):_filter())
+	era_filter=OptionButton.new();era_filter.fit_to_longest_item=false;era_filter.custom_minimum_size=Vector2(0,40);era_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;era_filter.clip_text=true;workflow_row.add_child(era_filter);era_filter.item_selected.connect(func(_i):_filter())
+	station_filter=OptionButton.new();station_filter.fit_to_longest_item=false;station_filter.custom_minimum_size=Vector2(0,40);station_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;station_filter.clip_text=true;workflow_row.add_child(station_filter);station_filter.item_selected.connect(func(_i):_filter())
 	list=ItemList.new();list.custom_minimum_size=Vector2(0,120);list.size_flags_vertical=Control.SIZE_EXPAND_FILL;list.item_selected.connect(_selected);col.add_child(list)
 	var pages:=HBoxContainer.new();col.add_child(pages)
 	prev=Button.new();prev.text="Previous";prev.custom_minimum_size=Vector2(74,36);pages.add_child(prev);prev.pressed.connect(func():_page=maxi(0,_page-1);_render_page())
@@ -127,18 +140,96 @@ func _ready()->void:
 	icon=TextureRect.new();icon.custom_minimum_size=Vector2(82,82);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;col.add_child(icon);icon.hide()
 	detail=RichTextLabel.new();detail.bbcode_enabled=false;detail.scroll_active=true;detail.custom_minimum_size=Vector2(0,110);detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;col.add_child(detail)
 	var actions:=HBoxContainer.new();col.add_child(actions)
-	gather_choices=OptionButton.new();gather_choices.clip_text=true;gather_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;actions.add_child(gather_choices)
+	gather_choices=OptionButton.new();gather_choices.fit_to_longest_item=false;gather_choices.clip_text=true;gather_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;actions.add_child(gather_choices)
 	gather_button=Button.new();gather_button.text="Find nearby";gather_button.custom_minimum_size=Vector2(0,44);actions.add_child(gather_button);gather_button.pressed.connect(func():
 		if gather_choices.selected>=0:gathering_requested.emit(str(gather_choices.get_selected_metadata())))
 	var stations:=HBoxContainer.new();col.add_child(stations)
-	station_choices=OptionButton.new();station_choices.clip_text=true;station_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stations.add_child(station_choices)
+	station_choices=OptionButton.new();station_choices.fit_to_longest_item=false;station_choices.clip_text=true;station_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stations.add_child(station_choices)
 	station_button=Button.new();station_button.text="Open workplace";station_button.custom_minimum_size=Vector2(0,44);stations.add_child(station_button);station_button.pressed.connect(func():
 		if station_choices.selected>=0 and not selected_id.is_empty():recipe_workshop_requested.emit(str(station_choices.get_selected_metadata()),selected_id))
-	visibility_changed.connect(_icon_visibility_changed)
+	dependency=DependencyPanel.new();wrapper.add_child(dependency)
+	dependency.configure(_dependency_context,_open_dependency_reference,func(id:String):gathering_requested.emit(id))
+	dependency.model.bind(catalog,asset_catalog,visuals);dependency.model.bind_workshop(construction_catalog,_production)
+	visibility_changed.connect(_guide_visibility_changed)
 	_filter();hide()
+
+func _guide_visibility_changed()->void:
+	_icon_visibility_changed()
+	if not visible and dependency!=null and dependency.visible:_leave_dependency(false)
+
+func _dependency_context()->Dictionary:
+	return _context.call() if _context.is_valid() else {}
+
+func _toggle_dependency()->void:
+	if dependency.visible:
+		if not dependency.back():_leave_dependency(true)
+		return
+	if selected_id.is_empty() or mode.selected not in [0,1]:return
+	timer.stop()
+	dependency.model.bind(catalog,asset_catalog,visuals)
+	dependency.model.bind_workshop(construction_catalog,_production)
+	if not dependency.start("recipe" if mode.selected==1 else "resource",selected_id):return
+	browser_scroll.hide();_header_title.text="Supply chain";dependency_button.text="Back";dependency_button.disabled=false
+	dependency_button.tooltip_text="Back one dependency step, or return to the guide"
+	_release_icon();layout_requested.emit()
+
+func _leave_dependency(refresh:bool=true)->void:
+	if dependency==null or not dependency.visible:return
+	dependency.clear_view();browser_scroll.show();_header_title.text="World guide"
+	dependency_button.text="Chain";dependency_button.tooltip_text="Explore exact recipe ingredients, sources and production routes"
+	dependency_button.disabled=selected_id.is_empty() or mode.selected==2
+	if refresh and visible:
+		_refresh_selected_icon();refresh_live_readiness()
+	layout_requested.emit()
+
+func handle_back()->bool:
+	if dependency==null or not dependency.visible:return false
+	if not dependency.back():_leave_dependency(true)
+	return true
+
+# On phones with little vertical space, a dependency drill-down uses a
+# full-window guide card instead of collapsing the central touch area.
+func wants_fullscreen_guide(available_physical_height:float)->bool:
+	return is_instance_valid(dependency) and dependency.visible and available_physical_height<360.0
+
+func set_mobile_touch_style(touch:float,font:int)->void:
+	if not ready_ui or _touch_style==Vector2(touch,font):return
+	_touch_style=Vector2(touch,font)
+	var controls:Array=[_close_button,dependency_button,mode,search,era_filter,station_filter,prev,next,gather_choices,gather_button,station_choices,station_button]
+	for b in controls:
+		b.custom_minimum_size=Vector2(touch,touch);b.add_theme_font_size_override("font_size",font)
+	for picker in [mode,era_filter,station_filter,gather_choices,station_choices]:
+		picker.fit_to_longest_item=false;picker.clip_text=true
+		picker.get_popup().add_theme_font_size_override("font_size",font)
+		picker.get_popup().add_theme_constant_override("v_separation",maxi(8,ceili(touch-picker.get_theme_font("font").get_height(font))))
+	_header_title.add_theme_font_size_override("font_size",font+2)
+	list.add_theme_font_size_override("font_size",font)
+	list.add_theme_constant_override("v_separation",maxi(12,ceili(touch-list.get_theme_font("font").get_height(font))))
+	list.custom_minimum_size.y=maxf(120,touch*2)
+	page_label.add_theme_font_size_override("font_size",maxi(12,font-2))
+	detail.add_theme_font_size_override("normal_font_size",font)
+	dependency.set_touch_style(touch,font)
+
+func _open_dependency_reference(kind:String,id:String)->bool:
+	match kind:
+		"resource":return open_resource_reference(id)
+		"asset":return open_asset_reference(id)
+		"recipe":return open_recipe_reference(id)
+	return false
+
+func open_recipe_reference(id:String)->bool:
+	if not ready_ui or catalog==null or catalog.recipe(id).is_empty():return false
+	_leave_dependency(false)
+	mode.select(1);search.text=id;timer.stop()
+	_ensure_rows(1)
+	if era_filter.item_count>0:era_filter.select(0);station_filter.select(0)
+	_filter()
+	if not select_reference(id):return false
+	show();return true
 
 func _filter()->void:
 	if not ready_ui:return
+	_leave_dependency(false)
 	var needle:=search.text.left(160).strip_edges().to_lower();_filtered.clear()
 	_ensure_rows(mode.selected);_needs_filter=false
 	workflow_row.visible=mode.selected==1
@@ -151,7 +242,7 @@ func _filter()->void:
 	_page=0;_render_page()
 
 func _render_page()->void:
-	list.clear();selected_id="";_reset_icon_selection();_clear_actions();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
+	list.clear();selected_id="";dependency_button.disabled=true;_reset_icon_selection();_clear_actions();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
 	var pages:=maxi(1,ceili(float(_filtered.size())/PAGE_SIZE))
 	_page=clampi(_page,0,pages-1)
 	for i in range(_page*PAGE_SIZE,mini(_filtered.size(),(_page+1)*PAGE_SIZE)):
@@ -173,7 +264,7 @@ func _recipe_details(r:Dictionary)->String:
 
 func _selected(i:int)->void:
 	if i<0 or i>=list.item_count:return
-	selected_id=str(list.get_item_metadata(i));_reset_icon_selection();_clear_actions()
+	selected_id=str(list.get_item_metadata(i));dependency_button.disabled=mode.selected==2;_reset_icon_selection();_clear_actions()
 	if mode.selected==2:
 		var profile:Dictionary=asset_catalog.inspect(selected_id) if asset_catalog!=null else {}
 		if profile.is_empty():detail.text="Asset reference unavailable";return
@@ -195,8 +286,8 @@ func _selected(i:int)->void:
 		var recipes:Array=catalog.recipes_for_output(selected_id)
 		if recipes.is_empty():lines.append("No validated manufacturing recipe yet; find a supported source or production route.")
 		else:
-			lines.append("Recipes:")
-			for recipe in recipes:lines.append(_recipe_details(recipe))
+			lines.append("%d validated producer recipes. Open Chain > Recipes to compare exact routes, ingredients and workplace gates."%recipes.size())
+			for recipe in recipes.slice(0,6):lines.append(str(recipe.name)+" • "+str(recipe.era))
 		detail.text="\n\n".join(lines)
 	_refresh_selected_icon()
 	detail.scroll_to_line(0)
@@ -224,12 +315,14 @@ func open_asset_reference(id:String)->bool:
 	if not ready_ui or asset_catalog==null or id.is_empty():return false
 	# Resolve the canonical definition before changing the existing view.
 	if asset_catalog.definition(id).is_empty():return false
+	_leave_dependency(false)
 	mode.select(2);search.text=id;timer.stop();_filter()
 	if not select_reference(id):return false
 	show();return true
 
 func open_resource_reference(id:String)->bool:
 	if not ready_ui or catalog==null or not catalog.has_resource(id):return false
+	_leave_dependency(false)
 	mode.select(0);search.text=id;timer.stop();_filter()
 	if not select_reference(id):return false
 	show();return true
@@ -242,9 +335,12 @@ func find_asset_reference(query:String)->int:
 
 func bind_workshop(authority,production,context:Callable)->void:
 	construction_catalog=authority;_production=production;_context=context
+	if is_instance_valid(dependency):dependency.model.bind_workshop(authority,production)
 	refresh_live_readiness()
 
 func refresh_live_readiness()->void:
+	if is_instance_valid(dependency) and dependency.visible:
+		dependency.refresh_live();return
 	if ready_ui and visible and mode.selected==1 and not selected_id.is_empty():
 		detail.text=_recipe_details(catalog.recipe(selected_id))+"\n\n"+_live_recipe(catalog.recipe(selected_id))
 

@@ -11,7 +11,7 @@ func run()->void:
 	ck(await boundary(scene),"Real new generated world ready")
 	if scene.workshop==null or not scene.workshop.ready:scene.queue_free();quit(1);return
 	scene.living.game_speed=0
-	ck(scene.world.flora_revision()==5 and scene.workshop.production.inventory_snapshot().is_empty(),"New revision5 starts with no stock")
+	ck(scene.world.flora_revision()==preload("res://planet_world.gd").FLORA_CURRENT and scene.workshop.production.inventory_snapshot().is_empty(),"Newest revision preserves rev5 sources with no stock")
 	var w=scene.world;var receipt_count:=0;var rays:=0
 	for site:Array in SITES:
 		var row:int=site[1];var col:int=site[2]

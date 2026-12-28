@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+EXHAUSTIVE_RECIPE_FIXTURES: 500 by era { "Stone Age": 120, "Neolithic": 141, "Industrial": 149, "Classical": 10, "Bronze Age": 50, "Copper Age": 1, "Iron Age": 2, "Modern": 9, "Medieval": 14, "Space Age": 2, "Far Future": 2 }
+PRODUCTION_QA: 2370 canonical resources; 500 recipes, 342.0 products, 0 dependency cycles; era/tech/station, finite stock, external receipts, construction escrow, bounded labor, pause/cancel, blocked capacity, deterministic partial save and corruption checks.

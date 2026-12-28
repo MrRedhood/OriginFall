@@ -3,13 +3,11 @@ extends RefCounted
 ## Immutable view/index, independent of current stock authority.
 const PATH:="res://data/production_catalog.json"
 const COMPAT_PATH:="res://data/production_compatibility.json"
-const COMPAT_SHA256:="988369cec1d8642b34118821598e40830bacf54b8948c04187fc2ac03ebc32ef"
-const RECIPE_FIELDS=["id","name","inputs","outputs","loss_units","era","tech","workstation","min_hours","labor_hours","max_workers"]
+const COMPAT_SHA256:="91213be7c44d1a7caee3b0750a8d5c04df4231a8666f7d5edfd89f7a9f9e93cc"
+const Compatibility=preload("res://production_compatibility.gd")
 var _compatible:Dictionary={}
-var _compatible_resources:Dictionary={}
-const MAX_COMPAT_ANCESTORS:=8
-const MAX_COMPAT_BYTES:=524288
-const MAX_COMPAT_RESOURCE_IDS:=10000
+var _compatible_recipe_ranks:Dictionary={}
+var _compatible_resource_ranks:Dictionary={}
 var compatibility_errors:Array[String]=[]
 var _data:Dictionary={}
 var _recipes:Dictionary={}
@@ -127,73 +125,32 @@ func recipes_using(id:String)->Array[Dictionary]:
 		for key in _inputs.get(id,[]):out.append(_recipes[key].duplicate(true))
 	return out
 
-## Only pinned, independently generated historical compatibility manifests can
-## admit a previous digest. A changed current recipe invalidates that ancestor.
-func _semantic(r:Dictionary)->Dictionary:
-	var result:Dictionary={}
-	for field in RECIPE_FIELDS:
-		if field in ["inputs","outputs"]:
-			var q:Dictionary={}
-			for id in r[field]:q[id]=int(r[field][id])
-			result[field]=q
-		elif field in ["loss_units","min_hours","labor_hours","max_workers"]:result[field]=int(r[field])
-		else:result[field]=r[field]
-	return result
-
+## Pinned compact history, one entry per introduction cohort. A mutated newer
+## definition rejects its introducing ancestor and all dependent later versions.
 func _load_compatibility()->void:
 	var file=FileAccess.open(COMPAT_PATH,FileAccess.READ)
-	if file==null or file.get_length()>MAX_COMPAT_BYTES:
-		compatibility_errors.append("Historical compatibility manifest unavailable or oversized");return
-	file.close()
-	if FileAccess.get_sha256(COMPAT_PATH)!=COMPAT_SHA256:
-		compatibility_errors.append("Historical compatibility manifest fingerprint failed");return
-	var manifest=JSON.parse_string(FileAccess.get_file_as_string(COMPAT_PATH))
-	if not manifest is Dictionary or manifest.get("schema")!=1 or manifest.get("kind")!="verified_additive_ancestors" or not manifest.get("ancestors") is Array or manifest.ancestors.size()>MAX_COMPAT_ANCESTORS or not manifest.get("resource_sets") is Dictionary or manifest.resource_sets.size()>MAX_COMPAT_ANCESTORS:
-		compatibility_errors.append("Historical compatibility manifest contract failed");return
-	# Shared exact resource-ID sets avoid repeating thousands of IDs for
-	# every ancestor. Each old subset is re-hashed from current definitions;
-	# added IDs are allowed, changed/removed historical metadata is not.
-	var valid_resource_sets:Dictionary={}
-	for key in manifest.resource_sets:
-		var ids:Variant=manifest.resource_sets[key]
-		if not key is String or key.length()!=64 or not ids is Array or ids.is_empty() or ids.size()>MAX_COMPAT_RESOURCE_IDS:
-			compatibility_errors.append("Historical resource set invalid");continue
-		var membership:Dictionary={};var subset:Dictionary={};var previous:=""
-		var valid_set:=true
-		for id in ids:
-			if not id is String or id.is_empty() or id.length()>160 or id<=previous or not _data.resources.has(id):
-				valid_set=false;break
-			previous=id;membership[id]=true;subset[id]=_data.resources[id]
-		if not valid_set or JSON.stringify(subset,"",true,true).sha256_text()!=key:
-			compatibility_errors.append("Historical resource definitions changed: "+key);continue
-		valid_resource_sets[key]=membership
-	for a in manifest.ancestors:
-		if not a is Dictionary or not a.get("digest") is String or not a.get("recipe_fingerprints") is Dictionary or a.recipe_fingerprints.size()!=a.get("recipe_count") or a.recipe_fingerprints.size()>10000:
-			compatibility_errors.append("Historical ancestor record invalid");continue
-		var set_id:Variant=a.get("resource_digest")
-		var membership:Dictionary=valid_resource_sets.get(set_id,{})
-		var unchanged:bool=not membership.is_empty() and a.get("resource_count")==membership.size() and a.get("source_digest")==_data.get("source_sha256") and a.get("schema")==_data.schema and a.get("ledger_unit")==_data.ledger_unit and a.get("clock_unit")==_data.clock_unit and a.get("eras")==_data.eras
-		for field in ["workstations","workstation_sources","technologies"]:
-			if not a.get(field) is Dictionary or not _data.get(field) is Dictionary:
-				unchanged=false;break
-			for key in a[field]:
-				if _data[field].get(key)!=a[field][key]:
-					unchanged=false;break
-		for rid in a.recipe_fingerprints:
-			if not _recipes.has(rid) or JSON.stringify(_semantic(_recipes[rid]),"",true,true).sha256_text()!=a.recipe_fingerprints[rid]:
-				unchanged=false;break
-		if unchanged:
-			_compatible[a.digest]=a.recipe_fingerprints.duplicate(true)
-			_compatible_resources[a.digest]=membership
-		else:compatibility_errors.append("Historical catalog semantics changed: "+a.digest)
+	if file==null:
+		compatibility_errors.append("Historical compatibility manifest unavailable");return
+	var length:=file.get_length()
+	if length<=0 or length>Compatibility.MAX_BYTES:
+		file.close();compatibility_errors.append("Historical compatibility manifest oversized or empty");return
+	var bytes:=file.get_buffer(length);file.close()
+	var raw:=bytes.get_string_from_utf8()
+	if bytes.size()!=length or raw.to_utf8_buffer()!=bytes:
+		compatibility_errors.append("Historical compatibility manifest encoding invalid");return
+	var history:=Compatibility.decode(raw,COMPAT_SHA256,_data,_recipes)
+	compatibility_errors.assign(history.errors)
+	_compatible=history.approved
+	_compatible_recipe_ranks=history.recipe_ranks
+	_compatible_resource_ranks=history.resource_ranks
 
 func accepts_save_digest(value:String)->bool:
 	return valid and (value==digest or _compatible.has(value))
 
 func save_recipe_allowed(saved_digest:String,recipe_id:String)->bool:
-	return accepts_save_digest(saved_digest) and _recipes.has(recipe_id) and (saved_digest==digest or _compatible[saved_digest].has(recipe_id))
+	return accepts_save_digest(saved_digest) and _recipes.has(recipe_id) and (saved_digest==digest or (_compatible_recipe_ranks.has(recipe_id) and _compatible_recipe_ranks[recipe_id]<=_compatible[saved_digest]))
 
 ## New resources cannot appear in the state of a save that predates them,
 ## including stock credited externally or held in a non-recipe reservation.
 func save_resource_allowed(saved_digest:String,resource_id:String)->bool:
-	return accepts_save_digest(saved_digest) and has_resource(resource_id) and (saved_digest==digest or _compatible_resources.get(saved_digest,{}).has(resource_id))
+	return accepts_save_digest(saved_digest) and has_resource(resource_id) and (saved_digest==digest or (_compatible_resource_ranks.has(resource_id) and _compatible_resource_ranks[resource_id]<=_compatible[saved_digest]))

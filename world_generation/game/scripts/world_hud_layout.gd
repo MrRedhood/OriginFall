@@ -338,6 +338,7 @@ func register_card(card:Control,width:float)->void:
 	_cards[card]=width
 	_root.move_child(card,-1)
 	card.visibility_changed.connect(_queue_layout);card.minimum_size_changed.connect(_queue_layout);_queue_layout()
+	if card.has_signal("layout_requested"):card.layout_requested.connect(_queue_layout)
 
 func _set_detail_text()->void:
 	_detail_text.text=_headline.text+"\n\n"+_life.text+"\n\n"+_work.text+"\n\n"+_clock_text.text
@@ -532,6 +533,16 @@ func _layout()->void:
 	var leftmost:=right
 	for card in _cards:
 		if not is_instance_valid(card):continue
+		if card.has_method("set_mobile_touch_style"):card.set_mobile_touch_style(_touch,_font)
+		var available_body_px:=maxf(1.0,_action_top-hud_bottom-16.0)*Geometry.screen_from_local(_root).y.length()
+		if card.visible and card.has_method("wants_fullscreen_guide") and card.wants_fullscreen_guide(available_body_px):
+			# Compact dependency drill-down is modal; keep its own Back/Close
+			# within the real safe area rather than obscuring clipped controls.
+			card.set_anchors_preset(Control.PRESET_FULL_RECT)
+			card.offset_left=left;card.offset_right=-safe.z
+			card.offset_top=top;card.offset_bottom=-safe.w
+			leftmost=left
+			continue
 		var card_width:=minf(float(_cards[card]),width)
 		var minimum:Vector2=card.get_combined_minimum_size()
 		card_width=maxf(card_width,minimum.x)
@@ -542,9 +553,14 @@ func _layout()->void:
 		card.offset_left=-card_width-safe.z;card.offset_right=-safe.z
 		card.offset_top=card_top;card.offset_bottom=card_bottom-size.y
 		if card.visible:leftmost=minf(leftmost,right-card_width)
-	var map_width:=minf(490.0,maxf(1.0,leftmost-left-GAP))
-	var map_height:=minf(map_width*.5,maxf(1.0,_action_top-hud_bottom-14.0))
-	map_width=minf(map_width,map_height*2.0)
-	_map.position=Vector2(left,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
+	if _map.has_method("layout_overview"):
+		var available:=Rect2(Vector2(left,hud_bottom+8.0),Vector2(maxf(1.0,leftmost-left-GAP),maxf(1.0,_action_top-hud_bottom-16.0)))
+		if _map.expanded:available=Rect2(Vector2(left,top),Vector2(width,maxf(1.0,bottom-top)))
+		_map.layout_overview(available,_touch,_font)
+	else:
+		var map_width:=minf(490.0,maxf(1.0,leftmost-left-GAP))
+		var map_height:=minf(map_width*.5,maxf(1.0,_action_top-hud_bottom-14.0))
+		map_width=minf(map_width,map_height*2.0)
+		_map.position=Vector2(left,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
 	_refresh_summary()
 	for modal in [_details,_calendar,_world_dialog,_needs_dialog]:_fit_modal(modal)

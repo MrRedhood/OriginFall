@@ -59,6 +59,8 @@ func reservation(id:String)->Dictionary:return _reservations.get(id,{}).duplicat
 func job(id:String)->Dictionary:return _jobs.get(id,{}).duplicate(true)
 func active_jobs()->Array[String]:return _active.duplicate()
 func is_tick_pending()->bool:return _pending
+func has_new_job_capacity()->bool:
+	return not _pending and _jobs.size()<MAX_JOBS and _active.size()<MAX_ACTIVE and _external.size()+_reservations.size()<MAX_RECEIPTS
 
 func _credit_fits(req:Dictionary)->bool:
 	for id in req:

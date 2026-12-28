@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+MAPPED_SURFACE_SOURCE { "dry": 2401, "masked": 0, "min_moisture": 0.74869109947644, "max_moisture": 0.74869109947644, "sha256": "c013f1ba2cc37320ea92163343fd224ef51076cb012a5cbd83b01e5d0bd173d0" } relief_sha=373556d3616ffcae28b2c5b0342fd5897c75175888f8bf33d1a543c6d78c1d50
+NATIVE_MAPPED_SURFACE checks=5253 failures=0 hash=ef014485076c9c3bdeece3ab139ac7b6e8290f656f1baa78e7bad97618f2a32b

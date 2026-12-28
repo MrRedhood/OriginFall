@@ -21,7 +21,7 @@
         8552,
         500
       ],
-      "material_count": 12,
+      "material_count": 15,
       "clips": [
         "idle",
         "walk"
@@ -58,7 +58,10 @@
         "CIT-SPC-000001-adult-male-01_lip",
         "CIT-SPC-000001-adult-male-01_cloth_seam",
         "CIT-SPC-000001-adult-male-01_hair_variation",
-        "CIT-SPC-000001-adult-male-01_refined_face_hair_atlas"
+        "CIT-SPC-000001-adult-male-01_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-male-01_body_woven_close",
+        "CIT-SPC-000001-adult-male-01_body_trouser_close",
+        "CIT-SPC-000001-adult-male-01_body_seam_close"
       ],
       "material_semantics": {
         "skin": [
@@ -72,7 +75,10 @@
         "cloth": [
           "CIT-SPC-000001-adult-male-01_woven_overgarment",
           "CIT-SPC-000001-adult-male-01_trouser",
-          "CIT-SPC-000001-adult-male-01_cloth_seam"
+          "CIT-SPC-000001-adult-male-01_cloth_seam",
+          "CIT-SPC-000001-adult-male-01_body_woven_close",
+          "CIT-SPC-000001-adult-male-01_body_trouser_close",
+          "CIT-SPC-000001-adult-male-01_body_seam_close"
         ],
         "leather": [
           "CIT-SPC-000001-adult-male-01_leather"
@@ -81,16 +87,16 @@
           "CIT-SPC-000001-adult-male-01_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-01_REFINED.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-01_BODY_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
-      "sha256": "8edec3fa09bdef9643656b7c4e969e740362085bb8af001b24916c64944c1410",
-      "bytes": 814488,
+      "sha256": "8697db5c16a6d80de366e38dda5a615f0570bd85c1329586b42e881ced9a36d0",
+      "bytes": 925508,
       "fictional_interpretation": false,
-      "r0_position_sha256": "79713ccf1c0e1e4e0207eca2fcfd30fe4548fafd8ad52bcadb1e4429f5a5866b",
+      "r0_position_sha256": "339c5437c0f3eb80fca98507fbe5a3e03cd9645df6584d9e1edbd429b463c689",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        5719,
+        5779,
         593
       ],
       "normal_maps_embedded_bytes": [
@@ -99,10 +105,12 @@
         15657,
         94009,
         180553,
-        42419
+        42419,
+        43718,
+        62693
       ],
       "normal_maps_resolution": 128,
-      "source_sha256": "4824a11c06cfab355bcbf18fa0595974354e06a25c8bee4c7128488ae8780987",
+      "source_sha256": "67520261e00acea80899d604688fcfc53be8ba152a6eeacda93c16880b656710",
       "refined_head_atlas": [
         {
           "name": "om_normal",
@@ -134,7 +142,44 @@
       ],
       "refined_head_atlas_resolution": 512,
       "base_source": "assets/blender/citizens/SPC-000001.blend",
-      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged",
+      "body_cloth_maps": [
+        {
+          "name": "om_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 43718,
+          "sha256": "e9dfcb9ebd8a873d2b047787d804d029a76f86aa745c2cd4099ffbb0ee76b3fe",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "om_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 62693,
+          "sha256": "e360833e0ff9be7a354404a68ee5c4ec257468ec6f84f9e305f978caa6a1fabd",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-male-01_body_woven_close",
+        "CIT-SPC-000001-adult-male-01_body_trouser_close",
+        "CIT-SPC-000001-adult-male-01_body_seam_close"
+      ],
+      "body_cloth_map_resolution": 256,
+      "face_pass_runtime_sha256": "8edec3fa09bdef9643656b7c4e969e740362085bb8af001b24916c64944c1410",
+      "face_pass_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-01_REFINED.blend",
+      "face_pass_source_sha256": "4824a11c06cfab355bcbf18fa0595974354e06a25c8bee4c7128488ae8780987",
+      "body_baseline_face_commit": "a70648ce46f4542b5265233bc6bc8717f2f2d09a",
+      "body_close_revision": "Original fitted adult body silhouette, textile drape and connected sleeve fairing; exact published face atlas, face primitive, R1 and native animation arrays retained."
     },
     {
       "id": "CIT-SPC-000001-adult-male-02",
@@ -249,7 +294,7 @@
         8712,
         500
       ],
-      "material_count": 12,
+      "material_count": 15,
       "clips": [
         "idle",
         "walk"
@@ -286,7 +331,10 @@
         "CIT-SPC-000001-adult-female-01_lip",
         "CIT-SPC-000001-adult-female-01_cloth_seam",
         "CIT-SPC-000001-adult-female-01_hair_variation",
-        "CIT-SPC-000001-adult-female-01_refined_face_hair_atlas"
+        "CIT-SPC-000001-adult-female-01_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-01_body_woven_close",
+        "CIT-SPC-000001-adult-female-01_body_trouser_close",
+        "CIT-SPC-000001-adult-female-01_body_seam_close"
       ],
       "material_semantics": {
         "skin": [
@@ -300,7 +348,10 @@
         "cloth": [
           "CIT-SPC-000001-adult-female-01_woven_overgarment",
           "CIT-SPC-000001-adult-female-01_trouser",
-          "CIT-SPC-000001-adult-female-01_cloth_seam"
+          "CIT-SPC-000001-adult-female-01_cloth_seam",
+          "CIT-SPC-000001-adult-female-01_body_woven_close",
+          "CIT-SPC-000001-adult-female-01_body_trouser_close",
+          "CIT-SPC-000001-adult-female-01_body_seam_close"
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-01_leather"
@@ -309,16 +360,16 @@
           "CIT-SPC-000001-adult-female-01_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-01_REFINED.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-01_BODY_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
-      "sha256": "af9f308ef5a1e28ce306bc485791b261d43dadc66dc5ed0c252dbcc1d6283be3",
-      "bytes": 822720,
+      "sha256": "8f377a79dc4477158d6e24fbce7ccb0b7dc27f727f794c1fcc9eb7727d870aea",
+      "bytes": 935288,
       "fictional_interpretation": false,
-      "r0_position_sha256": "9e03ce716667d392594a369faba53c99e57361458a8544baffcc8a2ffc8d5884",
+      "r0_position_sha256": "57aaca7a1163554ddce790b83cdfd490e7268825e38211cd262a5db27e8edac5",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        5819,
+        5892,
         593
       ],
       "normal_maps_embedded_bytes": [
@@ -327,10 +378,12 @@
         15657,
         93894,
         182774,
-        42354
+        42354,
+        43933,
+        63340
       ],
       "normal_maps_resolution": 128,
-      "source_sha256": "d84990bd5dbd9b8574d59b3c6ff178ca336a6a9ba7e696a7795168eac8080b01",
+      "source_sha256": "2eeffaf93f868a67fb1fdfd62d468afb67cdb8143212b2017b01d2460f2bf3b8",
       "refined_head_atlas": [
         {
           "name": "mira_normal",
@@ -362,7 +415,44 @@
       ],
       "refined_head_atlas_resolution": 512,
       "base_source": "assets/blender/citizens/SPC-000001.blend",
-      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged",
+      "body_cloth_maps": [
+        {
+          "name": "mira_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 43933,
+          "sha256": "b2c28f9019c633bbebc061e36ad5e6ce88500add50342f874ac400e1dd8af19b",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "mira_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 63340,
+          "sha256": "f87c3c6493fb7922bd25722f64661fb599e37ddae0bcba9974e14a4c96245a10",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-01_body_woven_close",
+        "CIT-SPC-000001-adult-female-01_body_trouser_close",
+        "CIT-SPC-000001-adult-female-01_body_seam_close"
+      ],
+      "body_cloth_map_resolution": 256,
+      "face_pass_runtime_sha256": "af9f308ef5a1e28ce306bc485791b261d43dadc66dc5ed0c252dbcc1d6283be3",
+      "face_pass_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-01_REFINED.blend",
+      "face_pass_source_sha256": "d84990bd5dbd9b8574d59b3c6ff178ca336a6a9ba7e696a7795168eac8080b01",
+      "body_baseline_face_commit": "a70648ce46f4542b5265233bc6bc8717f2f2d09a",
+      "body_close_revision": "Original fitted adult body silhouette, textile drape and connected sleeve fairing; exact published face atlas, face primitive, R1 and native animation arrays retained."
     },
     {
       "id": "CIT-SPC-000001-adult-female-02",
@@ -383,7 +473,7 @@
         8412,
         500
       ],
-      "material_count": 12,
+      "material_count": 15,
       "clips": [
         "idle",
         "walk"
@@ -420,7 +510,10 @@
         "CIT-SPC-000001-adult-female-02_lip",
         "CIT-SPC-000001-adult-female-02_cloth_seam",
         "CIT-SPC-000001-adult-female-02_hair_variation",
-        "CIT-SPC-000001-adult-female-02_refined_face_hair_atlas"
+        "CIT-SPC-000001-adult-female-02_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-02_body_woven_close",
+        "CIT-SPC-000001-adult-female-02_body_trouser_close",
+        "CIT-SPC-000001-adult-female-02_body_seam_close"
       ],
       "material_semantics": {
         "skin": [
@@ -434,7 +527,10 @@
         "cloth": [
           "CIT-SPC-000001-adult-female-02_woven_overgarment",
           "CIT-SPC-000001-adult-female-02_trouser",
-          "CIT-SPC-000001-adult-female-02_cloth_seam"
+          "CIT-SPC-000001-adult-female-02_cloth_seam",
+          "CIT-SPC-000001-adult-female-02_body_woven_close",
+          "CIT-SPC-000001-adult-female-02_body_trouser_close",
+          "CIT-SPC-000001-adult-female-02_body_seam_close"
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-02_leather"
@@ -443,16 +539,16 @@
           "CIT-SPC-000001-adult-female-02_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-02_REFINED.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-02_BODY_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
-      "sha256": "5135e15da370103df2b9fdd2b1c2157b2f86678a2850e2a0db2dfe18b51cc990",
-      "bytes": 803740,
+      "sha256": "1dac53ce05035b399e62afb158693eb8a5d39986778dd97cda85c1d5c61feb96",
+      "bytes": 921020,
       "fictional_interpretation": false,
-      "r0_position_sha256": "06f745ea4e946278a878f2fc2e85554170a5ccfa6b4e6e7d54d59b5ab9783f83",
+      "r0_position_sha256": "ae9e2ab8d272ef303a789e80b09c13b829d83aedb938f0a6b2d51f2f0122a4e5",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        5612,
+        5672,
         593
       ],
       "normal_maps_embedded_bytes": [
@@ -461,10 +557,12 @@
         15657,
         93866,
         176301,
-        42437
+        42437,
+        45067,
+        67594
       ],
       "normal_maps_resolution": 128,
-      "source_sha256": "392ebf0c28193245d21db658f940002a40818eaac81c13dc6594e5a989059dbb",
+      "source_sha256": "3fb17506f4abcf785e71015b48ab61d2c78abf59a0f81f0ee4caa368652b6274",
       "refined_head_atlas": [
         {
           "name": "ananya_normal",
@@ -496,7 +594,44 @@
       ],
       "refined_head_atlas_resolution": 512,
       "base_source": "assets/blender/citizens/SPC-000001.blend",
-      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged",
+      "body_cloth_maps": [
+        {
+          "name": "ananya_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 45067,
+          "sha256": "63d0db4bb9ea706cfaf4a7d2c2e772edfffb0bbe748390db8a666f1720086350",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "ananya_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 67594,
+          "sha256": "52d2bebf730500c2135f85f9473180ac0cd1753affddf653fb1bdcd672d3dd0c",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-02_body_woven_close",
+        "CIT-SPC-000001-adult-female-02_body_trouser_close",
+        "CIT-SPC-000001-adult-female-02_body_seam_close"
+      ],
+      "body_cloth_map_resolution": 256,
+      "face_pass_runtime_sha256": "5135e15da370103df2b9fdd2b1c2157b2f86678a2850e2a0db2dfe18b51cc990",
+      "face_pass_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-02_REFINED.blend",
+      "face_pass_source_sha256": "392ebf0c28193245d21db658f940002a40818eaac81c13dc6594e5a989059dbb",
+      "body_baseline_face_commit": "a70648ce46f4542b5265233bc6bc8717f2f2d09a",
+      "body_close_revision": "Original fitted adult body silhouette, textile drape and connected sleeve fairing; exact published face atlas, face primitive, R1 and native animation arrays retained."
     },
     {
       "id": "CIT-SPC-000001-adult-female-03",
@@ -517,7 +652,7 @@
         8604,
         500
       ],
-      "material_count": 12,
+      "material_count": 15,
       "clips": [
         "idle",
         "walk"
@@ -554,7 +689,10 @@
         "CIT-SPC-000001-adult-female-03_lip",
         "CIT-SPC-000001-adult-female-03_cloth_seam",
         "CIT-SPC-000001-adult-female-03_hair_variation",
-        "CIT-SPC-000001-adult-female-03_refined_face_hair_atlas"
+        "CIT-SPC-000001-adult-female-03_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-03_body_woven_close",
+        "CIT-SPC-000001-adult-female-03_body_trouser_close",
+        "CIT-SPC-000001-adult-female-03_body_seam_close"
       ],
       "material_semantics": {
         "skin": [
@@ -568,7 +706,10 @@
         "cloth": [
           "CIT-SPC-000001-adult-female-03_woven_overgarment",
           "CIT-SPC-000001-adult-female-03_trouser",
-          "CIT-SPC-000001-adult-female-03_cloth_seam"
+          "CIT-SPC-000001-adult-female-03_cloth_seam",
+          "CIT-SPC-000001-adult-female-03_body_woven_close",
+          "CIT-SPC-000001-adult-female-03_body_trouser_close",
+          "CIT-SPC-000001-adult-female-03_body_seam_close"
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-03_leather"
@@ -577,16 +718,16 @@
           "CIT-SPC-000001-adult-female-03_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-03_REFINED.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-03_BODY_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
-      "sha256": "443e1b1b9cde6922c4660953b3e951cf05e7c8c6805ba83b50b1d572a95856d8",
-      "bytes": 815744,
+      "sha256": "1d5a18a67fd9e08ba8e0fc895ceaa4c780db75920147ae7bf21d6a2747f55303",
+      "bytes": 919932,
       "fictional_interpretation": false,
-      "r0_position_sha256": "4d0b9aaf6c5d75d526e42094530a822dbd6e4e1b566227eca10eba6c629761dd",
+      "r0_position_sha256": "a1bc89be5b5433a7a61adbc0dcdcd64f3dc3c6c437c4924f14b20ec431efbb17",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        5762,
+        5803,
         592
       ],
       "normal_maps_embedded_bytes": [
@@ -595,10 +736,12 @@
         15657,
         94013,
         179080,
-        42628
+        42628,
+        42770,
+        57792
       ],
       "normal_maps_resolution": 128,
-      "source_sha256": "24d5ab62bc6c3a6e2db4548d8ce80c13f0762b13c807cbac40fbbb2a6a26cd46",
+      "source_sha256": "35bfb43feaeab403c3d366c14e9fae14f092da6ebaf51974a651f3ba78fdcda4",
       "refined_head_atlas": [
         {
           "name": "kavya_normal",
@@ -630,7 +773,44 @@
       ],
       "refined_head_atlas_resolution": 512,
       "base_source": "assets/blender/citizens/SPC-000001.blend",
-      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged",
+      "body_cloth_maps": [
+        {
+          "name": "kavya_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 42770,
+          "sha256": "24dd63506896830c720b5f8a32ee346c2521353702c90d3a7dcd5a13c9120da5",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "kavya_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 57792,
+          "sha256": "b17e0ef9e65aa60b9fc03734fc6d94f89c80fadb9704b4973c8179dee0a5ddd8",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-03_body_woven_close",
+        "CIT-SPC-000001-adult-female-03_body_trouser_close",
+        "CIT-SPC-000001-adult-female-03_body_seam_close"
+      ],
+      "body_cloth_map_resolution": 256,
+      "face_pass_runtime_sha256": "443e1b1b9cde6922c4660953b3e951cf05e7c8c6805ba83b50b1d572a95856d8",
+      "face_pass_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-03_REFINED.blend",
+      "face_pass_source_sha256": "24d5ab62bc6c3a6e2db4548d8ce80c13f0762b13c807cbac40fbbb2a6a26cd46",
+      "body_baseline_face_commit": "a70648ce46f4542b5265233bc6bc8717f2f2d09a",
+      "body_close_revision": "Original fitted adult body silhouette, textile drape and connected sleeve fairing; exact published face atlas, face primitive, R1 and native animation arrays retained."
     },
     {
       "id": "CIT-SPC-000001-adult-female-04",
@@ -651,7 +831,7 @@
         8444,
         500
       ],
-      "material_count": 12,
+      "material_count": 15,
       "clips": [
         "idle",
         "walk"
@@ -688,7 +868,10 @@
         "CIT-SPC-000001-adult-female-04_lip",
         "CIT-SPC-000001-adult-female-04_cloth_seam",
         "CIT-SPC-000001-adult-female-04_hair_variation",
-        "CIT-SPC-000001-adult-female-04_refined_face_hair_atlas"
+        "CIT-SPC-000001-adult-female-04_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-04_body_woven_close",
+        "CIT-SPC-000001-adult-female-04_body_trouser_close",
+        "CIT-SPC-000001-adult-female-04_body_seam_close"
       ],
       "material_semantics": {
         "skin": [
@@ -702,7 +885,10 @@
         "cloth": [
           "CIT-SPC-000001-adult-female-04_woven_overgarment",
           "CIT-SPC-000001-adult-female-04_trouser",
-          "CIT-SPC-000001-adult-female-04_cloth_seam"
+          "CIT-SPC-000001-adult-female-04_cloth_seam",
+          "CIT-SPC-000001-adult-female-04_body_woven_close",
+          "CIT-SPC-000001-adult-female-04_body_trouser_close",
+          "CIT-SPC-000001-adult-female-04_body_seam_close"
         ],
         "leather": [
           "CIT-SPC-000001-adult-female-04_leather"
@@ -711,16 +897,16 @@
           "CIT-SPC-000001-adult-female-04_refined_face_hair_atlas"
         ]
       },
-      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-04_REFINED.blend",
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-04_BODY_REFINED.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
-      "sha256": "189b368fe2a8e45df5526cda34ecc18d60335234c4f2fdf98f2387db0d335fb9",
-      "bytes": 795852,
+      "sha256": "21659294443d8ad9a49e370cb7dde98ef1e4a8c5e5dfc6410d7fc28e5ea3a7d4",
+      "bytes": 908812,
       "fictional_interpretation": false,
-      "r0_position_sha256": "a3491653826e054764132317b056282db69e2334387b892b0934f2d936102f9e",
+      "r0_position_sha256": "dd059eb9e2d9b2b6dba378ea029062c417aa4ed95eff2e81309ca240a9d25a0a",
       "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
       "close_only_r0": true,
       "vertex_records_by_lod": [
-        5642,
+        5718,
         593
       ],
       "normal_maps_embedded_bytes": [
@@ -729,10 +915,12 @@
         15657,
         93840,
         166346,
-        42775
+        42775,
+        44126,
+        63376
       ],
       "normal_maps_resolution": 128,
-      "source_sha256": "8121e2853293f7d2ae480390784210c1cfc2d2ec6c072f59bb46d51370eaf22a",
+      "source_sha256": "023a1b1f091c66efc56b111351d0f4d493ba55d6ddb4a70d67a60144dced974f",
       "refined_head_atlas": [
         {
           "name": "ishita_normal",
@@ -764,7 +952,44 @@
       ],
       "refined_head_atlas_resolution": 512,
       "base_source": "assets/blender/citizens/SPC-000001.blend",
-      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged"
+      "close_revision": "original individually sculpted continuous neck/head and head-specific PBR atlas; original R1 and native clip arrays unchanged",
+      "body_cloth_maps": [
+        {
+          "name": "ishita_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 44126,
+          "sha256": "1fcc4534703436ceaa02f495eb236a306842d7d8bc15b5f0a92667642647b53a",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "ishita_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 63376,
+          "sha256": "1cf23423e7f58123aef14ebbd1c9aa7dcb88a38089ab77a2832652ee115c0b79",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-04_body_woven_close",
+        "CIT-SPC-000001-adult-female-04_body_trouser_close",
+        "CIT-SPC-000001-adult-female-04_body_seam_close"
+      ],
+      "body_cloth_map_resolution": 256,
+      "face_pass_runtime_sha256": "189b368fe2a8e45df5526cda34ecc18d60335234c4f2fdf98f2387db0d335fb9",
+      "face_pass_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-04_REFINED.blend",
+      "face_pass_source_sha256": "8121e2853293f7d2ae480390784210c1cfc2d2ec6c072f59bb46d51370eaf22a",
+      "body_baseline_face_commit": "a70648ce46f4542b5265233bc6bc8717f2f2d09a",
+      "body_close_revision": "Original fitted adult body silhouette, textile drape and connected sleeve fairing; exact published face atlas, face primitive, R1 and native animation arrays retained."
     },
     {
       "id": "CIT-SPC-000001-child-male-01",

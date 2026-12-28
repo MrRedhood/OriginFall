@@ -10,11 +10,19 @@ const STEP=200
 const SIDE=49
 const CHUNK_STEPS=16
 const HALF_CELL=50.0
+# Same actual 200 m sphere samples: dry forest biome, named-forest
+# membership, boreal flag and exact compatible palette IDs. No stock/map
+# of individual ecological trees and no additional planet query.
+const WOODLAND_FOREST=1
+const WOODLAND_NAMED=2
+const WOODLAND_CONIFER=4
+const WOODLAND_POOL={147:8,149:16,155:32,156:64}
 var _heights:=PackedFloat32Array()
 # RGB from actual day-zero sphere surface_color; alpha 64..255 encodes
 # observed dry soil moisture. Alpha zero with neutral RGB suppresses unsupported
 # wet/subcell samples rather than painting water on native dry classes.
 var _surface:=PackedByteArray()
+var _woodland:=PackedByteArray()
 var _source_digest:=""
 var datum_m:=0.0
 
@@ -30,6 +38,7 @@ static func enrich(verify:Callable)->Dictionary:
 	if not is_finite(datum):return Binding._error("Actual relief datum unavailable")
 	var heights:=PackedFloat32Array();heights.resize(SIDE*SIDE)
 	var surface:=PackedByteArray();surface.resize(SIDE*SIDE*4)
+	var woodland:=PackedByteArray();woodland.resize(SIDE*SIDE)
 	for z in SIDE:
 		for x in SIDE:
 			# A native cell centre is rendered at +50m from its edge. The
@@ -43,6 +52,12 @@ static func enrich(verify:Callable)->Dictionary:
 			var moisture:=float(actual.get("soil_moisture",NAN))
 			var palette:Variant=actual.get("surface_color")
 			var at:=(z*SIDE+x)*4
+			if dry and int(actual.biome) in [1,2,3]:
+				var mask:=WOODLAND_FOREST
+				if int(actual.get("forest_id",0))>0:mask|=WOODLAND_NAMED
+				if int(actual.biome)==3:mask|=WOODLAND_CONIFER
+				for model in actual.get("vegetation_pool",[]):mask|=int(WOODLAND_POOL.get(int(model),0))
+				woodland[z*SIDE+x]=mask
 			if dry and palette is Color and is_finite(moisture) and moisture>=0.0 and moisture<=1.0:
 				surface[at]=roundi(clampf(palette.r,0.0,1.0)*255)
 				surface[at+1]=roundi(clampf(palette.g,0.0,1.0)*255)
@@ -51,21 +66,24 @@ static func enrich(verify:Callable)->Dictionary:
 			else:
 				# Do not infer water, geology, or habitat beyond native class.
 				surface[at]=115;surface[at+1]=110;surface[at+2]=97;surface[at+3]=0
-	result["presentation_relief"]={"source_digest":result.digest,"datum_m":datum,"heights":heights,"surface_rgba":surface}
+	result["presentation_relief"]={"source_digest":result.digest,"datum_m":datum,"heights":heights,"surface_rgba":surface,"woodland":woodland}
 	return result
 
 func bind(result:Dictionary,digest:String)->bool:
-	_heights.clear();_surface.clear();_source_digest=""
+	_heights.clear();_surface.clear();_woodland.clear();_source_digest=""
 	var r:Variant=result.get("presentation_relief")
-	if not r is Dictionary or digest.is_empty() or r.get("source_digest")!=digest or not r.get("heights") is PackedFloat32Array or r.heights.size()!=SIDE*SIDE or not r.get("surface_rgba") is PackedByteArray or r.surface_rgba.size()!=SIDE*SIDE*4 or not is_finite(float(r.get("datum_m",NAN))):return false
+	if not r is Dictionary or digest.is_empty() or r.get("source_digest")!=digest or not r.get("heights") is PackedFloat32Array or r.heights.size()!=SIDE*SIDE or not r.get("surface_rgba") is PackedByteArray or r.surface_rgba.size()!=SIDE*SIDE*4 or not r.get("woodland") is PackedByteArray or r.woodland.size()!=SIDE*SIDE or not is_finite(float(r.get("datum_m",NAN))):return false
 	for h in r.heights:
 		if not is_finite(h) or absf(h)>460000.0:return false
 	for i in range(3,r.surface_rgba.size(),4):
 		if r.surface_rgba[i]!=0 and r.surface_rgba[i]<64:return false
-	_heights=r.heights;_surface=r.surface_rgba;_source_digest=digest;datum_m=float(r.datum_m)
+	for i in r.woodland.size():
+		var mask:int=r.woodland[i]
+		if mask>127 or (mask!=0 and ((mask&WOODLAND_FOREST)==0 or r.surface_rgba[i*4+3]<64)):return false
+	_heights=r.heights;_surface=r.surface_rgba;_woodland=r.woodland;_source_digest=digest;datum_m=float(r.datum_m)
 	return true
 
-func is_bound()->bool:return _heights.size()==SIDE*SIDE and _surface.size()==SIDE*SIDE*4
+func is_bound()->bool:return _heights.size()==SIDE*SIDE and _surface.size()==SIDE*SIDE*4 and _woodland.size()==SIDE*SIDE
 func digest()->String:return _source_digest
 
 func _h(x:int,z:int)->float:return _heights[z*SIDE+x]
@@ -79,6 +97,29 @@ func height_at(x:float,z:float)->float:
 	var a:=_h(ix,iz);var b:=_h(ix+1,iz);var c:=_h(ix,iz+1);var d:=_h(ix+1,iz+1)
 	if u+v<=1.0:return a+(b-a)*u+(c-a)*v
 	return d+(c-d)*(1.0-u)+(b-d)*(1.0-v)
+
+# Exact supported grid mask at the corners (diagnostic); conservative
+# intersection of all four points is the only interior eligibility.
+func woodland_vertex(x:int,z:int)->int:
+	if not is_bound() or x<0 or z<0 or x>=SIDE or z>=SIDE:return 0
+	return int(_woodland[z*SIDE+x])
+
+func woodland_at(x:float,z:float)->int:
+	if not is_bound() or not is_finite(x) or not is_finite(z) or x<MIN_M or x>MAX_M or z<MIN_M or z>MAX_M:return 0
+	var ix:=mini(floori((x-MIN_M)/STEP),SIDE-2)
+	var iz:=mini(floori((z-MIN_M)/STEP),SIDE-2)
+	var at:=iz*SIDE+ix
+	return int(_woodland[at])&int(_woodland[at+1])&int(_woodland[at+SIDE])&int(_woodland[at+SIDE+1])
+
+func woodland_snapshot()->Dictionary:
+	if not is_bound():return {}
+	var forest:=0;var named:=0;var match_pool:=0
+	for v in _woodland:
+		if (v&WOODLAND_FOREST)!=0:
+			forest+=1
+			if (v&WOODLAND_NAMED)!=0:named+=1
+			if (v&120)!=0:match_pool+=1
+	return {"forest_vertices":forest,"named_vertices":named,"pool_vertices":match_pool,"sha256":_woodland.hex_encode().sha256_text()}
 
 func surface_at_vertex(x:int,z:int)->Color:
 	if not is_bound() or x<0 or x>=SIDE or z<0 or z>=SIDE:return Color(0.45,0.43,0.38,0)

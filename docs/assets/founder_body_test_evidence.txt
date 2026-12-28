@@ -1,0 +1,46 @@
+
+=== package_final.log ===
+om [8552, 500] [5779, 593] added bytes 111020 checks 424
+mira [8712, 500] [5892, 593] added bytes 112568 checks 424
+ananya [8412, 500] [5672, 593] added bytes 117280 checks 424
+kavya [8604, 500] [5803, 592] added bytes 104188 checks 424
+ishita [8444, 500] [5718, 593] added bytes 112960 checks 424
+
+=== body_binary_final.log ===
+FOUNDER_BODY_BINARY_QA 2015 checks
+
+=== body_source_pose_final.log ===
+BODY_SOURCE_POSE_QA 1285 checks
+
+=== godot_body_pose.log ===
+FOUNDER_BODY_IMPORTCIT-SPC-000001-adult-male-01triangles8552samples1680
+FOUNDER_BODY_IMPORTCIT-SPC-000001-adult-female-01triangles8712samples1680
+FOUNDER_BODY_IMPORTCIT-SPC-000001-adult-female-02triangles8412samples1680
+FOUNDER_BODY_IMPORTCIT-SPC-000001-adult-female-03triangles8604samples1680
+FOUNDER_BODY_IMPORTCIT-SPC-000001-adult-female-04triangles8444samples1680
+FOUNDER_BODY_IMPORT_QA 72734 checks 0 failed
+
+=== godot_full_hominins.log ===
+CITIZEN_QA 46 archetypes 6119 checks 0 failed
+
+=== registry_body.log ===
+FOUNDER_BODY_REGISTRY_UPDATE_OK 5
+STATIC_REALISM_QA 46 5255 passed
+R0 8294 8838 R1 500 500
+CITIZEN_REGISTRY_OK 138 primary archetypes 68 groups
+CITIZEN_REGISTRY_OK 138 primary archetypes 68 groups
+
+=== etc2_verify.log ===
+ANDROID_TEXTURE_IMPORT verified_actual_etc2_files 40 images 25777440 RGBA8 equivalent bytes 6445440 ETC2 upper bound bytes 3224800 actual compressed import bytes
+
+=== old_source_final.log ===
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0
+CLOSE_TOPOLOGY_QA 1 9 checks pass
+WALK_GARMENT_DIAGNOSTIC 1 rigs 5 poses max_intersections 0 total 0

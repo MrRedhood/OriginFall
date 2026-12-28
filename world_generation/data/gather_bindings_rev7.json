@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "minimum_flora_revision": 7,
+  "parent_binding_digest": "0833e639f8433f16aa9745c050a1ad72c39acbe5636159b3fa5ad89222066561",
+  "profiles": {
+    "PLT-000185": {
+      "name": "Duckweed biomass",
+      "lanes": {
+        "edible": "duckweed_biomass"
+      },
+      "evidence": {
+        "edible": "Exact original floating freshwater plant profile and nonzero raw biomass capacity; revision7 actual dry-shore reach only. No human ingestion, treatment, swimming, diving or boating implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000186": {
+      "name": "Azolla biomass",
+      "lanes": {
+        "edible": "azolla_biomass"
+      },
+      "evidence": {
+        "edible": "Exact original floating freshwater plant profile and nonzero raw biomass capacity; revision7 actual dry-shore reach only. No human ingestion, treatment, swimming, diving or boating implied."
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    }
+  }
+}

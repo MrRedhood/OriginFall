@@ -25,6 +25,9 @@ var detail_body:RichTextLabel
 var back_button:Button
 var locate_button:Button
 var search_delay:Timer
+var body_scroll:ScrollContainer
+var disclaimer:Label
+var _touch_style:=Vector2.ZERO
 var _query:Dictionary={}
 var _page:=0
 var _active_detail:Dictionary={}
@@ -45,7 +48,7 @@ func _ready()->void:
 	var heading:=HBoxContainer.new()
 	wrapper.add_child(heading)
 	title_label=Label.new()
-	title_label.text="Developer geography atlas"
+	title_label.text="Developer atlas"
 	title_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	title_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	title_label.add_theme_font_size_override("font_size",20)
@@ -55,21 +58,39 @@ func _ready()->void:
 	close_button.custom_minimum_size.x=66
 	heading.add_child(close_button)
 	close_button.pressed.connect(close_atlas)
-	var disclaimer:=Label.new()
-	disclaimer.text="Generated map registry • not player discoveries or available stock."
+	disclaimer=Label.new()
+	disclaimer.text="Named geography • not discovered stock."
+	disclaimer.tooltip_text="Generated map geography, not a player discovery, owned stock, or permission to extract."
 	disclaimer.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	disclaimer.add_theme_font_size_override("font_size",13)
 	disclaimer.add_theme_color_override("font_color",MUTED)
 	wrapper.add_child(disclaimer)
 
+	# Keep heading/Close fixed while the actual browse/detail controls
+	# scroll on short physical screens; no atlas minimum-size intrusion
+	# into the world stock bar or underlying scene.
+	body_scroll=ScrollContainer.new()
+	body_scroll.name="AtlasBodyScroll"
+	body_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	body_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
+	body_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	body_scroll.custom_minimum_size.y=56
+	wrapper.add_child(body_scroll)
+	var body:=VBoxContainer.new()
+	body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	body_scroll.add_child(body)
 	browse_view=VBoxContainer.new()
 	browse_view.add_theme_constant_override("separation",6)
 	browse_view.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	wrapper.add_child(browse_view)
+	body.add_child(browse_view)
+	var filters:=HBoxContainer.new();filters.add_theme_constant_override("separation",5);browse_view.add_child(filters)
 	category_picker=OptionButton.new()
+	category_picker.fit_to_longest_item=false
+	category_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	category_picker.custom_minimum_size=Vector2(0,44)
 	category_picker.add_theme_font_size_override("font_size",16)
-	category_picker.add_item("All named features")
+	category_picker.add_item("All features")
 	category_picker.set_item_metadata(0,"all")
 	for i in range(Atlas.GROUPS.size()):
 		var group:=Atlas.GROUPS[i]
@@ -77,16 +98,18 @@ func _ready()->void:
 		category_picker.set_item_metadata(i+1,group)
 	category_picker.select(0)
 	category_picker.item_selected.connect(_category_changed)
-	browse_view.add_child(category_picker)
+	filters.add_child(category_picker)
 	search_edit=LineEdit.new()
-	search_edit.placeholder_text="Search name, ID, type or geology"
+	search_edit.placeholder_text="Find feature"
+	search_edit.tooltip_text="Search name, ID, type or geology"
+	search_edit.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	search_edit.max_length=Atlas.MAX_QUERY_CHARS
 	search_edit.clear_button_enabled=true
 	search_edit.custom_minimum_size=Vector2(0,44)
 	search_edit.add_theme_font_size_override("font_size",16)
 	search_edit.text_changed.connect(_search_changed)
 	search_edit.text_submitted.connect(_search_submitted)
-	browse_view.add_child(search_edit)
+	filters.add_child(search_edit)
 	result_label=Label.new()
 	result_label.add_theme_color_override("font_color",MUTED)
 	result_label.add_theme_font_size_override("font_size",14)
@@ -121,7 +144,7 @@ func _ready()->void:
 	detail_view=VBoxContainer.new()
 	detail_view.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	detail_view.add_theme_constant_override("separation",8)
-	wrapper.add_child(detail_view)
+	body.add_child(detail_view)
 	detail_title=Label.new()
 	detail_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	detail_title.add_theme_font_size_override("font_size",19)
@@ -142,7 +165,7 @@ func _ready()->void:
 	back_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	back_button.pressed.connect(_back_to_list)
 	actions.add_child(back_button)
-	locate_button=_button("Locate / jump")
+	locate_button=_button("View location")
 	locate_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	locate_button.pressed.connect(_request_locate)
 	actions.add_child(locate_button)
@@ -166,6 +189,29 @@ func _fit_viewport()->void:
 	offset_left=-minf(444.0,maxf(120.0,view_size.x-12.0))
 	offset_top=140.0 if view_size.y>=540.0 else 8.0
 	offset_bottom=-12.0
+
+# Called by the full-screen HUD after applying the actual physical scale.
+# Scroll rather than clip/reduce a touch target on a 640×320 viewport.
+func set_mobile_touch_style(touch:float,font:int)->void:
+	if close_button==null or _touch_style==Vector2(touch,font):return
+	_touch_style=Vector2(touch,font)
+	for b in [close_button,prev_button,next_button,back_button,locate_button,category_picker,search_edit]:
+		b.custom_minimum_size=Vector2(touch,touch)
+		b.add_theme_font_size_override("font_size",font)
+	title_label.add_theme_font_size_override("font_size",font+2)
+	disclaimer.add_theme_font_size_override("font_size",maxi(12,font-4))
+	for label in [result_label,page_label]:label.add_theme_font_size_override("font_size",maxi(12,font-2))
+	detail_title.add_theme_font_size_override("font_size",font+1)
+	detail_body.add_theme_font_size_override("normal_font_size",font)
+	rows.add_theme_font_size_override("font_size",font)
+	var actual_line:=rows.get_theme_font("font").get_height(font)
+	rows.add_theme_constant_override("v_separation",maxi(12,ceili(touch-actual_line)))
+	rows.custom_minimum_size.y=maxf(112,touch*2)
+	category_picker.get_popup().add_theme_font_size_override("font_size",font)
+	category_picker.get_popup().add_theme_constant_override("v_separation",maxi(8,ceili(touch-actual_line)))
+	# The disclaimer is concise but accessible from the header tooltip at
+	# narrow sizes. Preserve the full source-vs-discovery warning in detail.
+	title_label.tooltip_text=disclaimer.tooltip_text
 
 func _button(text:String)->Button:
 	var b:=Button.new()
@@ -200,6 +246,7 @@ func open_atlas()->bool:
 	_active_detail={}
 	detail_view.hide()
 	browse_view.show()
+	body_scroll.scroll_vertical=0
 	if _needs_refresh or not bool(_query.get("done",false)):_apply_filters()
 	else:_show_page(_page)
 	return _bound and catalog.is_bound()
@@ -357,13 +404,13 @@ func _row_selected(index:int)->void:
 	locate_button.disabled=false
 	search_edit.release_focus()
 	browse_view.hide()
-	detail_view.show()
+	detail_view.show();body_scroll.scroll_vertical=0
 
 func _back_to_list()->void:
 	_active_detail={}
 	locate_button.disabled=true
 	detail_view.hide()
-	browse_view.show()
+	browse_view.show();body_scroll.scroll_vertical=0
 	rows.deselect_all()
 
 func _request_locate()->void:

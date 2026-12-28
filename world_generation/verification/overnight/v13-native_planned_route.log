@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+NATIVE_PLANNED_ROUTE checks=86 failures=0 initial=20 remaining=9 hash=ff2f1640fefb4a3d918b45fae778f6beb1a5fdbdb399b798283d184d5bdd826d triangles=122

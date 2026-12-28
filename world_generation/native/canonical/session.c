@@ -107,6 +107,7 @@ static int idle_with_day(CanonicalSession *s,Json *j,uint32_t *day){
 }
 static int idle(CanonicalSession *s,Json *j){return idle_with_day(s,j,NULL);}
 #include "route_public.h"
+#include "movement_public.h"
 static void view(CanonicalSession *s,Json *j,char **a,int count){
     int32_t x,y;uint32_t w,h;uint64_t cursor;
     if(count!=6||!signed_text(a[1],-CELL_LIMIT,CELL_LIMIT-1,&x)||!signed_text(a[2],-CELL_LIMIT,CELL_LIMIT-1,&y)||!small(a[3],1,64,&w)||!small(a[4],1,64,&h)||!uint64_text(a[5],&cursor)||(int64_t)x+w>CELL_LIMIT||(int64_t)y+h>CELL_LIMIT){fail(j,1);return;}
@@ -717,6 +718,8 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
         if(st){fail(&j,st);goto done;}
         add(&j,"{\"ok\":true,\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"work\":%"PRIu32",\"births\":%"PRIu32"}",r.core.completed_day,r.core.pending_days,r.core.work_used,r.births);
     }else if(!strcmp(a[0],"planned_route")){planned_route(s,&j,a,n);
+    }else if(!strcmp(a[0],"movement_watch")){movement_watch(s,&j,a,n);
+    }else if(!strcmp(a[0],"movement_trace")){movement_trace(s,&j,a,n);
     }else if(!strcmp(a[0],"offer")){
         uint64_t id;int32_t x,y;uint32_t reply;
         if(n!=4||!uint64_text(a[1],&id)||!id||!signed_text(a[2],-CELL_LIMIT,CELL_LIMIT-1,&x)||!signed_text(a[3],-CELL_LIMIT,CELL_LIMIT-1,&y)){fail(&j,1);goto done;}

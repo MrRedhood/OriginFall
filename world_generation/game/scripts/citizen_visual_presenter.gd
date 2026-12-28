@@ -96,6 +96,31 @@ func _find_players(root:Node)->Array:
 		for child in n.get_children():stack.append(child)
 	return result
 
+# glTF imports do not retain an explicit loop flag for the authored cyclic
+# citizen idle/walk/rest clips. Restrict automatic looping to known semantic
+# clip names and verify actor-local transform endpoints before enabling it.
+# No mutation of shared pack resources or authoritative movement.
+static func _verified_motion_cycle(name:String,clip:Animation)->bool:
+	var label:=name.to_lower()
+	var recognized:=label in ["walk","idle","idle_rest_breathing"] or label.ends_with("_walk") or label.ends_with("_idle")
+	if not recognized or not is_finite(clip.length) or clip.length<=0.0:return false
+	for i in clip.get_track_count():
+		var kind:=clip.track_get_type(i)
+		if kind not in [Animation.TYPE_POSITION_3D,Animation.TYPE_ROTATION_3D,Animation.TYPE_SCALE_3D]:return false
+		var count:=clip.track_get_key_count(i)
+		if count<1:return false
+		var first:Variant=clip.track_get_key_value(i,0)
+		var last:Variant=clip.track_get_key_value(i,count-1)
+		if kind==Animation.TYPE_ROTATION_3D:
+			if not first is Quaternion or not last is Quaternion:return false
+			if not first.is_finite() or not last.is_finite() or first.length_squared()<0.00001 or last.length_squared()<0.00001:return false
+			# q and -q describe the same rotation.
+			if abs(first.normalized().dot(last.normalized()))<0.999999:return false
+		else:
+			if not first is Vector3 or not last is Vector3 or not first.is_finite() or not last.is_finite():return false
+			if not first.is_equal_approx(last):return false
+	return clip.get_track_count()>0
+
 func _copy_actor_motion(pack:Node,actor:Node3D,wanted:Array)->Dictionary:
 	# glTF multi-actor packs import with one pack-level AnimationPlayer. Copy
 	# only explicitly registered actor clips and rebase paths to the extracted
@@ -136,6 +161,7 @@ func _copy_actor_motion(pack:Node,actor:Node3D,wanted:Array)->Dictionary:
 			if node==null or (node!=actor and not actor.is_ancestor_of(node)):return {"ok":false,"reason":"Invalid rebased target: "+path}
 			clip.track_set_path(ti,target)
 		if clip.get_track_count()<=0 or clip.get_track_count()>128:return {"ok":false,"reason":"No bounded actor-local animation tracks"}
+		if _verified_motion_cycle(original,clip):clip.loop_mode=Animation.LOOP_LINEAR
 		var local_name:="clip_%02d"%motion_map.size()
 		if library.add_animation(local_name,clip)!=OK:return {"ok":false,"reason":"Could not register actor clip"}
 		motion_map[original]=local_name

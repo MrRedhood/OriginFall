@@ -810,3 +810,108 @@ passed/2 existing ignored, C++3/3, 2064 exports, real native consumer
 and full official host benchmark gate exit0. This OriginFall commit
 remains pinned to previously verified route ABI26bf6ce; actual observed
 movement frontend is next separate integrated candidate, not claimed here.
+
+### V13: actual movement playback, settlement production targets, whole-map controls and realistic visual budgets
+V12 actual hosted integrated Android run52383536926 all four jobs passed:
+native build, genuine API24 x86, API30 ARMv7 translated and API35 ARM64
+translated. API35 real five founders/day1 save/day2/restore exact hash
+7e6994…; 529,411KiB total PSS, 48.912 process FPS, 391 intervals/8s,
+9,961 rendered primitives/67 calls; no physical screen timing claim.
+Regular standalone developer preview also all four runtime cells passed
+52383536924. V12 focused art job livestock3,775/3,775 actually passed but
+old ration art gate failed because it expected only two routes after
+five were authored; full independent strict job timed out on the same
+old food profile assertion (149/150 actual other tests passed).
+V13 exact current ration profile now lists the five actual producer IDs,
+old historical art manifest preserved, all nine dried-forage alternative
+IDs explicitly checked, exact original and regional transaction requirements.
+Actual local ration51/51 and 532 profile test with253 exact links passed.
+Full old and new workflows must validate, not hide prior test issues.
+
+OriginAI observer main d2733e16… actual CI52382238221 all four jobs green.
+V13 pins that exact lib, actual selected resident's committed movement
+rather than guessed path; 12 occupied cells in genuine day1 replay,
+current native endpoint/marker authoritative, safe old ABI fallback,
+no replay of coalesced or restored days. Actual current motion50/50 and
+mapped15/15, route86+72, native citizen reuse149, idle31.
+All 138 existing citizen archetypes and 276 tiers checked; exact authored
+352 unique raw animation pairs cyclic, 18,864 transform channels.
+New presentation-only loop metadata only for exact validated local
+idle/walk/rest copies; old source/one-shot/unknown clips unchanged.
+Actual cyclic6216/6216, 464 tier clips, 40 static tiers, infant rest only8.
+Five founder clothed R0 bodies independently refined: different shoulder/
+waist/hip/hem shapes, original textile PBR, inherited connected sleeve
+and hem intersection repair. 150 evaluated native walk/idle poses have
+zero garment self/tunic-trouser overlaps vs 2,658 original observed pairs.
+Actual 72,734 import/skin/pose tests and exact before/after head/face/R1/
+rig/native sample arrays. +558,016 source GLB bytes, 10 new actual ETC2
+mip files437,560B. Historical face proof retained separately from new body
+manifest; original strategy-scale stylized art, not photographic scans.
+Actual current asset visuals2572/276 tiers, active budget21. No new primary.
+
+Native woodland uses real verified dry source forest mask and existing
+tree pack R1/R2 six-triangle distant silhouettes. Whole visible local
+coverage, no fabricated stock/harvesting. Balanced broad 1,762 visible
+cover instances/16,080 triangles vs before489/84,092, fixed 128/192/256
+planner work, paused when native day pending or map hides scene.
+Actual source/layout/scene 189,269/189,269, native relief19,293,
+surface5,253, existing decorative cover23,279. Exact native source and
+state hashes retained. Short movement control caption fixed actual mobile
+sidebar width regression; management243/243, native HUD421/421.
+Physical input actual generated world/save/replay18/18. Existing current
+elapsed load and FPS targets still not physical hardware measurements.
+
+Independent full planet atlas uses existing exact 1000×500 texture,
+drag/pinch/release-only real coordinate jump,8× zoom, wrap and clamp,
+current marker, actual geographic feature selection, full expanded mode.
+Actual 153/153 verified, existing atlas78,197/78,197. Completely opaque
+expanded view skips hidden 3D only and preserves exact viewport setting on
+close; actual 60-frame before/after Mesa GLES framebuffer exact same hash,
+draw330→74, submitted96,136→8,652 (91% less), host median189.831→43.754ms
+(not physical FPS). Actual full simulation day and all25 async chunks
+can finish while gated; real close restores3D.
+
+Independent production quotas use exact owner/station/crew/stock target,
+repeat only bounded once per station/day after actual prerequisites,
+no fabricated material or forced worker. Pause/stop/cancel and actual
+mid-pass escrow replay; 133/133 actual generated real sites, Day16
+green15/dry5/oak190, no extra jobs after target. Live Needs projection,
+resource guide exact IDs (130/130 root), actual ingredient source and
+alternative producer navigation, current owned/locked/blocked messages,
+27 genuine Green firewood recipe alternatives with page limits.
+Current exact production500 recipes/2370 resources; new compact schema2
+history63,886 bytes vs435,142 (85.3% less), all 8 exact historical catalogs,
+64-version synthetic capacity117,877 bytes and 11,300-resource fixture
+264,976 bytes; 23,007/23,007, exact prior migration hash c8138487….
+Full actual production500 and historical replay green.
+
+Independent raw-stock rev6 adds eight existing plants (elder/sloe, three
+nuts, three leaves), separate exact overlay; all prior bindings and saved
+fixture identities exact. 14,808 root actual checks and finite quantities.
+Rev7 adds actual floating freshwater duckweed and azolla at signed-seed
+shallow shore sites, validated dry bank≤4m and actual water-face art;
+no diving/marine or fabricated water-standing harvest. Strictly retains
+128 previous land prefix and bounded +floating admission, total160
+unchanged. Actual root2,215 core +41 weather (37 real frozen/storm denials)
++16 actual UI (one camera ray) all green. Raw game stock only, not real
+ingestion. Current flora profile2511,59 actionable/68 actions. Root caught
+typed empty-array error in rev7 geometry-only preparation, fixed explicitly
+typed empty array and actual terrain3685/3685 +surface952/952 green.
+Managed ledger root repro accepted negative feed stock; guarded structural
+receipt/quantity/home validation rejects it before live mutation, bounded
+50k permanent receipts,256 UTF8 bytes, safe integer cap, no silent drop.
+Actual47/47, archive600/600, lineage11/11 and existing synthetic fixture
+mode explicitly preserved. Existing asset/profile counts unchanged4,240.
+
+Independent UX regression current root HUD751/751, theme423/423,
+mobile navigation274/274, real Needs126/126, food profile532 actual
+with253 exact input/output relations, 4134 noncitizen profile/search rows.
+Root source old known V12 model and full strict failure corrected without
+weakening assertions; new exact CI remains pending until publication.
+Integrated Android CI now verifies actual independent-world mode from the
+same exact integrated APK on each ABI as well as native mode, rather than
+relying on a separate standalone package. Native expansion main
+496fff3f1… actual host official 324+2 ignored, C++3,2065 exports and
+full gate green, bounded native 3×3→5×5 contract next integration slice
+not in V13 pin. No physical Android or completed whole-planet authority
+claim.

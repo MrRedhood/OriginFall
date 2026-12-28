@@ -212,7 +212,7 @@ func _update_geo_label()->void:
 	if not is_instance_valid(_geo_label) or not geographic_binding.is_bound() or _camera==null:return
 	var pos:=geographic_binding.project(camera_native_cell())
 	if pos.ok:
-		_geo_label.text="ACTUAL MAPPED SOURCE • sphere seed %s • 9.6 km square\nCamera native cell (%d,%d) → latitude %.8f°, longitude %.8f°\n200 m sampled visual relief. Native slope cost and subcell water/travel are not modeled."%[str(geographic_binding.metadata.planet_seed),pos.native_cell.x,pos.native_cell.y,rad_to_deg(pos.latitude_radians),rad_to_deg(pos.longitude_radians)]
+		_geo_label.text="ACTUAL MAPPED SOURCE • sphere seed %s • 9.6 km square\nCamera native cell (%d,%d) → latitude %.8f°, longitude %.8f°\n200 m sampled visual relief. Woodland silhouettes are illustrative, not harvestable trees. Native slope cost and subcell water/travel are not modeled."%[str(geographic_binding.metadata.planet_seed),pos.native_cell.x,pos.native_cell.y,rad_to_deg(pos.latitude_radians),rad_to_deg(pos.longitude_radians)]
 
 func _exit_tree()->void:
 	if _geo_worker!=null:

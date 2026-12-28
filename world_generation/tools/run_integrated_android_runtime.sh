@@ -1,6 +1,7 @@
 #!/bin/bash
-# Both actual user-facing entry points are independently attempted on the
-# same disposable API24 guest, reinstalling the same checked APK for each.
+# All applicable native and independent user-facing entry points are
+# independently attempted on the same disposable guest with the same
+# checked integrated APK, avoiding a second large packaging run.
 set -euo pipefail
 apks=${1:?integrated APK directory}
 reports=${2:?report directory}
@@ -13,4 +14,8 @@ python3 "$here/smoke_integrated_android.py" --apk "$apks/OriginFall-integrated-$
 if [ "$api" = 24 ] && [ "$abi" = x86_64 ]; then
     python3 "$here/smoke_native_generated_android.py" --apk "$apks/OriginFall-integrated-x86_64.apk" --static-report "$apks/x86_64-static.json" --output "$reports/generated" || failed=1
 fi
+# The integrated APK also includes the actual independent planetary sandbox.
+# Verify its real menu/seed/start/render path on every tested ABI, rather than
+# treating an unrelated standalone preview APK as proof of the delivered game.
+python3 "$here/smoke_android_preview.py" --apk "$apks/OriginFall-integrated-$abi.apk" --static-report "$apks/$abi-static.json" --expected-api "$api" --output "$reports/independent" || failed=1
 exit "$failed"

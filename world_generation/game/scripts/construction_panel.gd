@@ -1,6 +1,7 @@
 class_name OriginFallConstructionPanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
@@ -74,6 +75,7 @@ var _repair:Button
 var _water_label:RichTextLabel
 var _collect_water:Button
 var _start:Button
+var _quota_panel
 var _cancel_recipe:Button
 var _last_message:=""
 var _last_ok:=true
@@ -131,6 +133,7 @@ func _reject_binding()->bool:
 		button.disabled=true
 	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
+	if _quota_panel!=null:_quota_panel.hide()
 	_message.text=_last_message;_message.add_theme_color_override("font_color",UITheme.WARNING)
 	site_preview_changed.emit({})
 	return false
@@ -247,6 +250,7 @@ func _build_ui()->void:
 	_recipe_workers.value_changed.connect(func(_value):_refresh_recipe())
 	_recipe_label=_info(col,70)
 	_start=_button(col,"Start production",_start_selected)
+	_quota_panel=QuotaPanel.new();col.add_child(_quota_panel);_quota_panel.configure(_send)
 	_job_picker=_option(col,_select_job)
 	_job_detail=_info(col,45)
 	_cancel_recipe=_button(col,"Cancel selected production",_cancel_job)
@@ -574,7 +578,9 @@ func _refresh_recipe_list()->void:
 func _refresh_recipe()->void:
 	if not _guard_binding():return
 	_start.disabled=true
-	if _current_recipe.is_empty():_recipe_label.text="Select a building with a matching recipe. Construction must finish first.";return
+	if _current_recipe.is_empty():
+		_recipe_label.text="Select a building with a matching recipe. Construction must finish first."
+		_quota_panel.hide();return
 	var r:Dictionary=_production.recipe(_current_recipe)
 	_recipe_workers.max_value=int(r.max_workers)
 	var c:=_ctx()
@@ -585,6 +591,7 @@ func _refresh_recipe()->void:
 	if q.get("water_service",{}).get("ok",false):_recipe_label.text+="\nLocal non-potable service: %d / %d units before operation"%[q.water_service.available_water,q.water_service.required_water]
 	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))
 	_start.disabled=not bool(q.ready)
+	_quota_panel.update_selection(c,_current_instance,r,_production,_authority.is_operational(_current_instance),int(_recipe_workers.value))
 
 func _refresh_jobs()->void:
 	if not _guard_binding():return
@@ -717,6 +724,12 @@ func focus_queue_item(kind:String,id:String)->bool:
 		refresh()
 		if not select_building_instance(id):return false
 		_switch_tab(1);return true
+	if kind=="quota":
+		var rule:Dictionary=_ctx().get("quota_rules",{}).get(id,{})
+		if rule.is_empty():return false
+		refresh()
+		if not select_building_instance(id) or not select_recipe(str(rule.recipe)):return false
+		_switch_tab(2);return true
 	if kind!="job":return false
 	var exact:Variant=_production_view.job_snapshot(id)
 	if not ProductionViewSource.valid_job(exact,id):return false

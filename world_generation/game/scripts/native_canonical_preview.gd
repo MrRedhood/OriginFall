@@ -51,6 +51,12 @@ var _route_query_key:Array=[]
 var _route_toggle:CheckButton
 var _route_label:Label
 var _route_focus:Button
+var _movement_toggle:CheckButton
+var _movement_label:Label
+var _motion_watch_world:=""
+var _motion_watch_id:=""
+var _motion_unsupported_world:=""
+var _motion_attempt:Array=[]
 var rows:Dictionary={}
 var raw_rows:Dictionary={}
 var marker_nodes:Dictionary={}
@@ -254,6 +260,12 @@ func _build_ui()->void:
 	_route_label.text="Dashed markers show the actual queued plan, never past occupied steps."
 	_route_focus=_button(stack,"View planned destination",_view_planned_destination)
 	_route_focus.disabled=true
+	_movement_toggle=NativeManagementPanel.toggle(stack,"Replay actual movement")
+	_movement_toggle.tooltip_text="Replay the selected resident’s actual committed movement"
+	_movement_toggle.name="NativeCommittedMovementToggle"
+	_movement_toggle.toggled.connect(func(_enabled:bool):_motion_attempt.clear();_sync_movement_watch())
+	_movement_label=Label.new();_movement_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_movement_label)
+	_movement_label.text="Optional actual occupied cells only. Replay is time-compressed; the marker is the current native cell."
 	native_society_panel=NativeSocietyPanel.new();stack.add_child(native_society_panel)
 	native_society_panel.configure(func():
 		var c:=_onboarding_state()
@@ -540,9 +552,14 @@ func _schedule_cover()->void:
 	# each idle frame; the cover's own receipt validation remains final.
 	var focus:=camera_native_cell()
 	var profile:=str(graphics_preferences.profile)
-	var key:Array=[session.world_key,focus,render_origin_cell,profile,terrain_stream.queries,terrain_nodes.size()]
+	var band:=0;var aspect_bucket:=1
+	if session.is_local_terrain() and is_instance_valid(_camera):
+		var rect:=get_viewport().get_visible_rect().size
+		var context:=NativeCover.view_context(focus,_camera.size,rect.x/maxf(1.0,rect.y))
+		focus=context[0];band=context[1];aspect_bucket=context[2]
+	var key:Array=[session.world_key,focus,render_origin_cell,profile,terrain_stream.queries,terrain_nodes.size(),band,aspect_bucket]
 	if key==_cover_schedule_key:return
-	if decorative_cover.schedule(terrain_nodes,session.world_key,focus,render_origin_cell,profile):
+	if decorative_cover.schedule(terrain_nodes,session.world_key,focus,render_origin_cell,profile,band,aspect_bucket):
 		_cover_schedule_key=key;cover_schedule_calls+=1
 
 func open_regional_map()->bool:
@@ -652,7 +669,8 @@ func _refresh_complete()->bool:
 	rows.clear();raw_rows.clear()
 	for raw in page.native_rows:raw_rows[raw.id]=raw
 	for row in page.rows:rows[row.entity_id]=row
-	var observed_moves:=citizen_view.observe_completed_page(session.world_key,int(page.day),rows)
+	var committed:=_capture_completed_movement(int(page.day))
+	var observed_moves:=citizen_view.observe_completed_page(session.world_key,int(page.day),rows,committed)
 	if not rows.has(selected_id):selected_id="" if rows.is_empty() else str(rows.keys()[0])
 	if terrain_nodes.is_empty() and not _load_terrain():
 		_message("Native terrain unavailable");return false
@@ -692,9 +710,11 @@ func _refresh_details(update_target:bool=true)->void:
 
 func select_citizen(id:String)->bool:
 	if not rows.has(id):return false
-	selected_id=id;_follow_selected=true;refresh_visuals();_refresh_details();_update_buttons();return true
+	if selected_id!=id:_discard_movement_watch()
+	selected_id=id;_follow_selected=true;refresh_visuals();_refresh_details();_sync_movement_watch();_update_buttons();return true
 
 func _free_visuals()->void:
+	_discard_movement_watch()
 	citizen_view.clear_world()
 	planned_route_receipt.clear();_route_query_key.clear();planned_route_view.clear_view()
 
@@ -737,6 +757,7 @@ func advance_day(budget:int=32)->Dictionary:
 	# Legacy diagnostic callers may request up to the ABI limit (512);
 	# this mobile presentation still caps every slice at 32 work items.
 	if budget<1 or budget>Session.MAX_BUDGET or _leaving:return {"ok":false,"reason":"Invalid budget or leaving"}
+	_sync_movement_watch()
 	var result:=time_controller.single_day(mini(budget,NativeTime.MAX_BUDGET))
 	if not result.get("ok",false) and not result.get("performed",false):_message("Advance blocked: "+str(result.get("reason","Unavailable")))
 	_handle_native_time_result(result)
@@ -745,6 +766,7 @@ func advance_day(budget:int=32)->Dictionary:
 func _process(delta:float)->void:
 	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
 	if _leaving:return
+	_sync_movement_watch()
 	if is_finite(delta) and delta>=0:_time_view_elapsed=minf(TIME_VIEW_INTERVAL,_time_view_elapsed+minf(delta,TIME_VIEW_INTERVAL))
 	if time_controller.is_advancing():
 		_handle_native_time_result(time_controller.tick(delta))
@@ -758,11 +780,64 @@ func _process(delta:float)->void:
 	_service_terrain()
 	_service_planned_route()
 	_schedule_cover()
-	decorative_cover.service()
+	# Mapped canopy construction is cosmetic. Pause its bounded work while
+	# the actual native day is pending or the global map hides local scene.
+	if not session.is_local_terrain() or (session.last_state.get("pending_days",0)==0 and not regional_map.visible):
+		decorative_cover.service()
 	decorative_cover.update_camera_culling(_camera,inspect_close and not regional_map.visible)
 	_service_visuals()
+	if session.last_state.get("pending_days",1)>0 or current_page.get("day",-1)!=session.last_state.get("day",-2) or not _graphics_focused:
+		citizen_view._cancel_actual_replay()
+	else:citizen_view.service_actual_replay(delta)
 	structure_presenter.service()
 	_update_buttons(false)
+
+## Presentation subscription is one selected resident only. No simulation
+## writes and no repeated polling while the same watch is already armed.
+func _discard_movement_watch()->void:
+	if session!=null and not _motion_watch_id.is_empty() and _motion_watch_world==session.world_key:
+		session.observe_movement("0") # clearing is safe even mid-day
+	_motion_watch_id="";_motion_watch_world="";_motion_attempt.clear()
+	citizen_view.discard_actual_traces()
+
+func _motion_note(text:String)->void:
+	if is_instance_valid(_movement_label) and _movement_label.text!=text:_movement_label.text=text
+
+func _sync_movement_watch()->void:
+	if not is_instance_valid(_movement_toggle) or session==null:return
+	if not _motion_watch_world.is_empty() and _motion_watch_world!=session.world_key:_discard_movement_watch()
+	if not _movement_toggle.button_pressed or not _graphics_focused or _leaving or session.last_state.is_empty() or not rows.has(selected_id):
+		if not _motion_watch_id.is_empty():_discard_movement_watch()
+		if not _movement_toggle.button_pressed:_motion_note("Optional actual occupied cells only. Replay is time-compressed; the marker is the current native cell.")
+		else:_motion_note("Actual movement replay waits for a selected living resident on the visible native view.")
+		return
+	if not _motion_watch_id.is_empty() and _motion_watch_id!=selected_id:_discard_movement_watch()
+	if _motion_watch_id==selected_id and _motion_watch_world==session.world_key:return
+	if _motion_unsupported_world==session.world_key:
+		_motion_note("Exact actual movement observer unavailable in this native build. Normal observed animation remains.")
+		return
+	if regional_map.visible or session.last_state.get("pending_days",1)>0 or current_page.get("day",-1)!=session.last_state.get("day",-2):return
+	var attempt:Array=[session.world_key,int(session.last_state.day),selected_id]
+	if attempt==_motion_attempt:return
+	_motion_attempt=attempt
+	var r:=session.observe_movement(selected_id)
+	if r.ok:
+		_motion_watch_world=session.world_key;_motion_watch_id=selected_id
+		_motion_note("Watching actual committed steps for this resident. Next adjacent completed day may replay the observed movement.")
+	elif r.get("supported",true)==false:
+		_motion_unsupported_world=session.world_key
+		_motion_note("Exact actual movement observer unavailable in this native build. Normal observed animation remains.")
+	else:_motion_note("Actual movement watch unavailable for this resident on the current native day.")
+
+func _capture_completed_movement(day:int)->Dictionary:
+	if not is_instance_valid(_movement_toggle) or not _movement_toggle.button_pressed or not _graphics_focused or regional_map.visible or _motion_watch_id!=selected_id or _motion_watch_world!=session.world_key or not rows.has(selected_id) or not citizen_view.can_observe_committed(session.world_key,day,selected_id):return {}
+	var r:=session.committed_movement(selected_id)
+	if not r.ok or r.cells.back()!=rows[selected_id].native_cell:
+		_motion_note("No matching completed native movement receipt. No path is reconstructed.")
+		return {}
+	if r.cells.size()==1:_motion_note("Observed completed native day %d: no committed movement."%day)
+	else:_motion_note("Observed completed native day %d: %d actual adjacent steps. Time-compressed replay on a retained rig only; the marker is current."%[day,r.cells.size()-1])
+	return r
 
 ## No polling at maximum detail: at most one read for changed selected
 ## id/day/state hash, and none while days are pending or the map is modal.
@@ -904,6 +979,7 @@ func _unhandled_input(event:InputEvent)->void:
 func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		_graphics_focused=false;auto_graphics.reset_observation()
+		_discard_movement_watch()
 		_gestures.reset(true);regional_map.cancel_gestures()
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_IN,NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_APPLICATION_RESUMED]:
 		_graphics_focused=true;auto_graphics.reset_observation()
@@ -1043,6 +1119,7 @@ func cancel_construction_selected()->Dictionary:
 	_message("Native construction cancelled; reserved materials returned." if r.ok else "Native construction cancellation refused: "+str(r));return r
 
 func _exit_tree()->void:
+	_discard_movement_watch()
 	planned_route_view.release_tree()
 	_gestures.reset(true)
 	# ResourceLoader owns one asynchronous citizen pack request. Drain it on

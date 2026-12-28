@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "baseline_face_commit": "a70648ce46f4542b5265233bc6bc8717f2f2d09a",
+  "baseline_face_manifest_sha256": "ecb264d7f011deaa0d3567f9869ec97f8c3b75a509b1f86de4d076e8ead79166",
+  "records": [
+    {
+      "id": "CIT-SPC-000001-adult-male-01",
+      "founder": "om",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
+      "baseline_face_sha256": "8edec3fa09bdef9643656b7c4e969e740362085bb8af001b24916c64944c1410",
+      "baseline_face_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-01_REFINED.blend",
+      "baseline_face_source_sha256": "4824a11c06cfab355bcbf18fa0595974354e06a25c8bee4c7128488ae8780987",
+      "sha256": "8697db5c16a6d80de366e38dda5a615f0570bd85c1329586b42e881ced9a36d0",
+      "bytes": 925508,
+      "old_bytes": 814488,
+      "triangles": {
+        "R0": 8552,
+        "R1": 500
+      },
+      "vertex_records_by_lod": {
+        "R0": 5779,
+        "R1": 593
+      },
+      "material_names": [
+        "CIT-SPC-000001-adult-male-01_woven_overgarment",
+        "CIT-SPC-000001-adult-male-01_skin",
+        "CIT-SPC-000001-adult-male-01_leather",
+        "CIT-SPC-000001-adult-male-01_trouser",
+        "CIT-SPC-000001-adult-male-01_hair",
+        "CIT-SPC-000001-adult-male-01_eye",
+        "CIT-SPC-000001-adult-male-01_iris",
+        "CIT-SPC-000001-adult-male-01_fastener",
+        "CIT-SPC-000001-adult-male-01_lip",
+        "CIT-SPC-000001-adult-male-01_cloth_seam",
+        "CIT-SPC-000001-adult-male-01_hair_variation",
+        "CIT-SPC-000001-adult-male-01_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-male-01_body_woven_close",
+        "CIT-SPC-000001-adult-male-01_body_trouser_close",
+        "CIT-SPC-000001-adult-male-01_body_seam_close"
+      ],
+      "material_count": 15,
+      "r0_position_sha256": "339c5437c0f3eb80fca98507fbe5a3e03cd9645df6584d9e1edbd429b463c689",
+      "body_cloth_maps": [
+        {
+          "name": "om_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 43718,
+          "sha256": "e9dfcb9ebd8a873d2b047787d804d029a76f86aa745c2cd4099ffbb0ee76b3fe",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "om_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 62693,
+          "sha256": "e360833e0ff9be7a354404a68ee5c4ec257468ec6f84f9e305f978caa6a1fabd",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-male-01_body_woven_close",
+        "CIT-SPC-000001-adult-male-01_body_trouser_close",
+        "CIT-SPC-000001-adult-male-01_body_seam_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-male-01_BODY_REFINED.blend",
+      "source_sha256": "67520261e00acea80899d604688fcfc53be8ba152a6eeacda93c16880b656710",
+      "bind_max_error": 0.0,
+      "published_face_and_r1_native_arrays_exact": true,
+      "binary_checks": 424
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-01",
+      "founder": "mira",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+      "baseline_face_sha256": "af9f308ef5a1e28ce306bc485791b261d43dadc66dc5ed0c252dbcc1d6283be3",
+      "baseline_face_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-01_REFINED.blend",
+      "baseline_face_source_sha256": "d84990bd5dbd9b8574d59b3c6ff178ca336a6a9ba7e696a7795168eac8080b01",
+      "sha256": "8f377a79dc4477158d6e24fbce7ccb0b7dc27f727f794c1fcc9eb7727d870aea",
+      "bytes": 935288,
+      "old_bytes": 822720,
+      "triangles": {
+        "R0": 8712,
+        "R1": 500
+      },
+      "vertex_records_by_lod": {
+        "R0": 5892,
+        "R1": 593
+      },
+      "material_names": [
+        "CIT-SPC-000001-adult-female-01_woven_overgarment",
+        "CIT-SPC-000001-adult-female-01_skin",
+        "CIT-SPC-000001-adult-female-01_leather",
+        "CIT-SPC-000001-adult-female-01_trouser",
+        "CIT-SPC-000001-adult-female-01_hair",
+        "CIT-SPC-000001-adult-female-01_eye",
+        "CIT-SPC-000001-adult-female-01_iris",
+        "CIT-SPC-000001-adult-female-01_fastener",
+        "CIT-SPC-000001-adult-female-01_lip",
+        "CIT-SPC-000001-adult-female-01_cloth_seam",
+        "CIT-SPC-000001-adult-female-01_hair_variation",
+        "CIT-SPC-000001-adult-female-01_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-01_body_woven_close",
+        "CIT-SPC-000001-adult-female-01_body_trouser_close",
+        "CIT-SPC-000001-adult-female-01_body_seam_close"
+      ],
+      "material_count": 15,
+      "r0_position_sha256": "57aaca7a1163554ddce790b83cdfd490e7268825e38211cd262a5db27e8edac5",
+      "body_cloth_maps": [
+        {
+          "name": "mira_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 43933,
+          "sha256": "b2c28f9019c633bbebc061e36ad5e6ce88500add50342f874ac400e1dd8af19b",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "mira_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 63340,
+          "sha256": "f87c3c6493fb7922bd25722f64661fb599e37ddae0bcba9974e14a4c96245a10",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-01_body_woven_close",
+        "CIT-SPC-000001-adult-female-01_body_trouser_close",
+        "CIT-SPC-000001-adult-female-01_body_seam_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-01_BODY_REFINED.blend",
+      "source_sha256": "2eeffaf93f868a67fb1fdfd62d468afb67cdb8143212b2017b01d2460f2bf3b8",
+      "bind_max_error": 0.0,
+      "published_face_and_r1_native_arrays_exact": true,
+      "binary_checks": 424
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-02",
+      "founder": "ananya",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+      "baseline_face_sha256": "5135e15da370103df2b9fdd2b1c2157b2f86678a2850e2a0db2dfe18b51cc990",
+      "baseline_face_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-02_REFINED.blend",
+      "baseline_face_source_sha256": "392ebf0c28193245d21db658f940002a40818eaac81c13dc6594e5a989059dbb",
+      "sha256": "1dac53ce05035b399e62afb158693eb8a5d39986778dd97cda85c1d5c61feb96",
+      "bytes": 921020,
+      "old_bytes": 803740,
+      "triangles": {
+        "R0": 8412,
+        "R1": 500
+      },
+      "vertex_records_by_lod": {
+        "R0": 5672,
+        "R1": 593
+      },
+      "material_names": [
+        "CIT-SPC-000001-adult-female-02_woven_overgarment",
+        "CIT-SPC-000001-adult-female-02_skin",
+        "CIT-SPC-000001-adult-female-02_leather",
+        "CIT-SPC-000001-adult-female-02_trouser",
+        "CIT-SPC-000001-adult-female-02_hair",
+        "CIT-SPC-000001-adult-female-02_eye",
+        "CIT-SPC-000001-adult-female-02_iris",
+        "CIT-SPC-000001-adult-female-02_fastener",
+        "CIT-SPC-000001-adult-female-02_lip",
+        "CIT-SPC-000001-adult-female-02_cloth_seam",
+        "CIT-SPC-000001-adult-female-02_hair_variation",
+        "CIT-SPC-000001-adult-female-02_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-02_body_woven_close",
+        "CIT-SPC-000001-adult-female-02_body_trouser_close",
+        "CIT-SPC-000001-adult-female-02_body_seam_close"
+      ],
+      "material_count": 15,
+      "r0_position_sha256": "ae9e2ab8d272ef303a789e80b09c13b829d83aedb938f0a6b2d51f2f0122a4e5",
+      "body_cloth_maps": [
+        {
+          "name": "ananya_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 45067,
+          "sha256": "63d0db4bb9ea706cfaf4a7d2c2e772edfffb0bbe748390db8a666f1720086350",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "ananya_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 67594,
+          "sha256": "52d2bebf730500c2135f85f9473180ac0cd1753affddf653fb1bdcd672d3dd0c",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-02_body_woven_close",
+        "CIT-SPC-000001-adult-female-02_body_trouser_close",
+        "CIT-SPC-000001-adult-female-02_body_seam_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-02_BODY_REFINED.blend",
+      "source_sha256": "3fb17506f4abcf785e71015b48ab61d2c78abf59a0f81f0ee4caa368652b6274",
+      "bind_max_error": 0.0,
+      "published_face_and_r1_native_arrays_exact": true,
+      "binary_checks": 424
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-03",
+      "founder": "kavya",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+      "baseline_face_sha256": "443e1b1b9cde6922c4660953b3e951cf05e7c8c6805ba83b50b1d572a95856d8",
+      "baseline_face_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-03_REFINED.blend",
+      "baseline_face_source_sha256": "24d5ab62bc6c3a6e2db4548d8ce80c13f0762b13c807cbac40fbbb2a6a26cd46",
+      "sha256": "1d5a18a67fd9e08ba8e0fc895ceaa4c780db75920147ae7bf21d6a2747f55303",
+      "bytes": 919932,
+      "old_bytes": 815744,
+      "triangles": {
+        "R0": 8604,
+        "R1": 500
+      },
+      "vertex_records_by_lod": {
+        "R0": 5803,
+        "R1": 592
+      },
+      "material_names": [
+        "CIT-SPC-000001-adult-female-03_woven_overgarment",
+        "CIT-SPC-000001-adult-female-03_skin",
+        "CIT-SPC-000001-adult-female-03_leather",
+        "CIT-SPC-000001-adult-female-03_trouser",
+        "CIT-SPC-000001-adult-female-03_hair",
+        "CIT-SPC-000001-adult-female-03_eye",
+        "CIT-SPC-000001-adult-female-03_iris",
+        "CIT-SPC-000001-adult-female-03_fastener",
+        "CIT-SPC-000001-adult-female-03_lip",
+        "CIT-SPC-000001-adult-female-03_cloth_seam",
+        "CIT-SPC-000001-adult-female-03_hair_variation",
+        "CIT-SPC-000001-adult-female-03_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-03_body_woven_close",
+        "CIT-SPC-000001-adult-female-03_body_trouser_close",
+        "CIT-SPC-000001-adult-female-03_body_seam_close"
+      ],
+      "material_count": 15,
+      "r0_position_sha256": "a1bc89be5b5433a7a61adbc0dcdcd64f3dc3c6c437c4924f14b20ec431efbb17",
+      "body_cloth_maps": [
+        {
+          "name": "kavya_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 42770,
+          "sha256": "24dd63506896830c720b5f8a32ee346c2521353702c90d3a7dcd5a13c9120da5",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "kavya_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 57792,
+          "sha256": "b17e0ef9e65aa60b9fc03734fc6d94f89c80fadb9704b4973c8179dee0a5ddd8",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-03_body_woven_close",
+        "CIT-SPC-000001-adult-female-03_body_trouser_close",
+        "CIT-SPC-000001-adult-female-03_body_seam_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-03_BODY_REFINED.blend",
+      "source_sha256": "35bfb43feaeab403c3d366c14e9fae14f092da6ebaf51974a651f3ba78fdcda4",
+      "bind_max_error": 0.0,
+      "published_face_and_r1_native_arrays_exact": true,
+      "binary_checks": 424
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-04",
+      "founder": "ishita",
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+      "baseline_face_sha256": "189b368fe2a8e45df5526cda34ecc18d60335234c4f2fdf98f2387db0d335fb9",
+      "baseline_face_source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-04_REFINED.blend",
+      "baseline_face_source_sha256": "8121e2853293f7d2ae480390784210c1cfc2d2ec6c072f59bb46d51370eaf22a",
+      "sha256": "21659294443d8ad9a49e370cb7dde98ef1e4a8c5e5dfc6410d7fc28e5ea3a7d4",
+      "bytes": 908812,
+      "old_bytes": 795852,
+      "triangles": {
+        "R0": 8444,
+        "R1": 500
+      },
+      "vertex_records_by_lod": {
+        "R0": 5718,
+        "R1": 593
+      },
+      "material_names": [
+        "CIT-SPC-000001-adult-female-04_woven_overgarment",
+        "CIT-SPC-000001-adult-female-04_skin",
+        "CIT-SPC-000001-adult-female-04_leather",
+        "CIT-SPC-000001-adult-female-04_trouser",
+        "CIT-SPC-000001-adult-female-04_hair",
+        "CIT-SPC-000001-adult-female-04_eye",
+        "CIT-SPC-000001-adult-female-04_iris",
+        "CIT-SPC-000001-adult-female-04_fastener",
+        "CIT-SPC-000001-adult-female-04_lip",
+        "CIT-SPC-000001-adult-female-04_cloth_seam",
+        "CIT-SPC-000001-adult-female-04_hair_variation",
+        "CIT-SPC-000001-adult-female-04_refined_face_hair_atlas",
+        "CIT-SPC-000001-adult-female-04_body_woven_close",
+        "CIT-SPC-000001-adult-female-04_body_trouser_close",
+        "CIT-SPC-000001-adult-female-04_body_seam_close"
+      ],
+      "material_count": 15,
+      "r0_position_sha256": "dd059eb9e2d9b2b6dba378ea029062c417aa4ed95eff2e81309ca240a9d25a0a",
+      "body_cloth_maps": [
+        {
+          "name": "ishita_body_weave_albedo",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 44126,
+          "sha256": "1fcc4534703436ceaa02f495eb236a306842d7d8bc15b5f0a92667642647b53a",
+          "kind": "albedo",
+          "repeat": true,
+          "mipmapped_sampler": true
+        },
+        {
+          "name": "ishita_body_weave_normal",
+          "resolution": [
+            256,
+            256
+          ],
+          "bytes": 63376,
+          "sha256": "1cf23423e7f58123aef14ebbd1c9aa7dcb88a38089ab77a2832652ee115c0b79",
+          "kind": "normal",
+          "repeat": true,
+          "mipmapped_sampler": true
+        }
+      ],
+      "body_cloth_materials": [
+        "CIT-SPC-000001-adult-female-04_body_woven_close",
+        "CIT-SPC-000001-adult-female-04_body_trouser_close",
+        "CIT-SPC-000001-adult-female-04_body_seam_close"
+      ],
+      "source": "assets/blender/citizens/overrides/CIT-SPC-000001-adult-female-04_BODY_REFINED.blend",
+      "source_sha256": "023a1b1f091c66efc56b111351d0f4d493ba55d6ddb4a70d67a60144dced974f",
+      "bind_max_error": 0.0,
+      "published_face_and_r1_native_arrays_exact": true,
+      "binary_checks": 424
+    }
+  ]
+}

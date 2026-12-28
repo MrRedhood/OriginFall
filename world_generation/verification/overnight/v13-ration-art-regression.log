@@ -1,0 +1,2 @@
+RATION_GODOT_PASS 51 checks; exact resource profile, icon, five real recipes, 3 independent model tiers
+FOOD_STOCK_PROFILES_GODOT_PASS 532 profiles; 202 exact resource-backed; 330 explicit no canonical link; 253 exact input/output recipe relations; 4134 search rows; max three profile shards

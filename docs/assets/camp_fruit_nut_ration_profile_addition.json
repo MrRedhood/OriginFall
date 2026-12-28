@@ -7,14 +7,17 @@
       "description": "A modest hand-woven shallow tray containing mixed dark dried-looking berry pieces, irregular golden wild-fruit bits and warm tan hazelnut kernels. Represents a prepared camp ration stock rather than a modern plated dish, living plant or generic dried forage.",
       "use": "Canonical prepared camp food stock for future food distribution and consumption systems; the current appearance does not introduce nutrition, feeding or shelf-life mechanics.",
       "find": "Stone Age completed communal hearth (BLD-000031), using the exact in-game ration routes and owned gathered ingredients. Not a natural gatherable object.",
-      "acquire": "Two exact canonical game-stock recipes use owned finite ingredients, a completed hearth, food.hearth knowledge and assigned crew. See the recipe panel for verified game transaction requirements; the visual grants no inventory or work.",
+      "acquire": "Five exact canonical game-stock recipes use owned finite ingredients, a completed hearth, food.hearth knowledge and assigned crew. See the recipe panel for verified game transaction requirements; the visual grants no inventory or work.",
       "status": "verified visual; exact canonical game-stock reference, no new operational mechanic",
       "source": "docs/assets/camp_fruit_nut_ration_status.md",
       "resource_id": "camp_fruit_nut_ration",
       "era": "Stone Age",
       "staged_recipe_links": [
         "camp_prepare_dried_fruit_nut_ration",
-        "camp_prepare_fresh_fruit_nut_ration"
+        "camp_prepare_fresh_fruit_nut_ration",
+        "camp_ration_walnut",
+        "camp_ration_hickory_nut",
+        "camp_ration_pecan"
       ],
       "appearance_role": "prepared_inventory_stock"
     }

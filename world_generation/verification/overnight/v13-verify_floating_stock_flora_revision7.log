@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+FLOATING7_QA checks=2215 failures=0 old_rows=640 rendered=16 stock={ "azolla_biomass": 12, "duckweed_biomass": 12 }

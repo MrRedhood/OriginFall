@@ -741,3 +741,37 @@ func set_work_proficiency(enabled:bool)->Dictionary:
 		if not _production_receipt(r) or r.get("enabled")!=enabled:return {"ok":false,"reason":"Invalid work policy acknowledgement"}
 		refresh_state()
 	return r
+
+
+## Ephemeral observation, never planned route history or native-time changes.
+var movement_watch_queries:=0
+var movement_trace_queries:=0
+const MAX_COMMITTED_MOVEMENT_CELLS:=13
+
+func observe_movement(entity_id:String)->Dictionary:
+	if not Adapter._uint64_string(entity_id,true) or last_state.is_empty() or (entity_id!="0" and last_state.get("pending_days",1)>0):
+		return {"ok":false,"reason":"Cannot arm actual movement observation mid-day"}
+	movement_watch_queries+=1
+	var r:=_request("movement_watch "+entity_id)
+	if not r.ok:return r
+	if r.get("schema")!=1 or r.get("world_key")!=world_key or r.get("id")!=entity_id:return {"ok":false,"reason":"Invalid movement observer receipt"}
+	return r
+
+func committed_movement(entity_id:String)->Dictionary:
+	if not Adapter._uint64_string(entity_id) or entity_id=="0" or last_state.is_empty() or last_state.get("pending_days",1)>0:
+		return {"ok":false,"reason":"Actual committed movement waits for completed native day"}
+	movement_trace_queries+=1
+	var r:=_request("movement_trace "+entity_id)
+	if not r.ok:return r
+	if r.get("schema")!=1 or r.get("world_key")!=world_key or r.get("id")!=entity_id or r.get("day")!=last_state.get("day") or not r.get("cells") is Array or r.cells.is_empty() or r.cells.size()>MAX_COMMITTED_MOVEMENT_CELLS:
+		return {"ok":false,"reason":"Invalid/stale actual movement receipt"}
+	var cells:Array[Vector2i]=[]
+	for raw in r.cells:
+		var cell:Variant=_route_cell(raw)
+		if cell==null or not chunk_allowed(floori(float(cell.x)/32.0),floori(float(cell.y)/32.0)):
+			return {"ok":false,"reason":"Actual movement cell outside native source"}
+		if not cells.is_empty():
+			var previous:Vector2i=cells.back()
+			if absi(cell.x-previous.x)+absi(cell.y-previous.y)!=1:return {"ok":false,"reason":"Actual movement trace noncardinal"}
+		cells.append(cell)
+	return {"ok":true,"kind":"native_committed_movement","world_key":world_key,"day":int(r.day),"id":entity_id,"cells":cells}

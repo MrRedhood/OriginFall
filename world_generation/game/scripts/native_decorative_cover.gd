@@ -5,6 +5,7 @@ extends Node3D
 ## representatives retain nominal scale; placement is purely illustrative.
 const BINDINGS="res://data/natural_asset_bindings.json"
 const PACK_DIR="res://natural_assets/"
+const Woodland=preload("res://game/scripts/native_mapped_woodland_layout.gd")
 const ART={
 	"pine":{"id":"PLT-000155","pack":"Fiber_Woodland_Flora_015.glb","triangles":196},
 	"birch":{"id":"PLT-000147","pack":"Fiber_Woodland_Flora_015.glb","triangles":152},
@@ -59,7 +60,43 @@ var _cull_examined:=0
 var _cull_peak:=0
 
 var _relief:RefCounted
-func set_relief(relief:RefCounted)->void:_relief=relief
+var _mapped_art_ok:=false
+var _mapped_stats:Dictionary={}
+var _mapped_job:Dictionary={}
+var _rendered_chunks:Dictionary={}
+var _mapped_work_peak:=0
+
+static func view_context(focus:Vector2i,size:float,aspect:float)->Array:
+	return Woodland.view_context(focus,size,aspect)
+
+func _art(kind:String)->Dictionary:
+	return ART[kind] if ART.has(kind) else Woodland.ART[kind]
+
+func set_relief(relief:RefCounted)->void:
+	_relief=relief
+	_mapped_stats={}
+	if relief==null or _mapped_art_ok:return
+	# Optional exact R1/R2 geometry from the same already approved pack.
+	# Ordinary planar scenes never request/extract these extra mesh variants.
+	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(BINDINGS))
+	if not raw is Array:return
+	var extra:Dictionary={}
+	for d in Woodland.ART.values():
+		var found:=false
+		for r in raw:
+			if r is Dictionary and r.get("id")==d.id and str(r.get("path","")).get_file()==d.pack:
+				found=true;break
+		if not found:return
+		extra[d.id+"_"+d.tier]=d.triangles
+	if not _approved.has(Woodland.PACK):return
+	_approved[Woodland.PACK].merge(extra)
+	# Normally the mapped scene first binds before any prop request. If
+	# a cache was retained by a prior view, revalidate only this one pack.
+	if _cache.has(Woodland.PACK):
+		for mesh_name in extra:
+			if not _cache[Woodland.PACK].has(mesh_name):
+				_cache.erase(Woodland.PACK);break
+	_mapped_art_ok=true
 
 func _ready()->void:
 	var raw=JSON.parse_string(FileAccess.get_file_as_string(BINDINGS))
@@ -82,7 +119,7 @@ func _drop(kind:String)->void:
 func clear_view()->void:
 	_cancel_culling()
 	for kind in _groups.keys():_drop(kind)
-	_pending.clear();_wanted.clear();_signature="";_quick_signature="";_world_key=""
+	_pending.clear();_wanted.clear();_signature="";_quick_signature="";_world_key="";_mapped_stats={};_mapped_job={};_rendered_chunks.clear()
 
 func rebase(origin:Vector2i)->void:
 	_origin=origin
@@ -127,7 +164,7 @@ static func _cell_rows(cell:Vector2i,terrain:int,count:int)->Array:
 		out.append({"cell":cell,"terrain":terrain,"offset":offset,"kind":kind,"scale":scale,"yaw":yaw})
 	return out
 
-func schedule(tile_nodes:Dictionary,world_key:String,focus:Vector2i,origin:Vector2i,profile:String)->bool:
+func schedule(tile_nodes:Dictionary,world_key:String,focus:Vector2i,origin:Vector2i,profile:String,view_band:int=0,aspect_bucket:int=1)->bool:
 	if world_key.is_empty() or not QUALITY.has(profile) or tile_nodes.size()>9 or focus.x< -LIMIT or focus.x>=LIMIT or focus.y< -LIMIT or focus.y>=LIMIT:return false
 	if world_key!=_world_key:clear_view();_world_key=world_key
 	if origin!=_origin:rebase(origin)
@@ -135,6 +172,8 @@ func schedule(tile_nodes:Dictionary,world_key:String,focus:Vector2i,origin:Vecto
 	var chunks:Dictionary={}
 	var keys:Array=tile_nodes.keys();keys.sort()
 	var quick:Array=[profile,str(focus)]
+	var mapped:=_relief!=null and _mapped_art_ok
+	if mapped:quick.append_array([view_band,aspect_bucket,_relief.digest()])
 	for chunk in keys:
 		var tile:MeshInstance3D=tile_nodes[chunk]
 		if not is_instance_valid(tile) or tile.get_meta("native_world_key","")!=world_key or tile.get_meta("native_chunk")!=chunk:continue
@@ -144,6 +183,22 @@ func schedule(tile_nodes:Dictionary,world_key:String,focus:Vector2i,origin:Vecto
 	var stamp:=str(quick)
 	if stamp==_quick_signature:return true
 	_quick_signature=stamp
+	if mapped:
+		var job:=Woodland.begin(chunks,focus,profile,view_band,aspect_bucket,_relief)
+		if job.is_empty():return false
+		# Bounded resumable layout. Retain old geometry only if its whole
+		# observed class receipt is still resident and quality unchanged.
+		# New world/source, missing tiles or lower budget discard it now.
+		var retain:=_profile==profile and not _groups.is_empty()
+		for c in _rendered_chunks:
+			if chunks.get(c,-1)!=_rendered_chunks[c]:retain=false;break
+		_pending.clear()
+		if not retain:
+			_cancel_culling()
+			for kind in _groups.keys():_drop(kind)
+			_mapped_stats={};_rendered_chunks.clear()
+		_mapped_job=job
+		return true
 	var q:Dictionary=QUALITY[profile]
 	var cells:Array[Vector2i]=[]
 	for y in range(-q.radius,q.radius+1):
@@ -185,6 +240,34 @@ func schedule(tile_nodes:Dictionary,world_key:String,focus:Vector2i,origin:Vecto
 	_rebuilds+=1
 	return true
 
+func _install_mapped_layout(plan:Dictionary,chunks:Dictionary,focus:Vector2i,profile:String)->void:
+	var q:Dictionary=Woodland.QUALITY[profile]
+	var wanted:Dictionary=plan.wanted
+	var count:int=plan.instances;var tris:int=plan.triangles
+	var ground:=0
+	# Local low-cost grass/stone remain class-based cosmetic accents. Do
+	# not add the ordinary pine/birch rows on top of source tree slots.
+	for y in range(-1,2):
+		for x in range(-1,2):
+			var c:=focus+Vector2i(x,y)
+			if not chunks.has(chunk_of(c)):continue
+			var terrain:int=chunks[chunk_of(c)]
+			for row in _cell_rows(c,terrain,QUALITY[profile].count):
+				var kind:String=row.kind
+				if kind in ["pine","birch"] or ground>=q.ground or count>=q.instances or tris+int(ART[kind].triangles)>q.triangles:continue
+				if not wanted.has(kind):wanted[kind]=[]
+				wanted[kind].append(row);ground+=1;count+=1;tris+=int(ART[kind].triangles)
+		# At most nine cells; bounded previous same-cover batch semantics.
+	_cancel_culling()
+	for kind in _groups.keys():_drop(kind)
+	_wanted=wanted;_pending.clear()
+	# Near trees and ground first; distant six-triangle groups one/frame.
+	for kind in ["birch","maple","pine","spruce","grass","stone","reed","birch_far","maple_far","pine_far","spruce_far"]:
+		if wanted.has(kind):_pending.append(kind)
+	_profile=profile;_focus=focus;_signature=_quick_signature;_rebuilds+=1
+	_rendered_chunks=chunks.duplicate()
+	_mapped_stats={"band":plan.band,"aspect_bucket":plan.aspect_bucket,"near":plan.near,"far":plan.far,"ground":ground,"checked_cells":plan.checked_cells,"eligible_cells":plan.eligible_cells,"attempts":plan.attempts,"radius":plan.radius,"work_peak":plan.work_peak,"pumps":plan.pumps}
+
 func _collect(n:Node,found:Dictionary,approved:Dictionary)->void:
 	if n is MeshInstance3D and n.mesh is ArrayMesh:
 		for name in approved:
@@ -214,8 +297,18 @@ func service()->void:
 		if found.size()!=_approved[pack].size():_failed[pack]=true;return
 		_cache[pack]=found
 		return # pack extraction itself is this frame's work
+	if not _mapped_job.is_empty():
+		var plan:=Woodland.pump(_mapped_job,int(_mapped_job.q.work))
+		_mapped_work_peak=maxi(_mapped_work_peak,int(_mapped_job.work_peak))
+		if not plan.is_empty():
+			var chunks:Dictionary=_mapped_job.chunks
+			var focus:Vector2i=_mapped_job.focus
+			var profile:String=_mapped_job.profile
+			_mapped_job={}
+			_install_mapped_layout(plan,chunks,focus,profile)
+		return # one bounded planning slice; no pack/instance upload this frame
 	if _pending.is_empty():return
-	var kind:String=_pending[0];var d:Dictionary=ART[kind]
+	var kind:String=_pending[0];var d:Dictionary=_art(kind)
 	if _failed.has(d.pack):_pending.pop_front();return
 	if not _cache.has(d.pack):
 		var path:=PACK_DIR+str(d.pack)
@@ -225,7 +318,7 @@ func service()->void:
 	var rows:Array=_wanted[kind]
 	var batch:=MultiMesh.new()
 	batch.transform_format=MultiMesh.TRANSFORM_3D
-	batch.mesh=_cache[d.pack][d.id+"_R1"]
+	batch.mesh=_cache[d.pack][d.id+"_"+str(d.get("tier","R1"))]
 	batch.instance_count=rows.size()
 	var upload:=PackedFloat32Array();upload.resize(rows.size()*12)
 	for i in rows.size():
@@ -248,7 +341,8 @@ func service()->void:
 	node.set_meta("decorative_cover_only",true)
 	node.set_meta("anchor",_origin)
 	node.set_meta("kind",kind)
-	# Diagnostic copy is bounded by 800*12 floats (38.4 KiB).
+	if _relief!=null:node.set_meta("mapped_woodland_visual_only",true)
+	# Diagnostic copy bounded by quality: 800 planar / 3,200 mapped transforms.
 	node.set_meta("upload_transforms",upload)
 	add_child(node);_groups[kind]=node;_pending.pop_front()
 
@@ -344,14 +438,14 @@ func view_snapshot()->Dictionary:
 		var n:MultiMeshInstance3D=_groups[kind]
 		var list:Array=_wanted[kind]
 		var upload:PackedFloat32Array=n.get_meta("upload_transforms")
-		count+=n.multimesh.instance_count;triangles+=n.multimesh.instance_count*int(ART[kind].triangles)
+		count+=n.multimesh.instance_count;triangles+=n.multimesh.instance_count*int(_art(kind).triangles)
 		for i in list.size():
 			var r:Dictionary=list[i].duplicate()
 			var j:=i*12
 			r.position=Vector3(upload[j+3],upload[j+7],upload[j+11])+n.position
 			if DisplayServer.get_name()!="headless":r.gpu_readback=n.multimesh.get_instance_transform(i).origin+n.position
 			rows.append(r)
-	return {"profile":_profile,"focus":_focus,"rows":rows,"instances":count,"triangles":triangles,"batches":_groups.size(),"cached_packs":_cache.size(),"pending":_pending.size()+int(not _active.is_empty()),"rebuilds":_rebuilds,"failed":_failed.duplicate()}
+	return {"profile":_profile,"focus":_focus,"rows":rows,"instances":count,"triangles":triangles,"batches":_groups.size(),"cached_packs":_cache.size(),"pending":_pending.size()+int(not _active.is_empty())+int(not _mapped_job.is_empty()),"rebuilds":_rebuilds,"failed":_failed.duplicate(),"mapped_woodland":_mapped_stats.duplicate(),"mapped_work_peak":_mapped_work_peak,"mapped_plan_progress":{} if _mapped_job.is_empty() else {"scan":_mapped_job.scan,"attempts":_mapped_job.attempts,"pumps":_mapped_job.pumps}}
 
 func _exit_tree()->void:
 	if not _active.is_empty():

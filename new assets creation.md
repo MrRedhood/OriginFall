@@ -3507,3 +3507,5 @@ Original mobile R0/R1 and native animation tracks retained; at most one selected
 ✅ Existing five founder R0 appearances refined (Om, Mira, Ananya, Kavya, Ishita): individually shaped original heads, skin/hair PBR, same citizen IDs, clothed bodies, skeletons, clips and existing R1 tier. No new primary asset count. [Source and verification](docs/assets/founder_refinement.md).
 
 ✅ Existing cattle PAN-000026, sheep PAN-000051 and domestic goat PAN-000052: dedicated close-inspection coat/shape/PBR improvements; original R0/R1 packs, identity and all 15 clips retained; no new primary count. [Source and QA](docs/assets/livestock_close_coat.md).
+
+✅ Existing five founder close bodies refined separately: individual clothed silhouettes, original textile PBR and repaired connected garment intersections across 150 actual native poses. Exact face-pass art, R1, skeleton and animation channels retained. No new primary count. [Body source and QA](docs/assets/founder_body_refinement.md).

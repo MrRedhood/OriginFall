@@ -22,6 +22,7 @@ run() {
 }
 run import 900 '' --editor --import
 run compatibility-light-budget 60 'COMPATIBILITY_LIGHT_BUDGET' --script res://game/tests/verify_compatibility_light_budget.gd
+run production-cohorts 300 'COHORT_QA' --script res://tests/verify_compatibility_cohorts.gd
 run natural-pack-mesh-index 180 'NATURAL_PACK_MESH_INDEX' --script res://tests/verify_natural_pack_mesh_index.gd
 run prepared-world-map 240 'PREPARED_WORLD_MAP' --script res://tests/verify_prepared_world_map.gd
 run chunk-stream-priority 240 'CHUNK_STREAM_PRIORITY' --script res://tests/verify_chunk_stream_priority.gd
@@ -45,6 +46,7 @@ run building-tickets 240 'BUILDING_TICKET_TESTS' --script res://game/tests/verif
 run cross-owner-view 240 'CROSS_OWNER_VIEW_BINDING' --script res://game/tests/verify_cross_owner_view_binding.gd
 run camp-food 600 'CAMP_FOOD_QA' --script res://game/tests/verify_camp_food_routes.gd
 run regional-recipe 600 'REGIONAL_RECIPE_QA' --script res://game/tests/verify_regional_recipe_routes.gd
+run production-quota 600 'PRODUCTION_QUOTA_QA' --script res://game/tests/verify_production_quota.gd
 run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
 run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guide.gd

@@ -6,7 +6,10 @@ const API_VERSION:=1
 const SCHEMA:=1
 const MAX_RECEIPTS:=50000
 const REACH_M:=160.0
-const PATH:="res://data/gather_bindings.json"
+const BindingCatalog=preload("res://game/scripts/gather_binding_catalog.gd")
+const PATH:=BindingCatalog.BASE_PATH
+const FLOATING_STOCK:=["PLT-000185","PLT-000186"]
+const SHORE_ERROR:="A reachable dry lake bank within 4 m and calm unfrozen shallow freshwater are required"
 var ecology
 var production
 var world
@@ -21,8 +24,9 @@ func _init(source_ecology,stock_backend)->void:
 	if ecology==null or production==null:return
 	world=ecology.world;plants=ecology.plants
 	if world==null or plants==null or not production.catalog.valid:return
-	var data=JSON.parse_string(FileAccess.get_file_as_string(PATH))
-	if not data is Dictionary or data.get("schema")!=SCHEMA or not data.get("profiles") is Dictionary:return
+	var revision:int=world.flora_revision() if world.has_method("flora_revision") else 0
+	var data:Dictionary=BindingCatalog.for_revision(revision)
+	if data.is_empty():return
 	for asset in data.profiles:
 		if not plants.profiles.has(asset):return
 		var row:Dictionary=data.profiles[asset]
@@ -31,7 +35,7 @@ func _init(source_ecology,stock_backend)->void:
 			if kind not in ["edible","wood","seed"] or not row.lanes[kind] is String or not production.catalog.has_resource(row.lanes[kind]):return
 			if kind=="edible" and int(plants.profiles[asset].edible_capacity)==0:return
 			if kind=="wood" and int(plants.profiles[asset].wood_capacity)==0:return
-	bindings=data.profiles;binding_digest=FileAccess.get_sha256(PATH);valid=true
+	bindings=data.profiles;binding_digest=data.digest;valid=true
 
 func _boundary()->bool:
 	return valid and not plants.pending and ecology.pending.is_empty() and ecology.fast_day==0 and not production.is_tick_pending()
@@ -62,6 +66,7 @@ func quote(source_id:String,kind:String,actor_lat:float,actor_lon:float,era:Stri
 	if state.is_empty() or loc.get("asset")!=state.get("asset"):return {"ready":false,"reason":"Unvalidated source"}
 	var distance:float=world.distance_m(actor_lat,actor_lon,float(loc.lat),float(loc.lon))
 	if not is_finite(distance) or distance>REACH_M:return {"ready":false,"reason":"Source is outside gathering reach"}
+	if state.asset in FLOATING_STOCK and not world.aquatic_shore_access(float(loc.lat),float(loc.lon),actor_lat,actor_lon,int(ecology.tick)/ecology.DAY_TICKS):return {"ready":false,"reason":SHORE_ERROR}
 	var mapping:Dictionary=bindings.get(state.asset,{})
 	var resource_id:String=mapping.get("lanes",{}).get(kind,"")
 	if resource_id.is_empty():return {"ready":false,"reason":"No verified canonical resource stock lane for this species and action"}
@@ -88,6 +93,8 @@ func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitte
 	var lat:=float(item.lat);var lon:=float(item.lon)
 	if not _position_ok(lat,lon) or world.distance_m(actor_lat,actor_lon,lat,lon)>REACH_M:
 		last_registration_error="Plant outside gathering reach";return false
+	if item.asset in FLOATING_STOCK and not world.aquatic_shore_access(lat,lon,actor_lat,actor_lon,int(ecology.tick)/ecology.DAY_TICKS):
+		last_registration_error=SHORE_ERROR;return false
 	if ecology.plant_locations.has(item.id):
 		var known:Dictionary=ecology.plant_locations[item.id]
 		var matches:bool=known.asset==item.asset and world.distance_m(lat,lon,known.lat,known.lon)<.05
@@ -131,6 +138,7 @@ func gather(command:Dictionary,actor_lat:float,actor_lon:float,era:String,permit
 	if transferred!=int(quantity):return _failure("Stock transfer declined; source unchanged")
 	if command.kind=="wood":ecology.wood_harvested+=transferred
 	var record:Dictionary={"request_id":id,"receipt_id":receipt_id,"source_id":command.source_id,"asset":q.asset,"generation":int(q.generation),"kind":command.kind,"resource_id":q.resource_id,"units":transferred,"ecology_tick":int(ecology.tick),"production_hour":int(production.clock)}
+	if q.asset in FLOATING_STOCK:record["shore_actor"]={"lat":actor_lat,"lon":actor_lon}
 	receipts[id]=record
 	var result:=record.duplicate(true);result.ok=true;result.replayed=false
 	return result
@@ -192,6 +200,10 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 		if r.get("asset")!=loc.get("asset") or r.asset!=state.get("asset") or not bindings.has(r.asset):return false
 		if r.get("kind") not in ["edible","wood","seed"] or not bindings[r.asset].lanes.has(r.kind) or r.get("resource_id")!=bindings[r.asset].lanes[r.kind]:return false
 		if not _whole(r.get("generation"),0,int(state.get("generation",-1))) or not _whole(r.get("units"),1,1000000) or not _whole(r.get("ecology_tick"),0,int(life_save.get("tick",-1))) or not _whole(r.get("production_hour"),0,int(stock_save.get("clock",-1))):return false
+		if r.asset in FLOATING_STOCK:
+			var shore=r.get("shore_actor")
+			if not shore is Dictionary or typeof(shore.get("lat")) not in [TYPE_INT,TYPE_FLOAT] or typeof(shore.get("lon")) not in [TYPE_INT,TYPE_FLOAT] or not _position_ok(float(shore.lat),float(shore.lon)):return false
+			if not world.aquatic_shore_access(float(loc.lat),float(loc.lon),float(shore.lat),float(shore.lon),int(r.ecology_tick)/ecology.DAY_TICKS):return false
 		var profile:Dictionary=plants.profiles[r.asset]
 		var elapsed_days:int=plant_day-int(state.get("registered_tick",-1))
 		if elapsed_days<0 or int(r.ecology_tick)/ecology.DAY_TICKS<int(state.get("registered_tick",0)) or int(state.generation)>elapsed_days+1:return false

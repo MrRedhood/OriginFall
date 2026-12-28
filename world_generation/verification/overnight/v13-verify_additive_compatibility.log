@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+ADDITIVE_QA: old=032a1f127a2531c7b76b74d6687bc2ccf9519533e9c7d968f69ffd6eb7f3b20e current=52bd9e0f76f67ae8b678cc3188ac605d5fe66b657fff4eb8c13c566c73489651 preserved_state=c813848719c2219323122b1eb3ca30b1378af1f697a3d233639a260e5bd80ff5 failures=0

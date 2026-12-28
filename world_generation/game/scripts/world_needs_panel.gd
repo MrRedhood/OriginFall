@@ -39,7 +39,18 @@ func update_view(view:Dictionary)->void:
 		_summary.text=str(view.get("reason","Workshop preparing…"))
 		return
 	_summary.text="Day %d  •  %d requiring attention\nProjects %d · Craft %d · Repairs %d"%[view.day,view.attention,view.projects,view.production,view.repair_needs]
-	if int(view.matches)==0:
+	var quotas:Array=view.get("quotas",[])
+	if not quotas.is_empty():
+		_summary.text+="
+Repeat stock targets %d"%quotas.size()
+		for rule in quotas.slice(0,8):
+			var card:=PanelContainer.new();card.add_theme_stylebox_override("panel",UITheme.box(Color("#203736"),Color("#41645b"),8,8,6));_list.add_child(card)
+			var col:=VBoxContainer.new();card.add_child(col)
+			col.add_child(_small_label("%s  %d/%d owned"%[rule.resource,rule.owned,rule.target],UITheme.INK))
+			col.add_child(_small_label(str(rule.reason)+(" • %d pending, not owned"%rule.incoming if int(rule.incoming)>0 else ""),UITheme.MUTED))
+			var detail:=Button.new();detail.name="WorldQuota_"+str(rule.station);detail.text="Review repeat target";detail.custom_minimum_size.y=_touch;detail.add_theme_font_size_override("font_size",_font);col.add_child(detail);rows.append(detail)
+			detail.pressed.connect(_open.bind(str(view.owner_key),"quota",str(rule.station)))
+	if int(view.matches)==0 and quotas.is_empty():
 		_list.add_child(_small_label("No active construction, repair needs or production jobs. Start in Build & craft when ready.",UITheme.MUTED));return
 	if int(view.matches)>view.rows.size():
 		_list.add_child(_small_label("Showing %d of %d entries, attention first."%[view.rows.size(),view.matches],UITheme.MUTED))

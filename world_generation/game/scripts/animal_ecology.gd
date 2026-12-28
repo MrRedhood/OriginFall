@@ -12,8 +12,15 @@ const MAX_PATCHES:=512
 const MAX_ENTITIES:=4096
 const MAX_PLANT_SOURCES:=128 # automatic baseline only
 const MAX_EXPLICIT_PLANT_SOURCES:=32
+const MAX_AUTOMATIC_FLOATING_SOURCES:=4 # rev7, within the existing total bound
 const MAX_TOTAL_PLANT_SOURCES:=MAX_PLANT_SOURCES+MAX_EXPLICIT_PLANT_SOURCES
 const MAX_FILE_BYTES:=24000000
+# Existing managed admission receipts are permanent idempotency records.
+# Bound them without eviction or silent loss, and preserve exact JSON-safe
+# integral stock counts. A receipt is one herd admission, not a money ledger.
+const MAX_MANAGED_RECEIPTS:=50000
+const MAX_MANAGED_RECEIPT_BYTES:=256
+const MAX_MANAGED_VALUE:=9007199254740991
 # Explicit fictional economy conversion: one existing edible carcass game
 # unit becomes one canonical stock unit, never biological kg or food advice.
 const CARCASS_RESOURCES={"FAU-000030":"deer_meat","FAU-000031":"rabbit_meat"}
@@ -343,19 +350,29 @@ func _populate_patch(t:Vector2i,k:String)->bool:
 	var candidates:Array=[]
 	var geo:=tile_geo(t)
 	var site:Dictionary=world.sample(geo[0],geo[1],180)
-	if site.water=="none" and plants!=null:
+	if plants!=null and (site.water=="none" or (world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK and site.water=="freshwater lake")):
 		candidates=_patch_plant_candidates(t,k)
-		var missing:=0
+		var count:int=patches[k].plant_ids.size()
+		var aquatic_new:=0
+		var required:=0
 		for item in candidates:
-			if not plant_locations.has(item.id):missing+=1
-		var required:=mini(maxi(0,MAX_PLANT_SOURCES-patches[k].plant_ids.size()),missing)
+			if plant_locations.has(item.id):continue
+			if item.get("floating_stock",false):
+				if aquatic_new>=MAX_AUTOMATIC_FLOATING_SOURCES or count>=MAX_PLANT_SOURCES+MAX_AUTOMATIC_FLOATING_SOURCES:continue
+				aquatic_new+=1
+			elif count>=MAX_PLANT_SOURCES:continue
+			count+=1;required+=1
 		if plants.plants.size()+required>plants.MAX_PLANTS:
 			capacity_rejections+=1;return false
 	# All capacity checks complete first. Candidate ownership stays inside
-	# this patch; explicit cross-tile gathering uses its own admission path.
+	# this patch; four rev7 aquatic slots are carved from the existing spare
+	# slots, never increasing the total patch bound or evicting a land source.
+	var aquatic_new:=0
 	for item in candidates:
-		if patches[k].plant_ids.size()>=MAX_PLANT_SOURCES:break
-		register_plant(item)
+		if item.get("floating_stock",false):
+			if aquatic_new>=MAX_AUTOMATIC_FLOATING_SOURCES or patches[k].plant_ids.size()>=MAX_PLANT_SOURCES+MAX_AUTOMATIC_FLOATING_SOURCES:continue
+			if not plant_locations.has(item.id) and register_plant(item,false,true):aquatic_new+=1
+		elif patches[k].plant_ids.size()<MAX_PLANT_SOURCES:register_plant(item)
 	for actor in planned:_add_actor(actor)
 	patches[k].generated=true
 	return true
@@ -364,18 +381,40 @@ func _patch_plant_candidates(t:Vector2i,k:String)->Array:
 	var g:=tile_geo(t)
 	var view=world.render_snapshot();view.set_anchor(g[0],g[1])
 	var candidates:Array=[];var seen:Dictionary={}
+	var rev7:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK
+	var floating_only:bool=rev7 and world.sample(g[0],g[1],180).water!="none"
 	for z in range(-1,1):
 		for x in range(-1,1):
-			for item in view.natural_instances(Vector2i(x,z),180):
+			for item in view.natural_instances(Vector2i(x,z),180,floating_only):
 				if not str(item.id).begins_with("PLANT:") or not item.has("lat") or seen.has(item.id):continue
 				if _tile_key(item.lat,item.lon)!=k or not plants.profiles.has(item.asset):continue
 				seen[item.id]=true;candidates.append(item)
+	# Historic automatic land admission samples only the central 256 m of
+	# each 512 m patch. Extend only new floating mats to the complete known
+	# lake-edge patch, preserving the old land/population candidate prefix.
+	# Nine cheap probes prevent scanning additional cells on inland terrain
+	# or deep water. Extra queries prefilter 88% by stable noise before sample.
+	if rev7:
+		var wet:=false;var dry:=false
+		for dz in [-.49,0.0,.49]:
+			for dx in [-.49,0.0,.49]:
+				var ll:=tile_geo(t,.5+dz,.5+dx)
+				var water:String=world.sample(ll[0],ll[1],180).water
+				if water=="freshwater lake":wet=true
+				elif water=="none":dry=true
+		if wet and dry:
+			for z in range(-2,2):
+				for x in range(-2,2):
+					if x in [-1,0] and z in [-1,0]:continue
+					for item in view.natural_instances(Vector2i(x,z),180,true):
+						if not item.get("floating_stock",false) or seen.has(item.id) or _tile_key(item.lat,item.lon)!=k or not plants.profiles.has(item.asset):continue
+						seen[item.id]=true;candidates.append(item)
 	# Keep automatic legacy candidate admission ahead of new sparse
 	# supplemental plants, even when the bounded patch is already full.
 	candidates.sort_custom(func(a,b):
 		var added_a:bool=bool(a.get("supplemental",false));var added_b:bool=bool(b.get("supplemental",false))
-		var rank_a:=4 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if a.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_a else 0
-		var rank_b:=4 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if b.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_b else 0
+		var rank_a:=6 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FLOATING_STOCK else 5 if a.get("supplemental_revision",0)==WorldFlora.FLORA_RAW_STOCK else 4 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if a.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_a else 0
+		var rank_b:=6 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FLOATING_STOCK else 5 if b.get("supplemental_revision",0)==WorldFlora.FLORA_RAW_STOCK else 4 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if b.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_b else 0
 		return rank_a<rank_b if rank_a!=rank_b else str(a.id)<str(b.id))
 	return candidates
 
@@ -397,23 +436,28 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 	var moisture:float=float(sample.get("soil_moisture",sample.moisture))
 	var season:int=int(climate.get("season_slot",-1))
 	var light:float=float(climate.get("daylight_hours",12.0))
-	var forest_revision:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FOREST_STOCK
+	var forest_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_FOREST_STOCK
 	var tropical:bool=form in TROPICAL_FORMS or (forest_revision and asset in ["PLT-000016","PLT-000019","PLT-000024"])
 	var warm_annual:bool=p.annual and form in WARM_ANNUAL_FORMS
 	var wild_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_WILD_STOCK
-	var cold_berry:bool=wild_revision and asset in ["PLT-000006","PLT-000012","PLT-000013","PLT-000014"]
+	var raw_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_RAW_STOCK
+	var cold_berry:bool=(wild_revision and asset in ["PLT-000006","PLT-000012","PLT-000013","PLT-000014"]) or (raw_revision and asset in ["PLT-000007","PLT-000009"])
+	var cold_leaf:bool=raw_revision and asset in ["PLT-000042","PLT-000049","PLT-000061"]
+	var floating:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK and asset in ["PLT-000185","PLT-000186"]
 	var minimum:float=5.0
 	if warm_annual:minimum=10.0
 	elif tropical:minimum=12.0
 	elif form in COLD_FORMS:minimum=1.0
 	elif p.annual:minimum=4.0
-	if cold_berry:minimum=5.0 if asset=="PLT-000006" else 4.0 if asset=="PLT-000012" else 2.0
+	if cold_berry:minimum=5.0 if asset in ["PLT-000006","PLT-000007","PLT-000009"] else 4.0 if asset=="PLT-000012" else 2.0
+	if cold_leaf:minimum=4.0
+	if floating:minimum=6.0 if asset=="PLT-000185" else 12.0
 	var active:bool=temp>=minimum and light>=6.0 and not bool(climate.get("freeze",false))
 	if bool(climate.get("drought",false)) and form not in DRY_FORMS:active=false
 	# Temperate deciduous wood remains dormant during its actual local
 	# winter, including a brief warm spell. Evergreens use climate threshold.
 	if p.wood_capacity>0 and not tropical and form not in EVERGREEN_FORMS and season==3:active=false
-	if cold_berry and season==3:active=false
+	if (cold_berry or cold_leaf) and season==3:active=false
 	var cold_tolerant_dormant:=false
 	if not p.annual and not tropical and not active and asset.begins_with("PLT-"):
 		var plant_number:=int(asset.substr(4))
@@ -431,7 +475,12 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 		if forest_revision and WorldFlora.HabitatRules.forest_stock_number(plant_number):
 			var winter_min:float=WorldFlora.HabitatRules.forest_stock_winter_min(plant_number)
 			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
+		if raw_revision and WorldFlora.HabitatRules.raw_stock_number(plant_number):
+			var winter_min:float=WorldFlora.HabitatRules.raw_stock_winter_min(plant_number)
+			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
+	if floating and asset=="PLT-000185" and not active and temp>=-8.0:cold_tolerant_dormant=true
 	var viable:=true
+	if floating and asset=="PLT-000186" and temp<=0.0:viable=false
 	# Warm annual/tropical freezing exposure counts as stress; existing
 	# species growth profiles decide consecutive stress mortality.
 	if (warm_annual or tropical) and temp<=0.0:viable=false
@@ -442,7 +491,7 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 		bloom=bloom and season in [0,1]
 	return {"temperature_c":temp,"humidity":moisture,"water":sample.water,"suitable":viable,"bloom":bloom,"growth_active":active,"dormant_survival":cold_tolerant_dormant}
 
-func register_plant(item:Dictionary,explicitly_selected:bool=false)->bool:
+func register_plant(item:Dictionary,explicitly_selected:bool=false,automatic_floating:bool=false)->bool:
 	last_registration_error=""
 	if plants==null or not str(item.get("id","")).begins_with("PLANT:") or not item.has("lat"):
 		last_registration_error="Invalid plant source";return false
@@ -456,7 +505,8 @@ func register_plant(item:Dictionary,explicitly_selected:bool=false)->bool:
 	# Automatic population remains at the original 128. A caller may use the
 	# extra slots ONLY after proving a real selected procedural plant identity.
 	# The PlantEcology global population cap still applies.
-	var cap:=MAX_TOTAL_PLANT_SOURCES if explicitly_selected else MAX_PLANT_SOURCES
+	if automatic_floating and (not item.get("floating_stock",false) or not world.has_method("flora_revision") or world.flora_revision()!=WorldFlora.FLORA_FLOATING_STOCK):return false
+	var cap:=MAX_TOTAL_PLANT_SOURCES if explicitly_selected else MAX_PLANT_SOURCES+MAX_AUTOMATIC_FLOATING_SOURCES if automatic_floating else MAX_PLANT_SOURCES
 	if patches[k].plant_ids.size()>=cap:
 		last_registration_error="Local finite plant source capacity reached";return false
 	if plants.plants.size()>=plants.MAX_PLANTS:
@@ -639,6 +689,7 @@ func _nearest_forage(a:Dictionary,pr:Dictionary)->Dictionary:
 		# only narrows movement targets so a barren plant isn't an infinite loop.
 		if v.is_empty() or v.stage!="mature" or (v.get("nectar",0) if pr.forage_kind=="nectar" else v.get("edible",0))<=0:continue
 		var pp:Dictionary=plants.profiles.get(v.asset,{})
+		if v.asset in ["PLT-000185","PLT-000186"] and world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FLOATING_STOCK and pr.domain not in ["freshwater","amphibious"]:continue
 		if pr.forage_kind!="any_plant" and not pr.forage_kind in pp.get("diets",[]):continue
 		var loc:Dictionary=plant_locations[id];var d:float=world.distance_m(a.lat,a.lon,loc.lat,loc.lon)
 		if d<best_d and d<240.0:best_d=d;best={"id":id,"lat":loc.lat,"lon":loc.lon,"distance":d}
@@ -931,7 +982,8 @@ func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,
 	# Explicit validated adapter boundary for future husbandry. No domestic
 	# animal appears in the founder scenario without a stock admission receipt.
 	var result:Array[String]=[]
-	if receipt.is_empty() or managed_receipts.has(receipt) or count<1 or count>20 or feed_units<0 or not profiles.has(model_id):return result
+	if not _managed_receipt_id(receipt) or managed_receipts.has(receipt) or managed_receipts.size()>=MAX_MANAGED_RECEIPTS or count<1 or count>20 or not _valid_care_integer(feed_units,MAX_MANAGED_VALUE) or not profiles.has(model_id):return result
+	if not _valid_geo(lat,lon) or managed_counter>MAX_MANAGED_VALUE-count:return result
 	var p:Dictionary=profiles[model_id]
 	if p.management!="managed" or entities.size()+count>MAX_ENTITIES:return result
 	if not _domain_ok(p,world.sample(lat,lon,180),true) or not _ensure_patch(tile(lat,lon),false):return result
@@ -947,7 +999,7 @@ func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,
 	return result
 
 func create_test_actor(model_id:String,lat:float,lon:float,sex:String="female")->String:
-	if not test_mode or not profiles.has(model_id) or entities.size()>=MAX_ENTITIES:return ""
+	if not test_mode or not profiles.has(model_id) or entities.size()>=MAX_ENTITIES or managed_counter>=MAX_MANAGED_VALUE or not _valid_geo(lat,lon):return ""
 	var p:Dictionary=profiles[model_id]
 	if not _domain_ok(p,world.sample(lat,lon,180)) or not _ensure_patch(tile(lat,lon),false):return ""
 	if owns_entity("T:%s:%d"%[world.world_seed,managed_counter+1]) or owns_entity("M:%s:%d"%[world.world_seed,managed_counter+1]):return ""
@@ -1205,6 +1257,31 @@ func _cold_patch_valid(id:String,row:Array,data:Dictionary,history:Dictionary)->
 	if tile(geo[0],geo[1])!=t or world.sample(geo[0],geo[1],180).water!="none":return false
 	return _patch_history_matches(t,bool(row[2]),func(actor_id:String)->bool:return data.entities.has(actor_id) or history.get("actors",{}).has(actor_id))
 
+func _valid_geo(lat:Variant,lon:Variant)->bool:
+	return typeof(lat) in [TYPE_INT,TYPE_FLOAT] and typeof(lon) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(lat)) and is_finite(float(lon)) and absf(float(lat))<=PI/2 and absf(float(lon))<=PI
+
+func _managed_receipt_id(id:Variant)->bool:
+	return id is String and not id.is_empty() and id.length()<=MAX_MANAGED_RECEIPT_BYTES and id.to_utf8_buffer().size()<=MAX_MANAGED_RECEIPT_BYTES
+
+func _validate_managed_ledger(data:Dictionary)->bool:
+	var receipts:Variant=data.get("managed_receipts")
+	var stock:Variant=data.get("managed_feed")
+	if not receipts is Dictionary or not stock is Dictionary or receipts.size()!=stock.size() or receipts.size()>MAX_MANAGED_RECEIPTS:return false
+	if not _valid_care_integer(data.get("managed_counter"),MAX_MANAGED_VALUE) or receipts.size()>int(data.managed_counter):return false
+	for id in receipts:
+		if not _managed_receipt_id(id) or typeof(receipts[id])!=TYPE_BOOL or receipts[id]!=true or not stock.has(id) or not _valid_care_integer(stock[id],MAX_MANAGED_VALUE):return false
+	return true
+
+func _managed_actor_valid(a:Dictionary,receipts:Dictionary)->bool:
+	if not a.get("owner") is String or not _valid_geo(a.get("home_lat"),a.get("home_lon")):return false
+	if a.owner.is_empty():return true
+	# Existing explicitly synthetic lifecycle fixtures may assign an owner
+	# to T/B actors to exercise carcass and lineage logic. Canonical mode
+	# cannot set test_mode during restore, and actual M admissions always
+	# retain the real receipt requirement even in a controlled fixture.
+	if test_mode and not str(a.get("id","")).begins_with("M:"):return true
+	return receipts.has(a.owner) and profiles.get(a.get("species_id"),{}).get("management")=="managed"
+
 func _saved_actor_id_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
 	var prefix:=str(world.world_seed)+":"
 	if id.begins_with("W:"+prefix):
@@ -1242,7 +1319,7 @@ func _saved_actor_id_valid(id:String,a:Dictionary,data:Dictionary,history:Dictio
 	return false
 
 func _cold_actor_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
-	if data.entities.has(id) or a.get("id")!=id or not _terminal_actor(a) or not profiles.has(a.get("species_id")) or not a.get("tile") is String or not _saved_actor_id_valid(id,a,data,history,native_cache):return false
+	if data.entities.has(id) or a.get("id")!=id or not _terminal_actor(a) or not profiles.has(a.get("species_id")) or not a.get("tile") is String or not _saved_actor_id_valid(id,a,data,history,native_cache) or not _managed_actor_valid(a,data.managed_receipts):return false
 	if not data.patches.has(a.tile) and not history.get("patches",{}).has(a.tile):return false
 	for field in ["lat","lon"]:
 		if typeof(a.get(field)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(a[field])):return false
@@ -1322,7 +1399,7 @@ func restore(data:Dictionary)->bool:
 	if int(data.get("timing_version",0))!=2 or data.get("lifecycle_profile_sha256","")!=profile_digest or data.get("seed","")!=str(world.world_seed) or data.get("atlas","")!=world.atlas_hash() or data.get("environment","")!=world.environment_hash():return false
 	if not data.get("entities") is Dictionary or not data.get("patches") is Dictionary or data.entities.size()>MAX_ENTITIES or data.patches.size()>MAX_PATCHES:return false
 	if not data.get("pending") is Array or not data.get("plant_locations") is Dictionary or data.plant_locations.size()>MAX_PATCHES*MAX_TOTAL_PLANT_SOURCES:return false
-	if not _validate_plant_ownership(data):return false
+	if not _validate_managed_ledger(data) or not _validate_plant_ownership(data):return false
 	if data.get("tick",-1)<0 or data.get("cursor",-1)<0 or data.cursor>data.pending.size():return false
 	if not data.get("fast_order",[]) is Array or not data.get("birth_events",{}) is Dictionary or not data.get("plant_weather_ids",[]) is Array:return false
 	var fd:int=int(data.get("fast_day",0));var fc:int=int(data.get("fast_cursor",0));var fo:Array=data.get("fast_order",[])
@@ -1346,7 +1423,7 @@ func restore(data:Dictionary)->bool:
 		if p.get("plankton",-1)<0 or p.plankton>p.plankton_capacity or p.plankton_initial+p.plankton_regenerated-p.plankton_consumed!=p.plankton:return false
 	for id in data.entities:
 		var a:Dictionary=data.entities[id]
-		if a.id!=id or not profiles.has(a.species_id) or not data.patches.has(a.tile):return false
+		if a.id!=id or not profiles.has(a.species_id) or not data.patches.has(a.tile) or not _managed_actor_valid(a,data.managed_receipts):return false
 		if not is_finite(float(a.lat)) or not is_finite(float(a.lon)) or absf(a.lat)>PI/2 or absf(a.lon)>PI:return false
 		for field in ["health","hunger","thirst","fatigue"]:
 			if a[field]<0 or a[field]>1000:return false

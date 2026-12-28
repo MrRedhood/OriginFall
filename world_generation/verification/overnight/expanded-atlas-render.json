@@ -1,0 +1,80 @@
+{
+  "after": {
+    "draw_calls": {
+      "max": 74.0,
+      "median": 74.0,
+      "n": 60,
+      "p95": 74.0
+    },
+    "elapsed_us": 3321675,
+    "frame_intervals_us": {
+      "max": 307993.0,
+      "median": 43754.0,
+      "n": 60,
+      "p95": 134855.0
+    },
+    "primitives": {
+      "max": 8652.0,
+      "median": 8652.0,
+      "n": 60,
+      "p95": 8652.0
+    }
+  },
+  "authority_identical": true,
+  "before": {
+    "draw_calls": {
+      "max": 330.0,
+      "median": 330.0,
+      "n": 60,
+      "p95": 330.0
+    },
+    "elapsed_us": 13041091,
+    "frame_intervals_us": {
+      "max": 521699.0,
+      "median": 189831.0,
+      "n": 60,
+      "p95": 412556.0
+    },
+    "primitives": {
+      "max": 96136.0,
+      "median": 96136.0,
+      "n": 60,
+      "p95": 96136.0
+    }
+  },
+  "failures": 0,
+  "pixel_identical": true,
+  "profile": "low",
+  "restored": {
+    "draw_calls": {
+      "max": 312.0,
+      "median": 312.0,
+      "n": 20,
+      "p95": 312.0
+    },
+    "elapsed_us": 6609297,
+    "frame_intervals_us": {
+      "max": 1159546.0,
+      "median": 243156.0,
+      "n": 20,
+      "p95": 938056.0
+    },
+    "primitives": {
+      "max": 94204.0,
+      "median": 94204.0,
+      "n": 20,
+      "p95": 94204.0
+    }
+  },
+  "state": {
+    "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+    "chunks": "[(-2, -2), (-2, -1), (-2, 0), (-2, 1), (-2, 2), (-1, -2), (-1, -1), (-1, 0), (-1, 1), (-1, 2), (0, -2), (0, -1), (0, 0), (0, 1), (0, 2), (1, -2), (1, -1), (1, 0), (1, 1), (1, 2), (2, -2), (2, -1), (2, 0), (2, 1), (2, 2)]",
+    "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+    "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+    "revision": 1,
+    "tick": 0,
+    "workshop": "bbd2d5ed0d8d31899c4d93b3e2711585db172d7d195639c7adaae57bfa90d98c"
+  },
+  "world_chunks": 25,
+  "environment": "Godot 4.8 stable Linux, Compatibility GLES 3.2 Mesa llvmpipe, 640\u00d7320 window, manually selected low graphics profile. 60 actual completed rendered frames for each same-scene mode, 20 resumed world frames. Software measurements only; not physical Android FPS."
+}

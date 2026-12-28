@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+TERRAIN SURFACE checks=952 failures=0 atlas=a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39 environment=bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61 sites={ "snow": [-0.79519479019905, -2.93738913110646], "woodland": [-0.40497958846723, 0.22933626371205], "desert": [-0.33630357515398, -1.74986710804951] }

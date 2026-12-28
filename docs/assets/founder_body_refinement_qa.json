@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "Five existing founder close-tier mesh revisions; no new identities or primary assets",
+  "baseline_face_commit": "a70648ce46f4542b5265233bc6bc8717f2f2d09a",
+  "tests": {
+    "source_pose_assertions": 1285,
+    "source_poses_each_founder": 30,
+    "source_poses_total": 150,
+    "independent_glb_assertions": 2015,
+    "graft_assertions": 2120,
+    "native_godot_import_pose_assertions": 72734,
+    "native_all_46_hominin_assertions": 6119,
+    "static_all_46_hominin_assertions": 5255,
+    "original_connected_garment_assertions": 45,
+    "original_walk_poses_total": 25,
+    "canonical_registry_archetypes": 138,
+    "canonical_registry_groups": 68,
+    "registry_rebuild_check": "PASS",
+    "staged_runtime_packs": 73
+  },
+  "results": {
+    "native_animated_skinned_points": 8400,
+    "source_baseline_nonadjacent_garment_triangle_pairs": 2658,
+    "source_refined_nonadjacent_garment_triangle_pairs": 0,
+    "source_refined_tunic_trouser_pairs": 0,
+    "maximum_refined_sampled_edge_stretch_ratio": 1.657477187017363,
+    "raw_glb_increment_bytes": 558016,
+    "all_staged_citizen_raw_glb_bytes": 73501052,
+    "actual_new_cloth_etc2_files": 10,
+    "actual_new_cloth_etc2_bytes": 437560,
+    "all_founder_actual_etc2_files": 40,
+    "all_founder_actual_etc2_bytes": 3224800,
+    "primary_increment": 0,
+    "physical_android_fps": "not measured",
+    "actual_final_matched_render_frames": 24,
+    "comparison_galleries": [
+      "docs/assets/previews/founder_body_lineup.jpg",
+      "docs/assets/previews/founder_body_side_comparison.jpg",
+      "docs/assets/previews/founder_body_garment_comparison.jpg"
+    ]
+  },
+  "records": [
+    {
+      "id": "CIT-SPC-000001-adult-male-01",
+      "r0_triangles": 8552,
+      "r1_triangles": 500,
+      "new_sha256": "8697db5c16a6d80de366e38dda5a615f0570bd85c1329586b42e881ced9a36d0"
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-01",
+      "r0_triangles": 8712,
+      "r1_triangles": 500,
+      "new_sha256": "8f377a79dc4477158d6e24fbce7ccb0b7dc27f727f794c1fcc9eb7727d870aea"
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-02",
+      "r0_triangles": 8412,
+      "r1_triangles": 500,
+      "new_sha256": "1dac53ce05035b399e62afb158693eb8a5d39986778dd97cda85c1d5c61feb96"
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-03",
+      "r0_triangles": 8604,
+      "r1_triangles": 500,
+      "new_sha256": "1d5a18a67fd9e08ba8e0fc895ceaa4c780db75920147ae7bf21d6a2747f55303"
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-04",
+      "r0_triangles": 8444,
+      "r1_triangles": 500,
+      "new_sha256": "21659294443d8ad9a49e370cb7dde98ef1e4a8c5e5dfc6410d7fc28e5ea3a7d4"
+    }
+  ]
+}

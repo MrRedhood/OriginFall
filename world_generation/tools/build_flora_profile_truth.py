@@ -10,6 +10,11 @@ parser.add_argument('--botany',type=pathlib.Path,required=True)
 parser.add_argument('--check',action='store_true')
 args=parser.parse_args()
 root=args.project
+# This historical generator only has semantics through revision2 and
+# would silently erase later manually verified habitat/action descriptions.
+# The current audit and Godot profile-truth test are read-only validation.
+if 'const FLORA_REGIONAL_TREES' in (root/'planet_world.gd').read_text():
+    parser.error("Legacy revision-2 profile generator cannot overwrite current versioned flora. Use tools/audit_flora_habitats.py and game/tests/verify_flora_profile_truth.gd; preserve exact revision-specific profiles.")
 load=lambda path:json.loads((root/path).read_text())
 botany=args.botany.read_bytes()
 if args.botany.suffix=='.gz':botany=gzip.decompress(botany)

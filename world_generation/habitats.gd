@@ -202,6 +202,73 @@ const FOREST_STOCK_DENSITY:=.07
 const FOREST_STOCK_DENSITY_SALT:=439
 const FOREST_STOCK_PICK_SALT:=440
 
+## Revision 6 connects exact previously unbound existing wild raw stocks.
+## No global biological profile, old binding or old terrain definition was
+## edited. Additional fields: minimum altitude, required named forest.
+const RAW_STOCK_RULES_REV6=[
+	[7,[1,2,6,23,39],[2,4],["loam","deep loam","forest loam","alluvial loam","alluvial terraces"],3.0,23.0,.37,.82,1700.0,-26.0,.30,0.0,false], # Elderberry
+	[9,[1,2,6,23,39],[2,4],["loam","deep loam","forest loam","alluvial loam","alluvial terraces"],2.0,24.0,.25,.76,1800.0,-29.0,.25,0.0,false], # Sloe
+	[37,[4,5,23],[1,5],["seasonal loam","humid weathered soil","alluvial loam"],20.0,36.0,.22,.70,1200.0,5.0,.30,0.0,false], # Cashew
+	[39,[4],[5],["seasonal loam"],20.0,34.0,.20,.58,1100.0,7.0,.28,0.0,false], # Shea
+	[40,[5,23],[1,5],["humid weathered soil","alluvial loam"],21.0,32.0,.50,.91,1300.0,6.0,.36,0.0,true], # Kola
+	[42,[1,6,21,23,39],[2,4,11],["loam","forest loam","alluvial soil","alluvial loam","alluvial terraces"],0.0,24.0,.42,.88,2200.0,-31.0,.35,0.0,false], # Nettle leaf
+	[49,[1,2,6,23,39],[2,4],["loam","deep loam","forest loam","alluvial loam","alluvial terraces"],0.0,23.0,.30,.76,2500.0,-32.0,.20,0.0,false], # Sorrel leaf
+	[61,[1,2,6,21,23,39],[2,4,11],["loam","deep loam","forest loam","alluvial soil","alluvial loam","alluvial terraces"],2.0,25.0,.32,.86,1800.0,-30.0,.25,0.0,false] # Plantain leaf
+]
+const RAW_STOCK_DENSITY:=.08
+const RAW_STOCK_DENSITY_SALT:=441
+const RAW_STOCK_PICK_SALT:=442
+const GatherBindingContract=preload("res://game/scripts/gather_binding_catalog.gd")
+
+## Revision 7: only original floating freshwater mats. Existing opaque
+## marine renderer and lack of coast/diving logistics are not bypassed.
+## [plant number, annual temperature C min/max, regional moisture min].
+const FLOATING_STOCK_RULES_REV7=[
+	[185,3.0,29.0,.30], # duckweed, cooler freshwater
+	[186,12.0,31.0,.32] # azolla, warmer freshwater
+]
+const FLOATING_STOCK_DENSITY:=.12
+const FLOATING_STOCK_DENSITY_SALT:=443
+const FLOATING_STOCK_PICK_SALT:=444
+const FLOATING_MAX_DEPTH_M:=1.5
+const FLOATING_SHORE_REACH_M:=4.0
+const FLOATING_BANK_HEIGHT_M:=1.5
+const FLOATING_MARGIN_M:=.7
+const FLOATING_VISUAL_HEIGHT_M:=.035
+const FLOATING_MAX_RENDER_DEVIATION_M:=.25
+
+static func floating_stock_number(number:int)->bool:
+	for rule in FLOATING_STOCK_RULES_REV7:
+		if rule[0]==number:return true
+	return false
+
+func floating_stock_flora_eligible(sample:Dictionary)->Array[int]:
+	var allowed:Array[int]=[]
+	# Still, freshwater lake edges only. Rivers, pools, marine, saline and
+	# fictional water require independent world/collection rules.
+	if sample.get("water","")!="freshwater lake" or sample.get("salinity","")!="fresh" or int(sample.get("landform_id",0))!=40 or bool(sample.get("fictional_terrain",true)):return allowed
+	var climate:Variant=sample.get("climate")
+	if not climate is Dictionary:return allowed
+	for value in [climate.get("annual_temperature_c"),sample.get("moisture"),sample.get("water_depth_m"),sample.get("water_height")]:
+		if not (value is float or value is int) or not is_finite(float(value)):return allowed
+	var depth:=float(sample.water_depth_m)
+	var moist:=float(sample.moisture)
+	if depth<.15 or depth>FLOATING_MAX_DEPTH_M or moist<0.0 or moist>1.0:return allowed
+	var annual:=float(climate.annual_temperature_c)
+	for rule in FLOATING_STOCK_RULES_REV7:
+		if annual>=rule[1] and annual<=rule[2] and moist>=rule[3]:allowed.append(int(rule[0]))
+	return allowed
+
+static func raw_stock_number(number:int)->bool:
+	for rule in RAW_STOCK_RULES_REV6:
+		if rule[0]==number:return true
+	return false
+
+static func raw_stock_winter_min(number:int)->float:
+	for rule in RAW_STOCK_RULES_REV6:
+		if rule[0]==number:return float(rule[9])
+	return INF
+
 static func forest_stock_number(number:int)->bool:
 	for rule in FOREST_STOCK_RULES_REV5:
 		if rule[0]==number:return true
@@ -241,6 +308,9 @@ func wild_stock_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
 func forest_stock_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
 	return _regional_rules_eligible(sample,latitude,FOREST_STOCK_RULES_REV5)
 
+func raw_stock_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	return _regional_rules_eligible(sample,latitude,RAW_STOCK_RULES_REV6)
+
 func _regional_rules_eligible(sample:Dictionary,latitude:float,rules:Array)->Array[int]:
 	var allowed:Array[int]=[]
 	if sample.get("water","")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity","")!="none":return allowed
@@ -262,6 +332,10 @@ func _regional_rules_eligible(sample:Dictionary,latitude:float,rules:Array)->Arr
 	return allowed
 
 static func supplemental_contract(revision:int=1)->String:
+	if revision==7:
+		return JSON.stringify({"revision":7,"algorithm":"shallow_freshwater_lake_surface_16m_grid_v1","parent_contract":supplemental_contract(6),"added_rules":FLOATING_STOCK_RULES_REV7,"density":FLOATING_STOCK_DENSITY,"density_salt":FLOATING_STOCK_DENSITY_SALT,"pick_salt":FLOATING_STOCK_PICK_SALT,"max_depth":FLOATING_MAX_DEPTH_M,"shore_reach":FLOATING_SHORE_REACH_M,"bank_height_difference":FLOATING_BANK_HEIGHT_M,"surface_margin":FLOATING_MARGIN_M,"radial_prefilter_m":8.0,"shore_witness_bearings":16,"daily_growth_policy":"floating_freshwater_dormancy_v1","automatic_admission":"legacy_then_revision2_then_revision3_then_revision4_then_revision5_then_revision6_then_revision7_full_shore_tile_four_existing_spare_slots","gather_rev6_digest":GatherBindingContract.REV6_BINDING_DIGEST,"gather_rev7_sha256":GatherBindingContract.REV7_SHA256}, "",true,true).sha256_text()
+	if revision==6:
+		return JSON.stringify({"revision":6,"algorithm":"revision5_empty_16m_grid_v1","parent_contract":supplemental_contract(5),"added_rules":RAW_STOCK_RULES_REV6,"density":RAW_STOCK_DENSITY,"density_salt":RAW_STOCK_DENSITY_SALT,"pick_salt":RAW_STOCK_PICK_SALT,"daily_dormancy_policy":"regional_raw_stock_climate_v1","automatic_admission":"legacy_then_revision2_then_revision3_then_revision4_then_revision5_then_revision6","gather_base_sha256":GatherBindingContract.BASE_SHA256,"gather_rev6_sha256":GatherBindingContract.REV6_SHA256}, "",true,true).sha256_text()
 	if revision==5:
 		return JSON.stringify({"revision":5,"algorithm":"revision4_empty_16m_grid_v1","parent_contract":supplemental_contract(4),"added_rules":FOREST_STOCK_RULES_REV5,"density":FOREST_STOCK_DENSITY,"density_salt":FOREST_STOCK_DENSITY_SALT,"pick_salt":FOREST_STOCK_PICK_SALT,"daily_dormancy_policy":"regional_forest_stock_climate_v1","automatic_admission":"legacy_then_revision2_then_revision3_then_revision4_then_revision5"}, "",true,true).sha256_text()
 	if revision==4:
@@ -276,6 +350,14 @@ static func supplemental_contract(revision:int=1)->String:
 	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 
 func supplemental_flora_eligible(sample:Dictionary,latitude:float,revision:int=1)->Array[int]:
+	if revision==7:
+		var prior:=supplemental_flora_eligible(sample,latitude,6)
+		prior.append_array(floating_stock_flora_eligible(sample))
+		return prior
+	if revision==6:
+		var prior:=supplemental_flora_eligible(sample,latitude,5)
+		prior.append_array(raw_stock_flora_eligible(sample,latitude))
+		return prior
 	if revision==5:
 		var prior:=supplemental_flora_eligible(sample,latitude,4)
 		prior.append_array(forest_stock_flora_eligible(sample,latitude))

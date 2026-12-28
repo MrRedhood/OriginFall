@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+PRODUCTION_QUOTA_QA checks=133 failures=0 real_day=16 stock={ "alluvial_clay": 14, "green_firewood": 15, "oak_bark": 10, "oak_log": 190, "river_gravel": 7, "river_pebble": 15, "dry_firewood": 5 } real_jobs=8 fixture_blocker=Output stock limit reached: Oak bark
