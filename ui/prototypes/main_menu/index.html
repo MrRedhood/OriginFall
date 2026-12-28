@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>OriginFall - Main Menu (test)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2a33;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif; user-select: none; }
+  #scene { position: fixed; inset: 0; }
+  #scene canvas { display: block; width: 100%; height: 100%; }
+  /* Darkening gradient so the menu text stays readable over the 3D scene */
+  #shade { position: fixed; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10,18,24,0.78) 0%, rgba(10,18,24,0.25) 42%, rgba(10,18,24,0) 65%); }
+
+  #menu { position: fixed; left: 5vw; top: 0; bottom: 0; width: min(330px, 40vw);
+    display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .logo { color: #f4ead2; margin-bottom: 18px; }
+  .logo .title { font-size: clamp(30px, 5.2vh, 52px); font-weight: 800; letter-spacing: 3px; line-height: 1; }
+  .logo .sub { font-size: clamp(12px, 1.8vh, 16px); letter-spacing: 6px; color: #e8b25c; margin-top: 6px; }
+
+  .btn { min-height: 48px; border: 0; border-radius: 10px; padding: 0 18px;
+    font-size: clamp(15px, 2.4vh, 19px); font-weight: 700; letter-spacing: 1px;
+    background: linear-gradient(#f7eed8, #e4d3ab); color: #3b2f1c; cursor: pointer;
+    box-shadow: 0 3px 0 #8e7444, 0 6px 14px rgba(0,0,0,0.35); text-align: left;
+    transition: transform .08s ease, filter .15s ease; }
+  .btn:hover { filter: brightness(1.05); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8e7444; }
+  .btn:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+  .btn.primary { background: linear-gradient(#f0b84e, #c98a22); color: #2a1d08; box-shadow: 0 3px 0 #7a5214, 0 6px 14px rgba(0,0,0,0.35); }
+  .btn[disabled] { background: linear-gradient(#8f8f8f, #6d6d6d); color: #cfcfcf; box-shadow: 0 3px 0 #4a4a4a; cursor: not-allowed; filter: none; }
+  .btn .hint { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0; opacity: .75; margin-top: 2px; }
+
+  #lang { position: fixed; top: 16px; right: 16px; min-height: 44px; min-width: 120px; }
+  #save-info { color: #f4ead2; font-size: 13px; opacity: .85; margin-top: 4px; }
+
+  /* Simple overlay panels: settings, load, credits */
+  .overlay { position: fixed; inset: 0; background: rgba(5,10,14,0.6); display: none;
+    align-items: center; justify-content: center; z-index: 10; }
+  .overlay.open { display: flex; }
+  .panel { background: #f4ead2; color: #3b2f1c; border-radius: 14px; width: min(560px, 90vw);
+    max-height: 84vh; overflow: auto; padding: 18px 22px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .panel h2 { margin: 0 0 12px; font-size: 22px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0;
+    border-bottom: 1px dashed #c9b587; gap: 12px; }
+  .row small { display: block; color: #6b5a3a; font-size: 12px; }
+  .panel .btn { text-align: center; margin-top: 14px; width: 100%; }
+  select, input[type=range] { min-height: 36px; font-size: 15px; }
+
+  /* Test-only control strip, hidden in production */
+  #testbar { position: fixed; right: 12px; bottom: 12px; background: rgba(0,0,0,.6); color: #fff;
+    font: 12px monospace; padding: 8px 10px; border-radius: 8px; z-index: 20; }
+  #testbar label { display: block; margin: 4px 0; cursor: pointer; }
+  @media (max-height: 480px) { .btn { min-height: 40px; } }
+</style>
+</head>
+<body>
+
+<div id="scene"></div>
+<div id="shade"></div>
+
+<button class="btn" id="lang">English</button>
+
+<main id="menu" aria-label="Main menu">
+  <div class="logo">
+    <div class="title">ORIGINFALL</div>
+    <div class="sub">EVERY CIVILIZATION HAS AN ORIGIN</div>
+  </div>
+
+  <button class="btn primary" id="btn-continue">Continue<span class="hint" id="save-info">Year 3, Day 212 · Bowden Woods</span></button>
+  <button class="btn" id="btn-new">New Settlement<span class="hint">Start with the five founders</span></button>
+  <button class="btn" id="btn-load">Load Game</button>
+  <button class="btn" id="btn-settings">Settings</button>
+  <button class="btn" id="btn-credits">Credits</button>
+  <button class="btn" id="btn-quit">Quit</button>
+</main>
+
+<!-- Settings -->
+<div class="overlay" id="ov-settings" role="dialog" aria-modal="true" aria-labelledby="h-settings">
+  <div class="panel">
+    <h2 id="h-settings">Settings</h2>
+    <div class="row"><div>Graphics preset<small>Low is recommended on 3 GB devices</small></div>
+      <select id="set-quality"><option>Low</option><option>Medium</option><option>High</option></select></div>
+    <div class="row"><div>Frame rate cap<small>30 saves battery and heat</small></div>
+      <select id="set-fps"><option>30</option><option selected>60</option></select></div>
+    <div class="row"><div>Text size</div><input type="range" id="set-text" min="100" max="200" value="100"></div>
+    <div class="row"><div>Reduced motion<small>Stops camera drift and pulsing</small></div><input type="checkbox" id="set-motion"></div>
+    <div class="row"><div>Music volume</div><input type="range" id="set-music" min="0" max="100" value="70"></div>
+    <div class="row"><div>Effects volume</div><input type="range" id="set-fx" min="0" max="100" value="80"></div>
+    <button class="btn" data-close>Back</button>
+  </div>
+</div>
+
+<!-- Load -->
+<div class="overlay" id="ov-load" role="dialog" aria-modal="true" aria-labelledby="h-load">
+  <div class="panel">
+    <h2 id="h-load">Load Game</h2>
+    <div class="row"><div>Slot 1 — Bowden Woods<small>Year 3, Day 212 · Valid · 35 people</small></div><button class="btn" style="width:auto;margin:0;min-height:44px;">Load</button></div>
+    <div class="row"><div>Slot 2<small>Empty</small></div><button class="btn" disabled style="width:auto;margin:0;min-height:44px;">Load</button></div>
+    <div class="row"><div>Autosave (previous)<small>Year 3, Day 205 · Valid</small></div><button class="btn" style="width:auto;margin:0;min-height:44px;">Load</button></div>
+    <button class="btn" data-close>Back</button>
+  </div>
+</div>
+
+<!-- Credits -->
+<div class="overlay" id="ov-credits" role="dialog" aria-modal="true" aria-labelledby="h-credits">
+  <div class="panel">
+    <h2 id="h-credits">Credits</h2>
+    <p>OriginFall — design prototype. Version 0.0.0-test.</p>
+    <p>Built with three.js (test scene only).</p>
+    <button class="btn" data-close>Back</button>
+  </div>
+</div>
+
+<div id="testbar">
+  <strong>Test controls</strong>
+  <label><input type="checkbox" id="t-save" checked> Save exists (Continue enabled)</label>
+  <label><input type="checkbox" id="t-drift" checked> Camera drift</label>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  // ---------- Three.js background (original low-poly settlement scene) ----------
+  const host = document.getElementById('scene');
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9fc3d6);
+  scene.fog = new THREE.Fog(0x9fc3d6, 40, 120);
+
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 300);
+  const camBase = new THREE.Vector3(18, 16, 22);
+  camera.position.copy(camBase);
+  camera.lookAt(0, 1, 0);
+
+  scene.add(new THREE.HemisphereLight(0xfff4d6, 0x4a5a3a, 0.9));
+  const sun = new THREE.DirectionalLight(0xffe2b0, 1.0);
+  sun.position.set(12, 22, 8);
+  scene.add(sun);
+
+  // Terrain: rolling low-poly ground
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(120, 120, 40, 40),
+    new THREE.MeshLambertMaterial({ color: 0x7c9a57, flatShading: true })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  const gp = ground.geometry.attributes.position;
+  for (let i = 0; i < gp.count; i++) {
+    const x = gp.getX(i), y = gp.getY(i);
+    gp.setZ(i, Math.sin(x * 0.18) * 0.6 + Math.cos(y * 0.22) * 0.5);
+  }
+  ground.geometry.computeVertexNormals();
+  scene.add(ground);
+
+  // River
+  const river = new THREE.Mesh(
+    new THREE.PlaneGeometry(10, 120),
+    new THREE.MeshLambertMaterial({ color: 0x4f9bb8, flatShading: true })
+  );
+  river.rotation.x = -Math.PI / 2;
+  river.rotation.z = 0.5;
+  river.position.set(-10, 0.05, 0);
+  scene.add(river);
+
+  const mat = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const rng = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(12345);
+
+  // Houses (simple boxes with roofs)
+  const houseSpots = [[2, 1], [5, -1], [8, 3], [3, 5], [9, -4], [-2, 4], [6, 7]];
+  houseSpots.forEach(([x, z]) => {
+    const g = new THREE.Group();
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.4, 1.8), mat(0xe9d7b0));
+    wall.position.y = 0.7;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.0, 4), mat(0xc76a3a));
+    roof.position.y = 1.9; roof.rotation.y = Math.PI / 4;
+    g.add(wall, roof);
+    g.position.set(x, 0, z);
+    g.rotation.y = rng() * Math.PI;
+    scene.add(g);
+  });
+
+  // Stockpile of logs and stone
+  for (let i = 0; i < 6; i++) {
+    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 2.2, 6), mat(0x8a5a2b));
+    log.rotation.z = Math.PI / 2;
+    log.position.set(-1.6, 0.2 + (i % 2) * 0.36, -3.8 + Math.floor(i / 2) * 0.4);
+    scene.add(log);
+  }
+  for (let i = 0; i < 5; i++) {
+    const stone = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.5, 0.6), mat(0xa8a8a0));
+    stone.position.set(0.8 + (i % 3) * 0.85, 0.25, -4.2 - Math.floor(i / 3) * 0.7);
+    scene.add(stone);
+  }
+
+  // Trees
+  for (let i = 0; i < 60; i++) {
+    const x = (rng() - 0.5) * 60, z = (rng() - 0.5) * 60;
+    if (Math.abs(x + 10) < 7) continue;          // keep river clear
+    if (Math.abs(x) < 12 && Math.abs(z) < 9) continue; // keep village clear
+    const t = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 1.2, 5), mat(0x6b4a2a));
+    trunk.position.y = 0.6;
+    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9 + rng() * 0.5, 0), mat(0x3f7a3a));
+    crown.position.y = 1.8;
+    t.add(trunk, crown);
+    t.position.set(x, 0, z);
+    scene.add(t);
+  }
+
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Motion: slow camera drift unless reduced motion or test toggle is off
+  const tDrift = document.getElementById('t-drift');
+  const setMotion = document.getElementById('set-motion');
+  const clock = new THREE.Clock();
+  let driftOn = true;
+  tDrift.addEventListener('change', () => driftOn = tDrift.checked);
+  setMotion.addEventListener('change', () => { if (setMotion.checked) { tDrift.checked = false; driftOn = false; } });
+
+  renderer.setAnimationLoop(() => {
+    const t = clock.getElapsedTime();
+    if (driftOn) {
+      const a = t * 0.04;
+      camera.position.set(
+        camBase.x * Math.cos(a) - camBase.z * Math.sin(a),
+        camBase.y,
+        camBase.x * Math.sin(a) + camBase.z * Math.cos(a)
+      );
+      camera.lookAt(0, 1, 0);
+    }
+    renderer.render(scene, camera);
+  });
+
+  // ---------- Menu logic ----------
+  const $ = (id) => document.getElementById(id);
+  const saveToggle = $('t-save');
+  const cont = $('btn-continue');
+
+  function refreshContinue() {
+    const has = saveToggle.checked;
+    cont.disabled = !has;
+    $('save-info').textContent = has ? 'Year 3, Day 212 · Bowden Woods' : 'No valid save found';
+  }
+  saveToggle.addEventListener('change', refreshContinue);
+  refreshContinue();
+
+  function open(id) { $(id).classList.add('open'); const f = $(id).querySelector('button, select, input'); if (f) f.focus(); }
+  function closeAll() { document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')); }
+
+  $('btn-settings').addEventListener('click', () => open('ov-settings'));
+  $('btn-load').addEventListener('click', () => open('ov-load'));
+  $('btn-credits').addEventListener('click', () => open('ov-credits'));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+  document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeAll(); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+  $('btn-continue').addEventListener('click', () => alert('Test only: would load the last valid save.'));
+  $('btn-new').addEventListener('click', () => alert('Test only: would start the founder introduction.'));
+  $('btn-quit').addEventListener('click', () => alert('Test only: would quit the app.'));
+  $('lang').addEventListener('click', () => alert('Test only: language picker.'));
+
+  $('set-text').addEventListener('input', e => { document.documentElement.style.fontSize = (e.target.value / 100 * 16) + 'px'; });
+})();
+</script>
+</body>
+</html>
