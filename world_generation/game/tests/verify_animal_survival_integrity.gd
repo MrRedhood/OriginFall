@@ -31,6 +31,24 @@ func _initialize()->void:
 	var cow:Dictionary=e.entities[stock[0]];cow.hunger=800
 	ck(e._feed(cow,e.profiles[cow.species_id],[]) and e.managed_feed[cow.owner]==0,"Actual finite managed ration")
 	ck(cow.hunger>680 and cow.hunger<800,"Managed partial meal proportional")
+	var herd:Array=e.admit_managed("fixture-local-ration","PAN-000026",origin[0],origin[1],1,100)
+	ck(herd.size()==1,"Existing managed admission")
+	var wanderer:Dictionary=e.entities[herd[0]]
+	var wp:Dictionary=e.profiles[wanderer.species_id]
+	# Real detailed movement from actual admitted home; no stock injection.
+	for i in 30:
+		if world.distance_m(wanderer.lat,wanderer.lon,wanderer.home_lat,wanderer.home_lon)>8.0:break
+		e._move(wanderer,wp,0.0,false,"walk")
+	var away:float=world.distance_m(wanderer.lat,wanderer.lon,wanderer.home_lat,wanderer.home_lon)
+	ck(away>6.0,"Actual animal travelled away from ration anchor")
+	wanderer.hunger=800
+	ck(e._feed(wanderer,wp,[]) and e.managed_feed[wanderer.owner]==100 and wanderer.action=="walk" and wanderer.hunger==800,"Remote ration cannot feed; actual return movement")
+	for i in 80:
+		if e.managed_feed[wanderer.owner]<100:break
+		e._feed(wanderer,wp,[])
+	ck(e.managed_feed[wanderer.owner]<100 and world.distance_m(wanderer.lat,wanderer.lon,wanderer.home_lat,wanderer.home_lon)<=6.0,"Return reaches finite ration before eating")
+	var saved=e.snapshot();var restored=E.new()
+	ck(restored.initialize(world,null,null,true) and restored.restore(saved) and restored.state_hash()==e.state_hash(),"Managed home/stock save replay exact")
 	var carcass:Dictionary=b.duplicate(true);carcass.carcass_remaining=20;carcass.owner="other-herd"
 	ck(not e._carcass_access(a,pr,carcass,e.profiles[carcass.species_id]),"Wild animal cannot consume another owned carcass")
 	var smooth:={"travel_cost":1.0,"climate":{"storm":false}}

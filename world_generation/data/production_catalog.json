@@ -32482,10 +32482,188 @@
       "min_hours": 6,
       "labor_hours": 6,
       "max_workers": 1
+    },
+    {
+      "id": "camp_dry_blueberry",
+      "name": "Camp-dried blueberry forage stock",
+      "inputs": {
+        "blueberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_bilberry",
+      "name": "Camp-dried bilberry forage stock",
+      "inputs": {
+        "bilberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_lingonberry",
+      "name": "Camp-dried lingonberry forage stock",
+      "inputs": {
+        "lingonberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_cloudberry",
+      "name": "Camp-dried cloudberry forage stock",
+      "inputs": {
+        "cloudberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_dry_mulberry",
+      "name": "Camp-dried mulberry forage stock",
+      "inputs": {
+        "mulberry": 6,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "camp_dried_wild_forage": 3
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 48,
+      "labor_hours": 6,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_ration_walnut",
+      "name": "Prepare camp fruit-and-nut ration with walnut",
+      "inputs": {
+        "camp_dried_wild_forage": 3,
+        "walnut": 2
+      },
+      "outputs": {
+        "camp_fruit_nut_ration": 4
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_ration_hickory_nut",
+      "name": "Prepare camp fruit-and-nut ration with hickory nut",
+      "inputs": {
+        "camp_dried_wild_forage": 3,
+        "hickory_nut": 2
+      },
+      "outputs": {
+        "camp_fruit_nut_ration": 4
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "camp_ration_pecan",
+      "name": "Prepare camp fruit-and-nut ration with pecan",
+      "inputs": {
+        "camp_dried_wild_forage": 3,
+        "pecan": 2
+      },
+      "outputs": {
+        "camp_fruit_nut_ration": 4
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_split_teak_log",
+      "name": "Hand-split teak log fuel at communal hearth",
+      "inputs": {
+        "teak_log": 10
+      },
+      "outputs": {
+        "green_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 10,
+      "max_workers": 1
+    },
+    {
+      "id": "starter_hand_split_mahogany_log",
+      "name": "Hand-split mahogany log fuel at communal hearth",
+      "inputs": {
+        "mahogany_log": 10
+      },
+      "outputs": {
+        "green_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 10,
+      "max_workers": 1
     }
   ],
   "dependency_report": {
-    "recipe_count": 490,
+    "recipe_count": 500,
     "unique_products": 342,
     "required_external_stock_ids": [
       "aetherstone",
@@ -32514,6 +32692,7 @@
       "basmati_rice_grain",
       "beech_log",
       "beef",
+      "bilberry",
       "birch_log",
       "bison_meat",
       "black_pepper_peppercorn",
@@ -32545,6 +32724,7 @@
       "chicken_meat",
       "chickpea_seed",
       "chlorella_biomass",
+      "cloudberry",
       "coast_redwood_log",
       "cochineal_insect_dried_biomass",
       "coconut",
@@ -32612,6 +32792,7 @@
       "hazel_rod",
       "hazelnut",
       "hemp_stalk",
+      "hickory_nut",
       "holy_basil_leaf",
       "honey",
       "hornfels_rough_block",
@@ -32633,6 +32814,7 @@
       "lemongrass_leaf",
       "lentil_seed",
       "limestone",
+      "lingonberry",
       "lodgepole_pine_log",
       "lumicrystal",
       "lupin_seed",
@@ -32645,6 +32827,7 @@
       "millet",
       "mudstone_rough_block",
       "muga_silkworm_cocoon",
+      "mulberry",
       "mung_bean_seed",
       "mustard_seed",
       "mutton",
@@ -32664,6 +32847,7 @@
       "peach_tree_peach",
       "pear_tree_pear",
       "pearl_millet_grain",
+      "pecan",
       "peppermint_leaf",
       "peridotite_rough_block",
       "phyllite_rough_block",
@@ -32750,6 +32934,7 @@
       "urad_bean_seed",
       "vetiver_root",
       "wakame_blade",
+      "walnut",
       "water_chestnut_corm",
       "water_hyacinth_biomass",
       "western_red_cedar_log",

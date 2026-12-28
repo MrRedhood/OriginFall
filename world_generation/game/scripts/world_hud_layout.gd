@@ -3,6 +3,7 @@ extends RefCounted
 ## real callbacks and the stock/clock providers expose only owner-derived values.
 const ThemeFactory=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const NeedsPanel=preload("res://game/scripts/world_needs_panel.gd")
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
 const GOLD:=Color("#e7c989")
 const MARGIN:=10.0
@@ -12,6 +13,7 @@ const STOCK_KEYS:={"maple_log":"Maple logs","oak_branch":"Oak branches","river_p
 const SPEEDS:=[0.0,1.0,8.0,30.0,120.0]
 const ICONS:={
 	"map":"<path d='M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15 M15 6v15'/>",
+	"needs":"<path d='M4 6h16 M4 12h16 M4 18h10 M17 17l2 2 3-4'/>",
 	"info":"<circle cx='12' cy='12' r='9'/><path d='M12 11v6 M12 7v.1'/>",
 	"menu":"<path d='M4 6h16 M4 12h16 M4 18h16'/>",
 	"build":"<path d='M3 12l9-8 9 8 M6 10v10h12V10 M10 20v-6h4v6'/>",
@@ -41,6 +43,12 @@ var _pending:=false
 var _details:Control
 var _detail_text:RichTextLabel
 var _status_button:Button
+var _needs_button:Button
+var _needs_dialog:Control
+var _needs_panel:VBoxContainer
+var _needs_provider:Callable
+var _needs_navigation:Callable
+var _last_needs_update:=-1000
 var _map_button:Button
 var _advance_button:Button
 var _world_button:Button
@@ -189,6 +197,35 @@ func _make_actions_dialog(caption:String,description:String,buttons:Array[Button
 	_close_control(dialog,box)
 	return dialog
 
+func configure_needs(provider:Callable,navigate:Callable)->void:
+	_needs_provider=provider;_needs_navigation=navigate
+	_needs_button=_new_button("Needs","Needs","needs","WorldHUDNeeds",_open_needs)
+	var view:=_new_modal("Settlement needs","WorldHUDNeedsDialog")
+	_needs_dialog=view.overlay
+	_needs_panel=NeedsPanel.new();view.column.add_child(_needs_panel)
+	_needs_panel.configure(_navigate_needs)
+	_close_control(_needs_dialog,view.column)
+	_refresh_needs();_last_style_key=Vector3.ZERO;_queue_layout()
+
+func _refresh_needs()->void:
+	if not _needs_provider.is_valid() or not is_instance_valid(_needs_panel):return
+	var view:Variant=_needs_provider.call()
+	if not view is Dictionary:return
+	_needs_panel.update_view(view)
+	var caption:="Needs"
+	if view.get("ok",false) and int(view.attention)>0:caption+=" "+str(view.attention)
+	if _needs_button.text!=caption:
+		_needs_button.text=caption;_queue_layout()
+	_needs_button.tooltip_text="%d tasks need attention · %d queue entries"%[view.attention,view.matches] if view.get("ok",false) else str(view.get("reason","Workshop preparing"))
+
+func _open_needs()->void:
+	_refresh_needs();_popup(_needs_dialog,Vector2(650,455))
+
+func _navigate_needs(owner_key:String,kind:String,id:String)->bool:
+	if not _needs_navigation.is_valid():return false
+	if not _needs_navigation.call(owner_key,kind,id):return false
+	_needs_dialog.hide();return true
+
 func configure_time(provider:Callable)->void:
 	_time_provider=provider
 	_refresh_summary()
@@ -285,6 +322,8 @@ func observe_frame()->void:
 	var ms:=Time.get_ticks_msec()
 	if ms-_last_stock_update>=250:
 		_last_stock_update=ms;_refresh_stocks();_refresh_summary()
+	if ms-_last_needs_update>=750:
+		_last_needs_update=ms;_refresh_needs()
 	if not frame_observation.running:return
 	var now:=Time.get_ticks_usec()
 	if frame_observation.sample(now):
@@ -327,7 +366,7 @@ func _fit_modal(dialog:Control)->void:
 
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
-	for other in [_details,_calendar,_world_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -337,7 +376,7 @@ func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_fo
 func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
-	for dialog in [_details,_calendar,_world_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -360,7 +399,7 @@ func _physical_style()->void:
 	var style_key:=Vector3(_touch,_font,_small_font)
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
-	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button]
+	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button]
 	all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
 	for control in all:
 		if not is_instance_valid(control):continue
@@ -378,6 +417,7 @@ func _physical_style()->void:
 	_event.add_theme_font_size_override("font_size",_small_font)
 	for name_label in _stock_names.values():name_label.add_theme_font_size_override("font_size",_small_font)
 	for value in _stock_cells.values():value.add_theme_font_size_override("font_size",clampi(roundi(18.0/scale),20,32))
+	if is_instance_valid(_needs_panel):_needs_panel.set_touch_style(_touch,_font)
 	for label in _popup_labels:label.add_theme_font_size_override("font_size",_font)
 	for title in _dialog_titles:title.add_theme_font_size_override("font_size",_font+4)
 	_detail_text.add_theme_font_size_override("normal_font_size",_font)
@@ -436,14 +476,26 @@ func _layout()->void:
 	var stock_height:=maxf(48.0,_stock_row.get_combined_minimum_size().y) if is_instance_valid(_stock_row) else 0.0
 	if inline_stock:header_height=maxf(header_height,stock_height)
 	var x:=right
-	for button in [_menu,_status_button,_map_button]:
+	for button in [_menu,_status_button,_needs_button,_map_button]:
 		if not is_instance_valid(button) or not button.visible:continue
 		var w:=_width(button,width);x-=w
 		button.position=Vector2(x,top);button.size=Vector2(w,header_height);x-=GAP
 	var free:=maxf(1.0,x-left)
-	var stock_width:=clampf(free*.62,570.0,700.0) if inline_stock else 0.0
-	if inline_stock and free-stock_width-GAP<320:
-		inline_stock=false;stock_width=0.0
+	# Keep every exact resource name readable after the Needs control
+	# claims an additional touch target. Equal-width chips require six
+	# copies of the widest label's measured font width plus style padding.
+	var stock_width:=0.0
+	if inline_stock:
+		var widest:=0.0
+		for name_label in _stock_names.values():
+			var font:Font=name_label.get_theme_font("font")
+			var name_width:=font.get_string_size(name_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,name_label.get_theme_font_size("font_size")).x
+			var chip:PanelContainer=name_label.get_parent().get_parent()
+			widest=maxf(widest,name_width+chip.get_theme_stylebox("panel").get_minimum_size().x+2.0)
+		var required:=ceilf(widest)*_stock_names.size()+GAP*float(maxi(0,_stock_names.size()-1))
+		stock_width=maxf(required,clampf(free*.62,570.0,700.0))
+		# Context remains available through Status if this row needs room.
+		if free-stock_width-GAP<245.0:inline_stock=false;stock_width=0.0
 	var label_free:=free-stock_width-GAP if inline_stock else free
 	var brand_width:=minf(label_free,maxf(180.0,minf(label_free*.48,300.0)))
 	_fit_label(_brand,left,top,brand_width,brand_height)
@@ -495,4 +547,4 @@ func _layout()->void:
 	map_width=minf(map_width,map_height*2.0)
 	_map.position=Vector2(left,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
 	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog]:_fit_modal(modal)
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog]:_fit_modal(modal)

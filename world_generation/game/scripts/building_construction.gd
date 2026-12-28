@@ -911,6 +911,73 @@ func cancel_recipe(job_id:String)->Dictionary:
 	if job.is_empty() or not _records.has(str(job.station_instance)):return _result(false,"unknown_local_job")
 	return _result(_stock.cancel(job_id),str(_stock.last_error))
 
+## Bounded read-only settlement queue: current-stage requirements only,
+## never aggregate a shared available unit independently across projects.
+## No historical job scan or mutable record exposure.
+const NEEDS_LIMIT:=16
+func _needs_before(a:Dictionary,b:Dictionary)->bool:
+	if a.priority!=b.priority:return int(a.priority)<int(b.priority)
+	return str(a.id)<str(b.id)
+
+func _needs_offer(rows:Array[Dictionary],row:Dictionary,limit:int)->void:
+	if limit==0:return
+	if rows.size()==limit and not _needs_before(row,rows[-1]):return
+	rows.insert(rows.bsearch_custom(row,_needs_before),row)
+	if rows.size()>limit:rows.pop_back()
+
+func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
+	if limit<0 or limit>NEEDS_LIMIT or _stock==null or not _stock.has_method("active_jobs") or pending_work() or (_stock.has_method("is_tick_pending") and _stock.is_tick_pending()):
+		return {"ok":false,"reason":"Workshop has not completed its current work boundary."}
+	var rows:Array[Dictionary]=[]
+	var projects:=0;var production:=0;var attention:=0;var repair_needs:=0
+	for r in _records.values():
+		var status:String=r.status
+		if status=="cancelled":continue
+		var d:Dictionary=_defs[r.definition_id]
+		var priority:=3;var title:="";var missing:Dictionary={};var stage:=""
+		var crew:=int(r.crew)
+		if status in ["planned","building","repairing"]:
+			projects+=1
+			var req:Dictionary
+			if status=="repairing":req=d.maintenance;stage="Maintenance"
+			else:
+				var current:Dictionary=d.stages[int(r.stage_index)]
+				req=current.materials;stage=str(current.name)
+			if str(r.receipt).is_empty():missing=_missing(req)
+			if not missing.is_empty():priority=0;title="Missing materials"
+			elif crew==0:priority=1;title="Awaiting crew"
+			elif str(r.blocker).begins_with("ledger"):priority=0;title="Ledger check requires attention"
+			else:title="Work queued" if status=="planned" else "Work in progress"
+		elif status=="complete" and int(r.condition)<MIN_OPERATIONAL_CONDITION:
+			repair_needs+=1;priority=1;title="Repair required";stage="Condition %.1f%%"%(float(r.condition)/100.0)
+		else:continue
+		if priority<3:attention+=1
+		var shortage:Array[Dictionary]=[]
+		var keys:=missing.keys();keys.sort()
+		for i in mini(keys.size(),6):
+			var k:String=keys[i]
+			shortage.append({"id":k,"units":int(missing[k]),"name":str(_stock.resource(k).get("name",k))})
+		_needs_offer(rows,{"kind":"project","id":str(r.id),"name":str(d.name),"title":title,"stage":stage,"priority":priority,"crew":crew,
+			"missing":shortage,"more_missing":maxi(0,keys.size()-shortage.size())},limit)
+	for id in _stock.active_jobs():
+		if not str(id).begins_with("BUILDJOB-"):continue
+		var j:Dictionary=_stock.job(id)
+		if j.is_empty() or j.status not in ["running","blocked_output"]:continue
+		var recipe:Dictionary=_stock.recipe(str(j.recipe_id))
+		var crew:=int(j.workers)
+		var priority:=3;var title:="Crafting"
+		if j.status=="blocked_output":priority=0;title="Output stock limit reached"
+		elif crew==0:priority=1;title="Production paused: no crew"
+		production+=1
+		if priority<3:attention+=1
+		_needs_offer(rows,{"kind":"job","id":str(id),"name":str(recipe.get("name",j.recipe_id)),"title":title,
+			"stage":"%d/%d crew-hours"%[int(j.labor_done),int(recipe.get("labor_hours",0))],"priority":priority,"crew":crew,
+			"missing":[],"more_missing":0},limit)
+	# Damaged completed buildings requiring repairs are additional needs,
+	# not counted as active construction projects.
+	return {"ok":true,"day":_day,"projects":projects,"production":production,"repair_needs":repair_needs,
+		"attention":attention,"matches":projects+production+repair_needs,"rows":rows}
+
 func workforce_snapshot()->Dictionary:
 	var used:=_sum_crew()
 	return {"capacity":_crew_total,"used":used,"available":maxi(0,_crew_total-used)}

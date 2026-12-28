@@ -86,21 +86,28 @@ def main():
         ready=wait(process,'ORIGINFALL_NATIVE_STATE ',90,lambda x:'New founders' in x.get('buttons',{}))
         tap(ready['buttons']['New founders'])
         initial=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,0))
+        context["initial"]=initial
         screenshot(out/'native_founders_day0.png')
         tap(initial['buttons']['+1 day'])
         day1=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,1))
+        context["day1"]=day1
         if day1['hash']==initial['hash']:raise RuntimeError('Native simulation hash did not advance')
         tap(day1['buttons']['Save'])
         saved=wait(process,'ORIGINFALL_NATIVE_STATE ',60,lambda x:valid_checkpoint(x,1,day1['hash'],day1['sequence']))
+        context["save"]=saved
         tap(saved['buttons']['+1 day'])
         day2=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,2))
+        context["day2"]=day2
         tap(day2['buttons']['Load'])
         restored=wait(process,'ORIGINFALL_NATIVE_STATE ',120,lambda x:valid_founders(x,1) and x['hash']==day1['hash'] and x.get('sequence',0)>day2['sequence'])
+        context["restored"]=restored
         tap(restored['buttons']['Inspect'])
         # Day-1 screenshot: close-up choice reaches real actor model on loaded native state.
         inspected=wait(process,'ORIGINFALL_NATIVE_STATE ',90,lambda x:valid_founders(x,1) and x.get('inspect_close') is True and x.get('sequence',0)>restored['sequence'])
+        context["inspected"]=inspected
         screenshot(out/'native_restored_day1.png')
         frame_sample=wait(process,'ORIGINFALL_NATIVE_FRAME_SAMPLE ',90,lambda x:x.get('hash')==restored['hash'] and x.get('day')==1 and x.get('sample_count',0)>0 and x.get('window_ms',0)>=8000)
+        context["frame_observation"]=frame_sample
         logs=logs_for_pid(process)
         if re.search(r'(SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|Unable to load GDExtension|SceneShaderGLES3: Program linking failed|Fragment shader active uniforms exceed)',logs):raise RuntimeError('Native game reported runtime/renderer failure; exact PID log retained')
         mem=shell('dumpsys','meminfo',APP,timeout=60);(out/'meminfo.txt').write_text(mem)

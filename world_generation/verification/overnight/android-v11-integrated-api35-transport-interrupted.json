@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "api": 35,
+  "emulator_gpu_request": "swangle",
+  "guest_opengles_version_property": "196609",
+  "apk_abi": "arm64-v8a",
+  "device_primary_abi": "x86_64",
+  "device_abis": [
+    "x86_64",
+    "arm64-v8a"
+  ],
+  "native_bridge": "libndk_translation.so",
+  "emulator": true,
+  "translated_execution": true,
+  "physical_android": false,
+  "apk_sha256": "e84cf9a489aa5c104f2eb67bbd5555c6f13de0f7dbb2e253f7474b2502e7dcf3",
+  "originai_ref": "26bf6ce6ae60a06c50632ce0baa0c15527864532",
+  "ci_fullscreen_education": {
+    "previous": "",
+    "verified": "confirmed"
+  },
+  "ok": false,
+  "status": "failed",
+  "error": "adb logcat failed (255): 3993 W PlatformConfigurator: \tat com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):233)\n12-28 20:47:06.128  1250  3993 W PlatformConfigurator: \tat com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)\n12-28 20:47:06.128  1250  3993 W PlatformConfigurator: \tat com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):207)\n12-28 20:47:06.128  1250  3993 W PlatformConfigurator: \tat com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@242335041@24.23.35 (190800-646585959):2)\n12-28"
+}

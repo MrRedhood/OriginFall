@@ -27,7 +27,7 @@ func advance_plants(p,day:int)->void:
 	ck(p.clock==day and not p.pending,"Exact simulated-day completion")
 func run()->void:
 	ck(World.flora_contract(1)=="d0916f62162b8569b3926e49deb82ee3ecf298a7995ca25dc5b3f578d7f8232f" and World.flora_contract(2)==CONTRACT2 and World.flora_contract(3)==CONTRACT3,"Exact immutable older and new published contracts")
-	ck(not World.new().new_world(World.SEED,3) and not World.new().new_world(SEED_OLD,5),"Reference and unknown revision rejected")
+	ck(not World.new().new_world(World.SEED,3) and not World.new().new_world(SEED_OLD,6),"Reference and unknown revision rejected")
 	ck(World.saved_flora_revision({"flora_revision":3.01,"flora_contract":CONTRACT3},SEED_OLD)==-1 and World.saved_flora_revision({"flora_revision":3,"flora_contract":CONTRACT2},SEED_OLD)==-1,"Malformed/incompatible revision rejected")
 	var positive_world
 	var positive_prior

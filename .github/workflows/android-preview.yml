@@ -203,12 +203,10 @@ jobs:
             target: google_apis
             abi: armeabi-v7a
             artifact_pattern: originfall-preview-apk-armeabi-v7a
-          - api: 30
-            target: google_apis
-            abi: arm64-v8a
-            artifact_pattern: originfall-preview-apk-arm64-v8a
-          # The older API30 ARM64 translator raises SIGILL inside its SIMD
-          # decoder. Attempt a newer guest separately; retain API30 failure.
+          # Actual API35 ARM64-translated gameplay passed 52380061007.
+          # Older API30 ARM64 repeatedly fails in its legacy translator
+          # (retained failure receipt). API35 is the ARM64 translated gate;
+          # the explicit API30 diagnostic remains runnable via matrix script.
           - api: 35
             target: google_apis
             abi: arm64-v8a

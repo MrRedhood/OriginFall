@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "new_primary_count": 0,
+  "scope": "Three original selected-close livestock refinements only; no simulation, APK or physical-device FPS claim.",
+  "verified_checks": {
+    "binary": 13941,
+    "reopened_blender": 108,
+    "godot_native_import_motion": 3775
+  },
+  "total_checks": 17824,
+  "actual_cpu_skinned_point_samples": 94260,
+  "minimum_point_samples_per_pose": 281,
+  "max_close_vs_standard_skin_extent": 1.00677259831919,
+  "source_pack_bytes": 6621244,
+  "actual_mipmapped_etc2_files": 9,
+  "actual_etc2_ctex_bytes": 4719180,
+  "etc2_upper_bound_mips_bytes": 9437424,
+  "rgba8_equivalent_mips_bytes": 37748724,
+  "original_standard_packs_exact": true,
+  "native_clip_samples_exact": true,
+  "all_models_below_triangles": 8500,
+  "all_models_below_pack_bytes": 3145728,
+  "logs": {
+    "refine_initial.log": {
+      "sha256": "a6808514cf1c53d5b34431e148199d7be04f828010fea6e250810752daf08168",
+      "bytes": 2908
+    },
+    "refine_cattle_final.log": {
+      "sha256": "27f75e5b22994ff692bee8bd91d297f04f0bc6c0b2ed11a579cb6536b4e102f8",
+      "bytes": 1090
+    },
+    "bake_final.log": {
+      "sha256": "3c63ba978af244130b6536883c05948608d5f65c694f188d5c6100f4306c68ae",
+      "bytes": 3095
+    },
+    "package_final.log": {
+      "sha256": "2861614e6d29386ba75998eb0d5e8a32b4ced45e64f3bfe0890475b11bacab93",
+      "bytes": 207
+    },
+    "binary_final.log": {
+      "sha256": "40d8530687b237914b5c26b737122d32c631de98aa55c2c11b21468d867f1ce3",
+      "bytes": 263
+    },
+    "source_final.log": {
+      "sha256": "33eb5eb26f371e65e9e6e2a02ca9f379ec4c64017ec4766b329973793a4ee7bc",
+      "bytes": 670
+    },
+    "godot_vertex_final.log": {
+      "sha256": "183c39d30954db8c6c1c7223832bfaef1a93166f77569aa7e897a3fcb1e7bebe",
+      "bytes": 203
+    },
+    "godot_runtime_final.log": {
+      "sha256": "b0e23b279eca0750071864215efa98dc9b20721ffbe5d5dfcbaa50c5aef6c666",
+      "bytes": 219
+    },
+    "etc2_verify.log": {
+      "sha256": "2e847a0ac7a193deb08fd67a3d7a27e7fdc2e4d2515b510e23b14bb63dd2f724",
+      "bytes": 161
+    },
+    "android_resource_cost.log": {
+      "sha256": "a3ba5f56a62cefd4399c278a44f1f41fa141efc86f6a21a10fbdc245261bac63",
+      "bytes": 53
+    },
+    "reproducible_qa_final.log": {
+      "sha256": "71b2d2c73df7992ea0cbb8f05a91bdb6956809b09f0e1e8ae454d565e8fa514d",
+      "bytes": 10689
+    },
+    "render_final_body.log": {
+      "sha256": "3651368085c11ba47fbf2513a6fb570761db60a1284769d35135381e71cb7d93",
+      "bytes": 68498
+    },
+    "render_final_head.log": {
+      "sha256": "03c76b3cf7c89aee248471453acf9d68935f13f994a0dee111d49ea7890f3168",
+      "bytes": 36061
+    }
+  },
+  "android_resource_pack_measurement": {
+    "pck_delta_bytes": 6281532,
+    "zip_delta_bytes": 3881376,
+    "actual_close_etc2_entries": 9,
+    "baseline_pck_bytes": 4515284,
+    "with_close_pck_bytes": 10796816,
+    "scope": "Measured Godot Android resource target PCK/ZIP, six GLBs vs three original regular GLBs; not APK size, load RAM or phone FPS."
+  },
+  "standalone_reproducibility_qa_passed": true,
+  "actual_matched_render_frames": 18,
+  "gallery_sha256": {
+    "livestock_close_head_comparison.jpg": "6d27bef2750ed2a1321fb303ac61973430085388b80f3878dc07362cb68440c1",
+    "livestock_close_body_comparison.jpg": "e38acc97d2f80509da34e75ec35f0f2f6b190bf858d4df35c5a1ce17201898c0"
+  }
+}

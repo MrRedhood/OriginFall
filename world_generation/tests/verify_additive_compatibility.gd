@@ -7,6 +7,7 @@ const EXACT_461="res://tests/fixtures/production_catalog_461.json"
 const EXACT_464="res://tests/fixtures/production_catalog_464.json"
 const EXACT_476="res://tests/fixtures/production_catalog_476.json"
 const EXACT_484="res://tests/fixtures/production_catalog_484.json"
+const EXACT_490="res://tests/fixtures/production_catalog_490.json"
 const FIXTURE="res://tests/fixtures/production_364_progressed.json"
 var failures:=0
 func check(v:bool,msg:String)->void:
@@ -25,7 +26,7 @@ func run()->void:
 	var old=Catalog.new(OLD);var previous=Catalog.new(PREVIOUS);var latest_ancestor=Catalog.new(EXACT_461);var prior464=Catalog.new(EXACT_464);var prior476=Catalog.new(EXACT_476);var prior484=Catalog.new(EXACT_484);var current=Catalog.new()
 	check(old.valid and previous.valid and latest_ancestor.valid and prior464.valid and prior476.valid and prior484.valid and current.valid,"Both actual catalogs validate")
 	if not old.valid or not current.valid:quit(1);return
-	check(old.list_recipes().size()==364 and previous.list_recipes().size()==457 and latest_ancestor.list_recipes().size()==461 and prior464.list_recipes().size()==464 and prior476.list_recipes().size()==476 and prior484.list_recipes().size()==484 and current.list_recipes().size()==490,"Exact baseline and expansion")
+	check(old.list_recipes().size()==364 and previous.list_recipes().size()==457 and latest_ancestor.list_recipes().size()==461 and prior464.list_recipes().size()==464 and prior476.list_recipes().size()==476 and prior484.list_recipes().size()==484 and current.list_recipes().size()==500,"Exact baseline and expansion")
 	check(current.accepts_save_digest(old.digest) and current.accepts_save_digest(previous.digest) and current.accepts_save_digest(latest_ancestor.digest) and current.accepts_save_digest(prior464.digest) and current.accepts_save_digest(prior476.digest) and current.accepts_save_digest(prior484.digest) and current.compatibility_errors.is_empty(),"Exact additive historical semantics: "+str(current.compatibility_errors))
 	var e=Production.new(old)
 	check(e.credit_external("oak_log",50,"source:oak") and e.credit_external("spring_water",10,"source:water"),"Old stock")
@@ -144,6 +145,20 @@ func run()->void:
 	check(same(source484.snapshot(),dest484.snapshot()) and dest484.audit().valid,"Exact 484 resumable deterministic continuation")
 	for ancestor in [old,previous,latest_ancestor,prior464,prior476,prior484]:
 		check(current.save_resource_allowed(ancestor.digest,"hazelnut") and not current.save_resource_allowed(ancestor.digest,"camp_dried_wild_forage") and not current.save_resource_allowed(ancestor.digest,"camp_fruit_nut_ration"),"Old digest exact resource subset "+ancestor.digest)
+	var prior490=Catalog.new(EXACT_490)
+	check(prior490.valid and prior490.list_recipes().size()==490 and current.accepts_save_digest(prior490.digest),"Exact authored 490 predecessor accepted")
+	var source490=Production.new(prior490)
+	check(source490.credit_external("wild_pear",6,"490:pear") and source490.credit_external("dry_firewood",1,"490:fuel") and source490.start("camp_dry_wild_pear","490:pending","BLD-000031",["food.hearth"],1,"Stone Age","station:hearth"),"490 prior recipe pending")
+	advance(source490,24,1)
+	var snap490:Dictionary=JSON.parse_string(JSON.stringify(source490.snapshot(),"",true,true))
+	var dest490=Production.new(current)
+	check(dest490.restore(snap490) and same(source490.snapshot(),dest490.snapshot()),"490 exact pending save migration")
+	advance(source490,49,1);advance(dest490,49,100)
+	check(same(source490.snapshot(),dest490.snapshot()) and dest490.audit().valid,"490 exact deterministic continuation")
+	var fresh500=Production.new(current)
+	check(fresh500.credit_external("blueberry",6,"500:fruit") and fresh500.credit_external("dry_firewood",1,"500:fuel") and fresh500.start("camp_dry_blueberry","500:new","BLD-000031",["food.hearth"],1,"Stone Age","station:hearth"),"500 new recipe pending")
+	var forged490:Dictionary=fresh500.snapshot();forged490.catalog_digest=prior490.digest
+	check(not dest490.restore(forged490),"490 digest cannot claim 500-only recipe")
 	var new490=Production.new(current)
 	check(new490.credit_external("wild_pear",6,"490:pear") and new490.credit_external("dry_firewood",1,"490:fuel") and new490.start("camp_dry_wild_pear","490:new","BLD-000031",["food.hearth"],1,"Stone Age","station:hearth"),"490 actual new recipe")
 	var forged484:Dictionary=new490.snapshot();forged484.catalog_digest=prior484.digest
@@ -166,7 +181,7 @@ func run()->void:
 	subset_changed.resources.camp_dried_wild_forage.uses="new definition changed for QA"
 	var subset_file=FileAccess.open("user://food_resource_subset_test.json",FileAccess.WRITE);subset_file.store_string(JSON.stringify(subset_changed,"",true,true));subset_file.close()
 	var subset_catalog=Catalog.new("user://food_resource_subset_test.json")
-	check(subset_catalog.valid and subset_catalog.accepts_save_digest(prior484.digest) and subset_catalog.compatibility_errors.is_empty(),"Truly added resource metadata not part of historical subsets")
+	check(subset_catalog.valid and subset_catalog.accepts_save_digest(prior484.digest) and not subset_catalog.accepts_save_digest(prior490.digest),"Metadata added in 490 remains outside pre-490 subsets but protected by 490")
 	subset_changed.resources.wild_pear.uses="old definition changed for QA"
 	subset_file=FileAccess.open("user://food_resource_subset_changed_old_test.json",FileAccess.WRITE);subset_file.store_string(JSON.stringify(subset_changed,"",true,true));subset_file.close()
 	var historical_changed=Catalog.new("user://food_resource_subset_changed_old_test.json")

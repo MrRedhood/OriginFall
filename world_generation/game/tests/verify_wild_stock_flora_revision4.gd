@@ -21,7 +21,7 @@ const WILD_LOCS={
 }
 func run()->void:
 	ck(World.flora_contract(1)=="d0916f62162b8569b3926e49deb82ee3ecf298a7995ca25dc5b3f578d7f8232f" and World.flora_contract(2)==CONTRACT2 and World.flora_contract(3)==CONTRACT3 and World.flora_contract(4)==CONTRACT4,"Exact immutable predecessor contracts")
-	ck(not World.new().new_world(World.SEED,4) and not World.new().new_world(SEED_OLD,5),"Reference and unknown revision rejected")
+	ck(not World.new().new_world(World.SEED,4) and not World.new().new_world(SEED_OLD,6),"Reference and unknown revision rejected")
 	ck(World.saved_flora_revision({"flora_revision":4.1,"flora_contract":CONTRACT4},SEED_OLD)==-1 and World.saved_flora_revision({"flora_revision":4,"flora_contract":CONTRACT3},SEED_OLD)==-1,"Malformed revision and incompatible contract rejected")
 	var w
 	var prior

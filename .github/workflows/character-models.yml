@@ -13,6 +13,8 @@ on:
       - 'assets/authoring/food_stocks/*camp_ration*'
       - 'docs/assets/camp_fruit_nut_ration_*'
       - 'assets/authoring/fauna/close_coat/**'
+      - 'assets/authoring/fauna/livestock_close_coat/**'
+      - 'docs/assets/livestock_close_*'
       - 'docs/assets/early_wildlife_close_coat_*'
       - 'assets/authoring/magic/**'
       - 'docs/assets/magic_*'
@@ -67,6 +69,11 @@ jobs:
             /assets/authoring/magic/
             /assets/runtime/magic/
             /assets/authoring/fauna/close_coat/
+            /assets/authoring/fauna/livestock_close_coat/
+            /assets/runtime/fauna/Cattle_Refined_mobile.glb
+            /assets/runtime/fauna/Sheep_Refined_mobile.glb
+            /assets/runtime/fauna/DomesticGoat_Refined_mobile.glb
+            /docs/assets/livestock_close_coat_manifest.json
             /assets/runtime/fauna/close/
             /assets/runtime/food_stocks/Camp_Fruit_Nut_Ration.glb
             /assets/authoring/food_stocks/*camp_ration*
@@ -199,6 +206,13 @@ jobs:
           GODOT_BIN="$GODOT_BIN" bash assets/authoring/fauna/close_coat/run_close_coat_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/close-wildlife.log"
           grep -F "CLOSE_COAT_RUNTIME_PASS" "$RUNNER_TEMP/model-reports/close-wildlife.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/close-wildlife.log"; then exit 1; fi
+      - name: Same focused art lane -- exact livestock close models
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$GODOT_BIN" bash assets/authoring/fauna/livestock_close_coat/run_livestock_godot_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/close-livestock.log"
+          grep -F "LIVESTOCK_CLOSE_RUNTIME_PASS" "$RUNNER_TEMP/model-reports/close-livestock.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/close-livestock.log"; then exit 1; fi
       - name: Same focused art lane -- exact ration stock and profile
         shell: bash
         run: |

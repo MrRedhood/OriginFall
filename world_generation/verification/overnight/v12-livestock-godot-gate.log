@@ -1,0 +1,153 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (6 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Cattle_close.glb[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | DomesticGoat_close.glb[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | Sheep_close.glb[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | Cattle_Refined_mobile.glb[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | DomesticGoat_Refined_mobile.glb[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | Sheep_Refined_mobile.glb[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (6 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | Cattle_close.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  14% ] [90m[1mreimport[22m | DomesticGoat_close.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  28% ] [90m[1mreimport[22m | Sheep_close.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  42% ] [90m[1mreimport[22m | Cattle_Refined_mobile.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  57% ] [90m[1mreimport[22m | DomesticGoat_Refined_mobile.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  71% ] [90m[1mreimport[22m | Sheep_Refined_mobile.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  85% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (6 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVESTOCK_IMPORT_VERTS PAN-000026 5388 7494
+LIVESTOCK_IMPORT_VERTS PAN-000051 5362 8360
+LIVESTOCK_IMPORT_VERTS PAN-000052 5612 8360
+LIVESTOCK_IMPORTED_COUNTS_VERIFIED {'PAN-000026': (5388, 7494), 'PAN-000051': (5362, 8360), 'PAN-000052': (5612, 8360)}
+ANDROID_TEXTURE_IMPORT prepared_reimport 9 images 37748724 RGBA8 equivalent bytes 9437424 ETC2 upper bound bytes 0 actual compressed import bytes
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (9 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Cattle_close_Cattle_close_albedo.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | Cattle_close_Cattle_close_normal.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | Cattle_close_Cattle_close_roughness.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | DomesticGoat_close_DomesticGoat_close_albedo.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | DomesticGoat_close_DomesticGoat_close_normal.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | DomesticGoat_close_DomesticGoat_close_roughness.png[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | Sheep_close_Sheep_close_albedo.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | Sheep_close_Sheep_close_normal.png[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | Sheep_close_Sheep_close_roughness.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (9 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  80% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | Cattle_close_Cattle_close_albedo.png[39m[0m
+[  10% ] [90m[1mreimport[22m | Cattle_close_Cattle_close_normal.png[39m[0m
+[  20% ] [90m[1mreimport[22m | Cattle_close_Cattle_close_roughness.png[39m[0m
+[  30% ] [90m[1mreimport[22m | DomesticGoat_close_DomesticGoat_close_albedo.png[39m[0m
+[  40% ] [90m[1mreimport[22m | DomesticGoat_close_DomesticGoat_close_normal.png[39m[0m
+[  50% ] [90m[1mreimport[22m | DomesticGoat_close_DomesticGoat_close_roughness.png[39m[0m
+[  60% ] [90m[1mreimport[22m | Sheep_close_Sheep_close_albedo.png[39m[0m
+[  70% ] [90m[1mreimport[22m | Sheep_close_Sheep_close_normal.png[39m[0m
+[  80% ] [90m[1mreimport[22m | Sheep_close_Sheep_close_roughness.png[39m[0m
+[  90% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (9 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+ANDROID_TEXTURE_IMPORT verified_actual_etc2_files 9 images 37748724 RGBA8 equivalent bytes 9437424 ETC2 upper bound bytes 4719180 actual compressed import bytes
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVESTOCK_CLOSE_RUNTIME_PASS 3775 checks; skin_point_samples=94260; minimum_points_per_pose=281; max_close_vs_standard_skin_extent=1.00677259831919

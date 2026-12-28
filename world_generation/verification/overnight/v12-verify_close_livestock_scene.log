@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+LIVESTOCK_CLOSE_ACTUAL M:20261227:1 { "active": 9, "near": 3, "far": 6, "cached_packs": 5, "close": 1, "close_triangles": 7494, "close_pack_cached": true, "close_requests": 1, "pending_packs": 0 } hash=76cb567a124bd0ca984c2eb235bc96978b16ad784819a80a68a7c3815cd2a121 host_first_load_ms=276
+CLOSE_LIVESTOCK_SCENE checks=29 failures=0

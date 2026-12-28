@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "api": 24,
+  "abi": "x86_64",
+  "physical_android": false,
+  "emulator": true,
+  "originai_ref": "26bf6ce6ae60a06c50632ce0baa0c15527864532",
+  "apk_sha256": "7a8e597394dd26f3ab4e9cf2b0721d1cd0866716bb4fe26dfac0d0f8d484e2d6",
+  "expected_source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+  "generation_elapsed_s": 17.32,
+  "restore_elapsed_s": 15.746,
+  "initial_relief": {
+    "day": 0.0,
+    "grid_sha256": "373556d3616ffcae28b2c5b0342fd5897c75175888f8bf33d1a543c6d78c1d50",
+    "hash": "ef014485076c9c3bdeece3ab139ac7b6e8290f656f1baa78e7bad97618f2a32b",
+    "max_m": 10.5512552261353,
+    "min_m": -11.7285947799683,
+    "rendered_chunks": 4,
+    "sample_count": 2401,
+    "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+    "state_sequence": 8,
+    "triangles": 2048
+  },
+  "restored_relief": {
+    "day": 1.0,
+    "grid_sha256": "373556d3616ffcae28b2c5b0342fd5897c75175888f8bf33d1a543c6d78c1d50",
+    "hash": "2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca",
+    "max_m": 10.5512552261353,
+    "min_m": -11.7285947799683,
+    "rendered_chunks": 4,
+    "sample_count": 2401,
+    "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+    "state_sequence": 14,
+    "triangles": 2048
+  },
+  "ok": true,
+  "status": "runtime_verified",
+  "initial": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {},
+    "day": 0,
+    "geographic": {
+      "bound": true,
+      "mapped_chunks": 9,
+      "planet_seed": "42891",
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+      "validating": false
+    },
+    "hash": "ef014485076c9c3bdeece3ab139ac7b6e8290f656f1baa78e7bad97618f2a32b",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_generated_geographic_preview",
+    "schema": 1,
+    "sequence": 8,
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "day1": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {},
+    "day": 1,
+    "geographic": {
+      "bound": true,
+      "mapped_chunks": 9,
+      "planet_seed": "42891",
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+      "validating": false
+    },
+    "hash": "2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_generated_geographic_preview",
+    "schema": 1,
+    "sequence": 9,
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "day2": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {
+      "day": 1,
+      "generation": "1",
+      "hash": "2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca",
+      "pending_days": 0,
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691"
+    },
+    "day": 2,
+    "geographic": {
+      "bound": true,
+      "mapped_chunks": 9,
+      "planet_seed": "42891",
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+      "validating": false
+    },
+    "hash": "ebf3e2e7753c0e07ec417f9b65aeca39f0c96198cb6a13c7bc61b42ebe70fba2",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_generated_geographic_preview",
+    "schema": 1,
+    "sequence": 11,
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "restored": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {
+      "day": 1,
+      "generation": "1",
+      "hash": "2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca",
+      "pending_days": 0,
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691"
+    },
+    "day": 1,
+    "geographic": {
+      "bound": true,
+      "mapped_chunks": 9,
+      "planet_seed": "42891",
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+      "validating": false
+    },
+    "hash": "2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_generated_geographic_preview",
+    "schema": 1,
+    "sequence": 14,
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "save": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {
+      "day": 1,
+      "generation": "1",
+      "hash": "2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca",
+      "pending_days": 0,
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691"
+    },
+    "day": 1,
+    "geographic": {
+      "bound": true,
+      "mapped_chunks": 9,
+      "planet_seed": "42891",
+      "source_digest": "8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691",
+      "validating": false
+    },
+    "hash": "2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_generated_geographic_preview",
+    "schema": 1,
+    "sequence": 10,
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "total_pss_kib": 176589,
+  "elapsed_s": 55.896,
+  "scope": "Actual bounded local geographic mode on software emulator; no physical FPS or whole-planet integration claim"
+}

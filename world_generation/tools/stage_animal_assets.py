@@ -28,7 +28,7 @@ def main():
  assert adult_pack_count<=len(mapping)<=adult_pack_count+len(variants)
  # Separate lazy inspection packs never replace a regular animal pack.
  close=json.loads((project/'game/data/animal_close_bindings.json').read_text())
- names={'FAU-000029':'WildBoar','FAU-000030':'Deer','FAU-000031':'Rabbit'}
+ names={'FAU-000029':'WildBoar','FAU-000030':'Deer','FAU-000031':'Rabbit','PAN-000026':'Cattle','PAN-000051':'Sheep','PAN-000052':'DomesticGoat'}
  assert close['schema']==1 and set(close['animals'])==set(names)
  for id,name in names.items():
   e=close['animals'][id];key='close/'+name+'_close.glb'

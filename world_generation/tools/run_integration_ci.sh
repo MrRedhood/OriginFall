@@ -55,6 +55,8 @@ run native-citizen-reuse 300 'NATIVE_CITIZEN_REUSE' --script res://character_qa/
 run auto-actor-hook 120 'AUTO_ACTOR_HOOK' --script res://character_qa/verify_auto_actor_combined.gd
 run close-wildlife-runtime 120 'CLOSE_WILDLIFE_RUNTIME' --script res://character_qa/verify_close_wildlife_runtime.gd
 run close-wildlife-scene 300 'CLOSE_WILDLIFE_SCENE' --script res://character_qa/verify_close_wildlife_scene.gd
+run close-livestock-runtime 180 'CLOSE_LIVESTOCK_RUNTIME' --script res://character_qa/verify_close_livestock_runtime.gd
+run close-livestock-scene 300 'CLOSE_LIVESTOCK_SCENE' --script res://character_qa/verify_close_livestock_scene.gd
 run native-surface-material 180 'NATIVE_SURFACE_MATERIAL' --script res://character_qa/verify_native_surface_material.gd
 run native-generated-physical 360 'NATIVE_GENERATED_PHYSICAL' --script res://character_qa/verify_native_generated_physical_navigation.gd
 run native-generated-geography 600 'NATIVE_SEEDED_GEOGRAPHIC' --script res://character_qa/verify_native_generated_geographic_preview.gd

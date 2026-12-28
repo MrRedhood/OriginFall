@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "scope": "Measured Godot Android resource target PCK/ZIP, six GLBs vs three original regular GLBs; not APK size, load RAM or phone FPS.",
+  "api_minimum_preset": 24,
+  "sizes": {
+    "regular_pck_bytes": 4515284,
+    "regular_zip_bytes": 4511386,
+    "with_close_pck_bytes": 10796816,
+    "with_close_zip_bytes": 8392762
+  },
+  "pck_delta_bytes": 6281532,
+  "zip_delta_bytes": 3881376,
+  "actual_close_etc2_entries": [
+    {
+      "name": ".godot/imported/Cattle_close_Cattle_close_albedo.png-cbab83654f61315cf4c54019b315c3a4.etc2.ctex",
+      "uncompressed_bytes": 699116,
+      "zip_compressed_bytes": 358270
+    },
+    {
+      "name": ".godot/imported/Cattle_close_Cattle_close_roughness.png-6718119f9b59d84d64f97ec85b73e4e3.etc2.ctex",
+      "uncompressed_bytes": 174828,
+      "zip_compressed_bytes": 48514
+    },
+    {
+      "name": ".godot/imported/Cattle_close_Cattle_close_normal.png-c427cab0be0c96d86040452d9449adfc.etc2.ctex",
+      "uncompressed_bytes": 699116,
+      "zip_compressed_bytes": 385420
+    },
+    {
+      "name": ".godot/imported/Sheep_close_Sheep_close_albedo.png-e2da8440d7a13142c141fc182fc85cc6.etc2.ctex",
+      "uncompressed_bytes": 699116,
+      "zip_compressed_bytes": 362782
+    },
+    {
+      "name": ".godot/imported/Sheep_close_Sheep_close_roughness.png-273dff7c1bf57bfea288b173fa086126.etc2.ctex",
+      "uncompressed_bytes": 174828,
+      "zip_compressed_bytes": 34966
+    },
+    {
+      "name": ".godot/imported/Sheep_close_Sheep_close_normal.png-2287de7750a13498cc08a46b8d5d624c.etc2.ctex",
+      "uncompressed_bytes": 699116,
+      "zip_compressed_bytes": 410164
+    },
+    {
+      "name": ".godot/imported/DomesticGoat_close_DomesticGoat_close_albedo.png-e066e47a8e9b88a85e1f3f764cb5b7a4.etc2.ctex",
+      "uncompressed_bytes": 699116,
+      "zip_compressed_bytes": 342068
+    },
+    {
+      "name": ".godot/imported/DomesticGoat_close_DomesticGoat_close_roughness.png-1b7339add8134c450e7f7369851f5aea.etc2.ctex",
+      "uncompressed_bytes": 174828,
+      "zip_compressed_bytes": 18859
+    },
+    {
+      "name": ".godot/imported/DomesticGoat_close_DomesticGoat_close_normal.png-ee52f930a74510e0262bb11474a7bfe2.etc2.ctex",
+      "uncompressed_bytes": 699116,
+      "zip_compressed_bytes": 361711
+    }
+  ]
+}

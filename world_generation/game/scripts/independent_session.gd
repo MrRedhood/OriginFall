@@ -354,7 +354,7 @@ static func _payload_flora_revision(data:Dictionary,seed:int)->int:
 	if data.get("schema")==CULTIVATION_SCHEMA:
 		return flora if data.get("cultivation") is Dictionary and not data.cultivation.is_empty() else -1
 	if data.has("cultivation"):return -1
-	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK]:
+	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK,WorldFlora.FLORA_FOREST_STOCK]:
 		return flora if data.get("schema")==SUPPLEMENTAL_SCHEMA else -1
 	if flora==WorldFlora.FLORA_LEGACY and (data.get("schema")==LEGACY_SCHEMA or data.get("schema")==SCHEMA):return flora
 	return -1

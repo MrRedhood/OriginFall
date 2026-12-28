@@ -66,7 +66,7 @@ func run()->void:
 	catalog=Catalog.new();world=FixtureWorld.new()
 	check(catalog.valid,"valid production catalog")
 	check(prior.records.size()==49 and defs.records.slice(0,49)==prior.records,"49 predecessor rows unchanged exactly")
-	check(defs.records.size()==95 and report.recipe_station_coverage==486 and report.total_recipes==catalog.list_recipes().size() and report.actual_station_types==73,"46 terrestrial additions and 486/490 exact station recipes")
+	check(defs.records.size()==95 and report.recipe_station_coverage==496 and report.total_recipes==catalog.list_recipes().size() and report.actual_station_types==73,"46 terrestrial additions and 496/500 exact station recipes")
 	var prod=Production.new(catalog);var c=new_construction(prod,defs)
 	var unique:Dictionary={}
 	for d in defs.records:

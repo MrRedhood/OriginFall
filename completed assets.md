@@ -4792,3 +4792,5 @@ Distinct age-specific visual models and motions; no additional simulated people 
 | ✅ | PFS-000104 | Camp fruit-and-nut ration stock | [Verified original Blender visual and canonical resource mapping](docs/assets/camp_fruit_nut_ration_status.md) |
 
 ✅ Existing five founder R0 appearances refined (Om, Mira, Ananya, Kavya, Ishita): individually shaped original heads, skin/hair PBR, same citizen IDs, clothed bodies, skeletons, clips and existing R1 tier. No new primary asset count. [Source and verification](docs/assets/founder_refinement.md).
+
+✅ Existing cattle PAN-000026, sheep PAN-000051 and domestic goat PAN-000052: dedicated close-inspection coat/shape/PBR improvements; original R0/R1 packs, identity and all 15 clips retained; no new primary count. [Source and QA](docs/assets/livestock_close_coat.md).

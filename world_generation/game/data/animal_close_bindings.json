@@ -24,6 +24,30 @@
       "mesh": "FAU-000031_R0C",
       "triangles": 8172,
       "size": 2396064
+    },
+    "PAN-000026": {
+      "repository_path": "assets/runtime/fauna/close/Cattle_close.glb",
+      "path": "res://animal_assets/close/Cattle_close.glb",
+      "sha256": "493af5330a1b0fc8ff16bea211c479cabff865d2810954ca8672d38c3343f592",
+      "mesh": "PAN-000026_R0C",
+      "triangles": 7494,
+      "size": 2128692
+    },
+    "PAN-000051": {
+      "repository_path": "assets/runtime/fauna/close/Sheep_close.glb",
+      "path": "res://animal_assets/close/Sheep_close.glb",
+      "sha256": "608708f7355f568bd48b170ed6fa306541bb6e9086374715442ae8c49e2ecd5f",
+      "mesh": "PAN-000051_R0C",
+      "triangles": 8360,
+      "size": 2375492
+    },
+    "PAN-000052": {
+      "repository_path": "assets/runtime/fauna/close/DomesticGoat_close.glb",
+      "path": "res://animal_assets/close/DomesticGoat_close.glb",
+      "sha256": "cc25dd6a475897b1ac3356b928f611252f85a73baab331833a550bf6818222d8",
+      "mesh": "PAN-000052_R0C",
+      "triangles": 8360,
+      "size": 2117060
     }
   }
 }

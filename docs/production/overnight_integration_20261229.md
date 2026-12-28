@@ -709,3 +709,104 @@ from actual rendered chunks; fixture validates observed triangle count
 and new post-day2 sequence on restore. Actual new APK/emulator matrix
 pending after v11 publication. Full catalog remains 4,240 primary
 visual IDs and 490 canonical production recipes in this commit.
+
+V11 hosted independent preview workflow 52380061007 verified actual API35
+ARM64-translated (newer libndk_translation, x86_64 guest, not hardware),
+API24 and API30 x86_64 and API30 ARMv7-translated. API35 actual 25/25
+chunks, 43 animal entities/9 rendered, 1,280 plant entities, zero missing
+packs, exact opaque screenshot black fraction0.0, 653,320 KiB total PSS,
+69.959s startup; p95 185ms is initial software-emulator sample only.
+CI-only first-run tutorial state verified, real menu taps then actual
+world. Legacy API30 ARM64 repeatedly fails process launch; prior crash
+trace identified its SIMD decoder in the system translator. Keep exact
+failure receipt in verification, and explicit diagnostic
+`run_android_runtime_matrix.sh 30 <checked-apks-dir> <report-dir> arm64-v8a`.
+Use the now actually working newer guest as regular ARM64-translated
+gate rather than repeat a redundant known incompatible old translator on
+every push. Mandatory API24 x86, API30 x86/ARMv7 and API35 ARM64 remain
+strict, no success flags or hidden physical-device claim. V11 native
+host integration 52380060999 green and focused art 52380060895 green
+with 72,331 actual founder import/rig checks.
+
+### V11 actual Android results; V12 civilian economy and livestock candidate
+V11 strict independent coding 52380060898 actual all 146 classified tests
+passed, including corrected terrain and intentional primary-nav touch
+targets; native host 52380060999 passed. V11 integrated APK build and
+actual API24 and translated API30 ARMv7 runtime 52380061027 passed.
+Generated API24 seed42891 had real mesh receipt: 2,401 nonflat source
+samples, 4 loaded chunks/2,048 triangles, same height grid SHA373556…
+and source after exact day1 save/day2/restore, post-day2 new receipt
+sequence14; 176,589 KiB PSS, generate17.320s, restore15.746s.
+Ordinary native API24 software x86 close sample 17.85 process FPS,
+174,552 KiB; API30 translated ARMv7 actual 55.87 process FPS,
+375,008 KiB, p95 26.166ms, 9,961 submitted primitives/67 calls.
+Prior v10 translated sample 30.01, 15,489 primitives/73 calls; different
+runs, emulator load varies, no physical FPS or causal speed claim.
+New integrated API35 ARM64 translator reached actual real menu, registered
+both native classes, created five founders, completed day1 exact native
+hash and saved checkpoint before adb broad logcat read exited255
+amid Play-service log storm. No full restore receipt, so runtime cell
+failed, not passed. V12 fixes observation transport using process-filtered
+main/crash logcat where supported, bounded retry and API24 fallback,
+strict PID, exact JSON and fail after all reads fail; preserves actual
+intermediate receipts on failures. 14/14 helper tests, actual retry in CI
+pending. New independent preview regular API35 ARM64 acceptance remains
+strict; older API30 ARM64 legacy translator failure is retained.
+
+V12 includes seven existing wild-stock flora species (fig, tamarind,
+passion fruit, Brazil/macadamia nut, ebony, giant sequoia) with exact
+source-specific eligible habitats, finite real resource collection,
+growth/regrowth, actual older rev0–4 compatibility; 80,275 isolated
+actual Godot assertions. No coast redwood artificially placed in
+unsuitable terrain. 10 real Stone Age recipes: five fruit-drying, three
+regional nut rations, two timber fuel alternatives -> 500 authored
+recipes, 342 products, 283 external leaf IDs, no cycles. Exact older
+catalog fixture up through490, 500 recipe transactions, actual generated
+rev4 scene completed all10 with legitimate finite gathered raw stocks,
+exact Day20 save/replay, 275 new checks; 599 construction and209 station
+checks, 496/500 actual station association, 4 still unavailable; no
+invented stock or unlock.
+
+Independent settlement Needs read-only owner projection, construction
+material shortages and blocked/paused production, actual exact job/site
+navigation, no fabricated population/financial state, bounded16 rows,
+actual 126/126 root tests incl physical touch targets; full HUD751,
+theme432, actual construction599 root. Existing livestock finite
+managed admission receipt feed only when actor reaches its persisted
+home (within6m), actual movement and child home inherited. No player
+purchase/admission gameplay invented. Actual real survival20 and
+animal ecology conservation exact hash8c13b08d… pass.
+
+Three existing livestock close R0C variants: cattle7,494, sheep8,360,
+goat8,360 tris, original regular R0/R1 models and all15 native action
+clips/25 bone rig exact. Separate original packed Blender sources, PBR
+maps and matched actual source renders. 17,824 total local asset checks,
+94,260 CPU-skinned points; actual Android-target resource pack increase
+6,281,532 PCK /3,881,376 ZIP bytes, 9 ETC2 mipmaps4,719,180 bytes.
+Root exact runtime-only focused art gate actual3,775 checks passes,
+plus presenter132/132, actual managed fixture selected scene29/29 and
+original wild close57/57. Only one actual selected nearby adult detail
+model, no eager packs; full staged primary visual registry remains4,240
+(no duplicate count). Actual new Android export/renderer acceptance
+after publication; new staged 185 unique asset packs, 339,185,200 raw
+GLB bytes (citizen packs separately),211 runtime files,21 icon atlases.
+
+V12 combined source stage final targeted real host tests verified:
+Needs126, theme432, HUD751, regional recipe275, new forest stock24,192
+and UI16, profiles2,510, animal survival20/ecology exact conservation,
+close livestock132+scene29 and old wildlife57, construction599, station209,
+all500 recipes and exact additive save migration hash c8138487…;
+clean second editor import. Initial local staging omitted QA-only station
+report and the new rev5 fixtures; fixed by including exact checked payload
+files before verification. First local editor profiler directory diagnostic
+resolved in disposable test data, final clean import has no script errors.
+Raw logs in verification/overnight/v12-*. Actual independent catalogs
+2,370 resources, 500 recipes (120 Stone Age,380 across other eras as detailed in
+the exhaustive receipt), 342 products, 0 dependency cycles. Primary
+visual count remains4,240; refinement rows marked individually in both
+asset trackers. OriginAI optional actual movement observer was separately
+published at d2733e16da0f4181b0cb6820fcac3ef57b93c69a, 321 Rust tests
+passed/2 existing ignored, C++3/3, 2064 exports, real native consumer
+and full official host benchmark gate exit0. This OriginFall commit
+remains pinned to previously verified route ABI26bf6ce; actual observed
+movement frontend is next separate integrated candidate, not claimed here.

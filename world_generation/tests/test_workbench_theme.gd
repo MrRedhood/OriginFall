@@ -22,7 +22,7 @@ func button_layout(container:Control,viewport:Rect2)->void:
 			ck(viewport.encloses(r),"button beyond viewport: "+child.text+str(r))
 			# Current full-screen mobile HUD deliberately uses 54px for
 			# prominent top navigation. Keep other compact controls strict.
-			if child.text in ["Map","Menu","Status"]:
+			if child.text in ["Map","Menu","Status"] or child.name=="WorldHUDNeeds":
 				ck(r.size.y>=44 and r.size.y<=56,"primary mobile navigation touch target: "+child.text+str(r))
 			else:ck(r.size.y>=24 and r.size.y<=48,"world button compact: "+child.text+str(r))
 			for previous in visible_buttons:

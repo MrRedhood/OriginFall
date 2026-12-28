@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "api": 24,
+  "emulator_gpu_request": "swangle",
+  "guest_opengles_version_property": "",
+  "apk_abi": "x86_64",
+  "device_primary_abi": "x86_64",
+  "device_abis": [
+    "x86_64",
+    "x86"
+  ],
+  "native_bridge": "0",
+  "emulator": true,
+  "translated_execution": false,
+  "physical_android": false,
+  "apk_sha256": "7a8e597394dd26f3ab4e9cf2b0721d1cd0866716bb4fe26dfac0d0f8d484e2d6",
+  "originai_ref": "26bf6ce6ae60a06c50632ce0baa0c15527864532",
+  "ok": true,
+  "status": "runtime_verified",
+  "initial": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {},
+    "day": 0,
+    "hash": "b08f434cd1bdf16b6d1e58bd77beb0c4a96c5bd416c55ed6942a7363f1113833",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "inspect_close": false,
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_canonical_preview",
+    "schema": 1,
+    "sequence": 5,
+    "status": "Five founders arrive without supplies \u2022 voluntary camp planning enabled",
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "day1": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {},
+    "day": 1,
+    "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "inspect_close": false,
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_canonical_preview",
+    "schema": 1,
+    "sequence": 6,
+    "status": "Completed-day native view \u2022 5 represented, 0 unsupported",
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "day2": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {
+      "day": 1,
+      "generation": "1",
+      "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+      "pending_days": 0
+    },
+    "day": 2,
+    "hash": "0fe85060572a2a4388a23532d9fd8bd5caaf7ad5bf9a4a9c5ee510b16f757a93",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "inspect_close": false,
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_canonical_preview",
+    "schema": 1,
+    "sequence": 8,
+    "status": "Completed-day native view \u2022 5 represented, 0 unsupported",
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "restored": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {
+      "day": 1,
+      "generation": "1",
+      "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+      "pending_days": 0
+    },
+    "day": 1,
+    "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "inspect_close": false,
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_canonical_preview",
+    "schema": 1,
+    "sequence": 9,
+    "status": "Completed-day native view \u2022 5 represented, 0 unsupported",
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "inspected": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {
+      "day": 1,
+      "generation": "1",
+      "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+      "pending_days": 0
+    },
+    "day": 1,
+    "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "inspect_close": true,
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_canonical_preview",
+    "schema": 1,
+    "sequence": 11,
+    "status": "Completed-day native view \u2022 5 represented, 0 unsupported",
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "frame_observation": {
+    "day": 1.0,
+    "draw_calls": 67.0,
+    "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+    "mean_interval_ms": 56.0308661971831,
+    "p50_interval_ms": 55.087,
+    "p95_interval_ms": 74.371,
+    "p99_interval_ms": 93.245,
+    "process_frames_per_second": 17.8473057418176,
+    "rendered_primitives": 9961.0,
+    "renderer": "gl_compatibility",
+    "sample_cap_reached": false,
+    "sample_count": 142,
+    "scope": "Observed Godot process-frame intervals; not physical screen present timing",
+    "static_memory_bytes": 95153008.0,
+    "window_ms": 8002.212
+  },
+  "save": {
+    "buttons": {
+      "+1 day": [
+        83,
+        79
+      ],
+      "Inspect": [
+        297,
+        79
+      ],
+      "Load": [
+        427,
+        79
+      ],
+      "Menu": [
+        471,
+        79
+      ],
+      "Save": [
+        386,
+        79
+      ]
+    },
+    "canonical_extension": true,
+    "checkpoint_receipt": {
+      "day": 1,
+      "generation": "1",
+      "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+      "pending_days": 0
+    },
+    "day": 1,
+    "hash": "7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53",
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "inspect_close": false,
+    "names": [
+      "Ananya",
+      "Ishita",
+      "Kavya",
+      "Mira",
+      "Om"
+    ],
+    "os": "Android",
+    "pending_days": 0,
+    "population": 5,
+    "renderer": "gl_compatibility",
+    "scene": "native_canonical_preview",
+    "schema": 1,
+    "sequence": 7,
+    "status": "Saved completed day 1; time paused",
+    "terrain_chunks": 4,
+    "terrain_expected": 4,
+    "terrain_matches_plan": true,
+    "terrain_pending": 0,
+    "visual_nodes": 1,
+    "workforce_extension": true
+  },
+  "total_pss_kib": 174552,
+  "elapsed_s": 34.071,
+  "test_path": "actual APK install and adb menu/touch -> five canonical founders -> advance day -> save -> advance -> restore same native hash"
+}

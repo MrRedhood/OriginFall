@@ -185,6 +185,33 @@ const WILD_STOCK_DENSITY:=.08
 const WILD_STOCK_DENSITY_SALT:=437
 const WILD_STOCK_PICK_SALT:=438
 
+## Revision 5: named wild fruit/nut forest stock plus distinctive tall
+## conifers. Extra fields add minimum altitude and required named forest
+## membership. The original
+## shared envelope schema remains unchanged for published rev3/rev4.
+const FOREST_STOCK_RULES_REV5=[
+	[16,[4,5,23],[1,5],["seasonal loam","humid weathered soil","alluvial loam"],18.0,34.0,.34,.86,1700.0,4.0,.34,0.0,false], # Wild tropical fig
+	[19,[4,23],[5,4],["seasonal loam","alluvial loam"],20.0,36.0,.22,.66,1300.0,5.0,.30,0.0,false], # Tamarind
+	[24,[5,6,23],[1,2,5],["humid weathered soil","forest loam","alluvial loam"],15.0,29.0,.42,.85,1600.0,2.0,.35,0.0,true], # Passion fruit woodland vine
+	[36,[5],[1],["humid weathered soil"],22.0,33.0,.55,.92,900.0,8.0,.42,0.0,true], # Brazil nut
+	[38,[5,6],[1,2],["humid weathered soil","forest loam"],17.0,28.0,.48,.86,1000.0,3.0,.38,0.0,true], # Macadamia
+	[169,[4,5,23],[1,5],["seasonal loam","humid weathered soil","alluvial loam"],20.0,34.0,.33,.76,1500.0,6.0,.35,0.0,true], # Ebony
+	[193,[6,7],[2,3],["forest loam","acidic forest soil"],0.0,16.0,.48,.87,2600.0,-28.0,.35,1100.0,true] # Giant sequoia, montane
+]
+const FOREST_STOCK_DENSITY:=.07
+const FOREST_STOCK_DENSITY_SALT:=439
+const FOREST_STOCK_PICK_SALT:=440
+
+static func forest_stock_number(number:int)->bool:
+	for rule in FOREST_STOCK_RULES_REV5:
+		if rule[0]==number:return true
+	return false
+
+static func forest_stock_winter_min(number:int)->float:
+	for rule in FOREST_STOCK_RULES_REV5:
+		if rule[0]==number:return float(rule[9])
+	return INF
+
 static func wild_stock_number(number:int)->bool:
 	for rule in WILD_STOCK_RULES_REV4:
 		if rule[0]==number:return true
@@ -211,6 +238,9 @@ func regional_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
 func wild_stock_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
 	return _regional_rules_eligible(sample,latitude,WILD_STOCK_RULES_REV4)
 
+func forest_stock_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	return _regional_rules_eligible(sample,latitude,FOREST_STOCK_RULES_REV5)
+
 func _regional_rules_eligible(sample:Dictionary,latitude:float,rules:Array)->Array[int]:
 	var allowed:Array[int]=[]
 	if sample.get("water","")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity","")!="none":return allowed
@@ -225,10 +255,15 @@ func _regional_rules_eligible(sample:Dictionary,latitude:float,rules:Array)->Arr
 	for rule in rules:
 		if int(sample.get("landform_id",-1)) not in rule[1] or int(sample.get("biome",-1)) not in rule[2] or str(sample.get("soil_type","")) not in rule[3]:continue
 		if annual<rule[4] or annual>rule[5] or wet<rule[6] or wet>rule[7] or altitude>rule[8] or winter<rule[9] or fertility<rule[10]:continue
+		if rule.size()>11:
+			if altitude<float(rule[11]):continue
+			if bool(rule[12]) and (not sample.get("forest_id") is int or int(sample.forest_id)<=0):continue
 		allowed.append(int(rule[0]))
 	return allowed
 
 static func supplemental_contract(revision:int=1)->String:
+	if revision==5:
+		return JSON.stringify({"revision":5,"algorithm":"revision4_empty_16m_grid_v1","parent_contract":supplemental_contract(4),"added_rules":FOREST_STOCK_RULES_REV5,"density":FOREST_STOCK_DENSITY,"density_salt":FOREST_STOCK_DENSITY_SALT,"pick_salt":FOREST_STOCK_PICK_SALT,"daily_dormancy_policy":"regional_forest_stock_climate_v1","automatic_admission":"legacy_then_revision2_then_revision3_then_revision4_then_revision5"}, "",true,true).sha256_text()
 	if revision==4:
 		return JSON.stringify({"revision":4,"algorithm":"revision3_empty_16m_grid_v1","parent_contract":supplemental_contract(3),"added_rules":WILD_STOCK_RULES_REV4,"density":WILD_STOCK_DENSITY,"density_salt":WILD_STOCK_DENSITY_SALT,"pick_salt":WILD_STOCK_PICK_SALT,"daily_dormancy_policy":"regional_wild_stock_winter_v1","automatic_admission":"legacy_then_revision2_then_revision3_then_revision4"}, "",true,true).sha256_text()
 	if revision==3:
@@ -241,6 +276,10 @@ static func supplemental_contract(revision:int=1)->String:
 	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 
 func supplemental_flora_eligible(sample:Dictionary,latitude:float,revision:int=1)->Array[int]:
+	if revision==5:
+		var prior:=supplemental_flora_eligible(sample,latitude,4)
+		prior.append_array(forest_stock_flora_eligible(sample,latitude))
+		return prior
 	if revision==4:
 		var prior:=supplemental_flora_eligible(sample,latitude,3)
 		prior.append_array(wild_stock_flora_eligible(sample,latitude))

@@ -34,15 +34,33 @@ def pid():
     tokens=x.split()
     return tokens[0] if len(tokens)==1 and tokens[0].isdigit() else ""
 
+_pid_filter_supported=None
 def logs_for_pid(pid_value):
-    # threadtime has PID in column three; do not rely on newer logcat --pid support.
-    text=adb("logcat","-d","-v","threadtime","-t","4000",timeout=30)
-    selected=[]
-    for line in text.splitlines():
-        parts=line.split()
-        if len(parts)>=5 and parts[2]==pid_value:
-            selected.append(line)
-    return "\n".join(selected)
+    # API28+ logcat supports a process filter; use it to avoid unrelated
+    # Play-service log storms in newer CI guests. Retain the API24 exact
+    # threadtime-PID fallback. Only a successful actual read supplies data.
+    # https://android.googlesource.com/platform/system/core/+/refs/heads/pie-gsi/logcat/logcat.cpp
+    global _pid_filter_supported
+    if not isinstance(pid_value,str) or not pid_value.isdigit():raise ValueError("Invalid observed application PID")
+    if _pid_filter_supported is None:
+        try:_pid_filter_supported=int(getprop("ro.build.version.sdk"))>=28
+        except (ValueError,RuntimeError,subprocess.TimeoutExpired):_pid_filter_supported=False
+    broad=("logcat","-d","-v","threadtime","-t","4000")
+    filtered=("logcat","-b","main","-b","crash","-d","-v","threadtime",f"--pid={pid_value}")
+    attempts=(filtered,filtered,broad) if _pid_filter_supported else (broad,broad,("logcat","-d","-v","threadtime","-t","2000"))
+    last_error=None
+    for command in attempts:
+        try:
+            text=adb(*command,timeout=30)
+            selected=[]
+            for line in text.splitlines():
+                parts=line.split()
+                if len(parts)>=5 and parts[2]==pid_value:selected.append(line)
+            return "\n".join(selected)
+        except (RuntimeError,subprocess.TimeoutExpired) as exc:
+            last_error=exc
+            time.sleep(.2)
+    raise RuntimeError(f"ADB logcat observation failed after {len(attempts)} bounded attempts: {last_error}")
 
 def markers(lines, marker):
     found=[]

@@ -591,6 +591,13 @@ func _refresh_jobs()->void:
 	_jobs=[]
 	var jobs:Variant=_production_view.jobs_snapshot(ProductionViewSource.MAX_JOBS)
 	if ProductionViewSource.valid_jobs(jobs):_jobs=jobs.rows
+	# A queue link can identify an older active job beyond the recent-history
+	# page. Keep that validated exact selection without increasing the cap.
+	if not _current_job.is_empty() and not _jobs.any(func(j):return j.id==_current_job):
+		var exact:Variant=_production_view.job_snapshot(_current_job)
+		if ProductionViewSource.valid_job(exact,_current_job) and exact.row.status in ["running","blocked_output"]:
+			if _jobs.size()>=ProductionViewSource.MAX_JOBS:_jobs.pop_back()
+			_jobs.push_front(exact.row)
 	var i:=_fill(_job_picker,_jobs,_current_job,func(j):return str(j.id)+" • "+str(j.status)+" "+str(j.elapsed_hours)+" h","No production history")
 	_current_job=str(_jobs[i].id) if i>=0 else ""
 	_refresh_job_detail()
@@ -700,5 +707,23 @@ func select_active_job(id:String)->bool:
 	for i in _jobs.size():
 		if str(_jobs[i].id)==id:_job_picker.select(i);_select_job(i);return true
 	return false
+# Read-only navigation from a current world's live needs queue.
+# No project/recipe start, crew assignment or dispatch happens here.
+func focus_queue_item(kind:String,id:String)->bool:
+	if not _guard_binding():return false
+	if kind=="project":
+		var b:Dictionary=_authority.get_instance(id)
+		if b.is_empty() or b.status=="cancelled":return false
+		refresh()
+		if not select_building_instance(id):return false
+		_switch_tab(1);return true
+	if kind!="job":return false
+	var exact:Variant=_production_view.job_snapshot(id)
+	if not ProductionViewSource.valid_job(exact,id):return false
+	if exact.row.status not in ["running","blocked_output"]:return false
+	_current_job=id;refresh()
+	if not select_active_job(id):return false
+	_switch_tab(2);return true
+
 func shown_state()->Dictionary:
 	return {"definition":_current_def,"instance":_current_instance,"recipe":_current_recipe,"job":_current_job,"message":_last_message,"ok":_last_ok}

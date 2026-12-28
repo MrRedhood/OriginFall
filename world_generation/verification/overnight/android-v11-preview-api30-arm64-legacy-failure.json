@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "api": 30,
+  "emulator_gpu_request": "swangle",
+  "guest_opengles_version_property": "196609",
+  "device_model": "sdk_gphone_x86_64",
+  "device_primary_abi": "x86_64",
+  "device_abis": [
+    "x86_64",
+    "x86",
+    "arm64-v8a",
+    "armeabi-v7a",
+    "armeabi"
+  ],
+  "apk_abi": "arm64-v8a",
+  "native_bridge": "libndk_translation.so",
+  "translated_execution": true,
+  "emulator": true,
+  "physical_android": false,
+  "ok": false,
+  "status": "failed",
+  "error": "Installed developer preview did not retain a process after launch; inspect startup logcat and package ABI receipts"
+}

@@ -374,8 +374,8 @@ func _patch_plant_candidates(t:Vector2i,k:String)->Array:
 	# supplemental plants, even when the bounded patch is already full.
 	candidates.sort_custom(func(a,b):
 		var added_a:bool=bool(a.get("supplemental",false));var added_b:bool=bool(b.get("supplemental",false))
-		var rank_a:=3 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if a.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_a else 0
-		var rank_b:=3 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if b.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_b else 0
+		var rank_a:=4 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if a.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_a else 0
+		var rank_b:=4 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if b.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_b else 0
 		return rank_a<rank_b if rank_a!=rank_b else str(a.id)<str(b.id))
 	return candidates
 
@@ -397,9 +397,10 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 	var moisture:float=float(sample.get("soil_moisture",sample.moisture))
 	var season:int=int(climate.get("season_slot",-1))
 	var light:float=float(climate.get("daylight_hours",12.0))
-	var tropical:bool=form in TROPICAL_FORMS
+	var forest_revision:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_FOREST_STOCK
+	var tropical:bool=form in TROPICAL_FORMS or (forest_revision and asset in ["PLT-000016","PLT-000019","PLT-000024"])
 	var warm_annual:bool=p.annual and form in WARM_ANNUAL_FORMS
-	var wild_revision:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_WILD_STOCK
+	var wild_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_WILD_STOCK
 	var cold_berry:bool=wild_revision and asset in ["PLT-000006","PLT-000012","PLT-000013","PLT-000014"]
 	var minimum:float=5.0
 	if warm_annual:minimum=10.0
@@ -426,6 +427,9 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
 		if wild_revision and WorldFlora.HabitatRules.wild_stock_number(plant_number):
 			var winter_min:float=WorldFlora.HabitatRules.wild_stock_winter_min(plant_number)
+			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
+		if forest_revision and WorldFlora.HabitatRules.forest_stock_number(plant_number):
+			var winter_min:float=WorldFlora.HabitatRules.forest_stock_winter_min(plant_number)
 			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
 	var viable:=true
 	# Warm annual/tropical freezing exposure counts as stress; existing
@@ -543,10 +547,10 @@ func _mobility(a:Dictionary,pr:Dictionary,sample:Dictionary)->float:
 		if bool(climate.get("storm",false)):factor*=.8
 	return clampf(factor,.08,1.0)
 
-func _move(a:Dictionary,pr:Dictionary,bearing:float,fast:bool,action:String)->bool:
+func _move(a:Dictionary,pr:Dictionary,bearing:float,fast:bool,action:String,max_distance:float=INF)->bool:
 	var sample:Dictionary=world.sample(a.lat,a.lon,180+tick/DAY_TICKS)
 	var speed:float=(pr.run_mps if fast else pr.walk_mps)*_mobility(a,pr,sample)
-	var dist:=speed*TICK_SECONDS
+	var dist:=minf(speed*TICK_SECONDS,max_distance)
 	for turn in [0.0,.55,-.55,1.1,-1.1,PI]:
 		var b:float=bearing+turn
 		var p:Array=world.geodesic(a.lat,a.lon,dist*sin(b),dist*cos(b))
@@ -655,9 +659,15 @@ func _carcass_access(a:Dictionary,pr:Dictionary,b:Dictionary,q:Dictionary)->bool
 
 func _feed(a:Dictionary,pr:Dictionary,near:Array)->bool:
 	if a.owner!="" and managed_feed.get(a.owner,0)>0:
-		var request:=_feeding_request(a,maxi(1,int(pr.mass/8.0)+1))
-		var take:=mini(int(managed_feed[a.owner]),request)
-		managed_feed[a.owner]-=take;a.hunger=maxi(0,a.hunger-_relief(120,take,request));a.action="eat";event_counts.feeding+=1;return true
+		# Existing managed receipt owns one finite ration at the actor's
+		# persisted home anchor, not a carried/teleporting food supply.
+		var distance:float=world.distance_m(a.lat,a.lon,a.home_lat,a.home_lon)
+		if distance<=6.0:
+			var request:=_feeding_request(a,maxi(1,int(pr.mass/8.0)+1))
+			var take:=mini(int(managed_feed[a.owner]),request)
+			managed_feed[a.owner]-=take;a.hunger=maxi(0,a.hunger-_relief(120,take,request));a.action="eat";event_counts.feeding+=1;return true
+		if _move(a,pr,_bearing(a,a.home_lat,a.home_lon),false,"walk",distance):return true
+		# If blocked, the existing local forage path remains available.
 	if pr.diet in ["predator","omnivore","scavenger"]:
 		for row in near:
 			var b:Dictionary=entities[row.id]
@@ -895,6 +905,10 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 		var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
 		var child:=_new_actor(id,profiles[canonical],parent.lat,parent.lon,parent.owner,rng,true,spec.sex)
 		child.erase("lifecycle")
+		# Managed newborns share the existing herd ration location, rather
+		# than implicitly creating a second home/feed point at each birth.
+		if parent.owner!="":
+			child.home_lat=parent.home_lat;child.home_lon=parent.home_lon
 		child.mother_id=parent.id if parent.sex=="female" else proposal.get("partner_id","")
 		child.father_id=parent.id if parent.sex=="male" else proposal.get("partner_id","")
 		child.age_days=0;child.life_stage="juvenile";child.birth_day=day
@@ -1425,10 +1439,14 @@ func _daily_actor(a:Dictionary)->void:
 	var nursed:bool=cared and a.action=="nurse"
 	# An elapsed day permits at most eight local feeding opportunities, using
 	# finite plant/carcass/plankton/managed stock. No free aggregate intake.
+	# One existing bounded coarse travel attempt toward the actual ration
+	# anchor per elapsed day; never convert unavailable/distant stock to food.
+	if a.hunger>=220 and a.owner!="" and managed_feed.get(a.owner,0)>0 and world.distance_m(a.lat,a.lon,a.home_lat,a.home_lon)>6.0:
+		_move_daily(a,pr,a.home_lat,a.home_lon)
 	for attempt in range(8):
 		if a.hunger<220:break
 		var target:=_nearest_forage(a,pr)
-		if pr.diet in ["grazer","detritivore","insect_or_nectar","omnivore"] and not target.is_empty() and target.distance>4:
+		if managed_feed.get(a.owner,0)<=0 and pr.diet in ["grazer","detritivore","insect_or_nectar","omnivore"] and not target.is_empty() and target.distance>4:
 			_move_daily(a,pr,target.lat,target.lon)
 		var nearby:=_nearby(a,180)
 		if pr.diet in ["predator","omnivore"] and a.owner=="":

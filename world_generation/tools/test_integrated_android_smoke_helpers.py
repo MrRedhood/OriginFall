@@ -85,6 +85,19 @@ class RuntimeMatrixTests(unittest.TestCase):
         with patch.object(common,"shell") as sh:
             self.assertIsNone(common.prepare_ci_immersive_confirmation(24))
             sh.assert_not_called()
+    def test_pid_logcat_recovers_transient_read_without_inventing_markers(self):
+        ours='12-28 20:47:15.713  3314  3439 I godot : ORIGINFALL_NATIVE_STATE {"day":1}'
+        other='12-28 20:47:15.721  1250  3993 W PlatformConfigurator : unrelated'
+        with patch.object(common,"_pid_filter_supported",None),patch.object(common,"getprop",return_value="35"),patch.object(common,"adb",side_effect=[RuntimeError("adb logcat failed (255)"),ours+"\n"+other]) as adb_mock,patch.object(common.time,"sleep"):
+            self.assertEqual(common.logs_for_pid("3314"),ours)
+            self.assertIn("--pid=3314",adb_mock.call_args_list[0].args)
+            self.assertEqual(common.markers(ours,"ORIGINFALL_NATIVE_STATE "),[{"day":1}])
+        with patch.object(common,"_pid_filter_supported",None),patch.object(common,"getprop",return_value="24"),patch.object(common,"adb",side_effect=[RuntimeError("transient"),ours+"\n"+other]) as adb_mock,patch.object(common.time,"sleep"):
+            self.assertEqual(common.logs_for_pid("3314"),ours)
+            self.assertNotIn("--pid=3314",adb_mock.call_args_list[0].args)
+        with patch.object(common,"_pid_filter_supported",True),patch.object(common,"adb",side_effect=RuntimeError("unavailable")) as adb_mock,patch.object(common.time,"sleep"):
+            with self.assertRaises(RuntimeError):common.logs_for_pid("3314")
+            self.assertEqual(adb_mock.call_count,3)
     def test_actual_png_world_band_parser(self):
         def chunk(tag,data):
             return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data)&0xffffffff)

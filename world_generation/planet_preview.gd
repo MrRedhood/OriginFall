@@ -106,6 +106,9 @@ var repair_dialog:ConfirmationDialog
 var pending_gather:Dictionary={}
 var selected_natural_id:=""
 var workshop_dirty:=true
+var _needs_revision:=0
+var _needs_cache_key:Array=[]
+var _needs_cache:Dictionary={}
 var workshop_view_wait:=false
 var workshop_last_day:=-1
 var ui_root:Control
@@ -281,6 +284,7 @@ func _ready()->void:
 		var completed_day:int=int(living.ecology.tick)/21600 if living.ecology!=null else 0
 		return {"speed":living.game_speed,"day":completed_day,"message":living.message,"calendar_target":living.calendar_target,"calendar_pending":living.calendar_target>completed_day})
 	hud_layout.configure_observation(_frame_observation_snapshot)
+	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target)
 	hud_layout.configure_stocks(func():
 		var values:Dictionary={}
 		if workshop==null or not workshop.ready:return values
@@ -944,6 +948,33 @@ func _setup_workshop()->void:
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
+# Cache copied owner projections by world, revision and completed day.
+# UI polling asks only a cheap readiness/epoch check on an unchanged day.
+func _settlement_needs_view()->Dictionary:
+	if workshop==null or not workshop.ready or living==null or not living.ready_for_life or living.focus_job!=null or living.world!=world or worker!=null:
+		return {"ok":false,"reason":"Workshop preparing. Settle a local area first."}
+	if not workshop.synchronized(_current_game_day()):
+		return {"ok":false,"reason":"Workshop advancing. Wait for its completed game day."}
+	var owner=workshop.construction
+	var owner_key:=str(owner.get_instance_id())+":"+str(owner.view_binding_revision())
+	var key:Array=[owner_key,owner.current_day(),_needs_revision,workshop_dirty]
+	if key!=_needs_cache_key:
+		_needs_cache=owner.settlement_needs_snapshot()
+		_needs_cache["owner_key"]=owner_key;_needs_cache_key=key
+	return _needs_cache
+
+func _open_needs_target(owner_key:String,kind:String,id:String)->bool:
+	var view:=_settlement_needs_view()
+	if not view.get("ok",false) or view.get("owner_key")!=owner_key:return false
+	if not construction_panel.focus_queue_item(kind,id):return false
+	if map_open:_toggle_map()
+	if cultivation_panel!=null:cultivation_panel.hide()
+	if recipe_book!=null:recipe_book.hide()
+	if gather_panel!=null:gather_panel.hide()
+	if profile_panel!=null:profile_panel.close_profile()
+	construction_panel.show()
+	return true
+
 func _workshop_context()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -1079,6 +1110,7 @@ func _process_workshop()->void:
 	# authority settles, even if the camera and calendar day did not change.
 	if not workshop_dirty and not workshop_view_wait and construction_panel.waiting_for_site_boundary() and living._at_boundary() and workshop.synchronized(d):construction_panel.refresh_pending_site()
 	if workshop_dirty or workshop_view_wait:
+		if workshop_dirty:_needs_revision+=1
 		if workshop_dirty and recipe_book!=null and recipe_book.visible:recipe_book.refresh_live_readiness()
 		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 		var r:Dictionary=building_presenter.refresh(ll[0],ll[1])

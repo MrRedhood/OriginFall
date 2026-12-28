@@ -44,6 +44,7 @@ run placement-touch 360 'REAL_LIVE_PLACEMENT_TOUCH' --script res://game/tests/ve
 run building-tickets 240 'BUILDING_TICKET_TESTS' --script res://game/tests/verify_building_ticket_regression.gd
 run cross-owner-view 240 'CROSS_OWNER_VIEW_BINDING' --script res://game/tests/verify_cross_owner_view_binding.gd
 run camp-food 600 'CAMP_FOOD_QA' --script res://game/tests/verify_camp_food_routes.gd
+run regional-recipe 600 'REGIONAL_RECIPE_QA' --script res://game/tests/verify_regional_recipe_routes.gd
 run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
 run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guide.gd

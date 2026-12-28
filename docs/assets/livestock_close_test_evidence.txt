@@ -1,0 +1,69 @@
+Actual final isolated verification outputs
+
+package_final.log
+PAN-000026 7494 tris 5373 vertices 2128692 bytes 1125 exact channels
+PAN-000051 8360 tris 5354 vertices 2375492 bytes 1125 exact channels
+PAN-000052 8360 tris 5602 vertices 2117060 bytes 1125 exact channels
+
+
+binary_final.log
+PAN-000026 exact original preserved; close tris 7494 native channels 1125
+PAN-000051 exact original preserved; close tris 8360 native channels 1125
+PAN-000052 exact original preserved; close tris 8360 native channels 1125
+LIVESTOCK_CLOSE_BINARY_PASS 13941 checks
+
+
+source_final.log
+LIVESTOCK_CLOSE_SOURCE_OK PAN-000026 15 actions; 3 packed textures
+LIVESTOCK_CLOSE_SOURCE_OK PAN-000051 15 actions; 3 packed textures
+LIVESTOCK_CLOSE_SOURCE_OK PAN-000052 15 actions; 3 packed textures
+LIVESTOCK_CLOSE_SOURCE_PASS 108 checks
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/livestock_close_coat_payload/assets/blender/fauna/overrides/PAN-000026_CLOSE_COAT.blend"
+Read blend: "/workspace/scratch/df75830e3e3b/livestock_close_coat_payload/assets/blender/fauna/overrides/PAN-000051_CLOSE_COAT.blend"
+Read blend: "/workspace/scratch/df75830e3e3b/livestock_close_coat_payload/assets/blender/fauna/overrides/PAN-000052_CLOSE_COAT.blend"
+
+Blender quit
+
+
+godot_vertex_final.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVESTOCK_IMPORT_VERTS PAN-000026 5388 7494
+LIVESTOCK_IMPORT_VERTS PAN-000051 5362 8360
+LIVESTOCK_IMPORT_VERTS PAN-000052 5612 8360
+
+
+etc2_verify.log
+ANDROID_TEXTURE_IMPORT verified_actual_etc2_files 9 images 37748724 RGBA8 equivalent bytes 9437424 ETC2 upper bound bytes 4719180 actual compressed import bytes
+
+
+godot_runtime_final.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVESTOCK_CLOSE_RUNTIME_PASS 3775 checks; skin_point_samples=94260; minimum_points_per_pose=281; max_close_vs_standard_skin_extent=1.00677259831919
+
+LIVESTOCK_RESOURCE_COST 6281532 3881376 actual9 ETC2
+
+ACTUAL MATCHED RENDER OUTPUTS
+render_final_body.log
+LIVESTOCK_RENDER_PASS PAN-000026 before threequarter
+LIVESTOCK_RENDER_PASS PAN-000026 before side
+LIVESTOCK_RENDER_PASS PAN-000026 after threequarter
+LIVESTOCK_RENDER_PASS PAN-000026 after side
+LIVESTOCK_RENDER_PASS PAN-000051 before threequarter
+LIVESTOCK_RENDER_PASS PAN-000051 before side
+LIVESTOCK_RENDER_PASS PAN-000051 after threequarter
+LIVESTOCK_RENDER_PASS PAN-000051 after side
+LIVESTOCK_RENDER_PASS PAN-000052 before threequarter
+LIVESTOCK_RENDER_PASS PAN-000052 before side
+LIVESTOCK_RENDER_PASS PAN-000052 after threequarter
+LIVESTOCK_RENDER_PASS PAN-000052 after side
+
+render_final_head.log
+LIVESTOCK_RENDER_PASS PAN-000026 before head
+LIVESTOCK_RENDER_PASS PAN-000026 after head
+LIVESTOCK_RENDER_PASS PAN-000051 before head
+LIVESTOCK_RENDER_PASS PAN-000051 after head
+LIVESTOCK_RENDER_PASS PAN-000052 before head
+LIVESTOCK_RENDER_PASS PAN-000052 after head

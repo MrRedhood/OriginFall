@@ -1,0 +1,603 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+PASS actual production catalog loaded
+PASS valid construction catalog config
+PASS 95 civilian building definitions (49 preserved + 46 exact additions)
+PASS exact BLD/PBL workstation recipe bindings for 500-recipe catalog 496
+PASS no starting stock grant
+PASS water footprint forbidden
+PASS steep site forbidden
+PASS modern factory era gated
+PASS missing tech gate
+PASS saturated site forbidden
+PASS explicit conditional hazard
+PASS conditional requires consent
+PASS malformed conditional flag rejected
+PASS valid construction catalog config
+PASS collision clearance uses actual wide mesh beyond source footprint
+PASS wide workshop placed
+PASS visible overhang collision rejected at eight metres
+PASS unknown profile rejected
+PASS non-finite placement rejected
+PASS valid issued blueprint
+PASS overlap collision rejected
+PASS unfinished site not a workstation
+PASS missing stock prevents work; no partial debit
+PASS finite fixture material shelter/river_pebble
+PASS finite fixture material shelter/oak_branch
+PASS finite fixture material shelter/willow_twig
+PASS finite fixture material shelter/oak_leaf
+PASS finite fixture material shelter/common_reed_fiber
+PASS one bounded building tick mid-day state
+PASS commands blocked during partial day
+PASS actual paired stock save restored
+PASS valid construction catalog config
+PASS partial construction state restore
+PASS bounded and full replay commit
+PASS budget invariant authoritative state and resources
+PASS staged building completed, allowed operation
+PASS all completed stages consumed exactly once
+PASS shared stock ledger audit
+PASS malformed state rejected without mutation
+PASS mismatched catalog rejected
+PASS valid construction catalog config
+PASS missing matching stock receipt rejected
+PASS offscreen day wear
+PASS normal condition wear real
+PASS repair isolates operation
+PASS budgeted repair completes
+PASS repair consumed actual stock once
+PASS valid construction catalog config
+PASS finite fixture material yard/river_pebble
+PASS finite fixture material yard/oak_log
+PASS finite fixture material yard/oak_branch
+PASS wood yard placement
+PASS active building stage reserves finite stock
+PASS cancel returns unconsumed escrow
+PASS cancel idempotence
+PASS cancelled footprint reused without ID reuse
+PASS stable unique instance IDs
+PASS separate site accepted
+PASS finite shared crew pool
+PASS cancellation conserves stock
+PASS valid construction catalog config
+PASS finite fixture material ui-yard/river_pebble
+PASS finite fixture material ui-yard/oak_log
+PASS finite fixture material ui-yard/oak_branch
+PASS finite fixture material ui-dryer/oak_log
+PASS finite fixture material ui-dryer/river_pebble
+PASS finite fixture material ui-dryer/common_reed_thatch
+PASS finite fixture material ui-dryer/oak_branch
+PASS actual scene UI bind and command dispatch
+PASS UI blocks unavailable industrial factory
+PASS refresh preserves prohibited-site disable
+PASS player selects wood yard
+PASS actual place button -> validated authority
+PASS UI selects matching recipe
+PASS actual UI disables premature production
+PASS calendar bounded production hours
+PASS mid-calendar production restore
+PASS valid construction catalog config
+PASS mid-calendar combined restore
+PASS combined clock replay
+PASS combined calendar invariant across work budgets
+PASS clock sync and real station complete
+PASS completed station UI action enabled
+PASS UI recipe start accepted by validated station
+PASS recipe reserves exact input, no instant output
+PASS workstation duplicate job rejected
+PASS workshop production uses bounded actual game hours
+PASS real finished output and exact conservation
+PASS completed job remains inspectable and cancellation disabled
+PASS inventory search actual filter
+PASS player selects next dependency
+PASS second actual building through UI
+PASS drying station constructed
+PASS finite extra upstream input for chain
+PASS player selects dependent recipe
+PASS dependent recipe uses conserved upstream output
+PASS full material chain completed
+PASS shared ledger conserved after two real production jobs
+PASS completed calendar ledger restore
+PASS valid construction catalog config
+PASS completed buildings/jobs restore
+PASS actual imported GLB Primitive_Shelters_001.glb
+PASS exact authored mesh BLD-000001_R1
+PASS exact authored mesh BLD-000001_R0
+PASS exact authored mesh BLD-000001_R2
+PASS exact authored mesh BLD-000001_frame
+PASS exact authored mesh BLD-000001_damaged
+PASS exact authored mesh BLD-000002_R1
+PASS exact authored mesh BLD-000002_R0
+PASS exact authored mesh BLD-000002_R2
+PASS exact authored mesh BLD-000002_frame
+PASS exact authored mesh BLD-000002_damaged
+PASS exact authored mesh BLD-000003_R1
+PASS exact authored mesh BLD-000003_R0
+PASS exact authored mesh BLD-000003_R2
+PASS exact authored mesh BLD-000003_frame
+PASS exact authored mesh BLD-000003_damaged
+PASS exact authored mesh BLD-000004_R1
+PASS exact authored mesh BLD-000004_R0
+PASS exact authored mesh BLD-000004_R2
+PASS exact authored mesh BLD-000004_frame
+PASS exact authored mesh BLD-000004_damaged
+PASS exact authored mesh BLD-000005_R1
+PASS exact authored mesh BLD-000005_R0
+PASS exact authored mesh BLD-000005_R2
+PASS exact authored mesh BLD-000005_frame
+PASS exact authored mesh BLD-000005_damaged
+PASS exact authored mesh BLD-000008_R1
+PASS exact authored mesh BLD-000008_R0
+PASS exact authored mesh BLD-000008_R2
+PASS exact authored mesh BLD-000008_frame
+PASS exact authored mesh BLD-000008_damaged
+PASS exact authored mesh BLD-000010_R1
+PASS exact authored mesh BLD-000010_R0
+PASS exact authored mesh BLD-000010_R2
+PASS exact authored mesh BLD-000010_frame
+PASS exact authored mesh BLD-000010_damaged
+PASS actual imported GLB Early_Housing_002.glb
+PASS exact authored mesh BLD-000011_R1
+PASS exact authored mesh BLD-000011_R0
+PASS exact authored mesh BLD-000011_R2
+PASS exact authored mesh BLD-000011_frame
+PASS exact authored mesh BLD-000011_damaged
+PASS exact authored mesh BLD-000012_R1
+PASS exact authored mesh BLD-000012_R0
+PASS exact authored mesh BLD-000012_R2
+PASS exact authored mesh BLD-000012_frame
+PASS exact authored mesh BLD-000012_damaged
+PASS exact authored mesh BLD-000013_R1
+PASS exact authored mesh BLD-000013_R0
+PASS exact authored mesh BLD-000013_R2
+PASS exact authored mesh BLD-000013_frame
+PASS exact authored mesh BLD-000013_damaged
+PASS exact authored mesh BLD-000014_R1
+PASS exact authored mesh BLD-000014_R0
+PASS exact authored mesh BLD-000014_R2
+PASS exact authored mesh BLD-000014_frame
+PASS exact authored mesh BLD-000014_damaged
+PASS exact authored mesh BLD-000015_R1
+PASS exact authored mesh BLD-000015_R0
+PASS exact authored mesh BLD-000015_R2
+PASS exact authored mesh BLD-000015_frame
+PASS exact authored mesh BLD-000015_damaged
+PASS exact authored mesh BLD-000016_R1
+PASS exact authored mesh BLD-000016_R0
+PASS exact authored mesh BLD-000016_R2
+PASS exact authored mesh BLD-000016_frame
+PASS exact authored mesh BLD-000016_damaged
+PASS exact authored mesh BLD-000017_R1
+PASS exact authored mesh BLD-000017_R0
+PASS exact authored mesh BLD-000017_R2
+PASS exact authored mesh BLD-000017_frame
+PASS exact authored mesh BLD-000017_damaged
+PASS exact authored mesh BLD-000019_R1
+PASS exact authored mesh BLD-000019_R0
+PASS exact authored mesh BLD-000019_R2
+PASS exact authored mesh BLD-000019_frame
+PASS exact authored mesh BLD-000019_damaged
+PASS actual imported GLB Storage_Preservation_003.glb
+PASS exact authored mesh BLD-000021_R1
+PASS exact authored mesh BLD-000021_R0
+PASS exact authored mesh BLD-000021_R2
+PASS exact authored mesh BLD-000021_frame
+PASS exact authored mesh BLD-000021_damaged
+PASS exact authored mesh BLD-000023_R1
+PASS exact authored mesh BLD-000023_R0
+PASS exact authored mesh BLD-000023_R2
+PASS exact authored mesh BLD-000023_frame
+PASS exact authored mesh BLD-000023_damaged
+PASS exact authored mesh BLD-000024_R1
+PASS exact authored mesh BLD-000024_R0
+PASS exact authored mesh BLD-000024_R2
+PASS exact authored mesh BLD-000024_frame
+PASS exact authored mesh BLD-000024_damaged
+PASS exact authored mesh BLD-000025_R1
+PASS exact authored mesh BLD-000025_R0
+PASS exact authored mesh BLD-000025_R2
+PASS exact authored mesh BLD-000025_frame
+PASS exact authored mesh BLD-000025_damaged
+PASS exact authored mesh BLD-000027_R1
+PASS exact authored mesh BLD-000027_R0
+PASS exact authored mesh BLD-000027_R2
+PASS exact authored mesh BLD-000027_frame
+PASS exact authored mesh BLD-000027_damaged
+PASS actual imported GLB Settlement_Infrastructure_004.glb
+PASS exact authored mesh BLD-000031_R1
+PASS exact authored mesh BLD-000031_R0
+PASS exact authored mesh BLD-000031_R2
+PASS exact authored mesh BLD-000031_frame
+PASS exact authored mesh BLD-000031_damaged
+PASS exact authored mesh BLD-000032_R1
+PASS exact authored mesh BLD-000032_R0
+PASS exact authored mesh BLD-000032_R2
+PASS exact authored mesh BLD-000032_frame
+PASS exact authored mesh BLD-000032_damaged
+PASS exact authored mesh BLD-000034_R1
+PASS exact authored mesh BLD-000034_R0
+PASS exact authored mesh BLD-000034_R2
+PASS exact authored mesh BLD-000034_frame
+PASS exact authored mesh BLD-000034_damaged
+PASS exact authored mesh BLD-000037_R1
+PASS exact authored mesh BLD-000037_R0
+PASS exact authored mesh BLD-000037_R2
+PASS exact authored mesh BLD-000037_frame
+PASS exact authored mesh BLD-000037_damaged
+PASS exact authored mesh BLD-000040_R1
+PASS exact authored mesh BLD-000040_R0
+PASS exact authored mesh BLD-000040_R2
+PASS exact authored mesh BLD-000040_frame
+PASS exact authored mesh BLD-000040_damaged
+PASS actual imported GLB Early_Fishing_007.glb
+PASS exact authored mesh BLD-000064_R1
+PASS exact authored mesh BLD-000064_R0
+PASS exact authored mesh BLD-000064_R2
+PASS exact authored mesh BLD-000064_frame
+PASS exact authored mesh BLD-000064_damaged
+PASS actual imported GLB Early_Water_008.glb
+PASS exact authored mesh BLD-000075_R1
+PASS exact authored mesh BLD-000075_R0
+PASS exact authored mesh BLD-000075_R2
+PASS exact authored mesh BLD-000075_frame
+PASS exact authored mesh BLD-000075_damaged
+PASS exact authored mesh BLD-000076_R1
+PASS exact authored mesh BLD-000076_R0
+PASS exact authored mesh BLD-000076_R2
+PASS exact authored mesh BLD-000076_frame
+PASS exact authored mesh BLD-000076_damaged
+PASS exact authored mesh BLD-000077_R1
+PASS exact authored mesh BLD-000077_R0
+PASS exact authored mesh BLD-000077_R2
+PASS exact authored mesh BLD-000077_frame
+PASS exact authored mesh BLD-000077_damaged
+PASS exact authored mesh BLD-000078_R1
+PASS exact authored mesh BLD-000078_R0
+PASS exact authored mesh BLD-000078_R2
+PASS exact authored mesh BLD-000078_frame
+PASS exact authored mesh BLD-000078_damaged
+PASS actual imported GLB Animal_Processing_009.glb
+PASS exact authored mesh BLD-000085_R1
+PASS exact authored mesh BLD-000085_R0
+PASS exact authored mesh BLD-000085_R2
+PASS exact authored mesh BLD-000085_frame
+PASS exact authored mesh BLD-000085_damaged
+PASS actual imported GLB Plant_Processing_012.glb
+PASS exact authored mesh BLD-000116_R1
+PASS exact authored mesh BLD-000116_R0
+PASS exact authored mesh BLD-000116_R2
+PASS exact authored mesh BLD-000116_frame
+PASS exact authored mesh BLD-000116_damaged
+PASS exact authored mesh BLD-000118_R1
+PASS exact authored mesh BLD-000118_R0
+PASS exact authored mesh BLD-000118_R2
+PASS exact authored mesh BLD-000118_frame
+PASS exact authored mesh BLD-000118_damaged
+PASS exact authored mesh BLD-000119_R1
+PASS exact authored mesh BLD-000119_R0
+PASS exact authored mesh BLD-000119_R2
+PASS exact authored mesh BLD-000119_frame
+PASS exact authored mesh BLD-000119_damaged
+PASS exact authored mesh BLD-000120_R1
+PASS exact authored mesh BLD-000120_R0
+PASS exact authored mesh BLD-000120_R2
+PASS exact authored mesh BLD-000120_frame
+PASS exact authored mesh BLD-000120_damaged
+PASS actual imported GLB Timber_Sawmills_014.glb
+PASS exact authored mesh BLD-000132_R1
+PASS exact authored mesh BLD-000132_R0
+PASS exact authored mesh BLD-000132_R2
+PASS exact authored mesh BLD-000132_frame
+PASS exact authored mesh BLD-000132_damaged
+PASS exact authored mesh BLD-000133_R1
+PASS exact authored mesh BLD-000133_R0
+PASS exact authored mesh BLD-000133_R2
+PASS exact authored mesh BLD-000133_frame
+PASS exact authored mesh BLD-000133_damaged
+PASS actual imported GLB Mineral_Workshops_020.glb
+PASS exact authored mesh BLD-000195_R1
+PASS exact authored mesh BLD-000195_R0
+PASS exact authored mesh BLD-000195_R2
+PASS exact authored mesh BLD-000195_frame
+PASS exact authored mesh BLD-000195_damaged
+PASS exact authored mesh BLD-000197_R1
+PASS exact authored mesh BLD-000197_R0
+PASS exact authored mesh BLD-000197_R2
+PASS exact authored mesh BLD-000197_frame
+PASS exact authored mesh BLD-000197_damaged
+PASS actual imported GLB Priority_Industrial_002.glb
+PASS exact authored mesh PBL-000014_R1
+PASS exact authored mesh PBL-000014_R0
+PASS exact authored mesh PBL-000014_R2
+PASS exact authored mesh PBL-000018_R1
+PASS exact authored mesh PBL-000018_R0
+PASS exact authored mesh PBL-000018_R2
+PASS exact authored mesh PBL-000020_R1
+PASS exact authored mesh PBL-000020_R0
+PASS exact authored mesh PBL-000020_R2
+PASS exact authored mesh PBL-000023_R1
+PASS exact authored mesh PBL-000023_R0
+PASS exact authored mesh PBL-000023_R2
+PASS exact authored mesh PBL-000024_R1
+PASS exact authored mesh PBL-000024_R0
+PASS exact authored mesh PBL-000024_R2
+PASS exact authored mesh PBL-000029_R1
+PASS exact authored mesh PBL-000029_R0
+PASS exact authored mesh PBL-000029_R2
+PASS exact authored mesh PBL-000030_R1
+PASS exact authored mesh PBL-000030_R0
+PASS exact authored mesh PBL-000030_R2
+PASS exact authored mesh PBL-000033_R1
+PASS exact authored mesh PBL-000033_R0
+PASS exact authored mesh PBL-000033_R2
+PASS actual imported GLB Priority_Utilities_007.glb
+PASS exact authored mesh PBL-000151_R1
+PASS exact authored mesh PBL-000151_R0
+PASS exact authored mesh PBL-000151_R2
+PASS exact authored mesh PBL-000157_R1
+PASS exact authored mesh PBL-000157_R0
+PASS exact authored mesh PBL-000157_R2
+PASS actual imported GLB Hide_Textiles_010.glb
+PASS exact authored mesh BLD-000094_R1
+PASS exact authored mesh BLD-000094_R0
+PASS exact authored mesh BLD-000094_R2
+PASS exact authored mesh BLD-000094_frame
+PASS exact authored mesh BLD-000094_damaged
+PASS exact authored mesh BLD-000095_R1
+PASS exact authored mesh BLD-000095_R0
+PASS exact authored mesh BLD-000095_R2
+PASS exact authored mesh BLD-000095_frame
+PASS exact authored mesh BLD-000095_damaged
+PASS exact authored mesh BLD-000100_R1
+PASS exact authored mesh BLD-000100_R0
+PASS exact authored mesh BLD-000100_R2
+PASS exact authored mesh BLD-000100_frame
+PASS exact authored mesh BLD-000100_damaged
+PASS actual imported GLB Dairy_Food_011.glb
+PASS exact authored mesh BLD-000103_R1
+PASS exact authored mesh BLD-000103_R0
+PASS exact authored mesh BLD-000103_R2
+PASS exact authored mesh BLD-000103_frame
+PASS exact authored mesh BLD-000103_damaged
+PASS exact authored mesh BLD-000104_R1
+PASS exact authored mesh BLD-000104_R0
+PASS exact authored mesh BLD-000104_R2
+PASS exact authored mesh BLD-000104_frame
+PASS exact authored mesh BLD-000104_damaged
+PASS exact authored mesh BLD-000106_R1
+PASS exact authored mesh BLD-000106_R0
+PASS exact authored mesh BLD-000106_R2
+PASS exact authored mesh BLD-000106_frame
+PASS exact authored mesh BLD-000106_damaged
+PASS exact authored mesh BLD-000112_R1
+PASS exact authored mesh BLD-000112_R0
+PASS exact authored mesh BLD-000112_R2
+PASS exact authored mesh BLD-000112_frame
+PASS exact authored mesh BLD-000112_damaged
+PASS exact authored mesh BLD-000114_R1
+PASS exact authored mesh BLD-000114_R0
+PASS exact authored mesh BLD-000114_R2
+PASS exact authored mesh BLD-000114_frame
+PASS exact authored mesh BLD-000114_damaged
+PASS exact authored mesh BLD-000117_R1
+PASS exact authored mesh BLD-000117_R0
+PASS exact authored mesh BLD-000117_R2
+PASS exact authored mesh BLD-000117_frame
+PASS exact authored mesh BLD-000117_damaged
+PASS exact authored mesh BLD-000139_R1
+PASS exact authored mesh BLD-000139_R0
+PASS exact authored mesh BLD-000139_R2
+PASS exact authored mesh BLD-000139_frame
+PASS exact authored mesh BLD-000139_damaged
+PASS actual imported GLB Woodcraft_Manufacturing_016.glb
+PASS exact authored mesh BLD-000158_R1
+PASS exact authored mesh BLD-000158_R0
+PASS exact authored mesh BLD-000158_R2
+PASS exact authored mesh BLD-000158_frame
+PASS exact authored mesh BLD-000158_damaged
+PASS exact authored mesh BLD-000159_R1
+PASS exact authored mesh BLD-000159_R0
+PASS exact authored mesh BLD-000159_R2
+PASS exact authored mesh BLD-000159_frame
+PASS exact authored mesh BLD-000159_damaged
+PASS exact authored mesh BLD-000196_R1
+PASS exact authored mesh BLD-000196_R0
+PASS exact authored mesh BLD-000196_R2
+PASS exact authored mesh BLD-000196_frame
+PASS exact authored mesh BLD-000196_damaged
+PASS actual imported GLB Casting_Foundries_023.glb
+PASS exact authored mesh BLD-000221_R1
+PASS exact authored mesh BLD-000221_R0
+PASS exact authored mesh BLD-000221_R2
+PASS exact authored mesh BLD-000221_frame
+PASS exact authored mesh BLD-000221_damaged
+PASS exact authored mesh BLD-000223_R1
+PASS exact authored mesh BLD-000223_R0
+PASS exact authored mesh BLD-000223_R2
+PASS exact authored mesh BLD-000223_frame
+PASS exact authored mesh BLD-000223_damaged
+PASS exact authored mesh BLD-000225_R1
+PASS exact authored mesh BLD-000225_R0
+PASS exact authored mesh BLD-000225_R2
+PASS exact authored mesh BLD-000225_frame
+PASS exact authored mesh BLD-000225_damaged
+PASS actual imported GLB Forging_Workshops_024.glb
+PASS exact authored mesh BLD-000234_R1
+PASS exact authored mesh BLD-000234_R0
+PASS exact authored mesh BLD-000234_R2
+PASS exact authored mesh BLD-000234_frame
+PASS exact authored mesh BLD-000234_damaged
+PASS exact authored mesh BLD-000235_R1
+PASS exact authored mesh BLD-000235_R0
+PASS exact authored mesh BLD-000235_R2
+PASS exact authored mesh BLD-000235_frame
+PASS exact authored mesh BLD-000235_damaged
+PASS actual imported GLB Metal_Finishing_025.glb
+PASS exact authored mesh BLD-000241_R1
+PASS exact authored mesh BLD-000241_R0
+PASS exact authored mesh BLD-000241_R2
+PASS exact authored mesh BLD-000241_frame
+PASS exact authored mesh BLD-000241_damaged
+PASS actual imported GLB Kiln_Complexes_027.glb
+PASS exact authored mesh BLD-000262_R1
+PASS exact authored mesh BLD-000262_R0
+PASS exact authored mesh BLD-000262_R2
+PASS exact authored mesh BLD-000262_frame
+PASS exact authored mesh BLD-000262_damaged
+PASS actual imported GLB Tile_Workshops_029.glb
+PASS exact authored mesh BLD-000282_R1
+PASS exact authored mesh BLD-000282_R0
+PASS exact authored mesh BLD-000282_R2
+PASS exact authored mesh BLD-000282_frame
+PASS exact authored mesh BLD-000282_damaged
+PASS actual imported GLB Masonry_Works_030.glb
+PASS exact authored mesh BLD-000298_R1
+PASS exact authored mesh BLD-000298_R0
+PASS exact authored mesh BLD-000298_R2
+PASS exact authored mesh BLD-000298_frame
+PASS exact authored mesh BLD-000298_damaged
+PASS exact authored mesh BLD-000299_R1
+PASS exact authored mesh BLD-000299_R0
+PASS exact authored mesh BLD-000299_R2
+PASS exact authored mesh BLD-000299_frame
+PASS exact authored mesh BLD-000299_damaged
+PASS actual imported GLB Crop_Grinding_Mills_032.glb
+PASS exact authored mesh BLD-000311_R1
+PASS exact authored mesh BLD-000311_R0
+PASS exact authored mesh BLD-000311_R2
+PASS exact authored mesh BLD-000311_frame
+PASS exact authored mesh BLD-000311_damaged
+PASS exact authored mesh BLD-000313_R1
+PASS exact authored mesh BLD-000313_R0
+PASS exact authored mesh BLD-000313_R2
+PASS exact authored mesh BLD-000313_frame
+PASS exact authored mesh BLD-000313_damaged
+PASS exact authored mesh BLD-000314_R1
+PASS exact authored mesh BLD-000314_R0
+PASS exact authored mesh BLD-000314_R2
+PASS exact authored mesh BLD-000314_frame
+PASS exact authored mesh BLD-000314_damaged
+PASS exact authored mesh BLD-000315_R1
+PASS exact authored mesh BLD-000315_R0
+PASS exact authored mesh BLD-000315_R2
+PASS exact authored mesh BLD-000315_frame
+PASS exact authored mesh BLD-000315_damaged
+PASS exact authored mesh BLD-000317_R1
+PASS exact authored mesh BLD-000317_R0
+PASS exact authored mesh BLD-000317_R2
+PASS exact authored mesh BLD-000317_frame
+PASS exact authored mesh BLD-000317_damaged
+PASS exact authored mesh BLD-000318_R1
+PASS exact authored mesh BLD-000318_R0
+PASS exact authored mesh BLD-000318_R2
+PASS exact authored mesh BLD-000318_frame
+PASS exact authored mesh BLD-000318_damaged
+PASS exact authored mesh BLD-000319_R1
+PASS exact authored mesh BLD-000319_R0
+PASS exact authored mesh BLD-000319_R2
+PASS exact authored mesh BLD-000319_frame
+PASS exact authored mesh BLD-000319_damaged
+PASS actual imported GLB Crop_Baking_Houses_034.glb
+PASS exact authored mesh BLD-000331_R1
+PASS exact authored mesh BLD-000331_R0
+PASS exact authored mesh BLD-000331_R2
+PASS exact authored mesh BLD-000331_frame
+PASS exact authored mesh BLD-000331_damaged
+PASS actual imported GLB Crop_Food_Packaging_Works_035.glb
+PASS exact authored mesh BLD-000341_R1
+PASS exact authored mesh BLD-000341_R0
+PASS exact authored mesh BLD-000341_R2
+PASS exact authored mesh BLD-000341_frame
+PASS exact authored mesh BLD-000341_damaged
+PASS actual imported GLB Fiber_Preparation_Houses_041.glb
+PASS exact authored mesh BLD-000405_R1
+PASS exact authored mesh BLD-000405_R0
+PASS exact authored mesh BLD-000405_R2
+PASS exact authored mesh BLD-000405_frame
+PASS exact authored mesh BLD-000405_damaged
+PASS actual imported GLB Spinning_Workshops_042.glb
+PASS exact authored mesh BLD-000411_R1
+PASS exact authored mesh BLD-000411_R0
+PASS exact authored mesh BLD-000411_R2
+PASS exact authored mesh BLD-000411_frame
+PASS exact authored mesh BLD-000411_damaged
+PASS exact authored mesh BLD-000413_R1
+PASS exact authored mesh BLD-000413_R0
+PASS exact authored mesh BLD-000413_R2
+PASS exact authored mesh BLD-000413_frame
+PASS exact authored mesh BLD-000413_damaged
+PASS exact authored mesh BLD-000414_R1
+PASS exact authored mesh BLD-000414_R0
+PASS exact authored mesh BLD-000414_R2
+PASS exact authored mesh BLD-000414_frame
+PASS exact authored mesh BLD-000414_damaged
+PASS actual imported GLB Weaving_Halls_043.glb
+PASS exact authored mesh BLD-000421_R1
+PASS exact authored mesh BLD-000421_R0
+PASS exact authored mesh BLD-000421_R2
+PASS exact authored mesh BLD-000421_frame
+PASS exact authored mesh BLD-000421_damaged
+PASS exact authored mesh BLD-000423_R1
+PASS exact authored mesh BLD-000423_R0
+PASS exact authored mesh BLD-000423_R2
+PASS exact authored mesh BLD-000423_frame
+PASS exact authored mesh BLD-000423_damaged
+PASS exact authored mesh BLD-000424_R1
+PASS exact authored mesh BLD-000424_R0
+PASS exact authored mesh BLD-000424_R2
+PASS exact authored mesh BLD-000424_frame
+PASS exact authored mesh BLD-000424_damaged
+PASS actual imported GLB Aquatic_Catch_Processing_Houses_064.glb
+PASS exact authored mesh BLD-000631_R1
+PASS exact authored mesh BLD-000631_R0
+PASS exact authored mesh BLD-000631_R2
+PASS exact authored mesh BLD-000631_frame
+PASS exact authored mesh BLD-000631_damaged
+PASS actual imported GLB Applied_Research_Laboratories_093.glb
+PASS exact authored mesh BLD-000928_R1
+PASS exact authored mesh BLD-000928_R0
+PASS exact authored mesh BLD-000928_R2
+PASS exact authored mesh BLD-000928_frame
+PASS exact authored mesh BLD-000928_damaged
+PASS exact authored mesh BLD-000929_R1
+PASS exact authored mesh BLD-000929_R0
+PASS exact authored mesh BLD-000929_R2
+PASS exact authored mesh BLD-000929_frame
+PASS exact authored mesh BLD-000929_damaged
+PASS exact authored mesh PBL-000135_R1
+PASS exact authored mesh PBL-000135_R0
+PASS exact authored mesh PBL-000135_R2
+PASS exact authored mesh PBL-000155_R1
+PASS exact authored mesh PBL-000155_R0
+PASS exact authored mesh PBL-000155_R2
+PASS actual imported GLB Water_Treatment_Works_067.glb
+PASS exact authored mesh BLD-000661_R1
+PASS exact authored mesh BLD-000661_R0
+PASS exact authored mesh BLD-000661_R2
+PASS exact authored mesh BLD-000661_frame
+PASS exact authored mesh BLD-000661_damaged
+PASS exact authored mesh BLD-000662_R1
+PASS exact authored mesh BLD-000662_R0
+PASS exact authored mesh BLD-000662_R2
+PASS exact authored mesh BLD-000662_frame
+PASS exact authored mesh BLD-000662_damaged
+PASS actual all 451 runtime mesh role checks
+PASS scene-independent presenter bind
+PASS actual visible building independently selected
+PASS correct individual R0/R1/R2 visual
+PASS only placed buildings, not entire source pack
+PASS distance-based unloading preserves authoritative buildings
+PASS actual planet atlas and environment loaded
+PASS valid construction catalog config
+PASS real geography suitable land located
+PASS actual geodetic terrain assessment accepts building
+PASS real world overlapping footprint rejected
+PASS finite fixture material real/river_pebble
+PASS finite fixture material real/oak_branch
+PASS finite fixture material real/willow_twig
+PASS finite fixture material real/oak_leaf
+PASS finite fixture material real/common_reed_fiber
+PASS real terrain + inventory + staged construction
+SUMMARY 599 checks; 0 failures
