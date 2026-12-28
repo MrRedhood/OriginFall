@@ -4467,6 +4467,2304 @@
       "min_hours": 12,
       "labor_hours": 12,
       "max_workers": 1
+    },
+    {
+      "id": "expand_straw_mat",
+      "name": "Straw mat",
+      "inputs": {
+        "bread_wheat_straw": 4
+      },
+      "outputs": {
+        "straw_mat": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_straw_basket",
+      "name": "Straw basket",
+      "inputs": {
+        "bread_wheat_straw": 4
+      },
+      "outputs": {
+        "straw_basket": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_reed_fence",
+      "name": "Reed fence",
+      "inputs": {
+        "common_reed": 5
+      },
+      "outputs": {
+        "reed_fence": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_seed_storage_basket",
+      "name": "Seed storage basket",
+      "inputs": {
+        "willow_branch": 4
+      },
+      "outputs": {
+        "seed_storage_basket": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_crop_support_trellis",
+      "name": "Crop support trellis",
+      "inputs": {
+        "oak_branch": 4,
+        "hemp_rope": 1
+      },
+      "outputs": {
+        "crop_support_trellis": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_animal_bedding",
+      "name": "Animal bedding",
+      "inputs": {
+        "bread_wheat_straw": 4
+      },
+      "outputs": {
+        "animal_bedding": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_hay_storage_bale",
+      "name": "Hay storage bale",
+      "inputs": {
+        "barley": 4
+      },
+      "outputs": {
+        "hay_storage_bale": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_feed_grain_mix",
+      "name": "Feed grain mix",
+      "inputs": {
+        "barley": 2,
+        "maize": 2,
+        "oats": 1
+      },
+      "outputs": {
+        "feed_grain_mix": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_poultry_feed",
+      "name": "Poultry feed",
+      "inputs": {
+        "maize": 2,
+        "soybean_meal": 1
+      },
+      "outputs": {
+        "poultry_feed": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cattle_feed",
+      "name": "Cattle feed",
+      "inputs": {
+        "barley": 2,
+        "groundnut_meal": 1
+      },
+      "outputs": {
+        "cattle_feed": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_fish_feed",
+      "name": "Fish feed",
+      "inputs": {
+        "soybean_meal": 2,
+        "maize": 1
+      },
+      "outputs": {
+        "fish_feed": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_compost",
+      "name": "Compost",
+      "inputs": {
+        "cattle_manure": 2,
+        "bread_wheat_straw": 2
+      },
+      "outputs": {
+        "compost": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_potting_soil",
+      "name": "Potting soil",
+      "inputs": {
+        "compost": 2,
+        "topsoil": 2
+      },
+      "outputs": {
+        "potting_soil": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_seedling_tray",
+      "name": "Seedling tray",
+      "inputs": {
+        "alluvial_clay": 4
+      },
+      "outputs": {
+        "seedling_tray": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_irrigation_trough",
+      "name": "Irrigation trough",
+      "inputs": {
+        "oak_plank": 4
+      },
+      "outputs": {
+        "irrigation_trough": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_beehive_box",
+      "name": "Beehive box",
+      "inputs": {
+        "pine_plank": 4,
+        "beeswax": 1
+      },
+      "outputs": {
+        "beehive_box": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_bowl",
+      "name": "Ceramic bowl",
+      "inputs": {
+        "alluvial_clay": 3
+      },
+      "outputs": {
+        "ceramic_bowl": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_plate",
+      "name": "Ceramic plate",
+      "inputs": {
+        "alluvial_clay": 3
+      },
+      "outputs": {
+        "ceramic_plate": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_cup",
+      "name": "Ceramic cup",
+      "inputs": {
+        "alluvial_clay": 2
+      },
+      "outputs": {
+        "ceramic_cup": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_jug",
+      "name": "Ceramic jug",
+      "inputs": {
+        "alluvial_clay": 4
+      },
+      "outputs": {
+        "ceramic_jug": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_storage_jar",
+      "name": "Ceramic storage jar",
+      "inputs": {
+        "alluvial_clay": 5
+      },
+      "outputs": {
+        "ceramic_storage_jar": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_cooking_vessel",
+      "name": "Ceramic cooking vessel",
+      "inputs": {
+        "alluvial_clay": 5
+      },
+      "outputs": {
+        "ceramic_cooking_vessel": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_wash_basin",
+      "name": "Ceramic wash basin",
+      "inputs": {
+        "alluvial_clay": 5
+      },
+      "outputs": {
+        "ceramic_wash_basin": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_flower_pot",
+      "name": "Ceramic flower pot",
+      "inputs": {
+        "alluvial_clay": 3
+      },
+      "outputs": {
+        "ceramic_flower_pot": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_lamp_housing",
+      "name": "Ceramic lamp housing",
+      "inputs": {
+        "alluvial_clay": 3
+      },
+      "outputs": {
+        "ceramic_lamp_housing": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ceramic_water_filter_housing",
+      "name": "Ceramic water filter housing",
+      "inputs": {
+        "alluvial_clay": 4
+      },
+      "outputs": {
+        "ceramic_water_filter_housing": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_towel",
+      "name": "Cotton towel",
+      "inputs": {
+        "cotton_cloth": 3
+      },
+      "outputs": {
+        "cotton_towel": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_curtain",
+      "name": "Cotton curtain",
+      "inputs": {
+        "cotton_cloth": 4
+      },
+      "outputs": {
+        "cotton_curtain": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_apron",
+      "name": "Cotton apron",
+      "inputs": {
+        "cotton_cloth": 2
+      },
+      "outputs": {
+        "cotton_apron": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_linen_tablecloth",
+      "name": "Linen tablecloth",
+      "inputs": {
+        "linen_cloth": 3
+      },
+      "outputs": {
+        "linen_tablecloth": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_linen_sack",
+      "name": "Linen sack",
+      "inputs": {
+        "linen_cloth": 3
+      },
+      "outputs": {
+        "linen_sack": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wool_rug",
+      "name": "Wool rug",
+      "inputs": {
+        "wool_cloth": 5
+      },
+      "outputs": {
+        "wool_rug": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wool_scarf",
+      "name": "Wool scarf",
+      "inputs": {
+        "wool_yarn": 3
+      },
+      "outputs": {
+        "wool_scarf": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wool_gloves",
+      "name": "Wool gloves",
+      "inputs": {
+        "wool_yarn": 3
+      },
+      "outputs": {
+        "wool_gloves": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_dress",
+      "name": "Cotton dress",
+      "inputs": {
+        "cotton_cloth": 4
+      },
+      "outputs": {
+        "cotton_dress": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_sari",
+      "name": "Cotton sari",
+      "inputs": {
+        "cotton_cloth": 5
+      },
+      "outputs": {
+        "cotton_sari": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_dhoti",
+      "name": "Cotton dhoti",
+      "inputs": {
+        "cotton_cloth": 4
+      },
+      "outputs": {
+        "cotton_dhoti": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cotton_turban",
+      "name": "Cotton turban",
+      "inputs": {
+        "cotton_cloth": 3
+      },
+      "outputs": {
+        "cotton_turban": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_silk_sari",
+      "name": "Silk sari",
+      "inputs": {
+        "raw_silk": 6
+      },
+      "outputs": {
+        "silk_sari": 1
+      },
+      "loss_units": 5,
+      "era": "Classical",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_leather_work_apron",
+      "name": "Leather work apron",
+      "inputs": {
+        "tanned_leather": 4
+      },
+      "outputs": {
+        "leather_work_apron": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_leather_saddle",
+      "name": "Leather saddle",
+      "inputs": {
+        "tanned_leather": 5,
+        "hemp_rope": 2
+      },
+      "outputs": {
+        "leather_saddle": 1
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "fiber.finish",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_bench",
+      "name": "Wooden bench",
+      "inputs": {
+        "oak_plank": 5
+      },
+      "outputs": {
+        "wooden_bench": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_wardrobe",
+      "name": "Wooden wardrobe",
+      "inputs": {
+        "oak_plank": 8,
+        "iron_hinges": 2
+      },
+      "outputs": {
+        "wooden_wardrobe": 1
+      },
+      "loss_units": 9,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_cabinet",
+      "name": "Wooden cabinet",
+      "inputs": {
+        "pine_plank": 6,
+        "iron_hinges": 2
+      },
+      "outputs": {
+        "wooden_cabinet": 1
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_desk",
+      "name": "Wooden desk",
+      "inputs": {
+        "oak_plank": 6
+      },
+      "outputs": {
+        "wooden_desk": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_stool",
+      "name": "Wooden stool",
+      "inputs": {
+        "oak_plank": 3
+      },
+      "outputs": {
+        "wooden_stool": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_rocking_chair",
+      "name": "Wooden rocking chair",
+      "inputs": {
+        "oak_plank": 6
+      },
+      "outputs": {
+        "wooden_rocking_chair": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_baby_cradle",
+      "name": "Wooden baby cradle",
+      "inputs": {
+        "pine_plank": 5,
+        "cotton_bedding": 1
+      },
+      "outputs": {
+        "wooden_baby_cradle": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_bookshelf",
+      "name": "Wooden bookshelf",
+      "inputs": {
+        "pine_plank": 6
+      },
+      "outputs": {
+        "wooden_bookshelf": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_market_stall",
+      "name": "Wooden market stall",
+      "inputs": {
+        "timber_beam": 4,
+        "oak_plank": 5,
+        "cotton_cloth": 2
+      },
+      "outputs": {
+        "wooden_market_stall": 1
+      },
+      "loss_units": 10,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_animal_feeder",
+      "name": "Wooden animal feeder",
+      "inputs": {
+        "pine_plank": 4
+      },
+      "outputs": {
+        "wooden_animal_feeder": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_fence_panel",
+      "name": "Wooden fence panel",
+      "inputs": {
+        "oak_plank": 4
+      },
+      "outputs": {
+        "wooden_fence_panel": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_wooden_gate",
+      "name": "Wooden gate",
+      "inputs": {
+        "oak_plank": 5,
+        "iron_hinges": 2
+      },
+      "outputs": {
+        "wooden_gate": 1
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_paneer",
+      "name": "Paneer",
+      "inputs": {
+        "cow_milk": 4,
+        "lemon": 1
+      },
+      "outputs": {
+        "paneer": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_palak_paneer",
+      "name": "Palak paneer",
+      "inputs": {
+        "paneer": 2,
+        "spinach": 2
+      },
+      "outputs": {
+        "palak_paneer": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_matar_paneer",
+      "name": "Matar paneer",
+      "inputs": {
+        "paneer": 2,
+        "pea": 2
+      },
+      "outputs": {
+        "matar_paneer": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_shahi_paneer",
+      "name": "Shahi paneer",
+      "inputs": {
+        "paneer": 2,
+        "cow_milk": 1,
+        "cashew_nut": 1
+      },
+      "outputs": {
+        "shahi_paneer": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_paneer_tikka",
+      "name": "Paneer tikka",
+      "inputs": {
+        "paneer": 2,
+        "yogurt": 1
+      },
+      "outputs": {
+        "paneer_tikka": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_paneer_paratha",
+      "name": "Paneer paratha",
+      "inputs": {
+        "paneer": 1,
+        "wheat_flour": 2
+      },
+      "outputs": {
+        "paneer_paratha": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_chole_bhature",
+      "name": "Chole bhature",
+      "inputs": {
+        "chana_masala": 1,
+        "wheat_flour": 2,
+        "vegetable_oil": 1
+      },
+      "outputs": {
+        "chole_bhature": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_pav_bhaji",
+      "name": "Pav bhaji",
+      "inputs": {
+        "leavened_bread": 2,
+        "potato": 2,
+        "tomato": 1
+      },
+      "outputs": {
+        "pav_bhaji": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_vada_pav",
+      "name": "Vada pav",
+      "inputs": {
+        "leavened_bread": 1,
+        "potato": 2,
+        "chickpea_flour": 1
+      },
+      "outputs": {
+        "vada_pav": 1
+      },
+      "loss_units": 3,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_aloo_tikki",
+      "name": "Aloo tikki",
+      "inputs": {
+        "potato": 3,
+        "vegetable_oil": 1
+      },
+      "outputs": {
+        "aloo_tikki": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_dahi_vada",
+      "name": "Dahi vada",
+      "inputs": {
+        "medu_vada": 1,
+        "yogurt": 2
+      },
+      "outputs": {
+        "dahi_vada": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_dhokla",
+      "name": "Dhokla",
+      "inputs": {
+        "chickpea_flour": 3,
+        "yogurt": 1
+      },
+      "outputs": {
+        "dhokla": 1
+      },
+      "loss_units": 3,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_khandvi",
+      "name": "Khandvi",
+      "inputs": {
+        "chickpea_flour": 2,
+        "yogurt": 2
+      },
+      "outputs": {
+        "khandvi": 1
+      },
+      "loss_units": 3,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_thepla",
+      "name": "Thepla",
+      "inputs": {
+        "wheat_flour": 2,
+        "fenugreek_seed": 1
+      },
+      "outputs": {
+        "thepla": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_khakhra",
+      "name": "Khakhra",
+      "inputs": {
+        "wheat_flour": 2,
+        "ghee": 1
+      },
+      "outputs": {
+        "khakhra": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_mathri",
+      "name": "Mathri",
+      "inputs": {
+        "wheat_flour": 2,
+        "vegetable_oil": 1
+      },
+      "outputs": {
+        "mathri": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_namak_para",
+      "name": "Namak para",
+      "inputs": {
+        "wheat_flour": 2,
+        "halite": 1
+      },
+      "outputs": {
+        "namak_para": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_shakkar_para",
+      "name": "Shakkar para",
+      "inputs": {
+        "wheat_flour": 2,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "shakkar_para": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_gulab_jamun",
+      "name": "Gulab jamun",
+      "inputs": {
+        "milk_powder": 2,
+        "refined_sugar": 2
+      },
+      "outputs": {
+        "gulab_jamun": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rasgulla",
+      "name": "Rasgulla",
+      "inputs": {
+        "paneer": 2,
+        "refined_sugar": 2
+      },
+      "outputs": {
+        "rasgulla": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_sandesh",
+      "name": "Sandesh",
+      "inputs": {
+        "paneer": 2,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "sandesh": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_kalakand",
+      "name": "Kalakand",
+      "inputs": {
+        "cow_milk": 3,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "kalakand": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rabri",
+      "name": "Rabri",
+      "inputs": {
+        "cow_milk": 4,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "rabri": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_shrikhand",
+      "name": "Shrikhand",
+      "inputs": {
+        "yogurt": 3,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "shrikhand": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_kulfi",
+      "name": "Kulfi",
+      "inputs": {
+        "cow_milk": 3,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "kulfi": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_jalebi",
+      "name": "Jalebi",
+      "inputs": {
+        "wheat_flour": 2,
+        "refined_sugar": 2
+      },
+      "outputs": {
+        "jalebi": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_malpua",
+      "name": "Malpua",
+      "inputs": {
+        "wheat_flour": 2,
+        "cow_milk": 1,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "malpua": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_peda",
+      "name": "Peda",
+      "inputs": {
+        "milk_powder": 2,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "peda": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_kaju_katli",
+      "name": "Kaju katli",
+      "inputs": {
+        "cashew_nut": 3,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "kaju_katli": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_peanut_chikki",
+      "name": "Peanut chikki",
+      "inputs": {
+        "peanut": 2,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "peanut_chikki": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_mango_shake",
+      "name": "Mango shake",
+      "inputs": {
+        "mango_tree_mango": 2,
+        "cow_milk": 1
+      },
+      "outputs": {
+        "mango_shake": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_banana_shake",
+      "name": "Banana shake",
+      "inputs": {
+        "banana": 2,
+        "cow_milk": 1
+      },
+      "outputs": {
+        "banana_shake": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_lemon_drink",
+      "name": "Lemon drink",
+      "inputs": {
+        "lemon": 1,
+        "spring_water": 2,
+        "honey": 1
+      },
+      "outputs": {
+        "lemon_drink": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_sugarcane_drink",
+      "name": "Sugarcane drink",
+      "inputs": {
+        "sugarcane_stalk": 3
+      },
+      "outputs": {
+        "sugarcane_drink": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_ginger_tea",
+      "name": "Ginger tea",
+      "inputs": {
+        "ginger_rhizome": 1,
+        "cow_milk": 1,
+        "spring_water": 2
+      },
+      "outputs": {
+        "ginger_tea": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_tomato_soup",
+      "name": "Tomato soup",
+      "inputs": {
+        "tomato": 3,
+        "spring_water": 1
+      },
+      "outputs": {
+        "tomato_soup": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_corn_soup",
+      "name": "Corn soup",
+      "inputs": {
+        "maize": 3,
+        "spring_water": 1
+      },
+      "outputs": {
+        "corn_soup": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_vegetable_sandwich",
+      "name": "Vegetable sandwich",
+      "inputs": {
+        "leavened_bread": 2,
+        "cucumber": 1,
+        "tomato": 1
+      },
+      "outputs": {
+        "vegetable_sandwich": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_mushroom_sandwich",
+      "name": "Mushroom sandwich",
+      "inputs": {
+        "leavened_bread": 2,
+        "shiitake_fresh_biomass": 1
+      },
+      "outputs": {
+        "mushroom_sandwich": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cheese_pasta",
+      "name": "Cheese pasta",
+      "inputs": {
+        "pasta": 2,
+        "cheese": 1
+      },
+      "outputs": {
+        "cheese_pasta": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_pizza",
+      "name": "Pizza",
+      "inputs": {
+        "wheat_flour": 2,
+        "cheese": 2,
+        "tomato": 1
+      },
+      "outputs": {
+        "pizza": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_garlic_bread",
+      "name": "Garlic bread",
+      "inputs": {
+        "leavened_bread": 2,
+        "garlic": 1,
+        "butter": 1
+      },
+      "outputs": {
+        "garlic_bread": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_apple_cake",
+      "name": "Apple cake",
+      "inputs": {
+        "wheat_flour": 2,
+        "cultivated_apple": 2,
+        "chicken_egg": 1
+      },
+      "outputs": {
+        "apple_cake": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_chocolate_cake",
+      "name": "Chocolate cake",
+      "inputs": {
+        "wheat_flour": 2,
+        "chocolate": 2,
+        "chicken_egg": 1
+      },
+      "outputs": {
+        "chocolate_cake": 1
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_fruit_yogurt",
+      "name": "Fruit yogurt",
+      "inputs": {
+        "yogurt": 2,
+        "blueberry": 1
+      },
+      "outputs": {
+        "fruit_yogurt": 1
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_banana_bread",
+      "name": "Banana bread",
+      "inputs": {
+        "wheat_flour": 2,
+        "banana": 2
+      },
+      "outputs": {
+        "banana_bread": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_oat_cookies",
+      "name": "Oat cookies",
+      "inputs": {
+        "oats": 2,
+        "butter": 1,
+        "refined_sugar": 1
+      },
+      "outputs": {
+        "oat_cookies": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_rice_crackers",
+      "name": "Rice crackers",
+      "inputs": {
+        "rice": 3,
+        "halite": 1
+      },
+      "outputs": {
+        "rice_crackers": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_potato_chips",
+      "name": "Potato chips",
+      "inputs": {
+        "potato": 3,
+        "vegetable_oil": 1
+      },
+      "outputs": {
+        "potato_chips": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_popcorn",
+      "name": "Popcorn",
+      "inputs": {
+        "maize": 3,
+        "butter": 1
+      },
+      "outputs": {
+        "popcorn": 1
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_bicycle",
+      "name": "Electric bicycle",
+      "inputs": {
+        "steel_frame": 1,
+        "electric_motor": 1,
+        "battery_pack": 1
+      },
+      "outputs": {
+        "electric_bicycle": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_motorcycle",
+      "name": "Electric motorcycle",
+      "inputs": {
+        "steel_frame": 1,
+        "electric_motor": 2,
+        "battery_pack": 2
+      },
+      "outputs": {
+        "electric_motorcycle": 1
+      },
+      "loss_units": 4,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_passenger_car",
+      "name": "Electric passenger car",
+      "inputs": {
+        "steel_frame": 2,
+        "electric_motor": 2,
+        "battery_pack": 3
+      },
+      "outputs": {
+        "electric_passenger_car": 1
+      },
+      "loss_units": 6,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_ambulance",
+      "name": "Electric ambulance",
+      "inputs": {
+        "electric_delivery_van": 1,
+        "linen_bandage": 3
+      },
+      "outputs": {
+        "electric_ambulance": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_fire_engine",
+      "name": "Electric fire engine",
+      "inputs": {
+        "steel_frame": 4,
+        "electric_motor": 3,
+        "water_pump": 2,
+        "battery_pack": 4
+      },
+      "outputs": {
+        "electric_fire_engine": 1
+      },
+      "loss_units": 12,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_cargo_truck",
+      "name": "Electric cargo truck",
+      "inputs": {
+        "steel_frame": 4,
+        "electric_motor": 3,
+        "battery_pack": 5
+      },
+      "outputs": {
+        "electric_cargo_truck": 1
+      },
+      "loss_units": 11,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_passenger_rail_coach",
+      "name": "Passenger rail coach",
+      "inputs": {
+        "rail_wagon": 1,
+        "cotton_bedding": 4,
+        "glass_pane": 4
+      },
+      "outputs": {
+        "passenger_rail_coach": 1
+      },
+      "loss_units": 8,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_refrigerated_rail_wagon",
+      "name": "Refrigerated rail wagon",
+      "inputs": {
+        "rail_wagon": 1,
+        "electric_motor": 1,
+        "control_board": 1
+      },
+      "outputs": {
+        "refrigerated_rail_wagon": 1
+      },
+      "loss_units": 2,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_cargo_barge",
+      "name": "Cargo barge",
+      "inputs": {
+        "steel_ship_hull": 1,
+        "steel_frame": 3
+      },
+      "outputs": {
+        "cargo_barge": 1
+      },
+      "loss_units": 3,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_research_vessel",
+      "name": "Research vessel",
+      "inputs": {
+        "electric_ferry": 1,
+        "communication_terminal": 2,
+        "water_monitoring_unit": 2
+      },
+      "outputs": {
+        "research_vessel": 1
+      },
+      "loss_units": 4,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_aircraft_aluminum_frame",
+      "name": "Aircraft aluminum frame",
+      "inputs": {
+        "aluminum_ingot": 8,
+        "steel_bolt": 3
+      },
+      "outputs": {
+        "aircraft_aluminum_frame": 1
+      },
+      "loss_units": 10,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_aircraft_wing_assembly",
+      "name": "Aircraft wing assembly",
+      "inputs": {
+        "aluminum_ingot": 6,
+        "steel_frame": 1
+      },
+      "outputs": {
+        "aircraft_wing_assembly": 1
+      },
+      "loss_units": 6,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_propeller_assembly",
+      "name": "Electric propeller assembly",
+      "inputs": {
+        "electric_motor": 2,
+        "aluminum_ingot": 4
+      },
+      "outputs": {
+        "electric_propeller_assembly": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_electric_survey_aircraft",
+      "name": "Electric survey aircraft",
+      "inputs": {
+        "aircraft_aluminum_frame": 1,
+        "aircraft_wing_assembly": 2,
+        "electric_propeller_assembly": 2,
+        "battery_pack": 4
+      },
+      "outputs": {
+        "electric_survey_aircraft": 1
+      },
+      "loss_units": 8,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_survey_drone",
+      "name": "Survey drone",
+      "inputs": {
+        "electric_motor": 2,
+        "control_board": 1,
+        "battery_pack": 1,
+        "aluminum_ingot": 2
+      },
+      "outputs": {
+        "survey_drone": 1
+      },
+      "loss_units": 5,
+      "era": "Modern",
+      "tech": "metal.finish",
+      "workstation": "BLD-000235",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_structural_truss",
+      "name": "Orbital structural truss",
+      "inputs": {
+        "space_grade_aluminum_panel": 4,
+        "steel_bolt": 2
+      },
+      "outputs": {
+        "orbital_structural_truss": 1
+      },
+      "loss_units": 5,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_solar_array",
+      "name": "Orbital solar array",
+      "inputs": {
+        "solar_panel_assembly": 4,
+        "orbital_structural_truss": 1
+      },
+      "outputs": {
+        "orbital_solar_array": 1
+      },
+      "loss_units": 4,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_habitat_shell",
+      "name": "Orbital habitat shell",
+      "inputs": {
+        "space_grade_aluminum_panel": 8,
+        "radiation_shielding_panel": 4
+      },
+      "outputs": {
+        "orbital_habitat_shell": 1
+      },
+      "loss_units": 11,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_water_recycler",
+      "name": "Orbital water recycler",
+      "inputs": {
+        "life_support_filter": 2,
+        "electric_pump": 2,
+        "control_board": 1
+      },
+      "outputs": {
+        "orbital_water_recycler": 1
+      },
+      "loss_units": 4,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_air_recycler",
+      "name": "Orbital air recycler",
+      "inputs": {
+        "life_support_filter": 3,
+        "electric_motor": 2,
+        "control_board": 1
+      },
+      "outputs": {
+        "orbital_air_recycler": 1
+      },
+      "loss_units": 5,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_greenhouse_module",
+      "name": "Orbital greenhouse module",
+      "inputs": {
+        "orbital_habitat_shell": 1,
+        "orbital_water_recycler": 1,
+        "glass_pane": 4
+      },
+      "outputs": {
+        "orbital_greenhouse_module": 1
+      },
+      "loss_units": 5,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_cargo_container",
+      "name": "Orbital cargo container",
+      "inputs": {
+        "space_grade_aluminum_panel": 5,
+        "steel_frame": 1
+      },
+      "outputs": {
+        "orbital_cargo_container": 1
+      },
+      "loss_units": 5,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_orbital_communications_module",
+      "name": "Orbital communications module",
+      "inputs": {
+        "communication_terminal": 3,
+        "orbital_structural_truss": 1
+      },
+      "outputs": {
+        "orbital_communications_module": 1
+      },
+      "loss_units": 3,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_lunar_rover",
+      "name": "Lunar rover",
+      "inputs": {
+        "space_grade_aluminum_panel": 4,
+        "electric_motor": 2,
+        "battery_pack": 4,
+        "steel_axle": 2
+      },
+      "outputs": {
+        "lunar_rover": 1
+      },
+      "loss_units": 11,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
+    },
+    {
+      "id": "expand_lunar_habitat_module",
+      "name": "Lunar habitat module",
+      "inputs": {
+        "orbital_habitat_shell": 1,
+        "orbital_air_recycler": 1,
+        "orbital_water_recycler": 1
+      },
+      "outputs": {
+        "lunar_habitat_module": 1
+      },
+      "loss_units": 2,
+      "era": "Space Age",
+      "tech": "space.civilian_fabrication",
+      "workstation": "BLD-001161",
+      "min_hours": 16,
+      "labor_hours": 16,
+      "max_workers": 1
     }
   ],
   "remaining_categories": [
@@ -6609,6 +8907,1286 @@
       "name": "Fictional habitat module",
       "category": "Fictional manufacturing",
       "era": "Far Future",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "straw_mat": {
+      "id": "straw_mat",
+      "name": "Straw mat",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "straw_basket": {
+      "id": "straw_basket",
+      "name": "Straw basket",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "reed_fence": {
+      "id": "reed_fence",
+      "name": "Reed fence",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "seed_storage_basket": {
+      "id": "seed_storage_basket",
+      "name": "Seed storage basket",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "crop_support_trellis": {
+      "id": "crop_support_trellis",
+      "name": "Crop support trellis",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "animal_bedding": {
+      "id": "animal_bedding",
+      "name": "Animal bedding",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "hay_storage_bale": {
+      "id": "hay_storage_bale",
+      "name": "Hay storage bale",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "feed_grain_mix": {
+      "id": "feed_grain_mix",
+      "name": "Feed grain mix",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "poultry_feed": {
+      "id": "poultry_feed",
+      "name": "Poultry feed",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cattle_feed": {
+      "id": "cattle_feed",
+      "name": "Cattle feed",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "fish_feed": {
+      "id": "fish_feed",
+      "name": "Fish feed",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "compost": {
+      "id": "compost",
+      "name": "Compost",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "potting_soil": {
+      "id": "potting_soil",
+      "name": "Potting soil",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "seedling_tray": {
+      "id": "seedling_tray",
+      "name": "Seedling tray",
+      "category": "Agricultural supplies",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "irrigation_trough": {
+      "id": "irrigation_trough",
+      "name": "Irrigation trough",
+      "category": "Agricultural supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "beehive_box": {
+      "id": "beehive_box",
+      "name": "Beehive box",
+      "category": "Agricultural supplies",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_bowl": {
+      "id": "ceramic_bowl",
+      "name": "Ceramic bowl",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_plate": {
+      "id": "ceramic_plate",
+      "name": "Ceramic plate",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_cup": {
+      "id": "ceramic_cup",
+      "name": "Ceramic cup",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_jug": {
+      "id": "ceramic_jug",
+      "name": "Ceramic jug",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_storage_jar": {
+      "id": "ceramic_storage_jar",
+      "name": "Ceramic storage jar",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_cooking_vessel": {
+      "id": "ceramic_cooking_vessel",
+      "name": "Ceramic cooking vessel",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_wash_basin": {
+      "id": "ceramic_wash_basin",
+      "name": "Ceramic wash basin",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_flower_pot": {
+      "id": "ceramic_flower_pot",
+      "name": "Ceramic flower pot",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_lamp_housing": {
+      "id": "ceramic_lamp_housing",
+      "name": "Ceramic lamp housing",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ceramic_water_filter_housing": {
+      "id": "ceramic_water_filter_housing",
+      "name": "Ceramic water filter housing",
+      "category": "Household goods",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_towel": {
+      "id": "cotton_towel",
+      "name": "Cotton towel",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_curtain": {
+      "id": "cotton_curtain",
+      "name": "Cotton curtain",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_apron": {
+      "id": "cotton_apron",
+      "name": "Cotton apron",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "linen_tablecloth": {
+      "id": "linen_tablecloth",
+      "name": "Linen tablecloth",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "linen_sack": {
+      "id": "linen_sack",
+      "name": "Linen sack",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wool_rug": {
+      "id": "wool_rug",
+      "name": "Wool rug",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wool_scarf": {
+      "id": "wool_scarf",
+      "name": "Wool scarf",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wool_gloves": {
+      "id": "wool_gloves",
+      "name": "Wool gloves",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_dress": {
+      "id": "cotton_dress",
+      "name": "Cotton dress",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_sari": {
+      "id": "cotton_sari",
+      "name": "Cotton sari",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_dhoti": {
+      "id": "cotton_dhoti",
+      "name": "Cotton dhoti",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cotton_turban": {
+      "id": "cotton_turban",
+      "name": "Cotton turban",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "silk_sari": {
+      "id": "silk_sari",
+      "name": "Silk sari",
+      "category": "Household textiles",
+      "era": "Classical",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "leather_work_apron": {
+      "id": "leather_work_apron",
+      "name": "Leather work apron",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "leather_saddle": {
+      "id": "leather_saddle",
+      "name": "Leather saddle",
+      "category": "Household textiles",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_bench": {
+      "id": "wooden_bench",
+      "name": "Wooden bench",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_wardrobe": {
+      "id": "wooden_wardrobe",
+      "name": "Wooden wardrobe",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_cabinet": {
+      "id": "wooden_cabinet",
+      "name": "Wooden cabinet",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_desk": {
+      "id": "wooden_desk",
+      "name": "Wooden desk",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_stool": {
+      "id": "wooden_stool",
+      "name": "Wooden stool",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_rocking_chair": {
+      "id": "wooden_rocking_chair",
+      "name": "Wooden rocking chair",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_baby_cradle": {
+      "id": "wooden_baby_cradle",
+      "name": "Wooden baby cradle",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_bookshelf": {
+      "id": "wooden_bookshelf",
+      "name": "Wooden bookshelf",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_market_stall": {
+      "id": "wooden_market_stall",
+      "name": "Wooden market stall",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_animal_feeder": {
+      "id": "wooden_animal_feeder",
+      "name": "Wooden animal feeder",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_fence_panel": {
+      "id": "wooden_fence_panel",
+      "name": "Wooden fence panel",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "wooden_gate": {
+      "id": "wooden_gate",
+      "name": "Wooden gate",
+      "category": "Furniture",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "paneer": {
+      "id": "paneer",
+      "name": "Paneer",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "palak_paneer": {
+      "id": "palak_paneer",
+      "name": "Palak paneer",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "matar_paneer": {
+      "id": "matar_paneer",
+      "name": "Matar paneer",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "shahi_paneer": {
+      "id": "shahi_paneer",
+      "name": "Shahi paneer",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "paneer_tikka": {
+      "id": "paneer_tikka",
+      "name": "Paneer tikka",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "paneer_paratha": {
+      "id": "paneer_paratha",
+      "name": "Paneer paratha",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "chole_bhature": {
+      "id": "chole_bhature",
+      "name": "Chole bhature",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "pav_bhaji": {
+      "id": "pav_bhaji",
+      "name": "Pav bhaji",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "vada_pav": {
+      "id": "vada_pav",
+      "name": "Vada pav",
+      "category": "Food",
+      "era": "Bronze Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "aloo_tikki": {
+      "id": "aloo_tikki",
+      "name": "Aloo tikki",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "dahi_vada": {
+      "id": "dahi_vada",
+      "name": "Dahi vada",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "dhokla": {
+      "id": "dhokla",
+      "name": "Dhokla",
+      "category": "Food",
+      "era": "Bronze Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "khandvi": {
+      "id": "khandvi",
+      "name": "Khandvi",
+      "category": "Food",
+      "era": "Bronze Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "thepla": {
+      "id": "thepla",
+      "name": "Thepla",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "khakhra": {
+      "id": "khakhra",
+      "name": "Khakhra",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "mathri": {
+      "id": "mathri",
+      "name": "Mathri",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "namak_para": {
+      "id": "namak_para",
+      "name": "Namak para",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "shakkar_para": {
+      "id": "shakkar_para",
+      "name": "Shakkar para",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "gulab_jamun": {
+      "id": "gulab_jamun",
+      "name": "Gulab jamun",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rasgulla": {
+      "id": "rasgulla",
+      "name": "Rasgulla",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "sandesh": {
+      "id": "sandesh",
+      "name": "Sandesh",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "kalakand": {
+      "id": "kalakand",
+      "name": "Kalakand",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rabri": {
+      "id": "rabri",
+      "name": "Rabri",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "shrikhand": {
+      "id": "shrikhand",
+      "name": "Shrikhand",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "kulfi": {
+      "id": "kulfi",
+      "name": "Kulfi",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "jalebi": {
+      "id": "jalebi",
+      "name": "Jalebi",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "malpua": {
+      "id": "malpua",
+      "name": "Malpua",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "peda": {
+      "id": "peda",
+      "name": "Peda",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "kaju_katli": {
+      "id": "kaju_katli",
+      "name": "Kaju katli",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "peanut_chikki": {
+      "id": "peanut_chikki",
+      "name": "Peanut chikki",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "mango_shake": {
+      "id": "mango_shake",
+      "name": "Mango shake",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "banana_shake": {
+      "id": "banana_shake",
+      "name": "Banana shake",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "lemon_drink": {
+      "id": "lemon_drink",
+      "name": "Lemon drink",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "sugarcane_drink": {
+      "id": "sugarcane_drink",
+      "name": "Sugarcane drink",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "ginger_tea": {
+      "id": "ginger_tea",
+      "name": "Ginger tea",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "tomato_soup": {
+      "id": "tomato_soup",
+      "name": "Tomato soup",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "corn_soup": {
+      "id": "corn_soup",
+      "name": "Corn soup",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "vegetable_sandwich": {
+      "id": "vegetable_sandwich",
+      "name": "Vegetable sandwich",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "mushroom_sandwich": {
+      "id": "mushroom_sandwich",
+      "name": "Mushroom sandwich",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cheese_pasta": {
+      "id": "cheese_pasta",
+      "name": "Cheese pasta",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "pizza": {
+      "id": "pizza",
+      "name": "Pizza",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "garlic_bread": {
+      "id": "garlic_bread",
+      "name": "Garlic bread",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "apple_cake": {
+      "id": "apple_cake",
+      "name": "Apple cake",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "chocolate_cake": {
+      "id": "chocolate_cake",
+      "name": "Chocolate cake",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "fruit_yogurt": {
+      "id": "fruit_yogurt",
+      "name": "Fruit yogurt",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "banana_bread": {
+      "id": "banana_bread",
+      "name": "Banana bread",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "oat_cookies": {
+      "id": "oat_cookies",
+      "name": "Oat cookies",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "rice_crackers": {
+      "id": "rice_crackers",
+      "name": "Rice crackers",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "potato_chips": {
+      "id": "potato_chips",
+      "name": "Potato chips",
+      "category": "Food",
+      "era": "Industrial",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "popcorn": {
+      "id": "popcorn",
+      "name": "Popcorn",
+      "category": "Food",
+      "era": "Neolithic",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_bicycle": {
+      "id": "electric_bicycle",
+      "name": "Electric bicycle",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_motorcycle": {
+      "id": "electric_motorcycle",
+      "name": "Electric motorcycle",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_passenger_car": {
+      "id": "electric_passenger_car",
+      "name": "Electric passenger car",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_ambulance": {
+      "id": "electric_ambulance",
+      "name": "Electric ambulance",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_fire_engine": {
+      "id": "electric_fire_engine",
+      "name": "Electric fire engine",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_cargo_truck": {
+      "id": "electric_cargo_truck",
+      "name": "Electric cargo truck",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "passenger_rail_coach": {
+      "id": "passenger_rail_coach",
+      "name": "Passenger rail coach",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "refrigerated_rail_wagon": {
+      "id": "refrigerated_rail_wagon",
+      "name": "Refrigerated rail wagon",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "cargo_barge": {
+      "id": "cargo_barge",
+      "name": "Cargo barge",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "research_vessel": {
+      "id": "research_vessel",
+      "name": "Research vessel",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "aircraft_aluminum_frame": {
+      "id": "aircraft_aluminum_frame",
+      "name": "Aircraft aluminum frame",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "aircraft_wing_assembly": {
+      "id": "aircraft_wing_assembly",
+      "name": "Aircraft wing assembly",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_propeller_assembly": {
+      "id": "electric_propeller_assembly",
+      "name": "Electric propeller assembly",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "electric_survey_aircraft": {
+      "id": "electric_survey_aircraft",
+      "name": "Electric survey aircraft",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "survey_drone": {
+      "id": "survey_drone",
+      "name": "Survey drone",
+      "category": "Advanced transport",
+      "era": "Modern",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_structural_truss": {
+      "id": "orbital_structural_truss",
+      "name": "Orbital structural truss",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_solar_array": {
+      "id": "orbital_solar_array",
+      "name": "Orbital solar array",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_habitat_shell": {
+      "id": "orbital_habitat_shell",
+      "name": "Orbital habitat shell",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_water_recycler": {
+      "id": "orbital_water_recycler",
+      "name": "Orbital water recycler",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_air_recycler": {
+      "id": "orbital_air_recycler",
+      "name": "Orbital air recycler",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_greenhouse_module": {
+      "id": "orbital_greenhouse_module",
+      "name": "Orbital greenhouse module",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_cargo_container": {
+      "id": "orbital_cargo_container",
+      "name": "Orbital cargo container",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "orbital_communications_module": {
+      "id": "orbital_communications_module",
+      "name": "Orbital communications module",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "lunar_rover": {
+      "id": "lunar_rover",
+      "name": "Lunar rover",
+      "category": "Space infrastructure",
+      "era": "Space Age",
+      "source": "Production",
+      "acquisition": "Crafting",
+      "uses": "Civilian economy",
+      "source_document": "world_generation/data/production_expansion_candidates.json"
+    },
+    "lunar_habitat_module": {
+      "id": "lunar_habitat_module",
+      "name": "Lunar habitat module",
+      "category": "Space infrastructure",
+      "era": "Space Age",
       "source": "Production",
       "acquisition": "Crafting",
       "uses": "Civilian economy",
