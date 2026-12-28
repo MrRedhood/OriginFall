@@ -8,6 +8,8 @@ const SCHEMA:=1
 const MULTI_SCHEMA:=2
 const IRRIGATION_SCHEMA:=3
 const SEED_CROP_SCHEMA:=4
+const PROCESSED_SEED_CROP_SCHEMA:=5
+const PROCESSED_SEED_CROP_POLICY:="elderberry_processed_seed_suitable_days_v1"
 const SEED_CROP_POLICY:="exact_herb_seed_suitable_days_v1"
 const IRRIGATION_POLICY:="hand_local_basin_rainwater_one_day_v1"
 const RAINWATER:="rainwater"
@@ -25,6 +27,12 @@ const BERRY_CROPS={
 const SEED_CROPS={
  "PLT-000042":{"resource":"nettle_leaf","input":"nettle_seed","input_name":"Nettle seed","name":"Nettle","growth":100,"germ":10,"yield":12,"deadline":730,"window":30,"minimum":6.0,"maximum":30.0,"moisture":.30},
  "PLT-000061":{"resource":"plantain_leaf","input":"plantain_herb_seed","input_name":"Plantain herb seed","name":"Plantain herb","growth":100,"germ":10,"yield":12,"deadline":730,"window":30,"minimum":6.0,"maximum":30.0,"moisture":.30}
+}
+
+# Separate crop policy: a processed seed, not another direct natural organ.
+# Existing raw fruit stays separate; one finite first cultivated stock only.
+const PROCESSED_SEED_CROPS={
+ "PLT-000007":{"resource":"elderberry","input":"elderberry_seed","input_name":"Elderberry seed","name":"Elderberry","growth":730,"germ":21,"yield":18,"deadline":2190,"window":45,"minimum":5.0,"maximum":28.0,"moisture":.35}
 }
 
 const ASSET:="PLT-000027"
@@ -49,6 +57,7 @@ var rows:Dictionary={}
 var valid:=false
 var berry_valid:=false
 var seed_valid:=false
+var processed_seed_valid:=false
 var weather_bases:Dictionary={} # derived per-plot only, never persisted
 
 func _init(w,p,c,water_service=null)->void:
@@ -69,6 +78,15 @@ func _init(w,p,c,water_service=null)->void:
 			var crop:Dictionary=SEED_CROPS[asset];var herb:Dictionary=profiles.get(asset,{})
 			if not stock.catalog.has_resource(crop.input) or not stock.catalog.has_resource(crop.resource) or stock.catalog.resource(crop.input).get("era")!="Stone Age" or stock.catalog.resource(crop.resource).get("era")!="Stone Age" or herb.get("growth_ticks")!=crop.growth or herb.get("germination_days")!=crop.germ or herb.get("edible_capacity")!=crop.yield or herb.get("time_unit")!="simulated_day":seed_valid=false
 
+		# Exact dependency on the real 519 authored processing route. Older
+		# catalogs or changed botanical contracts cannot silently gain it.
+		var new_crop:Dictionary=PROCESSED_SEED_CROPS["PLT-000007"]
+		var elder:Dictionary=profiles.get("PLT-000007",{})
+		var seed_recipe:Dictionary=stock.catalog.recipe("forage_hut_sort_elderberry_seed")
+		processed_seed_valid=berry_valid and world.flora_revision()>=8 and stock.catalog.has_resource(new_crop.input) and stock.catalog.has_resource(new_crop.resource) and stock.catalog.resource(new_crop.input).get("era")=="Stone Age" and stock.catalog.resource(new_crop.resource).get("era")=="Stone Age" and elder.get("growth_ticks")==new_crop.growth and elder.get("germination_days")==new_crop.germ and elder.get("edible_capacity")==new_crop.yield and elder.get("time_unit")=="simulated_day" and not elder.get("annual",true)
+		var seed_inputs:Dictionary=seed_recipe.get("inputs",{});var seed_outputs:Dictionary=seed_recipe.get("outputs",{})
+		processed_seed_valid=processed_seed_valid and seed_recipe.get("era")=="Stone Age" and seed_recipe.get("workstation")=="BLD-000130" and seed_recipe.get("tech")=="food.hearth" and seed_inputs.size()==1 and seed_inputs.get("elderberry",0)==6 and seed_outputs.size()==1 and seed_outputs.get("elderberry_seed",0)==2 and seed_recipe.get("loss_units")==4
+
 
 func _whole(value:Variant,lo:int,hi:int)->bool:
 	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and floorf(float(value))==float(value) and value>=lo and value<=hi
@@ -82,8 +100,9 @@ func _harvest_receipt(id:String)->String:return "cultivate:%s:%s:harvest"%[world
 
 func _crop(row:Dictionary)->Dictionary:
 	var asset:String=str(row.get("asset",""))
-	return BERRY_CROPS.get(asset,SEED_CROPS.get(asset,{}))
-func _available_crop(asset:String)->bool:return (berry_valid and BERRY_CROPS.has(asset)) or (seed_valid and SEED_CROPS.has(asset))
+	return BERRY_CROPS.get(asset,SEED_CROPS.get(asset,PROCESSED_SEED_CROPS.get(asset,{})))
+func _available_crop(asset:String)->bool:return (berry_valid and BERRY_CROPS.has(asset)) or (seed_valid and SEED_CROPS.has(asset)) or (processed_seed_valid and PROCESSED_SEED_CROPS.has(asset))
+func _exact_seed_crop(asset:String)->bool:return SEED_CROPS.has(asset) or PROCESSED_SEED_CROPS.has(asset)
 func _row_input(row:Dictionary)->String:return str(_crop(row).get("input",_row_resource(row)))
 func _row_resource(row:Dictionary)->String:return str(_crop(row).get("resource",RESOURCE))
 func _row_yield(row:Dictionary)->int:return int(_crop(row).get("yield",YIELD_UNITS))
@@ -216,18 +235,18 @@ func _berry_site(asset:String,lat:float,lon:float,day:int)->String:
 	return ""
 
 func _seed_crop_site(asset:String,lat:float,lon:float,day:int)->String:
-	if not seed_valid or not SEED_CROPS.has(asset):return "Exact herb seed cultivation requires new generated flora revision 8"
+	if not _available_crop(asset) or not _exact_seed_crop(asset):return "Exact seed cultivation requires a supported revision-8 world and its verified crop contract"
 	if not _coords(lat,lon):return "Invalid site coordinates"
 	var f:Dictionary=world.sample(lat,lon,180)
-	if int(asset.substr(4)) not in world.habitat.raw_stock_flora_eligible(f,lat) or float(f.get("soil_fertility",0))<.40 or f.get("salinity","")!="none":return "Herb crop requires its native suitable dry soil, moisture and elevation"
+	if int(asset.substr(4)) not in world.habitat.raw_stock_flora_eligible(f,lat) or float(f.get("soil_fertility",0))<.40 or f.get("salinity","")!="none":return "Seed crop requires its native suitable dry soil, moisture and elevation"
 	var site:Dictionary=world.assess_site(lat,lon,RADIUS_M*2.0,180+day)
 	if site.get("result")!="suitable":return "Planting requires stable dry low-slope ground without a marked hazard"
 	var current:Dictionary=world.sample(lat,lon,180+day)
-	if not _growing_weather(SEED_CROPS[asset],current.climate):return "Wait for suitable growing weather, season and natural soil moisture"
+	if not _growing_weather(_crop({"asset":asset}),current.climate):return "Wait for suitable growing weather, season and natural soil moisture"
 	return ""
 
 func _crop_site(asset:String,lat:float,lon:float,day:int)->String:
-	return _seed_crop_site(asset,lat,lon,day) if SEED_CROPS.has(asset) else _berry_site(asset,lat,lon,day)
+	return _seed_crop_site(asset,lat,lon,day) if _exact_seed_crop(asset) else _berry_site(asset,lat,lon,day)
 
 func _physical_site(lat:float,lon:float,day:int)->String:
 	if not _coords(lat,lon):return "Invalid site coordinates"
@@ -291,7 +310,7 @@ func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
 	if ecology==null or ecology.world!=world:return {"ok":false,"reason":"No authoritative living world"}
 	if not _available_crop(asset):return {"ok":false,"reason":"No authorized Stone Age seed-bearing crop route (Neolithic seeds remain locked)"}
 	var crop:=_crop({"asset":asset});var resource:=_row_input({"asset":asset})
-	if stock.available(resource)<1:return {"ok":false,"reason":"Gather one owned exact "+str(crop.input_name)+" before planting" if SEED_CROPS.has(asset) else "Gather an owned whole raw "+str(crop.name)+" before planting"}
+	if stock.available(resource)<1:return {"ok":false,"reason":"Gather one owned exact "+str(crop.input_name)+" before planting" if _exact_seed_crop(asset) else "Gather an owned whole raw "+str(crop.name)+" before planting"}
 	if day>MAX_GAME_DAY-int(crop.deadline)-int(crop.window) or rows.size()>=MAX_RECORDS:return {"ok":false,"reason":"Cultivation history or supported calendar limit reached"}
 	var active:=0
 	for row in rows.values():
@@ -306,7 +325,7 @@ func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
 		stock.release_reservation(reservation);return {"ok":false,"reason":"Propagule consumption refused"}
 	rows[id]={"id":id,"lat":lat,"lon":lon,"planted_day":day,"harvest_day":-1,"asset":asset,"growth_days":0,"checked_day":day,"mature_day":-1}
 	weather_bases[id]=_weather_base(lat,lon)
-	return {"ok":true,"id":id,"reason":"Planted one owned exact "+str(crop.input_name) if SEED_CROPS.has(asset) else "Planted one owned raw "+str(crop.name)+" game propagule","suitable_days_required":int(crop.growth)}
+	return {"ok":true,"id":id,"reason":"Planted one owned exact "+str(crop.input_name) if _exact_seed_crop(asset) else "Planted one owned raw "+str(crop.name)+" game propagule","suitable_days_required":int(crop.growth)}
 
 func harvest(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if not _boundary(day):return {"ok":false,"reason":"Wait for the authoritative game calendar"}
@@ -341,9 +360,18 @@ func view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 		for asset in SEED_CROPS:
 			var crop:Dictionary=SEED_CROPS[asset]
 			crop_options.append({"asset":asset,"resource":crop.input,"name":crop.name,"available":stock.available(crop.input),"growth":crop.growth,"yield":crop.yield,"suitable_days":true,"deadline":crop.deadline,"window":crop.window,"seed_stock":true,"input_name":crop.input_name,"output":crop.resource})
+	if processed_seed_valid:
+		for asset in PROCESSED_SEED_CROPS:
+			var crop:Dictionary=PROCESSED_SEED_CROPS[asset]
+			crop_options.append({"asset":asset,"resource":crop.input,"name":crop.name,"available":stock.available(crop.input),"growth":crop.growth,"yield":crop.yield,"suitable_days":true,"deadline":crop.deadline,"window":crop.window,"seed_stock":true,"processed_seed":true,"input_name":crop.input_name,"output":crop.resource})
 	return {"crops":crop_options,"raw_rainwater":stock.available(RAINWATER) if _water_supported() else 0,"irrigation_supported":_water_supported(),"available":stock.available(RESOURCE) if valid else 0,"ready":_boundary(day),"plots":all,"history_count":rows.size(),"max_history":MAX_RECORDS,"maturity_days":MATURITY_DAYS,"yield_units":YIELD_UNITS,"flora_revision":world.flora_revision() if valid and world.has_method("flora_revision") else -1}
 
 func snapshot()->Dictionary:
+	for row in rows.values():
+		if PROCESSED_SEED_CROPS.has(row.get("asset","")):
+			var processed:Dictionary={"schema":PROCESSED_SEED_CROP_SCHEMA,"policy":BERRY_POLICY,"seed_policy":SEED_CROP_POLICY,"processed_seed_policy":PROCESSED_SEED_CROP_POLICY,"rows":rows.duplicate(true)}
+			if not irrigation_receipts.is_empty():processed.merge({"irrigation_policy":IRRIGATION_POLICY,"irrigation":irrigation_receipts.duplicate(true)})
+			return processed
 	for row in rows.values():
 		if SEED_CROPS.has(row.get("asset","")):
 			var result:Dictionary={"schema":SEED_CROP_SCHEMA,"policy":BERRY_POLICY,"seed_policy":SEED_CROP_POLICY,"rows":rows.duplicate(true)}
@@ -413,20 +441,22 @@ func restore(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-
 	var records:Dictionary={};var waters:Dictionary={}
 	if service_day<0:service_day=day
 	if not raw.is_empty():
-		var seeded:bool=raw.get("schema")==SEED_CROP_SCHEMA
+		var processed:bool=raw.get("schema")==PROCESSED_SEED_CROP_SCHEMA
+		var seeded:bool=raw.get("schema")==SEED_CROP_SCHEMA or processed
 		var watered:bool=raw.get("schema")==IRRIGATION_SCHEMA or (seeded and raw.has("irrigation"))
 		var multi:bool=raw.get("schema")==MULTI_SCHEMA or watered or seeded
 		if not valid or not raw.get("rows") is Dictionary or raw.rows.is_empty() or raw.rows.size()>MAX_RECORDS:return false
-		if seeded and (not seed_valid or raw.get("seed_policy")!=SEED_CROP_POLICY):return false
+		if processed and (not processed_seed_valid or raw.get("processed_seed_policy")!=PROCESSED_SEED_CROP_POLICY):return false
+		if seeded and (raw.get("seed_policy")!=SEED_CROP_POLICY or (not processed and not seed_valid)):return false
 		if watered:
-			if raw.size()!=(6 if seeded else 5) or raw.get("policy")!=BERRY_POLICY or raw.get("irrigation_policy")!=IRRIGATION_POLICY or not raw.get("irrigation") is Dictionary or not _valid_water_receipts(raw.irrigation,raw.rows,service_day):return false
+			if raw.size()!=((6 if seeded else 5)+(1 if processed else 0)) or raw.get("policy")!=BERRY_POLICY or raw.get("irrigation_policy")!=IRRIGATION_POLICY or not raw.get("irrigation") is Dictionary or not _valid_water_receipts(raw.irrigation,raw.rows,service_day):return false
 			for key in raw.irrigation:
 				var r:Dictionary=raw.irrigation[key]
 				waters[key]={"plot_id":r.plot_id,"issued_day":int(r.issued_day),"benefit_day":int(r.benefit_day),"actor_lat_bits":r.actor_lat_bits,"actor_lon_bits":r.actor_lon_bits,"collection_id":r.collection_id}
 		elif multi:
-			if raw.size()!=(4 if seeded else 3) or raw.get("policy")!=BERRY_POLICY or not berry_valid:return false
+			if raw.size()!=((4 if seeded else 3)+(1 if processed else 0)) or raw.get("policy")!=BERRY_POLICY or not berry_valid:return false
 		elif raw.size()!=4 or raw.get("schema")!=SCHEMA or raw.get("species")!=ASSET or raw.get("resource")!=RESOURCE:return false
-		var last_day:=-1;var seen_berry:=false;var seen_seed:=false
+		var last_day:=-1;var seen_berry:=false;var seen_seed:=false;var seen_processed:=false
 		for n in range(1,raw.rows.size()+1):
 			var id:=_id(n)
 			var row:Variant=raw.rows.get(id)
@@ -436,9 +466,10 @@ func restore(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-
 			var planted:=int(row.planted_day);var harvest_date:=int(row.harvest_day);var lat:=float(row.lat);var lon:=float(row.lon)
 			var crop:=_crop(row)
 			if row.has("asset"):
-				if not multi or (SEED_CROPS.has(row.asset) and not seeded) or not _valid_berry_history(row,day,service_day,waters):return false
+				if not multi or (_exact_seed_crop(row.asset) and not seeded) or (PROCESSED_SEED_CROPS.has(row.asset) and not processed) or not _valid_berry_history(row,day,service_day,waters):return false
 				seen_berry=true
-				if SEED_CROPS.has(row.asset):seen_seed=true
+				if _exact_seed_crop(row.asset):seen_seed=true
+				if PROCESSED_SEED_CROPS.has(row.asset):seen_processed=true
 			else:
 				if row.size()!=5 or planted>MAX_GAME_DAY-MATURITY_DAYS-HARVEST_WINDOW_DAYS or not _physical_site(lat,lon,planted).is_empty():return false
 				if harvest_date>=0 and (harvest_date<planted+MATURITY_DAYS or harvest_date>=planted+MATURITY_DAYS+HARVEST_WINDOW_DAYS):return false
@@ -460,7 +491,7 @@ func restore(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-
 				copy.merge({"asset":row.asset,"growth_days":int(row.growth_days),"checked_day":int(row.checked_day),"mature_day":int(row.mature_day)})
 			if _active(copy,day) and not construction.vegetation_occupation(lat,lon,RADIUS_M).is_empty():return false
 			records[id]=copy;last_day=planted
-		if multi!=seen_berry or seeded!=seen_seed:return false
+		if multi!=seen_berry or seeded!=seen_seed or processed!=seen_processed:return false
 	var expected_debits:Dictionary={};var expected_credits:Dictionary={}
 	for row in records.values():
 		expected_debits[_seed_receipt(row.id)]=true

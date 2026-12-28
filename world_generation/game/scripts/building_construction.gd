@@ -9,6 +9,7 @@ const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
+const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
 const OCCUPATION_CELL_M := 4096.0
@@ -176,7 +177,7 @@ func _valid_def(r:Dictionary,production)->bool:
 	if not _whole(r.get("wear_per_day",null)) or int(r.wear_per_day)<=0 or int(r.wear_per_day)>MAX_CONDITION:return false
 	if not _whole(r.get("capacity",null)) or int(r.capacity)<0:return false
 	if not r.get("techs",null) is Array or not r.get("stages",null) is Array or r.stages.is_empty() or r.stages.size()>16 or not _valid_requirements(r.get("maintenance",null),production):return false
-	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge","freshwater_margin","forest_edge"]:return false
+	if str(r.get("site_rule","")) not in ["drained","dry","reed_edge","wetland_edge","freshwater_margin","forest_edge","river_pebble_margin"]:return false
 	if Footpath.is_route(id):
 		# Only exact allowlisted terrain-following routes can omit a runtime GLB.
 		if r!=Footpath.definition_for(id):return false
@@ -365,6 +366,10 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 		"dry":
 			if moisture>0.70:blockers.append("dry workshop ground required" if d.role=="processing" else "earthen masonry requires dry ground")
 			elif moisture>0.50:cautions.append("moist soil requires upkeep")
+		"river_pebble_margin":
+			if LooseGeometry.nearby_river_pebble(_world,lat,lon,day).is_empty():blockers.append("requires an actual reachable finite river pebble source within 96m")
+			if moisture>0.82 or "waterlogged" in site.get("hazards",[]) or "flood exposure" in site.get("hazards",[]):blockers.append("saturated or currently flood-exposed sorting site")
+			elif moisture>0.67:cautions.append("damp bank-side footing may accelerate wear")
 		"reed_edge":
 			if moisture>0.82:blockers.append("saturated footing")
 			if float(site.get("water_distance_m",INF))>1000 and int(sample.get("biome",-1))!=11:cautions.append("far from freshwater reed habitat")
@@ -717,6 +722,15 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 		var slope:=float(site.get("slope_degrees",INF))
 		var moisture:=float(site.get("max_moisture",original_sample.get("soil_moisture",original_sample.get("moisture",0.5))))
 		if not _woodland_margin(float(r.lat),float(r.lon),original_day,original_sample) or bool(site.get("submerged",true)) or site.get("result","prohibited")=="prohibited" or not is_finite(slope) or slope<0 or slope>float(d.max_slope_deg) or not is_finite(moisture) or moisture>0.82 or absf(float(original_sample.get("height",INF))-float(r.height_m))>.05:return false
+	if d.site_rule=="river_pebble_margin":
+		if not _whole(r.get("created_day",null)) or int(r.created_day)<0 or int(r.created_day)>day:return false
+		var original_day:int=int(r.created_day)
+		var original_sample:Dictionary=_world.sample(float(r.lat),float(r.lon),original_day)
+		var site:Dictionary=_world.assess_site(float(r.lat),float(r.lon),_radius(d)*2.0,original_day)
+		var slope:=float(site.get("slope_degrees",INF))
+		var moisture:=float(site.get("max_moisture",original_sample.get("soil_moisture",original_sample.get("moisture",0.5))))
+		if LooseGeometry.nearby_river_pebble(_world,float(r.lat),float(r.lon),original_day).is_empty() or bool(site.get("submerged",true)) or site.get("result","prohibited")=="prohibited" or not is_finite(slope) or slope<0 or slope>float(d.max_slope_deg) or not is_finite(moisture) or moisture>0.82 or "waterlogged" in site.get("hazards",[]) or "flood exposure" in site.get("hazards",[]) or absf(float(original_sample.get("height",INF))-float(r.height_m))>.05:return false
+		if (moisture>0.67 or site.get("result")=="conditional" or not site.get("hazards",[]).is_empty()) and r.get("site_conditional")!=true:return false
 	if Footpath.is_route(str(r.definition_id)):
 		if not valid_orientation(r.get("orientation_deg",0)) or not _whole(r.get("created_day",null)) or int(r.created_day)<0 or int(r.created_day)>day:return false
 		var historical:=Footpath.assess_site(_world,float(r.lat),float(r.lon),int(r.get("orientation_deg",0)),int(r.created_day),str(r.definition_id))

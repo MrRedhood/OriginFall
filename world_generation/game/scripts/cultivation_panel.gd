@@ -145,7 +145,9 @@ func _select_crop(index:int)->void:
 	var crop:Dictionary=crop_options[index];selected_asset=crop.asset
 	plant_button.disabled=not crop_ready or int(crop.available)<1
 	plant_button.text="Plant owned %s here • %d available"%[str(crop.get("input_name",crop.name)).to_lower(),int(crop.available)]
-	if crop.get("seed_stock",false):
+	if crop.get("processed_seed",false):
+		overview.text="%s: consumes one owned exact %s, recovered through the verified Forest Fruit and Nut Gathering Hut seed-only recipe. %d suitable in-game days and a finite %d-unit first raw stock harvest within %d days of maturity. No instant growth, separate seed grant, food safety claim or Neolithic unlock."%[crop.name,crop.input_name,crop.growth,crop.yield,crop.window]
+	elif crop.get("seed_stock",false):
 		overview.text="%s: consumes one owned exact %s, not harvested leaves. %d suitable in-game days, one finite %d-unit leaf harvest within %d days of maturity; no seed multiplication. Requires version 8 mature seed collection."%[crop.name,crop.input_name,crop.growth,crop.yield,crop.window]
 	elif crop.suitable_days:
 		overview.text="%s: consumes one owned whole raw fruit as an abstract game propagule. %d suitable in-game days, pausing for winter or poor natural moisture; one finite %d-unit first harvest within %d days of maturity. No separate seed grant or Neolithic farm unlock."%[crop.name,crop.growth,crop.yield,crop.window]

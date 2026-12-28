@@ -51,7 +51,7 @@ func _request_ok(id:String)->bool:
 func _boundary()->bool:
 	return valid and not pending and ecology.pending.is_empty() and ecology.fast_day==0 and (ecology.plants==null or not ecology.plants.pending) and not production.is_tick_pending() and clock==int(ecology.tick)/int(ecology.DAY_TICKS)
 
-func _site_point(row:int,col:int)->Array[float]:
+static func source_point(world,row:int,col:int)->Array[float]:
 	var rows:=ceili(PI*world.RADIUS_M/CELL_M)
 	if row<0 or row>=rows:return []
 	var lat:=clampf(-PI/2+(float(row)+.5)*CELL_M/world.RADIUS_M,-PI/2,PI/2)
@@ -59,13 +59,13 @@ func _site_point(row:int,col:int)->Array[float]:
 	if col<0 or col>=columns:return []
 	return [lat,(float(col)+.5)*TAU/columns-PI]
 
-func _site_indices(lat:float,lon:float)->Array[int]:
+static func source_indices(world,lat:float,lon:float)->Array[int]:
 	var row:=floori((lat+PI/2)*world.RADIUS_M/CELL_M)
 	var center_lat:=clampf(-PI/2+(float(row)+.5)*CELL_M/world.RADIUS_M,-PI/2,PI/2)
 	var columns:=maxi(1,roundi(TAU*world.RADIUS_M*maxf(0.0,cos(center_lat))/CELL_M))
 	return [row,clampi(floori(fposmod(lon+PI,TAU)/TAU*columns),0,columns-1)]
 
-func _near_river(lat:float,lon:float)->bool:
+static func source_near_river(world,lat:float,lon:float)->bool:
 	# Verify actual river water nearby, not merely a blue map or wet soil.
 	for offset in [Vector2(32,0),Vector2(-32,0),Vector2(0,32),Vector2(0,-32),Vector2(32,32),Vector2(-32,32),Vector2(32,-32),Vector2(-32,-32)]:
 		var pt:Array=world.geodesic(lat,lon,offset.x,offset.y)
@@ -73,8 +73,8 @@ func _near_river(lat:float,lon:float)->bool:
 		if s.water=="river" and s.get("salinity","")=="fresh":return true
 	return false
 
-func _site_definition(row:int,col:int)->Dictionary:
-	var pt:=_site_point(row,col)
+static func geographic_source(world,row:int,col:int)->Dictionary:
+	var pt:=source_point(world,row,col)
 	if pt.is_empty():return {}
 	var lat:float=pt[0];var lon:float=pt[1]
 	var s:Dictionary=world.sample(lat,lon,180)
@@ -85,7 +85,7 @@ func _site_definition(row:int,col:int)->Dictionary:
 		kind="water";interval=1;rate=4 if s.water=="river" else 2
 	elif s.water=="none" and int(s.get("ocean",0))==0:
 		var shape:int=int(s.get("landform_id",0))
-		if shape in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and _near_river(lat,lon):
+		if shape in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and source_near_river(world,lat,lon):
 			resource=["river_pebble","river_gravel","river_sand","alluvial_clay"][mini(3,floori(n*4))]
 		elif shape==16:resource="basalt"
 		# A previously unassigned terrestrial caldera cell contains one
@@ -103,6 +103,49 @@ func _site_definition(row:int,col:int)->Dictionary:
 	if kind=="surface_geology":
 		evidence="Actual volcanic caldera ground; hand-accessible game stock only. Maximum three units per site per game day; no regeneration, excavation or ore reserves."
 	return {"id":source_id,"kind":kind,"resource_id":resource,"lat":lat,"lon":lon,"capacity":capacity,"interval":interval,"rate":rate,"plant_id":"","evidence":evidence}
+
+func _site_point(row:int,col:int)->Array[float]:return source_point(world,row,col)
+func _site_indices(lat:float,lon:float)->Array[int]:return source_indices(world,lat,lon)
+func _near_river(lat:float,lon:float)->bool:return source_near_river(world,lat,lon)
+func _site_definition(row:int,col:int)->Dictionary:return geographic_source(world,row,col)
+
+## Read-only site assessment helper: a nearby naturally finite loose pebble
+## source is geographic evidence, not an inventory, reserve or stock grant.
+## Reuse the exact original procedural source definition. Cheap seeded class
+## rejection first, at most 25 geographically local candidate cells.
+static func nearby_river_pebble(world,lat:float,lon:float,day:int=180)->Dictionary:
+	if world==null or not world.has_method("geodesic") or not world.has_method("lattice") or not world.has_method("distance_m"):return {}
+	if not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI:return {}
+	var seen:Dictionary={}
+	for offset in [Vector2.ZERO,Vector2(32,0),Vector2(-32,0),Vector2(0,32),Vector2(0,-32),Vector2(32,32),Vector2(-32,32),Vector2(32,-32),Vector2(-32,-32),Vector2(64,0),Vector2(-64,0),Vector2(0,64),Vector2(0,-64),Vector2(64,32),Vector2(64,-32),Vector2(-64,32),Vector2(-64,-32),Vector2(32,64),Vector2(-32,64),Vector2(32,-64),Vector2(-32,-64),Vector2(64,64),Vector2(-64,64),Vector2(64,-64),Vector2(-64,-64)]:
+		var point:Array=world.geodesic(lat,lon,offset.x,offset.y)
+		var ix:=source_indices(world,float(point[0]),float(point[1]))
+		var key:="[%s,%s]"%[ix[0],ix[1]]
+		if seen.has(key):continue
+		seen[key]=true
+		# River pebble is the first quarter of the existing seeded bank
+		# material selector; do not alter the original source assignment.
+		if float(world.lattice(ix[0],ix[1],0,681))>=.25:continue
+		var center:=source_point(world,ix[0],ix[1])
+		if center.is_empty() or float(world.distance_m(lat,lon,center[0],center[1]))>96.0:continue
+		var row:=geographic_source(world,ix[0],ix[1])
+		if row.get("resource_id")=="river_pebble" and dry_pebble_route(world,lat,lon,row,day):return row
+	return {}
+
+## Short bounded terrain check, not an NPC pathfinder or logistics grant.
+static func dry_pebble_route(world,lat:float,lon:float,row:Dictionary,day:int)->bool:
+	var distance:float=world.distance_m(lat,lon,float(row.lat),float(row.lon))
+	if not is_finite(distance) or distance>96.0:return false
+	var target_lat:=float(row.lat);var delta_lon:=fposmod(float(row.lon)-lon+PI,TAU)-PI
+	var bearing:=atan2(sin(delta_lon)*cos(target_lat),cos(lat)*sin(target_lat)-sin(lat)*cos(target_lat)*cos(delta_lon))
+	var segments:=maxi(1,ceili(distance/10.0))
+	for i in range(segments+1):
+		var offset:=distance*float(i)/segments
+		var point:Array=world.geodesic(lat,lon,offset*sin(bearing),offset*cos(bearing))
+		var sample:Dictionary=world.sample(point[0],point[1],day)
+		var cost:=float(sample.get("travel_cost",INF))
+		if sample.get("water","unknown")!="none" or not is_finite(cost) or cost>4.0 or "steep terrain" in sample.get("hazards",[]):return false
+	return true
 
 static func plant_resource_ids(asset:String)->Array[String]:
 	match asset:

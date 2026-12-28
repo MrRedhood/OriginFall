@@ -75,6 +75,7 @@ run native-geographic-expansion 600 'NATIVE_GEOGRAPHIC_EXPANSION checks=37 failu
 run native-expansion-touch 750 'NATIVE_EXPANSION_TOUCH checks=18 failures=0' --script res://character_qa/verify_native_expansion_touch.gd
 run native-weather-optics 120 'NATIVE_WEATHER_PRESENTATION_FIXTURES checks=36 failures=0' --script res://character_qa/verify_native_weather_presentation.gd
 run native-weather-actual 750 'NATIVE_WEATHER_ACTUAL_SCENE checks=107 failures=0' --script res://character_qa/verify_native_weather_scene.gd
+run native-camp-stock 600 'NATIVE_CAMP_STOCK checks=159 failures=0' --script res://character_qa/verify_native_camp_stock_desk.gd
 run independent-visual-reuse 300 'INDEPENDENT_VISUAL_REUSE checks=29 failures=0' --script res://character_qa/verify_independent_visual_reuse.gd
 run vegetation-uniform-dedup 300 'VEGETATION_UNIFORM_DEDUP checks=2770 failures=0' --script res://character_qa/verify_vegetation_uniform_dedup.gd
 run native-physical-navigation 120 'NATIVE_PHYSICAL_NAVIGATION' --script res://character_qa/verify_native_physical_navigation.gd

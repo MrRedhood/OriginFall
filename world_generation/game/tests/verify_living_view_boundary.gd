@@ -50,15 +50,16 @@ func _test()->void:
 	var snapshot:Dictionary=source.wildlife_snapshot(lat,lon)
 	expect(snapshot.ok and snapshot.version==1 and snapshot.world_seed==str(world.world_seed) and snapshot.tick==ecology.tick,"exact version, seed, tick")
 	expect(not legacy.is_empty() and snapshot.rows.size()==legacy.size() and snapshot.rows.size()<=24,"same bounded selected animals")
-	var fields=["id","bearing","action","life_stage","age_days","health","represented_count","species_id","taxon_model_id","juvenile_visual_available","juvenile_render_mode","juvenile_visual_fallback","visual_scale","growth_progress","juvenile_growth_ratio","action_sequence"]
+	var fields=["id","bearing","action","life_stage","age_days","health","represented_count","species_id","taxon_model_id","juvenile_visual_available","juvenile_render_mode","juvenile_visual_fallback","visual_scale","growth_progress","juvenile_growth_ratio","action_sequence","inspection"]
 	for i in snapshot.rows.size():
 		var a:Dictionary=snapshot.rows[i];var b:Dictionary=legacy[i]
 		var sample:Dictionary=world.sample(b.lat,b.lon,180+ecology.tick/Ecology.DAY_TICKS)
 		var profile:Dictionary=ecology.profiles.get(b.taxon_model_id,{})
 		var depth:float=_expected_water_depth(sample,profile,b)
-		expect(a.size()==fields.size()+1+int(depth>0.0)+int(b.has("carcass_offer")),"only exact approved render/inspection fields")
+		expect(a.size()==fields.size()+1+int(depth>0.0)+int(b.has("carcass_offer"))+int(b.has("hand_feed_offer")),"only exact approved render/inspection fields")
 		expect(a.has("visual_water_depth_m")==bool(depth>0.0) and (depth==0.0 or a.visual_water_depth_m==depth),"Only selected actual local visual water depth")
 		for field in fields:expect(a[field]==b[field],"legacy exact scalar parity "+field)
+		expect(a.inspection.size()==6 and a.inspection.sex==(str(b.get("sex","unknown")) if int(b.represented_count)==1 else "group") and a.inspection.hunger==int(b.hunger) and a.inspection.thirst==int(b.thirst) and a.inspection.fatigue==int(b.fatigue),"Exact bounded new inspection evidence")
 		expect(a.render_position==_expected_position(world,ecology,b),"exact local render position with selected surface baseline")
 		if b.has("carcass_offer"):expect(a.get("carcass_offer")==b.carcass_offer and a.action=="dead","Exact collection offer on dead mapped animal only")
 		expect(not a.has("lifecycle") and not a.has("owner") and not a.has("care") and not a.has("lat") and not a.has("lon"),"private state and geodetic coordinates absent")

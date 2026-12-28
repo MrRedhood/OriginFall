@@ -50,6 +50,9 @@ run production-quota 600 'PRODUCTION_QUOTA_QA' --script res://game/tests/verify_
 run early-workplaces 900 'EARLY_WORKPLACES_QA' --script res://game/tests/verify_early_workplaces.gd
 run late-regional-processing 900 'LATE_REGIONAL_PROCESSING_QA' --script res://game/tests/verify_late_regional_processing.gd
 run household-processing 900 'HOUSEHOLD_PROCESSING_QA' --script res://game/tests/verify_household_processing.gd
+run processed-seed-cultivation 1200 'PROCESSED_SEED_CULTIVATION_QA' --script res://game/tests/verify_processed_seed_cultivation.gd
+run processed-seed-irrigation-union 900 'PROCESSED_SEED_IRRIGATION_UNION_QA' --script res://game/tests/verify_processed_seed_irrigation_union.gd
+run river-maintenance 900 'RIVER_MAINTENANCE_QA' --script res://game/tests/verify_river_maintenance_workplace.gd
 run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
 run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guide.gd

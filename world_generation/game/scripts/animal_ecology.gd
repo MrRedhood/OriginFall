@@ -633,6 +633,7 @@ func _prey_ok(p:Dictionary,q:Dictionary,a:Dictionary,b:Dictionary)->bool:
 func _kill(a:Dictionary,reason:String)->void:
 	if not a.alive:return
 	a.alive=false;a.health=0;a.action="dead";a.goal_id=""
+	_resolve_hand_feed(a.id,"lost",_feed_time())
 	a.carcass_created=_carcass_capacity(a)
 	a.carcass_remaining=a.carcass_created;a.carcass_consumed=0;a.death_reason=reason
 	if not test_mode and CARCASS_RESOURCES.has(a.species_id) and a.life_stage!="juvenile" and str(a.owner)=="" and (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")):
@@ -668,6 +669,114 @@ func collect_carcass(id:String,lat:float,lon:float,stock,era:String,permitted:bo
 	carcass_claims[receipt]=record
 	var out:=record.duplicate(true);out.ok=true
 	return out
+
+# Explicit adapter-backed individual care. One abstract game stock unit,
+# not a biological feeding recommendation. No ordinary admission endpoint.
+const HAND_FEED_RESOURCE:="duckweed_biomass"
+const HAND_FEED_MODELS:=["PAN-000007","PAN-000013"]
+const HAND_FEED_REACH:=12.0
+const HAND_FEED_LOCAL:=4.0
+const HAND_FEED_MAX_HISTORY:=4096
+const HAND_FEED_MAX_PENDING:=64
+var hand_feed_receipts:Dictionary={}
+var hand_feed_active:Dictionary={}
+
+func _hand_feed_identity(a:Dictionary,receipts:Dictionary)->bool:
+	return not a.is_empty() and a.get("species_id") in HAND_FEED_MODELS and a.get("species_key")=="duck" and profiles.get(a.species_id,{}).get("management")=="managed" and a.get("owner") is String and not a.owner.is_empty() and receipts.get(a.owner)==true and a.get("life_stage") in ["adult","elder"] and int(a.get("represented_count",0))==1
+
+func _hand_feed_route(lat:float,lon:float,tlat:float,tlon:float,day:int)->bool:
+	if not is_finite(lat) or not is_finite(lon) or not is_finite(tlat) or not is_finite(tlon) or absf(lat)>PI/2 or absf(tlat)>PI/2 or absf(lon)>PI or absf(tlon)>PI:return false
+	var d:float=world.distance_m(lat,lon,tlat,tlon)
+	if d>HAND_FEED_REACH:return false
+	var b:=_bearing({"lat":lat,"lon":lon},tlat,tlon)
+	for i in range(5):
+		var fraction:=float(i)/4
+		var point:Array=[lat,lon] if i==0 or d<.001 else (world.geodesic(lat,lon,d*fraction*sin(b),d*fraction*cos(b)) if i<4 else [tlat,tlon])
+		var h:Dictionary=world.sample(point[0],point[1],180+day)
+		if h.water!="none" or float(world.assess_site(point[0],point[1],2.0,180+day).slope_degrees)>25.0:return false
+	return true
+
+func hand_feed_offer(a:Dictionary)->Dictionary:
+	if test_mode or not _hand_feed_identity(a,managed_receipts) or not a.get("alive",false):return {}
+	return {"resource_id":HAND_FEED_RESOURCE,"pending":hand_feed_active.has(a.id),"eligible":not hand_feed_active.has(a.id) and hand_feed_active.size()<HAND_FEED_MAX_PENDING and hand_feed_receipts.size()<HAND_FEED_MAX_HISTORY}
+
+func offer_hand_feed(id:String,lat:float,lon:float,stock,era:String,permitted:bool=false)->Dictionary:
+	if not permitted or not pending.is_empty() or fast_day!=0 or not plant_weather_ids.is_empty() or (plants!=null and plants.pending) or stock==null or stock.is_tick_pending() or int(stock.clock)!=tick/DAY_TICKS*24:return {"ok":false,"error":"Wait for completed ecology and stock boundary"}
+	var a:Dictionary=entities.get(id,{})
+	var offer:=hand_feed_offer(a)
+	if offer.is_empty() or not offer.eligible:return {"ok":false,"error":"No eligible individually managed adult duck, or feed already awaiting consumption"}
+	if not _hand_feed_route(lat,lon,a.lat,a.lon,tick/DAY_TICKS):return {"ok":false,"error":"Animal needs reachable dry ground within 12 m"}
+	var meta:Dictionary=stock.resource(HAND_FEED_RESOURCE)
+	if meta.is_empty() or not stock.catalog.era_allows(era,meta.era):return {"ok":false,"error":"Feed stock unavailable in this era"}
+	var receipt:="animalcare:%s:%d"%[world.world_seed,hand_feed_receipts.size()+1]
+	if not stock.reserve_inputs({HAND_FEED_RESOURCE:1},receipt):return {"ok":false,"error":"One owned duckweed biomass unit is required"}
+	# Synchronous reserve/consume on the same owner boundary; no callbacks.
+	if not stock.consume_reservation(receipt):
+		stock.release_reservation(receipt)
+		return {"ok":false,"error":"Feed transaction refused"}
+	var row:={"receipt_id":receipt,"source_id":id,"owner":a.owner,"resource_id":HAND_FEED_RESOURCE,"units":1,"issued_tick":tick,"production_hour":int(stock.clock),"actor_lat":_float_hex(lat),"actor_lon":_float_hex(lon),"site_lat":_float_hex(a.lat),"site_lon":_float_hex(a.lon),"state":"pending","resolved_tick":-1}
+	hand_feed_receipts[receipt]=row;hand_feed_active[id]=receipt
+	var out:=row.duplicate(true);out.ok=true
+	return out
+
+func _resolve_hand_feed(id:String,state:String,when:int)->void:
+	if not hand_feed_active.has(id):return
+	var row:Dictionary=hand_feed_receipts[hand_feed_active[id]]
+	row.state=state;row.resolved_tick=when
+	hand_feed_active.erase(id)
+
+func _feed_time()->int:
+	return fast_day*DAY_TICKS-1 if fast_day>0 else tick
+
+func _expire_hand_feeds()->void:
+	if tick%DAY_TICKS!=0:return
+	for id in hand_feed_active.keys():
+		if int(hand_feed_receipts[hand_feed_active[id]].issued_tick)/DAY_TICKS<tick/DAY_TICKS:
+			_resolve_hand_feed(id,"expired",tick)
+
+func _consume_hand_feed(a:Dictionary)->bool:
+	if not hand_feed_active.has(a.id) or not _hand_feed_identity(a,managed_receipts):return false
+	var row:Dictionary=hand_feed_receipts[hand_feed_active[a.id]]
+	var lat:float=_float_from_hex(row.site_lat);var lon:float=_float_from_hex(row.site_lon)
+	var when:=_feed_time()
+	if world.distance_m(a.lat,a.lon,lat,lon)>HAND_FEED_LOCAL or not _hand_feed_route(a.lat,a.lon,lat,lon,when/DAY_TICKS):return false
+	_resolve_hand_feed(a.id,"consumed",when)
+	a.hunger=maxi(0,int(a.hunger)-120);a.action="eat";event_counts.feeding+=1
+	return true
+
+func _validate_hand_feeds(data:Dictionary,cold,max_tick:int)->bool:
+	var raw:Variant=data.get("hand_feed_receipts",{})
+	if not raw is Dictionary or raw.size()>HAND_FEED_MAX_HISTORY:return false
+	if raw.is_empty():return not data.has("hand_feed_schema")
+	if data.get("hand_feed_schema")!=1 or data.test_mode:return false
+	var pending_ids:Dictionary={};var last_end:Dictionary={};var last_tick:=-1
+	for i in range(1,raw.size()+1):
+		var receipt:="animalcare:%s:%d"%[world.world_seed,i]
+		var r:Variant=raw.get(receipt)
+		if not r is Dictionary or r.size()!=13 or r.get("receipt_id")!=receipt or r.get("resource_id")!=HAND_FEED_RESOURCE or r.get("units")!=1 or not r.get("source_id") is String:return false
+		var id:String=r.source_id
+		var a:Dictionary=data.entities.get(id,{})
+		if a.is_empty():a=cold.unpack_actor(id)
+		if not _hand_feed_identity(a,data.managed_receipts) or r.get("owner")!=a.owner:return false
+		if not _valid_care_integer(r.get("issued_tick"),int(data.tick)) or int(r.issued_tick)<last_tick or int(r.issued_tick)<int(last_end.get(id,0)) or pending_ids.has(id) or not _valid_care_integer(r.get("production_hour"),max_tick) or int(r.production_hour)!=int(r.issued_tick)/DAY_TICKS*24:return false
+		if int(r.issued_tick)/DAY_TICKS<int(a.get("birth_day",0))+int(a.get("lifecycle",{}).get("maturity_days",0)):return false
+		last_tick=int(r.issued_tick)
+		var expiry:=(int(r.issued_tick)/DAY_TICKS+1)*DAY_TICKS
+		var lat:Variant=_float_from_hex(r.get("actor_lat"));var lon:Variant=_float_from_hex(r.get("actor_lon"))
+		var slat:Variant=_float_from_hex(r.get("site_lat"));var slon:Variant=_float_from_hex(r.get("site_lon"))
+		if lat==null or lon==null or slat==null or slon==null or not _hand_feed_route(lat,lon,slat,slon,int(r.issued_tick)/DAY_TICKS):return false
+		if r.get("state")=="pending":
+			if r.get("resolved_tick")!=-1 or not a.alive or int(data.tick)>=expiry:return false
+			pending_ids[id]=true
+		elif r.get("state") in ["consumed","expired","lost"]:
+			if not _valid_care_integer(r.get("resolved_tick"),max_tick) or int(r.resolved_tick)<int(r.issued_tick) or int(r.resolved_tick)>expiry:return false
+			if r.state=="expired" and int(r.resolved_tick)!=expiry:return false
+			if r.state!="expired" and int(r.resolved_tick)>=expiry:return false
+			if r.state=="lost" and a.alive:return false
+			last_end[id]=int(r.resolved_tick)
+		else:return false
+	return pending_ids.size()<=HAND_FEED_MAX_PENDING
+
 
 func _refill_patch(p:Dictionary)->void:
 	# Bounded renewable ecology resource on elapsed game days, not frames or
@@ -709,6 +818,7 @@ func _carcass_access(a:Dictionary,pr:Dictionary,b:Dictionary,q:Dictionary)->bool
 	return true
 
 func _feed(a:Dictionary,pr:Dictionary,near:Array)->bool:
+	if _consume_hand_feed(a):return true
 	if a.owner!="" and managed_feed.get(a.owner,0)>0:
 		# Existing managed receipt owns one finite ration at the actor's
 		# persisted home anchor, not a carried/teleporting food supply.
@@ -1035,12 +1145,12 @@ func advance_to(target_tick:int,budget:int)->Dictionary:
 			# Deterministic sorted actor processing; newly introduced animals
 			# enter the next tick. Mid-tick saves retain this order and cursor.
 			pending=entities.keys();pending.sort();cursor=0
-			if pending.is_empty():tick+=1;work+=1;continue
+			if pending.is_empty():tick+=1;_expire_hand_feeds();work+=1;continue
 		while cursor<pending.size() and work<budget:
 			var id:String=pending[cursor];cursor+=1;work+=1
 			if entities.has(id):_update_actor(entities[id])
 		if cursor==pending.size():
-			pending.clear();cursor=0;tick+=1
+			pending.clear();cursor=0;tick+=1;_expire_hand_feeds()
 	return {"tick":tick,"work":work,"pending":pending.size()-cursor}
 
 ## Legacy full value copies are retained for compatibility. The visual host
@@ -1062,8 +1172,12 @@ func visible_snapshots(lat:float,lon:float,radius_m:float=450.0,limit:int=24,ren
 		else:copy=entity.duplicate(true)
 		copy.species_id=entity.model_id # exact visual asset, not taxon ID
 		copy.taxon_model_id=entity.species_id
+		var profile:Dictionary=profiles.get(entity.species_id,{})
+		copy.inspection={"species_key":str(entity.species_key),"sex":str(entity.get("sex","unknown")) if int(entity.represented_count)==1 else "group","hunger":int(entity.hunger),"thirst":int(entity.thirst),"fatigue":int(entity.fatigue),"wild_sighting":not test_mode and entity.alive and str(entity.owner)=="" and profile.get("management")=="wild" and (str(entity.id).begins_with("W:") or str(entity.id).begins_with("B:"))}
 		var offer:=carcass_offer(entity)
 		if not offer.is_empty():copy.carcass_offer=offer
+		var feed_offer:=hand_feed_offer(entity)
+		if not feed_offer.is_empty():copy.hand_feed_offer=feed_offer
 		var life:Dictionary=entity.get("lifecycle",{})
 		copy.juvenile_visual_available=life.get("juvenile_visual_available",false)
 		copy.juvenile_render_mode=life.get("juvenile_render_mode","adult")
@@ -1163,6 +1277,7 @@ func snapshot(include_precision:bool=true)->Dictionary:
 	var cold:Dictionary=archive.snapshot()
 	if not cold.is_empty():result["archive"]=cold
 	if include_precision:result["precision"]=_precision_snapshot()
+	if not hand_feed_receipts.is_empty():result["hand_feed_schema"]=1;result["hand_feed_receipts"]=hand_feed_receipts.duplicate(true)
 	if not carcass_claims.is_empty():result["carcass_claim_version"]=1;result["carcass_claims"]=carcass_claims.duplicate(true)
 	return result
 
@@ -1451,12 +1566,18 @@ func restore(data:Dictionary)->bool:
 			if not a.alive:death_total+=int(a.represented_count)
 		if not data.get("events") is Dictionary or death_total!=int(data.events.get("deaths",-1)):return false
 	if not _validate_claims(data,archived_claims,maxi(int(data.tick),fd*DAY_TICKS)):return false
+	if not _validate_hand_feeds(data,next_archive,maxi(int(data.tick),fd*DAY_TICKS)):return false
 	var exact_entities:Dictionary=data.entities.duplicate(true)
 	var exact_fraction:Variant=_decode_precision(data,exact_entities)
 	if exact_fraction==null:return false
 	if plants!=null and not plants.restore(data.get("plants",{})):return false
 	archive=next_archive
 	carcass_claims=data.get("carcass_claims",{}).duplicate(true)
+	hand_feed_receipts=data.get("hand_feed_receipts",{}).duplicate(true);hand_feed_active.clear()
+	for id in hand_feed_receipts:
+		var r:Dictionary=hand_feed_receipts[id]
+		for field in ["units","issued_tick","production_hour","resolved_tick"]:r[field]=int(r[field])
+		if r.state=="pending":hand_feed_active[r.source_id]=id
 	care_totals=data.get("care_totals",_empty_care_totals()).duplicate(true)
 	entities=exact_entities;patches=data.patches.duplicate(true);pending=data.pending.duplicate(true);active=data.active.duplicate(true);plant_locations=data.plant_locations.duplicate(true)
 	# Validated immutable canonical plant anchors are exactly reconstructible.
@@ -1522,6 +1643,7 @@ func _daily_actor(a:Dictionary)->void:
 		_move_daily(a,pr,a.home_lat,a.home_lon)
 	for attempt in range(8):
 		if a.hunger<220:break
+		if _consume_hand_feed(a):continue
 		var target:=_nearest_forage(a,pr)
 		if managed_feed.get(a.owner,0)<=0 and pr.diet in ["grazer","detritivore","insect_or_nectar","omnivore"] and not target.is_empty() and target.distance>4:
 			_move_daily(a,pr,target.lat,target.lon)
@@ -1584,7 +1706,7 @@ func advance_days(target_day:int,budget:int)->Dictionary:
 			var id:String=fast_order[fast_cursor];fast_cursor+=1;work+=1
 			if entities.has(id) and entities[id].alive:_daily_actor(entities[id])
 		if fast_cursor==fast_order.size():
-			tick=fast_day*DAY_TICKS;fast_day=0;fast_cursor=0;fast_order.clear()
+			tick=fast_day*DAY_TICKS;fast_day=0;fast_cursor=0;fast_order.clear();_expire_hand_feeds()
 			if entities.is_empty():work+=1
 		else:break
 	return {"day":tick/DAY_TICKS,"work":work,"busy":fast_day>0,"remaining":maxi(0,target_day-tick/DAY_TICKS)}

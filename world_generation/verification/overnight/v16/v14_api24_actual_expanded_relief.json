@@ -1,0 +1,18 @@
+{
+  "workflow_run": 52390610072,
+  "job": 162058975428,
+  "artifact_id": 18090289029,
+  "scope": "actual API24 x86_64 software renderer; expansion installed, strict test stopped on desktop raw float digest before expanded save/load; native state/source exactly match desktop",
+  "receipt": {
+    "day": 1.0,
+    "grid_sha256": "68f1ae8a1fa3d83cae5ee5e2534974980535f2a4d1eb25f0e5963ae21d33a1a3",
+    "hash": "54fa0b9ec6a5a6c9de0b420cfa8a6b953ee3084851925069bd415d6a0b325fdb",
+    "max_m": 10.5512552261353,
+    "min_m": -12.2128057479858,
+    "rendered_chunks": 4,
+    "sample_count": 6561,
+    "source_digest": "b58e7a8b20ed949b88da881d75b1ba1bd5562f2fd6579c3c16569a91dd7989a8",
+    "state_sequence": 16,
+    "triangles": 2048
+  }
+}

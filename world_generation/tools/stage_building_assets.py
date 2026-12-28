@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage exact, checked existing GLB packs in the Godot subproject, not duplicate Git blobs."""
 import argparse
-from early_workplace_manifest import load_early_workplaces
+from early_workplace_manifest import load_early_workplaces, load_river_workplace
 import hashlib
 import json
 import os
@@ -48,11 +48,13 @@ def main():
         covered_ids.update(ids);covered_meshes.update(meshes)
     if covered_ids!=campus_ids or covered_meshes!=campus_meshes:raise RuntimeError('Incomplete campus visual catalog')
     early=load_early_workplaces(project)
-    for row in early["visual_manifest"]["packs"]:
+    river=load_river_workplace(project)
+    extensions=early["visual_manifest"]["packs"]+river["visual_manifest"]["packs"]
+    for row in extensions:
         if row["file"] in expected:raise RuntimeError("Early workplace pack name collides with canonical assets")
         expected[row["file"]]={"path":row["repository_path"],"ids":set(row["model_ids"]),"meshes":set(row["mesh_names"])}
     seen=set();mapping={}
-    for row in manifest['packs']+campus['packs']+early["visual_manifest"]["packs"]:
+    for row in manifest['packs']+campus['packs']+extensions:
         name=row['file'];source_rel=Path(row['repository_path'])
         if name in seen or name not in expected or name!=source_rel.name or name!=Path(name).name or source_rel.is_absolute() or '..' in source_rel.parts or source_rel.parts[:3]!=('assets','runtime','buildings') or not name.endswith('.glb'):
             raise RuntimeError('Unsafe/duplicate building pack path')

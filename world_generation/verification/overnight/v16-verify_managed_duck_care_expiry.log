@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MANAGED_DUCK_EXPIRY_SITE distance=5.78938886364174 tick=9 hunger=129 patch_plants=0
+MANAGED_DUCK_CARE_EXPIRY checks=11 failures=0 state={ "receipt_id": "animalcare:1234567:1", "source_id": "M:1234567:1", "owner": "qa:expiry_local", "resource_id": "duckweed_biomass", "units": 1, "issued_tick": 0, "production_hour": 0, "actor_lat": "f112e41ac868e33f", "actor_lon": "10fff5e8821dd5bf", "site_lat": "f112e41ac868e33f", "site_lon": "10fff5e8821dd5bf", "state": "expired", "resolved_tick": 21600 }

@@ -23797,7 +23797,8 @@
     "BLD-000661": "River Treatment Works",
     "BLD-000662": "Lake Treatment Works",
     "BLD-000121": "Primitive Wood Gathering Camp",
-    "BLD-000130": "Forest Fruit and Nut Gathering Hut"
+    "BLD-000130": "Forest Fruit and Nut Gathering Hut",
+    "BLD-000162": "River Pebble Collection Station"
   },
   "workstation_sources": {
     "BLD-000133": "docs/assets/asset_status.md",
@@ -23878,7 +23879,8 @@
     "BLD-000661": "docs/assets/asset_status.md",
     "BLD-000662": "docs/assets/asset_status.md",
     "BLD-000121": "docs/assets/asset_status.md",
-    "BLD-000130": "docs/assets/asset_status.md"
+    "BLD-000130": "docs/assets/asset_status.md",
+    "BLD-000162": "docs/buildings/originfall_buildings_batch_005.md"
   },
   "technologies": {
     "wood.basic": "Wood / Basic",
@@ -32997,10 +32999,62 @@
       "min_hours": 6,
       "labor_hours": 7,
       "max_workers": 1
+    },
+    {
+      "id": "river_station_grade_pebbles",
+      "name": "Grade river gravel for paths and upkeep",
+      "inputs": {
+        "river_pebble": 12
+      },
+      "outputs": {
+        "river_gravel": 10
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000162",
+      "min_hours": 6,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "wood_camp_sort_willow_maintenance",
+      "name": "Sort willow repair stock",
+      "inputs": {
+        "willow_branch": 8
+      },
+      "outputs": {
+        "willow_twig": 6,
+        "willow_bark_strips": 1
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000121",
+      "min_hours": 6,
+      "labor_hours": 7,
+      "max_workers": 1
+    },
+    {
+      "id": "shelter_dry_firewood_small",
+      "name": "Dry a small green fuel batch",
+      "inputs": {
+        "green_firewood": 5
+      },
+      "outputs": {
+        "dry_firewood": 3
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.drying",
+      "workstation": "BLD-000132",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 1
     }
   ],
   "dependency_report": {
-    "recipe_count": 519,
+    "recipe_count": 522,
     "unique_products": 343,
     "required_external_stock_ids": [
       "aetherstone",

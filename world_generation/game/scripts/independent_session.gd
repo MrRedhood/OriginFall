@@ -34,6 +34,8 @@ var production
 var construction
 var district:RefCounted
 var world
+const WildlifeObservations=preload("res://game/scripts/wildlife_observations.gd")
+var wildlife_observations=WildlifeObservations.new()
 var definitions:Dictionary={}
 var last_error:=""
 var ready:=false
@@ -63,6 +65,7 @@ func _init(development_fixture:bool=false)->void:
 
 func configure(w,catalog_override=null)->bool:
 	world=w
+	wildlife_observations=WildlifeObservations.new()
 	district=null
 	_clear_recovery();_verified_path="";_verified_token="";_verified_identity=""
 	catalog=catalog_override if catalog_override!=null else ProductionCatalog.new()
@@ -70,6 +73,7 @@ func configure(w,catalog_override=null)->bool:
 	if not d is Dictionary or not catalog.valid:return false
 	var routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 	definitions=preload("res://game/scripts/early_workplace_catalog.gd").expand(routes.expand_road(routes.expand(preload("res://game/scripts/campus_catalog.gd").expand(d))))
+	definitions=preload("res://game/scripts/river_workplace_catalog.gd").expand(definitions)
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -152,6 +156,20 @@ func collect_carcass(ecology,source_id:String,actor_lat:float,actor_lon:float)->
 	# No user-supplied resource type, quantity, owner or source coordinates.
 	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"error":"Wait for the authoritative ecology and workshop boundary"}
 	return ecology.collect_carcass(source_id,actor_lat,actor_lon,production,ERA,true)
+
+func record_wildlife_observation(ecology,source_id:String,actor_lat:float,actor_lon:float)->Dictionary:
+	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"error":"Wait for authoritative local observation boundary"}
+	return wildlife_observations.record(ecology,source_id,actor_lat,actor_lon)
+
+func feed_managed_animal(ecology,source_id:String,actor_lat:float,actor_lon:float)->Dictionary:
+	# No player admission or ownership grant. Only the existing adapter
+	# receipt can authorize a managed individual; the reserve spends actual stock.
+	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"error":"Wait for authoritative ecology and workshop boundary"}
+	var acquired:=0
+	for r in gathering.receipts.values():
+		if r.get("resource_id")==Ecology.HAND_FEED_RESOURCE:acquired+=int(r.units)
+	if acquired<=ecology.hand_feed_receipts.size():return {"ok":false,"error":"No verified acquired duckweed biomass for hand feeding"}
+	return ecology.offer_hand_feed(source_id,actor_lat,actor_lon,production,ERA,true)
 
 func gather_plant(ecology,item:Dictionary,kind:String,actor_lat:float,actor_lon:float)->Dictionary:
 	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS):return {"ok":false,"error":"Wait for game calendar"}
@@ -329,6 +347,8 @@ func snapshot(ecology)->Dictionary:
 		data["schema"]=CULTIVATION_SCHEMA;data["cultivation"]=cultivation.snapshot()
 	if quotas!=null and not quotas.rows.is_empty():
 		data["schema"]=QUOTA_SCHEMA;data["quotas"]=quotas.snapshot()
+	var observations:Dictionary=wildlife_observations.snapshot()
+	if not observations.is_empty():data["wildlife_observations"]=observations
 	if district!=null:
 		data["district"]=district.checkpoint()
 		if data.district.is_empty():return {}
@@ -652,7 +672,22 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated)->bool:
 		if not credited.has(id) and not (_development_fixture and str(id).begins_with("fixture:")):return false
 	for id in s.jobs:
 		if not str(id).begins_with("BUILDJOB-"):return false
+	var feeds:Dictionary=e.get("hand_feed_receipts",{})
+	var feed_acquired:=0;var feed_gather_cursor:=1
+	for n in range(1,feeds.size()+1):
+		var id:="animalcare:%s:%d"%[world.world_seed,n]
+		var r:Dictionary=feeds[id]
+		while feed_gather_cursor<=int(data.gather_serial):
+			var g:Dictionary=data.gathering.receipts["manual:"+str(feed_gather_cursor)]
+			if int(g.ecology_tick)>int(r.issued_tick):break
+			if g.resource_id==Ecology.HAND_FEED_RESOURCE:feed_acquired+=int(g.units)
+			feed_gather_cursor+=1
+		if n>feed_acquired:return false
+		var reservation:Dictionary=s.reservations.get(id,{})
+		var req:Dictionary=reservation.get("requirements",{})
+		if reservation.get("status")!="consumed" or int(reservation.get("hour",-1))!=int(r.production_hour) or req.size()!=1 or int(req.get(Ecology.HAND_FEED_RESOURCE,0))!=1:return false
 	for id in s.reservations:
+		if feeds.has(id):continue
 		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-") and not str(id).begins_with("cultivate:") and not str(id).begins_with("cache:"):return false
 	return true
 
@@ -711,15 +746,18 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if not next_cultivation.restore(data.get("cultivation",{}),int(next_construction.current_day()),data.production,int(next_water.clock)):return {}
 	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation):return {}
 	var next_quota=Quota.new(next_construction,next_stock,TECHS,ERA)
-	var base_settled:bool=not next_construction.pending_work() and not next_stock.is_tick_pending() and next_loose.clock==next_construction.current_day() and not next_loose.pending and next_water.clock==next_construction.current_day() and not next_water.pending
+	var base_settled:bool=not next_construction.pending_work() and not next_stock.is_tick_pending() and next_loose.clock==next_construction.current_day() and not next_loose.pending and next_water.clock==next_construction.current_day() and not next_water.pending and next_cultivation.synchronized(next_construction.current_day())
 	if not next_quota.restore(data.get("quotas",{}),base_settled):return {}
+	var observations=WildlifeObservations.new()
+	var raw_obs:Variant=data.get("wildlife_observations",{})
+	if not raw_obs is Dictionary or (data.has("wildlife_observations") and raw_obs.is_empty()) or not observations.restore(raw_obs,next_ecology):return {}
 	var next_district=null
 	if data.has("district"):
 		if not data.district is Dictionary:return {}
 		next_district=preload("res://game/scripts/originai_workforce.gd").new()
 		if not next_district.restore(next_construction,world,data.district,true):return {}
 		if not next_construction.follow_calendar(next_district):return {}
-	return {"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"quotas":next_quota,"view":view.duplicate(true)}
+	return {"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"quotas":next_quota,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -730,6 +768,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;cultivation=validated.cultivation;quotas=validated.quotas
 	district=validated.get("district")
+	wildlife_observations=validated.wildlife_observations
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
 	_bind_site_clearance(validated.ecology)

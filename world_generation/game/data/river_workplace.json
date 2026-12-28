@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "river_workplace_extension",
+  "records": [
+    {
+      "id": "BLD-000162",
+      "name": "River Pebble Collection Station",
+      "era": "Stone Age",
+      "width_m": 6.3,
+      "depth_m": 4.0,
+      "site_width_m": 6.4,
+      "site_depth_m": 4.1,
+      "max_slope_deg": 8,
+      "capacity": 0,
+      "role": "processing",
+      "techs": [
+        "stone_tools"
+      ],
+      "workstation_tags": [],
+      "site_rule": "river_pebble_margin",
+      "stages": [
+        {
+          "name": "Anchors and drained clearing",
+          "labor_hours": 18,
+          "materials": {
+            "river_pebble": 4
+          }
+        },
+        {
+          "name": "Sorting frame",
+          "labor_hours": 25,
+          "materials": {
+            "oak_branch": 8,
+            "common_reed_fiber": 2
+          }
+        },
+        {
+          "name": "Woven sorting surfaces",
+          "labor_hours": 32,
+          "materials": {
+            "common_reed_culm": 4,
+            "common_reed_fiber": 1,
+            "willow_twig": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "willow_twig": 2,
+        "common_reed_fiber": 1
+      },
+      "wear_per_day": 11,
+      "asset_path": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "pack_file": "Geological_Gathering_017.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "frame",
+        "damaged": "damaged"
+      },
+      "source": "docs/buildings/originfall_buildings_batch_005.md",
+      "notes": "Original Stone Age river pebble gathering exterior adapted as a dedicated manual sorting station using actual finite owned stock. Requires a nearby real procedural pebble source; no auto-extraction, excavation, flood protection or storage capacity."
+    }
+  ],
+  "visual_manifest": {
+    "schema": 1,
+    "kind": "river_workplace_visual_pack",
+    "model_count": 1,
+    "required_mesh_count": 5,
+    "packs": [
+      {
+        "file": "Geological_Gathering_017.glb",
+        "repository_path": "assets/runtime/buildings/Geological_Gathering_017.glb",
+        "path": "res://game/building_assets/Geological_Gathering_017.glb",
+        "bytes": 2158172,
+        "sha256": "8d8f9e74e37b0932f59ebbcb4231236060f9bbaabae19411abba358c28966163",
+        "git_blob_sha1": "302ec08383635e2b2e8e3d69bb9118f1ac9a553d",
+        "model_ids": [
+          "BLD-000162"
+        ],
+        "mesh_names": [
+          "BLD-000162_R1",
+          "BLD-000162_R0",
+          "BLD-000162_R2",
+          "BLD-000162_frame",
+          "BLD-000162_damaged"
+        ]
+      }
+    ]
+  }
+}

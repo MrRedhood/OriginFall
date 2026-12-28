@@ -226,6 +226,7 @@ func _ready()->void:
 	recipe_book.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	recipe_book.offset_left=-430;recipe_book.offset_right=-12;recipe_book.offset_top=142;recipe_book.offset_bottom=-12
 	recipe_book.asset_catalog=profile_catalog;recipe_book.bind(profile_catalog.production_catalog)
+	recipe_book.bind_wildlife_observations(_wildlife_reference_rows)
 	if workshop!=null and workshop.ready:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	var guide:=Button.new();guide.text="World guide";guide.position=Vector2(158,144);guide.custom_minimum_size=Vector2(125,40);root.add_child(guide);guide.pressed.connect(_toggle_recipe_book)
 	gather_panel=GatherPanel.new();root.add_child(gather_panel)
@@ -888,7 +889,10 @@ func inspect_screen(pos:Vector2)->Dictionary:
 	var observed:Dictionary={}
 	var asset:String=hit.asset
 	if hit.kind=="animal":
-		if living!=null:observed=living.inspect_observed("animal",hit.id)
+		if living!=null:
+			observed=living.inspect_observed("animal",hit.id)
+			if workshop!=null and observed.get("Wildlife sighting eligible",false):
+				observed.merge(workshop.wildlife_observations.profile_details(living.ecology,str(observed.get("Observed species key",""))),true)
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
@@ -1102,6 +1106,10 @@ func _open_stock_reference(resource_id:String)->void:
 	if recipe_book.open_resource_reference(resource_id):
 		construction_panel.hide();gather_panel.hide();profile_panel.close_profile()
 
+func _wildlife_reference_rows()->Array[Dictionary]:
+	if workshop==null or living==null or living.ecology==null or living.world!=world:return []
+	return workshop.wildlife_observations.list_reference(living.ecology)
+
 func _toggle_recipe_book()->void:
 	if recipe_book==null:return
 	if cultivation_panel!=null:cultivation_panel.hide()
@@ -1129,7 +1137,7 @@ func _toggle_workshop()->void:
 	if construction_panel.visible:construction_panel.refresh()
 
 func _cultivation_species_mesh(asset:String="PLT-000027",stage:String="R1")->Mesh:
-	if asset not in ["PLT-000027","PLT-000008","PLT-000005","PLT-000042","PLT-000061"] or stage not in ["R1","seedling"]:return null
+	if asset not in ["PLT-000027","PLT-000008","PLT-000005","PLT-000042","PLT-000061","PLT-000007"] or stage not in ["R1","seedling"]:return null
 	var file:String=binds.get(asset,"")
 	if file.is_empty():return null
 	var mesh:=_cached_mesh(asset,file,asset+"_"+stage)
@@ -1208,20 +1216,34 @@ func _process_workshop()->void:
 		var c:=_workshop_context()
 		var is_loose:bool=str(request.kind).begins_with("loose:")
 		var is_carcass:bool=request.kind=="carcass"
+		var is_managed_feed:bool=request.kind=="managed_feed"
+		var is_observation:bool=request.kind=="observe_wildlife"
 		var result:Dictionary
-		if is_carcass:result=workshop.collect_carcass(living.ecology,request.item.id,c.lat,c.lon)
+		if is_observation:result=workshop.record_wildlife_observation(living.ecology,request.item.id,c.lat,c.lon)
+		elif is_managed_feed:result=workshop.feed_managed_animal(living.ecology,request.item.id,c.lat,c.lon)
+		elif is_carcass:result=workshop.collect_carcass(living.ecology,request.item.id,c.lat,c.lon)
 		elif is_loose:result=workshop.gather_selected_loose(living.ecology,request.item,str(request.kind).substr(6),c.lat,c.lon)
 		else:result=workshop.gather_plant(living.ecology,request.item,request.kind,c.lat,c.lon)
 		if result.ok:
-			if is_carcass:living.last_published=-1
+			if is_observation:pass # Observation never changes biological or stock state.
+			elif is_carcass or is_managed_feed:living.last_published=-1
 			elif not is_loose:living.accept_gather_visual(result.source_id,result.asset,result.kind)
-			living.message="Recovered %d %s stock units"%[int(result.units),workshop.production.resource(result.resource_id).get("name",result.resource_id)]
+			if is_observation:living.message="Wildlife sighting recorded in World guide"
+			elif is_managed_feed:living.message="Offered one owned duckweed stock unit; the duck may eat locally during simulation"
+			else:living.message="Recovered %d %s stock units"%[int(result.units),workshop.production.resource(result.resource_id).get("name",result.resource_id)]
 			workshop_dirty=true
-		else:living.message="Gathering blocked: "+str(result.get("error","Unknown blocker"))
+		else:living.message=("Observation blocked: " if is_observation else "Gathering blocked: ")+str(result.get("error","Unknown blocker"))
 		# A queued action can finish after a player taps elsewhere or closes
 		# the card. Only update the precise original profile revision.
 		if profile_panel.visible and int(request.get("profile_revision",-1))==profile_panel.profile_revision and str(profile_panel.current.get("instance_id",""))==str(request.item.id):
-			if is_carcass:
+			if is_observation:
+				var observed:Dictionary=living.inspect_observed("animal",request.item.id)
+				observed.merge(workshop.wildlife_observations.profile_details(living.ecology,str(profile_panel.current.get("observed",{}).get("Observed species key",""))),true)
+				profile_panel.update_action_observed(observed)
+			elif is_managed_feed:
+				var offer:Dictionary=living.ecology.hand_feed_offer(living.ecology.entities.get(request.item.id,{}))
+				profile_panel.update_action_observed({"Managed duck feed eligible":bool(offer.get("eligible",false)),"Managed feeding status":"One local serving awaiting consumption" if offer.get("pending",false) else ("Individual care available with owned duckweed biomass" if offer.get("eligible",false) else "Care unavailable for this target")})
+			elif is_carcass:
 				var current:Dictionary=living.ecology.carcass_offer(living.ecology.entities.get(request.item.id,{}))
 				profile_panel.update_action_observed({"Carcass collectable stock (game units)":int(current.get("available",0))})
 			else:profile_panel.update_action_observed(living.inspect_observed("natural",request.item.id))
@@ -1275,6 +1297,12 @@ func _gather_actions(profile:Dictionary)->Array:
 	var id:String=profile.get("instance_id","")
 	if workshop==null or workshop.gathering==null:return result
 	var observed:Dictionary=profile.get("observed",{})
+	if not id.is_empty() and observed.get("Managed duck feed eligible",false) and workshop.catalog.has_resource("duckweed_biomass"):
+		result.append({"kind":"managed_feed","label":"Offer 1 owned duckweed stock unit (12 m)"})
+		return result
+	if not id.is_empty() and observed.get("Wildlife sighting eligible",false):
+		result.append({"kind":"observe_wildlife","label":"Record wildlife sighting"})
+		return result
 	var carcass_rid:String=observed.get("Collection resource ID","")
 	if not id.is_empty() and observed.get("Activity")=="dead" and int(observed.get("Carcass collectable stock (game units)",0))>0 and workshop.catalog.has_resource(carcass_rid):
 		result.append({"kind":"carcass","label":"Collect "+str(workshop.production.resource(carcass_rid).get("name",carcass_rid))+" (game stock)"})
@@ -1298,14 +1326,14 @@ func _queue_selected_gather(kind:String)->void:
 	if not pending_gather.is_empty():
 		if not profile_panel.action_pending:profile_panel.set_action_status("Another gathering request is finishing. Try again once it completes.")
 		return
-	var item:Dictionary={"id":selected_natural_id} if kind=="carcass" else _natural_candidate(selected_natural_id)
+	var item:Dictionary={"id":selected_natural_id} if kind in ["carcass","managed_feed","observe_wildlife"] else _natural_candidate(selected_natural_id)
 	if item.is_empty():
 		profile_panel.set_action_status("This plant is no longer in the visible area. Select it again.");return
 	if not _gather_actions(profile_panel.current).any(func(a):return a.kind==kind):
 		profile_panel.set_action_status("This collection action is not available for the selected source.");return
 	pending_gather={"item":item,"kind":kind,"profile_revision":profile_panel.profile_revision}
-	living.message="Gathering request queued"
-	profile_panel.set_action_status("Gathering queued. Waiting for the current simulation step…",true)
+	living.message="Observation request queued" if kind=="observe_wildlife" else "Gathering request queued"
+	profile_panel.set_action_status(("Observation" if kind=="observe_wildlife" else "Gathering")+" queued. Waiting for the current simulation step…",true)
 
 func _queue_nearest_tree()->void:
 	if workshop==null or workshop.gathering==null or not pending_gather.is_empty():return

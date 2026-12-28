@@ -3516,3 +3516,9 @@ Original mobile R0/R1 and native animation tracks retained; at most one selected
 |---|---|---|---|
 | ✅ | Nettle seed stock | PRS-000201 | Exact nettle_seed, PLT-000042 source; [Blender, LOD, icon and Godot verification](docs/assets/botanical_seed_stocks_status.md) |
 | ✅ | Plantain herb seed stock | PRS-000202 | Exact plantain_herb_seed, PLT-000061 source (not banana); [Blender, LOD, icon and Godot verification](docs/assets/botanical_seed_stocks_status.md) |
+
+## Pending exact passive wildlife stock visual
+
+| Status | Requested visual | Primary ID | Canonical source and requirement |
+|---|---|---|---|
+| Pending | Naturally shed wild bird feather stock | PRS-000203 (reserved) | Exact wild_bird_feather; individual original feather exterior and inventory icon, not poultry/down alias. Verify art before marking complete. |

@@ -17,6 +17,7 @@ const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeCampStockDesk=preload("res://game/scripts/native_camp_stock_desk.gd")
 const NativeWorkPanel=preload("res://game/scripts/native_work_panel.gd")
 const NativeFarmPanel=preload("res://game/scripts/native_farm_panel.gd")
 const NativeTradePanel=preload("res://game/scripts/native_trade_panel.gd")
@@ -133,6 +134,8 @@ var _site_summary:Label
 var _site_detail:Label
 var _site_view_button:Button
 var native_work_panel:VBoxContainer
+var native_camp_stock_desk:Control
+var _camp_stock_button:Button
 var native_farm_panel:VBoxContainer
 var native_trade_panel:VBoxContainer
 var native_society_panel:VBoxContainer
@@ -286,6 +289,7 @@ func _build_ui()->void:
 	_site_detail=Label.new();_site_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_site_detail)
 	_site_view_button=_button(stack,"View selected site",func():
 		if settlements.has(selected_site_id):focus_native_cell(settlements[selected_site_id].native_cell))
+	_camp_stock_button=Button.new();_camp_stock_button.name="OpenNativeCampStocks";_camp_stock_button.text="Camp stock & uses";_camp_stock_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stack.add_child(_camp_stock_button)
 	native_supply_desk=NativeSupplyDesk.new();stack.add_child(native_supply_desk)
 	native_supply_desk.configure(func():
 		var c:=_onboarding_state()
@@ -354,6 +358,23 @@ func _build_ui()->void:
 	native_recipe_guide.configure(func():
 		return {"session":session,"actor":selected_id,"site":selected_site_id,"busy":pending_step or current_page.get("day",-1)!=session.last_state.get("day",-2) or time_controller.is_advancing() or _leaving},func(message):
 		_refresh_site_state();_message(message))
+	native_camp_stock_desk=NativeCampStockDesk.new()
+	native_camp_stock_desk.configure(root,_camp_stock_button,func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
+		return c,func(id:int):
+			if not is_instance_valid(native_recipe_guide):return false
+			management_panel.show_page(3)
+			var control:Control=native_recipe_guide.review_recipe(id)
+			if control==null:return false
+			management_panel.scroll.ensure_control_visible(control);return true,
+		func(index:int):
+			if not is_instance_valid(native_supply_desk) or index<0 or index>=6:return false
+			management_panel.show_page(1);native_supply_desk.resource_choice.select(index)
+			management_panel.scroll.ensure_control_visible(native_supply_desk.resource_choice);return true)
+	native_camp_stock_desk.opened.connect(func():_gestures.reset(true))
+	native_camp_stock_desk.closed.connect(func():_gestures.reset(true))
 	onboarding_guide=NativeOnboardingGuide.new()
 	onboarding_guide.configure(root,panel,management_panel,_onboarding_state,_onboarding_receipts,func(id:String):
 		if settlements.has(id) and selected_site_id==id:focus_native_cell(settlements[id].native_cell))
@@ -958,10 +979,12 @@ func _request_exit()->void:
 	_leave_dialog.popup_centered()
 
 func _input(event:InputEvent)->void:
+	if is_instance_valid(native_camp_stock_desk) and native_camp_stock_desk.visible:return
 	if regional_map.visible:return
 	_gestures.observe(event)
 
 func _unhandled_input(event:InputEvent)->void:
+	if is_instance_valid(native_camp_stock_desk) and native_camp_stock_desk.visible:return
 	if regional_map.visible:return
 	if _camera==null or (is_instance_valid(_leave_dialog) and _leave_dialog.visible):return
 	var gesture:=_gestures.accept(event)
@@ -1002,7 +1025,8 @@ func _notification(what:int)->void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED] and time_controller.is_active():
 		_pause_native_time(false);_message("Native time paused for application background")
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
-		if regional_map.visible:regional_map.close_map()
+		if is_instance_valid(native_camp_stock_desk) and native_camp_stock_desk.visible:native_camp_stock_desk.close_desk()
+		elif regional_map.visible:regional_map.close_map()
 		elif is_instance_valid(city_hud) and city_hud.close_details():pass
 		elif is_instance_valid(onboarding_guide) and onboarding_guide.is_open():onboarding_guide.close_guide()
 		elif is_instance_valid(management_panel) and management_panel.panel.visible:management_panel.close_drawer()

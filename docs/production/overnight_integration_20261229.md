@@ -1063,3 +1063,66 @@ are not fake natural scatter or automatically instantiated world stock;
 the art workflow verifies all six LODs separately to avoid adding unused
 runtime geometry to the current Android preview. No added recipe/resource
 IDs or ownership grants.
+
+## V16 — real maintenance, crop and animal care, native stock desk
+
+522 recipes / 2370 canonical resources; new existing authored River Pebble
+Collection Station (BLD-000162, 115th real independent definition).
+Dry slope/flood assessment and actual nearby reachable geological
+source within96m; no invented stock. Actual 268/268, day49 5 completed
+structures, 48 finite external receipts; real two 20-gravel batches
+support 12 path construction +2 repair with 6 stock remaining;
+willow branch sorting to actual repair stock, small fuel drying.
+Prior519 queued work and escrow restored. Exact original 2.16MB
+GLB with checked R0/R1/R2 1038/472/240, five visual roles; no new primary
+art. 522 exhaustive transaction tests and 31,881 historical cohort
+assertions with eleven exact prior catalogs.
+
+Processed elderberry seed route (existing 519 seed-only recipe to actual
+owned seed) becomes a real independent crop. Day140 sow, seedling161,
+730 suitable simulated days, matured actual day1683, first 18 raw fruit
+harvest once. No edible grant or fabricated seed multiplication. New
+nested schema5 only with actual processed-seed crop; prior1–4 unchanged,
+old irrigation, herb, hazel and quota semantics retained. Actual463
+and mixed historical irrigation/seed union41, old seed8 regression3815.
+
+Adapter-backed managed duck hand care: one exact owned duckweed unit
+debit, local dry serving at actual managed animal position, no instant
+hunger change, real detailed/accelerated consume once, explicit expired
+or terminal-event loss (no refund). Core145 + actual camera-ray UI15 +
+actual moved-away expiry11, bounded receipts and cross-owner validation.
+Ordinary canonical independent world still lacks approved husbandry
+acquisition/technology; no fabricated pets/managed population or false
+playable domestication claim. No feed/output unlocking or extra resources.
+
+Reachable actual independent wildlife observation: real selected local
+wild individual/group state, observe sex/lifecycle maturity/hunger/thirst/
+fatigue with group caveat. Explicit history journal per species bounded
+156, at most one local observation per game day, no hidden global
+discoveries. New World Guide Observed wildlife mode preserves existing
+resource/recipe/asset/dependency modes. Actual ray-selected woodpecker
+day0→day1, journal30 checks, no stock/ecology hash mutation, save/restore
+and invalid history rejection. No new asset or native ecology mutation.
+
+Native Camp Stock & Uses desk: exact native 6 raw +15 processed
+communal resource balances, actual 17 native recipes and tools, selected
+camp capacity/status, exact ingredient/producer/supply navigation.
+Latest≤20 actual processing receipt held-input summary explicitly partial,
+not total; no native command until actual player executes existing flow.
+Actual159/159 headless and Mesa GLES matched hash at day35; real day3
+voluntary camp, day32 actual held1 wood, day35 achieved hand tool,
+640×320 and1600×720 physical touch and accessible Close. Hidden/unchanged
+does zero additional native read; no fabricated stock or duplicate owner.
+Existing native management243, work68, recipe57 and HUD421 pass.
+
+V14 actual Android API24 expanded chart installed correctly: exact source
+b58e7a8…, exact native state54fa0b9… (matches Linux), exact 6561 visual
+samples and 2048 actual rendered tris. Mandatory smoke failed solely
+on raw Float32 elevation-grid byte digest (Linux fef2ab5… vs real API24
+68f1ae8…), before wide checkpoint test could run. The new test explicitly
+pins the separately observed exact API24 digest, retains exact source and
+same-device wide save/restore grid equality; no wildcard or dropped test.
+Evidence from actual run52390610072 artifact18090289029 preserved
+in verification/overnight/v16. Android wide save/load is not verified
+until updated CI executes. OriginAI completed weather actual all-four
+GitHub CI 52392623220 passed.

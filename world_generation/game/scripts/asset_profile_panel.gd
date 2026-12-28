@@ -121,6 +121,7 @@ static func profile_text(profile:Dictionary)->String:
 	var observed:Dictionary=profile.get("observed",{})
 	for key in observed:
 		var caption:=str(key)
+		if caption in ["Wildlife sighting eligible","Observed species key"]:continue # Action metadata, not player-facing biology.
 		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units","Remaining seed units"]:caption+=" (observed biology, not inventory)"
 		_line(lines,caption,observed[key])
 	if not profile.get("linked_resources",[]).is_empty():

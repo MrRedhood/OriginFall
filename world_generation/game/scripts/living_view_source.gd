@@ -75,9 +75,26 @@ func plant_observed(id:String)->Dictionary:
 ## Animal inspection consumes a published drawing row, not an entity owner.
 static func animal_observed(row:Dictionary)->Dictionary:
 	var observed:Dictionary={"Observed life stage":row.get("life_stage","unknown"),"Activity":row.get("action","unknown"),"Age (game days)":int(row.get("age_days",0)),"Health":"%.0f%%"%(row.get("health",0)/10.0)}
+	var inspection:Dictionary=row.get("inspection",{})
+	if not inspection.is_empty():
+		var group:bool=int(row.get("represented_count",1))>1
+		if group:
+			observed.erase("Age (game days)");observed.erase("Health")
+			observed["Representative age (game days)"]=int(row.get("age_days",0))
+			observed["Representative health"]="%.0f%%"%(row.get("health",0)/10.0)
+			observed["Group observation"]="One simulated group, not separately measured animals"
+		else:observed["Simulated sex"]=str(inspection.get("sex","unknown"))
+		observed["Growth towards maturity"]="%.0f%%"%(clampf(float(row.get("growth_progress",0.0)),0,1)*100)
+		if row.get("action")!="dead":observed["Hunger / thirst / fatigue (game need)"]="%d%% / %d%% / %d%%"%[int(inspection.hunger)/10,int(inspection.thirst)/10,int(inspection.fatigue)/10]
+		observed["Wildlife sighting eligible"]=bool(inspection.get("wild_sighting",false))
+		observed["Observed species key"]=str(inspection.get("species_key",""))
 	var offer:Dictionary=row.get("carcass_offer",{})
 	if not offer.is_empty():
 		observed["Collection resource ID"]=offer.get("resource_id","")
 		observed["Carcass collectable stock (game units)"]=int(offer.get("available",0))
+	var feed:Dictionary=row.get("hand_feed_offer",{})
+	if not feed.is_empty():
+		observed["Managed duck feed eligible"]=bool(feed.get("eligible",false))
+		observed["Managed feeding status"]="One local serving awaiting consumption" if feed.get("pending",false) else ("Individual care available with owned duckweed biomass" if feed.get("eligible",false) else "Care unavailable: serving limit reached")
 	if row.get("represented_count",1)>1:observed["Visible group represents"]=int(row.represented_count)
 	return observed

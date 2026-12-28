@@ -22,6 +22,7 @@ var _all_resources:Array[Dictionary]=[]
 var _workflow=Workflow.new()
 var _production
 var _context:Callable
+var _wildlife_rows:Callable
 var era_filter:OptionButton
 var station_filter:OptionButton
 var workflow_row:HBoxContainer
@@ -110,8 +111,13 @@ func _ensure_rows(selected_mode:int)->void:
 		for row in asset_catalog.reference_rows():
 			_all_assets.append({"id":row[0],"name":row[1],"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
 
+func bind_wildlife_observations(provider:Callable)->void:
+	_wildlife_rows=provider
+	if ready_ui and mode.item_count==3 and provider.is_valid():mode.add_item("Observed wildlife")
+	if ready_ui and mode.selected==3:_filter()
+
 func open_guide()->void:
-	if _needs_filter:_filter()
+	if _needs_filter or (ready_ui and mode.selected==3):_filter()
 	show()
 	refresh_live_readiness()
 
@@ -236,13 +242,13 @@ func _filter()->void:
 	if mode.selected==1:
 		_filtered=_workflow.search(needle,str(era_filter.get_selected_metadata()) if era_filter.selected>=0 else "",str(station_filter.get_selected_metadata()) if station_filter.selected>=0 else "")
 		_page=0;_render_page();return
-	var rows:Array[Dictionary]=_all_assets if mode.selected==2 else _all_resources
+	var rows:Array[Dictionary]=_wildlife_rows.call() if mode.selected==3 and _wildlife_rows.is_valid() else (_all_assets if mode.selected==2 else _all_resources)
 	for r in rows:
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
 	_page=0;_render_page()
 
 func _render_page()->void:
-	list.clear();selected_id="";dependency_button.disabled=true;_reset_icon_selection();_clear_actions();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
+	list.clear();selected_id="";dependency_button.disabled=true;_reset_icon_selection();_clear_actions();detail.text="Only wildlife you explicitly recorded locally appears here. Select a sighting for historical details; no live remote tracking or stock." if mode.selected==3 else "Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
 	var pages:=maxi(1,ceili(float(_filtered.size())/PAGE_SIZE))
 	_page=clampi(_page,0,pages-1)
 	for i in range(_page*PAGE_SIZE,mini(_filtered.size(),(_page+1)*PAGE_SIZE)):
@@ -264,8 +270,14 @@ func _recipe_details(r:Dictionary)->String:
 
 func _selected(i:int)->void:
 	if i<0 or i>=list.item_count:return
-	selected_id=str(list.get_item_metadata(i));dependency_button.disabled=mode.selected==2;_reset_icon_selection();_clear_actions()
-	if mode.selected==2:
+	selected_id=str(list.get_item_metadata(i));dependency_button.disabled=mode.selected in [2,3];_reset_icon_selection();_clear_actions()
+	if mode.selected==3:
+		var row:Dictionary=_filtered[_page*PAGE_SIZE+i]
+		var profile:Dictionary=asset_catalog.inspect(row.asset,"",row.observed) if asset_catalog!=null else {}
+		if profile.is_empty():detail.text="Observed wildlife reference unavailable";return
+		detail.text=ProfilePanel.profile_text(profile)
+		_icon_asset_id=row.asset
+	elif mode.selected==2:
 		var profile:Dictionary=asset_catalog.inspect(selected_id) if asset_catalog!=null else {}
 		if profile.is_empty():detail.text="Asset reference unavailable";return
 		detail.text=ProfilePanel.profile_text(profile)
@@ -336,6 +348,7 @@ func find_asset_reference(query:String)->int:
 func bind_workshop(authority,production,context:Callable)->void:
 	construction_catalog=authority;_production=production;_context=context
 	if is_instance_valid(dependency):dependency.model.bind_workshop(authority,production)
+	if ready_ui and visible and mode.selected==3:_filter()
 	refresh_live_readiness()
 
 func refresh_live_readiness()->void:

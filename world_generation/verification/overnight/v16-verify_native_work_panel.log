@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+WORK canonical Day 35 hash c2e740c5fe74755ac2e82c058b5f57913686d2916cafbfcee3c48382991378d6 worker 3 proposer 4 receipt { "ok": true, "world_key": "native-canonical-1", "day": 35.0, "enabled": true, "profiles": 1.0, "threshold": 6.0, "days": ["2", "0", "0", "0", "0"], "work": ["2", "0", "0", "0", "0"], "bonus": ["0", "0", "0", "0", "0"], "domains": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 3.0, 3.0, 3.0, 3.0, 2.0, 2.0, 2.0, 4.0, 4.0], "resident": { "id": "3", "skill": 44.0, "health": 100.0, "fatigue": 6.0, "age": 23.0, "x": 0.0, "y": 0.0, "practice": { "last_job": "1", "last_day": 35.0, "last_domain": 0.0, "last_units": 1.0, "days": [2.0, 0.0, 0.0, 0.0, 0.0], "work": [2.0, 0.0, 0.0, 0.0, 0.0] } } }
+NATIVE WORK PANEL checks=68 failures=0
