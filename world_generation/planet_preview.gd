@@ -184,13 +184,23 @@ func _ready()->void:
 	recipe_book=RecipeBook.new(world_icon_source);root.add_child(recipe_book)
 	recipe_book.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	recipe_book.offset_left=-430;recipe_book.offset_right=-12;recipe_book.offset_top=142;recipe_book.offset_bottom=-12
-	recipe_book.asset_catalog=profile_catalog;recipe_book.bind(profile_catalog.production_catalog);recipe_book.construction_catalog=workshop.construction if workshop!=null and workshop.ready else null
+	recipe_book.asset_catalog=profile_catalog;recipe_book.bind(profile_catalog.production_catalog)
+	if workshop!=null and workshop.ready:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	var guide:=Button.new();guide.text="World guide";guide.position=Vector2(158,144);guide.custom_minimum_size=Vector2(125,40);root.add_child(guide);guide.pressed.connect(_toggle_recipe_book)
 	gather_panel=GatherPanel.new();root.add_child(gather_panel)
 	gather_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	gather_panel.offset_left=-420;gather_panel.offset_right=-12;gather_panel.offset_top=142;gather_panel.offset_bottom=-12
-	gather_panel.collect_requested.connect(func(id):pending_loose=id)
+	gather_panel.collect_requested.connect(func(id):
+		if pending_loose.is_empty():pending_loose=id)
 	gather_panel.refresh_requested.connect(func():pending_discovery=true)
+	recipe_book.gathering_requested.connect(func(id):
+		if not pending_loose.is_empty() or map_open or workshop==null or not workshop.ready:return
+		gather_panel.request_resource(id);pending_discovery=true;living.message="Finding nearby "+workshop.catalog.resource_name(id))
+	recipe_book.recipe_workshop_requested.connect(func(instance_id,recipe_id):
+		if map_open or workshop==null or not workshop.ready:return
+		construction_panel.refresh()
+		if construction_panel.select_building_instance(instance_id) and construction_panel.select_recipe(recipe_id):
+			recipe_book.hide();gather_panel.hide();construction_panel.show())
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
 	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.hide()
 	var cultivate:=Button.new();cultivate.text="Cultivate";cultivate.custom_minimum_size=Vector2(115,40);root.add_child(cultivate);cultivate.pressed.connect(_toggle_cultivation)
@@ -230,6 +240,11 @@ func _ready()->void:
 	hud_layout=HUDLayout.new()
 	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby,cultivate],menu_button,clock_bar,map,local_clock_label)
 	hud_layout.configure_observation(_frame_observation_snapshot)
+	hud_layout.configure_stocks(func():
+		var values:Dictionary={}
+		if workshop==null or not workshop.ready:return values
+		for id in HUDLayout.STOCK_KEYS:values[id]=workshop.production.available(id)
+		return values)
 	for card in [[construction_panel,390.0],[recipe_book,430.0],[gather_panel,420.0],[profile_panel,365.0],[atlas_panel,444.0],[cultivation_panel,400.0]]:hud_layout.register_card(card[0],card[1])
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
@@ -852,7 +867,7 @@ func _setup_workshop()->void:
 	building_presenter.bind(world,workshop.construction)
 	profile_catalog.construction_catalog=workshop.construction
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
-	if recipe_book!=null:recipe_book.construction_catalog=workshop.construction
+	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
 func _workshop_context()->Dictionary:
@@ -989,6 +1004,7 @@ func _process_workshop()->void:
 	# authority settles, even if the camera and calendar day did not change.
 	if not workshop_dirty and not workshop_view_wait and construction_panel.waiting_for_site_boundary() and living._at_boundary() and workshop.synchronized(d):construction_panel.refresh_pending_site()
 	if workshop_dirty or workshop_view_wait:
+		if workshop_dirty and recipe_book!=null and recipe_book.visible:recipe_book.refresh_live_readiness()
 		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 		var r:Dictionary=building_presenter.refresh(ll[0],ll[1])
 		workshop_view_wait=int(r.get("unresolved",0))>0
@@ -1052,7 +1068,7 @@ func _process_workshop()->void:
 				building_presenter.bind(world,workshop.construction)
 				profile_catalog.construction_catalog=workshop.construction
 				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
-				recipe_book.construction_catalog=workshop.construction
+				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})
 				if not view.is_empty():zoom=float(view.zoom);_jump(float(view.lat),float(view.lon))
@@ -1165,4 +1181,5 @@ func _notification(what:int)->void:
 		elif construction_panel!=null and construction_panel.visible:construction_panel.hide()
 		elif recipe_book!=null and recipe_book.visible:recipe_book.hide()
 		elif gather_panel!=null and gather_panel.visible:gather_panel.hide()
+		elif cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.hide()
 		elif is_instance_valid(leave_dialog) and worker==null:leave_dialog.popup_centered()

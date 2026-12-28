@@ -1,0 +1,52 @@
+{
+  "species_range": "SPC-000011..SPC-000015",
+  "primary_ids_before": 40,
+  "primary_ids_after": 40,
+  "geometry_unique": 40,
+  "editor_source_count": 5,
+  "runtime_pack_count": 5,
+  "runtime_bytes": 20539728,
+  "source_bytes": 9052434,
+  "triangle_range": {
+    "R0": [
+      7330,
+      8624
+    ],
+    "R1": [
+      573,
+      698
+    ]
+  },
+  "blended_weight_vertices": [
+    582,
+    726
+  ],
+  "tests": [
+    {
+      "tool": "Python GLB binary QA",
+      "passed": 1008,
+      "failed": 0
+    },
+    {
+      "tool": "Blender 4.3.2 source reopen+evaluated motion",
+      "passed": 600,
+      "failed": 0,
+      "deformed_vertices_over_all_actors": 159567,
+      "sampled_max_joint_edge_stretch": 1.1517
+    },
+    {
+      "tool": "Godot 4.8 scene import+detached clips+PBR",
+      "passed": 605,
+      "failed": 0
+    }
+  ],
+  "visual_review": "actual Blender source Cycles group and close-pair renders",
+  "physical_android_status": "not tested",
+  "limitations": [
+    "near R0 inspection tier only",
+    "R1 static",
+    "no new R2",
+    "no face or flight animation",
+    "not photoreal scans"
+  ]
+}

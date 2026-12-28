@@ -1,6 +1,6 @@
 # Completed assets — OriginFall
 
-**Repository:** `MrRedhood/OriginFall` (private) · **Branch:** `main`  
+**Repository:** `MrRedhood/OriginFall` (public; visibility changed by owner) · **Branch:** `main`  
 **Baseline:** 27 December 2026; imported from existing checked primary-asset status documents.  
 **Scope:** Verified **created exterior visual primaries**, not confirmed playable/integrated game systems. Do not interpret the checkmark as functional gameplay, physical-device FPS validation, or complete biological/visual variants.
 
@@ -4686,3 +4686,7 @@ Original strategy-scale citizen visuals, separate from the simulated population.
 | ✅ | CIT-SPC-000015-child-female-02 | SPC-000015 child female variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
 | ✅ | CIT-SPC-000015-child-male-01 | SPC-000015 child male variant 1 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
 | ✅ | CIT-SPC-000015-child-male-02 | SPC-000015 child male variant 2 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
+
+## Citizen realism refinement (28 December 2026)
+
+✅ Refined all 126 existing citizen IDs in the citizen visual register, including adult and child variants for 15 species and four human elder variants. The verified count stays 4,176, not 4,302. See [exact registry and art QA](docs/assets/citizen_visual_status.md).

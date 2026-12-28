@@ -35,6 +35,20 @@ func run():
    ck(tri(mesh)==int(r.r0_triangles),r.id+" tri0")
    ck(tri(lod)==int(r.r1_triangles),r.id+" tri1")
    ck(mesh.skin!=null,r.id+" skin")
+   var material:StandardMaterial3D=mesh.mesh.surface_get_material(0)
+   ck(material is StandardMaterial3D,r.id+" actual PBR material")
+   ck(material.vertex_color_use_as_albedo,r.id+" imported vertex colors")
+   ck(material.albedo_texture!=null,r.id+" imported albedo texture")
+   ck(material.normal_enabled and material.normal_texture!=null,r.id+" imported normal texture")
+   var vertex_arrays=mesh.mesh.surface_get_arrays(0)
+   var ws:PackedFloat32Array=vertex_arrays[Mesh.ARRAY_WEIGHTS]
+   var shared:=0
+   for w in range(0,ws.size(),4):
+    var nonzero=0
+    for j in range(w,min(w+4,ws.size())):
+     if ws[j]>.02: nonzero+=1
+    if nonzero>1: shared+=1
+   ck(shared>70,r.id+" imported blended joints")
    var lib = AnimationLibrary.new()
    for clipname in ["idle","walk"]:
     var clip=original.get_animation(r.id+"__"+clipname).duplicate()
@@ -72,3 +86,4 @@ func run():
   pack.free()
  print("GODOT_CITIZEN_QA ",checks," checks, ",failures," failures")
  quit(1 if failures else 0)
+

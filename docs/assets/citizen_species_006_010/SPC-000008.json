@@ -2,6 +2,7 @@
   "species": "Marshborn",
   "source": "SPC-000008",
   "identity_authority": "OriginAI; visual archetypes only",
+  "art_revision": 3,
   "archetypes": {
     "CIT-SPC-000008-adult-male-01": {
       "R0": {
@@ -11,15 +12,21 @@
         "stage": "adult",
         "sex": "male",
         "appearance_variant": 1,
-        "height_m": 1.6749,
-        "triangles": 1103,
-        "vertices": 632,
+        "height_m": 1.7129,
+        "triangles": 8148,
+        "vertices": 4309,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "831f6ca981a02d3f7a6d0274c984f4f176ff58fb729e128a1974bb865b426f16",
+        "geometry_sha256": "4ad946a8c7b1d4a03bef5cf7ea863effd34288cbfbbdfbca3cbca0a91782dc91",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin",
@@ -28,7 +35,8 @@
           "leather",
           "eye",
           "trim",
-          "skin_detail"
+          "skin_detail",
+          "sclera"
         ],
         "material_semantics": {
           "skin": "fixed_species_palette",
@@ -37,16 +45,19 @@
           "leather": "fixed_species_palette",
           "eye": "fixed_species_palette",
           "trim": "cloth",
-          "skin_detail": "fixed_species_palette"
+          "skin_detail": "fixed_species_palette",
+          "sclera": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-male-01_Idle",
           "CIT-SPC-000008-adult-male-01_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "f5b623dd2ff09b833590e7c006bd8c7e5d4be47a2f172da5d6c01abfb5eb309f",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-adult-male-01",
@@ -55,36 +66,43 @@
         "stage": "adult",
         "sex": "male",
         "appearance_variant": 1,
-        "height_m": 1.6749,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 1.7138,
+        "triangles": 730,
+        "vertices": 499,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "ca8ed5e6dfa269d3ed9bb3294db57f4a23b48974ab5bfef4dd544347db191b93",
+        "geometry_sha256": "66d84a1c707583b769b6ce7aec2ce338d34cded22eb5d246b1359bc8b699529d",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.024",
-          "woven_outer.024",
-          "woven_trousers.024",
-          "leather.024"
+          "skin.016",
+          "woven_outer.016",
+          "woven_trousers.016",
+          "leather.016"
         ],
         "material_semantics": {
-          "skin.024": "fixed_species_palette",
-          "woven_outer.024": "cloth",
-          "woven_trousers.024": "cloth",
-          "leather.024": "fixed_species_palette"
+          "skin.016": "fixed_species_palette",
+          "woven_outer.016": "cloth",
+          "woven_trousers.016": "cloth",
+          "leather.016": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-male-01_R1_Idle",
           "CIT-SPC-000008-adult-male-01_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "8fd98f516419712c774db19138c4c83447b5de73354946db2eb33d5fb0c58ef7",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     },
     "CIT-SPC-000008-adult-male-02": {
@@ -95,15 +113,21 @@
         "stage": "adult",
         "sex": "male",
         "appearance_variant": 2,
-        "height_m": 1.7486,
-        "triangles": 1105,
-        "vertices": 636,
+        "height_m": 1.7774,
+        "triangles": 8176,
+        "vertices": 4339,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "bd162a218e6991577fc218304880450d78411449c3718bab1d559602e59b9f2a",
+        "geometry_sha256": "f50da34783a94871826408df41fc940c8c25e080232312930ebacfc16fd2521e",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin.001",
@@ -112,7 +136,8 @@
           "leather.001",
           "eye.001",
           "trim.001",
-          "skin_detail.001"
+          "skin_detail.001",
+          "sclera.001"
         ],
         "material_semantics": {
           "skin.001": "fixed_species_palette",
@@ -121,16 +146,19 @@
           "leather.001": "fixed_species_palette",
           "eye.001": "fixed_species_palette",
           "trim.001": "cloth",
-          "skin_detail.001": "fixed_species_palette"
+          "skin_detail.001": "fixed_species_palette",
+          "sclera.001": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-male-02_Idle",
           "CIT-SPC-000008-adult-male-02_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "523288413a953b24394668c5aebfe37d91b4ab881cfbabdb72a0c7c68a85c0d8",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-adult-male-02",
@@ -139,36 +167,43 @@
         "stage": "adult",
         "sex": "male",
         "appearance_variant": 2,
-        "height_m": 1.7486,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 1.7784,
+        "triangles": 726,
+        "vertices": 502,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "ea97a2d6ab37b2d96b460022798eb97a4f09ce573f5b69c7cfc50ac857e3ba63",
+        "geometry_sha256": "5a2d0aed98563656b6d142b58fb00a97dd157e6e2ed7682c8d112a5a8a32589f",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.025",
-          "woven_outer.025",
-          "woven_trousers.025",
-          "leather.025"
+          "skin.017",
+          "woven_outer.017",
+          "woven_trousers.017",
+          "leather.017"
         ],
         "material_semantics": {
-          "skin.025": "fixed_species_palette",
-          "woven_outer.025": "cloth",
-          "woven_trousers.025": "cloth",
-          "leather.025": "fixed_species_palette"
+          "skin.017": "fixed_species_palette",
+          "woven_outer.017": "cloth",
+          "woven_trousers.017": "cloth",
+          "leather.017": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-male-02_R1_Idle",
           "CIT-SPC-000008-adult-male-02_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "f83f66cf3454dcfb2586d211af9474dd7d6726d1a0067baa993dc0dd992aa9c0",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     },
     "CIT-SPC-000008-adult-female-01": {
@@ -179,15 +214,21 @@
         "stage": "adult",
         "sex": "female",
         "appearance_variant": 1,
-        "height_m": 1.5916,
-        "triangles": 1103,
-        "vertices": 632,
+        "height_m": 1.5785,
+        "triangles": 8148,
+        "vertices": 4309,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "a006fd83f4151716e6898e17b8b13749fd0ec8b63eedfec7933c6310cc410fab",
+        "geometry_sha256": "7ecde795edd63aeb35bc4230dae7a8581546683b8b1bc8e8bed1bf1769078197",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin.002",
@@ -196,7 +237,8 @@
           "leather.002",
           "eye.002",
           "trim.002",
-          "skin_detail.002"
+          "skin_detail.002",
+          "sclera.002"
         ],
         "material_semantics": {
           "skin.002": "fixed_species_palette",
@@ -205,16 +247,19 @@
           "leather.002": "fixed_species_palette",
           "eye.002": "fixed_species_palette",
           "trim.002": "cloth",
-          "skin_detail.002": "fixed_species_palette"
+          "skin_detail.002": "fixed_species_palette",
+          "sclera.002": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-female-01_Idle",
           "CIT-SPC-000008-adult-female-01_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "68926ceef44b4abc13b2dc83143068069469d8722d45498a640d04af4dd724ee",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-adult-female-01",
@@ -223,36 +268,43 @@
         "stage": "adult",
         "sex": "female",
         "appearance_variant": 1,
-        "height_m": 1.5916,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 1.5793,
+        "triangles": 721,
+        "vertices": 505,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "7991d328caba60046b8c8105ec5204707bf045f04235fc24e87708a91eb2fea9",
+        "geometry_sha256": "b71ef875d6901d5acb13551c3aafdc737463382003da585cd98305cf0cda6817",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.026",
-          "woven_outer.026",
-          "woven_trousers.026",
-          "leather.026"
+          "skin.018",
+          "woven_outer.018",
+          "woven_trousers.018",
+          "leather.018"
         ],
         "material_semantics": {
-          "skin.026": "fixed_species_palette",
-          "woven_outer.026": "cloth",
-          "woven_trousers.026": "cloth",
-          "leather.026": "fixed_species_palette"
+          "skin.018": "fixed_species_palette",
+          "woven_outer.018": "cloth",
+          "woven_trousers.018": "cloth",
+          "leather.018": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-female-01_R1_Idle",
           "CIT-SPC-000008-adult-female-01_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "b0a61c8b71e577f0e1df19e57ccbde0fbe52e8eaafb28bba2fc8a7a9d1d64509",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     },
     "CIT-SPC-000008-adult-female-02": {
@@ -263,15 +315,21 @@
         "stage": "adult",
         "sex": "female",
         "appearance_variant": 2,
-        "height_m": 1.6616,
-        "triangles": 1105,
-        "vertices": 636,
+        "height_m": 1.638,
+        "triangles": 8176,
+        "vertices": 4339,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "1a8838d00170f39986ec0fd8d2db2fec12251af95b7cfed67f8c4c75c819a52c",
+        "geometry_sha256": "29c155e41be8dc489ac09f83283a1726e0636531b218f38c96f334d4093ae1f8",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin.003",
@@ -280,7 +338,8 @@
           "leather.003",
           "eye.003",
           "trim.003",
-          "skin_detail.003"
+          "skin_detail.003",
+          "sclera.003"
         ],
         "material_semantics": {
           "skin.003": "fixed_species_palette",
@@ -289,16 +348,19 @@
           "leather.003": "fixed_species_palette",
           "eye.003": "fixed_species_palette",
           "trim.003": "cloth",
-          "skin_detail.003": "fixed_species_palette"
+          "skin_detail.003": "fixed_species_palette",
+          "sclera.003": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-female-02_Idle",
           "CIT-SPC-000008-adult-female-02_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "a448cec046d5fe0acaba260887dceb1c58d45a6e66feb950692958c3d1c8f8ae",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-adult-female-02",
@@ -307,36 +369,43 @@
         "stage": "adult",
         "sex": "female",
         "appearance_variant": 2,
-        "height_m": 1.6616,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 1.6388,
+        "triangles": 719,
+        "vertices": 509,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "6a84c174a6b4a811828566a7962b209cf043e11f35d89240dffeaa4adfa2a6b6",
+        "geometry_sha256": "aff350d0e2f131f67fb1fd90f83f1418a0a406e83e901337aa0d668401029c03",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.027",
-          "woven_outer.027",
-          "woven_trousers.027",
-          "leather.027"
+          "skin.019",
+          "woven_outer.019",
+          "woven_trousers.019",
+          "leather.019"
         ],
         "material_semantics": {
-          "skin.027": "fixed_species_palette",
-          "woven_outer.027": "cloth",
-          "woven_trousers.027": "cloth",
-          "leather.027": "fixed_species_palette"
+          "skin.019": "fixed_species_palette",
+          "woven_outer.019": "cloth",
+          "woven_trousers.019": "cloth",
+          "leather.019": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-adult-female-02_R1_Idle",
           "CIT-SPC-000008-adult-female-02_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "054d08e1805c526822b0af2e2d06bce07ce81097581288ccca305df51d6e047b",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     },
     "CIT-SPC-000008-child-male-01": {
@@ -347,15 +416,21 @@
         "stage": "child",
         "sex": "male",
         "appearance_variant": 1,
-        "height_m": 1.0148,
-        "triangles": 1103,
-        "vertices": 632,
+        "height_m": 1.0179,
+        "triangles": 8148,
+        "vertices": 4309,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "53eeb33b349f1194b71cfd6a6456d07916382eba7f20b5d8b7c47d0bb43dcbe7",
+        "geometry_sha256": "438bae07e4568f792c87aca39ff0d265945b40c00633fa7ec978988174e9dc83",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin.004",
@@ -364,7 +439,8 @@
           "leather.004",
           "eye.004",
           "trim.004",
-          "skin_detail.004"
+          "skin_detail.004",
+          "sclera.004"
         ],
         "material_semantics": {
           "skin.004": "fixed_species_palette",
@@ -373,16 +449,19 @@
           "leather.004": "fixed_species_palette",
           "eye.004": "fixed_species_palette",
           "trim.004": "cloth",
-          "skin_detail.004": "fixed_species_palette"
+          "skin_detail.004": "fixed_species_palette",
+          "sclera.004": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-male-01_Idle",
           "CIT-SPC-000008-child-male-01_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "d3bc68b9b9d9150c1a7e39f3a283a8571c554e56569be1568a0b78fba4fbe259",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-child-male-01",
@@ -391,36 +470,43 @@
         "stage": "child",
         "sex": "male",
         "appearance_variant": 1,
-        "height_m": 1.0148,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 1.0186,
+        "triangles": 731,
+        "vertices": 500,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "2d48f6627a8c19556a43a9098a04e72244466aa44c5f789af9f5311efd67b6c7",
+        "geometry_sha256": "6631c8092742fbf4ade97cf715616d449bb9b5b5d35267541930ff3258c89935",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.028",
-          "woven_outer.028",
-          "woven_trousers.028",
-          "leather.028"
+          "skin.020",
+          "woven_outer.020",
+          "woven_trousers.020",
+          "leather.020"
         ],
         "material_semantics": {
-          "skin.028": "fixed_species_palette",
-          "woven_outer.028": "cloth",
-          "woven_trousers.028": "cloth",
-          "leather.028": "fixed_species_palette"
+          "skin.020": "fixed_species_palette",
+          "woven_outer.020": "cloth",
+          "woven_trousers.020": "cloth",
+          "leather.020": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-male-01_R1_Idle",
           "CIT-SPC-000008-child-male-01_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "fc22029e71c9a1b40f3899ea767aa053cd93f55b0f02738f65d18f928b55d42f",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     },
     "CIT-SPC-000008-child-male-02": {
@@ -431,15 +517,21 @@
         "stage": "child",
         "sex": "male",
         "appearance_variant": 2,
-        "height_m": 1.1361,
-        "triangles": 1105,
-        "vertices": 636,
+        "height_m": 1.1294,
+        "triangles": 8176,
+        "vertices": 4339,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "c3755d83fda33037c455feb3325cef1821300fc47912401e9ee497612cc93b1a",
+        "geometry_sha256": "cb8e0b6cb59cd2799694ccd119277c86791253e13809cb28d133d2b913a6ecf1",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin.005",
@@ -448,7 +540,8 @@
           "leather.005",
           "eye.005",
           "trim.005",
-          "skin_detail.005"
+          "skin_detail.005",
+          "sclera.005"
         ],
         "material_semantics": {
           "skin.005": "fixed_species_palette",
@@ -457,16 +550,19 @@
           "leather.005": "fixed_species_palette",
           "eye.005": "fixed_species_palette",
           "trim.005": "cloth",
-          "skin_detail.005": "fixed_species_palette"
+          "skin_detail.005": "fixed_species_palette",
+          "sclera.005": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-male-02_Idle",
           "CIT-SPC-000008-child-male-02_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "010301ca0b07bacd1e1d95e16cfbb6ed4a2e76bca78a6becededb840cd998e7b",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-child-male-02",
@@ -475,36 +571,43 @@
         "stage": "child",
         "sex": "male",
         "appearance_variant": 2,
-        "height_m": 1.1361,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 1.1302,
+        "triangles": 722,
+        "vertices": 503,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "ac49fd428f2cb2185c79ee671e1925af0b12403f1f15532edb6f6464f9746e7a",
+        "geometry_sha256": "aee0b28e328952f5a72c51997929e90d416697f3d46f7ab68cb29b1435214d6e",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.029",
-          "woven_outer.029",
-          "woven_trousers.029",
-          "leather.029"
+          "skin.021",
+          "woven_outer.021",
+          "woven_trousers.021",
+          "leather.021"
         ],
         "material_semantics": {
-          "skin.029": "fixed_species_palette",
-          "woven_outer.029": "cloth",
-          "woven_trousers.029": "cloth",
-          "leather.029": "fixed_species_palette"
+          "skin.021": "fixed_species_palette",
+          "woven_outer.021": "cloth",
+          "woven_trousers.021": "cloth",
+          "leather.021": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-male-02_R1_Idle",
           "CIT-SPC-000008-child-male-02_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "42be77431364c20f4b8713e1232fd703b71aff454954c8d1ff79569d717e5049",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     },
     "CIT-SPC-000008-child-female-01": {
@@ -515,15 +618,21 @@
         "stage": "child",
         "sex": "female",
         "appearance_variant": 1,
-        "height_m": 0.9837,
-        "triangles": 1103,
-        "vertices": 632,
+        "height_m": 0.9933,
+        "triangles": 8148,
+        "vertices": 4309,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "d127ede79599cbafda34ba8109403302b4485bc920a4a221cee1175abc751c37",
+        "geometry_sha256": "3dac06a8136e7959d1c436e3ac59ea4db45cba63b90bc09986c776a1b21e0ff4",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin.006",
@@ -532,7 +641,8 @@
           "leather.006",
           "eye.006",
           "trim.006",
-          "skin_detail.006"
+          "skin_detail.006",
+          "sclera.006"
         ],
         "material_semantics": {
           "skin.006": "fixed_species_palette",
@@ -541,16 +651,19 @@
           "leather.006": "fixed_species_palette",
           "eye.006": "fixed_species_palette",
           "trim.006": "cloth",
-          "skin_detail.006": "fixed_species_palette"
+          "skin_detail.006": "fixed_species_palette",
+          "sclera.006": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-female-01_Idle",
           "CIT-SPC-000008-child-female-01_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "ffd9229921a8d978adb345017e832955f24aee8a656742e7b01a011d46bd1e89",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-child-female-01",
@@ -559,36 +672,43 @@
         "stage": "child",
         "sex": "female",
         "appearance_variant": 1,
-        "height_m": 0.9837,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 0.994,
+        "triangles": 730,
+        "vertices": 501,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "a537d48a0d7df4457309723c5b2bf0594ddd8cc3fd2b684eecc83e9ffc7b6aa1",
+        "geometry_sha256": "0c7a77926267cea92f403b98969a42b7d05b5e5a97a1ade4154077d609b28a8a",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.030",
-          "woven_outer.030",
-          "woven_trousers.030",
-          "leather.030"
+          "skin.022",
+          "woven_outer.022",
+          "woven_trousers.022",
+          "leather.022"
         ],
         "material_semantics": {
-          "skin.030": "fixed_species_palette",
-          "woven_outer.030": "cloth",
-          "woven_trousers.030": "cloth",
-          "leather.030": "fixed_species_palette"
+          "skin.022": "fixed_species_palette",
+          "woven_outer.022": "cloth",
+          "woven_trousers.022": "cloth",
+          "leather.022": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-female-01_R1_Idle",
           "CIT-SPC-000008-child-female-01_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "c6c822b83952341167f16b95bfa89c8362f8425ab05f1bfdd141d875d8543975",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     },
     "CIT-SPC-000008-child-female-02": {
@@ -599,15 +719,21 @@
         "stage": "child",
         "sex": "female",
         "appearance_variant": 2,
-        "height_m": 1.1037,
-        "triangles": 1105,
-        "vertices": 636,
+        "height_m": 1.1039,
+        "triangles": 8176,
+        "vertices": 4339,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "076d93beeb072e4a87c6ec13708bd8c374666d6478973ab4d62046a1a79677a3",
+        "geometry_sha256": "f0496d71fd731f0a46991e2548816d2b636ffdae5f22ff0f28b4137e5832414d",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R0.glb",
         "materials": [
           "skin.007",
@@ -616,7 +742,8 @@
           "leather.007",
           "eye.007",
           "trim.007",
-          "skin_detail.007"
+          "skin_detail.007",
+          "sclera.007"
         ],
         "material_semantics": {
           "skin.007": "fixed_species_palette",
@@ -625,16 +752,19 @@
           "leather.007": "fixed_species_palette",
           "eye.007": "fixed_species_palette",
           "trim.007": "cloth",
-          "skin_detail.007": "fixed_species_palette"
+          "skin_detail.007": "fixed_species_palette",
+          "sclera.007": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-female-02_Idle",
           "CIT-SPC-000008-child-female-02_Walk"
         ],
-        "pack_sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
-        "material_count": 7,
+        "pack_sha256": "659d8b3c3d94cc0243646a9f33d5503bd611e15cb2b3b95069ec2fe325b8a19e",
+        "exported_position_sha256": "4494a6b4a988d23d72626344c7507ab8a65ea7f68d00c4c0a2bcc66ae77c1ed1",
+        "material_count": 8,
+        "exported_garment_manifold": true,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       },
       "R1": {
         "id": "CIT-SPC-000008-child-female-02",
@@ -643,36 +773,43 @@
         "stage": "child",
         "sex": "female",
         "appearance_variant": 2,
-        "height_m": 1.1037,
-        "triangles": 346,
-        "vertices": 191,
+        "height_m": 1.1047,
+        "triangles": 724,
+        "vertices": 505,
         "bones": 18,
         "clips": [
           "Idle",
           "Walk"
         ],
-        "geometry_sha256": "0fdef292df98ba16d0ecfb27d3ce6caba5b2e3f85e5302ad28714f1fd70c2d16",
+        "geometry_sha256": "9861f5a26c13754ad31cd80330c07c2a12719da57de771b65be879c304c82120",
+        "garment_union": {
+          "components": 1,
+          "nonmanifold_edges": 0,
+          "triangles": 2200
+        },
+        "art_revision": 3,
         "pack": "packs/SPC-000008_R1.glb",
         "materials": [
-          "skin.031",
-          "woven_outer.031",
-          "woven_trousers.031",
-          "leather.031"
+          "skin.023",
+          "woven_outer.023",
+          "woven_trousers.023",
+          "leather.023"
         ],
         "material_semantics": {
-          "skin.031": "fixed_species_palette",
-          "woven_outer.031": "cloth",
-          "woven_trousers.031": "cloth",
-          "leather.031": "fixed_species_palette"
+          "skin.023": "fixed_species_palette",
+          "woven_outer.023": "cloth",
+          "woven_trousers.023": "cloth",
+          "leather.023": "fixed_species_palette"
         },
         "animation_names": [
           "CIT-SPC-000008-child-female-02_R1_Idle",
           "CIT-SPC-000008-child-female-02_R1_Walk"
         ],
-        "pack_sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+        "pack_sha256": "da9a7416d1c407ec1505e76fffbe373c3cbfdedaacae391764bf2919501213bb",
+        "exported_position_sha256": "f1c92186de1a15c17420ab732119766ee29d3c0cd36a169169bc175152392806",
         "material_count": 4,
         "source": "sources/SPC-000008.blend",
-        "source_sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967"
+        "source_sha256": "e0f695420e64ade21d292486759bde85cf1652c9304a44368d3f515cf4d8269d"
       }
     }
   }

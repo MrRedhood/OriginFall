@@ -17,6 +17,7 @@ func _show_menu() -> void:
 	add_child(menu)
 	menu.start_requested.connect(_start_world)
 	menu.exit_requested.connect(_exit_requested)
+	menu.native_requested.connect(_start_native_world)
 
 func _start_world(seed: int, restore: bool) -> void:
 	if world != null or world_scene == null:
@@ -39,6 +40,22 @@ func _start_world(seed: int, restore: bool) -> void:
 		requested.connect("world_saved", _record_saved_world)
 	menu.hide()
 	world = requested
+	add_child(world)
+
+func _start_native_world()->void:
+	if world!=null or not ClassDB.class_exists("OriginAICanonicalWorld"):return
+	var scene:=load("res://native_canonical_preview.tscn") as PackedScene
+	if scene==null:
+		push_error("Native settlement scene unavailable");return
+	var requested:=scene.instantiate()
+	if not requested.has_signal("exit_requested"):
+		requested.free();push_error("Native settlement has no return bridge");return
+	requested.connect("exit_requested",_return_to_menu)
+	# The native scene owns its own checkpoint and clock; no planetary-session
+	# metadata or independent workshop is opened in this path.
+	storage.apply_graphics(menu.settings,get_viewport())
+	menu.hide()
+	world=requested
 	add_child(world)
 
 func _record_saved_world(seed: int, game_day: int) -> void:

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage exactly checked citizen packs for independent Godot QA/integration.
-No assets are staged in normal gameplay until the OriginAI bridge is authorized.
+Native integration and model CI stage these packs explicitly; the independent
+preview continues without requiring them.
 """
 from __future__ import annotations
 import argparse, hashlib, json, re, shutil
@@ -8,7 +9,7 @@ from pathlib import Path
 
 MAX_PACK_BYTES=8*1024*1024
 MAX_PACKS=160
-MAX_TOTAL_BYTES=48*1024*1024
+MAX_TOTAL_BYTES=96*1024*1024  # checked source bytes on disk; runtime pack cache remains bounded
 SAFE=re.compile(r'^[A-Za-z0-9_.-]+$')
 
 def digest(p:Path)->str:

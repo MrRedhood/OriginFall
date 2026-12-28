@@ -1,5 +1,6 @@
 class_name OriginFallRecipeBookPanel
 extends PanelContainer
+const Workflow=preload("res://game/scripts/recipe_workflow.gd")
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Browsable reference for the entire independent catalog including locked
@@ -17,7 +18,18 @@ var detail:RichTextLabel
 var prev:Button
 var next:Button
 var _all_resources:Array[Dictionary]=[]
-var _all_recipes:Array[Dictionary]=[]
+var _workflow=Workflow.new()
+var _production
+var _context:Callable
+var era_filter:OptionButton
+var station_filter:OptionButton
+var workflow_row:HBoxContainer
+var gather_choices:OptionButton
+var gather_button:Button
+var station_choices:OptionButton
+var station_button:Button
+signal gathering_requested(resource_id:String)
+signal recipe_workshop_requested(instance_id:String,recipe_id:String)
 var _all_assets:Array[Dictionary]=[]
 var _asset_rows_loaded:=false
 var _resource_rows_loaded:=false
@@ -64,7 +76,7 @@ func bind(data)->void:
 	# The guide is optional. Do not eagerly traverse all 2,368 resource
 	# records and 461 recipe definitions on every world-launch request.
 	catalog=data
-	_all_resources.clear();_all_recipes.clear();_all_assets.clear();_filtered.clear()
+	_workflow.bind(data);_all_resources.clear();_all_assets.clear();_filtered.clear()
 	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false
 	_needs_filter=true;selected_id="";_reset_icon_selection()
 	if timer!=null:timer.stop()
@@ -79,9 +91,10 @@ func _ensure_rows(selected_mode:int)->void:
 		_all_resources.sort_custom(func(a,b):return a.name.to_lower()<b.name.to_lower() if a.name!=b.name else a.id<b.id)
 	elif selected_mode==1 and not _recipe_rows_loaded and catalog!=null and catalog.valid:
 		_recipe_rows_loaded=true
-		for r in catalog.list_recipes():
-			_all_recipes.append({"id":r.id,"name":r.name,"search":("%s %s %s %s"%[r.id,r.name,r.era,r.workstation]).to_lower()})
-		_all_recipes.sort_custom(func(a,b):return a.name.to_lower()<b.name.to_lower() if a.name!=b.name else a.id<b.id)
+		era_filter.clear();era_filter.add_item("All eras");era_filter.set_item_metadata(0,"")
+		for era in _workflow.eras():era_filter.add_item(str(era));era_filter.set_item_metadata(era_filter.item_count-1,era)
+		station_filter.clear();station_filter.add_item("All workplaces");station_filter.set_item_metadata(0,"")
+		for station in _workflow.stations():station_filter.add_item(station.name);station_filter.set_item_metadata(station_filter.item_count-1,station.id)
 	elif selected_mode==2 and not _asset_rows_loaded and asset_catalog!=null:
 		_asset_rows_loaded=true
 		for row in asset_catalog.reference_rows():
@@ -90,6 +103,7 @@ func _ensure_rows(selected_mode:int)->void:
 func open_guide()->void:
 	if _needs_filter:_filter()
 	show()
+	refresh_live_readiness()
 
 func _ready()->void:
 	ready_ui=true
@@ -99,9 +113,12 @@ func _ready()->void:
 	var title:=Label.new();title.text="World reference guide";title.add_theme_font_size_override("font_size",21);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(title)
 	var close:=Button.new();close.text="Close";close.custom_minimum_size=Vector2(60,42);header.add_child(close);close.pressed.connect(hide)
 	mode=OptionButton.new();mode.add_item("Resources");mode.add_item("Recipes");mode.add_item("Assets");mode.custom_minimum_size=Vector2(0,42);col.add_child(mode);mode.item_selected.connect(func(_i):_filter())
-	search=LineEdit.new();search.placeholder_text="Search names, eras or IDs";search.max_length=160;search.custom_minimum_size=Vector2(0,40);col.add_child(search)
+	search=LineEdit.new();search.placeholder_text="Search resources, recipes, stations or IDs";search.max_length=160;search.custom_minimum_size=Vector2(0,40);col.add_child(search)
 	timer=Timer.new();timer.one_shot=true;timer.wait_time=.16;add_child(timer);timer.timeout.connect(_filter)
 	search.text_changed.connect(func(_value):timer.start())
+	workflow_row=HBoxContainer.new();col.add_child(workflow_row)
+	era_filter=OptionButton.new();era_filter.custom_minimum_size=Vector2(0,40);era_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;era_filter.clip_text=true;workflow_row.add_child(era_filter);era_filter.item_selected.connect(func(_i):_filter())
+	station_filter=OptionButton.new();station_filter.custom_minimum_size=Vector2(0,40);station_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;station_filter.clip_text=true;workflow_row.add_child(station_filter);station_filter.item_selected.connect(func(_i):_filter())
 	list=ItemList.new();list.custom_minimum_size=Vector2(0,120);list.size_flags_vertical=Control.SIZE_EXPAND_FILL;list.item_selected.connect(_selected);col.add_child(list)
 	var pages:=HBoxContainer.new();col.add_child(pages)
 	prev=Button.new();prev.text="Previous";prev.custom_minimum_size=Vector2(74,36);pages.add_child(prev);prev.pressed.connect(func():_page=maxi(0,_page-1);_render_page())
@@ -109,6 +126,14 @@ func _ready()->void:
 	next=Button.new();next.text="Next";next.custom_minimum_size=Vector2(74,36);pages.add_child(next);next.pressed.connect(func():_page+=1;_render_page())
 	icon=TextureRect.new();icon.custom_minimum_size=Vector2(82,82);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;col.add_child(icon);icon.hide()
 	detail=RichTextLabel.new();detail.bbcode_enabled=false;detail.scroll_active=true;detail.custom_minimum_size=Vector2(0,110);detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;col.add_child(detail)
+	var actions:=HBoxContainer.new();col.add_child(actions)
+	gather_choices=OptionButton.new();gather_choices.clip_text=true;gather_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;actions.add_child(gather_choices)
+	gather_button=Button.new();gather_button.text="Find nearby";gather_button.custom_minimum_size=Vector2(0,44);actions.add_child(gather_button);gather_button.pressed.connect(func():
+		if gather_choices.selected>=0:gathering_requested.emit(str(gather_choices.get_selected_metadata())))
+	var stations:=HBoxContainer.new();col.add_child(stations)
+	station_choices=OptionButton.new();station_choices.clip_text=true;station_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stations.add_child(station_choices)
+	station_button=Button.new();station_button.text="Open workplace";station_button.custom_minimum_size=Vector2(0,44);stations.add_child(station_button);station_button.pressed.connect(func():
+		if station_choices.selected>=0 and not selected_id.is_empty():recipe_workshop_requested.emit(str(station_choices.get_selected_metadata()),selected_id))
 	visibility_changed.connect(_icon_visibility_changed)
 	_filter();hide()
 
@@ -116,17 +141,21 @@ func _filter()->void:
 	if not ready_ui:return
 	var needle:=search.text.left(160).strip_edges().to_lower();_filtered.clear()
 	_ensure_rows(mode.selected);_needs_filter=false
-	var rows:Array[Dictionary]=_all_assets if mode.selected==2 else (_all_resources if mode.selected==0 else _all_recipes)
+	workflow_row.visible=mode.selected==1
+	if mode.selected==1:
+		_filtered=_workflow.search(needle,str(era_filter.get_selected_metadata()) if era_filter.selected>=0 else "",str(station_filter.get_selected_metadata()) if station_filter.selected>=0 else "")
+		_page=0;_render_page();return
+	var rows:Array[Dictionary]=_all_assets if mode.selected==2 else _all_resources
 	for r in rows:
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
 	_page=0;_render_page()
 
 func _render_page()->void:
-	list.clear();selected_id="";_reset_icon_selection();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
+	list.clear();selected_id="";_reset_icon_selection();_clear_actions();detail.text="Choose a resource, recipe or asset. Reference entries do not grant access, unlock technology, or create stock."
 	var pages:=maxi(1,ceili(float(_filtered.size())/PAGE_SIZE))
 	_page=clampi(_page,0,pages-1)
 	for i in range(_page*PAGE_SIZE,mini(_filtered.size(),(_page+1)*PAGE_SIZE)):
-		var r:Dictionary=_filtered[i];list.add_item(r.name);list.set_item_metadata(list.item_count-1,r.id)
+		var r:Dictionary=_filtered[i];list.add_item(r.name+" • "+str(r.station_name) if mode.selected==1 else r.name);list.set_item_metadata(list.item_count-1,r.id)
 	page_label.text="%d / %d • %d results"%[_page+1,pages,_filtered.size()]
 	prev.disabled=_page==0;next.disabled=_page>=pages-1
 
@@ -144,7 +173,7 @@ func _recipe_details(r:Dictionary)->String:
 
 func _selected(i:int)->void:
 	if i<0 or i>=list.item_count:return
-	selected_id=str(list.get_item_metadata(i));_reset_icon_selection()
+	selected_id=str(list.get_item_metadata(i));_reset_icon_selection();_clear_actions()
 	if mode.selected==2:
 		var profile:Dictionary=asset_catalog.inspect(selected_id) if asset_catalog!=null else {}
 		if profile.is_empty():detail.text="Asset reference unavailable";return
@@ -153,11 +182,12 @@ func _selected(i:int)->void:
 		_icon_resources.append(str(profile.get("resource_id","")))
 	elif mode.selected==1:
 		var recipe:Dictionary=catalog.recipe(selected_id)
-		detail.text=_recipe_details(recipe)
+		detail.text=_recipe_details(recipe)+"\n\n"+_live_recipe(recipe)
 		for resource in recipe.get("outputs",{}):_icon_resources.append(str(resource))
 	else:
 		var r:Dictionary=catalog.resource(selected_id)
 		_icon_resources.append(selected_id)
+		_add_gather_choice(selected_id)
 		var lines:Array[String]=[str(r.get("name",selected_id)),"Era: "+str(r.get("era","")),"Category: "+str(r.get("category","")),"Source: "+str(r.get("source","")),"Acquisition: "+str(r.get("acquisition","")),"Uses: "+str(r.get("uses",""))]
 		var used_in:Array[String]=[]
 		for use_recipe in catalog.recipes_using(selected_id):used_in.append(str(use_recipe.name))
@@ -173,7 +203,9 @@ func _selected(i:int)->void:
 
 func find_reference(query:String,recipe_mode:bool=false)->int:
 	if not ready_ui:return 0
-	mode.select(1 if recipe_mode else 0);search.text=query;_filter()
+	mode.select(1 if recipe_mode else 0);search.text=query
+	if recipe_mode and era_filter.item_count>0:era_filter.select(0);station_filter.select(0)
+	_filter()
 	return _filtered.size()
 
 func select_reference(id:String)->bool:
@@ -206,3 +238,41 @@ func find_asset_reference(query:String)->int:
 	if not ready_ui:return 0
 	mode.select(2);search.text=query;_filter()
 	return _filtered.size()
+
+
+func bind_workshop(authority,production,context:Callable)->void:
+	construction_catalog=authority;_production=production;_context=context
+	refresh_live_readiness()
+
+func refresh_live_readiness()->void:
+	if ready_ui and visible and mode.selected==1 and not selected_id.is_empty():
+		detail.text=_recipe_details(catalog.recipe(selected_id))+"\n\n"+_live_recipe(catalog.recipe(selected_id))
+
+func _clear_actions()->void:
+	if gather_choices==null:return
+	gather_choices.clear();gather_button.get_parent().hide()
+	station_choices.clear();station_button.get_parent().hide()
+
+func _add_gather_choice(id:String)->void:
+	gather_choices.add_item(catalog.resource_name(id))
+	gather_choices.set_item_metadata(gather_choices.item_count-1,id)
+	gather_choices.select(0);gather_button.get_parent().show()
+
+func _live_recipe(recipe:Dictionary)->String:
+	_clear_actions()
+	var context:Dictionary=_context.call() if _context.is_valid() else {}
+	var live:Dictionary=_workflow.readiness(str(recipe.get("id","")),construction_catalog,_production,context)
+	if not live.get("known",false):return "Live readiness not available; reference only."
+	var lines:Array[String]=["Manual workshop stock • Day %s"%str(context.get("day","?"))]
+	for id in live.stock:
+		var stock:Dictionary=live.stock[id]
+		lines.append("• %s: %d / %d available"%[catalog.resource_name(id),stock.available,stock.required])
+		if live.shortages.has(id):_add_gather_choice(id)
+	for reason in live.reasons:lines.append("• "+str(reason))
+	for workplace in live.instances:
+		station_choices.add_item(str(workplace.name)+" • "+str(workplace.id))
+		station_choices.set_item_metadata(station_choices.item_count-1,workplace.id)
+		lines.append("• %s: %s"%[workplace.id,"Ready to request 1 manual worker" if workplace.ready else "; ".join(workplace.reasons)])
+	if station_choices.item_count>0:station_choices.select(0);station_button.get_parent().show()
+	lines.append("Stock is available inventory, excluding reservations. Open the workplace to submit production. Nearby discovery may not contain a matching harvestable source.")
+	return "\n".join(lines)

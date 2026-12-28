@@ -12,6 +12,15 @@ var _context:Callable
 var _dispatch:Callable
 var _ready_ui:=false
 var _defs:Array=[]
+var _all_defs:Array=[]
+var _building_search:LineEdit
+var _role_picker:OptionButton
+var _results_label:Label
+var _tab_buttons:Array[Button]=[]
+var _tab_pages:Array[VBoxContainer]=[]
+var _active_tab:=0
+var _tab_scroll:ScrollContainer
+const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic"}
 var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
@@ -93,7 +102,7 @@ func _guard_binding()->bool:
 
 func _reject_binding()->bool:
 	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1
-	_defs=[];_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
+	_defs=[];_all_defs=[];_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
 	_current_def="";_current_instance="";_current_recipe="";_current_job="";_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
 	_last_ok=false;_last_message="Workshop owner changed; reconnect the current world."
 	if not _ready_ui:return false
@@ -123,19 +132,62 @@ func _info(parent:Container,min_height:float)->RichTextLabel:
 func _option(parent:Container,callback:Callable)->OptionButton:
 	var picker:=OptionButton.new();picker.fit_to_longest_item=false;picker.custom_minimum_size=Vector2(0,42);picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;parent.add_child(picker);picker.item_selected.connect(callback);return picker
 
+func _switch_tab(index:int)->void:
+	if index<0 or index>=_tab_pages.size():return
+	_active_tab=index
+	for i in _tab_pages.size():
+		_tab_pages[i].visible=i==index
+		_tab_buttons[i].set_pressed_no_signal(i==index)
+	_tab_scroll.scroll_vertical=0
+	if index==0 and _binding_current():
+		_refresh_site()
+	else:site_preview_changed.emit({})
+
+func _page() -> VBoxContainer:
+	var p:=VBoxContainer.new()
+	p.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	p.add_theme_constant_override("separation",8)
+	_tab_pages.append(p)
+	return p
+
 func _build_ui()->void:
 	_ready_ui=true
 	custom_minimum_size=Vector2(300,0)
 	add_theme_stylebox_override("panel",UITheme.panel_box(12,10))
-	var scroll:=ScrollContainer.new();scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;add_child(scroll)
-	var col:=VBoxContainer.new();col.size_flags_horizontal=Control.SIZE_EXPAND_FILL;col.add_theme_constant_override("separation",8);scroll.add_child(col)
-	_heading(col,"Construction")
+	var content:=VBoxContainer.new();content.add_theme_constant_override("separation",6);add_child(content)
+	var title_row:=HBoxContainer.new();content.add_child(title_row)
+	var title:=Label.new();title.text="Settlement workshop";title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title.add_theme_font_size_override("font_size",18);title_row.add_child(title)
+	var close:=Button.new();close.text="Close";close.custom_minimum_size=Vector2(56,42);close.pressed.connect(hide);title_row.add_child(close)
+	_message=Label.new();_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_message.max_lines_visible=2;_message.clip_text=true;content.add_child(_message)
+	var tabs:=HBoxContainer.new();content.add_child(tabs)
+	var tab_names:=["Build","Projects","Craft","Stock"]
+	for i in tab_names.size():
+		var b:=Button.new();b.text=tab_names[i];b.toggle_mode=true;b.custom_minimum_size=Vector2(0,42);b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		b.pressed.connect(_switch_tab.bind(i));tabs.add_child(b);_tab_buttons.append(b)
+	_tab_scroll=ScrollContainer.new();_tab_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;_tab_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;content.add_child(_tab_scroll)
+	var body:=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_tab_scroll.add_child(body)
+	for i in 4:body.add_child(_page())
+	var col:=_tab_pages[0]
+	_heading(col,"Choose a blueprint")
+	_building_search=LineEdit.new();_building_search.placeholder_text="Search name, era or ID";_building_search.custom_minimum_size.y=42;col.add_child(_building_search)
+	_role_picker=OptionButton.new();_role_picker.custom_minimum_size.y=42;col.add_child(_role_picker)
+	for role in ROLE_NAMES:
+		_role_picker.add_item(ROLE_NAMES[role])
+		_role_picker.set_item_metadata(_role_picker.item_count-1,role)
+	_role_picker.select(0)
+	_building_search.text_changed.connect(func(_text):_refresh_definitions(true))
+	_role_picker.item_selected.connect(func(_index):_refresh_definitions(true))
+	_results_label=Label.new();_results_label.add_theme_color_override("font_color",UITheme.MUTED);col.add_child(_results_label)
 	_def_picker=_option(col,_select_def)
+	var tip:=Label.new();tip.text="Move the camera to the desired site. Green outline = suitable; amber = conditional; red = prohibited.";tip.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;tip.add_theme_color_override("font_color",UITheme.MUTED);col.add_child(tip)
 	var orientation_row:=HBoxContainer.new();col.add_child(orientation_row)
 	var orientation_label:=Label.new();orientation_label.text="Orientation";orientation_row.add_child(orientation_label)
 	_orientation_picker=_option(orientation_row,_select_orientation)
 	for degree in [0,90,180,270]:_orientation_picker.add_item("%d°"%degree,degree)
 	_orientation_picker.select(0)
+	_button(orientation_row,"Rotate",func():
+		var next:=(_orientation_picker.selected+1)%4
+		_orientation_picker.select(next);_select_orientation(next))
 	_site_label=_info(col,70)
 	_clearance_picker=_option(col,_select_clearance)
 	_clearance_detail=_info(col,42)
@@ -144,7 +196,9 @@ func _build_ui()->void:
 	_clearance_detail.hide()
 	_clearance_button.hide()
 	_condition=CheckBox.new();_condition.text="Accept conditional site risks";col.add_child(_condition)
-	_place=_button(col,"Place selected building",_place_selected)
+	_place=_button(col,"Confirm blueprint",_place_selected)
+	UITheme.apply_primary(_place)
+	col=_tab_pages[1]
 	_heading(col,"Construction & maintenance")
 	_instance_picker=_option(col,_select_instance)
 	_work_label=_info(col,70)
@@ -158,6 +212,7 @@ func _build_ui()->void:
 	_water_label=_info(col,52)
 	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
+	col=_tab_pages[2]
 	_heading(col,"Production")
 	_recipe_picker=_option(col,_select_recipe)
 	var rw:=HBoxContainer.new();col.add_child(rw)
@@ -169,6 +224,7 @@ func _build_ui()->void:
 	_job_picker=_option(col,_select_job)
 	_job_detail=_info(col,45)
 	_cancel_recipe=_button(col,"Cancel selected production",_cancel_job)
+	col=_tab_pages[3]
 	_heading(col,"Available stocks")
 	_stock_search=LineEdit.new();_stock_search.placeholder_text="Search stocked resource";_stock_search.custom_minimum_size=Vector2(0,42);col.add_child(_stock_search);_stock_search.text_changed.connect(func(_text):_refresh_stock())
 	_stock_label=_info(col,50)
@@ -176,7 +232,7 @@ func _build_ui()->void:
 	_stock_reference=_button(col,"View selected stock in guide",_open_stock_reference)
 	_stock_reference.disabled=true
 	_button(col,"Refresh",refresh)
-	_message=Label.new();_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_message)
+	_switch_tab(0)
 
 func _ctx()->Dictionary:
 	if not _guard_binding() or not _context.is_valid():return {}
@@ -209,9 +265,8 @@ func _resources(req:Dictionary,include_available:bool=false)->String:
 func refresh()->void:
 	if not _ready_ui or not _guard_binding():return
 	var current:=_ctx()
-	_defs=_authority.definitions()
-	var di:=_fill(_def_picker,_defs,_current_def,func(d):return str(d.name)+" • "+str(d.era),"No building definitions")
-	_current_def=str(_defs[di].id) if di>=0 else ""
+	_all_defs=_authority.definitions()
+	_refresh_definitions(false)
 	_instances=_authority.list_instances()
 	var ii:=_fill(_instance_picker,_instances,_current_instance,func(b):return str(b.id)+" • "+str(_authority.definition(str(b.definition_id)).name),"No placed buildings")
 	_current_instance=str(_instances[ii].id) if ii>=0 else ""
@@ -224,6 +279,22 @@ func refresh()->void:
 	_message.text="Day %s • Crew %s/%s\n%s"%[_authority.current_day(),workforce.used,workforce.capacity,_last_message]
 	_message.add_theme_color_override("font_color",UITheme.SUCCESS if _last_ok else UITheme.WARNING)
 	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
+
+func _refresh_definitions(changed:bool)->void:
+	if not _guard_binding():return
+	var query:=_building_search.text.strip_edges().to_lower()
+	var role:=str(_role_picker.get_selected_metadata())
+	_defs=[]
+	for d in _all_defs:
+		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
+		if (role.is_empty() or str(d.get("role",""))==role) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
+	var old:=_current_def
+	var di:=_fill(_def_picker,_defs,_current_def,func(d):return str(d.name)+" • "+str(d.era),"No matching blueprints")
+	_current_def=str(_defs[di].id) if di>=0 else ""
+	if changed:
+		if old!=_current_def:_condition.button_pressed=false
+		_refresh_site()
 
 func _refresh_stock()->void:
 	if not _guard_binding():return
@@ -282,7 +353,7 @@ func _refresh_site()->void:
 	# or authorization enters the render outline.
 	var result:=str(a.get("result",""))
 	var visual_status:="pending" if a.get("reason")=="site_clearance_unavailable" else result
-	if not visual_status in ["suitable","conditional","prohibited","pending"] or not a.has("site_width_m") or not a.has("site_depth_m"):
+	if _active_tab!=0 or not visual_status in ["suitable","conditional","prohibited","pending"] or not a.has("site_width_m") or not a.has("site_depth_m"):
 		site_preview_changed.emit({})
 	else:
 		site_preview_changed.emit({"definition_id":_current_def,"lat":float(ctx.lat),"lon":float(ctx.lon),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status})
@@ -444,6 +515,13 @@ func _start_selected()->void:
 func _cancel_job()->void:_send({"action":"cancel_recipe","job_id":_current_job})
 
 func select_building_definition(id:String)->bool:
+	if not _guard_binding():return false
+	# Programmatic selection by stable ID must not be hidden by a player's
+	# previously active filter (e.g. a link from the world guide).
+	_building_search.text=""
+	_role_picker.select(0)
+	_refresh_definitions(false)
+	_switch_tab(0)
 	for i in _defs.size():
 		if str(_defs[i].id)==id:_def_picker.select(i);_select_def(i);return true
 	return false

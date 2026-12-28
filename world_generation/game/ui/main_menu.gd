@@ -2,6 +2,7 @@ extends Control
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
 signal exit_requested
+signal native_requested
 const Storage = preload("res://game/ui/menu_storage.gd")
 const GraphicsPanel = preload("res://game/scripts/preview_quality_panel.gd")
 const UI = preload("res://game/ui/workbench_theme.gd")
@@ -146,6 +147,13 @@ func show_play() -> void:
 	new_card.add_child(start_button)
 	status = _label("", 15, MUTED)
 	new_card.add_child(status)
+	var native_card:=_card()
+	native_card.add_child(_label("Native settlement",23))
+	native_card.add_child(_label("OriginAI owns the citizens, stocks and calendar in this separate local world. Experimental native geography; independent planetary saves stay separate.",15,MUTED))
+	var native_button:=_button("Play native settlement",func():native_requested.emit(),"NativeSettlementButton")
+	native_button.disabled=not ClassDB.class_exists("OriginAICanonicalWorld")
+	native_card.add_child(native_button)
+	if native_button.disabled:native_card.add_child(_label("Available in a native-enabled build.",14,MUTED))
 	body.add_child(_label("Saved worlds", 23))
 	var listing: Dictionary = storage.list_worlds()
 	if listing.truncated:

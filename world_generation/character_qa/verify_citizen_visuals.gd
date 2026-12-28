@@ -19,7 +19,7 @@ func _run()->void:
 	var invalid:=Resolver.new();var forged:=raw.duplicate(true)
 	forged.archetypes.append(forged.archetypes[0].duplicate(true));ck(not invalid.configure(forged),"Duplicate archetype rejected")
 	forged=raw.duplicate(true);forged.archetypes[0].lods.R0.path="res://citizen_assets/../unknown.glb";ck(not invalid.configure(forged),"Escaping pack path rejected")
-	forged=raw.duplicate(true);forged.archetypes[0].lods.R0.triangles=1501;ck(not invalid.configure(forged),"Triangle budget rejected before loading")
+	forged=raw.duplicate(true);forged.archetypes[0].lods.R0.triangles=10001;ck(not invalid.configure(forged),"Triangle budget rejected before loading")
 	forged=raw.duplicate(true);forged.founder_bindings.ishita=forged.founder_bindings.mira;ck(not invalid.configure(forged),"Founder duplicate visual mapping rejected")
 	var typed:=_identity("valid","SPC-000001","adult","female");typed.entity_id=123;ck(not r.resolve(typed,"world-103").ok,"Native identifier must remain lossless string")
 	ck(not r.resolve(_identity("valid","SPC-000001","adult","female"),"world-103","R2").ok,"Missing far tier never falls back to heavier mesh")
@@ -71,7 +71,7 @@ func _run()->void:
 	for key in r.rows:
 		var row:Dictionary=r.rows[key]
 		for tier in row.lods:
-			var recipe:Dictionary={"ok":true,"asset_id":key,"entity_id":"QA:"+key,"display_name":"Provided QA Name","visual_signature":"qa","lod":row.lods[tier],"cloth_materials":row.lods[tier].get("cloth_materials",row.get("cloth_materials",[])),"cloth_tint":Color(0.8,0.7,0.65),"scale":Vector3.ONE}
+			var recipe:Dictionary={"ok":true,"asset_id":key,"tier":tier,"entity_id":"QA:"+key,"display_name":"Provided QA Name","visual_signature":"qa","lod":row.lods[tier],"cloth_materials":row.lods[tier].get("cloth_materials",row.get("cloth_materials",[])),"cloth_tint":Color(0.8,0.7,0.65),"scale":Vector3.ONE}
 			var result:=presenter.request(recipe)
 			ck(result.ok,"Actual pack request "+key+" "+tier+" "+str(result))
 			if not result.ok:continue

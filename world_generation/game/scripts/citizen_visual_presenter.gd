@@ -6,12 +6,18 @@ extends RefCounted
 const MAX_PACKS:=6
 const MAX_MATERIALS:=64
 const MAX_NODES:=1024
+const MAX_ACTIVE_ACTORS:=100
+const MAX_ACTIVE_CLOSE:=8
+const MAX_ACTIVE_TRIANGLES:=130000
 var packs:Dictionary={}
 var pack_order:Array[String]=[]
 var materials:Dictionary={}
 var material_order:Array[String]=[]
 var pending:=""
 var last_error:=""
+# Weak references do not retain actors freed by the caller. Keep this across
+# loader cache clears so budgets cannot be bypassed by clearing packs.
+var _active:Dictionary={}
 
 func _touch(key:String)->void:
 	pack_order.erase(key);pack_order.append(key)
@@ -152,8 +158,47 @@ func _select_render_meshes(actor:Node3D,lod:Dictionary)->bool:
 		for child in n.get_children():stack.append(child)
 	return matches==1
 
+func active_budget()->Dictionary:
+	var count:=0
+	var close_count:=0
+	var triangles:=0
+	for id in _active.keys():
+		var row:Dictionary=_active[id]
+		if row.ref.get_ref()==null:
+			_active.erase(id);continue
+		count+=1
+		if row.tier=="R0":close_count+=1
+		triangles+=int(row.triangles)
+	return {"actors":count,"close":close_count,"triangles":triangles}
+
+func _mesh_triangles(actor:Node3D)->int:
+	var stack:Array[Node]=[actor]
+	var count:=0
+	var triangles:=0
+	while not stack.is_empty():
+		var n:Node=stack.pop_back()
+		count+=1
+		if count>MAX_NODES:return -1
+		if n is MeshInstance3D and n.visible and n.mesh!=null:
+			if not n.mesh is ArrayMesh:return -1
+			for surface in n.mesh.get_surface_count():
+				if n.mesh.surface_get_primitive_type(surface)!=Mesh.PRIMITIVE_TRIANGLES:return -1
+				var indices:int=n.mesh.surface_get_array_index_len(surface)
+				var elements:int=indices if indices>0 else n.mesh.surface_get_array_len(surface)
+				if elements<=0 or elements%3!=0:return -1
+				triangles+=elements/3
+				if triangles>OriginFallCitizenAppearanceResolver.R0_TRIANGLES:return -1
+		for child in n.get_children():stack.append(child)
+	return triangles
+
 func instantiate_ready(recipe:Dictionary)->Dictionary:
 	if not recipe.get("ok",false) or not recipe.get("lod") is Dictionary:return {"ok":false,"reason":"Invalid visual recipe"}
+	var tier:Variant=recipe.get("tier")
+	if not tier is String or not OriginFallCitizenAppearanceResolver._whole(recipe.lod.get("triangles"),1,OriginFallCitizenAppearanceResolver.triangle_limit(tier)):
+		return {"ok":false,"reason":"Invalid tier or triangle budget"}
+	var active:=active_budget()
+	if active.actors>=MAX_ACTIVE_ACTORS or (tier=="R0" and active.close>=MAX_ACTIVE_CLOSE) or active.triangles+int(recipe.lod.triangles)>MAX_ACTIVE_TRIANGLES:
+		return {"ok":false,"reason":"Active citizen render budget reached"}
 	var path:String=recipe.lod.get("path","")
 	if not packs.has(path):return {"ok":false,"reason":"Pack is not ready"}
 	var instance:Node=packs[path].instantiate()
@@ -163,6 +208,9 @@ func instantiate_ready(recipe:Dictionary)->Dictionary:
 		instance.free();return {"ok":false,"reason":"Exact unique actor root not present"}
 	if not _select_render_meshes(actor,recipe.lod):
 		instance.free();return {"ok":false,"reason":"Exact selected render mesh missing"}
+	var actual_triangles:=_mesh_triangles(actor)
+	if actual_triangles!=int(recipe.lod.triangles):
+		instance.free();return {"ok":false,"reason":"Actual selected mesh differs from checked triangle budget"}
 	var copied:=_copy_actor_motion(instance,actor,recipe.lod.get("animations",[]))
 	if not copied.ok:
 		instance.free();return copied
@@ -181,6 +229,7 @@ func instantiate_ready(recipe:Dictionary)->Dictionary:
 	actor.set_meta("citizen_visual_id",recipe.asset_id)
 	actor.set_meta("visual_signature",recipe.visual_signature)
 	_apply_cloth(actor,recipe)
+	_active[actor.get_instance_id()]={"ref":weakref(actor),"tier":tier,"triangles":actual_triangles}
 	_touch(path)
 	return {"ok":true,"actor":actor,"animation_map":copied.map}
 

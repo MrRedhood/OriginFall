@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+godot=${1:?Godot executable}
+project=${2:?Staged project}
+reports=${3:?Report directory}
+mkdir -p "$reports"
+test -x "$godot"
+test -f "$project/project.godot"
+test -f "$project/native/workforce/workforce.gdextension"
+test -s "$project/native/workforce/liboriginai.so"
+test -s "$project/native/workforce/libworkforce.so"
+test -s "$project/native/canonical/libcanonical.so"
+run() {
+    local name="$1" seconds="$2" marker="$3"
+    shift 3
+    local home="$reports/xdg-$name"
+    mkdir -p "$home"/{cache,data,config,runtime}
+    chmod 700 "$home/runtime"
+    XDG_CACHE_HOME="$home/cache" XDG_DATA_HOME="$home/data" XDG_CONFIG_HOME="$home/config" XDG_RUNTIME_DIR="$home/runtime" timeout --kill-after=10 "$seconds" "$godot" --headless --path "$project" "$@" 2>&1 | tee "$reports/$name.log"
+    if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|Failed to load script|leaked at exit|(^|[[:space:]])(failures|failed|errors)[:= ][[:space:]]*[1-9][0-9]*' "$reports/$name.log"; then
+        echo "Unexpected error or failed assertion in $name"; exit 1
+    fi
+    if [ -n "$marker" ]; then grep -F "$marker" "$reports/$name.log"; fi
+}
+run import 900 '' --editor --import
+run chronology 240 'DISTRICT_CALENDAR_FIX' --script res://game/tests/verify_originai_calendar_chronology.gd
+run workforce 300 'WORKFORCE_OK' --script res://game/tests/verify_originai_workforce.gd
+run magic 300 'CAMPUS_OK' --script res://game/tests/verify_originai_magic.gd
+run native-session 300 'FULL_SESSION_DISTRICT_NATIVE' --script res://game/tests/verify_originai_full_session.gd
+run native-citizens 180 'NATIVE CITIZEN CONTRACT' --script res://character_qa/verify_native_citizen_contract.gd
+run citizen-budget 120 'CITIZEN RENDER BUDGET' --script res://character_qa/verify_citizen_render_budget.gd
+run citizen-active-budget 120 'CITIZEN ACTIVE RENDER BUDGET' --script res://character_qa/verify_citizen_active_budget.gd
+run coordinate 240 'NATIVE COORDINATE FRAME' --script res://character_qa/verify_native_coordinate_frame.gd
+run resource 180 'OriginAI resource view:' --script res://character_qa/verify_originai_resource_view.gd
+run geography-audit 240 'NATIVE SPATIAL SNAPSHOT' --script res://character_qa/verify_native_spatial_snapshot.gd
+run native-canonical 300 'CANONICAL_NATIVE_GAMEPLAY' --script res://character_qa/verify_native_canonical_gameplay.gd
+run native-menu 300 'NATIVE MENU GAMEPLAY' --script res://character_qa/verify_native_menu_gameplay.gd
+echo "ORIGINFALL_INTEGRATION_CI_PASS"

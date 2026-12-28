@@ -1,0 +1,42 @@
+extends SceneTree
+const MenuController=preload("res://game/ui/world_menu_controller.tscn")
+var checks:=0
+var failures:=0
+func ck(ok:bool,reason:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error(reason)
+func _initialize()->void:call_deferred("_run")
+func _run()->void:
+	ck(ClassDB.class_exists("OriginAICanonicalWorld"),"Required actual native extension")
+	if failures:quit(1);return
+	var controller:=MenuController.instantiate()
+	root.add_child(controller)
+	await process_frame
+	ck(controller.menu!=null and controller.world==null,"Actual main menu first")
+	controller.menu.show_play()
+	await process_frame
+	var button:=controller.menu.find_child("NativeSettlementButton",true,false) as Button
+	ck(button!=null and not button.disabled and button.is_visible_in_tree(),"Native settlement launch visible and enabled")
+	if button==null or button.disabled:quit(1);return
+	button.pressed.emit()
+	await process_frame
+	ck(controller.world!=null and controller.world.name=="NativeCanonicalPreview" and not controller.menu.visible,"Real native scene launched from actual menu")
+	if controller.world==null:quit(1);return
+	var scene:Node=controller.world
+	var started:Dictionary=scene.start_world("20261227")
+	ck(started.ok and int(scene.session.last_state.humans)==5 and int(scene.session.last_state.day)==0,"Canonical starting world actual five humans, not synthetic")
+	ck(scene.rows.size()==5,"All native founder records exposed")
+	var names:Array=[]
+	for v in scene.rows.values():names.append(v.display_name)
+	for n in ["Om","Mira","Ananya","Kavya","Ishita"]:ck(n in names,"Canonical native name "+n)
+	ck(scene.terrain_nodes.size()==4,"Actual native chunk visuals")
+	scene._request_exit()
+	ck(scene._leave_dialog.visible,"Menu return asks before leaving")
+	scene._leave_dialog.confirmed.emit()
+	await process_frame
+	await process_frame
+	ck(controller.world==null and controller.menu.visible,"Safe menu return; no duplicate live worlds")
+	ck(not is_instance_valid(scene),"Native world node released")
+	controller.free()
+	print("NATIVE MENU GAMEPLAY checks=",checks," failures=",failures)
+	quit(1 if failures else 0)

@@ -1,0 +1,55 @@
+{
+  "count": 46,
+  "total_glb_bytes": 25141688,
+  "per_actor_glb_bytes": [
+    533924,
+    567372
+  ],
+  "r0_triangle_range": [
+    8294,
+    8838
+  ],
+  "r1_triangle_range": [
+    500,
+    500
+  ],
+  "r0_vertex_records_range": [
+    6377,
+    6949
+  ],
+  "r1_vertex_records_range": [
+    592,
+    594
+  ],
+  "normal_maps_bytes_range": [
+    62400,
+    62400
+  ],
+  "blend_files_total_bytes": 8399544,
+  "host_import_and_verify": [
+    {
+      "phase": "import",
+      "exit_code": 0,
+      "elapsed_s": 25.666204121999726,
+      "child_peak_rss_kib": 731744
+    },
+    {
+      "phase": "verify",
+      "exit_code": 0,
+      "elapsed_s": 1.2367170790003001,
+      "child_peak_rss_kib": 731744
+    }
+  ],
+  "host_verify_fresh_process": {
+    "phase": "verify_fresh_process",
+    "exit_code": 0,
+    "elapsed_s": 2.3169652000005954,
+    "peak_rss_kib": 87472
+  },
+  "physical_android_verified": false,
+  "source_geometry_checks": 414,
+  "walk_pose_count": 230,
+  "walk_pose_tunic_trouser_intersections": 0,
+  "static_assertions": 5290,
+  "godot_assertions": 6164
+}

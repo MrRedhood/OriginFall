@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+godot=${1:?Godot executable}
+project=${2:?Staged project}
+reports=${3:?Report directory}
+mkdir -p "$reports"
+test -x "$godot"
+test -f "$project/project.godot"
+# Independent fallback is intentionally tested without a native extension.
+test ! -f "$project/native/canonical/canonical.gdextension"
+run() {
+    local name="$1" seconds="$2" marker="$3"
+    shift 3
+    local home="$reports/xdg-$name"
+    mkdir -p "$home"/{cache,data,config,runtime}
+    chmod 700 "$home/runtime"
+    XDG_CACHE_HOME="$home/cache" XDG_DATA_HOME="$home/data" XDG_CONFIG_HOME="$home/config" XDG_RUNTIME_DIR="$home/runtime" timeout --kill-after=10 "$seconds" "$godot" --headless --path "$project" "$@" 2>&1 | tee "$reports/$name.log"
+    if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|Failed to load script|(^|[[:space:]])(failures|failed|errors)[:= ][[:space:]]*[1-9][0-9]*' "$reports/$name.log"; then
+        echo "Unexpected error or failed assertion in $name"; exit 1
+    fi
+    if [ -n "$marker" ]; then grep -F "$marker" "$reports/$name.log"; fi
+}
+run import 900 '' --editor --import
+run mobile-hud 240 'WORLD HUD LAYOUT' --script res://tests/verify_world_hud_layout.gd
+run workshop-navigation 300 'MOBILE WORKSHOP NAVIGATION' --script res://tests/verify_mobile_workshop_navigation.gd
+run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
+run independent-session 300 'INDEPENDENT QA' --script res://game/tests/verify_independent_session.gd
+run chronology 240 'DISTRICT_CALENDAR_FIX' --script res://game/tests/verify_originai_calendar_chronology.gd
+run save-recovery 300 'SAVE_RECOVERY_QA' --script res://game/tests/verify_save_recovery.gd
+run long-calendar 600 '"simulated_days":365' --script res://game/tests/verify_long_calendar.gd
+echo ORIGINFALL_CODING_CI_PASS

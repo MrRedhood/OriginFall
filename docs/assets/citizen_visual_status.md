@@ -44,3 +44,19 @@ human rows (including its elder) with 132 checks, zero failures. Other
 life stages and nonhuman native mapping remain explicitly unbound.
 Evidence in `world_generation/verification/integration/`; prior 122-model
 results above are the historical checkpoint, not the new total.
+
+
+## 28 December 2026 – Original citizen realism and mobile LOD pass
+
+All existing 126 IDs and five founder appearance bindings are unchanged (62
+species/age/sex groups). First-person photoreal portraits remain out of scope;
+these are original strategy-camera game models with continuous joint meshes,
+differentiated adult proportions, tactile clothing, facial geometry and PBR
+maps. Human and lineage models were fitted through actual posed geometry
+checks; children retain age-appropriate clothing and body proportions.
+
+- 46 hominin/elder archetypes: 8,294–8,838 close triangles, 500 mid, 5,290 static checks, 6,164 Godot checks, 414 Blender topology checks and 230 tested walk poses without tunic/trouser intersections.
+- 40 Sylvan through Dunewalker: 7,880–9,158 close / 713–731 mid triangles; 1,458 structural, 400 source, 1,155 Godot and 80 extracted gait checks.
+- 40 Frostbound through Astral Nomad: 7,330–8,624 close / 573–698 mid triangles; 1,008 GLB checks, 600 Blender deformation checks and 605 Godot checks.
+- 61 exact runtime GLBs total 66,147,100 bytes on disk. R0 maximum 10,000, R1 maximum 1,000; six-pack cache, eight close characters and 130k active actor triangle hard ceilings. Profile-level budgets are lower. These are ceilings, not measured physical Android FPS or memory residency.
+- Authored source files and actual review images reside in the Blender and QA directories. Each existing ID remains one primary, no counts accrue from refinement, variants or shared art. Mid-tier static models are not falsely described as animated.

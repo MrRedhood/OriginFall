@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WORLD HUD LAYOUT checks=609 failures=0 sizes=[{"clock":[12.0,548.0,455.0,42.0],"construction":[558.0,176.0,390.0,315.0],"hud_bottom":168.0,"size":[960,600]},{"clock":[12.0,668.0,455.0,42.0],"construction":[878.0,176.0,390.0,435.0],"hud_bottom":168.0,"size":[1280,720]},{"clock":[12.0,448.0,455.0,42.0],"construction":[398.0,176.0,390.0,215.0],"hud_bottom":168.0,"size":[800,500]},{"clock":[12.0,428.0,455.0,42.0],"construction":[318.0,171.0,390.0,200.0],"hud_bottom":168.0,"size":[720,480]}]

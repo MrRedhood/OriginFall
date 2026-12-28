@@ -2,6 +2,10 @@ import bpy, math, json, os, sys, hashlib, random
 from mathutils import Vector
 from pathlib import Path
 from math import pi,sin,cos
+import bmesh
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from citizen_realistic_geometry import close_mesh
+from citizen_realistic_materials import augment_materials,make_uv
 
 ROOT=Path(__file__).resolve().parents[3]
 RUNTIME=ROOT/'assets/runtime/citizens'; SOURCE=ROOT/'assets/blender/citizens'; DOC=ROOT/'docs/assets'
@@ -68,8 +72,8 @@ def shape_params(si,stage,sex,var):
     h=adult_height*(.64+.025*(var%2)) if child else adult_height
     frame=stock*(.94+.12*(var%3)/2)*(1.04 if sex=='male' and not child else 1)
     # no child sex emphasis: frame, proportions seeded independently of biological sex.
-    sh=(.106 if not child else .098)*h*frame
-    hip=(.091 if not child else .088)*h*frame*(1.035 if sex=='female' and not child else 1)
+    sh=(.098 if child else .115 if sex=='male' else .103)*h*frame
+    hip=(.088 if child else .088 if sex=='male' else .101)*h*frame
     depth=.061*h*frame
     skin=SKINS[(si*3+var*2+(sex=='female')+(child*3))%len(SKINS)]
     hair=HAIRS[(si+var+(sex=='female'))%len(HAIRS)]
@@ -77,12 +81,12 @@ def shape_params(si,stage,sex,var):
     return dict(h=h,sh=sh,hip=hip,depth=depth,skull=skull,limb=limb,brow=brow,child=child,skin=skin,hair=hair,cloth=cloth,var=var,style=(si+var*2+(sex=='female'))%5,sex=sex,name=name)
 
 def bones_for(p):
-    h=p['h'];sh=p['sh'];hip=p['hip'];ch=p['child'];leg=.455 if not ch else .408
-    hipz=h*leg;chestz=h*(.722 if not ch else .692);shoulderz=h*(.772 if not ch else .718);neckz=h*(.846 if not ch else .796)
+    h=p['h'];sh=p['sh'];hip=p['hip'];ch=p['child'];leg=.475 if not ch else .423
+    hipz=h*leg;chestz=h*(.722 if not ch else .692);shoulderz=h*(.795 if not ch else .743);neckz=h*(.859 if not ch else .806)
     headz=h*(.924 if not ch else .895)
     b={'root':((0,0,0),(0,0,.08*h),None),'pelvis':((0,0,hipz-.025*h),(0,0,hipz+.038*h),'root'),'spine':((0,0,hipz+.038*h),(0,0,chestz),'pelvis'),'chest':((0,0,chestz),(0,0,shoulderz),'spine'),'neck':((0,0,shoulderz),(0,0,neckz),'chest'),'head':((0,0,neckz),(0,0,h),'neck')}
     for suf,sg in [('.L',1),('.R',-1)]:
-        shoulder=(sg*sh*.94,0,shoulderz);elbow=(sg*(sh+.032*h),-.004*h,shoulderz-.145*h*p['limb']);wrist=(sg*(sh+.046*h),-.017*h,shoulderz-.265*h*p['limb']);hand=(wrist[0]+sg*.008*h,wrist[1]-.004*h,wrist[2]-.047*h)
+        shoulder=(sg*sh*.94,0,shoulderz);elbow=(sg*(sh+.032*h),-.004*h,shoulderz-.154*h*p['limb']);wrist=(sg*(sh+.046*h),-.017*h,shoulderz-.282*h*p['limb']);hand=(wrist[0]+sg*.008*h,wrist[1]-.004*h,wrist[2]-(.064 if not ch else .058)*h)
         b['upper_arm'+suf]=(shoulder,elbow,'chest');b['forearm'+suf]=(elbow,wrist,'upper_arm'+suf);b['hand'+suf]=(wrist,hand,'forearm'+suf)
         upper=(sg*hip*.56,0,hipz); knee=(sg*hip*.57,0,h*(leg*.54)); ankle=(sg*hip*.63,.005*h,.058*h); toe=(ankle[0],-.069*h,.042*h)
         b['thigh'+suf]=(upper,knee,'pelvis');b['shin'+suf]=(knee,ankle,'thigh'+suf);b['foot'+suf]=(ankle,toe,'shin'+suf)
@@ -95,7 +99,7 @@ def geom(p,b,lod):
     hem=pelvis-(.056+.035*(p['var']%4))*h
     flare=1.045+.035*(p['var']%3)
     torso_base=len(m.v);torso_faces=len(m.f)
-    m.rings([((0,0,hem),hip*flare,d*.87),((0,0,pelvis+.025*h),hip*1.02,d*.95),((0,0,pelvis+.105*h),hip*.93,d*.86),((0,0,shoulder-.055*h),sh*.94,d),((0,0,shoulder-.012*h),sh*.99,d*.79),((0,0,shoulder+.016*h),sh*.52,d*.57)],n,0,[{'pelvis':1},{'pelvis':1},{'spine':.7,'pelvis':.3},{'chest':.7,'spine':.3},{'chest':1},{'chest':1}])
+    m.rings([((0,0,hem),hip*(flare+.15),d*1.23),((0,0,pelvis+.025*h),hip*1.02,d*.95),((0,0,pelvis+.105*h),hip*.93,d*.86),((0,0,shoulder-.055*h),sh*.94,d),((0,0,shoulder-.012*h),sh*.99,d*.79),((0,0,shoulder+.016*h),sh*.52,d*.57)],n,0,[{'pelvis':1},{'pelvis':1},{'spine':.7,'pelvis':.3},{'chest':.7,'spine':.3},{'chest':1},{'chest':1}])
     if lod==0:
         # Folded cloth geometry, not painted stripes: center crease, asymmetrical hem and shoulder rays.
         for j in range(4):
@@ -216,6 +220,8 @@ def meshobj(key,data,rig,mats,lod):
     obj=bpy.data.objects.new(key+f'__R{lod}',mesh);bpy.context.collection.objects.link(obj);obj.parent=rig
     for a in mats:mesh.materials.append(a)
     for p,i in zip(mesh.polygons,data.m):p.material_index=i;p.use_smooth=True
+    bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free();mesh.update()
+    make_uv(mesh)
     for n in rig.data.bones.keys():obj.vertex_groups.new(name=n)
     for i,w in enumerate(data.w):
         for n,x in w.items():obj.vertex_groups[n].add([i],x,'REPLACE')
@@ -244,12 +250,18 @@ def create_species(si):
             for var in range(1,count+1):
                 key=f'CIT-{species}-{stage}-{sex}-{var:02d}';p=shape_params(si,stage,sex,var);b=bones_for(p)
                 skin=p['skin'];cloth=p['cloth'];hair=p['hair']
-                mats=[mat(key+'_woven_overgarment',cloth,.92),mat(key+'_skin',skin,.68),mat(key+'_leather',tuple(x*.47 for x in cloth)),mat(key+'_trouser',tuple(x*.73 for x in cloth)),mat(key+'_hair',hair,.7),mat(key+'_eye',(.31,.28,.24),.52),mat(key+'_iris',(.035,.027,.019),.35),mat(key+'_fastener',(.35,.22,.10)),mat(key+'_lip',mix(skin,(.31,.09,.065),.18)),mat(key+'_cloth_seam',tuple(c*.77 for c in cloth),.96),mat(key+'_hair_variation',tuple(c*.73 for c in hair),.76)]
+                mats=[mat(key+'_woven_overgarment',cloth,.92),mat(key+'_skin',skin,.68),mat(key+'_leather',tuple(x*.47 for x in cloth)),mat(key+'_trouser',tuple(x*.73 for x in cloth)),mat(key+'_hair',hair,.7),mat(key+'_eye',(.31,.28,.24),.52),mat(key+'_iris',(.035,.027,.019),.35),mat(key+'_fastener',(.35,.22,.10)),mat(key+'_lip',mix(skin,(.28,.085,.06),.24)),mat(key+'_cloth_seam',tuple(c*.91 for c in cloth),.96),mat(key+'_hair_variation',tuple(c*.94 for c in hair),.76)]
+                augment_materials(mats)
                 rig=armature(key,b);meshes=[];tris=[]
                 for lod in [0,1]:
-                    q=geom(p,b,lod);tris.append(q.tri());meshes.append(meshobj(key,q,rig,mats,lod))
+                    q=close_mesh(p,b,Mesh) if lod==0 else geom(p,b,lod)
+                    if lod==1:
+                        for j,frac in [(0,.94),(1,.17)]:
+                            for i in range(8):
+                                a=2*pi*i/8;left=.5+.5*max(-1,min(1,cos(a)*2.4));q.w[j*8+i]={k:x for k,x in {'pelvis':1-frac,'thigh.L':frac*left,'thigh.R':frac*(1-left)}.items() if x>1e-6}
+                    tris.append(q.tri());meshes.append(meshobj(key,q,rig,mats,lod))
                 print('MODEL',key,'tri',tris,flush=True)
-                assert tris[0]<=1500,(key,tris)
+                assert tris[0]<=10000,(key,tris)
                 assert tris[1]<=500,(key,tris)
                 actions(rig);path=export_model(key,rig,meshes,species)
                 # Source authoring scene gallery only: runtime positions all origin, choose exact named mesh role.
@@ -266,3 +278,4 @@ if __name__=='__main__':
     selection=list(map(int,argv)) if argv else list(range(5));all=[]
     for si in selection:all.extend(create_species(si))
     (DOC/'citizen_hominins_registry.json').write_text(json.dumps({'schema':1,'scope':'Original clothed hominin visual archetypes; no population or names authority.','records':all},indent=2)+'\n')
+

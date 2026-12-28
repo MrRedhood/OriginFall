@@ -9,7 +9,7 @@
       "sex": "male",
       "variant": 1,
       "height_m": 1.6328,
-      "body_frame": 0.11026,
+      "body_frame": 0.11962,
       "hair_style": 0,
       "rig_family": "hominin_biped_v1",
       "rig_node": "CIT-SPC-000001-elder-male-01__RIG",
@@ -18,7 +18,7 @@
         "CIT-SPC-000001-elder-male-01__R1"
       ],
       "triangles": [
-        1310,
+        8294,
         500
       ],
       "material_count": 11,
@@ -79,11 +79,22 @@
       },
       "source": "assets/blender/citizens/SPC-000001-elders.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
-      "sha256": "497fd396c5cdbe8a9f39b8b6b22e5a2b89c4fc665fc677d48ec1d7ae3c9dc0bd",
-      "bytes": 109424,
+      "sha256": "1aa6d7bef667171f0ce2eaa7c7339db818e90b4d92364329eda3228dd5148441",
+      "bytes": 536948,
       "fictional_interpretation": false,
-      "r0_position_sha256": "4913d98b7dacb5120042be86a1e8571bda363898740fa7173495e4f1da75b114",
-      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+      "r0_position_sha256": "bf8e5c82a6aca7db8c50369eb31f71ca4fdc018c8b0ed7c19ce9c492e70b51fa",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
+      "close_only_r0": true,
+      "vertex_records_by_lod": [
+        6427,
+        594
+      ],
+      "normal_maps_embedded_bytes": [
+        31107,
+        15636,
+        15657
+      ],
+      "normal_maps_resolution": 128
     },
     {
       "id": "CIT-SPC-000001-elder-male-02",
@@ -92,7 +103,7 @@
       "sex": "male",
       "variant": 2,
       "height_m": 1.7223,
-      "body_frame": 0.12068,
+      "body_frame": 0.13093,
       "hair_style": 4,
       "rig_family": "hominin_biped_v1",
       "rig_node": "CIT-SPC-000001-elder-male-02__RIG",
@@ -101,7 +112,7 @@
         "CIT-SPC-000001-elder-male-02__R1"
       ],
       "triangles": [
-        1394,
+        8594,
         500
       ],
       "material_count": 11,
@@ -162,11 +173,22 @@
       },
       "source": "assets/blender/citizens/SPC-000001-elders.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
-      "sha256": "9acc35ef39db7e1cd62c544febfe93922c922c587489f5ca3876efb89a30a68c",
-      "bytes": 111832,
+      "sha256": "8eecbda67a255e1bb486c7b902e02d08caa8b025003c88d67362c065552b63bf",
+      "bytes": 550940,
       "fictional_interpretation": false,
-      "r0_position_sha256": "c341b7ead020bca1c96cc5de3d4ff15c48abfca73d364791b7f934a2fb5b6abd",
-      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+      "r0_position_sha256": "e58e8d17ffa6039ee7d8e1b0cd22c8707af40880817a43517308c13946bd7ca2",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
+      "close_only_r0": true,
+      "vertex_records_by_lod": [
+        6664,
+        593
+      ],
+      "normal_maps_embedded_bytes": [
+        31107,
+        15636,
+        15657
+      ],
+      "normal_maps_resolution": 128
     },
     {
       "id": "CIT-SPC-000001-elder-female-01",
@@ -175,7 +197,7 @@
       "sex": "female",
       "variant": 1,
       "height_m": 1.5531,
-      "body_frame": 0.10653,
+      "body_frame": 0.10352,
       "hair_style": 2,
       "rig_family": "hominin_biped_v1",
       "rig_node": "CIT-SPC-000001-elder-female-01__RIG",
@@ -184,7 +206,7 @@
         "CIT-SPC-000001-elder-female-01__R1"
       ],
       "triangles": [
-        1358,
+        8518,
         500
       ],
       "material_count": 11,
@@ -245,11 +267,22 @@
       },
       "source": "assets/blender/citizens/SPC-000001-elders.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
-      "sha256": "87ae39f8e4ecd43671da034c695d00140fc7fa3c04f50efd8a7f89202dfb8d65",
-      "bytes": 110816,
+      "sha256": "08d999f88e6c24f11c1bc55274054c89e9bef967ed1c268bdd2e12403b660c09",
+      "bytes": 548580,
       "fictional_interpretation": false,
-      "r0_position_sha256": "bf430a1f78272694ecc20c63fe5331ca05b3864aada6c480b14230df2686c885",
-      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+      "r0_position_sha256": "05a0b38fa44121f9f3c1f5d349b192bab718a02a7a1ace85c89882e33288db7b",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
+      "close_only_r0": true,
+      "vertex_records_by_lod": [
+        6625,
+        593
+      ],
+      "normal_maps_embedded_bytes": [
+        31107,
+        15636,
+        15657
+      ],
+      "normal_maps_resolution": 128
     },
     {
       "id": "CIT-SPC-000001-elder-female-02",
@@ -258,7 +291,7 @@
       "sex": "female",
       "variant": 2,
       "height_m": 1.6383,
-      "body_frame": 0.1166,
+      "body_frame": 0.1133,
       "hair_style": 3,
       "rig_family": "hominin_biped_v1",
       "rig_node": "CIT-SPC-000001-elder-female-02__RIG",
@@ -267,7 +300,7 @@
         "CIT-SPC-000001-elder-female-02__R1"
       ],
       "triangles": [
-        1430,
+        8838,
         500
       ],
       "material_count": 11,
@@ -328,21 +361,37 @@
       },
       "source": "assets/blender/citizens/SPC-000001-elders.blend",
       "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
-      "sha256": "09ba939c9922dc57330b86a1f7a773ae2865d3060af44e1bbd467db6e4e8e90c",
-      "bytes": 113196,
+      "sha256": "5df477b1e9bf547210ab9e7bfd1602d7dc7b52997f5a8721e817e0cc571a05d1",
+      "bytes": 567372,
       "fictional_interpretation": false,
-      "r0_position_sha256": "df3e013f0ec7128005927194353a277d00343b76b76e47cb46b513963acf0997",
-      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+      "r0_position_sha256": "0ed79fa1a0a29d08efc674888860749cc54b074d6877902a277a14aae0392dfc",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected.",
+      "close_only_r0": true,
+      "vertex_records_by_lod": [
+        6949,
+        593
+      ],
+      "normal_maps_embedded_bytes": [
+        31107,
+        15636,
+        15657
+      ],
+      "normal_maps_resolution": 128
     }
   ],
   "qa": {
-    "gltf_static_assertions": 100,
+    "gltf_static_assertions": 460,
     "unique_r0_position_payloads": 4,
-    "godot_version": "4.8",
     "physical_android_performance_verified": false,
-    "godot_assertions": 312,
-    "godot_archetypes_imported": 4,
+    "godot_version": "4.8",
+    "all_46_combined_godot_assertions": 6164,
     "godot_failed": 0,
-    "contact_sheet": "assets/qa/citizens/human_elders_gallery.jpg"
-  }
+    "source_topology_checks": 36,
+    "walk_pose_count": 20,
+    "walk_pose_tunic_trouser_intersections": 0,
+    "realism_revision": 2,
+    "contact_sheet": "assets/qa/citizens/hominins_contact_sheet.jpg"
+  },
+  "source_baseline_commit": "bf4f477cd46f24b839a0ffa440240325940d8e1d",
+  "art_revision": "realism-close2"
 }

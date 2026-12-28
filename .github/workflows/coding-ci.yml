@@ -1,0 +1,90 @@
+name: OriginFall coding and mobile UX CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/coding-ci.yml'
+      - 'world_generation/game/**'
+      - 'world_generation/*.gd'
+      - 'world_generation/*.tscn'
+      - 'world_generation/data/**'
+      - 'world_generation/tools/**'
+      - 'world_generation/tests/**'
+
+permissions:
+  contents: read
+concurrency:
+  group: originfall-coding-main
+  cancel-in-progress: true
+
+jobs:
+  coding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /world_generation/project.godot
+            /world_generation/export_presets.cfg
+            /world_generation/*.gd
+            /world_generation/*.gdshader
+            /world_generation/*.tscn
+            /world_generation/*.tres
+            /world_generation/data/
+            /world_generation/game/data/
+            /world_generation/game/scripts/
+            /world_generation/game/ui/
+            /world_generation/game/assets/terrain_detail.png
+            /world_generation/game/tests/
+            /world_generation/tests/
+            /world_generation/tools/
+      - name: Fetch only checked runtime packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git sparse-checkout list > "$RUNNER_TEMP/coding-paths"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --manifest-only >> "$RUNNER_TEMP/coding-paths"
+          sort -u "$RUNNER_TEMP/coding-paths" -o "$RUNNER_TEMP/coding-paths"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/coding-paths"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install checksum-verified Godot host
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/coding-reports" "$RUNNER_TEMP/coding-godot"
+          curl --fail --location --retry 3 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/coding-godot.zip"
+          printf '%s  %s\n' 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893' "$RUNNER_TEMP/coding-godot.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/coding-godot.zip" -d "$RUNNER_TEMP/coding-godot"
+          GODOT="$RUNNER_TEMP/coding-godot/Godot_v4.8-stable_linux.x86_64"
+          test "$("$GODOT" --version)" = "4.8.stable.official.6b1d9928d"
+          echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
+      - name: Stage independent game without native dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/originfall-coding"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --output "$project"
+          cp "$project.manifest.json" "$RUNNER_TEMP/coding-reports/stage-manifest.json"
+          cp -a world_generation/game/tests "$project/game/"
+          cp -a world_generation/tests "$project/"
+          echo "CODING_PROJECT=$project" >> "$GITHUB_ENV"
+      - name: Actual coding, UX and independent game regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash world_generation/tools/run_coding_ci.sh "$GODOT_BIN" "$CODING_PROJECT" "$RUNNER_TEMP/coding-reports"
+      - name: Upload coding reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-coding-reports
+          path: ${{ runner.temp }}/coding-reports/
+          retention-days: 5
+          if-no-files-found: error

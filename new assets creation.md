@@ -1,8 +1,8 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (28 December 2026): 4,176 distinct checked primary assets.** Includes the audited 4,050 noncitizen primaries and 126 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (28 December 2026): 4,176 distinct checked primary assets.** Includes the audited 4,050 noncitizen primaries and 126 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). The 126 existing citizen archetypes were subsequently refined without introducing duplicate primary IDs; see the citizen visual status. Original unnamed allocations remain planning targets, not completed design catalogs.
 
-**Repository:** `MrRedhood/OriginFall` (private)  
+**Repository:** `MrRedhood/OriginFall` (public; visibility changed by owner)  
 **Branch:** `main`  
 **Status:** Approved category targets; asset-by-asset acceptance pending.  
 **Policy:** Preserve all previously created assets. This is a prioritized requirements register, **not** an instruction to manufacture filler assets to meet numerical quotas.

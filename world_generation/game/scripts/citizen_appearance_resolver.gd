@@ -9,6 +9,9 @@ const MAX_VISIBLE:=100
 const STAGES:=["adult","child","elder"]
 const SEXES:=["male","female"]
 const TIERS:=["R0","R1","R2"]
+const R0_TRIANGLES:=10000 # close inspection only
+const R1_TRIANGLES:=1000 # normal strategy view
+const R2_TRIANGLES:=250
 # Muted, natural game-cloth multipliers. Species skin/feather/fungal traits
 # are never procedurally recolored by the generic presentation layer.
 const CLOTH_TINTS:=[Color(0.79,0.72,0.61),Color(0.86,0.76,0.64),Color(0.74,0.81,0.69),Color(0.65,0.76,0.82),Color(0.83,0.65,0.58),Color(0.78,0.75,0.85),Color(0.68,0.70,0.63),Color(0.92,0.85,0.72),Color(0.76,0.68,0.58),Color(0.62,0.68,0.73),Color(0.82,0.83,0.76),Color(0.90,0.73,0.65),Color(0.70,0.81,0.79),Color(0.86,0.86,0.91),Color(0.69,0.61,0.58),Color(1.0,1.0,1.0)]
@@ -17,6 +20,13 @@ var error:=""
 var rows:Dictionary={}
 var groups:Dictionary={}
 var founders:Dictionary={}
+
+static func triangle_limit(tier:String)->int:
+	match tier:
+		"R0":return R0_TRIANGLES
+		"R1":return R1_TRIANGLES
+		"R2":return R2_TRIANGLES
+	return 0
 
 static func _group(species:String,stage:String,sex:String)->String:
 	return species+":"+stage+":"+sex
@@ -59,7 +69,7 @@ func configure(raw:Variant)->bool:
 		for tier in a.lods:
 			if tier not in TIERS:return _fail("Unknown visual tier")
 			var m:Variant=a.lods[tier]
-			var limit:int=1500 if tier=="R0" else (500 if tier=="R1" else 250)
+			var limit:int=triangle_limit(tier)
 			if not m is Dictionary or not _safe_asset_path(m.get("path")) or not _bounded_token(m.get("node")) or not _whole(m.get("triangles"),1,limit):return _fail("Invalid visual tier or triangle budget")
 			if not m.get("animations",[]) is Array or m.get("animations",[]).size()>8:return _fail("Invalid animation metadata")
 			for clip in m.get("animations",[]):

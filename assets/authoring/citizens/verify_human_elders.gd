@@ -17,7 +17,7 @@ func run():
 		var path="res://citizens/SPC-%06d/"%num
 		var names=DirAccess.get_files_at(path)
 		for name in names:
-			if not name.ends_with(".glb"): continue
+			if not name.ends_with(".glb") or not name.begins_with("CIT-SPC-000001-elder-"): continue
 			var rid=name.get_basename()
 			var pack=load(path+name)
 			ck(pack is PackedScene,rid+" import")
@@ -44,9 +44,18 @@ func run():
 					ck(a[Mesh.ARRAY_VERTEX].size()>0,rid+" vertices")
 					ck(a[Mesh.ARRAY_BONES].size()>0,rid+" skin joints")
 					ck(a[Mesh.ARRAY_WEIGHTS].size()>0,rid+" skin weights")
+					ck(a[Mesh.ARRAY_TEX_UV].size()==a[Mesh.ARRAY_VERTEX].size(),rid+" full UV")
+					var mat=m.mesh.surface_get_material(n)
+					ck(mat is BaseMaterial3D,rid+" imported material")
+					if mat is BaseMaterial3D:
+						var nm=str(mat.resource_name)
+						if nm.ends_with("_skin") or nm.ends_with("_hair") or nm.ends_with("_hair_variation") or nm.ends_with("_woven_overgarment") or nm.ends_with("_trouser") or nm.ends_with("_cloth_seam") or nm.ends_with("_leather"):
+							ck(mat.normal_enabled and mat.normal_texture!=null,rid+" PBR normal "+nm)
+							if mat.normal_texture!=null:
+								ck(mat.normal_texture.get_width()==128 and mat.normal_texture.get_height()==128,rid+" bounded normal image "+nm)
 					tris+=a[Mesh.ARRAY_INDEX].size()/3 if a[Mesh.ARRAY_INDEX].size()>0 else a[Mesh.ARRAY_VERTEX].size()/3
 				if str(m.name).ends_with("R0"):
-					ck(tris>0 and tris<=1500,rid+" R0 triangles "+str(tris))
+					ck(tris>0 and tris<=10000,rid+" R0 triangles "+str(tris))
 					lods[0]=true
 				elif str(m.name).ends_with("R1"):
 					ck(tris>0 and tris<=500,rid+" R1 triangles "+str(tris))

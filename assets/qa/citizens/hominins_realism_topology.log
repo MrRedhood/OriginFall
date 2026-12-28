@@ -1,0 +1,12 @@
+SPC-000001-elders_topology_fit.log: CLOSE_TOPOLOGY_QA 4 36 checks pass
+SPC-000001-elders_walk_fit.log: WALK_GARMENT_DIAGNOSTIC 4 rigs 20 poses max_intersections 0 total 0
+SPC-000001_topology_fit.log: CLOSE_TOPOLOGY_QA 10 90 checks pass
+SPC-000001_walk_fit.log: WALK_GARMENT_DIAGNOSTIC 10 rigs 50 poses max_intersections 0 total 0
+SPC-000002_topology_fit.log: CLOSE_TOPOLOGY_QA 8 72 checks pass
+SPC-000002_walk_fit.log: WALK_GARMENT_DIAGNOSTIC 8 rigs 40 poses max_intersections 0 total 0
+SPC-000003_topology_fit.log: CLOSE_TOPOLOGY_QA 8 72 checks pass
+SPC-000003_walk_fit.log: WALK_GARMENT_DIAGNOSTIC 8 rigs 40 poses max_intersections 0 total 0
+SPC-000004_topology_fit.log: CLOSE_TOPOLOGY_QA 8 72 checks pass
+SPC-000004_walk_fit.log: WALK_GARMENT_DIAGNOSTIC 8 rigs 40 poses max_intersections 0 total 0
+SPC-000005_topology_fit.log: CLOSE_TOPOLOGY_QA 8 72 checks pass
+SPC-000005_walk_fit.log: WALK_GARMENT_DIAGNOSTIC 8 rigs 40 poses max_intersections 0 total 0

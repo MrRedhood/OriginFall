@@ -19,6 +19,15 @@ var _details:AcceptDialog
 var _detail_text:RichTextLabel
 var _status_button:Button
 var hud_bottom:=0.0
+const ThemeFactory=preload("res://game/ui/workbench_theme.gd")
+var _header:Panel
+var _dock:Panel
+var _action_top:=0.0
+const STOCK_KEYS:={"maple_log":"Maple logs","oak_branch":"Oak branches","river_pebble":"Pebbles","common_reed_fiber":"Reed fibre","hazelnut":"Hazelnuts","rainwater":"Rainwater"}
+var _stock_provider:Callable
+var _stock_cells:Dictionary={}
+var _stock_row:HBoxContainer
+var _last_stock_update:=-1000
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
 var frame_observation=FrameObservation.new()
 var _benchmark_provider:Callable
@@ -42,8 +51,46 @@ func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,
 	_status_button.pressed.connect(_open_details)
 	_details=AcceptDialog.new();_details.title="World status";_details.get_ok_button().text="Close";root.add_child(_details)
 	_detail_text=RichTextLabel.new();_detail_text.bbcode_enabled=false;_detail_text.scroll_active=true;_detail_text.selection_enabled=true;_detail_text.custom_minimum_size=Vector2(300,200);_details.add_child(_detail_text)
+	# Quiet, opaque inventory/context bands make text readable over every
+	# biome and daylight condition. They never intercept camera or button input.
+	_header=_band()
+	_dock=_band()
+	ThemeFactory.apply_primary(_actions[0])
 	root.resized.connect(_queue_layout)
 	_queue_layout()
+
+func _band()->Panel:
+	var band:=Panel.new()
+	band.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	band.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#172622ee"),Color("#709584"),10,0,0))
+	_root.add_child(band)
+	_root.move_child(band,0)
+	return band
+
+# Read-only, small, exact owner-provided values. No inventory projection is
+# permitted to mutate or duplicate the authoritative workshop owner.
+func configure_stocks(provider:Callable)->void:
+	_stock_provider=provider
+	_stock_row=HBoxContainer.new();_stock_row.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_stock_row.add_theme_constant_override("separation",4)
+	_root.add_child(_stock_row)
+	for id in STOCK_KEYS:
+		var l:=Label.new();l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		l.clip_text=true;l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.size_flags_horizontal=Control.SIZE_EXPAND_FILL;l.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		l.add_theme_font_size_override("font_size",14)
+		_stock_row.add_child(l);_stock_cells[id]=l
+	_refresh_stocks()
+	_queue_layout()
+
+func _refresh_stocks()->void:
+	if not _stock_provider.is_valid() or not is_instance_valid(_stock_row):return
+	var view:Variant=_stock_provider.call()
+	for id in STOCK_KEYS:
+		var amount:Variant=view.get(id) if view is Dictionary else null
+		var value:=str(amount) if amount is int and amount>=0 else "—"
+		_stock_cells[id].text=STOCK_KEYS[id]+"  "+value
+		_stock_cells[id].tooltip_text=STOCK_KEYS[id]+": "+value+" available game units"+(" (not potable)" if id=="rainwater" else "")
 
 func configure_observation(provider:Callable)->void:
 	_benchmark_provider=provider
@@ -64,6 +111,10 @@ func _observation_action(action:String)->void:
 		_detail_text.text+="\nReport copied locally. Paste it into your message when ready."
 
 func observe_frame()->void:
+	var ms:=Time.get_ticks_msec()
+	if _stock_provider.is_valid() and ms-_last_stock_update>=250:
+		_last_stock_update=ms
+		_refresh_stocks()
 	if not frame_observation.running:return
 	var now:=Time.get_ticks_usec()
 	if frame_observation.sample(now):
@@ -139,39 +190,45 @@ func _layout()->void:
 		_menu.size=Vector2(w,TOUCH_HEIGHT)
 		headline_width-=w+GAP
 	_fit_label(_headline,MARGIN,8.0,headline_width,46.0)
+	# Keep contextual navigation and existing explicit world commands above
+	# the terrain; core city-building tools move to a separate thumb dock.
 	var main:=_buttons(_commands,60.0,width)
-	_fit_label(_life,MARGIN,main.y+4.0,width,44.0)
-	var action_y:=main.y+50.0
-	var action:=_buttons(_actions,action_y,width)
-	# A status text gets a reasonable two-line region beside the last row, or
-	# moves to its own row when width cannot fit useful words.
-	var room:=size.x-MARGIN-action.x
-	if room>=170.0:
-		_fit_label(_work,action.x,action.y-TOUCH_HEIGHT,room,TOUCH_HEIGHT)
-		hud_bottom=action.y
-	else:
-		_fit_label(_work,MARGIN,action.y+4.0,width,42.0)
-		hud_bottom=action.y+46.0
+	var split:=floorf(width*.56)
+	_fit_label(_life,MARGIN,main.y+4.0,split,35.0)
+	_fit_label(_work,MARGIN+split+GAP,main.y+4.0,width-split-GAP,35.0)
+	hud_bottom=main.y+39.0
+	if is_instance_valid(_stock_row):
+		_stock_row.position=Vector2(MARGIN,hud_bottom+2)
+		_stock_row.size=Vector2(width,24)
+		hud_bottom+=27.0
+	_header.position=Vector2(MARGIN-5,3)
+	_header.size=Vector2(width+10,hud_bottom+4)
 	var clock_height:=maxf(TOUCH_HEIGHT,_clock.get_combined_minimum_size().y)
 	_clock.position=Vector2(MARGIN,size.y-clock_height-10.0)
-	var clock_width:=minf(455.0,width)
+	_clock.size=Vector2(maxf(_clock.get_combined_minimum_size().x,minf(455.0,width)),clock_height)
+	# Measure wrapping before anchoring the dock to the bottom. For supported
+	# landscape sizes every action stays reachable without overlapping cards.
+	var action_measure:=_buttons(_actions,0.0,width)
+	_action_top=_clock.position.y-action_measure.y-GAP
+	_buttons(_actions,_action_top,width)
+	_dock.position=Vector2(MARGIN-5,_action_top-5)
+	_dock.size=Vector2(width+10,size.y-_action_top-2)
 	var leftmost:=size.x
 	for card in _cards:
 		if not is_instance_valid(card):continue
 		var card_width:=minf(float(_cards[card]),size.x-MARGIN*2.0)
 		var minimum:Vector2=card.get_combined_minimum_size()
 		card_width=maxf(card_width,minimum.x)
-		# Prefer dedicated space below HUD. For shallow landscape, move the
-		# opaque card in front of HUD only as much as needed to fit its controls.
-		# Keep the left Build & craft toggle uncovered at supported widths.
-		var min_height:=maxf(242.0,minimum.y)
-		var top:=maxf(8.0,minf(hud_bottom+8.0,size.y-MARGIN-min_height))
+		var bottom:=_action_top-8.0
+		# The panel owns a scrollable body; it may cover a little of the
+		# header on shallow windows rather than covering the interaction dock.
+		var min_height:=maxf(200.0,minimum.y)
+		var top:=maxf(8.0,minf(hud_bottom+8.0,bottom-min_height))
 		card.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 		card.offset_left=-card_width-MARGIN;card.offset_right=-MARGIN
-		card.offset_top=top;card.offset_bottom=-MARGIN
+		card.offset_top=top;card.offset_bottom=bottom-size.y
 		if card.visible:leftmost=minf(leftmost,size.x-MARGIN-card_width)
-	_clock.size=Vector2(maxf(_clock.get_combined_minimum_size().x,minf(clock_width,leftmost-MARGIN-GAP)),clock_height)
-	var map_width:=minf(490.0,maxf(1.0,leftmost-MARGIN*2.0))
-	var map_height:=minf(map_width*0.5,maxf(1.0,_clock.position.y-hud_bottom-14.0))
+	var map_width:=minf(490.0,maxf(1.0,leftmost-MARGIN*2.0-GAP))
+	var map_height:=minf(map_width*0.5,maxf(1.0,_action_top-hud_bottom-14.0))
 	map_width=minf(map_width,map_height*2.0)
 	_map.position=Vector2(MARGIN,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
