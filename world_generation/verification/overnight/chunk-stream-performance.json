@@ -1,0 +1,1690 @@
+{
+  "schema": 1,
+  "scope": "Host profiling only, no physical Android FPS inference",
+  "baseline_scene_blob": "e0a3b941415fe5a235edce3891d235dae965a5d3",
+  "candidate_scene_blob": "0e544f97c46c228c7b8b0ba1f309f4adbd2d9479",
+  "engine": "Godot 4.8 stable",
+  "graphics": "OpenGL ES 3.2 Mesa llvmpipe software Compatibility for gles entries; headless dummy for headless entries",
+  "seed": 20261227,
+  "viewport_px": [
+    960,
+    600
+  ],
+  "profile": "Performance",
+  "game_speed": 0,
+  "pan": "Six real touch drag events 720,310 to 300,310 crossing one chunk boundary; same source inputs",
+  "measurement": "Observed call-level instrumentation, no production timing-driven choices. Host wall times and scheduler contention vary; single paired runs not statistical guarantees.",
+  "pairs": {
+    "headless": {
+      "before": [
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 0,
+            "max_us": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "total_us": 0
+          },
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 25,
+              "max_us": 1078,
+              "p50_us": 23,
+              "p95_us": 618,
+              "total_us": 2851
+            },
+            "coarse_normals_us": {
+              "calls": 25,
+              "max_us": 1275,
+              "p50_us": 108,
+              "p95_us": 649,
+              "total_us": 5127
+            },
+            "ground_add_us": {
+              "calls": 25,
+              "max_us": 5453,
+              "p50_us": 25,
+              "p95_us": 1722,
+              "total_us": 9898
+            },
+            "ground_mesh_us": {
+              "calls": 25,
+              "max_us": 6926,
+              "p50_us": 1132,
+              "p95_us": 6794,
+              "total_us": 46949
+            },
+            "holder_us": {
+              "calls": 25,
+              "max_us": 1780,
+              "p50_us": 47,
+              "p95_us": 1292,
+              "total_us": 5124
+            },
+            "plant_index_us": {
+              "calls": 25,
+              "max_us": 230,
+              "p50_us": 27,
+              "p95_us": 123,
+              "total_us": 1075
+            },
+            "queue_life_us": {
+              "calls": 25,
+              "max_us": 3230,
+              "p50_us": 495,
+              "p95_us": 2660,
+              "total_us": 22214
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 25,
+              "max_us": 1195,
+              "p50_us": 115,
+              "p95_us": 837,
+              "total_us": 5753
+            },
+            "total_us": {
+              "calls": 25,
+              "max_us": 15207,
+              "p50_us": 3529,
+              "p95_us": 12586,
+              "total_us": 118122
+            },
+            "watch_us": {
+              "calls": 25,
+              "max_us": 7916,
+              "p50_us": 243,
+              "p95_us": 1406,
+              "total_us": 18335
+            },
+            "water_add_us": {
+              "calls": 25,
+              "max_us": 2,
+              "p50_us": 1,
+              "p95_us": 2,
+              "total_us": 26
+            },
+            "water_mesh_us": {
+              "calls": 25,
+              "max_us": 41,
+              "p50_us": 11,
+              "p95_us": 16,
+              "total_us": 297
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 203,
+            "max_us": 6701,
+            "p50_us": 219,
+            "p95_us": 2782,
+            "total_us": 126319
+          },
+          "dirty_cpu": {
+            "calls": 203,
+            "max_us": 97,
+            "p50_us": 2,
+            "p95_us": 3,
+            "total_us": 676
+          },
+          "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+          "elapsed_us": 7658635,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 348,
+            "max_us": 254211,
+            "p50_us": 382,
+            "p95_us": 7851,
+            "total_us": 1152090
+          },
+          "natural_count": 1408,
+          "natural_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "pack_receipts": [
+            {
+              "collect_us": 532,
+              "file": "Fiber_Woodland_Flora_015.glb",
+              "found": 50,
+              "free_us": 413,
+              "get_us": 16,
+              "instantiate_us": 3688
+            },
+            {
+              "collect_us": 1706,
+              "file": "Botanical_Herbs_Flora_006.glb",
+              "found": 45,
+              "free_us": 371,
+              "get_us": 13,
+              "instantiate_us": 579
+            },
+            {
+              "collect_us": 116,
+              "file": "Wild_Fruits_Flora_003.glb",
+              "found": 49,
+              "free_us": 365,
+              "get_us": 13,
+              "instantiate_us": 379
+            },
+            {
+              "collect_us": 170,
+              "file": "Wild_Fruits_Flora_001.glb",
+              "found": 50,
+              "free_us": 407,
+              "get_us": 16,
+              "instantiate_us": 3476
+            }
+          ],
+          "peak_context": {
+            "chunk": {},
+            "decoration_us": 0,
+            "dirty_us": 0,
+            "elapsed_us": 254211,
+            "new_world": true
+          },
+          "pending": 0,
+          "phase": "startup",
+          "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+          "render_count": 1408,
+          "render_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "schedule_cpu": {
+            "calls": 1,
+            "max_us": 308,
+            "p50_us": 308,
+            "p95_us": 308,
+            "total_us": 308
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 618,
+            "cell": "(-1, 2)",
+            "coarse_normals_us": 462,
+            "ground_add_us": 1722,
+            "ground_mesh_us": 6926,
+            "holder_us": 748,
+            "natural": 59,
+            "plant_index_us": 50,
+            "queue_life_us": 2311,
+            "terrain_detail_refresh_us": 837,
+            "total_us": 15207,
+            "watch_us": 1406,
+            "water_add_us": 2,
+            "water_mesh_us": 16
+          },
+          "slowest_group": {
+            "asset": "PLT-000149",
+            "items": 5,
+            "motion_us": 25,
+            "total_us": 4902,
+            "warm": true
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1408,
+          "world_publish": {
+            "atlas_bind_us": 81,
+            "focus_us": 95439,
+            "map_cpu_us": 125051,
+            "map_upload_us": 61,
+            "total_us": 253921,
+            "workshop_us": 33278
+          }
+        },
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 6,
+            "max_us": 1686,
+            "p50_us": 689,
+            "p95_us": 1686,
+            "total_us": 5852
+          },
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 5,
+              "max_us": 2074,
+              "p50_us": 30,
+              "p95_us": 2074,
+              "total_us": 2188
+            },
+            "coarse_normals_us": {
+              "calls": 5,
+              "max_us": 420,
+              "p50_us": 104,
+              "p95_us": 420,
+              "total_us": 874
+            },
+            "ground_add_us": {
+              "calls": 5,
+              "max_us": 104,
+              "p50_us": 29,
+              "p95_us": 104,
+              "total_us": 224
+            },
+            "ground_mesh_us": {
+              "calls": 5,
+              "max_us": 2415,
+              "p50_us": 1044,
+              "p95_us": 2415,
+              "total_us": 6814
+            },
+            "holder_us": {
+              "calls": 5,
+              "max_us": 54,
+              "p50_us": 50,
+              "p95_us": 54,
+              "total_us": 257
+            },
+            "plant_index_us": {
+              "calls": 5,
+              "max_us": 432,
+              "p50_us": 29,
+              "p95_us": 432,
+              "total_us": 546
+            },
+            "queue_life_us": {
+              "calls": 5,
+              "max_us": 5886,
+              "p50_us": 570,
+              "p95_us": 5886,
+              "total_us": 8160
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 5,
+              "max_us": 239,
+              "p50_us": 184,
+              "p95_us": 239,
+              "total_us": 936
+            },
+            "total_us": {
+              "calls": 5,
+              "max_us": 13183,
+              "p50_us": 3614,
+              "p95_us": 13183,
+              "total_us": 26970
+            },
+            "watch_us": {
+              "calls": 5,
+              "max_us": 4069,
+              "p50_us": 845,
+              "p95_us": 4069,
+              "total_us": 6845
+            },
+            "water_add_us": {
+              "calls": 5,
+              "max_us": 1,
+              "p50_us": 1,
+              "p95_us": 1,
+              "total_us": 4
+            },
+            "water_mesh_us": {
+              "calls": 5,
+              "max_us": 14,
+              "p50_us": 11,
+              "p95_us": 14,
+              "total_us": 55
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 42,
+            "max_us": 2131,
+            "p50_us": 16,
+            "p95_us": 1615,
+            "total_us": 13765
+          },
+          "dirty_cpu": {
+            "calls": 42,
+            "max_us": 71,
+            "p50_us": 2,
+            "p95_us": 3,
+            "total_us": 161
+          },
+          "ecology": "ce312f30c74b5da05020cf174212286b4c04f86e5ce5b698744053c514356c7f",
+          "elapsed_us": 697224,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 42,
+            "max_us": 18936,
+            "p50_us": 967,
+            "p95_us": 7117,
+            "total_us": 87740
+          },
+          "natural_count": 1416,
+          "natural_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "pack_receipts": [],
+          "peak_context": {
+            "chunk": {
+              "base_metadata_us": 28,
+              "cell": "(3, 0)",
+              "coarse_normals_us": 104,
+              "ground_add_us": 38,
+              "ground_mesh_us": 2415,
+              "holder_us": 54,
+              "natural": 59,
+              "plant_index_us": 432,
+              "queue_life_us": 5886,
+              "terrain_detail_refresh_us": 125,
+              "total_us": 13183,
+              "watch_us": 4069,
+              "water_add_us": 1,
+              "water_mesh_us": 11
+            },
+            "decoration_us": 39,
+            "dirty_us": 3,
+            "elapsed_us": 18936,
+            "new_world": false
+          },
+          "pending": 0,
+          "phase": "pan",
+          "plants": "86681016cb8d7a367f76d973bd97e4c58c5c613f6e14e5290e6ef9bae6f77e3b",
+          "render_count": 1416,
+          "render_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "schedule_cpu": {
+            "calls": 6,
+            "max_us": 1135,
+            "p50_us": 177,
+            "p95_us": 1135,
+            "total_us": 2461
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 28,
+            "cell": "(3, 0)",
+            "coarse_normals_us": 104,
+            "ground_add_us": 38,
+            "ground_mesh_us": 2415,
+            "holder_us": 54,
+            "natural": 59,
+            "plant_index_us": 432,
+            "queue_life_us": 5886,
+            "terrain_detail_refresh_us": 125,
+            "total_us": 13183,
+            "watch_us": 4069,
+            "water_add_us": 1,
+            "water_mesh_us": 11
+          },
+          "slowest_group": {
+            "asset": "PLT-000001",
+            "items": 6,
+            "motion_us": 1277,
+            "total_us": 1568,
+            "warm": true
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            198.545455932617,
+            -1.66196930408478,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1416,
+          "world_publish": {
+            "atlas_bind_us": 81,
+            "focus_us": 95439,
+            "map_cpu_us": 125051,
+            "map_upload_us": 61,
+            "total_us": 253921,
+            "workshop_us": 33278
+          }
+        }
+      ],
+      "after": [
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 0,
+            "max_us": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "total_us": 0
+          },
+          "chunk_deferrals": 3,
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 25,
+              "max_us": 895,
+              "p50_us": 23,
+              "p95_us": 609,
+              "total_us": 2557
+            },
+            "coarse_normals_us": {
+              "calls": 25,
+              "max_us": 1763,
+              "p50_us": 106,
+              "p95_us": 1702,
+              "total_us": 8453
+            },
+            "ground_add_us": {
+              "calls": 25,
+              "max_us": 562,
+              "p50_us": 22,
+              "p95_us": 318,
+              "total_us": 1615
+            },
+            "ground_mesh_us": {
+              "calls": 25,
+              "max_us": 9072,
+              "p50_us": 1183,
+              "p95_us": 7777,
+              "total_us": 50794
+            },
+            "holder_us": {
+              "calls": 25,
+              "max_us": 2068,
+              "p50_us": 42,
+              "p95_us": 1539,
+              "total_us": 4856
+            },
+            "plant_index_us": {
+              "calls": 25,
+              "max_us": 11983,
+              "p50_us": 22,
+              "p95_us": 333,
+              "total_us": 12928
+            },
+            "queue_life_us": {
+              "calls": 25,
+              "max_us": 8674,
+              "p50_us": 467,
+              "p95_us": 4799,
+              "total_us": 30285
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 25,
+              "max_us": 888,
+              "p50_us": 92,
+              "p95_us": 849,
+              "total_us": 5047
+            },
+            "total_us": {
+              "calls": 25,
+              "max_us": 18461,
+              "p50_us": 2894,
+              "p95_us": 17997,
+              "total_us": 124040
+            },
+            "watch_us": {
+              "calls": 25,
+              "max_us": 1234,
+              "p50_us": 181,
+              "p95_us": 483,
+              "total_us": 5985
+            },
+            "water_add_us": {
+              "calls": 25,
+              "max_us": 2,
+              "p50_us": 1,
+              "p95_us": 2,
+              "total_us": 22
+            },
+            "water_mesh_us": {
+              "calls": 25,
+              "max_us": 176,
+              "p50_us": 8,
+              "p95_us": 40,
+              "total_us": 421
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 149,
+            "max_us": 42775,
+            "p50_us": 417,
+            "p95_us": 2894,
+            "total_us": 157006
+          },
+          "dirty_cpu": {
+            "calls": 149,
+            "max_us": 1300,
+            "p50_us": 2,
+            "p95_us": 3,
+            "total_us": 1914
+          },
+          "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+          "elapsed_us": 5307322,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 299,
+            "max_us": 92916,
+            "p50_us": 448,
+            "p95_us": 7503,
+            "total_us": 592792
+          },
+          "natural_count": 1408,
+          "natural_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "pack_receipts": [
+            {
+              "direct": true,
+              "fallback_us": 3,
+              "file": "Botanical_Herbs_Flora_006.glb",
+              "found": 45,
+              "get_us": 15,
+              "index_us": 177
+            },
+            {
+              "direct": true,
+              "fallback_us": 3,
+              "file": "Fiber_Woodland_Flora_015.glb",
+              "found": 50,
+              "get_us": 15,
+              "index_us": 205
+            },
+            {
+              "direct": true,
+              "fallback_us": 2,
+              "file": "Wild_Fruits_Flora_003.glb",
+              "found": 49,
+              "get_us": 11,
+              "index_us": 146
+            },
+            {
+              "direct": true,
+              "fallback_us": 2,
+              "file": "Wild_Fruits_Flora_001.glb",
+              "found": 50,
+              "get_us": 15,
+              "index_us": 269
+            }
+          ],
+          "peak_context": {
+            "chunk": {},
+            "decoration_us": 0,
+            "dirty_us": 0,
+            "elapsed_us": 92916,
+            "new_world": true
+          },
+          "pending": 0,
+          "phase": "startup",
+          "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+          "render_count": 1408,
+          "render_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "schedule_cpu": {
+            "calls": 1,
+            "max_us": 68,
+            "p50_us": 68,
+            "p95_us": 68,
+            "total_us": 68
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 359,
+            "cell": "(1, -1)",
+            "coarse_normals_us": 303,
+            "ground_add_us": 562,
+            "ground_mesh_us": 9072,
+            "holder_us": 1539,
+            "natural": 61,
+            "plant_index_us": 27,
+            "queue_life_us": 3962,
+            "terrain_detail_refresh_us": 888,
+            "total_us": 18461,
+            "watch_us": 1234,
+            "water_add_us": 2,
+            "water_mesh_us": 176
+          },
+          "slowest_group": {
+            "asset": "PLT-000028",
+            "items": 6,
+            "phase": "cold_motion_preparation",
+            "total_us": 17117,
+            "warm": false
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1408,
+          "world_publish": {
+            "atlas_bind_us": 92,
+            "focus_us": 39325,
+            "map_cpu_us": 0,
+            "map_upload_us": 34,
+            "map_worker_us": 100398,
+            "total_us": 91489,
+            "workshop_us": 52034
+          }
+        },
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 6,
+            "max_us": 1655,
+            "p50_us": 629,
+            "p95_us": 1655,
+            "total_us": 4990
+          },
+          "chunk_deferrals": 0,
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 5,
+              "max_us": 27,
+              "p50_us": 24,
+              "p95_us": 27,
+              "total_us": 119
+            },
+            "coarse_normals_us": {
+              "calls": 5,
+              "max_us": 217,
+              "p50_us": 100,
+              "p95_us": 217,
+              "total_us": 644
+            },
+            "ground_add_us": {
+              "calls": 5,
+              "max_us": 28,
+              "p50_us": 23,
+              "p95_us": 28,
+              "total_us": 110
+            },
+            "ground_mesh_us": {
+              "calls": 5,
+              "max_us": 1966,
+              "p50_us": 791,
+              "p95_us": 1966,
+              "total_us": 5207
+            },
+            "holder_us": {
+              "calls": 5,
+              "max_us": 45,
+              "p50_us": 39,
+              "p95_us": 45,
+              "total_us": 203
+            },
+            "plant_index_us": {
+              "calls": 5,
+              "max_us": 293,
+              "p50_us": 24,
+              "p95_us": 293,
+              "total_us": 380
+            },
+            "queue_life_us": {
+              "calls": 5,
+              "max_us": 2632,
+              "p50_us": 450,
+              "p95_us": 2632,
+              "total_us": 4650
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 5,
+              "max_us": 1222,
+              "p50_us": 167,
+              "p95_us": 1222,
+              "total_us": 1830
+            },
+            "total_us": {
+              "calls": 5,
+              "max_us": 5084,
+              "p50_us": 3143,
+              "p95_us": 5084,
+              "total_us": 15163
+            },
+            "watch_us": {
+              "calls": 5,
+              "max_us": 724,
+              "p50_us": 199,
+              "p95_us": 724,
+              "total_us": 1919
+            },
+            "water_add_us": {
+              "calls": 5,
+              "max_us": 1,
+              "p50_us": 0,
+              "p95_us": 1,
+              "total_us": 1
+            },
+            "water_mesh_us": {
+              "calls": 5,
+              "max_us": 12,
+              "p50_us": 8,
+              "p95_us": 12,
+              "total_us": 46
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 34,
+            "max_us": 2348,
+            "p50_us": 17,
+            "p95_us": 950,
+            "total_us": 8798
+          },
+          "dirty_cpu": {
+            "calls": 34,
+            "max_us": 2,
+            "p50_us": 2,
+            "p95_us": 2,
+            "total_us": 55
+          },
+          "ecology": "ce312f30c74b5da05020cf174212286b4c04f86e5ce5b698744053c514356c7f",
+          "elapsed_us": 542072,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 34,
+            "max_us": 7503,
+            "p50_us": 803,
+            "p95_us": 4567,
+            "total_us": 50063
+          },
+          "natural_count": 1416,
+          "natural_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "pack_receipts": [],
+          "peak_context": {
+            "chunk": {
+              "base_metadata_us": 23,
+              "cell": "(3, 0)",
+              "coarse_normals_us": 96,
+              "ground_add_us": 23,
+              "ground_mesh_us": 791,
+              "holder_us": 45,
+              "natural": 59,
+              "plant_index_us": 26,
+              "queue_life_us": 2632,
+              "terrain_detail_refresh_us": 1222,
+              "total_us": 5084,
+              "watch_us": 199,
+              "water_add_us": 0,
+              "water_mesh_us": 12
+            },
+            "decoration_us": 14,
+            "dirty_us": 2,
+            "elapsed_us": 7503,
+            "new_world": false
+          },
+          "pending": 0,
+          "phase": "pan",
+          "plants": "86681016cb8d7a367f76d973bd97e4c58c5c613f6e14e5290e6ef9bae6f77e3b",
+          "render_count": 1416,
+          "render_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "schedule_cpu": {
+            "calls": 6,
+            "max_us": 1138,
+            "p50_us": 162,
+            "p95_us": 1138,
+            "total_us": 1944
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 23,
+            "cell": "(3, 0)",
+            "coarse_normals_us": 96,
+            "ground_add_us": 23,
+            "ground_mesh_us": 791,
+            "holder_us": 45,
+            "natural": 59,
+            "plant_index_us": 26,
+            "queue_life_us": 2632,
+            "terrain_detail_refresh_us": 1222,
+            "total_us": 5084,
+            "watch_us": 199,
+            "water_add_us": 0,
+            "water_mesh_us": 12
+          },
+          "slowest_group": {
+            "asset": "PLT-000001",
+            "items": 6,
+            "motion_us": 25,
+            "phase": "group_publication",
+            "total_us": 2258,
+            "warm": true
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            198.545455932617,
+            -1.66196930408478,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1416,
+          "world_publish": {
+            "atlas_bind_us": 92,
+            "focus_us": 39325,
+            "map_cpu_us": 0,
+            "map_upload_us": 34,
+            "map_worker_us": 100398,
+            "total_us": 91489,
+            "workshop_us": 52034
+          }
+        }
+      ]
+    },
+    "gles": {
+      "before": [
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 0,
+            "max_us": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "total_us": 0
+          },
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 25,
+              "max_us": 1614,
+              "p50_us": 17,
+              "p95_us": 175,
+              "total_us": 2319
+            },
+            "coarse_normals_us": {
+              "calls": 25,
+              "max_us": 1417,
+              "p50_us": 104,
+              "p95_us": 1092,
+              "total_us": 6406
+            },
+            "ground_add_us": {
+              "calls": 25,
+              "max_us": 3927,
+              "p50_us": 13,
+              "p95_us": 108,
+              "total_us": 4436
+            },
+            "ground_mesh_us": {
+              "calls": 25,
+              "max_us": 49333,
+              "p50_us": 650,
+              "p95_us": 7113,
+              "total_us": 75696
+            },
+            "holder_us": {
+              "calls": 25,
+              "max_us": 17929,
+              "p50_us": 33,
+              "p95_us": 103,
+              "total_us": 18901
+            },
+            "plant_index_us": {
+              "calls": 25,
+              "max_us": 2260,
+              "p50_us": 20,
+              "p95_us": 221,
+              "total_us": 3148
+            },
+            "queue_life_us": {
+              "calls": 25,
+              "max_us": 14565,
+              "p50_us": 357,
+              "p95_us": 936,
+              "total_us": 24246
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 25,
+              "max_us": 16248,
+              "p50_us": 87,
+              "p95_us": 200,
+              "total_us": 18435
+            },
+            "total_us": {
+              "calls": 25,
+              "max_us": 142078,
+              "p50_us": 1555,
+              "p95_us": 8830,
+              "total_us": 197450
+            },
+            "watch_us": {
+              "calls": 25,
+              "max_us": 30413,
+              "p50_us": 232,
+              "p95_us": 2679,
+              "total_us": 38446
+            },
+            "water_add_us": {
+              "calls": 25,
+              "max_us": 160,
+              "p50_us": 1,
+              "p95_us": 1,
+              "total_us": 178
+            },
+            "water_mesh_us": {
+              "calls": 25,
+              "max_us": 2295,
+              "p50_us": 7,
+              "p95_us": 29,
+              "total_us": 2483
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 86,
+            "max_us": 88682,
+            "p50_us": 668,
+            "p95_us": 7407,
+            "total_us": 334843
+          },
+          "dirty_cpu": {
+            "calls": 86,
+            "max_us": 181,
+            "p50_us": 2,
+            "p95_us": 18,
+            "total_us": 591
+          },
+          "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+          "elapsed_us": 20938117,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 133,
+            "max_us": 1066256,
+            "p50_us": 1135,
+            "p95_us": 21917,
+            "total_us": 2026270
+          },
+          "natural_count": 1408,
+          "natural_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "pack_receipts": [
+            {
+              "collect_us": 136,
+              "file": "Botanical_Herbs_Flora_006.glb",
+              "found": 45,
+              "free_us": 442,
+              "get_us": 14,
+              "instantiate_us": 14730
+            },
+            {
+              "collect_us": 87,
+              "file": "Fiber_Woodland_Flora_015.glb",
+              "found": 50,
+              "free_us": 234,
+              "get_us": 13,
+              "instantiate_us": 396
+            },
+            {
+              "collect_us": 120,
+              "file": "Wild_Fruits_Flora_003.glb",
+              "found": 49,
+              "free_us": 410,
+              "get_us": 14,
+              "instantiate_us": 358
+            },
+            {
+              "collect_us": 88,
+              "file": "Wild_Fruits_Flora_001.glb",
+              "found": 50,
+              "free_us": 1889,
+              "get_us": 13,
+              "instantiate_us": 354
+            }
+          ],
+          "peak_context": {
+            "chunk": {},
+            "decoration_us": 0,
+            "dirty_us": 0,
+            "elapsed_us": 1066256,
+            "new_world": true
+          },
+          "pending": 0,
+          "phase": "startup",
+          "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+          "render_count": 1408,
+          "render_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "schedule_cpu": {
+            "calls": 1,
+            "max_us": 225,
+            "p50_us": 225,
+            "p95_us": 225,
+            "total_us": 225
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 1614,
+            "cell": "(1, -1)",
+            "coarse_normals_us": 1092,
+            "ground_add_us": 3927,
+            "ground_mesh_us": 49333,
+            "holder_us": 17929,
+            "natural": 61,
+            "plant_index_us": 2260,
+            "queue_life_us": 14565,
+            "terrain_detail_refresh_us": 16248,
+            "total_us": 142078,
+            "watch_us": 30413,
+            "water_add_us": 160,
+            "water_mesh_us": 2295
+          },
+          "slowest_group": {
+            "asset": "PLT-000149",
+            "items": 5,
+            "motion_us": 47901,
+            "total_us": 80278,
+            "warm": false
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1408,
+          "world_publish": {
+            "atlas_bind_us": 2488,
+            "focus_us": 54269,
+            "map_cpu_us": 151132,
+            "map_upload_us": 4816,
+            "total_us": 1051545,
+            "workshop_us": 838690
+          }
+        },
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 6,
+            "max_us": 12575,
+            "p50_us": 3932,
+            "p95_us": 12575,
+            "total_us": 35716
+          },
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 5,
+              "max_us": 50,
+              "p50_us": 24,
+              "p95_us": 50,
+              "total_us": 144
+            },
+            "coarse_normals_us": {
+              "calls": 5,
+              "max_us": 1503,
+              "p50_us": 311,
+              "p95_us": 1503,
+              "total_us": 3316
+            },
+            "ground_add_us": {
+              "calls": 5,
+              "max_us": 236,
+              "p50_us": 31,
+              "p95_us": 236,
+              "total_us": 347
+            },
+            "ground_mesh_us": {
+              "calls": 5,
+              "max_us": 4886,
+              "p50_us": 3427,
+              "p95_us": 4886,
+              "total_us": 16110
+            },
+            "holder_us": {
+              "calls": 5,
+              "max_us": 1206,
+              "p50_us": 35,
+              "p95_us": 1206,
+              "total_us": 1382
+            },
+            "plant_index_us": {
+              "calls": 5,
+              "max_us": 1318,
+              "p50_us": 34,
+              "p95_us": 1318,
+              "total_us": 1492
+            },
+            "queue_life_us": {
+              "calls": 5,
+              "max_us": 7628,
+              "p50_us": 2520,
+              "p95_us": 7628,
+              "total_us": 15438
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 5,
+              "max_us": 1915,
+              "p50_us": 138,
+              "p95_us": 1915,
+              "total_us": 3007
+            },
+            "total_us": {
+              "calls": 5,
+              "max_us": 12845,
+              "p50_us": 7696,
+              "p95_us": 12845,
+              "total_us": 43517
+            },
+            "watch_us": {
+              "calls": 5,
+              "max_us": 948,
+              "p50_us": 216,
+              "p95_us": 948,
+              "total_us": 2170
+            },
+            "water_add_us": {
+              "calls": 5,
+              "max_us": 2,
+              "p50_us": 1,
+              "p95_us": 2,
+              "total_us": 6
+            },
+            "water_mesh_us": {
+              "calls": 5,
+              "max_us": 12,
+              "p50_us": 11,
+              "p95_us": 12,
+              "total_us": 50
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 24,
+            "max_us": 17876,
+            "p50_us": 685,
+            "p95_us": 4584,
+            "total_us": 45541
+          },
+          "dirty_cpu": {
+            "calls": 24,
+            "max_us": 4,
+            "p50_us": 2,
+            "p95_us": 3,
+            "total_us": 48
+          },
+          "ecology": "ce312f30c74b5da05020cf174212286b4c04f86e5ce5b698744053c514356c7f",
+          "elapsed_us": 9700988,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 24,
+            "max_us": 39920,
+            "p50_us": 3457,
+            "p95_us": 31685,
+            "total_us": 240287
+          },
+          "natural_count": 1416,
+          "natural_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "pack_receipts": [],
+          "peak_context": {
+            "chunk": {
+              "base_metadata_us": 50,
+              "cell": "(3, 0)",
+              "coarse_normals_us": 116,
+              "ground_add_us": 35,
+              "ground_mesh_us": 3519,
+              "holder_us": 80,
+              "natural": 59,
+              "plant_index_us": 92,
+              "queue_life_us": 916,
+              "terrain_detail_refresh_us": 1915,
+              "total_us": 7696,
+              "watch_us": 948,
+              "water_add_us": 1,
+              "water_mesh_us": 11
+            },
+            "decoration_us": 15,
+            "dirty_us": 2,
+            "elapsed_us": 39920,
+            "new_world": false
+          },
+          "pending": 0,
+          "phase": "pan",
+          "plants": "86681016cb8d7a367f76d973bd97e4c58c5c613f6e14e5290e6ef9bae6f77e3b",
+          "render_count": 1416,
+          "render_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "schedule_cpu": {
+            "calls": 6,
+            "max_us": 11936,
+            "p50_us": 2143,
+            "p95_us": 11936,
+            "total_us": 24482
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 24,
+            "cell": "(3, -1)",
+            "coarse_normals_us": 1305,
+            "ground_add_us": 27,
+            "ground_mesh_us": 3427,
+            "holder_us": 31,
+            "natural": 57,
+            "plant_index_us": 32,
+            "queue_life_us": 7628,
+            "terrain_detail_refresh_us": 131,
+            "total_us": 12845,
+            "watch_us": 216,
+            "water_add_us": 1,
+            "water_mesh_us": 11
+          },
+          "slowest_group": {
+            "asset": "PLT-000028",
+            "items": 7,
+            "motion_us": 25,
+            "total_us": 17792,
+            "warm": true
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            198.545455932617,
+            -1.66196930408478,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1416,
+          "world_publish": {
+            "atlas_bind_us": 2488,
+            "focus_us": 54269,
+            "map_cpu_us": 151132,
+            "map_upload_us": 4816,
+            "total_us": 1051545,
+            "workshop_us": 838690
+          }
+        }
+      ],
+      "after": [
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 0,
+            "max_us": 0,
+            "p50_us": 0,
+            "p95_us": 0,
+            "total_us": 0
+          },
+          "chunk_deferrals": 9,
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 25,
+              "max_us": 299,
+              "p50_us": 20,
+              "p95_us": 30,
+              "total_us": 795
+            },
+            "coarse_normals_us": {
+              "calls": 25,
+              "max_us": 894,
+              "p50_us": 112,
+              "p95_us": 426,
+              "total_us": 4231
+            },
+            "ground_add_us": {
+              "calls": 25,
+              "max_us": 172,
+              "p50_us": 17,
+              "p95_us": 59,
+              "total_us": 672
+            },
+            "ground_mesh_us": {
+              "calls": 25,
+              "max_us": 5832,
+              "p50_us": 717,
+              "p95_us": 2755,
+              "total_us": 28715
+            },
+            "holder_us": {
+              "calls": 25,
+              "max_us": 567,
+              "p50_us": 41,
+              "p95_us": 64,
+              "total_us": 1468
+            },
+            "plant_index_us": {
+              "calls": 25,
+              "max_us": 54,
+              "p50_us": 23,
+              "p95_us": 43,
+              "total_us": 621
+            },
+            "queue_life_us": {
+              "calls": 25,
+              "max_us": 4260,
+              "p50_us": 383,
+              "p95_us": 2038,
+              "total_us": 17456
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 25,
+              "max_us": 409,
+              "p50_us": 93,
+              "p95_us": 401,
+              "total_us": 3352
+            },
+            "total_us": {
+              "calls": 25,
+              "max_us": 11568,
+              "p50_us": 2022,
+              "p95_us": 5071,
+              "total_us": 72484
+            },
+            "watch_us": {
+              "calls": 25,
+              "max_us": 3184,
+              "p50_us": 238,
+              "p95_us": 2406,
+              "total_us": 14229
+            },
+            "water_add_us": {
+              "calls": 25,
+              "max_us": 2,
+              "p50_us": 1,
+              "p95_us": 1,
+              "total_us": 19
+            },
+            "water_mesh_us": {
+              "calls": 25,
+              "max_us": 209,
+              "p50_us": 8,
+              "p95_us": 13,
+              "total_us": 397
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 86,
+            "max_us": 77205,
+            "p50_us": 686,
+            "p95_us": 4854,
+            "total_us": 207425
+          },
+          "dirty_cpu": {
+            "calls": 86,
+            "max_us": 302,
+            "p50_us": 2,
+            "p95_us": 4,
+            "total_us": 502
+          },
+          "ecology": "e46378baa0839d9244cd923adb47e897837d0ff97fa307fd9ab27c8abc39d190",
+          "elapsed_us": 15695183,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 157,
+            "max_us": 147276,
+            "p50_us": 1000,
+            "p95_us": 70753,
+            "total_us": 1127640
+          },
+          "natural_count": 1408,
+          "natural_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "pack_receipts": [
+            {
+              "direct": true,
+              "fallback_us": 2,
+              "file": "Botanical_Herbs_Flora_006.glb",
+              "found": 45,
+              "get_us": 16,
+              "index_us": 779
+            },
+            {
+              "direct": true,
+              "fallback_us": 3,
+              "file": "Fiber_Woodland_Flora_015.glb",
+              "found": 50,
+              "get_us": 16,
+              "index_us": 303
+            },
+            {
+              "direct": true,
+              "fallback_us": 2,
+              "file": "Wild_Fruits_Flora_003.glb",
+              "found": 49,
+              "get_us": 17,
+              "index_us": 271
+            },
+            {
+              "direct": true,
+              "fallback_us": 1,
+              "file": "Wild_Fruits_Flora_001.glb",
+              "found": 50,
+              "get_us": 14,
+              "index_us": 142
+            }
+          ],
+          "peak_context": {
+            "chunk": {},
+            "decoration_us": 28440,
+            "dirty_us": 302,
+            "elapsed_us": 147276,
+            "new_world": false
+          },
+          "pending": 0,
+          "phase": "startup",
+          "plants": "7088f0b98cdf690395d464acf9f5ed037bce60ae4dba53f9c3021e314088c230",
+          "render_count": 1408,
+          "render_hash": "68077ecf81ad89d2dfc493647a61253cc548aaf68d6d614aee61b3210636fda0",
+          "schedule_cpu": {
+            "calls": 1,
+            "max_us": 67,
+            "p50_us": 67,
+            "p95_us": 67,
+            "total_us": 67
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 30,
+            "cell": "(0, 0)",
+            "coarse_normals_us": 894,
+            "ground_add_us": 45,
+            "ground_mesh_us": 5832,
+            "holder_us": 42,
+            "natural": 53,
+            "plant_index_us": 41,
+            "queue_life_us": 2038,
+            "terrain_detail_refresh_us": 213,
+            "total_us": 11568,
+            "watch_us": 2406,
+            "water_add_us": 2,
+            "water_mesh_us": 13
+          },
+          "slowest_group": {
+            "asset": "PLT-000147",
+            "items": 9,
+            "motion_us": 591,
+            "phase": "group_publication",
+            "total_us": 72925,
+            "warm": true
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1408,
+          "world_publish": {
+            "atlas_bind_us": 101,
+            "focus_us": 51798,
+            "map_cpu_us": 0,
+            "map_upload_us": 2715,
+            "map_worker_us": 170600,
+            "total_us": 116092,
+            "workshop_us": 61467
+          }
+        },
+        {
+          "atlas": "a495de1cb6a71aa1693f0d309c26b17a6f2e4472134b00a0d354c43fc5097a39",
+          "camera_input_cpu": {
+            "calls": 6,
+            "max_us": 2027,
+            "p50_us": 995,
+            "p95_us": 2027,
+            "total_us": 6635
+          },
+          "chunk_deferrals": 0,
+          "chunk_phases": {
+            "base_metadata_us": {
+              "calls": 5,
+              "max_us": 25,
+              "p50_us": 18,
+              "p95_us": 25,
+              "total_us": 98
+            },
+            "coarse_normals_us": {
+              "calls": 5,
+              "max_us": 282,
+              "p50_us": 120,
+              "p95_us": 282,
+              "total_us": 694
+            },
+            "ground_add_us": {
+              "calls": 5,
+              "max_us": 25,
+              "p50_us": 15,
+              "p95_us": 25,
+              "total_us": 84
+            },
+            "ground_mesh_us": {
+              "calls": 5,
+              "max_us": 1561,
+              "p50_us": 744,
+              "p95_us": 1561,
+              "total_us": 4447
+            },
+            "holder_us": {
+              "calls": 5,
+              "max_us": 51,
+              "p50_us": 24,
+              "p95_us": 51,
+              "total_us": 150
+            },
+            "plant_index_us": {
+              "calls": 5,
+              "max_us": 98,
+              "p50_us": 20,
+              "p95_us": 98,
+              "total_us": 205
+            },
+            "queue_life_us": {
+              "calls": 5,
+              "max_us": 535,
+              "p50_us": 507,
+              "p95_us": 535,
+              "total_us": 2394
+            },
+            "terrain_detail_refresh_us": {
+              "calls": 5,
+              "max_us": 514,
+              "p50_us": 124,
+              "p95_us": 514,
+              "total_us": 974
+            },
+            "total_us": {
+              "calls": 5,
+              "max_us": 4155,
+              "p50_us": 1953,
+              "p95_us": 4155,
+              "total_us": 11605
+            },
+            "watch_us": {
+              "calls": 5,
+              "max_us": 953,
+              "p50_us": 356,
+              "p95_us": 953,
+              "total_us": 2336
+            },
+            "water_add_us": {
+              "calls": 5,
+              "max_us": 1,
+              "p50_us": 1,
+              "p95_us": 1,
+              "total_us": 3
+            },
+            "water_mesh_us": {
+              "calls": 5,
+              "max_us": 154,
+              "p50_us": 7,
+              "p95_us": 154,
+              "total_us": 180
+            }
+          },
+          "chunks": 25,
+          "decorations_cpu": {
+            "calls": 18,
+            "max_us": 2056,
+            "p50_us": 428,
+            "p95_us": 2056,
+            "total_us": 10304
+          },
+          "dirty_cpu": {
+            "calls": 18,
+            "max_us": 3,
+            "p50_us": 2,
+            "p95_us": 3,
+            "total_us": 35
+          },
+          "ecology": "ce312f30c74b5da05020cf174212286b4c04f86e5ce5b698744053c514356c7f",
+          "elapsed_us": 3790796,
+          "environment": "bf9fff51eb8593b197d8a95b1603e3dd628497c4cbdec9f4a04468187d54ff61",
+          "frames_cpu": {
+            "calls": 18,
+            "max_us": 7396,
+            "p50_us": 1797,
+            "p95_us": 7396,
+            "total_us": 51103
+          },
+          "natural_count": 1416,
+          "natural_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "pack_receipts": [],
+          "peak_context": {
+            "chunk": {
+              "base_metadata_us": 25,
+              "cell": "(3, 1)",
+              "coarse_normals_us": 282,
+              "ground_add_us": 20,
+              "ground_mesh_us": 1561,
+              "holder_us": 30,
+              "natural": 52,
+              "plant_index_us": 98,
+              "queue_life_us": 507,
+              "terrain_detail_refresh_us": 514,
+              "total_us": 4155,
+              "watch_us": 953,
+              "water_add_us": 1,
+              "water_mesh_us": 154
+            },
+            "decoration_us": 1328,
+            "dirty_us": 2,
+            "elapsed_us": 7396,
+            "new_world": false
+          },
+          "pending": 0,
+          "phase": "pan",
+          "plants": "86681016cb8d7a367f76d973bd97e4c58c5c613f6e14e5290e6ef9bae6f77e3b",
+          "render_count": 1416,
+          "render_hash": "404c4092187c89bb3eca5c304e30dd1c8eafe800d0bd0d8a98298d57e5e24153",
+          "schedule_cpu": {
+            "calls": 6,
+            "max_us": 1327,
+            "p50_us": 182,
+            "p95_us": 1327,
+            "total_us": 2603
+          },
+          "slowest_chunk": {
+            "base_metadata_us": 25,
+            "cell": "(3, 1)",
+            "coarse_normals_us": 282,
+            "ground_add_us": 20,
+            "ground_mesh_us": 1561,
+            "holder_us": 30,
+            "natural": 52,
+            "plant_index_us": 98,
+            "queue_life_us": 507,
+            "terrain_detail_refresh_us": 514,
+            "total_us": 4155,
+            "watch_us": 953,
+            "water_add_us": 1,
+            "water_mesh_us": 154
+          },
+          "slowest_group": {
+            "asset": "PLT-000052",
+            "items": 10,
+            "motion_us": 36,
+            "phase": "group_publication",
+            "total_us": 1366,
+            "warm": true
+          },
+          "stock": "a02b547a5810cbfd8a1acf691b70682ad42b5e502a7b21ea66a73e7145593497",
+          "target": [
+            198.545455932617,
+            -1.66196930408478,
+            0.0
+          ],
+          "tick": 0,
+          "unique_render": 1416,
+          "world_publish": {
+            "atlas_bind_us": 101,
+            "focus_us": 51798,
+            "map_cpu_us": 0,
+            "map_upload_us": 2715,
+            "map_worker_us": 170600,
+            "total_us": 116092,
+            "workshop_us": 61467
+          }
+        }
+      ]
+    }
+  }
+}

@@ -56,17 +56,24 @@ func _cancel_verification()->void:
 	_cancel_geo=true
 	_geo_loading.text="Cancelling after the current bounded geography validation. No native candidate will be installed."
 
-func _start_verification(kind:String,directory:String,auto_camp:bool)->Dictionary:
+func _verification_callable(_source_seed:String)->Callable:return Binding.validate_actual
+
+func _source_matches_directory(directory:String,verified:Dictionary)->bool:
+	return Binding.verify_manifest(directory,Binding.manifest_for(verified))
+
+func _new_source_binding()->Binding:return Binding.new()
+
+func _start_verification(kind:String,directory:String,auto_camp:bool,source_seed:String=Binding.PLANET_SEED)->Dictionary:
 	if _geo_worker!=null or _leaving or not _approved_mode_ready:return {"ok":false,"reason":"Mapped verification unavailable/busy"}
 	auto_graphics.reset_observation();_pause_native_time(false)
 	if regional_map.visible:regional_map.close_map()
 	if onboarding_guide.is_open():onboarding_guide.close_guide()
 	city_hud.close_details();management_panel.close_drawer()
-	geo_last_result={};_cancel_geo=false;_geo_job={"kind":kind,"directory":directory,"auto_camp":auto_camp}
+	geo_last_result={};_cancel_geo=false;_geo_job={"kind":kind,"directory":directory,"auto_camp":auto_camp,"source_seed":source_seed}
 	_geo_worker=Thread.new()
-	var status:=_geo_worker.start(Binding.validate_actual)
+	var status:=_geo_worker.start(_verification_callable(source_seed))
 	if status!=OK:_geo_worker=null;return {"ok":false,"reason":"Cannot start geography verifier"}
-	_geo_loading.text="Verifying actual OriginFall sphere seed 42891 and all 9,216 native cell centres. No native world is changed while checking."
+	_geo_loading.text="Verifying actual OriginFall sphere seed %s and all 9,216 native cell centres. No native world is changed while checking."%source_seed
 	_geo_overlay.show();_update_buttons()
 	return {"ok":true,"pending_source":true}
 
@@ -103,11 +110,11 @@ func _install_geographic_candidate(verified:Dictionary)->Dictionary:
 	var candidate:=Session.new()
 	var result:Dictionary
 	if _geo_job.kind=="load":
-		if not Binding.verify_manifest(_geo_job.directory,Binding.manifest_for(verified)):return {"ok":false,"reason":"Mapped manifest changed during validation"}
+		if not _source_matches_directory(_geo_job.directory,verified):return {"ok":false,"reason":"Mapped manifest changed during validation"}
 		result=candidate.load_local_checkpoint(str(_geo_job.directory).path_join("native"),verified.digest,verified.allowed)
-	else:result=candidate.start_local(Binding.NATIVE_SEED,verified.payload,verified.digest,verified.allowed,_geo_job.auto_camp)
+	else:result=candidate.start_local(str(verified.receipt.native_seed_u64),verified.payload,verified.digest,verified.allowed,_geo_job.auto_camp)
 	if not result.ok:return result
-	var bound:=Binding.new()
+	var bound:=_new_source_binding()
 	if not bound.bind_verified(verified,candidate.world_key,candidate.local_terrain_hash):return {"ok":false,"reason":"Actual geographic frame cannot bind native session"}
 	# Only now replace the active session. Candidate native source and frame
 	# have one runtime world key; validated actual atlas is no longer needed
@@ -129,13 +136,15 @@ func _install_geographic_candidate(verified:Dictionary)->Dictionary:
 	return result
 
 func save_world(directory:String=ProjectSettings.globalize_path(Binding.SAVE_ROOT))->Dictionary:
+	last_checkpoint_receipt.clear()
 	_pause_native_time(false)
 	if _geo_worker!=null or _leaving or not geographic_binding.is_bound() or directory.simplify_path()==ProjectSettings.globalize_path("user://native_canonical").simplify_path():
 		return {"ok":false,"reason":"Mapped checkpoint/source not ready or directory reserved"}
 	if not geographic_binding.ensure_directory(directory):return {"ok":false,"reason":"Cannot create or validate immutable mapped source record"}
-	var r:=session.save_local_checkpoint(directory.path_join("native"),Binding.SOURCE_DIGEST)
+	var r:=session.save_local_checkpoint(directory.path_join("native"),str(geographic_binding.metadata.source_digest))
 	if r.get("ok",false) and (r.get("hash")!=session.last_state.get("hash") or r.get("day")!=session.last_state.get("day") or r.get("pending_days")!=session.last_state.get("pending_days")):
 		r={"ok":false,"reason":"Native mapped checkpoint receipt mismatch"}
+	if r.ok:last_checkpoint_receipt={"generation":str(r.generation),"day":int(r.day),"pending_days":int(r.pending_days),"hash":str(r.hash),"source_digest":str(geographic_binding.metadata.source_digest)}
 	_message("Mapped source and native checkpoint saved (paused)" if r.ok else "Mapped save failed: "+str(r))
 	return r
 
@@ -196,7 +205,7 @@ func _update_geo_label()->void:
 	if not is_instance_valid(_geo_label) or not geographic_binding.is_bound() or _camera==null:return
 	var pos:=geographic_binding.project(camera_native_cell())
 	if pos.ok:
-		_geo_label.text="ACTUAL MAPPED SOURCE • sphere seed 42891 • 9.6 km square\nCamera native cell (%d,%d) → latitude %.8f°, longitude %.8f°\nClass-only native surface. No exact slope or subcell water claim."%[pos.native_cell.x,pos.native_cell.y,rad_to_deg(pos.latitude_radians),rad_to_deg(pos.longitude_radians)]
+		_geo_label.text="ACTUAL MAPPED SOURCE • sphere seed %s • 9.6 km square\nCamera native cell (%d,%d) → latitude %.8f°, longitude %.8f°\nClass-only native surface. No exact slope or subcell water claim."%[str(geographic_binding.metadata.planet_seed),pos.native_cell.x,pos.native_cell.y,rad_to_deg(pos.latitude_radians),rad_to_deg(pos.longitude_radians)]
 
 func _exit_tree()->void:
 	if _geo_worker!=null:

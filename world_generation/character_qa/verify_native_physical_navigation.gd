@@ -60,5 +60,12 @@ func run()->void:
  ck(await wait_day(w,1) and w.session.last_state.hash==h,"Native checkpoint restores actual day-one hash")
  ck(await click(button(w,"Inspect")),"Physical Inspect reachable")
  ck(w.inspect_close and not w.selected_id.is_empty(),"Real resident close inspection enabled")
+ ck(not w.marker_nodes.is_empty(),"Co-located resident label node retained")
+ for marker in w.marker_nodes.values():
+  ck(not marker.visible and not marker.get_meta("entity_ids",[]).is_empty(),"Close inspection hides world labels but preserves exact resident mapping")
+ ck(await click(button(w,"Overview")),"Physical Overview returns to world view")
+ ck(not w.inspect_close,"Overview exits close mode")
+ for marker in w.marker_nodes.values():
+  ck(marker.visible and marker.pixel_size>0 and marker.font_size==26 and marker.outline_size==3,"Overview marker uses bounded camera-scaled typography")
  print("NATIVE_PHYSICAL_NAVIGATION checks=",checks," failures=",failures," hash=",h," viewport=",root.size)
  main.queue_free();await frames();quit(1 if failures else 0)

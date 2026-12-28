@@ -167,6 +167,10 @@ jobs:
             target: default
           - api: 30
             target: google_apis
+          # The older API30 ARM64 translator raises SIGILL inside its SIMD
+          # decoder. Attempt a newer guest separately; retain API30 failure.
+          - api: 35
+            target: google_apis
     steps:
       - name: Read smoke verifier only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

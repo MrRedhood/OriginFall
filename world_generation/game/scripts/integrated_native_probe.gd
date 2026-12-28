@@ -85,11 +85,17 @@ func _process(_delta:float)->void:
 			var center:Vector2=native_button.get_global_rect().get_center()
 			var upper:=ScreenGeometry.point(scroll,Vector2(scroll.size.x*0.5,scroll.size.y*0.24))
 			var lower:=ScreenGeometry.point(scroll,Vector2(scroll.size.x*0.5,scroll.size.y*0.80))
-			_emit("ORIGINFALL_NATIVE_PLAY ",{"native_button":_center(native_button),"screen_geometry":ScreenGeometry.diagnostic(menu),"enabled":not native_button.disabled,"in_scroll_view":view.has_point(center),"swipe_start":[roundi(lower.x),roundi(lower.y)],"swipe_end":[roundi(upper.x),roundi(upper.y)]})
+			var payload:Dictionary={"native_button":_center(native_button),"screen_geometry":ScreenGeometry.diagnostic(menu),"enabled":not native_button.disabled,"in_scroll_view":view.has_point(center),"swipe_start":[roundi(lower.x),roundi(lower.y)],"swipe_end":[roundi(upper.x),roundi(upper.y)]}
+			var seeded:=menu.find_child("SeededNativeSettlementButton",true,false)
+			if seeded is Button and seeded.is_visible_in_tree() and seeded.size.x>1:
+				payload["seeded_button"]=_center(seeded);payload["seeded_enabled"]=not seeded.disabled
+				payload["seeded_in_scroll_view"]=view.has_point(seeded.get_global_rect().get_center())
+			_emit("ORIGINFALL_NATIVE_PLAY ",payload)
 		return
-	if not str(world.scene_file_path).ends_with("native_canonical_preview.tscn"):return
+	var scene_name:=str(world.scene_file_path).get_file().get_basename()
+	if not scene_name in ["native_canonical_preview","native_mapped_preview","native_generated_geographic_preview"]:return
 	var buttons:Dictionary={}
-	for caption in ["New founders","+1 day","Save","Load","Inspect","Menu"]:
+	for caption in ["New founders","Verify & start mapped","Generate & start","+1 day","Save","Load","Inspect","Menu"]:
 		var button:=_button(world,caption)
 		if button!=null and button.is_visible_in_tree() and button.size.x>1 and not button.disabled:buttons[caption]=_center(button)
 	var state:Dictionary=world.session.last_state
@@ -98,5 +104,12 @@ func _process(_delta:float)->void:
 	for id in world.rows:
 		ids.append(str(id));names.append(str(world.rows[id].display_name))
 	names.sort();ids.sort()
-	var report:Dictionary={"schema":1,"canonical_extension":canonical,"workforce_extension":workforce,"scene":"native_canonical_preview","buttons":buttons,"population":int(state.get("humans",-1)),"day":int(state.get("day",-1)),"pending_days":int(state.get("pending_days",-1)),"hash":str(state.get("hash","")),"ids":ids,"names":names,"inspect_close":world.inspect_close,"terrain_chunks":world.terrain_nodes.size(),"terrain_expected":world.terrain_stream.wanted.size(),"terrain_pending":world.terrain_stream.pending.size(),"terrain_matches_plan":world.terrain_nodes.size()==world.terrain_stream.wanted.size() and world.terrain_stream.wanted.all(func(c):return world.terrain_nodes.has(c)),"visual_nodes":world.visual_nodes.size(),"status":str(world.last_status),"checkpoint_receipt":world.last_checkpoint_receipt.duplicate(true),"renderer":RenderingServer.get_current_rendering_method(),"os":OS.get_name()}
+	var report:Dictionary={"schema":1,"canonical_extension":canonical,"workforce_extension":workforce,"scene":scene_name,"buttons":buttons,"population":int(state.get("humans",-1)),"day":int(state.get("day",-1)),"pending_days":int(state.get("pending_days",-1)),"hash":str(state.get("hash","")),"ids":ids,"names":names,"inspect_close":world.inspect_close,"terrain_chunks":world.terrain_nodes.size(),"terrain_expected":world.terrain_stream.wanted.size(),"terrain_pending":world.terrain_stream.pending.size(),"terrain_matches_plan":world.terrain_nodes.size()==world.terrain_stream.wanted.size() and world.terrain_stream.wanted.all(func(c):return world.terrain_nodes.has(c)),"visual_nodes":world.visual_nodes.size(),"status":str(world.last_status),"checkpoint_receipt":world.last_checkpoint_receipt.duplicate(true),"renderer":RenderingServer.get_current_rendering_method(),"os":OS.get_name()}
+	if scene_name!="native_canonical_preview":
+		var geo=world.geographic_binding
+		var linked:bool=geo.is_bound() and world.session.is_local_terrain()
+		var meta:Dictionary=geo.metadata if linked else {}
+		report["geographic"]={"bound":linked,"source_digest":str(meta.get("source_digest","")),"planet_seed":str(meta.get("planet_seed","")),"native_seed":str(meta.get("native_seed_u64","")),"mapped_chunks":geo.allowed.size() if linked else 0,"validating":world._geo_worker!=null}
+		if world._seed.editable and world._seed.is_visible_in_tree():
+			report["seed_input"]=_center(world._seed);report["seed_text"]=world._seed.text
 	_emit("ORIGINFALL_NATIVE_STATE ",report)

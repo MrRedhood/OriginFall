@@ -15,6 +15,7 @@ const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeSocietyPanel=preload("res://game/scripts/native_society_panel.gd")
 const NativeConstructionDesk=preload("res://game/scripts/native_construction_desk.gd")
 const NativeWellbeingPanel=preload("res://game/scripts/native_wellbeing_panel.gd")
 const NativeKnowledgePanel=preload("res://game/scripts/native_knowledge_panel.gd")
@@ -109,6 +110,7 @@ var _site_list:OptionButton
 var _site_summary:Label
 var _site_detail:Label
 var _site_view_button:Button
+var native_society_panel:VBoxContainer
 var native_construction_desk:VBoxContainer
 var native_wellbeing_panel:VBoxContainer
 var native_knowledge_panel:VBoxContainer
@@ -226,6 +228,11 @@ func _build_ui()->void:
 		if axis=="X":_target_x=box
 		else:_target_y=box
 	_suggest=_button(stack,"Suggest travel (may refuse)",func():suggest_selected(Vector2i(int(_target_x.value),int(_target_y.value))))
+	native_society_panel=NativeSocietyPanel.new();stack.add_child(native_society_panel)
+	native_society_panel.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		return c)
 	stack=management_panel.page(1)
 	NativeManagementPanel.heading(stack,"Settlement policies")
 	NativeManagementPanel.hint(stack,"Founding, supply and construction proposals use actual native stocks and voluntary decisions.")
@@ -374,12 +381,20 @@ func _update_buttons()->void:
 		if is_instance_valid(native_supply_desk) and native_supply_desk.is_visible_in_tree():native_supply_desk.refresh()
 		_site_view_button.disabled=not active or not settlements.has(selected_site_id)
 
+func _update_marker_presentation()->void:
+	if not is_instance_valid(_camera):return
+	var scale:=clampf(_camera.size/maxf(1.0,get_viewport().get_visible_rect().size.y),0.001,4.0)
+	citizen_view.set_marker_presentation(inspect_close,scale)
+	for marker in site_markers.values():
+		if is_instance_valid(marker):marker.visible=not inspect_close;marker.pixel_size=scale
+
 func _focus_camera(target:Vector3)->void:
 	if _camera==null:return
 	_camera_focus=target
 	var distance:=maxf(4.0,_camera.size*0.6)
 	_camera.position=target+Vector3(0,distance,distance)
 	_camera.look_at(target+Vector3(0,0.8,0))
+	_update_marker_presentation()
 	_camera_view_dirty=true
 	if not session.last_state.is_empty():
 		_plan_terrain();_reconcile_structures()
@@ -602,6 +617,7 @@ func refresh_visuals(observed_moves:Dictionary={},follow_camera:bool=true)->void
 	if _citizens==null or current_page.is_empty() or current_page.get("world_key")!=session.world_key:return
 	var focus:Vector2i=rows[selected_id].native_cell if rows.has(selected_id) else camera_native_cell()
 	citizen_view.reconcile(rows,session.world_key,int(current_page.day),selected_id,focus,inspect_close,str(graphics_preferences.profile),APPEARANCE_NAMESPACE,observed_moves)
+	_update_marker_presentation()
 	if follow_camera and _follow_selected and rows.has(selected_id):focus_native_cell(rows[selected_id].native_cell,true)
 
 func refresh_native_visual_quality()->void:
@@ -842,13 +858,14 @@ func _refresh_site_state()->void:
 		var row:Dictionary=settlements[id];var cell:Vector2i=row.native_cell
 		if not _cell_in_page(cell):continue
 		var marker:=Label3D.new();marker.position=render_position(cell)+Vector3(0,6,0);marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED;marker.pixel_size=0.08
-		marker.modulate=Color("#f1d5a1");marker.outline_size=8
+		marker.modulate=Color("#f1d5a1");marker.outline_size=3;marker.font_size=24
 		var labels:Array[String]=[]
 		if row.shelter:labels.append("shelter")
 		if row.storage:labels.append("storage")
 		if row.project>0:labels.append("%s %d/%d"%["shelter work" if row.project==1 else "storage work",int(row.work),int(row.required)])
 		marker.text="%s • %s"%[row.name," · ".join(labels) if not labels.is_empty() else "camp"]
 		marker.set_meta("native_settlement_id",id);_citizens.add_child(marker);site_markers[id]=marker
+	_update_marker_presentation()
 	_site_summary.text="Sites: %d occupied, %d vacant, %d abandoned%s"%[int(policy.occupied),int(policy.vacant),int(policy.abandoned)," (first 50 shown)" if page.next!=0 else ""]
 	_reconcile_structures()
 	_refresh_site_detail();_update_buttons()

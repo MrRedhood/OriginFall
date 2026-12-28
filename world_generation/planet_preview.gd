@@ -6,6 +6,7 @@ signal world_saved(seed:int,game_day:int)
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const TerrainPresentation=preload("res://game/scripts/terrain_presentation.gd")
+const NaturalPackMeshIndex=preload("res://game/scripts/natural_pack_mesh_index.gd")
 var graphics_requested:Dictionary=Graphics.default_preferences()
 var graphics_preferences:Dictionary=graphics_requested.duplicate(true)
 var auto_graphics:=AutoGraphics.new()
@@ -161,6 +162,9 @@ var terrain_detail_pending:Array[Vector2i]=[]
 var max_terrain_detail_apply_ms:=0
 var needed_cells:Array[Vector2i]=[]
 var max_chunk_apply_ms:=0
+var _decoration_cold_work:=false
+var _chunk_publish_waited:=false
+var chunk_publish_deferrals:=0
 var max_decoration_apply_ms:=0
 var decoration_queue:Array[Dictionary]=[]
 var pack_requests:Dictionary={}
@@ -345,6 +349,7 @@ func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
 	_camera_input_dirty=false
 	if not keep_gesture:_camera_gestures.reset()
 	stream_revision+=1
+	_chunk_publish_waited=false
 	last_solar_tick=-1
 	world_effects.reset(sky_environment,animated_water_material)
 	workshop_dirty=true
@@ -434,16 +439,26 @@ func _process(_delta:float)->void:
 	_update_vegetation_motion()
 	if worker!=null:
 		if not worker.is_alive():
-			var generated=worker.wait_to_finish();worker=null;new_button.disabled=false
-			if generated!=null:
-				world=generated;_setup_workshop();atlas_panel.bind_world(world);map.texture=ImageTexture.create_from_image(world.environment_map_image());_initial_focus()
+			var generated:Variant=worker.wait_to_finish();worker=null;new_button.disabled=false
+			# The same generation worker prepares the CPU map pixels. The
+			# main/render thread only creates the texture after joining it.
+			if generated is Dictionary and generated.get("world") is World and generated.get("map_image") is Image and not generated.map_image.is_empty():
+				world=generated.world;_setup_workshop();atlas_panel.bind_world(world);map.texture=ImageTexture.create_from_image(generated.map_image);_initial_focus()
 				if requested_restore:workshop_save="restore";requested_restore=false
 			else:
 				label.text="Could not prepare the reference atlas. Return to the menu." if world.atlas.is_empty() and generation_seed==World.SEED else "Generation did not meet feature quotas. Try another seed."
 		return
 	if world.atlas.is_empty():return
-	_process_dirty_vegetation()
-	_process_decorations()
+	# Cold pack/wind work and a new chunk upload used to accumulate in
+	# the same frame. A finished valid chunk may wait at most one frame;
+	# then give that upload exclusive optional-render work priority.
+	var force_chunk:=_chunk_publish_waited and chunk_worker!=null and not chunk_worker.is_alive()
+	if not force_chunk:
+		_process_dirty_vegetation()
+		_process_decorations()
+		if _decoration_cold_work and chunk_worker!=null and not chunk_worker.is_alive() and job_revision==stream_revision and job_cell in needed_cells:
+			_chunk_publish_waited=true;chunk_publish_deferrals+=1;return
+	_chunk_publish_waited=false
 	if chunk_worker!=null:
 		if chunk_worker.is_alive():return
 		var prepared=chunk_worker.wait_to_finish();chunk_worker=null
@@ -664,6 +679,7 @@ func _process_flora_lod_swap()->bool:
 		if pack_failures.has(file) or file.is_empty():continue # keep actual prior visual
 		var raw:Mesh=_cached_mesh(id,file,key)
 		if wind_cache.has(key) or raw!=null:
+			if not wind_cache.has(key):_decoration_cold_work=true
 			# Existing instance transforms, phase data, picking metadata and
 			# node identity remain exactly unchanged. Never duplicate a plant.
 			node.multimesh.mesh=_motion_mesh(id,raw,key)
@@ -685,6 +701,7 @@ func _process_decorations()->void:
 	# background requests; expensive work remains one operation per frame.
 	# Cheap, already-cached ready groups may share a short main-thread window.
 	var frame_start:=Time.get_ticks_usec()
+	_decoration_cold_work=false
 	for i in range(decoration_queue.size()-1,-1,-1):
 		var q:=decoration_queue[i]
 		if q.revision!=stream_revision or not is_instance_valid(q.holder) or not chunks.has(q.cell) or chunks[q.cell]!=q.holder:decoration_queue.remove_at(i)
@@ -699,10 +716,17 @@ func _process_decorations()->void:
 			ps=ResourceLoader.load_threaded_get(path) as PackedScene
 		if state!=ResourceLoader.THREAD_LOAD_LOADED or ps==null:
 			pack_failures[file]=true;continue
+		_decoration_cold_work=true
 		var start:=Time.get_ticks_msec()
-		var tree:=ps.instantiate()
+		var indexed:=NaturalPackMeshIndex.extract(ps,_is_pack_mesh_name)
 		var found:Dictionary={}
-		_collect(tree,found);tree.free()
+		if indexed.ok:
+			found=indexed.meshes
+		else:
+			# Imported static packs take the metadata-only path. Preserve
+			# the legacy path for inherited/scripted or ambiguous scenes.
+			var tree:=ps.instantiate()
+			_collect(tree,found);tree.free()
 		if pack_cache.size()>=8:pack_cache.erase(pack_cache.keys()[0])
 		pack_cache[file]=found
 		max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
@@ -754,6 +778,16 @@ func _apply_decoration_group(ready_only:bool,latest_start:int)->bool:
 		if mesh!=null:
 			if ready_only and (Time.get_ticks_usec()>=latest_start or q.items.size()>32 or not was_warm):return false
 			var start:=Time.get_ticks_msec()
+			if vegetation_bindings.has(id) and not wind_cache.has(mkey):
+				# Duplicate/prepare one shared species/LOD wind mesh now.
+				# Retain the group ticket; allocate the actual MultiMesh in
+				# a subsequent frame using the cached exact same variant.
+				_motion_mesh(id,mesh,mkey)
+				_cached_mesh(id,file,id+"_R1")
+				_decoration_cold_work=true
+				max_decoration_apply_ms=maxi(max_decoration_apply_ms,Time.get_ticks_msec()-start)
+				_prefer_flora_swap=false
+				return false
 			var mm:MultiMesh
 			if vegetation_bindings.has(id):
 				var wind_mesh:Mesh=_motion_mesh(id,mesh,mkey)
@@ -802,12 +836,12 @@ func _cached_mesh(id:String,file:String,mesh_name:String="")->Mesh:
 			meshes[selected]=pack_cache[file][meshname];return meshes[selected]
 	return null
 
+func _is_pack_mesh_name(nm:String)->bool:
+	var optional:bool=(nm.ends_with("_R0") and flora_lod.allowed(nm.trim_suffix("_R0"),"R0")) or (nm.ends_with("_R2") and flora_lod.allowed(nm.trim_suffix("_R2"),"R2"))
+	return optional or nm.ends_with("R1") or nm.ends_with("_seedling") or nm.ends_with("_harvested") or nm.ends_with("_dead") or nm.ends_with("_vegetative") or nm.ends_with("_flowering") or nm.ends_with("_stressed")
+
 func _collect(n:Node,found:Dictionary)->void:
-	if n is MeshInstance3D:
-		var nm:=str(n.name)
-		var optional:bool=(nm.ends_with("_R0") and flora_lod.allowed(nm.trim_suffix("_R0"),"R0")) or (nm.ends_with("_R2") and flora_lod.allowed(nm.trim_suffix("_R2"),"R2"))
-		if optional or nm.ends_with("R1") or nm.ends_with("_seedling") or nm.ends_with("_harvested") or nm.ends_with("_dead") or nm.ends_with("_vegetative") or nm.ends_with("_flowering") or nm.ends_with("_stressed"):
-			found[nm]=n.mesh
+	if n is MeshInstance3D and _is_pack_mesh_name(str(n.name)):found[str(n.name)]=n.mesh
 	for child in n.get_children():_collect(child,found)
 
 func _inspect_candidates()->Array:
@@ -1191,15 +1225,20 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 		var path:="user://originfall_world_%s.json"%seed
 		loaded=prepared.new_world(seed,World.FLORA_LEGACY,_resolve_saved_flora.bind(path))
 	else:loaded=prepared.new_world(seed,World.FLORA_CURRENT)
-	return prepared if loaded else null
+	return _prepared_world_result(prepared) if loaded else null
 
 func _resolve_saved_flora(seed:int,atlas_hash:String,environment_hash:String,path:String)->int:
 	return IndependentSession.startup_flora_revision(path,seed,atlas_hash,environment_hash)
 
 func _generate(seed:int):
 	var generated:=World.new()
-	if generated.new_world(seed,World.FLORA_CURRENT):return generated
+	if generated.new_world(seed,World.FLORA_CURRENT):return _prepared_world_result(generated)
 	return null
+func _prepared_world_result(prepared:World)->Dictionary:
+	# Detached Image is CPU data only: no SceneTree, texture upload or
+	# scene/RenderingServer mutation while on the generation worker.
+	return {"world":prepared,"map_image":prepared.environment_map_image()}
+
 func _exit_tree()->void:
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
 	if worker!=null:worker.wait_to_finish()

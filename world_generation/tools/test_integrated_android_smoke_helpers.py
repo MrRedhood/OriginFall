@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import smoke_integrated_android as smoke
 import smoke_android_preview as common
+import smoke_native_generated_android as mapped
 
 class InstallTests(unittest.TestCase):
     def run_case(self, size, pm_output, push_failure=False):
@@ -48,6 +49,11 @@ class InstallTests(unittest.TestCase):
             self.assertFalse(smoke.valid_founders({**base,**bad},1))
 
 class RuntimeMatrixTests(unittest.TestCase):
+    def test_mapped_native_receipt(self):
+        state={"scene":mapped.SCENE,"canonical_extension":True,"workforce_extension":True,"population":5,"day":1,"pending_days":0,"ids":["1","2","3","4","5"],"names":["Ananya","Ishita","Kavya","Mira","Om"],"terrain_expected":4,"terrain_pending":0,"terrain_matches_plan":True,"visual_nodes":1,"renderer":"gl_compatibility","os":"Android","hash":"a"*64,"geographic":{"bound":True,"validating":False,"source_digest":mapped.SOURCE,"planet_seed":mapped.SEED,"mapped_chunks":9}}
+        self.assertTrue(mapped.valid_mapped(state,1))
+        for bad in ({"mapped_chunks":8},{"planet_seed":"1"},{"source_digest":"b"*64},{"validating":True}):
+            self.assertFalse(mapped.valid_mapped({**state,"geographic":{**state["geographic"],**bad}},1))
     def test_exact_checkpoint_receipt(self):
         h="a"*64
         good={"day":1,"hash":h,"sequence":8,"checkpoint_receipt":{"generation":"2","day":1,"pending_days":0,"hash":h}}
@@ -90,5 +96,11 @@ class RuntimeMatrixTests(unittest.TestCase):
             result=subprocess.run(["bash",str(script),"24",str(root/"apk"),str(root/"out")],env=env,check=False)
             self.assertEqual(result.returncode,0)
             self.assertEqual(len((root/"calls").read_text().splitlines()),1)
+            (root/"calls").unlink()
+            result=subprocess.run(["bash",str(script),"35",str(root/"apk"),str(root/"out")],env=env,check=False)
+            self.assertEqual(result.returncode,1)
+            self.assertEqual(len((root/"calls").read_text().splitlines()),1)
+            self.assertIn("arm64-v8a",(root/"calls").read_text())
+            self.assertNotIn("allow-unsupported-translated",(root/"calls").read_text())
 
 if __name__=='__main__':unittest.main()

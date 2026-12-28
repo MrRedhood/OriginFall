@@ -18,6 +18,9 @@ from pathlib import Path
 # All timeouts include any engine/world initialization and are adjustable only
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
+    "tests/verify_natural_pack_mesh_index.gd": ("NATURAL_PACK_MESH_INDEX",180),
+    "tests/verify_prepared_world_map.gd": ("PREPARED_WORLD_MAP",240),
+    "tests/verify_chunk_stream_priority.gd": ("CHUNK_STREAM_PRIORITY",240),
     "game/tests/verify_compatibility_light_budget.gd": ("COMPATIBILITY_LIGHT_BUDGET", 60),
     "tests/verify_physical_screen_geometry.gd": ("SCREEN_GEOMETRY: 49/49 checks passed", 90),
     "tests/verify_stretched_menu_touch.gd": ("STRETCHED_MENU_TOUCH: 24/24 checks passed", 90),

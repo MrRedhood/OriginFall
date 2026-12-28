@@ -5,6 +5,7 @@ signal start_requested(seed: int, load_existing: bool)
 signal exit_requested
 signal native_requested
 signal native_mapped_requested
+signal native_seeded_requested
 const NativeSession=preload("res://game/scripts/originai_canonical_session.gd")
 const Storage = preload("res://game/ui/menu_storage.gd")
 const GraphicsPanel = preload("res://game/scripts/preview_quality_panel.gd")
@@ -276,6 +277,14 @@ func show_play() -> void:
 	mapped_button.disabled=not NativeSession.local_terrain_available()
 	native_card.add_child(mapped_button)
 	if mapped_button.disabled:native_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
+	var seeded_card:=_card(modes)
+	_tag(seeded_card,"03  /  SEEDED LOCAL",TEAL)
+	seeded_card.add_child(_label("Seeded geographic settlement",24))
+	seeded_card.add_child(_label("Choose a real OriginFall sphere seed. Verify nine dry native chunks and use OriginAI for the local settlement. Separate per-seed saves; bounded class-only region.",15,MUTED))
+	var seeded_button:=_button("Generate local settlement",func():native_seeded_requested.emit(),"SeededNativeSettlementButton")
+	seeded_button.disabled=not NativeSession.local_terrain_available()
+	seeded_card.add_child(seeded_button)
+	if seeded_button.disabled:seeded_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
 	var listing:Dictionary=storage.list_worlds()
 	body.add_child(_label("Saved independent worlds (%d)"%listing.worlds.size(),23))
 	body.add_child(_label("Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))

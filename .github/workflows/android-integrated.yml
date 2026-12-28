@@ -165,10 +165,22 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
-  native-android-api24:
+  native-android-runtime:
     needs: integrated-build
     runs-on: ubuntu-24.04
     timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 24
+            target: default
+            abi: x86_64
+            artifact: originfall-integrated-runtime-api24
+          - api: 30
+            target: google_apis
+            abi: armeabi-v7a
+            artifact: originfall-integrated-runtime-api30-armv7-translated
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -178,6 +190,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /world_generation/tools/smoke_integrated_android.py
+            /world_generation/tools/smoke_native_generated_android.py
+            /world_generation/tools/run_integrated_android_runtime.sh
             /world_generation/tools/smoke_android_preview.py
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -190,11 +204,14 @@ jobs:
           test -e /dev/kvm
           sudo chmod 0666 /dev/kvm
           mkdir -p "$RUNNER_TEMP/integrated-runtime"
-      - name: Execute actual Android 7 native menu, simulation and checkpoint
+      - name: Execute actual native gameplay (x86 or reported translated ABI)
         uses: reactivecircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc
+        env:
+          INTEGRATED_API: ${{ matrix.api }}
+          INTEGRATED_ABI: ${{ matrix.abi }}
         with:
-          api-level: 24
-          target: default
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
           arch: x86_64
           emulator-build: 17302827
           cores: 2
@@ -207,12 +224,12 @@ jobs:
           emulator-options: -no-window -gpu swangle -no-snapshot -noaudio -no-boot-anim -camera-back none -partition-size 4096
           enable-hw-keyboard: true
           disable-animations: true
-          script: python3 world_generation/tools/smoke_integrated_android.py --apk "$RUNNER_TEMP/integrated-apks/OriginFall-integrated-x86_64.apk" --static-report "$RUNNER_TEMP/integrated-apks/x86_64-static.json" --output "$RUNNER_TEMP/integrated-runtime"
+          script: bash world_generation/tools/run_integrated_android_runtime.sh "$RUNNER_TEMP/integrated-apks" "$RUNNER_TEMP/integrated-runtime" "$INTEGRATED_API" "$INTEGRATED_ABI"
       - name: Upload actual emulator evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: originfall-integrated-runtime-api24
+          name: ${{ matrix.artifact }}
           path: ${{ runner.temp }}/integrated-runtime/
           retention-days: 5
           if-no-files-found: error

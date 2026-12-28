@@ -125,12 +125,13 @@ func _marker(cell:Vector2i,ids:Array,rows:Dictionary)->void:
 	if markers.has(cell) and is_instance_valid(markers[cell]):
 		label=markers[cell];marker_reuse_count+=1
 	else:
-		label=Label3D.new();label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.pixel_size=0.06;label.outline_size=8;label.modulate=Color.WHITE
+		label=Label3D.new();label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.font_size=26;label.outline_size=3;label.pixel_size=0.06;label.modulate=Color.WHITE
 		_parent.add_child(label);markers[cell]=label;marker_build_count+=1
 	label.position=_position(cell)+Vector3(0,3,0)
 	var names:Array[String]=[]
 	for id in ids:names.append(str(rows[id].display_name))
-	var text:=str(ids.size())+" • "+", ".join(names) if ids.size()>1 else names[0]
+	var text:="%d residents"%ids.size() if ids.size()>1 else names[0]
+	label.set_meta("resident_names",names)
 	if label.text!=text:label.text=text
 	if label.get_meta("entity_ids",[])!=ids:label.set_meta("entity_ids",ids.duplicate())
 	label.set_meta("native_cell",cell)
@@ -219,6 +220,14 @@ func _animation_finished(name:StringName,id:String,signature:String,ref:WeakRef)
 	var record:Dictionary=_records[id]
 	if record.key!=signature or record.get("motion")!="last_day_walk" or str(name)!=record.get("walk_local",""):return
 	_play_idle(id,true)
+
+## Stable orthographic text size in logical UI pixels, rather than metres.
+## Close inspection already shows the selected name in the Residents drawer;
+## hide 3D labels so a co-located group cannot cover the entire screen.
+func set_marker_presentation(close:bool,metres_per_logical_pixel:float)->void:
+	var scale:=clampf(metres_per_logical_pixel,0.001,4.0)
+	for marker in markers.values():
+		if is_instance_valid(marker):marker.visible=not close;marker.pixel_size=scale
 
 func set_local_visible(enabled:bool)->void:
 	if _visible==enabled:return

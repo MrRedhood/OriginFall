@@ -19,6 +19,7 @@ func _show_menu() -> void:
 	menu.exit_requested.connect(_exit_requested)
 	menu.native_requested.connect(_start_native_world)
 	menu.native_mapped_requested.connect(_start_mapped_native_world)
+	menu.native_seeded_requested.connect(_start_seeded_native_world)
 
 func _start_world(seed: int, restore: bool) -> void:
 	if world != null or world_scene == null:
@@ -64,6 +65,16 @@ func _start_native_world()->void:
 func _start_mapped_native_world()->void:
 	if world!=null or not preload("res://game/scripts/originai_canonical_session.gd").local_terrain_available():return
 	var scene:=load("res://native_mapped_preview.tscn") as PackedScene
+	if scene==null:return
+	var requested:=scene.instantiate()
+	requested.connect("exit_requested",_return_to_menu)
+	storage.apply_graphics(menu.settings,get_viewport())
+	requested.call("set_graphics_preferences",storage.graphics_preferences(menu.settings).duplicate(true))
+	menu.hide();world=requested;add_child(world)
+
+func _start_seeded_native_world()->void:
+	if world!=null or not preload("res://game/scripts/originai_canonical_session.gd").local_terrain_available():return
+	var scene:=load("res://native_generated_geographic_preview.tscn") as PackedScene
 	if scene==null:return
 	var requested:=scene.instantiate()
 	requested.connect("exit_requested",_return_to_menu)

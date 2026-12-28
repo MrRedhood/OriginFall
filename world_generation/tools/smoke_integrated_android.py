@@ -34,17 +34,23 @@ def valid_checkpoint(state, day, state_hash, previous_sequence):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--apk',type=Path,required=True);p.add_argument('--static-report',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--expected-api',type=int,default=24)
+    p.add_argument('--expected-abi',choices=['x86_64','armeabi-v7a','arm64-v8a'],default='x86_64')
     args=p.parse_args();out=args.output;out.mkdir(parents=True,exist_ok=True)
     report=json.loads(args.static_report.read_text())
-    if report.get('native_abi')!='x86_64' or set(report.get('integrated_native_libraries',{}))!={'libcanonical.so','libworkforce.so','liboriginai.so'}:
-        raise RuntimeError('No verified x86_64 integrated APK report')
+    if report.get('native_abi')!=args.expected_abi or set(report.get('integrated_native_libraries',{}))!={'libcanonical.so','libworkforce.so','liboriginai.so'}:
+        raise RuntimeError('No verified matching integrated ABI APK report')
     with args.apk.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=report.get('sha256'):
             raise RuntimeError('APK differs from checked artifact')
     api=int(getprop('ro.build.version.sdk'));primary=getprop('ro.product.cpu.abi')
-    if api!=24 or primary!='x86_64' or getprop('ro.kernel.qemu') not in ('1','true'):
-        raise RuntimeError('Dedicated native x86_64 API24 emulator required; never a physical phone')
-    context={'schema':1,'api':api,'emulator_gpu_request':'swangle','guest_opengles_version_property':getprop('ro.opengles.version'),'apk_abi':'x86_64','device_primary_abi':primary,'emulator':True,'translated_execution':False,'physical_android':False,'apk_sha256':report['sha256'],'originai_ref':report['originai_ref']}
+    abi_list=getprop('ro.product.cpu.abilist').split(',');bridge=getprop('ro.dalvik.vm.native.bridge')
+    translated=args.expected_abi!=primary
+    if api!=args.expected_api or primary!='x86_64' or getprop('ro.kernel.qemu') not in ('1','true'):
+        raise RuntimeError('Dedicated x86_64 CI emulator of expected API required; never a physical phone')
+    if args.expected_abi not in abi_list or (translated and bridge in ('','0')):
+        raise RuntimeError('Requested integrated ABI is not advertised/supported by this dedicated guest')
+    context={'schema':1,'api':api,'emulator_gpu_request':'swangle','guest_opengles_version_property':getprop('ro.opengles.version'),'apk_abi':args.expected_abi,'device_primary_abi':primary,'device_abis':abi_list,'native_bridge':bridge,'emulator':True,'translated_execution':translated,'physical_android':False,'apk_sha256':report['sha256'],'originai_ref':report['originai_ref']}
     process=''
     started=time.monotonic()
     try:
@@ -52,7 +58,7 @@ def main():
             if 'Success' not in adb('uninstall',APP,check=False):raise RuntimeError('Could not remove CI-only package')
         install_checked_apk(args.apk,out)
         adb('logcat','-c')
-        shell('am','start','-W','-n',APP+'/'+report['launcher_activity'],timeout=120)
+        (out/'launch.txt').write_text(shell('am','start','-W','-n',APP+'/'+report['launcher_activity'],timeout=120))
         deadline=time.monotonic()+60
         while not process and time.monotonic()<deadline:
             process=pid()
@@ -100,6 +106,9 @@ def main():
         raise
     finally:
         (out/'runtime.json').write_text(json.dumps(context,indent=2))
+        if not context.get('ok',False):
+            try:(out/'startup-full-logcat.txt').write_text(adb('logcat','-d','-b','all','-v','threadtime','-t','3000',timeout=60,check=False))
+            except Exception as exc:(out/'startup-log-error.txt').write_text(str(exc))
         if process:
             try:(out/'pid-logcat.txt').write_text(logs_for_pid(process))
             except Exception as exc:(out/'logcat-error.txt').write_text(str(exc))

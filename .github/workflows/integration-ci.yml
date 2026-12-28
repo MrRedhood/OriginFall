@@ -100,6 +100,9 @@ jobs:
           (cd "$RUNNER_TEMP/interface" && "$GODOT_BIN" --headless --dump-gdextension-interface)
           cc -std=c11 -Wall -Wextra -Werror -I"$RUNNER_TEMP/interface" -I_originai/include -fPIC -shared world_generation/native/workforce/bridge.c -L_originai/target/release -loriginai -Wl,-rpath,'$ORIGIN' -o "$RUNNER_TEMP/libworkforce.so"
           cc -std=c11 -Wall -Wextra -Werror -I"$RUNNER_TEMP/interface" -I_originai/include -fPIC -shared world_generation/native/canonical/bridge.c world_generation/native/canonical/session.c -L_originai/target/release -loriginai -Wl,-z,defs,-rpath,'$ORIGIN' -o "$RUNNER_TEMP/libcanonical.so"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -I_originai/include world_generation/native/canonical/verify_society_fixture.c -L_originai/target/release -loriginai -o "$RUNNER_TEMP/verify_society_fixture"
+          LD_LIBRARY_PATH="$GITHUB_WORKSPACE/_originai/target/release" "$RUNNER_TEMP/verify_society_fixture" 2>&1 | tee "$RUNNER_TEMP/integration-reports/society-synthetic-fixture.log"
+          grep -F 'NATIVE SOCIETY FIXTURE checks=46 failures=0' "$RUNNER_TEMP/integration-reports/society-synthetic-fixture.log"
           { echo "$GITHUB_SHA"; echo "$ORIGINAI_REF"; sha256sum _originai/target/release/liboriginai.so "$RUNNER_TEMP/libworkforce.so" "$RUNNER_TEMP/libcanonical.so"; } > "$RUNNER_TEMP/integration-reports/build-identity.txt"
       - name: Stage checked game, tests and native visual assets
         shell: bash

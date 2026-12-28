@@ -520,3 +520,40 @@ func cancel_construction(actor:String,site:String)->Dictionary:
 		if not _production_receipt(r) or r.get("site")!=site:return {"ok":false,"reason":"Invalid native cancellation receipt"}
 		refresh_state()
 	return r
+
+# Bounded global record page. No private motives, romantic or reproductive
+# choices, pregnancy state or private family events cross into this UI.
+var society_queries:=0
+func society_page(first:String="1",limit:int=20)->Dictionary:
+	if not Adapter._uint64_string(first) or limit<1 or limit>20 or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid population page or pending native day"}
+	society_queries+=1
+	var r:=_request("society_page %s %d"%[first,limit])
+	if not r.ok:return r
+	var bad:={"ok":false,"reason":"Invalid public population receipt"}
+	if not _production_receipt(r) or r.get("first")!=first or not Adapter._uint64_string(r.get("next"),true) or not _native_counts(r.get("tiers"),5):return bad
+	for k in ["records","living","humans"]:
+		if not Adapter._integer(r.get(k),0,4294967295) or r[k]!=last_state.get(k):return bad
+	if r.humans>r.living or r.living>r.records or int(first)>int(r.records)+1:return bad
+	var tier_total:=0
+	for n in r.tiers:tier_total+=int(n)
+	if tier_total!=int(r.living):return bad
+	for k in ["births","life_ended","guardianships"]:
+		if not Adapter._uint64_string(r.get(k),true):return bad
+	if not r.get("rows") is Array or r.rows.size()!=mini(limit,int(r.records)+1-int(first)) or not r.get("events") is Array or r.events.size()>8:return bad
+	var following:int=int(first)+r.rows.size()
+	if r.next!=str(following if following<=int(r.records) else 0):return bad
+	for i in r.rows.size():
+		var row:Variant=r.rows[i]
+		if not row is Dictionary or row.get("id")!=str(int(first)+i) or not Adapter._integer(row.get("species"),1,2) or not Adapter._integer(row.get("detail"),0,4294967295) or not Adapter._integer(row.get("life"),1,4) or not Adapter._integer(row.get("age"),0,4294967295) or not Adapter._integer(row.get("lod"),0,4) or not Adapter._integer(row.get("stage"),0,6):return bad
+		if (row.species==1 and (row.detail!=0 or row.stage==0)) or (row.species!=1 and row.stage!=0):return bad
+		if not row.get("name") is String or row.name.is_empty() or row.name.to_utf8_buffer().size()>80 or row.name.contains("\n") or row.name.contains("\r"):return bad
+		if row.get("birth_day")!=null and not Adapter._integer(row.birth_day,0,int(r.day)):return bad
+		if not row.get("parents") is Array or row.parents.size()!=2 or not row.get("guardians") is Array or row.guardians.size()>2:return bad
+		for parent in row.parents:
+			if not Adapter._uint64_string(parent,true) or int(parent)>int(r.records) or parent==row.id:return bad
+		for guardian in row.guardians:
+			if not Adapter._uint64_string(guardian) or int(guardian)>int(r.records) or guardian==row.id:return bad
+	for e in r.events:
+		if not e is Dictionary or not Adapter._uint64_string(e.get("actor")) or int(e.actor)>int(r.records) or not Adapter._uint64_string(e.get("peer"),true) or int(e.peer)>int(r.records) or not Adapter._integer(e.get("day"),0,int(r.day)) or int(e.get("kind",0)) not in [4,10,11] or not Adapter._integer(e.get("life"),0,4):return bad
+		if (e.kind==11 and (e.peer!="0" or int(e.life) not in [2,3])) or (e.kind!=11 and (e.peer=="0" or e.life!=0)):return bad
+	return r

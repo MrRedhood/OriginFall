@@ -1,6 +1,7 @@
 /* Exclusive native-authoritative canonical world. No OriginFall ledger or geography. */
 #include "session.h"
 #include "originai_v20.h"
+#include "society_public.h"
 #include <errno.h>
 #include <inttypes.h>
 #include <stdarg.h>
@@ -402,6 +403,27 @@ static void construction_cancel(CanonicalSession *s,Json *j,char **a,int count){
     add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"site\":\"%"PRIu64"\"}",s->token,day,id);
 }
 
+static void society_page(CanonicalSession *s,Json *j,char **a,int count){
+    uint64_t first;uint32_t limit;
+    if(count!=3||!uint64_text(a[1],&first)||!first||!small(a[2],1,SOCIETY_PAGE_CAP,&limit)){fail(j,1);return;}
+    SocietyPublicPage page;uint32_t st=society_collect(s->world,first,limit,&page);
+    if(st){fail(j,st);return;}
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%u,\"first\":\"%"PRIu64"\",\"next\":\"%"PRIu64"\",\"records\":%u,\"living\":%u,\"humans\":%u,\"births\":\"%"PRIu64"\",\"life_ended\":\"%"PRIu64"\",\"guardianships\":\"%"PRIu64"\",\"tiers\":",s->token,page.day,page.first,page.next,page.records,page.living,page.humans,page.births,page.life_ended,page.guardianships);
+    u32s(j,page.tiers,5);add(j,",\"rows\":[");
+    for(uint32_t i=0;i<page.count;i++){
+        const SocietyRecord *r=&page.rows[i];
+        add(j,"%s{\"id\":\"%"PRIu64"\",\"species\":%u,\"detail\":%u,\"life\":%u,\"age\":%u,\"lod\":%u,\"stage\":%u,\"name\":",i?",":"",r->id,r->species,r->detail,r->life,r->age,r->lod,r->stage);quoted(j,r->name,r->name_len);
+        add(j,",\"birth_day\":");if(r->birth_present)add(j,"%u",r->birth_day);else add(j,"null");
+        add(j,",\"parents\":");u64s(j,r->parents,2);add(j,",\"guardians\":");u64s(j,r->guardians,r->guardian_count);add(j,"}");
+    }
+    add(j,"],\"events\":[");
+    for(uint32_t i=0;i<page.event_count;i++){
+        const SocietyPublicEvent *e=&page.events[i];
+        add(j,"%s{\"actor\":\"%"PRIu64"\",\"peer\":\"%"PRIu64"\",\"day\":%u,\"kind\":%u,\"life\":%u}",i?",":"",e->actor,e->peer,e->day,e->kind,e->life);
+    }
+    add(j,"]}");
+}
+
 /* ABI20 indexed native recipes are distinct from OriginFall's manual catalog.
  * No recipe, stock, skill, consent or facility is created by this projection. */
 #define RECIPE_COUNT 17u
@@ -535,6 +557,7 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
     else if(!strcmp(a[0],"sanitation_cancel")){sanitation_action(s,&j,a,n,1);}
     else if(!strcmp(a[0],"construction_status")){construction_status(s,&j,a,n);}
     else if(!strcmp(a[0],"construction_cancel")){construction_cancel(s,&j,a,n);}
+    else if(!strcmp(a[0],"society_page")){society_page(s,&j,a,n);}
     else if(!strcmp(a[0],"recipes")){recipes(s,&j,n);}
     else if(!strcmp(a[0],"production_site")){production_site(s,&j,a,n);}
     else if(!strcmp(a[0],"processing_page")){processing_page(s,&j,a,n);}

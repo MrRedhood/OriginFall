@@ -454,3 +454,100 @@ triangles, single 512² PBR set. Original scene and actual exported GLB
 duplication, existing generic dried forage appearance remains one alias.
 Both tracking files now 4,240 distinct primary visual IDs, 4,134 noncitizen
 profile entries including 32 juvenile variants, 138 separate citizen models.
+
+### Clean actual Android 7 rendering gate passed (seventh commit)
+Seventh API24 workflow 52368637724 actual software ANGLE/swangle supported,
+graphics OpenGL ES3.1 (ANGLE2.1, lavapipe Vulkan). Actual APK launcher
+and physical ADB Play/seed/Start New verified with no script or shader
+link failures, rendered terrain 25/25 chunks, 43 animal entities (8
+rendered), 1,280 plant entities, workshop ready. Actual fixed-seed screenshot
+640x320 unobstructed world band exact-black fraction 0.0, median luma46
+(previous SwiftShader 58.86% black). APK SHA
+eb82da778bdc88a329f3c190ec0e2b71dbb9a417dbc269bbdd603a72e5a797de,
+artifact 18079384803. Process PSS 270,297 KiB (~264 MiB), startup elapsed
+36.479s, p95 startup process frame interval 349ms on software rendering,
+not a physical phone frame-rate result or proof of 35FPS. Android runtime
+backend and ARM results remain distinct. Main-thread optimization work in
+progress; do not infer polished visuals or physical low-end performance.
+
+Seventh API30 Google APIs ANGLE software runtime artifact 18081871689:
+x86_64 strict startup/render passed, 341,002 KiB PSS. ARMv7 translated
+strict startup/render passed, 465,145 KiB PSS, startup 71.817s. Both
+screenshots exact-black0 and median luma46. ARM64 translated package
+installed, but system libndk_translation.so SIMD decoder raised SIGILL
+on GLThread before process could remain alive. Actual captured backtrace
+is translator DecodeSimdScalarTwoRegMisc/DecodeDataProcessingSimdAndFp,
+not evidence of failure on actual ARM hardware. Combined API30 workflow
+correctly remains failed; all attempted ABIs have separate explicit
+receipts. Physical ARM64 remains unverified; investigate newer translation
+fixture without hiding API30 failure.
+
+Seventh actual **native integrated Android 7** ANGLE CI succeeded:
+52368639062 both build and runtime green, artifact 18082320756, APK
+SHA f44bdc60c228304cf722bdc148b8de59296801606f696edfa0e1e0dd78417f7c.
+Actual native founders exact 5, day0→1→2, structured generation1 checkpoint,
+then restored exact day1 state hash
+7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53.
+Actual ADB close inspection and 8.0386s passive process-frame sample:
+75 draw calls, 15,605 rendered primitives, p50/p95/p99 intervals
+47.94/60.373/83.212 ms, observed 20.56 process frames/sec on software
+emulator, process PSS 163,125 KiB (~159 MiB), elapsed 25.96s. Not physical
+screen-present or 35+ FPS device proof; exact native dependency was old
+calibrated 755e27c, not mapped build. Screenshot identified giant grouped
+world labels in close camera; next compact strategy labels use proportional
+camera scale and hide only in inspection (identity metadata retained),
+22/22 real host touch/navigation assertions. Extend actual API24 x86
+integrated workflow to run real generated-local seed, source digest and
+checkpoint separately without weakening canonical smoke. API35 separately
+attempts actual ARM64 translation due API30 translator SIGILL; API30
+regression remains required and actual ARM hardware still unverified.
+
+### Ninth candidate: seed-selected local world, bounded public population, performance
+Added separate explicit seed-selected generated local settlement menu;
+actual signed sphere seeds +42891 and -72931 produce distinct generated
+atlas identity/local frame and exact bounded 3×3 receipt. Native RNG
+derived deterministically, no physical resource transfer. Trusted worker
+checks at most 448 atlas probes/16 candidates, all 9,216 actual cell
+centres dry/homogeneous per chunk, rejects actual wet/mixed/unsuitable
+rather than spoofing stock. Source identity bound to separate per-seed
+save, exact regeneration on load, same-seed forged digest rejected, old
+fixed and ordinary paths preserved. 9,357 new assertions +842 regression
+assertions (10,199), actual old ABI disabled both geographic modes while
+ordinary canonical continued. Actual host generation ~11–12s per successful
+verification, peak child ~276 MiB host only, not physical phone speed.
+Additional actual 640×320 physical GUI navigation (seed input via key
+events, generate, day1 save/day2/load exact source/hash) 16/16; source
+8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691,
+day1 2d84006ddbed3dc0c561c636b52c3fe4db48ef96f74546303a6aaf64f3fc5bca.
+Still only native local 9.6km region, no full globe/stock/lifecycle transfer.
+
+Native bounded population and history view: read-only actual twenty-row
+paging and eight public events, stage/life/age/LOD/public parent and
+guardian IDs, accurate page vs global counts, no private intentions or
+reproductive/motive data. Actual canonical 5-founder 365-day ages
+19/29/24/26/31 and five living, no invented parent/family; day370 separate
+work-budget replay same hash. Separate explicit native synthetic 100
+starting inhabitants actual birth day306 #101 (parents57/58, guardians),
+44 alive/57 deceased; actual S0→S4→S0 identity preserved, checkpoint
+continuation exact. 45 native Godot +46 actual C synthetic assertions,
+existing nine native UI/gameplay regression suites pass. This does not
+invent founder pairings or solve the unresolved canon.
+
+Independent planet startup: moved actual RGB map generation into existing
+world-worker, no extra thread or authority. Direct checked PackedScene
+metadata extraction for 36 exact packs with 1,692 same Mesh resource
+objects, static-safe fallback for other scene hierarchies; cold wind mesh
+prep split from chunk upload to avoid voluntary main-thread spike.
+7,882 new checks + actual old geometry/flora/wildlife/save regressions.
+Actual host pair foreground map CPU 125.1ms→0 (worker100.4ms), pan max
+callback18.9→7.5ms with exact all 25 chunks, flora/stock/ecology/save
+hashes and actual rendered IDs. Actual graphical Mesa pair startup max
+chunk142.1→11.6ms, but startup process p95 worsened in that one software
+scheduler run; not a universal smoothness/physical FPS guarantee.
+Machine-readable observed comparisons and constraints in separate
+CHUNK_STREAM_PERFORMANCE.md and verification/overnight.
+
+OriginAI exact terrain release 233b8c8 CI 52369411515: actual host verify,
+native three-ABI probes, API24 and API30 emulator jobs all completed
+success. No physical-device or whole-game ARM64 claim from standalone
+native shell probes.

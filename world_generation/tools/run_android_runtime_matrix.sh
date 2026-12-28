@@ -6,7 +6,7 @@ api=${1:?emulator API}
 apks=${2:?APK directory}
 reports=${3:?report directory}
 script="$(dirname "$0")/smoke_android_preview.py"
-test "$api" = 24 || test "$api" = 30
+test "$api" = 24 || test "$api" = 30 || test "$api" = 35
 mkdir -p "$reports"
 failed=0
 run_one() {
@@ -16,6 +16,12 @@ run_one() {
         failed=1
     fi
 }
+if [ "$api" = 35 ]; then
+    # Newer translator experiment: actual advertised ARM64 required.
+    # Do not equate unsupported translation with a runtime pass.
+    run_one arm64-v8a
+    exit "$failed"
+fi
 run_one x86_64
 if [ "$api" = 30 ]; then
     run_one arm64-v8a --allow-unsupported-translated

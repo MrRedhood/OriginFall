@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scope": "Supplemental full-size source render review of exact already-verified close assets; no new model/material/registry changes",
+  "frames": 18,
+  "frame_dimensions": [
+    800,
+    600
+  ],
+  "cycles_samples": 56,
+  "matched_camera_lighting": true,
+  "views": [
+    "threequarter",
+    "side",
+    "head"
+  ],
+  "sha256": {
+    "early_wildlife_close_coat_threequarter_full.jpg": "3b92939e5f5f356452aec0071f65397c23f5ae4feb486e6db791f02073fafbe0",
+    "early_wildlife_close_coat_side_full.jpg": "a4065b2b88b2181b140a532779aeab1e5a1e4d13422d72823ed2e76264c35e72",
+    "early_wildlife_close_coat_head_full.jpg": "54814c043416a282fee2e9d538dd9f89bf7f589e00e98863a74cdee2e441b38f"
+  }
+}
