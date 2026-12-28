@@ -34,3 +34,17 @@ No recipe unlock, quantity conversion or actual shared gameplay economy.
 Before integration, establish explicit authoritative ledger and versioned
 atomic transfer/reservation/recovery across the two true units. Do not
 automatically credit two stores or invent a conversion to make a demo work.
+
+### Actual native stock receipt verification
+
+The rebuilt exact ad740b2 Linux native v20 release was independently called
+from `native/integration/verify_spatial_snapshot.c`. It created a synthetic
+fixture world, gathered 3 native wood units and deposited 2 into an actual
+settlement; same completed day 0, entity inventory wood1, settlement stock
+wood2, unchanged before/after snapshot hash
+`37dcf7d67db03163ca3853cbbd50c79d939a829ca802c5ed3ac181f48a4aaf90`.
+The actual captured raw/goods arrays were projected through the actual
+OriginFall immutable catalog in the 103-check spatial snapshot QA.
+No OriginFall inventory was credited; no conversion was assumed. Retained
+`verification/integration/native_spatial_snapshot.json` and
+`native_spatial_snapshot.log` are actual cross-boundary receipts.

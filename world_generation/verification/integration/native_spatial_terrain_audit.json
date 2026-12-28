@@ -1,0 +1,863 @@
+{
+  "chunks": [
+    {
+      "chunk": "(0, 0)",
+      "native_terrain": 1,
+      "native_travel_cost": 1,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(0, 0)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(31, 0)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(0, 31)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(31, 31)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(15, 15)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-16, -16)",
+      "native_terrain": 2,
+      "native_travel_cost": 2,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-512, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-481, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-512, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-481, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-497, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-15, -16)",
+      "native_terrain": 1,
+      "native_travel_cost": 1,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-480, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-449, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-480, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-449, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-465, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-14, -16)",
+      "native_terrain": 1,
+      "native_travel_cost": 1,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-448, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-417, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-448, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-417, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-433, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-13, -16)",
+      "native_terrain": 1,
+      "native_travel_cost": 1,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-416, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-385, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-416, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-385, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-401, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-12, -16)",
+      "native_terrain": 1,
+      "native_travel_cost": 1,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-384, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-353, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-384, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-353, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-369, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-11, -16)",
+      "native_terrain": 1,
+      "native_travel_cost": 1,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-352, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-321, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-352, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-321, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-337, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-10, -16)",
+      "native_terrain": 7,
+      "native_travel_cost": 3,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-320, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-289, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-320, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-289, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-305, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-9, -16)",
+      "native_terrain": 8,
+      "native_travel_cost": 2,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-288, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-257, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-288, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-257, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-273, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-8, -16)",
+      "native_terrain": 7,
+      "native_travel_cost": 3,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-256, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-225, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-256, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-225, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-241, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-7, -16)",
+      "native_terrain": 7,
+      "native_travel_cost": 3,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-224, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-193, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-224, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-193, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-209, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-6, -16)",
+      "native_terrain": 7,
+      "native_travel_cost": 3,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-192, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-161, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-192, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-161, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-177, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-5, -16)",
+      "native_terrain": 3,
+      "native_travel_cost": 2,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-160, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-129, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-160, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-129, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-145, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": false
+    },
+    {
+      "chunk": "(-2, -16)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-64, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-33, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-64, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-33, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-49, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(4, -16)",
+      "native_terrain": 6,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(128, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(159, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(128, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(159, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(143, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(10, -16)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(320, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(351, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(320, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(351, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(335, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(13, -16)",
+      "native_terrain": 6,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(416, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(447, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(416, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(447, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(431, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(14, -16)",
+      "native_terrain": 6,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(448, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(479, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(448, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(479, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(463, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(16, -16)",
+      "native_terrain": 6,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(512, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(543, -512)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(512, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(543, -481)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(527, -497)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(-14, -15)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-448, -480)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-417, -480)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-448, -449)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-417, -449)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-433, -465)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(-13, -15)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-416, -480)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-385, -480)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-416, -449)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-385, -449)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-401, -465)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(6, -15)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(192, -480)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(223, -480)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(192, -449)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(223, -449)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(207, -465)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(6, -14)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(192, -448)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(223, -448)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(192, -417)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(223, -417)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(207, -433)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(-15, -13)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-480, -416)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-449, -416)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-480, -385)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-449, -385)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-465, -401)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    },
+    {
+      "chunk": "(-14, -13)",
+      "native_terrain": 5,
+      "native_travel_cost": 0,
+      "originfall_wet_samples": 0,
+      "samples": [
+        {
+          "biome": 4,
+          "native_cell": "(-448, -416)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-417, -416)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-448, -385)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-417, -385)",
+          "water": "none"
+        },
+        {
+          "biome": 4,
+          "native_cell": "(-433, -401)",
+          "water": "none"
+        }
+      ],
+      "wet_dry_mismatch": true
+    }
+  ],
+  "frame_sha256": "0c7a0fe1cf14dd2efca2d402674e2a4ebc12b1c2409de631f8debe772841bab2",
+  "mismatched_chunks": 12,
+  "mixed_originfall_samples": 0,
+  "movement_authorized": false,
+  "native_day": 0,
+  "ok": true,
+  "originfall_day": 0,
+  "sample_count": 125,
+  "terrain_equivalence_verified": false
+}

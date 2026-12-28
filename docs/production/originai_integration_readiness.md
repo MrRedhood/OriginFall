@@ -64,3 +64,12 @@ exposes the 21 native resource slots separately from the actual 2,368-ID
 OriginFall stock catalog; no automatic conversion, stock credit or native
 command. Keep full geometry, resource transactions, clock and persistence
 unified-authority gates open.
+
+[District chronology](originai_district_calendar_contract.md) fixes the
+existing opt-in synthetic district calendar/save seam and has actual native
+host regression evidence. Separate controlled and actual native suites are
+classified; no independent runner success is treated as native acceptance.
+The [actual terrain comparison](originai_local_coordinate_contract.md)
+demonstrates that 12 of 25 selected native chunk observations mismatch
+actual spherical wet/dry samples even for a matching seed and dry anchor.
+This is a sampled diagnostic, not a shared native terrain implementation.

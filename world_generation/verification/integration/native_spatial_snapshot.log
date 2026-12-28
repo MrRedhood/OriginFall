@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TERRAIN AUDIT compared_chunks=25 samples=125 mismatched=12 mixed_samples=0 atlas=d367c045b1cbddc4d29b1e11e05c886e7873b050eb069c6c920ffa8f8931f954 frame=0c7a0fe1cf14dd2efca2d402674e2a4ebc12b1c2409de631f8debe772841bab2
+NATIVE SPATIAL SNAPSHOT checks=103 failures=0

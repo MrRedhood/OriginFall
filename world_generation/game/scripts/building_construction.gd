@@ -24,6 +24,7 @@ const SAFE_NUMBER := 1000000000
 const ERA_ORDER := ["Stone Age","Neolithic","Copper Age","Bronze Age","Iron Age","Classical","Medieval","Industrial","Modern","Space Age","Far Future"]
 var _world
 var _daily_workforce:WeakRef
+var _district_tick_target := -1 # ephemeral owner-only dispatch guard
 signal campus_activity(id:String)
 var _stock
 var _defs: Dictionary = {}
@@ -63,6 +64,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 		previous=int(count)
 	_utility_service=null
 	_daily_workforce=null
+	_district_tick_target=-1
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
 	_records={};_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
@@ -514,9 +516,11 @@ func advance_budget(target_day:int,budget:int)->Dictionary:
 		else:
 			if _daily_workforce!=null:
 				var simulation=_daily_workforce.get_ref()
-				if simulation!=null:
-					var daily:Dictionary=simulation.tick()
-					if not daily.ok:return _result(false,"district_day_failed")
+				if simulation==null:return _result(false,"district_owner_missing")
+				_district_tick_target=int(p.day)
+				var daily:Dictionary=simulation.tick_calendar(self,_district_tick_target)
+				_district_tick_target=-1
+				if not daily.ok:return _result(false,"district_day_failed")
 			_day=int(p.day);_pending={}
 			work+=1
 	return _result(true,"",{"day":_day,"work":work,"pending":not _pending.is_empty() or _day<target_day})
@@ -861,5 +865,19 @@ func create_workforce(hub: Array, region: int, count: int, assets: Dictionary, s
 	return null
 
 ## The independent session retains the district. Advance exactly once per completed day.
-func follow_calendar(district:RefCounted)->void:
-	_daily_workforce=weakref(district) if district!=null else null
+# The attached workforce may not advance merely because a caller knows the
+# owner reference and target day. Only this active owner dispatch grants it.
+func permits_district_tick(district: RefCounted, target_day: int) -> bool:
+	return _district_tick_target==target_day and target_day==_day+1 and _daily_workforce!=null and _daily_workforce.get_ref()==district
+
+func follow_calendar(district:RefCounted)->bool:
+	if district==null:
+		_daily_workforce=null
+		return true
+	if _daily_workforce!=null and _daily_workforce.get_ref()!=district:
+		return false
+	if not district.bind_calendar(self,_day):
+		return false
+	_daily_workforce=weakref(district)
+	return true
+

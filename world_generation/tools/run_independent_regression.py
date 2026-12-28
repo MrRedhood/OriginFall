@@ -57,6 +57,7 @@ CORE = {
     "game/tests/verify_ecology_archive.gd": ("ARCHIVE_QA ", 360),
     "game/tests/verify_archive_lineage.gd": ("ARCHIVE_LINEAGE ", 240),
     "game/tests/verify_long_calendar.gd": ('"simulated_days":365', 600),
+    "game/tests/verify_originai_calendar_chronology.gd": ("DISTRICT_CALENDAR_FIX ", 240),
     "game/tests/verify_season_growth.gd": ("SEASON_QA ", 240),
     "game/tests/verify_solar.gd": ("SOLAR QA ", 60),
     "game/tests/verify_weather_visual.gd": ("WEATHER VISUAL ", 240),
@@ -155,7 +156,25 @@ EXCLUDED = {"tests/stub_world.gd", "tests/counting_plant_ecology.gd",
     "game/tests/benchmark_animal_proximity.gd",
             "tests/build_compatibility_manifest.gd", "tests/export_environment_gallery.gd",
             "tests/export_world_evidence.gd", "game/tests/repro_visible_maple.gd"}
-ALL = {**CORE, **SCENE}
+# Native workforce is an opt-in runtime built from OriginAI; the independent
+# app can be tested without it. Native suites remain explicitly classified and
+# run in --suite native or complete (never reported as passed by all-independent).
+NATIVE = {
+    "game/tests/verify_originai_workforce.gd": ("WORKFORCE_OK ", 300),
+    "game/tests/verify_originai_magic.gd": ("CAMPUS_OK ", 300),
+    "game/tests/verify_originai_full_session.gd": ("FULL_SESSION_DISTRICT_NATIVE ", 300),
+}
+INDEPENDENT = {**CORE, **SCENE}
+ALL = {**INDEPENDENT, **NATIVE}
+SUITES = {"all": INDEPENDENT, "core": CORE, "scene": SCENE, "native": NATIVE, "complete": ALL}
+NATIVE_FILES = ("native/workforce/workforce.gdextension",
+                "native/workforce/libworkforce.so", "native/workforce/liboriginai.so")
+
+def missing_native_files(project: Path, selected: list[str]) -> list[str]:
+    if not (set(selected) & set(NATIVE)):
+        return []
+    return [rel for rel in NATIVE_FILES if not (project/rel).is_file()
+            or (project/rel).stat().st_size <= 0]
 # Exact external developer evidence required by a suite, not app runtime.
 # Copy only this fixed file from the project's authorized repository sibling
 # into the isolated output sibling, and hash it with all other inputs.
@@ -278,7 +297,7 @@ def main() -> int:
     parser.add_argument("--project",required=True,type=Path,help="already staged Godot project, assets included")
     parser.add_argument("--godot",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path,help="new directory outside the input project")
-    parser.add_argument("--suite",choices=["all","core","scene"],default="all")
+    parser.add_argument("--suite",choices=list(SUITES),default="all",help="all = independent only; complete = independent + native (requires compiled host bridge)")
     parser.add_argument("--only",action="append",choices=sorted(ALL),help="choose explicit tests; repeat")
     parser.add_argument("--timeout-factor",type=float,default=1.0)
     parser.add_argument("--source-label",default="local staged snapshot (not immutable remote verification)")
@@ -292,11 +311,15 @@ def main() -> int:
         parser.error("staged project.godot and executable Godot required")
     if not 0.25<=args.timeout_factor<=4:
         parser.error("--timeout-factor must be within 0.25..4")
-    selected=list(dict.fromkeys(args.only or (CORE if args.suite=="core" else SCENE if args.suite=="scene" else ALL)))
+    selected=list(dict.fromkeys(args.only or SUITES[args.suite]))
+    missing_native=missing_native_files(project,selected)
+    if missing_native:
+        parser.error("native suite requires staged host bridge: "+", ".join(missing_native))
     output.mkdir(parents=True)
     summary={"schema":1,"source_label":args.source_label,"project":str(project),
              "godot":str(godot),"godot_sha256":sha256(godot),"selected":selected,
              "not_selected":sorted(set(ALL)-set(selected)),"excluded_helpers":sorted(EXCLUDED),
+             "native_not_selected":sorted(set(NATIVE)-set(selected)),"native_selected":sorted(set(NATIVE)&set(selected)),
              "results":[],"status":"in_progress","scope":"Linux host Godot; not Android runtime or FPS evidence"}
     result_path=output/"summary.json"
     write_json(result_path,summary)
@@ -356,9 +379,12 @@ def main() -> int:
         # A subset may pass, but report missing and unclassified full-suite
         # scripts explicitly. A full sweep cannot pass with incomplete coverage.
         ok=counts["pass"]==len(selected) and not summary["missing_selected"]
-        full=(set(selected)==set(ALL))
+        full= set(selected)==set(INDEPENDENT) or set(selected)==set(ALL)
         if full and (summary["missing_scripts"] or summary["unclassified_scripts"]):
             ok=False
+        summary["native_status"]=("not_run" if not summary["native_selected"] else
+                                  "pass" if not summary["native_not_selected"] and all(row["status"]=="pass" for row in summary["results"] if row["script"] in NATIVE)
+                                  else "selected_pass" if all(row["status"]=="pass" for row in summary["results"] if row["script"] in NATIVE) else "fail")
         summary["status"]="pass" if ok and full else "selected_pass" if ok else "fail"
         write_json(result_path,summary)
         return 0 if ok else 1

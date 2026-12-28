@@ -30,3 +30,36 @@ Spending builds strain. At 60 strain a surge drains reserves, disperses spirits 
 ## Android export preparation
 
 On Linux x86_64 install the Android NDK, CMake, and Rust targets aarch64-linux-android, armv7-linux-androideabi and x86_64-linux-android. Set ANDROID_NDK_HOME and GODOT, then run sh native/workforce/build_android.sh /path/to/OriginAI. This regenerates the editor descriptor with Android entries. Build and test on devices before shipping. Running build.sh again resets the descriptor to Linux only.
+
+## Attached district calendar and checkpoint v3
+
+Standalone synthetic district sessions continue using manual `tick()` and
+v1/v2 checkpoint compatibility. Attach explicitly through the independent
+construction owner; direct ticks on an attached district now refuse.
+Construction dispatches exactly one native daily step per committed local
+day, checking the actual native completed day before/after the call. The
+construction owner binding revision prevents a reused owner object from
+silently accepting a stale district. Wrong receipts fail closed rather than
+retrying a possibly advanced native day.
+
+Attached checkpoints v3 include local/native start day and exact completed
+owner/native day. Restore checks chronology alongside existing seed, route
+and workplace checks before replacing the session. Legacy attached v1/v2
+checkpoints are accepted only with a provable zero-offset chronology
+(native day == owner day). A late-start legacy save with no recorded offset
+cannot be reconstructed safely; preserve the original backup rather than
+inventing dates or silently resetting it. The v3 binding guards chronology;
+it is not a cryptographic same-day whole-world identity or unified inventory.
+The independent preview and synthetic native district still retain separate
+reserves and no automatic cross-crediting.
+
+On a staged Linux project, build the host bridge and run the three actual
+native regressions together:
+
+    python tools/run_independent_regression.py --project . --godot /path/to/godot --output /tmp/originfall-native-qa --suite native
+
+This explicit suite fails if the compiled extension is missing. Default
+`--suite all` is the existing independent app gate, and records native
+suites as not run. `--suite complete` requires both independent and native
+coverage. The controlled chronology regression is part of the independent
+core gate. Do not claim native success from the independent run.

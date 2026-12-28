@@ -70,6 +70,17 @@ class RunnerTest(unittest.TestCase):
         exact.unlink();exact.symlink_to(staged)
         with self.assertRaises(ValueError):
             runner.copy_external_evidence(project,self.dir/"out2",[script])
+    def test_optional_native_suite_is_explicit_and_requires_artifacts(self):
+        self.assertEqual(set(runner.SUITES["all"]),set(runner.INDEPENDENT))
+        self.assertEqual(set(runner.SUITES["complete"]),set(runner.ALL))
+        self.assertEqual(set(runner.SUITES["native"]),set(runner.NATIVE))
+        self.assertFalse(set(runner.NATIVE)&set(runner.INDEPENDENT))
+        self.assertIn("game/tests/verify_originai_calendar_chronology.gd",runner.CORE)
+        self.assertEqual(runner.missing_native_files(self.dir,list(runner.CORE)),[])
+        self.assertEqual(runner.missing_native_files(self.dir,list(runner.NATIVE)),list(runner.NATIVE_FILES))
+        for rel in runner.NATIVE_FILES:
+            f=self.dir/rel;f.parent.mkdir(parents=True,exist_ok=True);f.write_text("fixture")
+        self.assertEqual(runner.missing_native_files(self.dir,list(runner.NATIVE)),[])
     def test_raw_log_hash_and_diagnostics(self):
         r=self.result(["DONE","ERROR: unexpected","ERROR: unexpected"])
         self.assertEqual(r["unexpected_diagnostics"],{"ERROR: unexpected":2})

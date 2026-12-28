@@ -5,6 +5,7 @@ extends RefCounted
 const EXTENSION := "res://native/workforce/workforce.gdextension"
 var _session: Object
 var _owner: Object
+var _owner_revision := -1
 var _planet: Object
 var _seed: String
 var _hub: Array
@@ -14,6 +15,10 @@ var _positions := {}
 var _research := 0
 var _scan := true
 var _building_count := -1
+# Attached calendars have independent, explicit local/native starting days.
+var _calendar := {}
+const MAX_NATIVE_DAY := 10000000000000
+const MAX_OWNER_DAY := 40000000
 
 func _call_on(session: Object, payload: Dictionary) -> Dictionary:
 	var result: Variant = JSON.parse_string(session.call("request", JSON.stringify(payload)))
@@ -34,7 +39,7 @@ func _new_session() -> Object:
 	return ClassDB.instantiate("OriginAIWorkforce")
 
 func _bound() -> bool:
-	return is_instance_valid(_session) and is_instance_valid(_owner) and is_instance_valid(_planet) and str(_planet.world_seed) == _seed and _owner.matches_view_world(_planet)
+	return is_instance_valid(_session) and is_instance_valid(_owner) and is_instance_valid(_planet) and str(_planet.world_seed) == _seed and _owner.matches_view_world(_planet) and _owner.view_binding_revision()==_owner_revision
 
 func start(owner: Object, planet: Object, hub: Array, region: int, count: int, assets: Dictionary, stores: Dictionary) -> bool:
 	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or not _point(hub):
@@ -46,6 +51,7 @@ func start(owner: Object, planet: Object, hub: Array, region: int, count: int, a
 	if not result.ok:
 		return false
 	_owner = owner
+	_owner_revision = owner.view_binding_revision()
 	_planet = planet
 	_seed = str(planet.world_seed)
 	_hub = hub.duplicate()
@@ -147,7 +153,60 @@ func advertise(id: String, role: int, places: int, via: Array = []) -> bool:
 	_sites[id] = {"path":path.duplicate(true),"definition":b.definition_id,"open":true}
 	return true
 
+# Native workforce day crosses the JSON ABI as canonical decimal text.
+func _day_value(value: Variant) -> int:
+	if not value is String or value.is_empty() or value.length()>14 or not value.is_valid_int():
+		return -1
+	var day: int = value.to_int()
+	return day if day>=0 and day<=MAX_NATIVE_DAY and str(day)==value else -1
+
+func _owner_day_value(value: Variant) -> int:
+	if not (value is int or value is float) or not is_finite(float(value)) or value<0 or value>MAX_OWNER_DAY or floorf(float(value))!=float(value):
+		return -1
+	return int(value)
+
+func _native_day() -> int:
+	var current := _call_on(_session,{"op":"view","offset":0,"limit":1})
+	return _day_value(current.get("day")) if current.ok else -1
+
+func _calendar_expected(owner_day: int) -> int:
+	if _calendar.is_empty() or owner_day<_calendar.owner_start:
+		return -1
+	var expected: int = _calendar.native_start + owner_day-_calendar.owner_start
+	return expected if expected<=MAX_NATIVE_DAY else -1
+
+## Explicit attachment: a manually stepped district can begin a new local
+## calendar anchor, but a previously bound district may not be re-anchored.
+func bind_calendar(owner: Object, owner_day: int) -> bool:
+	if not _bound() or owner!=_owner or owner_day!=_owner.current_day() or owner_day<0 or owner_day>MAX_OWNER_DAY:
+		return false
+	var native_day:=_native_day()
+	if native_day<0:
+		return false
+	if not _calendar.is_empty():
+		return native_day==_calendar_expected(owner_day)
+	_calendar={"owner_start":owner_day,"native_start":native_day}
+	return true
+
+func tick_calendar(owner: Object, target_day: int) -> Dictionary:
+	if not _bound() or owner!=_owner or _calendar.is_empty() or target_day!=_owner.current_day()+1 or target_day>MAX_OWNER_DAY or not owner.permits_district_tick(self,target_day):
+		return {"ok":false,"error":"Invalid attached district calendar target"}
+	var expected:=_calendar_expected(_owner.current_day())
+	if expected<0 or _native_day()!=expected:
+		return {"ok":false,"error":"District calendar mismatch"}
+	var result:=_tick()
+	if not result.ok:
+		return result
+	if _day_value(result.get("day"))!=expected+1:
+		return {"ok":false,"error":"Native district returned a mismatched day"}
+	return result
+
 func tick() -> Dictionary:
+	if not _calendar.is_empty():
+		return {"ok":false,"error":"Attached district must advance through construction calendar"}
+	return _tick()
+
+func _tick() -> Dictionary:
 	if not _bound():
 		return {"ok":false}
 	for id in _sites:
@@ -206,13 +265,31 @@ func residents(offset: int, limit: int) -> Dictionary:
 func checkpoint() -> Dictionary:
 	if not _bound():
 		return {}
+	var calendar_data: Dictionary = {}
+	if not _calendar.is_empty():
+		var owner_day: int = _owner.current_day()
+		var expected:=_calendar_expected(owner_day)
+		if expected<0 or _native_day()!=expected:
+			return {}
+		calendar_data={"owner_start":_calendar.owner_start,
+			"native_start":str(_calendar.native_start),
+			"owner_day":owner_day,"native_day":str(expected)}
 	var saved := _call_on(_session,{"op":"save"})
 	if not saved.ok:
 		return {}
-	return {"version":2,"seed":_seed,"hub":_hub.duplicate(),"sites":_sites.duplicate(true),"hex":saved.hex}
+	var result: Dictionary = {"version":2,"seed":_seed,"hub":_hub.duplicate(),"sites":_sites.duplicate(true),"hex":saved.hex}
+	if not calendar_data.is_empty():
+		result.version=3
+		result.calendar=calendar_data
+	return result
 
-func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
-	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or data.get("version") not in [1,2] or data.get("seed") != str(planet.world_seed):
+func restore(owner: Object, planet: Object, data: Dictionary, require_calendar: bool = false) -> bool:
+	# JSON.parse produces numeric floats. Normalize only whole finite numbers,
+	# not bools, strings, or malformed fractional schema versions.
+	var version:=_owner_day_value(data.get("version"))
+	if _session != null or owner == null or planet == null or not owner.matches_view_world(planet) or version not in [1,2,3] or data.get("seed") != str(planet.world_seed):
+		return false
+	if version<3 and data.has("calendar"):
 		return false
 	if not data.get("hub") is Array or not _point(data.hub) or not data.get("sites") is Dictionary or not data.get("hex") is String:
 		return false
@@ -222,6 +299,27 @@ func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
 	var view := _call_on(candidate,{"op":"view","offset":0,"limit":1})
 	if not view.ok or view.get("seed") != str(planet.world_seed):
 		return false
+	var next_calendar: Dictionary = {}
+	var native_day:=_day_value(view.get("day"))
+	if native_day<0:
+		return false
+	if version==3:
+		var calendar: Variant = data.get("calendar")
+		if not calendar is Dictionary or calendar.size()!=4:
+			return false
+		var owner_start:=_owner_day_value(calendar.get("owner_start"))
+		var owner_day:=_owner_day_value(calendar.get("owner_day"))
+		var native_start:=_day_value(calendar.get("native_start"))
+		if owner_start<0 or owner_day<owner_start or owner_day!=owner.current_day() or native_start<0 or _day_value(calendar.get("native_day"))!=native_day or native_start+owner_day-owner_start!=native_day:
+			return false
+		next_calendar={"owner_start":owner_start,"native_start":native_start}
+	elif require_calendar:
+		# Legacy attached saves do not store their late-start offset.
+		# Only zero-offset legacy chronology is provable under the old
+		# start-at-native-day-zero rule; never silently invent an offset.
+		if native_day!=owner.current_day() or native_day>MAX_OWNER_DAY:
+			return false
+		next_calendar={"owner_start":0,"native_start":0}
 	var checked := {}
 	var positions := {}
 	for post in view.posts:
@@ -245,16 +343,18 @@ func restore(owner: Object, planet: Object, data: Dictionary) -> bool:
 					return false
 			restored.open = available
 			checked[id] = restored
-	if data.version==2 and checked.size() != data.sites.size():
+	if version>=2 and checked.size() != data.sites.size():
 		return false
 	_session = candidate
 	_owner = owner
+	_owner_revision = owner.view_binding_revision()
 	_planet = planet
 	_seed = data.seed
 	_hub = data.hub.duplicate()
 	_sites = checked
 	_positions = positions
 	_research = int(view.magic.research)
+	_calendar = next_calendar
 	return true
 
 ## A surveyed road graph. Junctions are lat/lon pairs in radians, including
@@ -291,3 +391,4 @@ func advertise_by_road(id: String, role: int, places: int, junctions: Array, edg
 	for i in range(1,route.size()-1):
 		via.append(junctions[route[i]])
 	return advertise(id,role,places,via)
+

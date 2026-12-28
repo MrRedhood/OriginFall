@@ -1,0 +1,63 @@
+{
+  "originfall_source_base": "2b81786c9487cd5ea452e1360cb51dd95f893cb5 plus chronology patch",
+  "originai_source": "ad740b210c5d82285621ce61ac91394a8c261727",
+  "scope": "staged exact-source subset, not complete independent app test sweep",
+  "status": "selected_pass",
+  "native_status": "pass",
+  "selected": [
+    "game/tests/verify_originai_calendar_chronology.gd",
+    "game/tests/verify_originai_workforce.gd",
+    "game/tests/verify_originai_magic.gd",
+    "game/tests/verify_originai_full_session.gd"
+  ],
+  "counts": {
+    "pass": 4
+  },
+  "missing_selected": [],
+  "missing_full_suite_scripts": 117,
+  "unclassified_scripts": [],
+  "input_manifest_sha256": "e6b727b2a864e19c4fb83c4c01e541f4097cf181ef998b722cabbf87aaeba22f",
+  "import_status": "pass",
+  "results": [
+    {
+      "script": "game/tests/verify_originai_calendar_chronology.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_seconds": 1.025,
+      "log_sha256": "67806fa3f19bd90d368a2911beffa286c40a325bc219be6a268fbfaf32c9a254",
+      "nonzero_failure_counters": [],
+      "unexpected_diagnostics": {},
+      "receipt": "runner_01-verify_originai_calendar_chronology.log"
+    },
+    {
+      "script": "game/tests/verify_originai_workforce.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_seconds": 1.703,
+      "log_sha256": "694ed273f3f331616dbe4fbfe3c3d9d6e2c7f998fa3da2090768a8e032ee9194",
+      "nonzero_failure_counters": [],
+      "unexpected_diagnostics": {},
+      "receipt": "runner_02-verify_originai_workforce.log"
+    },
+    {
+      "script": "game/tests/verify_originai_magic.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_seconds": 1.489,
+      "log_sha256": "993edb449a770b55ec89d8428ebed1ee5585f63ad460c157e0fea4ea5d2e3d4d",
+      "nonzero_failure_counters": [],
+      "unexpected_diagnostics": {},
+      "receipt": "runner_03-verify_originai_magic.log"
+    },
+    {
+      "script": "game/tests/verify_originai_full_session.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_seconds": 10.174,
+      "log_sha256": "6dfd58833d3a0147384a1730fe1b0c689eb9e78173a03bb903a87b7aad08021e",
+      "nonzero_failure_counters": [],
+      "unexpected_diagnostics": {},
+      "receipt": "runner_04-verify_originai_full_session.log"
+    }
+  ]
+}

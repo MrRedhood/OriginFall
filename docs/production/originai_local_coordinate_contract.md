@@ -75,3 +75,31 @@ world/clock/save authority and multi-frame travel. Never silently render a
 land traversal through a lake or fabricate a common world from matching seed
 strings. Larger geographic extents and planetary LOD require separate
 designed semantics. Physical Android performance remains unverified.
+
+### Actual native versus spherical terrain diagnostic
+
+Host-only `native/integration/verify_spatial_snapshot.c` was compiled
+against the exact OriginAI ad740b2 rebuilt release and its public v20 headers.
+It created an explicit synthetic test world at seed 42891, performed actual
+wood gathering and an owned deposit, captured both resource arrays for the
+entity and settlement, and selected a bounded page of 25 actual native chunks
+(12 impassable water chunks, 13 native land chunks) from 103 bounded queries.
+The before/after capture state hash matched exactly. The retained
+`verification/integration/native_spatial_snapshot.json` is real native
+output, not generated mock data. `character_qa/verify_native_spatial_snapshot.gd`
+generated the actual same-seed OriginFall planet and a dry grassland anchor;
+using the verified local frame, it compared five actual OriginFall cell centres
+per native chunk (125 samples). All 125 happened to be dry in that local area:
+**12 of the 25 selected native chunk observations contradicted the OriginFall
+wet/dry surface**. This is a deliberately selected diagnostic page, not a
+representative planetary mismatch rate. Its 103 Godot checks passed and it
+never authorizes movement or declares terrain equivalence. See
+`verification/integration/native_spatial_terrain_audit.json` and
+`native_spatial_snapshot.log`. The mismatch is genuine evidence that even
+an equal seed and compatible local scale do not align the two world generators.
+
+A future native terrain authority needs actual versioned cell-level access
+or a common world generator; chunk-wide overrides alone cannot represent
+narrow watercourses and mixed surfaces correctly. Do not overwrite native
+chunk data from these sampled observations or treat sampled agreement as
+global navigation validity.

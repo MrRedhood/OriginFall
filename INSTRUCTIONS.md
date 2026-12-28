@@ -1042,3 +1042,5 @@ Use [citizen visual status](docs/assets/citizen_visual_status.md) and [OriginAI 
 
 ## Native presentation follow-up
 Use [local geographic frame](docs/production/originai_local_coordinate_contract.md), [native resource projection](docs/production/originai_resource_view_contract.md), and [citizen handoff](docs/production/originai_citizen_visual_contract.md). These are bounded read-only components, not a unified world or economy. Never use matching names or seed strings to assume equal terrain/ownership; no global projection or invented conversions. All 126 validated character primaries have exact source and LOD entries; unsupported stages/species remain unbound.
+
+- [District calendar binding](docs/production/originai_district_calendar_contract.md): attached native workforce must advance only through its verified construction owner. Keep v3 checkpoint anchors, fail safely on unknown legacy late-start chronology and never cross-credit separate stores. Run the explicit native suite on a staged compiled bridge; independent tests alone do not establish native success.

@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SAVE_QA loading actual reference atlas
+SAVE_RECOVERY_QA tested=55 errors=0 actual_tree=PLANT:20261227:50718072:40507732 actual_units=240 loose=10 first_sha=538e9d7af5f5f1727f4f738cb888f7ef094551045a59d732ed73ad4cdbaf87e2 second_sha=21f7a21a89d9f189c8d60239ef78adb2d93c2b147b0d18f6f5a1565c5143e66e

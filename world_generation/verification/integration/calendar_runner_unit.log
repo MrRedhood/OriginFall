@@ -1,0 +1,13 @@
+test_clean_pass_requires_marker_and_exit (__main__.RunnerTest.test_clean_pass_requires_marker_and_exit) ... ok
+test_expected_fixture_requires_exact_counts (__main__.RunnerTest.test_expected_fixture_requires_exact_counts) ... ok
+test_explicit_external_evidence_isolated_and_hashed (__main__.RunnerTest.test_explicit_external_evidence_isolated_and_hashed) ... ok
+test_nonzero_failure_counters_fail (__main__.RunnerTest.test_nonzero_failure_counters_fail) ... ok
+test_optional_native_suite_is_explicit_and_requires_artifacts (__main__.RunnerTest.test_optional_native_suite_is_explicit_and_requires_artifacts) ... ok
+test_raw_log_hash_and_diagnostics (__main__.RunnerTest.test_raw_log_hash_and_diagnostics) ... ok
+test_unexpected_diagnostics_fail_even_exit_zero (__main__.RunnerTest.test_unexpected_diagnostics_fail_even_exit_zero) ... ok
+test_xdg_isolated_and_deadline_real (__main__.RunnerTest.test_xdg_isolated_and_deadline_real) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.070s
+
+OK

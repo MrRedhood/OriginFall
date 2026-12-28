@@ -83,7 +83,9 @@ func start_district(hub:Array, region:int, residents:int, assets:Dictionary, sto
 	if not ready or district!=null or construction.pending_work():return false
 	district=construction.create_workforce(hub,region,residents,assets,stores)
 	if district==null:return false
-	construction.follow_calendar(district)
+	if not construction.follow_calendar(district):
+		district=null
+		return false
 	return true
 
 func ensure_gathering(ecology)->bool:
@@ -646,7 +648,8 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if data.has("district"):
 		if not data.district is Dictionary:return {}
 		next_district=preload("res://game/scripts/originai_workforce.gd").new()
-		if not next_district.restore(next_construction,world,data.district):return {}
+		if not next_district.restore(next_construction,world,data.district,true):return {}
+		if not next_construction.follow_calendar(next_district):return {}
 	return {"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
@@ -658,7 +661,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;cultivation=validated.cultivation
 	district=validated.get("district")
-	construction.follow_calendar(district)
+	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation
@@ -687,3 +690,4 @@ func restore_previous(path:String)->Dictionary:
 	_recovery_path=path;_recovery_previous_hash=previous.token;_recovery_current_token=current.token
 	_status("loaded_previous","Previous known-good generation restored; normal save will not overwrite damaged current",{"restore_generation":"previous","previous_available":true,"current":current.code,"can_save_recovered":current.token!="" and current.code not in ["world_mismatch","unsupported_schema"]})
 	return _apply_restored(previous.validated,"previous")
+

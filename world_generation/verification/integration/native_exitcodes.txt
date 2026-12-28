@@ -1,0 +1,3 @@
+workforce_exit=0
+magic_exit=0
+full_session_exit=0
