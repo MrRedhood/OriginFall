@@ -1,0 +1,7 @@
+# Core22 optimistic Stone Age stock/station closure
+
+This is a static dependency diagnostic, not gameplay availability or a test of every recipe on one seed. The audit reads exact current Stone Age entitlement, actual plant access mappings, existing finite loose source IDs plus the five new conditional caldera surface IDs, and real station construction/operation definitions. It respects exact input and technology gates but ignores quantity, time, travel, geography co-location, tool and labor conditions. No inventory or technology is granted by this developer report.
+
+Core22: 476 total catalog recipes, 96 Stone Age rows, **35** optimistic current graph-reachable routes (Core18: 23), 61 outside this closure, 49 potential base resource IDs, 64 potential stock IDs after outputs, 11 graph-connected building definitions. Among the 61 excluded routes, 56 have missing source paths, 32 have locked technologies and 24 unavailable/locked stations (overlapping categories). The 12 genuinely implemented new recipes and finite surface routes have separate actual gameplay/conservation tests; the closure itself is not proof that arbitrary users can gather all inputs on their current seed. Named ore deposits are still read-only. The new caldera sources are finite eligible loose surface material, not ore mining or real geological extraction instructions.
+
+Run `python world_generation/verification/overnight/stone_age_access_core22/audit_stone_age_closure.py world_generation`. The input SHA hashes pin the exact Core22 candidate. Old Core18 report remains immutable.

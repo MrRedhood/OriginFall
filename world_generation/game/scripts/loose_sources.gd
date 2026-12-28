@@ -2,10 +2,13 @@ class_name OriginFallLooseSources
 extends RefCounted
 ## Sparse finite accessible surface material, raw freshwater and detached
 ## branch litter. Not ore reserves, whole river volume or actual hydrology.
-const SCHEMA:=3
+const SCHEMA:=4
+const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
 const LEGACY_SCHEMA:=1
 const REED_CHOICES=["common_reed_fiber","common_reed_culm","common_reed"]
+const CALDERA_CHOICES=["andesite","pumice","rhyolite","scoria","tuff"]
+const CALDERA_DAILY_LIMIT:=3
 const API_VERSION:=1
 const CELL_M:=32.0
 const REACH_M:=160.0
@@ -28,6 +31,8 @@ func _init(source_ecology,stock_backend)->void:
 	world=ecology.world
 	if world==null or not production.catalog.valid:return
 	for id in ["cobble","river_pebble","river_gravel","river_sand","alluvial_clay","basalt","limestone","river_freshwater","lake_freshwater","oak_branch","oak_leaf","willow_branch","willow_twig","common_reed_fiber","common_reed_culm","common_reed","bamboo_culm"]:
+		if not production.catalog.has_resource(id):return
+	for id in CALDERA_CHOICES:
 		if not production.catalog.has_resource(id):return
 	clock=int(ecology.tick)/int(ecology.DAY_TICKS);valid=true
 
@@ -83,12 +88,21 @@ func _site_definition(row:int,col:int)->Dictionary:
 		if shape in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and _near_river(lat,lon):
 			resource=["river_pebble","river_gravel","river_sand","alluvial_clay"][mini(3,floori(n*4))]
 		elif shape==16:resource="basalt"
+		# A previously unassigned terrestrial caldera cell contains one
+		# seeded loose volcanic material. Never mint multiple resources
+		# from the same physical surface or from a visual deposit marker.
+		elif shape==17:
+			resource=CALDERA_CHOICES[mini(CALDERA_CHOICES.size()-1,floori(n*CALDERA_CHOICES.size()))]
+			kind="surface_geology"
 		elif shape==19:resource="limestone"
 		elif shape in [3,9,12,20,27]:resource="cobble"
 	if resource.is_empty():return {}
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
-	return {"id":source_id,"kind":kind,"resource_id":resource,"lat":lat,"lon":lon,"capacity":capacity,"interval":interval,"rate":rate,"plant_id":"","evidence":"Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"}
+	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
+	if kind=="surface_geology":
+		evidence="Actual volcanic caldera ground; hand-accessible game stock only. Maximum three units per site per game day; no regeneration, excavation or ore reserves."
+	return {"id":source_id,"kind":kind,"resource_id":resource,"lat":lat,"lon":lon,"capacity":capacity,"interval":interval,"rate":rate,"plant_id":"","evidence":evidence}
 
 static func plant_resource_ids(asset:String)->Array[String]:
 	match asset:
@@ -184,7 +198,13 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false)->Dicti
 	if d.kind=="water" and not _water_open(d,clock):return {"ready":false,"reason":"Freshwater unavailable at current local conditions"}
 	var room:int=production.MAX_STOCK-production.available(d.resource_id)
 	if count<=0 or room<=0:return {"ready":false,"reason":"Source exhausted or destination full"}
-	var q:=d.duplicate(true);q.ready=true;q.reason="";q.available=mini(count,room);q.stock=count;q.resource_name=meta.name;q.distance_m=dist;q.pool_id=pool_id
+	var available:=mini(count,room)
+	if d.kind=="surface_geology":
+		var row:Dictionary=sites.get(pool_id,{})
+		var taken:int=int(row.get("daily_taken",0)) if int(row.get("last_day",-1))==clock else 0
+		available=mini(available,CALDERA_DAILY_LIMIT-taken)
+		if available<=0:return {"ready":false,"reason":"Today's site collection limit reached; wait for next game day"}
+	var q:=d.duplicate(true);q.ready=true;q.reason="";q.available=available;q.stock=count;q.resource_name=meta.name;q.distance_m=dist;q.pool_id=pool_id
 	return q
 
 func _water_open(d:Dictionary,day:int)->bool:
@@ -222,6 +242,10 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false)-
 		if created:sites.erase(pool_id);renewable_ids.erase(pool_id)
 		else:row.remaining=int(row.remaining)+qty;row.consumed=int(row.consumed)-qty
 		return _fail("Destination declined; source unchanged")
+	if q.kind=="surface_geology":
+		# Commit the daily counter only after the destination accepted stock.
+		row.daily_taken=(int(row.get("daily_taken",0)) if int(row.last_day)==clock else 0)+qty
+		row.last_day=clock
 	var rec:Dictionary={"request_id":request_id,"receipt_id":receipt_id,"source_id":id,"pool_id":pool_id,"resource_id":q.resource_id,"units":qty,"day":clock,"production_hour":int(production.clock)}
 	receipts[request_id]=rec
 	var result:=rec.duplicate(true);result.ok=true;result.replayed=false
@@ -290,7 +314,7 @@ func _possible_renewable_history(row:Dictionary,day_consumed:Dictionary)->bool:
 	return int(row.remaining)<=remaining
 
 func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)->bool:
-	if not valid or (s.get("schema")!=SCHEMA and s.get("schema")!=REED_POOL_SCHEMA and s.get("schema")!=LEGACY_SCHEMA) or s.get("api")!=API_VERSION or s.get("world_seed")!=str(world.world_seed) or not s.get("sites") is Dictionary or not s.get("receipts") is Dictionary or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary:return false
+	if not valid or (s.get("schema")!=SCHEMA and s.get("schema")!=BAMBOO_SCHEMA and s.get("schema")!=REED_POOL_SCHEMA and s.get("schema")!=LEGACY_SCHEMA) or s.get("api")!=API_VERSION or s.get("world_seed")!=str(world.world_seed) or not s.get("sites") is Dictionary or not s.get("receipts") is Dictionary or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary:return false
 	var life_day:int=int(life_save.get("tick",-1))/int(ecology.DAY_TICKS)
 	if not _whole(s.get("clock"),0,life_day) or typeof(s.get("pending"))!=TYPE_BOOL or s.sites.size()>MAX_SITES or s.receipts.size()>MAX_RECEIPTS:return false
 	var renewable:Array[String]=[];var totals:Dictionary={};var seen:Dictionary={};var consumed_by_day:Dictionary={}
@@ -298,7 +322,8 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if not id is String or _pool_id(id)!=id:return false
 		var row=s.sites[id];var expected:=_definition(id,life_save.plant_locations)
 		if not row is Dictionary or expected.is_empty() or not row.get("definition") is Dictionary:return false
-		if expected.kind=="plant_cutting" and s.schema!=SCHEMA:return false
+		if expected.kind=="plant_cutting" and s.schema!=BAMBOO_SCHEMA and s.schema!=SCHEMA:return false
+		if expected.kind=="surface_geology" and s.schema!=SCHEMA:return false
 		var defn:Dictionary=row.definition
 		for key in ["id","kind","resource_id","plant_id","evidence"]:
 			if defn.get(key)!=expected[key]:return false
@@ -308,6 +333,9 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 			if typeof(defn.get(key)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(float(defn[key])) or absf(float(defn[key])-float(expected[key]))>0.000000000001:return false
 		if not _whole(row.get("initial"),int(expected.capacity),int(expected.capacity)) or not _whole(row.get("remaining"),0,int(expected.capacity)) or not _whole(row.get("regenerated"),0,1000000000) or not _whole(row.get("consumed"),0,1000000000) or not _whole(row.get("registered_day"),0,int(s.clock)) or not _whole(row.get("last_day"),int(row.registered_day),int(s.clock)+(1 if s.pending else 0)):return false
 		if int(row.initial)+int(row.regenerated)-int(row.consumed)!=int(row.remaining):return false
+		if expected.kind=="surface_geology":
+			if not _whole(row.get("daily_taken"),1,CALDERA_DAILY_LIMIT) or int(row.last_day)>int(s.clock):return false
+		elif row.has("daily_taken"):return false
 		if expected.interval>0:renewable.append(id)
 		elif row.regenerated!=0:return false
 		if expected.interval>0 and int(row.regenerated)>int(expected.rate)*floori(float(int(row.last_day)-int(row.registered_day))/int(expected.interval)):return false
@@ -315,7 +343,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		var r=s.receipts[id]
 		if not id is String or not _request_ok(id) or not r is Dictionary or r.get("request_id")!=id or r.get("receipt_id")!=_receipt_id(id) or not r.get("source_id") is String:return false
 		var pool_id:=_pool_id(r.source_id)
-		if not s.sites.has(pool_id) or (s.schema==LEGACY_SCHEMA and (pool_id!=r.source_id or r.has("pool_id"))) or ((s.schema==SCHEMA or s.schema==REED_POOL_SCHEMA) and r.get("pool_id")!=pool_id):return false
+		if not s.sites.has(pool_id) or (s.schema==LEGACY_SCHEMA and (pool_id!=r.source_id or r.has("pool_id"))) or ((s.schema==SCHEMA or s.schema==BAMBOO_SCHEMA or s.schema==REED_POOL_SCHEMA) and r.get("pool_id")!=pool_id):return false
 		var d:Dictionary=s.sites[pool_id].definition
 		var requested:Dictionary=d if r.source_id==pool_id else _definition(r.source_id,life_save.plant_locations)
 		if requested.is_empty() or r.get("resource_id")!=requested.get("resource_id") or not _whole(r.get("units"),1,int(d.capacity)) or not _whole(r.get("day"),int(s.sites[pool_id].registered_day),int(s.clock)) or not _whole(r.get("production_hour"),0,int(stock_save.get("clock",-1))):return false
@@ -323,7 +351,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false
 		seen[r.receipt_id]=true;totals[pool_id]=int(totals.get(pool_id,0))+int(r.units)
-		if int(d.interval)>0:
+		if int(d.interval)>0 or d.kind=="surface_geology":
 			if not consumed_by_day.has(pool_id):consumed_by_day[pool_id]={}
 			var by_day:Dictionary=consumed_by_day[pool_id]
 			var day:=int(r.day)
@@ -331,6 +359,13 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 	for id in s.sites:
 		if int(totals.get(id,0))!=int(s.sites[id].consumed):return false
 		if int(s.sites[id].definition.interval)>0 and not _possible_renewable_history(s.sites[id],consumed_by_day.get(id,{})):return false
+		if s.sites[id].definition.kind=="surface_geology":
+			var row:Dictionary=s.sites[id];var by_day:Dictionary=consumed_by_day.get(id,{})
+			if by_day.is_empty():return false
+			var days:Array=by_day.keys();days.sort()
+			if int(days.front())!=int(row.registered_day) or int(days.back())!=int(row.last_day) or int(by_day[days.back()])!=int(row.daily_taken):return false
+			for day in days:
+				if int(by_day[day])>CALDERA_DAILY_LIMIT:return false
 	for key in stock_save.external:
 		if str(key).begins_with("loose:") and not seen.has(key):return false
 	renewable.sort()
@@ -351,6 +386,7 @@ func restore(s:Dictionary)->bool:
 	for id in sites:
 		sites[id].definition=_definition(id,ecology.plant_locations)
 		for k in ["initial","remaining","regenerated","consumed","registered_day","last_day"]:sites[id][k]=int(sites[id][k])
+		if sites[id].definition.kind=="surface_geology":sites[id].daily_taken=int(sites[id].daily_taken)
 		if sites[id].definition.interval>0:renewable_ids.append(id)
 	for id in receipts:
 		receipts[id].pool_id=_pool_id(receipts[id].source_id)

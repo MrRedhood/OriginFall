@@ -21,7 +21,11 @@ def main():
   v=(repo/path,e['sha256'])
   if name in mapping:assert mapping[name]==v
   mapping[name]=v
- assert len(mapping)>=60 and len(mapping)<=60+len(variants)
+ # Count the actual checked adult pack paths: the original 60-pack
+ # assertion predates the verified 156-model fauna expansion. Each
+ # juvenile may add at most one pack; all exact paths/hashes remain checked.
+ adult_pack_count=len({e["repository_path"] for e in registry["animals"].values()})
+ assert adult_pack_count<=len(mapping)<=adult_pack_count+len(variants)
  def sha(path):
   h=hashlib.sha256()
   with path.open('rb') as f:

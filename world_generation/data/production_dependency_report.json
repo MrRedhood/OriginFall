@@ -1,6 +1,6 @@
 {
-  "recipe_count": 464,
-  "unique_products": 332,
+  "recipe_count": 476,
+  "unique_products": 339,
   "required_external_stock_ids": [
     "aetherstone",
     "african_mahogany_log",
@@ -65,7 +65,6 @@
     "coconut_husk",
     "common_carp_meat",
     "common_reed",
-    "common_reed_culm",
     "conglomerate",
     "coquina_rough_block",
     "cotton_boll",
@@ -416,5 +415,5 @@
     }
   ],
   "cycles": [],
-  "uncovered_resource_count": 2036
+  "uncovered_resource_count": 2029
 }

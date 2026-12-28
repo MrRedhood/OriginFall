@@ -1,5 +1,5 @@
 extends SceneTree
-const ANCESTORS={"res://tests/fixtures/production_catalog_364.json":[364,"032a1f127a2531c7b76b74d6687bc2ccf9519533e9c7d968f69ffd6eb7f3b20e"],"res://tests/fixtures/production_catalog_457.json":[457,"389a5a40d7d250843e6fe6a47c209342ffcc2e9e1e731e5b4bb63aa296cddafb"],"res://tests/fixtures/production_catalog_461.json":[461,"64a1afe52c90fe22408774aa720a9c556f7b9c3548aaf85157219b6235b1fdca"]}
+const ANCESTORS={"res://tests/fixtures/production_catalog_364.json":[364,"032a1f127a2531c7b76b74d6687bc2ccf9519533e9c7d968f69ffd6eb7f3b20e"],"res://tests/fixtures/production_catalog_457.json":[457,"389a5a40d7d250843e6fe6a47c209342ffcc2e9e1e731e5b4bb63aa296cddafb"],"res://tests/fixtures/production_catalog_461.json":[461,"64a1afe52c90fe22408774aa720a9c556f7b9c3548aaf85157219b6235b1fdca"],"res://tests/fixtures/production_catalog_464.json":[464,"75566e7d4061767d5a18ff68d987c4046d02088a81980f208b32ece54c9f8007"]}
 const OUT="res://data/production_compatibility.json"
 const FIELDS=["id","name","inputs","outputs","loss_units","era","tech","workstation","min_hours","labor_hours","max_workers"]
 func _semantic(r:Dictionary)->Dictionary:

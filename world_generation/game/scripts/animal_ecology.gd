@@ -173,12 +173,23 @@ func population_summary()->Dictionary:
 			if a.carcass_remaining==0:terminal_resident+=1
 	return {"resident_records":entities.size(),"living_records":live,"living_individuals":live_individuals,"terminal_resident":terminal_resident,"carcass_units":carcass_units,"archived_terminal":archive.actors.size(),"archived_individuals":archive.dead_individuals,"historical_entities":entities.size()+archive.actors.size(),"resident_patches":patches.size(),"retired_empty_patches":archive.patches.size(),"historical_patches":patches.size()+archive.patches.size(),"archive_bytes":archive.packed_bytes,"plant_records":plant_locations.size()}
 
-func _terminal_actor(a:Dictionary)->bool:
-	if not (a.get("alive")==false and a.get("health")==0 and a.get("action")=="dead" and a.get("carcass_remaining")==0 and typeof(a.get("carcass_created")) in [TYPE_INT,TYPE_FLOAT] and a.carcass_created>0 and a.get("carcass_consumed")==a.carcass_created and a.get("death_reason") is String and not a.death_reason.is_empty()):return false
-	if not profiles.has(a.get("species_id")) or typeof(a.get("represented_count")) not in [TYPE_INT,TYPE_FLOAT] or int(a.represented_count)!=a.represented_count or a.represented_count<1 or a.represented_count>12:return false
+## One authoritative capacity calculation for death, resident restore and
+## terminal archive validation. Abstract game units, not physical mass.
+func _carcass_capacity(a:Dictionary)->int:
 	var pr:Dictionary=profiles[a.species_id]
-	var expected:=maxi(1,int(pr.mass*(.5 if a.get("life_stage")=="juvenile" else 1.0)*8*int(a.represented_count)))
-	return int(a.carcass_created)==expected and a.carcass_created==expected
+	return maxi(1,int(pr.mass*(.5 if a.life_stage=="juvenile" else 1.0)*8*int(a.represented_count)))
+
+func _carcass_valid(a:Dictionary)->bool:
+	if not a.get("alive") is bool or not profiles.has(a.get("species_id")) or not _valid_care_integer(a.get("represented_count"),12) or int(a.represented_count)<1:return false
+	var capacity:=_carcass_capacity(a)
+	for field in ["carcass_created","carcass_consumed","carcass_remaining"]:
+		if not _valid_care_integer(a.get(field),capacity):return false
+	if a.alive:
+		return a.health>0 and a.action!="dead" and not a.has("death_reason") and a.carcass_created==0 and a.carcass_consumed==0 and a.carcass_remaining==0
+	return a.health==0 and a.action=="dead" and a.get("death_reason") is String and not a.death_reason.is_empty() and int(a.carcass_created)==capacity and int(a.carcass_consumed)+int(a.carcass_remaining)==capacity
+
+func _terminal_actor(a:Dictionary)->bool:
+	return _carcass_valid(a) and not a.alive and a.carcass_remaining==0
 
 func _empty_patch(row:Dictionary)->bool:
 	return row.plant_ids.is_empty() and row.plankton==0 and row.plankton_initial==0 and row.plankton_capacity==0 and row.plankton_regenerated==0 and row.plankton_consumed==0 and (not occupants.has(row.key) or occupants[row.key].is_empty())
@@ -539,8 +550,7 @@ func _prey_ok(p:Dictionary,q:Dictionary,a:Dictionary,b:Dictionary)->bool:
 func _kill(a:Dictionary,reason:String)->void:
 	if not a.alive:return
 	a.alive=false;a.health=0;a.action="dead";a.goal_id=""
-	var pr:Dictionary=profiles[a.species_id]
-	a.carcass_created=maxi(1,int(pr.mass*(.5 if a.life_stage=="juvenile" else 1.0)*8*maxi(1,int(a.represented_count))))
+	a.carcass_created=_carcass_capacity(a)
 	a.carcass_remaining=a.carcass_created;a.carcass_consumed=0;a.death_reason=reason
 	event_counts.deaths+=a.represented_count
 
@@ -1233,7 +1243,7 @@ func restore(data:Dictionary)->bool:
 		if not is_finite(float(a.lat)) or not is_finite(float(a.lon)) or absf(a.lat)>PI/2 or absf(a.lon)>PI:return false
 		for field in ["health","hunger","thirst","fatigue"]:
 			if a[field]<0 or a[field]>1000:return false
-		if a.alive!=(a.health>0) or a.carcass_created-a.carcass_consumed!=a.carcass_remaining or a.carcass_remaining<0:return false
+		if not _carcass_valid(a):return false
 		if lifecycle!=null and not lifecycle.validate_actor(a):return false
 	var history=data.get("archive",{})
 	if not history is Dictionary:return false

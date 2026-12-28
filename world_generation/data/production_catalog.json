@@ -32007,11 +32007,219 @@
       "min_hours": 2,
       "labor_hours": 3,
       "max_workers": 2
+    },
+    {
+      "id": "sort_whole_reed_culms",
+      "name": "Hand-sort whole reeds into culms and leaves",
+      "inputs": {
+        "common_reed": 10
+      },
+      "outputs": {
+        "common_reed_culm": 7,
+        "common_reed_leaves": 2
+      },
+      "loss_units": 1,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "trim_willow_branch_bark",
+      "name": "Sort willow twigs and recover bark strips",
+      "inputs": {
+        "willow_branch": 10
+      },
+      "outputs": {
+        "willow_twig": 6,
+        "willow_bark_strips": 2
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "split_oak_log_recover_bark",
+      "name": "Split oak fuel and recover bark",
+      "inputs": {
+        "oak_log": 10
+      },
+      "outputs": {
+        "green_firewood": 6,
+        "oak_bark": 2
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000133",
+      "min_hours": 4,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "split_birch_log_recover_bark",
+      "name": "Split birch fuel and recover bark",
+      "inputs": {
+        "birch_log": 10
+      },
+      "outputs": {
+        "green_firewood": 6,
+        "birch_bark": 2
+      },
+      "loss_units": 2,
+      "era": "Stone Age",
+      "tech": "wood.basic",
+      "workstation": "BLD-000133",
+      "min_hours": 4,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_firewood_hearth_small",
+      "name": "Slow small-batch firewood drying at communal hearth",
+      "inputs": {
+        "green_firewood": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Stone Age",
+      "tech": "wood.drying",
+      "workstation": "BLD-000031",
+      "min_hours": 36,
+      "labor_hours": 4,
+      "max_workers": 1
+    },
+    {
+      "id": "hand_sort_andesite_rough_block",
+      "name": "Hand-sort andesite rough block at communal work area",
+      "inputs": {
+        "andesite": 10
+      },
+      "outputs": {
+        "andesite_rough_block": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "stone.cut",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "hand_sort_rhyolite_rough_block",
+      "name": "Hand-sort rhyolite rough block at communal work area",
+      "inputs": {
+        "rhyolite": 10
+      },
+      "outputs": {
+        "rhyolite_rough_block": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "stone.cut",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "hand_sort_pumice_rough_block",
+      "name": "Hand-sort pumice rough block at communal work area",
+      "inputs": {
+        "pumice": 10
+      },
+      "outputs": {
+        "pumice_rough_block": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "stone.cut",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "hand_sort_scoria_rough_block",
+      "name": "Hand-sort scoria rough block at communal work area",
+      "inputs": {
+        "scoria": 10
+      },
+      "outputs": {
+        "scoria_rough_block": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "stone.cut",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "hand_sort_tuff_rough_block",
+      "name": "Hand-sort tuff rough block at communal work area",
+      "inputs": {
+        "tuff": 10
+      },
+      "outputs": {
+        "tuff_rough_block": 6
+      },
+      "loss_units": 4,
+      "era": "Stone Age",
+      "tech": "stone.cut",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "hand_sort_pumice_gravel",
+      "name": "Hand-sort pumice gravel at communal work area",
+      "inputs": {
+        "pumice": 10
+      },
+      "outputs": {
+        "pumice_gravel": 7
+      },
+      "loss_units": 3,
+      "era": "Stone Age",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "hand_sort_scoria_gravel",
+      "name": "Hand-sort scoria gravel at communal work area",
+      "inputs": {
+        "scoria": 10
+      },
+      "outputs": {
+        "scoria_gravel": 7
+      },
+      "loss_units": 3,
+      "era": "Stone Age",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 464,
-    "unique_products": 332,
+    "recipe_count": 476,
+    "unique_products": 339,
     "required_external_stock_ids": [
       "aetherstone",
       "african_mahogany_log",
@@ -32076,7 +32284,6 @@
       "coconut_husk",
       "common_carp_meat",
       "common_reed",
-      "common_reed_culm",
       "conglomerate",
       "coquina_rough_block",
       "cotton_boll",
@@ -32427,6 +32634,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 2036
+    "uncovered_resource_count": 2029
   }
 }

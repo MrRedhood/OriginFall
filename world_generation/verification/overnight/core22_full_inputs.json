@@ -1,0 +1,3261 @@
+{
+  "external_evidence": [
+    {
+      "bytes": 101527,
+      "path": "assets/qa/active_construction_profiles_001_manifest.json",
+      "sha256": "46e665bae0c147ecd9d6b621f89104b30870f93ca7f4739cf46e1c6b729526b1"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 343,
+      "path": ".gitignore",
+      "sha256": "7146551670e913939ec5a6710329eef25c2707e9ebb36dfc037e3169740be7e2"
+    },
+    {
+      "bytes": 13828,
+      "path": "ANDROID_PREVIEW.md",
+      "sha256": "bc063cf8ed5e947504cedc13c97b7c309470da9849e4381a8dd32f30652e6b51"
+    },
+    {
+      "bytes": 5306,
+      "path": "ANDROID_RENDERER_COMPATIBILITY.md",
+      "sha256": "ffee97edc71bab5b99a517196d8adaa8176a6132a547e8939fa6418bc1fa53ad"
+    },
+    {
+      "bytes": 5355,
+      "path": "ANIMAL_PROXIMITY_INDEX.md",
+      "sha256": "7fc3dc524208d5d3eac450b70498ee81a32298b3d9f765561322292c150c20cd"
+    },
+    {
+      "bytes": 5327,
+      "path": "ANIMAL_RENDER_MOTION.md",
+      "sha256": "3c08b23083ea589e8745fa09f2bb52e9f85f9d93451028e7bdf33af7b7ad86d7"
+    },
+    {
+      "bytes": 3993,
+      "path": "ANIMAL_SURVIVAL_INTEGRITY.md",
+      "sha256": "7881319dcb333f7199820797e39f00b1d2cda7c43501acb53c5a16f2b638673c"
+    },
+    {
+      "bytes": 4293,
+      "path": "ANIMAL_WATER_VISUAL.md",
+      "sha256": "fcc1d21383879555b7b7f08e07f43967f5e4096b1bedefea103609a7986635ae"
+    },
+    {
+      "bytes": 7350,
+      "path": "ASSET_PROFILES.md",
+      "sha256": "fade74e6dd65de41b70e4cc925b9746d529ac240d615b597448b0c625e2f0aa7"
+    },
+    {
+      "bytes": 4651,
+      "path": "BAMBOO_AND_SELECTED_GATHER.md",
+      "sha256": "9ec27fe3d939b5761657b5496282a00f62ba39a8930ddc5a2f40cfa761ab2fe4"
+    },
+    {
+      "bytes": 6248,
+      "path": "BUILDING_VIEW_BOUNDARY.md",
+      "sha256": "c68c3dc7638466e5a855edce254f1062101ae58ba52629a1c734c3793d073636"
+    },
+    {
+      "bytes": 4558,
+      "path": "CALDERA_SURFACE_STOCK.md",
+      "sha256": "18a2c4aa0819bcb16340de1447fa2db96ec1f15329b8c7ac8ba77e565e2d2137"
+    },
+    {
+      "bytes": 2269,
+      "path": "CALENDAR_DETERMINISM.md",
+      "sha256": "f6da0a30df5813e762487b6bc015a7ed454d7e8edcfa0038fdf2ad57061f1550"
+    },
+    {
+      "bytes": 3443,
+      "path": "CAMERA_TOUCH.md",
+      "sha256": "6587aee1293b9fefac4c3dad5f54aa0a781ef6b708e0d41929a6ef4735a695aa"
+    },
+    {
+      "bytes": 3740,
+      "path": "CARDINAL_BUILDING_ORIENTATION.md",
+      "sha256": "61568db6f20d0e8217d38c90bb798543aa1774510f9fa79de258e3f8463b08b5"
+    },
+    {
+      "bytes": 17151,
+      "path": "CONSTRUCTION.md",
+      "sha256": "ab8322984a4c59db064d2ccffa7919b19ae985ae62e085b01c88f798f8b53b59"
+    },
+    {
+      "bytes": 3862,
+      "path": "CONSTRUCTION_PROFILE_ICONS.md",
+      "sha256": "8481ad1deec380513053ea31d10b7e173a4fa48220f6f63945dfee3599da4714"
+    },
+    {
+      "bytes": 1950,
+      "path": "CONSTRUCTION_SPATIAL_INDEX.md",
+      "sha256": "27097622ed27ef46e490889a247ce6081f4eec703619175a92de10ac6826bb22"
+    },
+    {
+      "bytes": 3444,
+      "path": "CONSTRUCTION_VISUAL_CLARITY.md",
+      "sha256": "00b2a777024c3bbcc6c518a666e2be986fbc1af0cb8ff9e0bfeca71fb0fb97b8"
+    },
+    {
+      "bytes": 5830,
+      "path": "DECORATION_STREAM_BUDGET.md",
+      "sha256": "3ab9ff6ea4b10fd8ece8cc46072be2a529ba7655e11a79e440b2c7139b1f7a12"
+    },
+    {
+      "bytes": 4763,
+      "path": "EARLY_RECIPE_ROUTES.md",
+      "sha256": "5f23e51187a1be0539b81b79b64553c7eef00e0c1443a4865c7eaed24b7d4ec3"
+    },
+    {
+      "bytes": 9243,
+      "path": "ECOLOGY_ARCHIVE.md",
+      "sha256": "74e5b17d26ae8184ffb543a489802df961b4a1bb3886f1c0399f15820f388638"
+    },
+    {
+      "bytes": 8081,
+      "path": "ENVIRONMENT.md",
+      "sha256": "89a374e2497ce202f5d8ed33c8fd78b3ef4475ff880d6ae1e0e9d27cc6544cfd"
+    },
+    {
+      "bytes": 10884,
+      "path": "FLORA_HABITAT_COVERAGE.md",
+      "sha256": "2af8b3000496b71e5ea39a01a940f11bcd3cb1b90ab3e330f65dc2b21204f733"
+    },
+    {
+      "bytes": 6150,
+      "path": "FLORA_PROFILE_TRUTH.md",
+      "sha256": "23fb0ae99ce26cd99b4b5dc8b759a25ec13dae35645e70efffa30f47cc8f028c"
+    },
+    {
+      "bytes": 1922,
+      "path": "GEOGRAPHIC_PROFILES.md",
+      "sha256": "83a02c0082cea7f7aa207e2ac7ae73738349570acf904841235c9bfee2d1cce2"
+    },
+    {
+      "bytes": 3151,
+      "path": "GEOGRAPHY_BUILD_PERFORMANCE.md",
+      "sha256": "544a429eeaacb26be2745256d0b57fb309ac5432e822dfc0106ab4a2cc5e0871"
+    },
+    {
+      "bytes": 3126,
+      "path": "GRAPHICS_PROFILES.md",
+      "sha256": "92cf56b2aad132ae7e7a1c395908f201abd30003481b9f9dd56c37796b0fdfc9"
+    },
+    {
+      "bytes": 12192,
+      "path": "INDEPENDENT_GAMEPLAY.md",
+      "sha256": "7a4791c746c02643bd1f7e88d51207601781a504a8e5f5ae54b9233650b7f761"
+    },
+    {
+      "bytes": 6467,
+      "path": "INDEPENDENT_REGRESSION_RUNNER.md",
+      "sha256": "99cbf0c78aecf3e0cf9b84f935e2462b178b99565fd3dc59f4d502ea5d43b29b"
+    },
+    {
+      "bytes": 5410,
+      "path": "JUVENILE_PARENTAL_CARE.md",
+      "sha256": "2f386ac8b4626f9e20263c9e57242750b772493bc08f33eb7bf204e1b1dea58f"
+    },
+    {
+      "bytes": 3656,
+      "path": "LIVE_ACTOR_IDENTITY.md",
+      "sha256": "cdc808a579137968b53ceaae8c687a22464323bfae2da7d9b623cc1d437af30f"
+    },
+    {
+      "bytes": 5277,
+      "path": "LIVING_VIEW_BOUNDARY.md",
+      "sha256": "d7e140d7a85185a72b2ed010303cabb76d908f359cc13b4bef6c034ef9c3fa92"
+    },
+    {
+      "bytes": 7412,
+      "path": "LIVING_WORLD.md",
+      "sha256": "66f245c84725aaa51cf5f3f86b0be87312c546c83ec2f925d34916851500080e"
+    },
+    {
+      "bytes": 5096,
+      "path": "LOCAL_BUILDING_VIEW_QUERY.md",
+      "sha256": "9e97bdf908b3eb88c094cb65829d7e64917489e48d228fcd39c1cdb4ff00cc89"
+    },
+    {
+      "bytes": 1658,
+      "path": "LOCAL_FRAME_OBSERVATION.md",
+      "sha256": "b48f2d79f054e4c18e17ec9ad92ea497e4740961e12ee52febee294cae4ea8a4"
+    },
+    {
+      "bytes": 6221,
+      "path": "LOCAL_WATER_SERVICE.md",
+      "sha256": "a411386ba74785d3091458bffd12da0e2b59a645d50ee3c591f2962a01f85a7c"
+    },
+    {
+      "bytes": 4179,
+      "path": "LOOSE_CHRONOLOGY_VALIDATION.md",
+      "sha256": "4a88f73b8054e81b0265527cb691569a47bf661c659a1fc534694b4405e0b43f"
+    },
+    {
+      "bytes": 6850,
+      "path": "LOOSE_SOURCES.md",
+      "sha256": "97bd982469d4fa7b05b94b01a440ea363b839bcc140c5ed048bb1825bc378781"
+    },
+    {
+      "bytes": 6500,
+      "path": "MANUAL_CRAFT_RECIPES.md",
+      "sha256": "6fe71012792f4d94216e5c0328a646a94ab285e8e3644f491f5b7a0da2bcb2f5"
+    },
+    {
+      "bytes": 8253,
+      "path": "MENU.md",
+      "sha256": "f18f3b4c02da45d186bd728c3d5eb529bba7265d6585f813bad05991ad71699e"
+    },
+    {
+      "bytes": 6443,
+      "path": "NATURAL_GATHERING.md",
+      "sha256": "a50db5cc1fa4591b33b0c165a61240bb2073e3262cfb15ceb5b0db4d0c5a64fa"
+    },
+    {
+      "bytes": 4252,
+      "path": "OCCUPIED_VEGETATION.md",
+      "sha256": "0a3cfbb47f4d8326c4099d8a130e353dbcc86490d00bd929154a97d3041b40fa"
+    },
+    {
+      "bytes": 12003,
+      "path": "PERFORMANCE_AND_INDEPENDENT_WORLD.md",
+      "sha256": "7241ec40ce4418a258405bbe7c3710753dbdbdbce3d2e5f5618ccd573f7173f6"
+    },
+    {
+      "bytes": 8108,
+      "path": "PLANET_GEOGRAPHY_ATLAS.md",
+      "sha256": "3f843c2cc450fccfc567bc87d0ab3f4252d389c2bfa3b99ad493363be205b123"
+    },
+    {
+      "bytes": 12488,
+      "path": "PLANT_ECOLOGY.md",
+      "sha256": "beb2403f8c69b8a4bfc283ec615e91e78804b639513c89a8176cd34b4b25c418"
+    },
+    {
+      "bytes": 4432,
+      "path": "PLANT_MATURE_GENERATION_VALIDATION.md",
+      "sha256": "2c088790b9a5d1214b1de514b4ec93d07866dc495d70561e0995be2736ad94fc"
+    },
+    {
+      "bytes": 9700,
+      "path": "PRODUCTION.md",
+      "sha256": "2abf344d3881d0d71d52c99b5357787dc9cfeabab855b7b09956634d85e14419"
+    },
+    {
+      "bytes": 4498,
+      "path": "PRODUCTION_ADDITIVE.md",
+      "sha256": "0369630f5ea97d4f1193dd4020e74ad84c81f2610fe1b22679d883a73bbaf2bb"
+    },
+    {
+      "bytes": 5787,
+      "path": "PRODUCTION_VIEW_BOUNDARY.md",
+      "sha256": "422ed33eebbe340cc07f9908dcbcb359d6aec59a7df565ef97ebd9dca2d17d7a"
+    },
+    {
+      "bytes": 8952,
+      "path": "README.md",
+      "sha256": "2117d3eefe44b02ca861243ace2e1e3fd6ada84c0e052a3b0a226336119b28e4"
+    },
+    {
+      "bytes": 4650,
+      "path": "REGIONAL_FUEL_ROUTES.md",
+      "sha256": "7df0936fb5d1c210947a2d199ae2af4091b54859d8af1266032cc3aff9dc1363"
+    },
+    {
+      "bytes": 1978,
+      "path": "RESTORE_VALIDATION_PROJECTION.md",
+      "sha256": "3759de4c0599aad83f974dd625e9c14df87570ecc536ed8a3b537baa4e6efe11"
+    },
+    {
+      "bytes": 6535,
+      "path": "SAVE_RECOVERY.md",
+      "sha256": "d0c91eaf6c755162ec3225fa9420f618f6a11b8e118a8c28f22e5a2e8b488ac9"
+    },
+    {
+      "bytes": 5418,
+      "path": "SEASONAL_PLANT_GROWTH.md",
+      "sha256": "baec15b009275b71dca27f408f5c41fa23b0921e2d7967b74306d89ff383e119"
+    },
+    {
+      "bytes": 1361,
+      "path": "SEEDED_ATLAS_PERFORMANCE.md",
+      "sha256": "8677f40f18939bf098d7692936995d8a3652700d94c73d0796e5674ad795c419"
+    },
+    {
+      "bytes": 4325,
+      "path": "SHARED_ICON_LIFETIME.md",
+      "sha256": "ef8e91450412f278b3b808e1ce21871bf39a408ac1d41df3c0bf05b70b687c70"
+    },
+    {
+      "bytes": 1632,
+      "path": "SITE_BOUNDARY_RETRY.md",
+      "sha256": "7ef5681a78d24bb13f4bc031d20d56062d1c228c227801ef52fff256969ddaba"
+    },
+    {
+      "bytes": 1753,
+      "path": "SITE_FOOTPRINT_PREVIEW.md",
+      "sha256": "8311668c54df8920ea916579c31d97cad14e2b88aa51d0c66a15e45f2e300d73"
+    },
+    {
+      "bytes": 11424,
+      "path": "SITE_VEGETATION_CLEARANCE.md",
+      "sha256": "903d8a24640da01a9dad0886adb23e95f19865b31513ee4695920a8cc9ba53cb"
+    },
+    {
+      "bytes": 6257,
+      "path": "STATION_EXPANSION.md",
+      "sha256": "de0a9739d1b6afdc282828c0e105146c3e79f444acd9288ca96e49ef87736339"
+    },
+    {
+      "bytes": 2990,
+      "path": "STONE_AGE_BOOTSTRAP.md",
+      "sha256": "e546fce462d19abc6d4ba0aabd3f04a178260078074fe63b00460ecf9523b27e"
+    },
+    {
+      "bytes": 10791,
+      "path": "SUPPLEMENTAL_FLORA_REVISION.md",
+      "sha256": "ffc96b64bac2899717535a98ab994762fc08cd1dda5f6a09ea54d05f16431907"
+    },
+    {
+      "bytes": 6747,
+      "path": "VEGETATION_LOD.md",
+      "sha256": "088f9d1bb94cf3b6c664ada3bfe50bcc5c3f1d58fe48c737766075964b4691c9"
+    },
+    {
+      "bytes": 3597,
+      "path": "VEGETATION_MOTION.md",
+      "sha256": "f1d6fdb16dbd716ece20837d86d3b646213edd522089ad4220f49b2e63b2c60f"
+    },
+    {
+      "bytes": 3232,
+      "path": "VEGETATION_PHENOLOGY.md",
+      "sha256": "436c0bba72d362a95c8ff01bc09c4ad3dfc6d1338aafba958f8fdf8d8851ea8e"
+    },
+    {
+      "bytes": 6508,
+      "path": "VIEW_OWNER_BINDING.md",
+      "sha256": "2f2088b690104c3e67cfacdae76886e0f17160e22eb9c6f13bb0fae6231dd75b"
+    },
+    {
+      "bytes": 2135,
+      "path": "VISIBLE_PLANT_GATHERING_FIX.md",
+      "sha256": "08f523b924ebe8dfd0c854daee10f4292ae3650a7fc7daed922c4979fa286ca0"
+    },
+    {
+      "bytes": 3097,
+      "path": "WATER_PRESENTATION.md",
+      "sha256": "ca7f8037e1e21069466a51f6b5ece7bb38272829348baf563d41ae09314aedc4"
+    },
+    {
+      "bytes": 3251,
+      "path": "WEATHER_PRESENTATION.md",
+      "sha256": "c787ccf3d38a4e7a346f6d541be9d3d80ddd3f972c68904f5f1212eb83fc6300"
+    },
+    {
+      "bytes": 8468,
+      "path": "WOODLAND_FLORA_REVISION2.md",
+      "sha256": "ebf8afaea9b68f17c517d6f1c5bca56ae0051505c1d92c2b93a9b30434c90e4c"
+    },
+    {
+      "bytes": 2476,
+      "path": "WORKBENCH_THEME.md",
+      "sha256": "49e22beaadf4a5802141f1466ecda60c376ab3e092c6cf1ec74cbf9751449ca9"
+    },
+    {
+      "bytes": 3324,
+      "path": "WORLD_HUD_LAYOUT.md",
+      "sha256": "7e1ceb3a66f6b71830ff2edbd075a4b7660c7e2343d77fdf8804aee45644bae0"
+    },
+    {
+      "bytes": 1756820,
+      "path": "animal_assets/African_Elephant_juvenile.glb",
+      "sha256": "5aa8cc11e93c67475bca1f10f7a94ddb81f43bd2bf5fe41edc978c873058f4d9"
+    },
+    {
+      "bytes": 1796172,
+      "path": "animal_assets/African_Elephant_mobile.glb",
+      "sha256": "09f1994b50ad963f9b9f3229738f14406a245875accb5180131682f35abee692"
+    },
+    {
+      "bytes": 1862160,
+      "path": "animal_assets/African_Leopard_mobile.glb",
+      "sha256": "e90441c8fbe68401717de253be17f8ed8748f5683a878652904ff46b39e57a16"
+    },
+    {
+      "bytes": 1562144,
+      "path": "animal_assets/African_Lion_juvenile.glb",
+      "sha256": "76616b277de61509c89cf4c2682807923c0f3315e50fef576ca3baa295416966"
+    },
+    {
+      "bytes": 1953724,
+      "path": "animal_assets/African_Lion_mobile.glb",
+      "sha256": "f3fe4d968960da4b262168c52d68e22d740cc3c2a6c0ead164a1c8cc6c6a6c37"
+    },
+    {
+      "bytes": 1947084,
+      "path": "animal_assets/Alligator_mobile.glb",
+      "sha256": "d641a51f7fa49552e15dc3cfef311db23dda96675c2f0cc268c73eeef79a26cb"
+    },
+    {
+      "bytes": 1737420,
+      "path": "animal_assets/AlpineIbexKid_juvenile_mobile.glb",
+      "sha256": "8393b542d8dcab6cf5ee1bb0dded9e1dfefd217e3da4b7c3afbacf4928451e7d"
+    },
+    {
+      "bytes": 1794748,
+      "path": "animal_assets/Asian_Elephant_juvenile.glb",
+      "sha256": "a109bc88b9e2ac0e1fa5aad959cd9d561f28f96dca77ba0c2b02dae46044cb81"
+    },
+    {
+      "bytes": 1704428,
+      "path": "animal_assets/Asian_Elephant_mobile.glb",
+      "sha256": "640c26973c5fae94493a934af86a6c5903b298da9388eb684ad1a65076c7ba77"
+    },
+    {
+      "bytes": 1748512,
+      "path": "animal_assets/Baboon_mobile.glb",
+      "sha256": "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404"
+    },
+    {
+      "bytes": 1648204,
+      "path": "animal_assets/BactrianCamelCalf_juvenile_mobile.glb",
+      "sha256": "94bb97225f2de4b270a92f87ba2903e513ab513ea478d915431cb9c6da49ffbc"
+    },
+    {
+      "bytes": 1945836,
+      "path": "animal_assets/Beaver_mobile.glb",
+      "sha256": "77f86ffdb748ba38db872ce15bcd4d9827c296f530aea6b2fb160b4540c762da"
+    },
+    {
+      "bytes": 1707476,
+      "path": "animal_assets/Bengal_Tiger_juvenile.glb",
+      "sha256": "c70921437f739a8acb6afd1ecce24adadb9f4c3b5e1889aa4c930a916a348ca2"
+    },
+    {
+      "bytes": 1937360,
+      "path": "animal_assets/Bengal_Tiger_mobile.glb",
+      "sha256": "b08b14daf914c90b3ca203c70757e12c179aad67d486615e5476cd79f88a118d"
+    },
+    {
+      "bytes": 1671804,
+      "path": "animal_assets/Brown_Bear_juvenile.glb",
+      "sha256": "9b76dfeea6967e11c21ca2d4bfc3623be590120aba95775f2c7e61c97d73cb3b"
+    },
+    {
+      "bytes": 1776632,
+      "path": "animal_assets/Brown_Bear_mobile.glb",
+      "sha256": "2f83c865c2f5c3a33d5fa3a3476486f64a5750482446c830d02ca82af57058dd"
+    },
+    {
+      "bytes": 1768368,
+      "path": "animal_assets/BuffaloCalf_mobile.glb",
+      "sha256": "f443cb6ee85d4b9182f4880a454b6464bcaf9e26bbbc01541b9516e5686d72e1"
+    },
+    {
+      "bytes": 1628580,
+      "path": "animal_assets/Camel_mobile.glb",
+      "sha256": "6f02a078399bb6c7df59af0b7eeb149176b114b07042f1913af0933494ee7687"
+    },
+    {
+      "bytes": 1681304,
+      "path": "animal_assets/CapeBuffaloCalf_juvenile_mobile.glb",
+      "sha256": "ea0e5e5fc7a4e2717f4284b9844a2004e71b168a70416329a4700896f395e8ca"
+    },
+    {
+      "bytes": 1703648,
+      "path": "animal_assets/CapeBuffalo_mobile.glb",
+      "sha256": "57307170ffe035eb1febb6541c76c5efeb56476e60c0627b4b2c44d44813ee22"
+    },
+    {
+      "bytes": 1822088,
+      "path": "animal_assets/CattleCalf_mobile.glb",
+      "sha256": "aeec427b8a42afe1f0cd37de7c0d3687729455c5d3b79d00b210dfdea7d7c97a"
+    },
+    {
+      "bytes": 1740832,
+      "path": "animal_assets/Cattle_Refined_mobile.glb",
+      "sha256": "5c980fb1d1925627f799b771b2b82229ae71c368c74f740f5abac51ef687f8a6"
+    },
+    {
+      "bytes": 1648952,
+      "path": "animal_assets/Chimpanzee_mobile.glb",
+      "sha256": "730f9db2746065b389a24dd4efcf06fd99647040f7258a566b417642d67f7359"
+    },
+    {
+      "bytes": 1919540,
+      "path": "animal_assets/Crocodile_mobile.glb",
+      "sha256": "2ccdc4e2c12f191696276c91a0da038b4c64dafac5c24a6a037434e957bea3ff"
+    },
+    {
+      "bytes": 1581928,
+      "path": "animal_assets/Deer_juvenile.glb",
+      "sha256": "659f785d34be6f99dcdda46aca251a7d2ba211614f100de7850447681ea3a796"
+    },
+    {
+      "bytes": 1798780,
+      "path": "animal_assets/Deer_mobile.glb",
+      "sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d"
+    },
+    {
+      "bytes": 1631420,
+      "path": "animal_assets/DomesticCat_Refined_mobile.glb",
+      "sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab"
+    },
+    {
+      "bytes": 1621332,
+      "path": "animal_assets/DomesticDog_Refined_mobile.glb",
+      "sha256": "8d485b25e40a5ec39fc11cc96ea5992d5ee4de91fd391b9cb7f3f2efb17cdebd"
+    },
+    {
+      "bytes": 1729468,
+      "path": "animal_assets/DomesticGoat_Refined_mobile.glb",
+      "sha256": "0444528d8002a18fe309c6f19cfdd969256afa0bca53f3d116eead60aab1c0ea"
+    },
+    {
+      "bytes": 1751472,
+      "path": "animal_assets/DonkeyFoal_mobile.glb",
+      "sha256": "2e479e84dd871612048d10e772a067e909a5a6ecad1f195c369915eb2d36f3a4"
+    },
+    {
+      "bytes": 1705168,
+      "path": "animal_assets/Donkey_Refined_mobile.glb",
+      "sha256": "3b17d876c3d8bde291d91eef0657128fa03fc0f59f7d7dcfeb2f8ed0e850ff7c"
+    },
+    {
+      "bytes": 1677120,
+      "path": "animal_assets/DromedaryCalf_juvenile_mobile.glb",
+      "sha256": "adf8f0e7f2571c49a60622a7faf17bf0555d5c3996d12c735bebfd02dc9445fa"
+    },
+    {
+      "bytes": 1697172,
+      "path": "animal_assets/Dromedary_mobile.glb",
+      "sha256": "c22f990a07111ebf03e63a35eb2486e6121cab256e83b33c383f87ece37fcbca"
+    },
+    {
+      "bytes": 1761164,
+      "path": "animal_assets/Foal_mobile.glb",
+      "sha256": "c41b8297f5268a97ec9d5c8e31adb0b8a341f0f03a9d487b9b4d5c3317517188"
+    },
+    {
+      "bytes": 1706924,
+      "path": "animal_assets/GiantPandaCub_juvenile_mobile.glb",
+      "sha256": "cc301a26f6d689513c4c16e633071160977e2d84ace7f0143736b210afd1ea7f"
+    },
+    {
+      "bytes": 1746908,
+      "path": "animal_assets/Giant_Panda_mobile.glb",
+      "sha256": "d67361529296c704e426e5c81b19422698e55bac38cf1b6d4e57b59de17328b5"
+    },
+    {
+      "bytes": 1672100,
+      "path": "animal_assets/Giraffe_juvenile.glb",
+      "sha256": "d0a3aa3d6567e18ab9fe5855562687215ce9b9fa5e8938824335e601c5f92630"
+    },
+    {
+      "bytes": 1759208,
+      "path": "animal_assets/Giraffe_mobile.glb",
+      "sha256": "fa64e0413aadd14403c41c6e0e8e47553ec28aa742af0f76d9d33ad2dff8b482"
+    },
+    {
+      "bytes": 1739980,
+      "path": "animal_assets/GoatKid_mobile.glb",
+      "sha256": "4e988597d62c2b393bdc661033e583b36c11c964fd0d2a354c0a802fc620841b"
+    },
+    {
+      "bytes": 1636572,
+      "path": "animal_assets/Gorilla_mobile.glb",
+      "sha256": "0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8"
+    },
+    {
+      "bytes": 1560140,
+      "path": "animal_assets/Grey_Wolf_juvenile.glb",
+      "sha256": "a36745d93c507a86c7adcf799ea9e949e9247be630cbca18be5f0a71bac31ddc"
+    },
+    {
+      "bytes": 1678996,
+      "path": "animal_assets/Grey_Wolf_mobile.glb",
+      "sha256": "fc58378e0bdd95f9fbce71d949de1c59dcb3b1e01df5a19e43492dbcdc6d1643"
+    },
+    {
+      "bytes": 1888664,
+      "path": "animal_assets/Hare_mobile.glb",
+      "sha256": "4d7cc975554d450c413bc9e1bcf5a04ac2186dbb65237222b6f932b29e60a8e7"
+    },
+    {
+      "bytes": 1770508,
+      "path": "animal_assets/HippopotamusCalf_juvenile_mobile.glb",
+      "sha256": "f0cec1b5d3a74edad77024248306c9e221391a8278799324864d7c83e391ea23"
+    },
+    {
+      "bytes": 1727172,
+      "path": "animal_assets/Hippopotamus_mobile.glb",
+      "sha256": "9c6e6601e6037a79b5ae66e248662b739641cad6c7c35554481d7419437555d4"
+    },
+    {
+      "bytes": 1674944,
+      "path": "animal_assets/Horse_Refined_mobile.glb",
+      "sha256": "ff20eaa191bc40feed484f8651a6c4310f9b7f7013d3e0801e5b7e3ae1e24d85"
+    },
+    {
+      "bytes": 1816740,
+      "path": "animal_assets/Ibex_mobile.glb",
+      "sha256": "029932890e0a64956a375bc8efe5a556f264bb54c4cc2eb61045ba3535ee7637"
+    },
+    {
+      "bytes": 1754000,
+      "path": "animal_assets/JuvenileBoar_mobile.glb",
+      "sha256": "31762530f66fc8229af24c48b8f95d08cbd1cd5f06c0fc22f10e868dc5618e35"
+    },
+    {
+      "bytes": 1745004,
+      "path": "animal_assets/Kitten_mobile.glb",
+      "sha256": "659ba4c4b5baa4a6ea3a05d58e6079edec4c3f6f274ab2ed81aca0ac5fb357c8"
+    },
+    {
+      "bytes": 1818740,
+      "path": "animal_assets/Lamb_mobile.glb",
+      "sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7"
+    },
+    {
+      "bytes": 1888960,
+      "path": "animal_assets/Lynx_mobile.glb",
+      "sha256": "3bbd0fe48692af112cecb580775b34ac551baa9ff3d7b0c16450b2043bb89a97"
+    },
+    {
+      "bytes": 1665732,
+      "path": "animal_assets/MooseCalf_juvenile_mobile.glb",
+      "sha256": "0260df68c19195098d1f87b385fa8bcb9d771ce72cb363a9a7ef46b6782f71a4"
+    },
+    {
+      "bytes": 1853080,
+      "path": "animal_assets/Moose_mobile.glb",
+      "sha256": "4cc93edb3fa4d70b4300c50fd7cc57d9c5681daf32bc26680ff9384a655495ab"
+    },
+    {
+      "bytes": 1870892,
+      "path": "animal_assets/MountainGoatKid_juvenile_mobile.glb",
+      "sha256": "46d9857c9174e9ecccce3d8edc2f66185d6a68f32e4d4416d610b20c1a86ffe2"
+    },
+    {
+      "bytes": 1876912,
+      "path": "animal_assets/MountainGoat_mobile.glb",
+      "sha256": "ddb3bf065ddfd54ef022e11c7ab6b9a7ab5c3d0f40229743d062d97ff414856d"
+    },
+    {
+      "bytes": 1664168,
+      "path": "animal_assets/Mule_Refined_mobile.glb",
+      "sha256": "fa9406ad62ce9514fbb825bc99a123c57a14f0414a83aa249c572760ccdbc4c1"
+    },
+    {
+      "bytes": 1908988,
+      "path": "animal_assets/Otter_mobile.glb",
+      "sha256": "272950d0f3c0648effedadedc17b841416c931bd031ba60717c1359087e9a0e4"
+    },
+    {
+      "bytes": 468360,
+      "path": "animal_assets/PAN-000001_Refined_mobile.glb",
+      "sha256": "0c9026818ab2f6d255230cf59eec2224ae5de33463737a9999c690f480ee4c19"
+    },
+    {
+      "bytes": 505192,
+      "path": "animal_assets/PAN-000002_Refined_mobile.glb",
+      "sha256": "ced6979d3fd45cc4f6b825127fa24f7b01d5bb2eaa9a89b60e7c2367a6672549"
+    },
+    {
+      "bytes": 459308,
+      "path": "animal_assets/PAN-000003_Refined_mobile.glb",
+      "sha256": "db5f54c181622c7b6367ac1b0ad43b026f2fedc783bd8ad20f187c427abcbfef"
+    },
+    {
+      "bytes": 468024,
+      "path": "animal_assets/PAN-000004_Refined_mobile.glb",
+      "sha256": "dd9617d35f85547a758c558ed6c02a4bf20984b410dc222a74038d81100c5860"
+    },
+    {
+      "bytes": 637308,
+      "path": "animal_assets/PAN-000005_Refined_mobile.glb",
+      "sha256": "949b5add4bf117c0e157ca23dd0d42d43e279c0cbb9c21ead7743f4395f439d9"
+    },
+    {
+      "bytes": 461916,
+      "path": "animal_assets/PAN-000006_Refined_mobile.glb",
+      "sha256": "a29b0c1a0a907d27f8711afd83319c16a10bed43e4b083898b2e4754d63a0371"
+    },
+    {
+      "bytes": 498292,
+      "path": "animal_assets/PAN-000007_Refined_mobile.glb",
+      "sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5"
+    },
+    {
+      "bytes": 479012,
+      "path": "animal_assets/PAN-000008_Refined_mobile.glb",
+      "sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4"
+    },
+    {
+      "bytes": 495616,
+      "path": "animal_assets/PAN-000009_Refined_mobile.glb",
+      "sha256": "da913295044d6d75b12dacf10a3dc3555024ef4c838aeb2e3d06ed30cd68fca6"
+    },
+    {
+      "bytes": 478508,
+      "path": "animal_assets/PAN-000010_Refined_mobile.glb",
+      "sha256": "9911963b05c8f6fc74b7cec09a721ed73689730c3118c83deb1f0ad319326507"
+    },
+    {
+      "bytes": 494424,
+      "path": "animal_assets/PAN-000011_Refined_mobile.glb",
+      "sha256": "d4310763a2d8c0cbd219b0026d3b669b7993275b596c8648f10708f7cc15d4dd"
+    },
+    {
+      "bytes": 475988,
+      "path": "animal_assets/PAN-000012_Refined_mobile.glb",
+      "sha256": "f0f7a058433675e294e2ee0bd9de12150b766b19356792023b122c9190aa0241"
+    },
+    {
+      "bytes": 497208,
+      "path": "animal_assets/PAN-000013_Refined_mobile.glb",
+      "sha256": "fd32fca00bd0bbdd1c45223b2eb3f286adf046188ee38046fec2230c553d0b85"
+    },
+    {
+      "bytes": 475464,
+      "path": "animal_assets/PAN-000014_Refined_mobile.glb",
+      "sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e"
+    },
+    {
+      "bytes": 462004,
+      "path": "animal_assets/PAN-000015_Refined_mobile.glb",
+      "sha256": "8e3ed43d8e715b022e855b332de98d4689b2a87be6e4d7b725260a566215afdd"
+    },
+    {
+      "bytes": 462032,
+      "path": "animal_assets/PAN-000016_Refined_mobile.glb",
+      "sha256": "3b5dd5200196be674172766b9e898897726e2e9ee675fe639486096da71aa219"
+    },
+    {
+      "bytes": 462432,
+      "path": "animal_assets/PAN-000017_Refined_mobile.glb",
+      "sha256": "e9c4943b1c63e1fbf7f324371411cb481309f030132bce67b03ab0cc88b2bfa4"
+    },
+    {
+      "bytes": 478944,
+      "path": "animal_assets/PAN-000018_Refined_mobile.glb",
+      "sha256": "074806b8c66086d9056c9492a41890a2fc4f446959fa720ce751fa2b8a5842e5"
+    },
+    {
+      "bytes": 694132,
+      "path": "animal_assets/PAN-000019_Refined_mobile.glb",
+      "sha256": "578414cc0bb32157890432a70cb4c2c3b653a5ffeb1d1de5890cd75ffb6be884"
+    },
+    {
+      "bytes": 501216,
+      "path": "animal_assets/PAN-000020_Refined_mobile.glb",
+      "sha256": "058c8abded70dd0329d0cd2e57e9ff8223c7624bd21d91b4a36e6ba1ce8c4174"
+    },
+    {
+      "bytes": 466464,
+      "path": "animal_assets/PAN-000021_Refined_mobile.glb",
+      "sha256": "b23fdf2cab9667aeb2c4ae94eebd35d6982a02aea6bed97371e22b5fefd93975"
+    },
+    {
+      "bytes": 499476,
+      "path": "animal_assets/PAN-000022_Refined_mobile.glb",
+      "sha256": "ca9af05c708177ea2c5e3898c2ce6523978996566eaa8c39ec13ff8125e2c4a4"
+    },
+    {
+      "bytes": 1758700,
+      "path": "animal_assets/Pig_Refined_mobile.glb",
+      "sha256": "8dc9369b7220097ba1cd08f7663aef9ab9cfbed16b49cd2f37974e56e1aa0733"
+    },
+    {
+      "bytes": 1857228,
+      "path": "animal_assets/Piglet_mobile.glb",
+      "sha256": "1c02bc74058354b5db0313fc3fb5783761309209e290843172049a1b45aab1e4"
+    },
+    {
+      "bytes": 1748136,
+      "path": "animal_assets/PolarBearCub_juvenile_mobile.glb",
+      "sha256": "b119cad5873dcd1ee6ba417576305ba7903ba37d81e04fe259bf037674c92929"
+    },
+    {
+      "bytes": 1695344,
+      "path": "animal_assets/Polar_Bear_mobile.glb",
+      "sha256": "566c25020dcda9b44d468e1d1ec7b5144062b6dffc45c1c3e9e8d10286e509f7"
+    },
+    {
+      "bytes": 3237572,
+      "path": "animal_assets/Priority_Ecology_001.glb",
+      "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995"
+    },
+    {
+      "bytes": 2627120,
+      "path": "animal_assets/Priority_Ecology_Final.glb",
+      "sha256": "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d"
+    },
+    {
+      "bytes": 512036,
+      "path": "animal_assets/Priority_Fictional_Birds_Final.glb",
+      "sha256": "7eb3cc32647d10e9f91488a1b9d37d66c8a1fb12f00771fd2bcca7c2aefa7146"
+    },
+    {
+      "bytes": 2938012,
+      "path": "animal_assets/Priority_Fictional_Grazers_001.glb",
+      "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df"
+    },
+    {
+      "bytes": 1851608,
+      "path": "animal_assets/Priority_Fictional_Grazers_Final.glb",
+      "sha256": "c709c0cd8821df304d38b37cd42f213df0becf815834a0257a49ac24ca323f4f"
+    },
+    {
+      "bytes": 3202236,
+      "path": "animal_assets/Priority_Wetland_001.glb",
+      "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0"
+    },
+    {
+      "bytes": 1766864,
+      "path": "animal_assets/Puppy_mobile.glb",
+      "sha256": "c6fe2122363fc8d2e736034e2403ef3d871a3b45d996e0262f9573c05485f73d"
+    },
+    {
+      "bytes": 1942708,
+      "path": "animal_assets/Rabbit_mobile.glb",
+      "sha256": "d6dd03244ec6d668f0a8c00b1865e1fb69a78cdc6bc8f6fa6f6e59be8a60f25d"
+    },
+    {
+      "bytes": 1550632,
+      "path": "animal_assets/Red_Fox_juvenile.glb",
+      "sha256": "6414ff462c5cc1815cc8e0ae0383468d7e13455f17df643db20b0f77fdfa657e"
+    },
+    {
+      "bytes": 1710696,
+      "path": "animal_assets/Red_Fox_mobile.glb",
+      "sha256": "a5cbe410833be59c3e62ef301770d0646fc2535903104a8c0a78aaf407af97ef"
+    },
+    {
+      "bytes": 1606764,
+      "path": "animal_assets/Reindeer_juvenile.glb",
+      "sha256": "e4930444c9399e35550b7f417f2a0179736671bff9f3a8b94cbd021494c5d330"
+    },
+    {
+      "bytes": 1817500,
+      "path": "animal_assets/Reindeer_mobile.glb",
+      "sha256": "d3c8a558e04a389dc37580e3c897d54440d5f4d8d2a3526f64c6f080497a50b7"
+    },
+    {
+      "bytes": 1781260,
+      "path": "animal_assets/Rhinoceros_mobile.glb",
+      "sha256": "e1d6641a46d6f9e688c41c0b00a8ab4f8cbde4c8ba2a40ddcf933e2e856ea231"
+    },
+    {
+      "bytes": 1929044,
+      "path": "animal_assets/Sheep_Refined_mobile.glb",
+      "sha256": "ac1f578d13d500d4d88e33f8d102cd963ff9aa5896fd1a3aa0fce65fdbb2f4f8"
+    },
+    {
+      "bytes": 1969988,
+      "path": "animal_assets/SnowLeopard_mobile.glb",
+      "sha256": "da2fec13da37b66f2895c353dae2df4bbcf20514959ee0030bc44d2903577e9d"
+    },
+    {
+      "bytes": 1639620,
+      "path": "animal_assets/WaterBuffalo_Refined_mobile.glb",
+      "sha256": "1dd2da0c15c0bcac54c5b20340b5e7a760e25c9a1e4a684714f42c8ccf1f74cf"
+    },
+    {
+      "bytes": 1785252,
+      "path": "animal_assets/WhiteRhinoCalf_juvenile_mobile.glb",
+      "sha256": "9cfd9dde0e6c97390c08311f4a6eeaec9b1ff0a1cd2649b5fa6be6d419908e12"
+    },
+    {
+      "bytes": 1761788,
+      "path": "animal_assets/WildBoar_mobile.glb",
+      "sha256": "037cfe07d630b9e2b3bde77bdc860a153fb6bea67cd2166aaa90d0eb2edc3b90"
+    },
+    {
+      "bytes": 1721812,
+      "path": "animal_assets/WildebeestCalf_juvenile_mobile.glb",
+      "sha256": "730e767728052efa21054254a5b216d8f193ee2dfbc3e7e9e5f92c1c1d41392a"
+    },
+    {
+      "bytes": 1770816,
+      "path": "animal_assets/Wildebeest_mobile.glb",
+      "sha256": "c73b5c4f2268239c5d1be09c5b787fcc4cd5ace15461684583abf65b621c61fe"
+    },
+    {
+      "bytes": 3442356,
+      "path": "animal_assets/Wildlife_Aquatic_002.glb",
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed"
+    },
+    {
+      "bytes": 913836,
+      "path": "animal_assets/Wildlife_Aquatic_003.glb",
+      "sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d"
+    },
+    {
+      "bytes": 2126664,
+      "path": "animal_assets/Wildlife_Aquatic_037_001.glb",
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24"
+    },
+    {
+      "bytes": 2678820,
+      "path": "animal_assets/Wildlife_Avian_001.glb",
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083"
+    },
+    {
+      "bytes": 3890764,
+      "path": "animal_assets/Wildlife_Terrestrial_037_001.glb",
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5"
+    },
+    {
+      "bytes": 1783868,
+      "path": "animal_assets/YakCalf_juvenile_mobile.glb",
+      "sha256": "fb5ca4ccec1ff6e5305e164d21da209894af613af0a87bd786bb493f1f86bbbe"
+    },
+    {
+      "bytes": 1876276,
+      "path": "animal_assets/Yak_mobile.glb",
+      "sha256": "af5a798c2c6acaae37bae16db53ab6f7041b9ec8f84426d19f18c9616a18ea14"
+    },
+    {
+      "bytes": 1621472,
+      "path": "animal_assets/Zebra_juvenile.glb",
+      "sha256": "eb70826853af64318e16680fe58bdf17d176fb4d4e935b7432e2ec61ef186092"
+    },
+    {
+      "bytes": 1787324,
+      "path": "animal_assets/Zebra_mobile.glb",
+      "sha256": "3f7eede9386d6c2e219b38235e93b6ae84b90a12b56d89e2d26596fed8e61bde"
+    },
+    {
+      "bytes": 388463,
+      "path": "data/environment_gallery_samples.json.gz",
+      "sha256": "9f0df752b5b280b15c7413aa756afc80b347a25768b4749773423577628194f4"
+    },
+    {
+      "bytes": 12355,
+      "path": "data/environment_profiles.json",
+      "sha256": "239d528f8f8d3d8d2403692e0146caaabadec75eddab54f3027e876d05cfc9bf"
+    },
+    {
+      "bytes": 5546,
+      "path": "data/environment_reference_manifest.json",
+      "sha256": "64505f2f4d2a9ca787834178184bc967efb80a52511820dce394f69f5d3d8015"
+    },
+    {
+      "bytes": 44751,
+      "path": "data/gather_bindings.json",
+      "sha256": "24faed53819e091a8e455b16e58a0967b9ae79fc80723e360064a392054b8191"
+    },
+    {
+      "bytes": 1126043,
+      "path": "data/globe_surface.jpg",
+      "sha256": "0c19a0ca4b16fd4621832e1549f258df3a7285b44f9604f9323d5a89b5228663"
+    },
+    {
+      "bytes": 39370,
+      "path": "data/natural_asset_bindings.json",
+      "sha256": "35d2e2e5a4d5cb1768d9f7fa571ed7b40ad607a647b666b726877eb093d7c227"
+    },
+    {
+      "bytes": 1851593,
+      "path": "data/planet_atlas.bin.gz",
+      "sha256": "2729ebc5b0f5003746757759c9adf2e9eb24ea756ba05fe0358ffba5f62a8335"
+    },
+    {
+      "bytes": 307473,
+      "path": "data/planet_atlas.png",
+      "sha256": "61488db5d3a0ae08a4f731534c3731525e53907bbf40ebd2cce37ff3b4f334b6"
+    },
+    {
+      "bytes": 106631,
+      "path": "data/planet_environment_atlas.png",
+      "sha256": "8f41b74ab7a97b6949f7444c5320b18cf8af4e9b7f895ea6e2a9955a3d1aa828"
+    },
+    {
+      "bytes": 525975,
+      "path": "data/planet_environment_overview.jpg",
+      "sha256": "e8d302f9a1e8627c70e3ca3b5b512a9201f5cf7493ee3d4f039fa2d64ecdea10"
+    },
+    {
+      "bytes": 1500,
+      "path": "data/planet_manifest.json",
+      "sha256": "5953f4bfb0a6b465f29aa2864bf245b008dbf7c4d95a098c7dca3626f4a538c8"
+    },
+    {
+      "bytes": 377193,
+      "path": "data/planet_named_atlas.jpg",
+      "sha256": "2d47017064c526730516b056525efb534321b587524d8b6eb5845ac91a3d0b24"
+    },
+    {
+      "bytes": 136873,
+      "path": "data/plant_ecology_profiles.json",
+      "sha256": "63829754e1b42c761fc3b88b2b4c60c2688f2967be7747006b1cb919d75d1950"
+    },
+    {
+      "bytes": 1225514,
+      "path": "data/production_catalog.json",
+      "sha256": "18787437020468c473e401786cdf098a10b834d6a7206fcf18cc7b0e1c1342e4"
+    },
+    {
+      "bytes": 190150,
+      "path": "data/production_compatibility.json",
+      "sha256": "e6c1619926bab557bbba75132ec2946e7461f500a8dfa26b25404967d523ce4b"
+    },
+    {
+      "bytes": 8809,
+      "path": "data/production_dependency_report.json",
+      "sha256": "7b1798d37b47536e927ca819c6c3bf8fd1a5d50ec57a75d2a0e7e8400547b307"
+    },
+    {
+      "bytes": 1351397,
+      "path": "data/reference_features.json.gz",
+      "sha256": "c743b5d689822853b0ece1203ae0c40f1334e887219b885e6f85bbed1bc74514"
+    },
+    {
+      "bytes": 120182,
+      "path": "data/site_vegetation_bounds.json",
+      "sha256": "12d5a26b76717dd162efc08e0c857946dd1ae2e2a905db15dd529de429a6735c"
+    },
+    {
+      "bytes": 6420,
+      "path": "data/vegetation_lod_policy.json",
+      "sha256": "1ead17daf407ee55859700c5be01e792394bbf59d6fab82828dcf1b318e65350"
+    },
+    {
+      "bytes": 72058,
+      "path": "data/vegetation_motion_bindings.json",
+      "sha256": "b594e7ac0eb4de6e97712c34f8124fd0c1fce6f3920e247aeda2ff2c8b9553a8"
+    },
+    {
+      "bytes": 93151,
+      "path": "data/woodland_preview_samples.json.gz",
+      "sha256": "e2a967961b429b092a4369a1943186a051f8a63b9aa8374c7699472103d0bb20"
+    },
+    {
+      "bytes": 5676,
+      "path": "export_presets.cfg",
+      "sha256": "f6545801a0d49e4642a62295c33ef2fe295006c62507da40889db02338159171"
+    },
+    {
+      "bytes": 13325,
+      "path": "game/ANIMAL_LIFECYCLE.md",
+      "sha256": "eb2b3915c7130c22cdf906238b83c2b3d7f238c9add4b796fbef746e0fc3b8f1"
+    },
+    {
+      "bytes": 2428728,
+      "path": "game/building_assets/Animal_Processing_009.glb",
+      "sha256": "894e82090ae4591fbd17df055f99ab6264e839f03494d65086620a5ff8ccd2a0"
+    },
+    {
+      "bytes": 2230112,
+      "path": "game/building_assets/Applied_Research_Laboratories_093.glb",
+      "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8"
+    },
+    {
+      "bytes": 2784272,
+      "path": "game/building_assets/Aquatic_Catch_Processing_Houses_064.glb",
+      "sha256": "2c45380562b34ebc764ff53b520160a01503245275183b213a995651e201c754"
+    },
+    {
+      "bytes": 2507296,
+      "path": "game/building_assets/Casting_Foundries_023.glb",
+      "sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027"
+    },
+    {
+      "bytes": 2405580,
+      "path": "game/building_assets/Crop_Baking_Houses_034.glb",
+      "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38"
+    },
+    {
+      "bytes": 3063360,
+      "path": "game/building_assets/Crop_Food_Packaging_Works_035.glb",
+      "sha256": "1aee814c29589f8b371a10410ec392d3323858abfe302942538f26b385f42afa"
+    },
+    {
+      "bytes": 2512256,
+      "path": "game/building_assets/Crop_Grinding_Mills_032.glb",
+      "sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e"
+    },
+    {
+      "bytes": 2829248,
+      "path": "game/building_assets/Dairy_Food_011.glb",
+      "sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079"
+    },
+    {
+      "bytes": 2338020,
+      "path": "game/building_assets/Early_Fishing_007.glb",
+      "sha256": "eba83cb8df5d87e5d7f050c79ab827b48e62800fc2c2c014557aedbb8f4be617"
+    },
+    {
+      "bytes": 2951612,
+      "path": "game/building_assets/Early_Housing_002.glb",
+      "sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343"
+    },
+    {
+      "bytes": 1996880,
+      "path": "game/building_assets/Early_Water_008.glb",
+      "sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c"
+    },
+    {
+      "bytes": 2644384,
+      "path": "game/building_assets/Fiber_Preparation_Houses_041.glb",
+      "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a"
+    },
+    {
+      "bytes": 2279832,
+      "path": "game/building_assets/Forging_Workshops_024.glb",
+      "sha256": "8b4aa7e47d442ff3dfe42b4efc025e4f5dd7aae81fe849bdd5c4d4580a702e74"
+    },
+    {
+      "bytes": 2263932,
+      "path": "game/building_assets/Hide_Textiles_010.glb",
+      "sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd"
+    },
+    {
+      "bytes": 1895492,
+      "path": "game/building_assets/Kiln_Complexes_027.glb",
+      "sha256": "1ff94b19ead9279b49efcf0d8ff6ca0e8ace79aeb428b2b3a1a8b953fe2f4237"
+    },
+    {
+      "bytes": 2212828,
+      "path": "game/building_assets/Masonry_Works_030.glb",
+      "sha256": "1bcddf320caeb2fbdf190fbdeae703077b965fed47e022e5b6619eeb0c666ee8"
+    },
+    {
+      "bytes": 2218692,
+      "path": "game/building_assets/Metal_Finishing_025.glb",
+      "sha256": "f360898aa7123dfc78b269de6917c72766f8fa61b8e6f1ff27c1dbcd72a1e388"
+    },
+    {
+      "bytes": 2875508,
+      "path": "game/building_assets/Mineral_Workshops_020.glb",
+      "sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6"
+    },
+    {
+      "bytes": 2326532,
+      "path": "game/building_assets/Plant_Processing_012.glb",
+      "sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f"
+    },
+    {
+      "bytes": 2472760,
+      "path": "game/building_assets/Primitive_Shelters_001.glb",
+      "sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4"
+    },
+    {
+      "bytes": 1457080,
+      "path": "game/building_assets/Priority_Industrial_002.glb",
+      "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e"
+    },
+    {
+      "bytes": 1412944,
+      "path": "game/building_assets/Priority_Utilities_007.glb",
+      "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b"
+    },
+    {
+      "bytes": 2420508,
+      "path": "game/building_assets/Settlement_Infrastructure_004.glb",
+      "sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333"
+    },
+    {
+      "bytes": 2767216,
+      "path": "game/building_assets/Spinning_Workshops_042.glb",
+      "sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78"
+    },
+    {
+      "bytes": 2542232,
+      "path": "game/building_assets/Storage_Preservation_003.glb",
+      "sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97"
+    },
+    {
+      "bytes": 2283808,
+      "path": "game/building_assets/Tile_Workshops_029.glb",
+      "sha256": "254e1b5502de428e35c4a6d11ec68fbe86337d64a021c737921afbf77beed702"
+    },
+    {
+      "bytes": 2879828,
+      "path": "game/building_assets/Timber_Sawmills_014.glb",
+      "sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814"
+    },
+    {
+      "bytes": 2485864,
+      "path": "game/building_assets/Water_Treatment_Works_067.glb",
+      "sha256": "f3323d62518d192fbe753c4724aaae9841867ff55b36dae5576cc661ac8255a9"
+    },
+    {
+      "bytes": 2685148,
+      "path": "game/building_assets/Weaving_Halls_043.glb",
+      "sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d"
+    },
+    {
+      "bytes": 3013676,
+      "path": "game/building_assets/Woodcraft_Manufacturing_016.glb",
+      "sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d"
+    },
+    {
+      "bytes": 356181,
+      "path": "game/data/animal_animation_bindings.json",
+      "sha256": "df12504140145b9cb1d36e05314efe4fd4cbacee831d37cb21228ad3a2cd63eb"
+    },
+    {
+      "bytes": 199782,
+      "path": "game/data/animal_lifecycle_profiles.json",
+      "sha256": "2c7636c81b1d8a53b5508da787ee9d9a5dca92af3dc85ce657df38e52a403f42"
+    },
+    {
+      "bytes": 2694076,
+      "path": "game/data/animal_motion_library.json",
+      "sha256": "aef4b85d3ffc62abae49d89124be782718f7025149cb29bdc9e8a7666d33dd01"
+    },
+    {
+      "bytes": 68832,
+      "path": "game/data/animal_species.json",
+      "sha256": "0a1582c8db9401d9362cab0f596e5bde25edee84a483a369127cbc156084b1f2"
+    },
+    {
+      "bytes": 58877,
+      "path": "game/data/asset_profiles/APE.json",
+      "sha256": "77892f3e96cb71e044e8c4ed2fa210a2a257706e5be2697299bf51d1451f55c2"
+    },
+    {
+      "bytes": 93524,
+      "path": "game/data/asset_profiles/BLD_0.json",
+      "sha256": "ace49a181f2b9e096569b1e278ed05a823d2b26c87c154f27533ac04eb8c77f1"
+    },
+    {
+      "bytes": 90601,
+      "path": "game/data/asset_profiles/BLD_1.json",
+      "sha256": "b817d2b072df5c26d23c5e3eb30d1d46e22e97a6790e69caecbaaadb16d03e7e"
+    },
+    {
+      "bytes": 136679,
+      "path": "game/data/asset_profiles/BLD_10.json",
+      "sha256": "0c8704575aa92fd9e2d3c332f1367b68ae358622ad7283c5e8067055a640fd4b"
+    },
+    {
+      "bytes": 134398,
+      "path": "game/data/asset_profiles/BLD_11.json",
+      "sha256": "4544bfade51120c183e9558e50667792b7951bf56cf2d9731fa8f31fa290f5cc"
+    },
+    {
+      "bytes": 137003,
+      "path": "game/data/asset_profiles/BLD_12.json",
+      "sha256": "731c7d52eeabaf19e713bc2ba3ddbe8bcddd43e3fbd9c4516eb6323a703dd830"
+    },
+    {
+      "bytes": 136974,
+      "path": "game/data/asset_profiles/BLD_13.json",
+      "sha256": "6008b3fa0a4def0022ed2aa0749e0843cee6249dabf16aed3ea202b49ae9355b"
+    },
+    {
+      "bytes": 41193,
+      "path": "game/data/asset_profiles/BLD_14.json",
+      "sha256": "c23a234b2f2b23531de274f0366fe527d5748bfade9a5e0e5211bf29d047a0fc"
+    },
+    {
+      "bytes": 1416,
+      "path": "game/data/asset_profiles/BLD_19.json",
+      "sha256": "0713c1fca60c81bad22920cc0353ec25f7acf562c68cbdb1386670eac6c5430f"
+    },
+    {
+      "bytes": 108779,
+      "path": "game/data/asset_profiles/BLD_2.json",
+      "sha256": "c3bbd256ea62b7288fda513407a8519552f69d0a6be85dce86e6b165eff7e3b2"
+    },
+    {
+      "bytes": 2507,
+      "path": "game/data/asset_profiles/BLD_20.json",
+      "sha256": "5bba17200a361577d00ef104f5765a950277ba2cd9dee805680b26c54ea65c2b"
+    },
+    {
+      "bytes": 4090,
+      "path": "game/data/asset_profiles/BLD_23.json",
+      "sha256": "eb82bada94e31acc0a4b229540d2fa4f66ca5c4f32f2112cac81a3b91a60a0a8"
+    },
+    {
+      "bytes": 2898,
+      "path": "game/data/asset_profiles/BLD_24.json",
+      "sha256": "3cf6adfee286b53800c58903480ad39824ad1ef645d4de4c4f9218f81470e756"
+    },
+    {
+      "bytes": 1012,
+      "path": "game/data/asset_profiles/BLD_25.json",
+      "sha256": "2d9a42ba9b376bae4c753f1c4dbe0ca1d29b8e4a44e826259c8caced37187f1b"
+    },
+    {
+      "bytes": 1061,
+      "path": "game/data/asset_profiles/BLD_26.json",
+      "sha256": "33b067bfcb16acb557749ecf46db582827b74dd4d8f01308d15cdbedb7fafb8c"
+    },
+    {
+      "bytes": 2025,
+      "path": "game/data/asset_profiles/BLD_27.json",
+      "sha256": "6f31e40d396c2173bb12388302451a7b8ac4768e3f26494b52260ecc4a2034b9"
+    },
+    {
+      "bytes": 4285,
+      "path": "game/data/asset_profiles/BLD_29.json",
+      "sha256": "92f5c21622b82afba2368768283f3f92b997f061caf891451965ec4e9d9d3f43"
+    },
+    {
+      "bytes": 108226,
+      "path": "game/data/asset_profiles/BLD_3.json",
+      "sha256": "b3b337843104726ce121657ae03c5a4b3fa66d5a5cbb7df0d5d44e4a2366e5fb"
+    },
+    {
+      "bytes": 3031,
+      "path": "game/data/asset_profiles/BLD_30.json",
+      "sha256": "198aaee13a04f43c0949c2c48463c3348150cf457ac2166d9e06fc8ebac49377"
+    },
+    {
+      "bytes": 1548,
+      "path": "game/data/asset_profiles/BLD_31.json",
+      "sha256": "0c1060dc62aea3b7459708399e3386abcf7e269925c423b88ce9a6c71723265f"
+    },
+    {
+      "bytes": 103280,
+      "path": "game/data/asset_profiles/BLD_4.json",
+      "sha256": "bee431df616d0cb625853c9096614378dfeccb4a0a8250d42db555f0e9277e09"
+    },
+    {
+      "bytes": 2089,
+      "path": "game/data/asset_profiles/BLD_43.json",
+      "sha256": "f4c5a0d327f4186bd04205dfb038d5fb923ba05044a676028ae8690a70ce0702"
+    },
+    {
+      "bytes": 10132,
+      "path": "game/data/asset_profiles/BLD_44.json",
+      "sha256": "049237362e03ee73c6f2627eb0d95b493d0c8a4933d46ba8aa5927ff43c1e3fd"
+    },
+    {
+      "bytes": 10136,
+      "path": "game/data/asset_profiles/BLD_45.json",
+      "sha256": "ba504d867f6ec668b744676688a258ffa48c360cd92ca0877dd5a72e66a07c55"
+    },
+    {
+      "bytes": 7194,
+      "path": "game/data/asset_profiles/BLD_46.json",
+      "sha256": "4465af99184e92e6535936667b384f9cc9eee3ae4e05f0883c4c7e55bf100695"
+    },
+    {
+      "bytes": 8142,
+      "path": "game/data/asset_profiles/BLD_47.json",
+      "sha256": "e9c85cd273075fd2d44d52279612f8716e17a2c24175af08a401de964028d8b1"
+    },
+    {
+      "bytes": 4809,
+      "path": "game/data/asset_profiles/BLD_48.json",
+      "sha256": "b0b8ef38a09495a1c19bbdadf0aa293fecb92e3cd2a2f1a01412c6a8d1979c4d"
+    },
+    {
+      "bytes": 3159,
+      "path": "game/data/asset_profiles/BLD_49.json",
+      "sha256": "a3e70412a9d3b61e10c409c873faeb2a7816062c2b2b6b2a73640c8f7ae4bb6f"
+    },
+    {
+      "bytes": 109996,
+      "path": "game/data/asset_profiles/BLD_5.json",
+      "sha256": "6d9891c32d3240b70f59e5b10eab06dcf5ff56a881a6b5c87673183837b872c3"
+    },
+    {
+      "bytes": 9388,
+      "path": "game/data/asset_profiles/BLD_50.json",
+      "sha256": "40aade24fc3c66bb0f499f02c486ad93a6afe33bc91481354b1f97ceaaa0fc82"
+    },
+    {
+      "bytes": 3007,
+      "path": "game/data/asset_profiles/BLD_51.json",
+      "sha256": "a4779b34628c7037e7112a61cee9db78a3b0b1bfefd0d18363f7d87b4b7b8658"
+    },
+    {
+      "bytes": 2505,
+      "path": "game/data/asset_profiles/BLD_52.json",
+      "sha256": "ec73ee5856f23124618d027a9c5f17b32825b8b5754472f41a3620408866a7a8"
+    },
+    {
+      "bytes": 6071,
+      "path": "game/data/asset_profiles/BLD_53.json",
+      "sha256": "cf1bfd2a7bb189a06d7794682b3915e4d62191c96faac2826eda0e5936a095ec"
+    },
+    {
+      "bytes": 17301,
+      "path": "game/data/asset_profiles/BLD_54.json",
+      "sha256": "97dcaaa5c77547be8a45e2966123b8fb966599c7642d99c409a8a2f5439a2b3f"
+    },
+    {
+      "bytes": 12217,
+      "path": "game/data/asset_profiles/BLD_55.json",
+      "sha256": "9421776348b60765be651f8ac12d7a749c892c92a4cbb9923c9dc32d777f03bc"
+    },
+    {
+      "bytes": 1903,
+      "path": "game/data/asset_profiles/BLD_56.json",
+      "sha256": "e91578f81a5b3adf209e04b41103d8acebc6bb169c8db52525cd8bf3aaa52e4b"
+    },
+    {
+      "bytes": 148410,
+      "path": "game/data/asset_profiles/BLD_6.json",
+      "sha256": "da0ec40a68b096063c155e727034e697971c4d96034b9d6cefd59ff9e0a78e89"
+    },
+    {
+      "bytes": 187737,
+      "path": "game/data/asset_profiles/BLD_7.json",
+      "sha256": "9e2a13229309adbc5250166e5aae12fd438d047f702a40adadb5fd74c77202d8"
+    },
+    {
+      "bytes": 148480,
+      "path": "game/data/asset_profiles/BLD_8.json",
+      "sha256": "0b27a5f072c29e8ef160269d4978c508aab64a54820cbfaba33aa8a5de60321b"
+    },
+    {
+      "bytes": 168335,
+      "path": "game/data/asset_profiles/BLD_9.json",
+      "sha256": "c340ff01a6bfc2b41e9bb47ddf54c9ce7fd976e0ad992a3f7062aeeaa0a8247b"
+    },
+    {
+      "bytes": 20590,
+      "path": "game/data/asset_profiles/CRP.json",
+      "sha256": "99282dc0a28fc1796204325e5ee1750c23513769d9b46524c397c07fd6fddb0a"
+    },
+    {
+      "bytes": 42879,
+      "path": "game/data/asset_profiles/ENG.json",
+      "sha256": "7462b29211b92a41cbc899e1612219e7c6a64bf3512b0f9fbb4ed3555320ef63"
+    },
+    {
+      "bytes": 10074,
+      "path": "game/data/asset_profiles/EST.json",
+      "sha256": "3f75cf8b61a41a4f029ca3ed33f46a118b160dd67a71ad6516ec1933ec6f3e4c"
+    },
+    {
+      "bytes": 316712,
+      "path": "game/data/asset_profiles/FAU.json",
+      "sha256": "35635c2e0554ce9044fb08302f57dcce4e31122c9239d7d98f1d9f5d70298a16"
+    },
+    {
+      "bytes": 26252,
+      "path": "game/data/asset_profiles/FOD.json",
+      "sha256": "eaa58598814a83a7d2c74e831c12375013a1ad93a17593290c18b10d70513c11"
+    },
+    {
+      "bytes": 66137,
+      "path": "game/data/asset_profiles/HUT.json",
+      "sha256": "83509c855bf47881eee7b2819a383ee86b9c9c7e0ae76ed8396162668839190b"
+    },
+    {
+      "bytes": 86717,
+      "path": "game/data/asset_profiles/INF.json",
+      "sha256": "9f1c4c5c218d4da946c446a808aa69e03cd3420fb10826452acb87f9b9d69c4d"
+    },
+    {
+      "bytes": 101993,
+      "path": "game/data/asset_profiles/JUV.json",
+      "sha256": "87fd8abd7bc8930ef526c38b39475b5603645810e1ed1bde77d4d916cc4752a9"
+    },
+    {
+      "bytes": 106031,
+      "path": "game/data/asset_profiles/LGT.json",
+      "sha256": "1cb07dc555813aad1cb7292bc3ef5bbb53c51d7cceb8873d24ddb6b70287da05"
+    },
+    {
+      "bytes": 191945,
+      "path": "game/data/asset_profiles/PAN.json",
+      "sha256": "85b3ffecd4b146317d65a7d6643efcff69e79a2760473372c09f3d6f52692cdd"
+    },
+    {
+      "bytes": 272422,
+      "path": "game/data/asset_profiles/PBL.json",
+      "sha256": "5b53ea7686fddec9e8b48d073a1b6245f626c969a1d4ec936fcf328529f76298"
+    },
+    {
+      "bytes": 275694,
+      "path": "game/data/asset_profiles/PFD.json",
+      "sha256": "2af12ead92c29236151a46dca670cf0738fc5789c5b86193dd383afd29ad1dc9"
+    },
+    {
+      "bytes": 99855,
+      "path": "game/data/asset_profiles/PFS.json",
+      "sha256": "74dd5e3d1f06b3fa52015a578ebdc86d996a77ebcc631f73818e7ee1b3905222"
+    },
+    {
+      "bytes": 297288,
+      "path": "game/data/asset_profiles/PLT.json",
+      "sha256": "c3ae461bbc650ab579d7646a87331f3aeb137b169274e0b9c6088e6ea70ad921"
+    },
+    {
+      "bytes": 169122,
+      "path": "game/data/asset_profiles/PMC.json",
+      "sha256": "f386e4b4a1064b671468f0e3824d8ef08bb242ab2a43c09af7e9932fdc1714e1"
+    },
+    {
+      "bytes": 249073,
+      "path": "game/data/asset_profiles/PRS.json",
+      "sha256": "93599e8ae28c512e31c61818bbaecf12cad838614b2e71a24e89f98409314d44"
+    },
+    {
+      "bytes": 2768,
+      "path": "game/data/asset_profiles/PST.json",
+      "sha256": "9e75d7303cca753e9a34eeb25b2ad0adc20f590b2dc166e8a0b000c742a74d1f"
+    },
+    {
+      "bytes": 9532,
+      "path": "game/data/asset_profiles/PTE.json",
+      "sha256": "972e34eff54e911b94ff6023880a11ad73a326fb3062c35b865635fe4eefd9d6"
+    },
+    {
+      "bytes": 10502,
+      "path": "game/data/asset_profiles/PVT.json",
+      "sha256": "e5ad3d2b8337ad3fefb86e68465115c21ad35c2d3b4f0e7bb364a0a34103d1f3"
+    },
+    {
+      "bytes": 31153,
+      "path": "game/data/asset_profiles/TRN.json",
+      "sha256": "99e90314c033515cd662b1c4e4cca3c08be2b636dba4e91a739c7fd12fe8625c"
+    },
+    {
+      "bytes": 79559,
+      "path": "game/data/asset_profiles/VEH.json",
+      "sha256": "da38a76c677a3e6537c0612d88513efcce13f1a42a1483605b3aaf701b0bf6b0"
+    },
+    {
+      "bytes": 144095,
+      "path": "game/data/asset_profiles/WEA.json",
+      "sha256": "9122e5ed8339cb73ac9494a3a48a7b10b9a8ed705c9b8aef6590c4ac27848d25"
+    },
+    {
+      "bytes": 64335,
+      "path": "game/data/asset_profiles/WTR.json",
+      "sha256": "d849cd4e81e83306a2836b381ec8b02590ce0be74a118e7c194409629e74f5dd"
+    },
+    {
+      "bytes": 1408,
+      "path": "game/data/asset_profiles/index.json",
+      "sha256": "74eca02e4d26025f5b4826f7e4b9834ec5b56f7c0a80ec49bb6dc120c8b99132"
+    },
+    {
+      "bytes": 344156,
+      "path": "game/data/asset_profiles/search_index.json",
+      "sha256": "1d2483f0875b8982e78d1926e3fdeec4db12b97a18821237d25e3c0e77f47c34"
+    },
+    {
+      "bytes": 27426,
+      "path": "game/data/building_asset_manifest.json",
+      "sha256": "ac41267fe123191ba77070e21655988b24bf5d8bb2dd96a7ff212ea83def8f98"
+    },
+    {
+      "bytes": 166992,
+      "path": "game/data/building_definitions.json",
+      "sha256": "cfa8f09f2966073b5bd5c16a934b7750ef0bf7bf05a6d4733c48cd3d793242d3"
+    },
+    {
+      "bytes": 8145,
+      "path": "game/data/juvenile_growth_scales.json",
+      "sha256": "3df287a582660cd2bd8552d83c62d4a6f169e2ef9086af6e25778921ae82135f"
+    },
+    {
+      "bytes": 93398,
+      "path": "game/data/juvenile_model_bindings.json",
+      "sha256": "913c1a19dc29ca2759ffde8a10e2227de741565ef77242c89a2030b421996939"
+    },
+    {
+      "bytes": 41578,
+      "path": "game/data/juvenile_motion_library.json",
+      "sha256": "3c3d9e1be60b0091e4c950c025bb026140e5014bcb151ff8dd0a1834ad98c50f"
+    },
+    {
+      "bytes": 113616,
+      "path": "game/data/resource_icon_bindings.json",
+      "sha256": "d0897070570bc3befda3e23412785ad46d406ccb51ac01590ae38ea9be96d79e"
+    },
+    {
+      "bytes": 5618,
+      "path": "game/data/station_expansion_report.json",
+      "sha256": "fcb9ddfff1105312326d75f9bf778418449a0e8d45d1472a2e03b2b7ac385e13"
+    },
+    {
+      "bytes": 94926,
+      "path": "game/resource_icons/Refined_Metal_Stock_Material_Variants.png",
+      "sha256": "ae92e05b09a14db62d51e5edbb6678477d20ca8a6989d6d50b501b4e00ba31a0"
+    },
+    {
+      "bytes": 710567,
+      "path": "game/resource_icons/active_construction_profiles_001.png",
+      "sha256": "ebbe137d8ea403fb00d8127055da548e46a5e499178a7469fe9680105d40fe8d"
+    },
+    {
+      "bytes": 90791,
+      "path": "game/resource_icons/advanced_civilian_stock_001_009_icons.png",
+      "sha256": "6faec87d8659cb2c5e363c4b5c10af34e956af217276a53ff9a665519bde5c72"
+    },
+    {
+      "bytes": 69884,
+      "path": "game/resource_icons/advanced_civilian_stock_010_017_icons.png",
+      "sha256": "7344ea758e20975c6f54825829ca61e0088dc46cca722293e03661a9fcee2b1e"
+    },
+    {
+      "bytes": 78504,
+      "path": "game/resource_icons/advanced_civilian_stock_018_026_icons.png",
+      "sha256": "e679f041c8cc3a27460adde703f43713e4d71a23b0ec01a6cd73375351ff124f"
+    },
+    {
+      "bytes": 51850,
+      "path": "game/resource_icons/advanced_civilian_stock_027_033_icons.png",
+      "sha256": "32761f0c8abeb31ff2703639d269624d2c423b862eefc7d61c8598e3a3871c81"
+    },
+    {
+      "bytes": 92576,
+      "path": "game/resource_icons/advanced_civilian_stock_034_041_icons.png",
+      "sha256": "ca2f05f3139994f046845f038c9f60ac5bc08faef31abfd978a1536fa2d8f47a"
+    },
+    {
+      "bytes": 44185,
+      "path": "game/resource_icons/advanced_civilian_stock_042_045_icons.png",
+      "sha256": "ab111ff2dac5874a9ac39e1325b9bf5678ea915d9446e0789ef4744c21fce05a"
+    },
+    {
+      "bytes": 29670,
+      "path": "game/resource_icons/advanced_civilian_stock_046_049_icons.png",
+      "sha256": "9a8292b62c98ada1a817c958697587a6604a6b23c62ad0e85e55c97777dd9b1d"
+    },
+    {
+      "bytes": 122034,
+      "path": "game/resource_icons/civilian_utility_appliances_001_icons.png",
+      "sha256": "c403507b4aaad45a2fb0f773db03ce74f1821d5230ee1f8e4da6ef1226592638"
+    },
+    {
+      "bytes": 61437,
+      "path": "game/resource_icons/early_timber_fiber_001_icons.png",
+      "sha256": "cb08c854a542362b9dc4d5effca7cd0571943dcf497ef6772588c5b8cc03141b"
+    },
+    {
+      "bytes": 509554,
+      "path": "game/resource_icons/existing_stock_early_food_icons.png",
+      "sha256": "0a78ae85a318b9094e6d8600efa4304a9ca6396f95c87a50dac02973c5fc6177"
+    },
+    {
+      "bytes": 374738,
+      "path": "game/resource_icons/existing_stock_early_material_icons.png",
+      "sha256": "61a5f321d5bd89f1d51d43414174a74652912a7c58d1563dd770b95754cdad92"
+    },
+    {
+      "bytes": 659100,
+      "path": "game/resource_icons/existing_stock_later_food_icons.png",
+      "sha256": "683725e5c70db696f0bcc10ad5f5ff7b8e5830ad15a27b95a5a51e5180da4c40"
+    },
+    {
+      "bytes": 671997,
+      "path": "game/resource_icons/existing_stock_later_material_icons.png",
+      "sha256": "f6ffee5140ed71026faf627dd2b306c9163755a69cc14930d19263764ab5a12c"
+    },
+    {
+      "bytes": 135391,
+      "path": "game/resource_icons/late_era_exterior_buildings_004.png",
+      "sha256": "5ad56cdd51b52baa3083635a6b63d6b7f53fc9fe4d95d4803ce9ae3eacd073da"
+    },
+    {
+      "bytes": 128625,
+      "path": "game/resource_icons/late_era_exterior_buildings_005.png",
+      "sha256": "a7f6d9ce2193da705a77657074e4d1dc814360c4ce01c383616033aac3cad8ac"
+    },
+    {
+      "bytes": 26470,
+      "path": "game/scripts/animal_animation_presenter.gd",
+      "sha256": "aa1f096e5de086ea5f73533650f8d5550133b7799d4692f5a36906ef1caf85b9"
+    },
+    {
+      "bytes": 206,
+      "path": "game/scripts/animal_animation_presenter.tscn",
+      "sha256": "258fc823fdbf0d7969a0a8c01088fd16092bfe37fc79c4d01aded5a72de7cca8"
+    },
+    {
+      "bytes": 81255,
+      "path": "game/scripts/animal_ecology.gd",
+      "sha256": "062bdfc82804f76838ea7fc85243fe30cb4f5e90c45538aac4e6d71d14617d30"
+    },
+    {
+      "bytes": 27884,
+      "path": "game/scripts/animal_lifecycle.gd",
+      "sha256": "78b25bf230c1a173e9d765757c2f4d4add4e09d469a96978139abf03e375f20d"
+    },
+    {
+      "bytes": 2788,
+      "path": "game/scripts/animal_render_motion.gd",
+      "sha256": "52e4c768e137de3fbac81dee567d00f88257dfd1985cc7c3520575ad9d2c256c"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/animal_render_motion.gd.uid",
+      "sha256": "3e46d7ba6f818d913142a54ef5bcd61f9aaff8192190e0920f7d612781bd4a80"
+    },
+    {
+      "bytes": 2823,
+      "path": "game/scripts/animal_water_visual.gd",
+      "sha256": "564358770af7be0a405b286c3bfc118554aba3fb9fc5e0d212c68bc8f568f038"
+    },
+    {
+      "bytes": 19,
+      "path": "game/scripts/animal_water_visual.gd.uid",
+      "sha256": "0c17771dff3c1fbe36a7c45677b70baa6ca3f7047340bac19ff661f9f0db964a"
+    },
+    {
+      "bytes": 1099,
+      "path": "game/scripts/asset_pick.gd",
+      "sha256": "3fef817b8dea63b3cf3243f5fb17a335874e974d048ec287e685aebb92a5af17"
+    },
+    {
+      "bytes": 7877,
+      "path": "game/scripts/asset_profile_panel.gd",
+      "sha256": "da8f0ef90fcd765e5b2f79dc852428c826f7e5c463688c22a9e55b5a37fb1f8d"
+    },
+    {
+      "bytes": 5750,
+      "path": "game/scripts/asset_profiles.gd",
+      "sha256": "bf56fad69212aaa968c52963755d7a122dbf1775eba03a8a65bcdffd0331ec7d"
+    },
+    {
+      "bytes": 49952,
+      "path": "game/scripts/building_construction.gd",
+      "sha256": "b965a710f42abe80005e90b1e3ae79260fe382e42ed68441a51d6ca8eeffeb63"
+    },
+    {
+      "bytes": 17004,
+      "path": "game/scripts/building_presenter.gd",
+      "sha256": "dd2fcf19331449bc701caee40bbf62af65e66a14cc0f83f7d6bb50450406623a"
+    },
+    {
+      "bytes": 3262,
+      "path": "game/scripts/building_view_source.gd",
+      "sha256": "be53f9d480cbff967de68b923879e6b57b571caa009c61cfca28bc68e82d19a8"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/building_view_source.gd.uid",
+      "sha256": "3541f3d92b6f73476a1df4c1b000aabd067f2f4830164b712f6aa826f95e4390"
+    },
+    {
+      "bytes": 5602,
+      "path": "game/scripts/camera_gestures.gd",
+      "sha256": "b4d56104637ad26f4f44cb5afad4219bc9f333263518ed7ca52acbe6bde9d8f4"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/camera_gestures.gd.uid",
+      "sha256": "bd0c3aeddabdeedfff431f2a75b9958402fdd6b227e7182fa1528b74d22af186"
+    },
+    {
+      "bytes": 26688,
+      "path": "game/scripts/construction_panel.gd",
+      "sha256": "3a48ff8d66c9fc6e27d735a2ee33aeb18da9f05e93b1b207359a09eedc4a3369"
+    },
+    {
+      "bytes": 7994,
+      "path": "game/scripts/ecology_archive.gd",
+      "sha256": "4554459580994c2f377ccfc1eb916daf52ae4a497f7a91e4747ba437ed706d35"
+    },
+    {
+      "bytes": 3513,
+      "path": "game/scripts/frame_observation.gd",
+      "sha256": "675a9490b79d6256627b700dd09676656872d3fde45fe0f51bd24354264e2755"
+    },
+    {
+      "bytes": 1759,
+      "path": "game/scripts/geography_observed.gd",
+      "sha256": "e8a9ba1cfad55d53b5dca883bd5fede17f4d2c2970401f4a096f5320f0dd2a26"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/geography_observed.gd.uid",
+      "sha256": "0323a1515d9ebf1a60417c3f1969d2af94aa9f0928e8822eaab2402fa7b50386"
+    },
+    {
+      "bytes": 38008,
+      "path": "game/scripts/independent_session.gd",
+      "sha256": "d07631d39b3166c2836f006debe654b11caa44673a6e6fd959f3faaea98dcb61"
+    },
+    {
+      "bytes": 4733,
+      "path": "game/scripts/living_view_source.gd",
+      "sha256": "0c3d75f8de2aaa3d8ed9aabc10db86cc1dffe59b196bdf9c86910fe9a7485c05"
+    },
+    {
+      "bytes": 19,
+      "path": "game/scripts/living_view_source.gd.uid",
+      "sha256": "5d810bc5e54643232ed46fc1783bf062034c9d8bedb0b8c7508808cb7c109c3b"
+    },
+    {
+      "bytes": 16375,
+      "path": "game/scripts/living_world.gd",
+      "sha256": "efd430b146a8d8faccfe447ab67f053a1d2a383091341aa381b414bcc373eea1"
+    },
+    {
+      "bytes": 32645,
+      "path": "game/scripts/local_water_service.gd",
+      "sha256": "ce851b6f8f2775018db4da0405ff26fd18f65e9f435e7e7c6d4cb55e430ca738"
+    },
+    {
+      "bytes": 18,
+      "path": "game/scripts/local_water_service.gd.uid",
+      "sha256": "77d0a03eef82ebc966abd6b4d87385a56ecae5023580c732006aa3790c07876f"
+    },
+    {
+      "bytes": 25030,
+      "path": "game/scripts/loose_sources.gd",
+      "sha256": "d526ddee4b9287d7d5311eae62fdfe777b5e6f588113c15aef3775241e32551d"
+    },
+    {
+      "bytes": 16832,
+      "path": "game/scripts/natural_gathering.gd",
+      "sha256": "018aca9d7d82056001ec4f538be6b881bf2180dbe33b7f28745c5c758192fca7"
+    },
+    {
+      "bytes": 3196,
+      "path": "game/scripts/nearby_gather_panel.gd",
+      "sha256": "3398ab6e80db5c3aef55b026ec0dddccf7d93815216ee2210b6147bd6291f716"
+    },
+    {
+      "bytes": 14582,
+      "path": "game/scripts/planet_atlas_panel.gd",
+      "sha256": "1a0144163023f7a18b6e671eebca5b23dc5d453f59b454828d1a9e1175102fa5"
+    },
+    {
+      "bytes": 2539,
+      "path": "game/scripts/preview_quality_panel.gd",
+      "sha256": "964f16fd1fcbd6008202b130a98cf1f16342d2bcfc4708933121744a07b796ce"
+    },
+    {
+      "bytes": 3011,
+      "path": "game/scripts/preview_quality_profiles.gd",
+      "sha256": "75e9f7c9a83bf0f42f01832b892bc876b3a28c6231953b1cfedf8571ea7e4e83"
+    },
+    {
+      "bytes": 8427,
+      "path": "game/scripts/preview_runtime_probe.gd",
+      "sha256": "c76dc7fabd27b9debe52700977172c114736fc8bdb6ccff4734affefe8c55349"
+    },
+    {
+      "bytes": 3323,
+      "path": "game/scripts/production_view_source.gd",
+      "sha256": "2e3d67cb8d58186bae011f11ba617850049052afcdb645f04bfcd1433b90357b"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/production_view_source.gd.uid",
+      "sha256": "3c79d4190e982b15b8d3f28ad9765f74414fe18c218736c5f9078907f5d98934"
+    },
+    {
+      "bytes": 11228,
+      "path": "game/scripts/recipe_book_panel.gd",
+      "sha256": "65e0e4c14c7d5aff7910a630dedb143d52d477a0a80be7cca7e2ba72b765c33c"
+    },
+    {
+      "bytes": 1047,
+      "path": "game/scripts/recipe_reference_status.gd",
+      "sha256": "4863597c984e066ec48dc601b1c45d45d5f52906bbe3cf4d92d89e12da63fa32"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/recipe_reference_status.gd.uid",
+      "sha256": "95964d703174671b4500282a65bb4c4209776a5297deda9fe161f5d53b770e76"
+    },
+    {
+      "bytes": 1696,
+      "path": "game/scripts/resource_visuals.gd",
+      "sha256": "96f7a17578ca40d74e24a0b96cd9be8d6f07a355a5f4f5edbea9dfeb64952129"
+    },
+    {
+      "bytes": 3797,
+      "path": "game/scripts/site_footprint_preview.gd",
+      "sha256": "ab431f2fe14f7d76b370a630c9660eefa526bf8af9019facc1c056db6fd4bcac"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/site_footprint_preview.gd.uid",
+      "sha256": "35f1555150ca879acc2eaba8a157ec3c63d0af8f147373c430b2965a3cc5fea6"
+    },
+    {
+      "bytes": 17963,
+      "path": "game/scripts/site_vegetation_assessment.gd",
+      "sha256": "5cfa28c5326786f1a10144fe26051fd885cb1840c079869af3d0225585e80097"
+    },
+    {
+      "bytes": 19,
+      "path": "game/scripts/site_vegetation_assessment.gd.uid",
+      "sha256": "e6dedd5e390cd24e62b87246ab83966c6bc3f183f17a1b18ac772f7993ae4924"
+    },
+    {
+      "bytes": 4433,
+      "path": "game/scripts/solar_presentation.gd",
+      "sha256": "48ff8421539fac159f88697e2bec517eec435c341a39a44708a381ee151d6511"
+    },
+    {
+      "bytes": 10751,
+      "path": "game/scripts/test_animal_animation_integration.gd",
+      "sha256": "335c434b75da18d488bd640b2002906cc1bf79fb89bdb94a9bd772232147e64f"
+    },
+    {
+      "bytes": 5497,
+      "path": "game/scripts/test_juvenile_animation_integration.gd",
+      "sha256": "2548f97a2f79b06926de5c8efe98ef0faf3173e038fe3e16d6db2a8d7a85fd7a"
+    },
+    {
+      "bytes": 1469,
+      "path": "game/scripts/vegetation_lod_policy.gd",
+      "sha256": "472cba086cb0b29b43922a1b1f7ed6859beb2ad5faebd470ee23424db3c40aad"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/vegetation_lod_policy.gd.uid",
+      "sha256": "785d3eb005811837ada9cdb1a6778a226d8605bf043d475a8f7de9c403e886cf"
+    },
+    {
+      "bytes": 7713,
+      "path": "game/scripts/world_hud_layout.gd",
+      "sha256": "0c0519362dbe91eb887f2a318594040bf3244f8cb3a0b0a652f9107a1e105601"
+    },
+    {
+      "bytes": 20,
+      "path": "game/scripts/world_hud_layout.gd.uid",
+      "sha256": "150be7583cab12b44d4cd85f7b50bc2981b1581ed57630e69c1835aa864960e4"
+    },
+    {
+      "bytes": 1709,
+      "path": "game/tests/benchmark_animal_proximity.gd",
+      "sha256": "9cd8cfd312df9fe6ec34c29cec69b35d09cce509f737b042446f096ad2fdd89e"
+    },
+    {
+      "bytes": 73919,
+      "path": "game/tests/building_definitions_predecessor_49.json",
+      "sha256": "8364a15352d5412271f213342a2da9e14cbf488932ef031682afae2ca46a4ff9"
+    },
+    {
+      "bytes": 7064,
+      "path": "game/tests/repro_visible_maple.gd",
+      "sha256": "f16353aadc565a299c262e8e4ef8ff22ab0bd7c12d3e96841fc96f14f8c4976f"
+    },
+    {
+      "bytes": 14479,
+      "path": "game/tests/test_lifecycle.gd",
+      "sha256": "a27cb3f457f72eb684ba786391db2b7dbc42a9bf2f794553fe378e7cb3ee7e46"
+    },
+    {
+      "bytes": 4783,
+      "path": "game/tests/verify_active_construction_icons.gd",
+      "sha256": "6f1e09741b39cdb8f479cc6cdd8270aef6527b33df1c42722ac9de18a16cec39"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_active_construction_icons.gd.uid",
+      "sha256": "3e6d264fc4dad7448694d0ee1961eedbb941ee9043dbab3c74dfc173efb41f0e"
+    },
+    {
+      "bytes": 4519,
+      "path": "game/tests/verify_actual_aquatic_projection.gd",
+      "sha256": "a810f230b8bf3ef1feda49048ad59d46b773c7fc3cd6843ff90a8c5904a40332"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_actual_aquatic_projection.gd.uid",
+      "sha256": "43b1e0142ae6022c9aaa29541ab2552418c5fcfffbf620e2791b10e58b8a2aec"
+    },
+    {
+      "bytes": 1671,
+      "path": "game/tests/verify_actual_atlas_bridge.gd",
+      "sha256": "89bf091debe8172e7c8391fbb5d07fe6b5b69a44558f7483701f6d87377dd138"
+    },
+    {
+      "bytes": 10017,
+      "path": "game/tests/verify_animal_asset_profiles.gd",
+      "sha256": "6321e6c2735ed6f85c124d6b0894710c91209dca9a30032a446557c49c48ccaf"
+    },
+    {
+      "bytes": 3217,
+      "path": "game/tests/verify_animal_ecology.gd",
+      "sha256": "3ceaa0ebd50dde506ba7541c73ba5b05fb3654936904108434b97622bec152b2"
+    },
+    {
+      "bytes": 8185,
+      "path": "game/tests/verify_animal_proximity.gd",
+      "sha256": "47a5c985add2504ea124c92f0886f26d05acd62e7897da439ac3f33a6121ab3f"
+    },
+    {
+      "bytes": 11524,
+      "path": "game/tests/verify_animal_render_motion.gd",
+      "sha256": "fc0ee5e96a0c6a08b1f3bd353aeac711e1c01fcc31c6dad76fdb5b30a40660c6"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_animal_render_motion.gd.uid",
+      "sha256": "5ad1ff2163ed392f309cf6a448c9e9e4466ea7af799c296789fc036b71a4461d"
+    },
+    {
+      "bytes": 3407,
+      "path": "game/tests/verify_animal_survival_integrity.gd",
+      "sha256": "1de5ef84aec95420e0402848285e492e45ab9f71208f677fe4a34e2c9264b5c4"
+    },
+    {
+      "bytes": 11810,
+      "path": "game/tests/verify_animal_water_visual.gd",
+      "sha256": "e99d1cbc72b1e495f9df641cddc05f77dc29d51923268546ebf08e03f0bd8f3d"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_animal_water_visual.gd.uid",
+      "sha256": "9405fec4fc6a9bbe8e4ad99efdd613a2a2e2643fbeb7124d26a6cf231dda97ba"
+    },
+    {
+      "bytes": 4478,
+      "path": "game/tests/verify_archive_lineage.gd",
+      "sha256": "53e1164b91b9ff4484423b379216ef8c3595331aa9b5c1da92f0fa8f2377ff0e"
+    },
+    {
+      "bytes": 7651,
+      "path": "game/tests/verify_asset_profiles.gd",
+      "sha256": "ad0a7e5d722275e5303f18eb5449b8b37a6b7f263fe5cd63a60c94b8f732ecce"
+    },
+    {
+      "bytes": 6538,
+      "path": "game/tests/verify_async_world_menu.gd",
+      "sha256": "46c579b1769b0751d603278dfb4f26345ae037a40f6348170054752002dc6a8d"
+    },
+    {
+      "bytes": 6855,
+      "path": "game/tests/verify_bamboo_source.gd",
+      "sha256": "1c0f7359d7f6d7cb0c16f74b0d41b608907d433b9c25c19c98e69479cb37eca4"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_bamboo_source.gd.uid",
+      "sha256": "8476387e18bfca3f4dd54d6c7de3e38ca99c4bc101d281fea89317cecbcf22ea"
+    },
+    {
+      "bytes": 3051,
+      "path": "game/tests/verify_building_ticket_regression.gd",
+      "sha256": "7ed5b7a1834bb5a3bb7334cf892c4ef810d5a538b161ab8fd8c0378ba81aa014"
+    },
+    {
+      "bytes": 8686,
+      "path": "game/tests/verify_building_view_boundary.gd",
+      "sha256": "c46e2133a9c43d74dffdc8ff6f22fbdd9f9249987f38e5689ddb566489b5d08c"
+    },
+    {
+      "bytes": 5564,
+      "path": "game/tests/verify_caldera_craft_routes.gd",
+      "sha256": "ccb00da72db1063dac7bd6da44548b548aa70b7ae0605fd3136173e6a85b6aec"
+    },
+    {
+      "bytes": 4260,
+      "path": "game/tests/verify_carcass_restore_integrity.gd",
+      "sha256": "970c749b3966bf53e97723634ce9063ac1dfdcb49de2de15111ceb2c6dbd1f07"
+    },
+    {
+      "bytes": 10377,
+      "path": "game/tests/verify_cardinal_orientation.gd",
+      "sha256": "36afba8f236cf08a66292429a04928659960d28ea79e16c2dd0452541f3e84c9"
+    },
+    {
+      "bytes": 2058,
+      "path": "game/tests/verify_civilian_profiles.gd",
+      "sha256": "f7ad4ccb4a51dbbd5551c9b97ccedccf3e491a26520f286ab777a9ea185f6dc8"
+    },
+    {
+      "bytes": 6281,
+      "path": "game/tests/verify_common_advanced_building_profiles.gd",
+      "sha256": "c75d346572733ff8fc90eeaca3eb38dfe6bddbe978a38a1ee4d95486e0ea8733"
+    },
+    {
+      "bytes": 16490,
+      "path": "game/tests/verify_construction.gd",
+      "sha256": "0817d136869871037a8b855feb47a9e044dc920e8333f659f21559decdc61051"
+    },
+    {
+      "bytes": 6681,
+      "path": "game/tests/verify_construction_clarity.gd",
+      "sha256": "7b47056f80f91892b0fcf1fda13cb83b2c9caf6774c4f0c492d134ea45118cd6"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_construction_clarity.gd.uid",
+      "sha256": "d8479185965cd99dce0e608549dc9b82fe76d296e56a5456faf1d62815579b7d"
+    },
+    {
+      "bytes": 7949,
+      "path": "game/tests/verify_construction_proxy_gles.py",
+      "sha256": "7a51b6b4141f8497de1f744869b2f8c1fd31e1aa70d5e9c4bd030de06958558a"
+    },
+    {
+      "bytes": 6457,
+      "path": "game/tests/verify_construction_spatial_index.gd",
+      "sha256": "37e2fd35c6c68f7f074c9325224a9e2eee5380685a0986401b7186f9b4b05b46"
+    },
+    {
+      "bytes": 10494,
+      "path": "game/tests/verify_cross_owner_view_binding.gd",
+      "sha256": "b3fb322065c76d45bc7490f50b10901ca779c941f9bc1b042faebf82c48b563f"
+    },
+    {
+      "bytes": 19,
+      "path": "game/tests/verify_cross_owner_view_binding.gd.uid",
+      "sha256": "b87c63f3547ab901ec6bf55c28764f712c1cdcd3776c1e9bfe3a731b0dbed6a6"
+    },
+    {
+      "bytes": 6657,
+      "path": "game/tests/verify_early_recipe_routes.gd",
+      "sha256": "2372d0f686946a2147bab7a703c6ba3b2dfc7d9940e0e4436e20cc913f761c20"
+    },
+    {
+      "bytes": 3472,
+      "path": "game/tests/verify_early_stock_profiles.gd",
+      "sha256": "976114587df3b06cd534a5b7122a067466c7b14ada0e67eee070f5693a8583de"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_early_stock_profiles.gd.uid",
+      "sha256": "ec873ed933a8afc5d21f5b081bcdd9c759a99da1b9e8dec6e4a701c9bf4cd0e5"
+    },
+    {
+      "bytes": 19189,
+      "path": "game/tests/verify_ecology_archive.gd",
+      "sha256": "cc2588bdd3806275d174316586740614dec806a0ef67d48adfc1aa8907fd0626"
+    },
+    {
+      "bytes": 2562,
+      "path": "game/tests/verify_environment_palette.gd",
+      "sha256": "ac91e0b48c28093456d8a8a5587bf032e0a899ab7295fd424a512bc6c6317165"
+    },
+    {
+      "bytes": 14739,
+      "path": "game/tests/verify_exact_stock_icon_expansion.gd",
+      "sha256": "034e77bf5f1e4860550f8cefd27cd44f95844f97ce98d082cee0d4670c07fac6"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_exact_stock_icon_expansion.gd.uid",
+      "sha256": "ff531495fd049d283fb4c5c1e4f2f720450004579d44dae431b0c0805e5fa268"
+    },
+    {
+      "bytes": 5480,
+      "path": "game/tests/verify_failed_presenter_tickets.gd",
+      "sha256": "1ea12877eba0c842c77a7d5ff2443add6170838044003abf447db88828045dd1"
+    },
+    {
+      "bytes": 6777,
+      "path": "game/tests/verify_flora_profile_truth.gd",
+      "sha256": "932cdcc982ee28b0d7a41c7820c2f3b29377741ba4062b7f7b149ac4c855e165"
+    },
+    {
+      "bytes": 1804,
+      "path": "game/tests/verify_food_profiles.gd",
+      "sha256": "7c68bc4d46953a6b30153fd368f0b5e13d1e74430dcabcdee57e3238ce0f1db2"
+    },
+    {
+      "bytes": 4168,
+      "path": "game/tests/verify_frame_observation.gd",
+      "sha256": "0cb4f7a06da83ea4ee6e048aae7ac9c07d1a2e52124e4af583d9f615a08413c3"
+    },
+    {
+      "bytes": 4984,
+      "path": "game/tests/verify_geographic_profile.gd",
+      "sha256": "a2d92a268a5d5b9f503be509eecb34544fec605365c85d9b363dd730d6def565"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_geographic_profile.gd.uid",
+      "sha256": "65518825fa86d1eaac982778052a3567d308e6a753efebcfb73669c7cc5eeb66"
+    },
+    {
+      "bytes": 3171,
+      "path": "game/tests/verify_geology_asset_profiles.gd",
+      "sha256": "0733932a7850f047c6717f9d71d1e7102134d28fe6cfcb59f3523e0b1be38626"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_geology_asset_profiles.gd.uid",
+      "sha256": "88176aec7f58bd6af3e72a6dd0a798531139abafa232275fe0bb3dd066bc03e3"
+    },
+    {
+      "bytes": 2251,
+      "path": "game/tests/verify_growth_visual.gd",
+      "sha256": "0078a5b66f6717b9f0cb3e98f79f561882e4507e268577c8d8996b35638a28a3"
+    },
+    {
+      "bytes": 8683,
+      "path": "game/tests/verify_independent_session.gd",
+      "sha256": "8333e0c8d9fa034808adb1ed954fd2936932053a6c1434aefa6de2573f1552d4"
+    },
+    {
+      "bytes": 4341,
+      "path": "game/tests/verify_instance_count.gd",
+      "sha256": "71ca2063b8b17ca489ad211b98b17484b5307f8e0fb8e6cbb7b7f92a347402d5"
+    },
+    {
+      "bytes": 10007,
+      "path": "game/tests/verify_juvenile_care.gd",
+      "sha256": "420946d7dd237b00cc67b2bdefe78fa9ed8cd4b5249d18ffab0ab82c46faf2be"
+    },
+    {
+      "bytes": 2989,
+      "path": "game/tests/verify_juvenile_expansion.gd",
+      "sha256": "7352647ace5bb69bd13d9b6a559d743e49a9f10513d03cbc44dd94064a81d3e6"
+    },
+    {
+      "bytes": 3370,
+      "path": "game/tests/verify_lazy_world_guide.gd",
+      "sha256": "34bfbbb8ca239c30a8774b097ecb0f0e26f98ab0798786acd4829c4458813262"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_lazy_world_guide.gd.uid",
+      "sha256": "f565bc0e5281244282fc4d6ac4f825a59d640d48f787cde03e4d397f995b8bc6"
+    },
+    {
+      "bytes": 5065,
+      "path": "game/tests/verify_legacy_flora_menu.gd",
+      "sha256": "4eeb504e215e0ebf57e2a45f3854c52074b54693e405a491c882c0d529ad0966"
+    },
+    {
+      "bytes": 8083,
+      "path": "game/tests/verify_live_animal_render_clock.gd",
+      "sha256": "85a865f988f1276cc1f8425217ee5645d1fdfc992ad36dd1d9a4d4d97c352eef"
+    },
+    {
+      "bytes": 19,
+      "path": "game/tests/verify_live_animal_render_clock.gd.uid",
+      "sha256": "a19bf190e3bb693bac6fc6d0eeb1e5ebf6214908b6cf9813e9edb61940c1bf35"
+    },
+    {
+      "bytes": 6523,
+      "path": "game/tests/verify_live_identity.gd",
+      "sha256": "0d4925fa9687305e68530006bfae3334cbec5d3ae69c39f77315d8aadc52c139"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_live_identity.gd.uid",
+      "sha256": "9cb9430cc690d50a7e8076f235a716397375b3d3cbc1cc730de49b14c5332ce0"
+    },
+    {
+      "bytes": 4280,
+      "path": "game/tests/verify_living_ecology.gd",
+      "sha256": "d1eba7eaebc98476c55989e6c848b97d4a45618bc2820d035a048d07fc4c8bf3"
+    },
+    {
+      "bytes": 1628,
+      "path": "game/tests/verify_living_preview.gd",
+      "sha256": "fa4799ff295861188e4357e85dd59cc836a7ee1b5e4c6e0021c9250f7d98c5f0"
+    },
+    {
+      "bytes": 9538,
+      "path": "game/tests/verify_living_view_boundary.gd",
+      "sha256": "818e6fb85391300c298cfe72601b4bda600ca1f4576370da47445bf422a612a9"
+    },
+    {
+      "bytes": 12581,
+      "path": "game/tests/verify_local_building_view_query.gd",
+      "sha256": "291f3cef2b0a0836bcbc9c722b570bc64a85027b614aef98de31367514bfb3aa"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_local_building_view_query.gd.uid",
+      "sha256": "456aa10fd292df6ede1a54a45f6bb346002e7c911f04cc420d89faa99bf54a02"
+    },
+    {
+      "bytes": 19531,
+      "path": "game/tests/verify_local_water_service.gd",
+      "sha256": "1b949d5e732802f418ee6473a90565bfa703c6eaa1fb4eae62179e203abfa34a"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_local_water_service.gd.uid",
+      "sha256": "f0a5d200acde0c1ed9a5f3251f05d776389773f2ad4204915510f6f085cf144c"
+    },
+    {
+      "bytes": 7610,
+      "path": "game/tests/verify_long_calendar.gd",
+      "sha256": "2a5ad347b15618253986edbd822ff4ea1dce0723d71765988f4e9985039e72e9"
+    },
+    {
+      "bytes": 7190,
+      "path": "game/tests/verify_loose_chronology.gd",
+      "sha256": "70229aa29ed23a56dc2576441559e51df2a741db8fd01a4aaf9a6ce1cd9ed5d2"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_loose_chronology.gd.uid",
+      "sha256": "55b40a2c5631495b628443eb59e120d8f8ca8d480d0d21e1a01dc279a4e21054"
+    },
+    {
+      "bytes": 10312,
+      "path": "game/tests/verify_manual_craft_routes.gd",
+      "sha256": "ac28cfa08c77ecb79ef1237e7622b2d0556b87f62e7c685cbbc7e2a11fa7cc11"
+    },
+    {
+      "bytes": 3068,
+      "path": "game/tests/verify_motion_live_registry.gd",
+      "sha256": "c2a7ca48f5be6222d251f4804a1516e700e2d4af3cd77e568196addf64a3be16"
+    },
+    {
+      "bytes": 2745,
+      "path": "game/tests/verify_new_civilian_art_profiles.gd",
+      "sha256": "d1ce85866412840fb29c706abbf91a4838c6441119cfe51f39a4913a9cdaa267"
+    },
+    {
+      "bytes": 9034,
+      "path": "game/tests/verify_plant_harvest_chronology.gd",
+      "sha256": "9fb1d98fc7b616e868aa33063bfd7d19e23d53e0d8379eaef8186f84f838730d"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_plant_harvest_chronology.gd.uid",
+      "sha256": "53ff9bc6f9de2fd00dc72e3e8807448c7c4cd95c6afa03f229e9b75d8334d623"
+    },
+    {
+      "bytes": 5659,
+      "path": "game/tests/verify_priority_building_asset_profiles.gd",
+      "sha256": "9624da7010e6a327ebbc299080ce34b3923488a860972275df0e8d25b785d375"
+    },
+    {
+      "bytes": 11386,
+      "path": "game/tests/verify_production_view_boundary.gd",
+      "sha256": "29dc9b080e109c120ff473c35b14e2be8693676a6415507d60194d40c8031799"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_production_view_boundary.gd.uid",
+      "sha256": "d0c2378f0b94a981a353ae1686021bbf62aa1a65776a6434f775ca77d7cb5f6a"
+    },
+    {
+      "bytes": 5179,
+      "path": "game/tests/verify_published_flora1_menu.gd",
+      "sha256": "9632107d674417e7ba2342835af1f4af3dfaf18f7e31b448e02271ffe391e8c1"
+    },
+    {
+      "bytes": 9691,
+      "path": "game/tests/verify_rainwater_bootstrap.gd",
+      "sha256": "2042033147c6c6cbc21b7637543457723d4d65c584a76b6549b75c22e46f58cc"
+    },
+    {
+      "bytes": 5899,
+      "path": "game/tests/verify_real_bamboo_gather_ui.gd",
+      "sha256": "2df500e0b5b3150f288adb16e95edddb256ffffc7ad1c47f6cdf95e2da213f04"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_real_bamboo_gather_ui.gd.uid",
+      "sha256": "21ff84d590282f6c3545ec46859628e23ee7c8ba4c78601b735aea2e314af4c6"
+    },
+    {
+      "bytes": 11173,
+      "path": "game/tests/verify_real_camera_gestures.gd",
+      "sha256": "ddce60c7b1f417a4ca5ccca4a395e6d47673995b11ee8f9fdf54d1a37c6da2ae"
+    },
+    {
+      "bytes": 6303,
+      "path": "game/tests/verify_real_gather_feedback.gd",
+      "sha256": "cf864bd3b757a14468da8494cdc5ae44024061f543566d501e2b038d298c4d46"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_real_gather_feedback.gd.uid",
+      "sha256": "6ab57cdc5cbe49da055ca37a4c1716f9b93ee91766f97a0ccfff92feff93f41e"
+    },
+    {
+      "bytes": 2881,
+      "path": "game/tests/verify_real_menu_bridge.gd",
+      "sha256": "8018148152de811826b019842657b2d681745d0ea7b6939f7f4577c7d245a421"
+    },
+    {
+      "bytes": 5225,
+      "path": "game/tests/verify_real_rainwater_ui.gd",
+      "sha256": "ca1dbf792a11534f083bb553b65f5ff7969b9d8403671682aa25c0d31e8b92d1"
+    },
+    {
+      "bytes": 18,
+      "path": "game/tests/verify_real_rainwater_ui.gd.uid",
+      "sha256": "12d91f8eaac25133c845f96c07cdab0741a5fe65eac700bc27987b0e71e30428"
+    },
+    {
+      "bytes": 2753,
+      "path": "game/tests/verify_real_recovery_ui.gd",
+      "sha256": "54be23a6bb485976dc733962e5ff16e25c9ccaf7fd48db2178da41543bc67052"
+    },
+    {
+      "bytes": 8244,
+      "path": "game/tests/verify_real_site_clearance_ui.gd",
+      "sha256": "576f3cf4813c30b51c01b2ed7ace47a7de2ad3edc8e78e0a36251478b0ec03d1"
+    },
+    {
+      "bytes": 6539,
+      "path": "game/tests/verify_regional_fuel_routes.gd",
+      "sha256": "28dabdfdf37d3a5eb4652847461057389a26572c05c24835f00a83d549af76a3"
+    },
+    {
+      "bytes": 859,
+      "path": "game/tests/verify_resource_icons.gd",
+      "sha256": "e47912b0c592ad562bcc2e728eaa5b889f6948609587f14f5c9378bdb7a4806c"
+    },
+    {
+      "bytes": 15145,
+      "path": "game/tests/verify_save_recovery.gd",
+      "sha256": "526e6bf33d243f4821444fb7f2eaf0f9bf98708bb307ff1838a93a65a3e35a85"
+    },
+    {
+      "bytes": 5690,
+      "path": "game/tests/verify_season_growth.gd",
+      "sha256": "98aa7758301369b26751afb1fdc8e6767770630262a79cca413859aecd7d8362"
+    },
+    {
+      "bytes": 10406,
+      "path": "game/tests/verify_shared_icon_lifetime.gd",
+      "sha256": "be21a2b974acc2c2622c2f2617476510530c61b48f01d72225b54742ff17fd95"
+    },
+    {
+      "bytes": 20,
+      "path": "game/tests/verify_shared_icon_lifetime.gd.uid",
+      "sha256": "e2f1ad31049995e4c146a3fc6e3611cfba1daa0f93a20974f7c551ed0a871e0e"
+    },
+    {
+      "bytes": 653,
+      "path": "game/tests/verify_solar.gd",
+      "sha256": "3d6b6bebbb9f699de3076af5d50b3ac28ba97861522a0fa975a080f38efc0786"
+    },
+    {
+      "bytes": 12550,
+      "path": "game/tests/verify_station_expansion.gd",
+      "sha256": "d018ac53b0a43a47ffc533fd7ebe9219fdf82fe3ce67b11cb268bae36593fb8c"
+    },
+    {
+      "bytes": 6653,
+      "path": "game/tests/verify_stone_age_bootstrap.gd",
+      "sha256": "06d2e6140801dcfc1dc736b1415dfa2e0a272410206b35eb384a3ceb66e35790"
+    },
+    {
+      "bytes": 18229,
+      "path": "game/tests/verify_supplemental_flora.gd",
+      "sha256": "4c4c184a448fb75a70bf3adf9211ae7a79a0a370381292cb96b66248f4b8cf01"
+    },
+    {
+      "bytes": 4180,
+      "path": "game/tests/verify_supplemental_flora_ui.gd",
+      "sha256": "04b4bd69e71abacfab7b64dd3f87e1cb96596461bcfb6b39607641e5968a5a55"
+    },
+    {
+      "bytes": 3422,
+      "path": "game/tests/verify_utility_asset_profiles.gd",
+      "sha256": "c0676b2428ad6eef05660d6332b677f2beec1ec7c3a6ee208c751c419bf75b68"
+    },
+    {
+      "bytes": 6043,
+      "path": "game/tests/verify_visible_maple.gd",
+      "sha256": "cdcf8805a855bc8100a7c650818ed9bb9f24d86cc7a5b6994db71ccbad14333b"
+    },
+    {
+      "bytes": 10002,
+      "path": "game/tests/verify_weather_visual.gd",
+      "sha256": "76bb1f8f44dcada9ccc6ec1bc29ff9ecc7d938dcbed496c02bcc51b9cf672b0a"
+    },
+    {
+      "bytes": 5428,
+      "path": "game/tests/verify_woodland_flora2_menu.gd",
+      "sha256": "30293f8ae95a047a4af1f7608984a97fa5f2965f3c735e3ba01caaba57ad3d86"
+    },
+    {
+      "bytes": 15595,
+      "path": "game/tests/verify_woodland_flora_revision2.gd",
+      "sha256": "892d78d44d4a9cc1f4334e2f2f48f08b345b592d17f26d01217b5fd07170bf14"
+    },
+    {
+      "bytes": 3759,
+      "path": "game/tests/verify_woodland_flora_ui.gd",
+      "sha256": "918eb452459a44271aa403ad41367dfe9e716507f6bd6c61e854ce74cf446560"
+    },
+    {
+      "bytes": 10215,
+      "path": "game/ui/main_menu.gd",
+      "sha256": "632d5b77c4a3d8daea4bbd98071d600d49bc803e8f4a6538051de808c3efebd5"
+    },
+    {
+      "bytes": 292,
+      "path": "game/ui/main_menu.tscn",
+      "sha256": "47468aa893f8e13dae303074c180ab7384477551c3cd5f803f5e58b90c9db954"
+    },
+    {
+      "bytes": 8821,
+      "path": "game/ui/menu_storage.gd",
+      "sha256": "30240eea4029d97155489ebe348a90e5012caeb4ecf2f5ccfc98fc5aa058d62c"
+    },
+    {
+      "bytes": 938,
+      "path": "game/ui/preview_icon.svg",
+      "sha256": "b4c2b18ea6ac0f79b7d4e36f5561fdcbdc6d5fde1f7fdd260bd176729808c6bd"
+    },
+    {
+      "bytes": 282,
+      "path": "game/ui/preview_icon_background.svg",
+      "sha256": "7165c89d62fd41fd084594f370a8a731d5c257d1df8b33a549913f26365f5e38"
+    },
+    {
+      "bytes": 601,
+      "path": "game/ui/preview_icon_foreground.svg",
+      "sha256": "23e41b23b5e447207bcaa9da1b8b13ad916d1c92e083a490b123e33ace0ea1cb"
+    },
+    {
+      "bytes": 4151,
+      "path": "game/ui/workbench_theme.gd",
+      "sha256": "4923d670f1c679afd8193f3dfa2bd2e3ca531a8ab728a56bb8cd9495411aae23"
+    },
+    {
+      "bytes": 2076,
+      "path": "game/ui/world_menu_controller.gd",
+      "sha256": "945939e01f9cdf88af7fe8ed8fc258cb46740972fe1198959efdc870ad3c23a4"
+    },
+    {
+      "bytes": 294,
+      "path": "game/ui/world_menu_controller.tscn",
+      "sha256": "ab00fe83ecb0cd784009d796505ae5093c8a18afb7c4aae8f8986d78cfa314f1"
+    },
+    {
+      "bytes": 9396,
+      "path": "habitats.gd",
+      "sha256": "4502c26d31504645de844b57e891804d1ecad35e1c3889926bad64d8a8ab61ce"
+    },
+    {
+      "bytes": 2118004,
+      "path": "natural_assets/Aquatic_Woodland_Flora_018.glb",
+      "sha256": "905fea5c7d528ca3045b8008784300c3640f96a5d79c52b9d2d3eca211e66e3c"
+    },
+    {
+      "bytes": 2409984,
+      "path": "natural_assets/Botanical_Herbs_Flora_006.glb",
+      "sha256": "243a2ed9dbc5ea29feb5ab55ae76d7eb38f051c49d8a2f0bf71d6f5eeee5a8e3"
+    },
+    {
+      "bytes": 2126676,
+      "path": "natural_assets/Cereal_Field_Flora_008.glb",
+      "sha256": "87121c18ad6db15ab6e5ff79f112ebfeee6d62e76fefef664ba0d08bd7ba868a"
+    },
+    {
+      "bytes": 858488,
+      "path": "natural_assets/Crop_Field_Orchard_001.glb",
+      "sha256": "5f501a2500372815a73fe21edb0c5c3d3cf44be03bc9e5451dc39c6f4a2a4060"
+    },
+    {
+      "bytes": 1277424,
+      "path": "natural_assets/Crop_Oilseed_Orchard_Forage_002.glb",
+      "sha256": "dbe424f08659b7d7739eb0b35c70f678b07b281833d54564e5c5b04b5548f354"
+    },
+    {
+      "bytes": 1461040,
+      "path": "natural_assets/Culinary_Herb_Vegetable_Flora_022.glb",
+      "sha256": "44a162d4a668281e090ca56929434bd02cf2f95df9b9bb5400c5648eff25023d"
+    },
+    {
+      "bytes": 1133444,
+      "path": "natural_assets/Energy_Aquatic_Flora_024.glb",
+      "sha256": "76d2377e97c25df7a69a804f83f2af7532d957ae2749378ce189fd779153688a"
+    },
+    {
+      "bytes": 1741016,
+      "path": "natural_assets/Fern_Tundra_Moonleaf_Flora_026.glb",
+      "sha256": "f72cb90c602646e0dcb76c55b86ecfd5cd9f0e347e820cad4e96883daa7ad0e0"
+    },
+    {
+      "bytes": 2709620,
+      "path": "natural_assets/Fiber_Woodland_Flora_015.glb",
+      "sha256": "351f229eb37ec79cc60f91327994bfd423e6ce3ec8893a5b1cc86c5547314ea6"
+    },
+    {
+      "bytes": 1997316,
+      "path": "natural_assets/Fictional_Biome_Flora_027.glb",
+      "sha256": "5aa29a8e7b535512bd1ba081206e41b488208aaf97a9b870d2a1ea58e0d8ef5c"
+    },
+    {
+      "bytes": 1304276,
+      "path": "natural_assets/Field_Forage_Vegetable_Flora_023.glb",
+      "sha256": "aacf49a9cf14e9265939dd3a6644c733483dd957ff9aa0883e4cf4b38e4f8e00"
+    },
+    {
+      "bytes": 2751812,
+      "path": "natural_assets/Forest_Coastal_Ornamental_Flora_019.glb",
+      "sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539"
+    },
+    {
+      "bytes": 332852,
+      "path": "natural_assets/Gravemica_Cave_Exterior.glb",
+      "sha256": "3c13812551188e5e128569eebae6e14319eec882a9b270e3071e25426a877e1a"
+    },
+    {
+      "bytes": 1167708,
+      "path": "natural_assets/Legacy_Minerals_Gems_012.glb",
+      "sha256": "fa1dd9e6f7089b4b3909d08d5d5341e34f16af294506961cd968bec6f3c5d25b"
+    },
+    {
+      "bytes": 1382888,
+      "path": "natural_assets/Legacy_Natural_Terrain_014.glb",
+      "sha256": "59835f1ab8608d03f2ce63e3f8bab4e7b2aaf500d33fd5471658ab2758ee4c07"
+    },
+    {
+      "bytes": 1349396,
+      "path": "natural_assets/Legacy_Ores_011.glb",
+      "sha256": "d4d843c880af048aad876eb805048fce39d9e54aacaf02ea373c56c23c7e7dcc"
+    },
+    {
+      "bytes": 1174708,
+      "path": "natural_assets/Legacy_Rocks_010.glb",
+      "sha256": "c9092aae3f8c7f906c3bd6eb4a0d8ba74a70f503b75e757b61820a2b72168314"
+    },
+    {
+      "bytes": 2202824,
+      "path": "natural_assets/Legume_Amaranth_Flora_009.glb",
+      "sha256": "1cdc4100c2fb539b81c5268877de3a71c40ded828623d21927f6c1a7d754d046"
+    },
+    {
+      "bytes": 2183508,
+      "path": "natural_assets/Medicinal_Grains_Flora_007.glb",
+      "sha256": "aee7c60412d6ea516f211968458b1810ffb35e34cf19611e15b282974a6ac6d0"
+    },
+    {
+      "bytes": 2717188,
+      "path": "natural_assets/Mediterranean_Tropical_Flora_013.glb",
+      "sha256": "8b0837b7f31ea4f041008660bd2c5ca5e02ecfc2647a791589ab6b0c85eb1018"
+    },
+    {
+      "bytes": 2549808,
+      "path": "natural_assets/Nut_Trees_Flora_004.glb",
+      "sha256": "dd57a1c9bc6977239bfc33930af63864269919438bd0e1ba9047e35d22586c9e"
+    },
+    {
+      "bytes": 2722784,
+      "path": "natural_assets/Orchard_And_Vegetable_Flora_012.glb",
+      "sha256": "b5fa1368ec6c93ef30c4ab55b3de6225acbc0048c4eaaeb0fbd9d5278b9c3543"
+    },
+    {
+      "bytes": 2594936,
+      "path": "natural_assets/Plantation_Fiber_Flora_014.glb",
+      "sha256": "3012019b2af67f1e2f9c7c4f8fcb3486238790e69a82f3f036ac7d11d230af0a"
+    },
+    {
+      "bytes": 2551560,
+      "path": "natural_assets/Priority_Resources_Geology_001.glb",
+      "sha256": "53cbe7cd6f5107469345352909ebd797cdbb1b3400bf5e2d6cc47845cde77a5e"
+    },
+    {
+      "bytes": 898392,
+      "path": "natural_assets/Priority_Resources_Minerals_007.glb",
+      "sha256": "ce4dd25b7fcd75b824d5c6d0c48229f3ae68d13fe5ac4b714a97d1cda6522d55"
+    },
+    {
+      "bytes": 2276584,
+      "path": "natural_assets/Roots_And_Pulses_Flora_010.glb",
+      "sha256": "b34f93807705d178ad77285aeeffd0fcf54664e34e41071e62ca1f7163b1545e"
+    },
+    {
+      "bytes": 1680404,
+      "path": "natural_assets/Spice_Coastal_Herb_Flora_021.glb",
+      "sha256": "0e1c4f1ddd9f31b44c01370e064422d1bb3f54c58b1aa17b963ed100e77ed5b7"
+    },
+    {
+      "bytes": 2994756,
+      "path": "natural_assets/Timber_Palm_Flora_016.glb",
+      "sha256": "d778cb2340c02cd08469dc1da3d1d108c2c639d24fa8d9a2423b82c4081c5a7e"
+    },
+    {
+      "bytes": 1931292,
+      "path": "natural_assets/Tropical_Arid_Shrub_Flora_020.glb",
+      "sha256": "f075b0cba1f7c6a9f19d4e228656522114477027c1f16bed9994a2459cc9e416"
+    },
+    {
+      "bytes": 2334616,
+      "path": "natural_assets/Vegetable_Garden_Flora_011.glb",
+      "sha256": "e8d67d487bcf50599f9c8f03946af30c7f8fc2d140facb7a8c8cc51c18fcfba1"
+    },
+    {
+      "bytes": 856088,
+      "path": "natural_assets/Wetland_Epiphyte_Bryophyte_Flora_025.glb",
+      "sha256": "3e82ba54b3a8e5bd37506996bc748dd4327d0630f801ff80599df09947999ccd"
+    },
+    {
+      "bytes": 2079552,
+      "path": "natural_assets/Wetland_Marine_Flora_017.glb",
+      "sha256": "9981498dfebf696718d799d2a111df09b1a42e8ad43f6c8d1c41feea23d63f45"
+    },
+    {
+      "bytes": 2569924,
+      "path": "natural_assets/Wild_Fruits_Flora_001.glb",
+      "sha256": "06d54470a8f32189140e5ca617639195a8fbc36b7256dd8b6fd168863990cd51"
+    },
+    {
+      "bytes": 2517604,
+      "path": "natural_assets/Wild_Fruits_Flora_002.glb",
+      "sha256": "c61f62e2da6280cd32b07be63613481604edaa24814e464d5bc60b23155d2e35"
+    },
+    {
+      "bytes": 2612568,
+      "path": "natural_assets/Wild_Fruits_Flora_003.glb",
+      "sha256": "560617a0830facd1474e17d86d8f55e7074675f45a4cc5c3406b0677004a9626"
+    },
+    {
+      "bytes": 2126124,
+      "path": "natural_assets/Wild_Herbs_Flora_005.glb",
+      "sha256": "0757e40ead92f33737d400830bcafc69430c5eb02e7811018a412a8e74890e4d"
+    },
+    {
+      "bytes": 14913,
+      "path": "planet_atlas_catalog.gd",
+      "sha256": "1eb5da370da143e2a9f20503684f9c1ea3b3d231d9191ddbb68fc874a47648d9"
+    },
+    {
+      "bytes": 17252,
+      "path": "planet_environment.gd",
+      "sha256": "8bc527f43b625519e73fd1b3da8c803024391e0a09db48954f8d3f7123920dd7"
+    },
+    {
+      "bytes": 12311,
+      "path": "planet_features.gd",
+      "sha256": "9d1a77aa7a694228a7ea1a7c8eafece7264f9ec73c3455013722737472b9364e"
+    },
+    {
+      "bytes": 58270,
+      "path": "planet_preview.gd",
+      "sha256": "b9bb0b5679ef3f365cd196792341d1e71ffda537f4165b0c5c2613934aa3a341"
+    },
+    {
+      "bytes": 168,
+      "path": "planet_preview.tscn",
+      "sha256": "3ab3a161e6cae463bc4092462a61a38eef722c47c6de06070f5ac27937b8efa7"
+    },
+    {
+      "bytes": 27182,
+      "path": "planet_world.gd",
+      "sha256": "3c5c41185f3d1c44c2b7458e8f3b890e0efc089af63fddfd1588c98cd3e3caac"
+    },
+    {
+      "bytes": 18079,
+      "path": "plant_ecology.gd",
+      "sha256": "371810273e8cb24967882473a9d5c11ca9c9b6ae99e64b02b805b2bf6dc34f71"
+    },
+    {
+      "bytes": 9011,
+      "path": "production_catalog.gd",
+      "sha256": "0612ec232f4a29acdab2b04676d7fe7ff0115180860904402a1afa4aea64feb1"
+    },
+    {
+      "bytes": 22274,
+      "path": "production_engine.gd",
+      "sha256": "5505d8265be99d8730b068a726ada75cab9e6e33b2bdde984cd34741d8435144"
+    },
+    {
+      "bytes": 541,
+      "path": "project.godot",
+      "sha256": "77a948cf09e034b1371f07c0f1b072a0a8336d7301dfd7c53108cb45f4835ed5"
+    },
+    {
+      "bytes": 6485,
+      "path": "seeded_atlas.gd",
+      "sha256": "90040461f86ddc89af4f422b89338facc7092c624ecacabd17503e8897de6a6b"
+    },
+    {
+      "bytes": 7140,
+      "path": "tests/benchmark_decoration_startup.gd",
+      "sha256": "4c014c89331eb2ad7cda5df6ed53de5273cc1b6c7749bf6f1d8d98ffcd0e202a"
+    },
+    {
+      "bytes": 1786,
+      "path": "tests/benchmark_planet_atlas.gd",
+      "sha256": "e0a27469b7c0a99bf9413a12c95aad2b4decca407dbe3cb721dfaae91ceccb28"
+    },
+    {
+      "bytes": 1710,
+      "path": "tests/benchmark_production.gd",
+      "sha256": "773802e32e477197e5e3e12902df4ea69cfb8b7b141d6d0111f38184d00d11c5"
+    },
+    {
+      "bytes": 2460,
+      "path": "tests/benchmark_supplemental_flora.gd",
+      "sha256": "1cbe7795d80afcae1b903b60095495242f5e05b0107ebe1f1797064791248f8e"
+    },
+    {
+      "bytes": 2673,
+      "path": "tests/benchmark_woodland_flora_revision2.gd",
+      "sha256": "db13415d1c56dd9f430d2ff1d339b63728d8d12b1bd670aad99210f21a7b66c4"
+    },
+    {
+      "bytes": 2290,
+      "path": "tests/build_compatibility_manifest.gd",
+      "sha256": "999ddbdae6a8c18703c2039ffc902befe02eba6148b83910ae876bf3326c77ea"
+    },
+    {
+      "bytes": 246,
+      "path": "tests/counting_plant_ecology.gd",
+      "sha256": "e31beb1d8e8e921656fafd1ad239b9b2611da50a190164ac02266c2a160ecb9e"
+    },
+    {
+      "bytes": 3188,
+      "path": "tests/export_environment_gallery.gd",
+      "sha256": "a2bf5caebfaa2a91eb3aa3fb3202f6b4b68d225fb54a535ec6f1abaf70a65a2e"
+    },
+    {
+      "bytes": 1834,
+      "path": "tests/export_world_evidence.gd",
+      "sha256": "c448e0f996c0455b021e00be21da32a728b3c35cac74e4506d7307bb9dc597f0"
+    },
+    {
+      "bytes": 10768,
+      "path": "tests/fixtures/flora_revision0_progressed.json",
+      "sha256": "6338a080d6a5f0225a190030aaf27452cd0399d4bf59af40c84ce436ef5e04d6"
+    },
+    {
+      "bytes": 12227,
+      "path": "tests/fixtures/flora_revision1_progressed.json",
+      "sha256": "42346b222bc4ca9ab0afefe156467416fbfbda5c2edf43009808196817487623"
+    },
+    {
+      "bytes": 18222,
+      "path": "tests/fixtures/flora_revision2_progressed.json",
+      "sha256": "dafe7bf6019cf8b994dbb215138cb1e681b1508a284ec00cf9366e6de5b76ca5"
+    },
+    {
+      "bytes": 2856,
+      "path": "tests/fixtures/generate_flora_revision0_fixture.gd",
+      "sha256": "1f70b96e2ab4c74a59d22d96eacc051be02b464d6d66bd7d0058262b387d33bc"
+    },
+    {
+      "bytes": 3947,
+      "path": "tests/fixtures/generate_flora_revision1_fixture.gd",
+      "sha256": "5eac8e89d77e2ebb3e7f0b6bc9fda3d18cf236672d07f43461d712c97fe36ce0"
+    },
+    {
+      "bytes": 3480,
+      "path": "tests/fixtures/geography_build_hashes.json",
+      "sha256": "e52ff38678e7e749f91d4d387d7313e6a9e20aedfa4e9384a115d99d50179e24"
+    },
+    {
+      "bytes": 18469,
+      "path": "tests/fixtures/loose_schema1_fixture.gd",
+      "sha256": "388a8a9f3a94450429c9c9e3bd332c3a2831b43dae0efa850ebeae393b8d4291"
+    },
+    {
+      "bytes": 1712,
+      "path": "tests/fixtures/production_364_progressed.json",
+      "sha256": "d9b89c336795bcaa0e263d74ba34d6bf2da728c1ed49626dcea806c5cc43ecb8"
+    },
+    {
+      "bytes": 946568,
+      "path": "tests/fixtures/production_catalog_364.json",
+      "sha256": "032a1f127a2531c7b76b74d6687bc2ccf9519533e9c7d968f69ffd6eb7f3b20e"
+    },
+    {
+      "bytes": 973150,
+      "path": "tests/fixtures/production_catalog_457.json",
+      "sha256": "389a5a40d7d250843e6fe6a47c209342ffcc2e9e1e731e5b4bb63aa296cddafb"
+    },
+    {
+      "bytes": 974214,
+      "path": "tests/fixtures/production_catalog_461.json",
+      "sha256": "64a1afe52c90fe22408774aa720a9c556f7b9c3548aaf85157219b6235b1fdca"
+    },
+    {
+      "bytes": 1220532,
+      "path": "tests/fixtures/production_catalog_464.json",
+      "sha256": "75566e7d4061767d5a18ff68d987c4046d02088a81980f208b32ece54c9f8007"
+    },
+    {
+      "bytes": 2308,
+      "path": "tests/measure_flora_lod_regions.gd",
+      "sha256": "b72c1ca16bd270d822e1abedd216a35819a4c1b562d8937c6ccd83176a38f182"
+    },
+    {
+      "bytes": 20,
+      "path": "tests/measure_flora_lod_regions.gd.uid",
+      "sha256": "d7936c205141bb89419b5798f1260b57d3334a69914c80930008d5c1f0ada8f0"
+    },
+    {
+      "bytes": 625,
+      "path": "tests/stub_world.gd",
+      "sha256": "1d6ee7ec4699b673a6f021382b2e0a66f729222bc299339ddccdf715007c6bff"
+    },
+    {
+      "bytes": 160,
+      "path": "tests/stub_world.tscn",
+      "sha256": "90ab54059369e81eff08ca0f1646b0df4de19ee1d43507aad1f7a929dd5618ce"
+    },
+    {
+      "bytes": 13247,
+      "path": "tests/test_main_menu.gd",
+      "sha256": "e5f4de098be6d3a980b7e20892c9693dfb9c99445a7daad7730cb7455e605b73"
+    },
+    {
+      "bytes": 4832,
+      "path": "tests/test_workbench_theme.gd",
+      "sha256": "e841e4dd44a951763ca192819d2d09e333b4d9ac17138cc54906a99f73c532f8"
+    },
+    {
+      "bytes": 2760,
+      "path": "tests/test_world_menu_controller.gd",
+      "sha256": "1a402dabf2860c1adaedb31f10654c850069fcca4a08b483944dbe20200fd55f"
+    },
+    {
+      "bytes": 4061,
+      "path": "tests/verify.gd",
+      "sha256": "8f301ed574a06323e65dcf2df09ea1b5eb6845955911fdd78cdc3fb1a09956fc"
+    },
+    {
+      "bytes": 10487,
+      "path": "tests/verify_additive_compatibility.gd",
+      "sha256": "d911d90ba6066d6bcefb1f286a3f9b4b81dc01c96f290eb03aa3fa68519e5e0f"
+    },
+    {
+      "bytes": 869,
+      "path": "tests/verify_assets.gd",
+      "sha256": "e6b9186a8243b992a6436788fe4f29777180c79d3242ddc61573f989ab6ac670"
+    },
+    {
+      "bytes": 8035,
+      "path": "tests/verify_caldera_sources.gd",
+      "sha256": "515ef250ff17c1ff6f561ff1ed752eed4c29f1cfd672b6a389d906b5747d4294"
+    },
+    {
+      "bytes": 19,
+      "path": "tests/verify_caldera_sources.gd.uid",
+      "sha256": "9262fa890b001cf39b83459a2b6d359c77cd887d7f5317f8ff196d58030dd3f5"
+    },
+    {
+      "bytes": 3146,
+      "path": "tests/verify_decoration_batch_budget.gd",
+      "sha256": "97f6e0f42987d6c8dcaa128783e8e6fc9ff2c6b0ab9640a8e6f59fd873b60569"
+    },
+    {
+      "bytes": 6612,
+      "path": "tests/verify_environment.gd",
+      "sha256": "3e83e3222378e292afb9b03b463d35dc4a11dc55a11ddb226784c1e479bbda8f"
+    },
+    {
+      "bytes": 822,
+      "path": "tests/verify_environment_assets.gd",
+      "sha256": "793aad9cfa9a7458e82db6efb206a996e52713d1b63a8f62da510542fa349ec1"
+    },
+    {
+      "bytes": 1021,
+      "path": "tests/verify_environment_distribution.gd",
+      "sha256": "85efdeac66ec32781e4d20b43d6fde62ae7ce0357c92331836316fc0652009c7"
+    },
+    {
+      "bytes": 1908,
+      "path": "tests/verify_extra.gd",
+      "sha256": "40822851391e4caad7c8643ac2bcb42698d174ec69ab74b83914872ceddf30ee"
+    },
+    {
+      "bytes": 10634,
+      "path": "tests/verify_flora_lod_live.gd",
+      "sha256": "fba1fcd1e7fc1f848dfc350396afddbcca69f636f97ff0d2451f91205fef35db"
+    },
+    {
+      "bytes": 20,
+      "path": "tests/verify_flora_lod_live.gd.uid",
+      "sha256": "db6cb5fea423335c87a78a529e006d3090157a31d5702518aefb947741b752d3"
+    },
+    {
+      "bytes": 4920,
+      "path": "tests/verify_flora_lod_policy.gd",
+      "sha256": "65ff3aab006887d9f5c217498a9264d77a06969c45b790052d627c799697c629"
+    },
+    {
+      "bytes": 20,
+      "path": "tests/verify_flora_lod_policy.gd.uid",
+      "sha256": "bb2d5ebcdd06b1d3c93e97055b67aae3eea68a659c6395a34464cd96e1355db7"
+    },
+    {
+      "bytes": 3407,
+      "path": "tests/verify_geography_build_performance.gd",
+      "sha256": "3f12d7cb9c66364c932c5a90df2e839f8716729d34e711a57f9ca4752af08a55"
+    },
+    {
+      "bytes": 20,
+      "path": "tests/verify_geography_build_performance.gd.uid",
+      "sha256": "d33311f09c2bedf83d700c827bb03cce692dc34b0961c59edccfdabb5fd91a55"
+    },
+    {
+      "bytes": 5842,
+      "path": "tests/verify_living_projection_regression.gd",
+      "sha256": "c6b8d08d9c695377fe1895f3ec7dabacf658856a25159201aed1c2e1b98a8130"
+    },
+    {
+      "bytes": 7776,
+      "path": "tests/verify_loose_sources.gd",
+      "sha256": "9652fefe7389c8ed359fabb040581ab8b3f95d5410b2ab1144312e52b1cba70b"
+    },
+    {
+      "bytes": 8667,
+      "path": "tests/verify_natural_gathering.gd",
+      "sha256": "951dc7f39811b188fcec29fb05644fd5fd079f39279f2d7c67458d2fd725bb6e"
+    },
+    {
+      "bytes": 4980,
+      "path": "tests/verify_occupied_vegetation.gd",
+      "sha256": "a09d3253bf7a2d3ce686a20384a0a40bcb9aea8e7444c00de8390c0b0ce0b295"
+    },
+    {
+      "bytes": 10888,
+      "path": "tests/verify_phenology_gles.py",
+      "sha256": "6173c27d5ace7cfa3cbe201e5f9dfb76a7bc7372eed2da29a86e88ec3b105468"
+    },
+    {
+      "bytes": 14199,
+      "path": "tests/verify_planet_atlas.gd",
+      "sha256": "3215bc2c427a9a59b97ca370fd4581fafdd9576cae399d4c8f1292a7ffe6a24f"
+    },
+    {
+      "bytes": 9475,
+      "path": "tests/verify_plant_ecology.gd",
+      "sha256": "9ff8171149c2721f9c2b2a099df0d94f747636d3ec08c3db182122a29caa996f"
+    },
+    {
+      "bytes": 6691,
+      "path": "tests/verify_plant_phenology.gd",
+      "sha256": "fd238cb24d085770eadf514c52c4040b1935082b0f2d0d037129f21b176a4821"
+    },
+    {
+      "bytes": 1663,
+      "path": "tests/verify_preview.gd",
+      "sha256": "d78edfb263a9cdfe87f6d9294dd32c48dc499961c7b28bee8cfd58ae900169b5"
+    },
+    {
+      "bytes": 8956,
+      "path": "tests/verify_production.gd",
+      "sha256": "5f4ebe16268bf64258a5f354292f75d029d231268ce17eb9a013a315713b6d53"
+    },
+    {
+      "bytes": 3567,
+      "path": "tests/verify_quality.gd",
+      "sha256": "b580c35ffbff00ff40f91042fa05763f4d681a374999828b14eefc12a388aba7"
+    },
+    {
+      "bytes": 7502,
+      "path": "tests/verify_reed_pool.gd",
+      "sha256": "f5c04c810364ba7fbc28efa5de2667c286b628238431c551f0baa83b696327ff"
+    },
+    {
+      "bytes": 13898,
+      "path": "tests/verify_site_vegetation_clearance.gd",
+      "sha256": "3aa4a86df592d5b57d10e950a20dca0d792312cb5c780993188cd2d727b747b5"
+    },
+    {
+      "bytes": 3877,
+      "path": "tests/verify_vegetation.gd",
+      "sha256": "c194176b5ee5d7b06aae5d5133b1444eb037911afc79ccbf9f95ed95c8039725"
+    },
+    {
+      "bytes": 4844,
+      "path": "tests/verify_water_surface.gd",
+      "sha256": "a5b563275573b8075869520d4eb46d780e449e0279d70c36be945cbca5163d8f"
+    },
+    {
+      "bytes": 8833,
+      "path": "tests/verify_water_surface_gles.py",
+      "sha256": "f47cd335fe664afe56ccb217b1028323c8218e4c5ab8cb3bc415230152a3f94e"
+    },
+    {
+      "bytes": 4773,
+      "path": "tests/verify_wind_gles.py",
+      "sha256": "19c7ee8de14c3f7d88351716e4216173301a897df84096d6fdca89857945d6e0"
+    },
+    {
+      "bytes": 8079,
+      "path": "tests/verify_world_hud_layout.gd",
+      "sha256": "847264d27b9ea61c684f918bdf7bc428b8ecfb0b71d1bafb17994bdfd13fc687"
+    },
+    {
+      "bytes": 20,
+      "path": "tests/verify_world_hud_layout.gd.uid",
+      "sha256": "e304426aa3887acbd75a3b3eda28b3bb8ec32260dfab453e988b9cd516f91347"
+    },
+    {
+      "bytes": 1062,
+      "path": "tools/apply_deciduous_phenology.py",
+      "sha256": "15d88d02b5d54f6e4d2eb9c0af47b46258a5a9ccb9c584c8b30af6d999910e44"
+    },
+    {
+      "bytes": 5069,
+      "path": "tools/audit_flora_habitats.py",
+      "sha256": "eb1e322a03b361bdef397fe0b56647382f0f43033fe086ed045071c89ba4c88b"
+    },
+    {
+      "bytes": 1369,
+      "path": "tools/build_asset_profile_search.py",
+      "sha256": "df6df828fd73e78a9c709f861ad324941d5315f4fde3cdf4413260ae991e47a5"
+    },
+    {
+      "bytes": 11174,
+      "path": "tools/build_flora_profile_truth.py",
+      "sha256": "033012018c91da7629e57a544a3ac3b60881faab5d5cc2247966bc43386d02ba"
+    },
+    {
+      "bytes": 3627,
+      "path": "tools/build_site_vegetation_bounds.py",
+      "sha256": "191e8502179e190121d833ffbbd82696ef14e0288b2c6fffc733494b1cff7650"
+    },
+    {
+      "bytes": 5426,
+      "path": "tools/build_vegetation_lod_policy.py",
+      "sha256": "f5a86302349a6c4c7c91a96cbab024b13b0cf2a28e75c1e41aee66866df56caa"
+    },
+    {
+      "bytes": 8280,
+      "path": "tools/generate_planet.py",
+      "sha256": "ebd8a3e7f1d0b4ca277905773f14a4c7ab5573ee1d5f1689422027a9e6774e19"
+    },
+    {
+      "bytes": 7388,
+      "path": "tools/optimize_preview_texture_imports.py",
+      "sha256": "e0c488bda80172a715c6de0136764a6e2d9d347019106cbc9430992eaf0710af"
+    },
+    {
+      "bytes": 2179,
+      "path": "tools/render_environment_atlas.py",
+      "sha256": "0cf3155706be6ef7c5ff4d3b7df07d0ef402e248d56358d9c4832dd2e790cc06"
+    },
+    {
+      "bytes": 22630,
+      "path": "tools/run_independent_regression.py",
+      "sha256": "1799efcc0edc373ca9bdee992b7459d2c7f942d8674225ea040eec2e145340ca"
+    },
+    {
+      "bytes": 2317,
+      "path": "tools/run_preview_measured.py",
+      "sha256": "600459a27323992534eaa98a93c6ce68f3999a417355f28b29f9ce251bcfd831"
+    },
+    {
+      "bytes": 5717,
+      "path": "tools/setup_android_preview_toolchain.sh",
+      "sha256": "42177b414b7250ebf930786b8f87e8a330ee1957f4f16dec3331f333def7cde4"
+    },
+    {
+      "bytes": 8333,
+      "path": "tools/smoke_android_preview.py",
+      "sha256": "8c60d00ac4b273d07597deeb60d9a326eb66f0d8f851fef88495f16f89ba7e24"
+    },
+    {
+      "bytes": 20185,
+      "path": "tools/stage_android_preview.py",
+      "sha256": "e9b0a53ceff8b0e47cb99402abc96ee27aa9b7514e8db6be425e53779b5238df"
+    },
+    {
+      "bytes": 2940,
+      "path": "tools/stage_animal_assets.py",
+      "sha256": "24f67e8bf5a1df9ce3fb5a011430f254361764a2ec6928539c944702ee0e1108"
+    },
+    {
+      "bytes": 3985,
+      "path": "tools/stage_building_assets.py",
+      "sha256": "d54cf858d969ef1ae04aa191086c3a36a9d643b8e39bcef3b2a7a2ae733a895c"
+    },
+    {
+      "bytes": 931,
+      "path": "tools/stage_natural_assets.py",
+      "sha256": "b5d7f539a750955c5918bf5ab7388c441338fa8441c15de1ee9574664e4738a6"
+    },
+    {
+      "bytes": 859,
+      "path": "tools/stage_resource_icons.py",
+      "sha256": "f8fc42f7bed905741385fe41ddc155ed7bf7b882f97e43608890444464799fca"
+    },
+    {
+      "bytes": 4375,
+      "path": "tools/test_independent_regression_runner.py",
+      "sha256": "95e92cd85ea5a77f184953acf1f9beb24dd13b0fa8c45d601329edd6258989f2"
+    },
+    {
+      "bytes": 1445,
+      "path": "tools/validate_asset_profiles.py",
+      "sha256": "62fef6d0fb7f2f955a33f7d0e2734ea2573d13e32f4fcb50a93d51547ceed050"
+    },
+    {
+      "bytes": 7268,
+      "path": "tools/verify_android_preview_apk.py",
+      "sha256": "a19d21d1b9da00ee9ee00d9d6a943d8840ef6d7b6dcbd0459e3dac20a65b68ed"
+    },
+    {
+      "bytes": 6089,
+      "path": "vegetation_motion.gd",
+      "sha256": "25c15a0760876caa11994de9ca9e4fbe3192291b8b8ba86a57867d3dc8eca4cb"
+    },
+    {
+      "bytes": 5436,
+      "path": "vegetation_state.gd",
+      "sha256": "1008e12146a1b2271a687095c91fc753cbc9e332f2681da4e92d06c79843ba55"
+    },
+    {
+      "bytes": 2513,
+      "path": "vegetation_wind.gdshader",
+      "sha256": "d9d914b13db829b15d75cde622fcd70b044f394e32f6aaa4252d0e5c619fd72f"
+    },
+    {
+      "bytes": 719,
+      "path": "verification/overnight/caldera_surface_stock/caldera_qa.log",
+      "sha256": "41d782c3c7abeb309de6a75b85dcd2dee2c5aef8bc4f0c8866caaf7eea330691"
+    },
+    {
+      "bytes": 378,
+      "path": "verification/overnight/caldera_surface_stock/legacy_loose_qa.log",
+      "sha256": "cc8ea3322c22d4f8ad7b6b38847eead486625ade52a74889d7edab7c6c42484c"
+    },
+    {
+      "bytes": 200,
+      "path": "verification/overnight/caldera_surface_stock/legacy_reed_qa.log",
+      "sha256": "3d7b7103ce2484718e13e3d219ab39d0be384cd52600539a7dddebc3de1b8c68"
+    },
+    {
+      "bytes": 119,
+      "path": "verification/overnight/carcass_integrity/carcass_new.log",
+      "sha256": "a230a7f27c78016e2fa9e4c71b99ca81380f81b570282f4c36d6f1c6ad7cad64"
+    },
+    {
+      "bytes": 5064,
+      "path": "verification/overnight/carcass_integrity/carcass_old.log",
+      "sha256": "afe89b23ec82a7e52ee4777d4cc8d71304fd3f110f8f46cf52ee6c3be7167bf9"
+    },
+    {
+      "bytes": 534254,
+      "path": "verification/overnight/core21_full_inputs.json",
+      "sha256": "1bead3fe7fca6538a05aa7dcb6c8779910a93eec84d6d9ba8644e6919db99cf0"
+    },
+    {
+      "bytes": 420,
+      "path": "verification/overnight/manual_craft_routes/caldera_craft.log",
+      "sha256": "6233cb590d8e67419d3c40b8effb2252361d3a57e33a7ebf614708fb05718853"
+    },
+    {
+      "bytes": 577,
+      "path": "verification/overnight/manual_craft_routes/manual_craft.log",
+      "sha256": "0d4887a30a9d74c0bacfead7306e98504a1916f35dca49a8272575b1fe09bd8d"
+    },
+    {
+      "bytes": 318,
+      "path": "verification/overnight/manual_craft_routes/verify_additive_compatibility.log",
+      "sha256": "f72971860e765a0adf46653b0ea143e3330c07a8c148af80bd7d7d8ab0fbe797"
+    },
+    {
+      "bytes": 329,
+      "path": "verification/overnight/manual_craft_routes/verify_early_recipe_routes.log",
+      "sha256": "4cee4c6c4647007eaccdb7c943f7c7a6c262d527c37cd2a181317665375997a8"
+    },
+    {
+      "bytes": 556,
+      "path": "verification/overnight/manual_craft_routes/verify_production.log",
+      "sha256": "86808673056f897a5472357ed9644bc5ac9cb7c5c0c701158a7dc77f659be17f"
+    },
+    {
+      "bytes": 612,
+      "path": "verification/overnight/manual_craft_routes/verify_regional_fuel_routes.log",
+      "sha256": "9b0fb7a3a53279aadd986434163a9b1897f7537def8a09459bd03cfbf33e1522"
+    },
+    {
+      "bytes": 8243,
+      "path": "verification/overnight/manual_craft_routes/verify_station_expansion.log",
+      "sha256": "7f10858954bf090e0ef46a26bdbe68ea1e0d3264b2ffed605f79c65a29c2d09b"
+    },
+    {
+      "bytes": 1138,
+      "path": "water_surface.gdshader",
+      "sha256": "3077cdbcb67c4c48bde6fed220dbb0f8085e96a651e5ba9411588bf22d3b50e8"
+    }
+  ]
+}

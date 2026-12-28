@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CALDERA_QA {"andesite":{"capacity":10,"lat":-1.24066573404775,"lon":0.838805232754208,"source":"SITE:20261228:9203030:35969947:andesite"},"pumice":{"capacity":13,"lat":-1.24066573404775,"lon":0.838805343413193,"source":"SITE:20261228:9203030:35969948:pumice"},"rhyolite":{"capacity":17,"lat":-1.24066573404775,"lon":0.838805011436237,"source":"SITE:20261228:9203030:35969945:rhyolite"},"scoria":{"capacity":19,"lat":-1.2406656981758,"lon":0.838805365434317,"source":"SITE:20261228:9203031:35969952:scoria"},"tuff":{"capacity":20,"lat":-1.24066573404775,"lon":0.838805122095223,"source":"SITE:20261228:9203030:35969946:tuff"}} checks=162 failures=0
