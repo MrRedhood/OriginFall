@@ -276,6 +276,10 @@ func _ready()->void:
 	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false)
 	hud_layout=HUDLayout.new()
 	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby,cultivate],menu_button,clock_bar,map,local_clock_label)
+	hud_layout.configure_time(func():
+		if living==null:return {}
+		var completed_day:int=int(living.ecology.tick)/21600 if living.ecology!=null else 0
+		return {"speed":living.game_speed,"day":completed_day,"message":living.message,"calendar_target":living.calendar_target,"calendar_pending":living.calendar_target>completed_day})
 	hud_layout.configure_observation(_frame_observation_snapshot)
 	hud_layout.configure_stocks(func():
 		var values:Dictionary={}

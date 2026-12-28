@@ -374,7 +374,9 @@ func _patch_plant_candidates(t:Vector2i,k:String)->Array:
 	# supplemental plants, even when the bounded patch is already full.
 	candidates.sort_custom(func(a,b):
 		var added_a:bool=bool(a.get("supplemental",false));var added_b:bool=bool(b.get("supplemental",false))
-		return not added_a if added_a!=added_b else str(a.id)<str(b.id))
+		var rank_a:=3 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if a.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_a else 0
+		var rank_b:=3 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if b.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_b else 0
+		return rank_a<rank_b if rank_a!=rank_b else str(a.id)<str(b.id))
 	return candidates
 
 ## Representative daily growth gates, not a species physiological model.
@@ -397,22 +399,34 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 	var light:float=float(climate.get("daylight_hours",12.0))
 	var tropical:bool=form in TROPICAL_FORMS
 	var warm_annual:bool=p.annual and form in WARM_ANNUAL_FORMS
+	var wild_revision:bool=world.has_method("flora_revision") and world.flora_revision()==WorldFlora.FLORA_WILD_STOCK
+	var cold_berry:bool=wild_revision and asset in ["PLT-000006","PLT-000012","PLT-000013","PLT-000014"]
 	var minimum:float=5.0
 	if warm_annual:minimum=10.0
 	elif tropical:minimum=12.0
 	elif form in COLD_FORMS:minimum=1.0
 	elif p.annual:minimum=4.0
+	if cold_berry:minimum=5.0 if asset=="PLT-000006" else 4.0 if asset=="PLT-000012" else 2.0
 	var active:bool=temp>=minimum and light>=6.0 and not bool(climate.get("freeze",false))
 	if bool(climate.get("drought",false)) and form not in DRY_FORMS:active=false
 	# Temperate deciduous wood remains dormant during its actual local
 	# winter, including a brief warm spell. Evergreens use climate threshold.
 	if p.wood_capacity>0 and not tropical and form not in EVERGREEN_FORMS and season==3:active=false
+	if cold_berry and season==3:active=false
 	var cold_tolerant_dormant:=false
 	if not p.annual and not tropical and not active and asset.begins_with("PLT-"):
 		var plant_number:=int(asset.substr(4))
 		for rule in world.habitat.FLORA_RULES:
 			if plant_number in rule[0] and float(rule[5])<=0.0 and temp<minimum and temp>=float(rule[5])-3.0:
 				cold_tolerant_dormant=true;break
+		# The new regional hardwood/stone-pine tolerances apply only to their
+		# newly admitted revision-3 trees, not any historical climate state.
+		if world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_REGIONAL_TREES and WorldFlora.HabitatRules.regional_tree_number(plant_number):
+			var winter_min:float=WorldFlora.HabitatRules.regional_tree_winter_min(plant_number)
+			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
+		if wild_revision and WorldFlora.HabitatRules.wild_stock_number(plant_number):
+			var winter_min:float=WorldFlora.HabitatRules.wild_stock_winter_min(plant_number)
+			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
 	var viable:=true
 	# Warm annual/tropical freezing exposure counts as stress; existing
 	# species growth profiles decide consecutive stress mortality.

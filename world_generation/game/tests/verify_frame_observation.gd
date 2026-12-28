@@ -1,4 +1,5 @@
 extends SceneTree
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 var checks:=0
@@ -7,6 +8,12 @@ func ck(ok:bool,label:String)->void:
 	checks+=1
 	if not ok:failures+=1;push_error(label)
 func _initialize()->void:call_deferred("run")
+func click(c:Control)->void:
+	var point:=Geometry.point(c,c.size*.5)
+	for down in [true,false]:
+		var e:=InputEventMouseButton.new();e.position=point;e.global_position=point;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=down
+		root.push_input(e,false)
+	for i in 5:await process_frame
 func run()->void:
 	var math=FrameObservation.new()
 	ck(not math.begin(0,{"ready":false}),"Cannot test an initializing world")
@@ -34,9 +41,9 @@ func run()->void:
 	var scene=menu.world
 	var hud=scene.hud_layout
 	var stock_hash:String=JSON.stringify(scene.workshop.production.snapshot()).sha256_text()
-	hud._status_button.pressed.emit()
+	await click(hud._status_button)
 	ck(hud._details.visible and hud._detail_text.text.contains("Frame observation"),"Actual Status dialog offers local benchmark")
-	hud._details.custom_action.emit("frame_start")
+	await click(hud._start_observation_button)
 	ck(hud.frame_observation.running and not hud._details.visible,"Actual button starts observation and closes modal")
 	var finish_at:=Time.get_ticks_msec()+30000
 	while Time.get_ticks_msec()<finish_at and hud.frame_observation.running:await create_timer(.1).timeout
@@ -48,7 +55,7 @@ func run()->void:
 	ck(report.environment.display_backend==DisplayServer.get_name() and report.environment.physical_device_verified==false,"Actual headless/display distinction and no invented device credentials")
 	ck(report.interpretation.contains("not GPU timing"),"Correct measurement limitation")
 	ck(stock_hash==JSON.stringify(scene.workshop.production.snapshot()).sha256_text(),"Benchmark did not grant/consume workshop stock")
-	hud._status_button.pressed.emit()
+	await click(hud._status_button)
 	ck(hud._detail_text.text.contains("p95") and not hud._copy_observation_button.disabled,"Actual result readable and Copy report enabled")
 	# User clipboard is untouched in headless QA. Report JSON remains local.
 	print("FRAME_OBSERVATION checks=",checks," failures=",failures," display=",report.environment.display_backend," intervals=",report.frame_intervals," elapsed=",report.duration_seconds)

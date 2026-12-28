@@ -15,6 +15,8 @@ const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const NativeStructurePresenter=preload("res://game/scripts/native_structure_presenter.gd")
 const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeFarmPanel=preload("res://game/scripts/native_farm_panel.gd")
+const NativeTradePanel=preload("res://game/scripts/native_trade_panel.gd")
 const NativeSocietyPanel=preload("res://game/scripts/native_society_panel.gd")
 const NativeConstructionDesk=preload("res://game/scripts/native_construction_desk.gd")
 const NativeWellbeingPanel=preload("res://game/scripts/native_wellbeing_panel.gd")
@@ -110,6 +112,8 @@ var _site_list:OptionButton
 var _site_summary:Label
 var _site_detail:Label
 var _site_view_button:Button
+var native_farm_panel:VBoxContainer
+var native_trade_panel:VBoxContainer
 var native_society_panel:VBoxContainer
 var native_construction_desk:VBoxContainer
 var native_wellbeing_panel:VBoxContainer
@@ -263,6 +267,19 @@ func _build_ui()->void:
 	_build_button=native_construction_desk.build_button
 	native_wellbeing_panel=NativeWellbeingPanel.new();stack.add_child(native_wellbeing_panel)
 	native_wellbeing_panel.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key
+		return c,func(message):
+		_refresh_site_state();_message(message))
+	native_trade_panel=NativeTradePanel.new();stack.add_child(native_trade_panel)
+	native_trade_panel.configure(func():
+		var c:=_onboarding_state()
+		c["session"]=session
+		return c,func(message):
+		_refresh_site_state();_message(message))
+	native_farm_panel=NativeFarmPanel.new();stack.add_child(native_farm_panel)
+	native_farm_panel.configure(func():
 		var c:=_onboarding_state()
 		c["session"]=session
 		c["busy"]=bool(c.get("busy",true)) or _site_receipt_day!=session.last_state.get("day",-2) or _site_receipt_world!=session.world_key

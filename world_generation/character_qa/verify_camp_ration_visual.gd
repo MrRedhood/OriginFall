@@ -48,7 +48,8 @@ func run()->void:
  var asset_icon:=visuals.asset_icon(aid) as AtlasTexture
  ck(res_icon!=null and asset_icon!=null and res_icon.region==asset_icon.region and res_icon.atlas==asset_icon.atlas,"actual asset/resource icon atlas")
  var image:=res_icon.atlas.get_image()
- ck(image!=null and image.get_used_rect().has_area() and int(image.get_width())==160 and int(image.get_height())==160,"actual rendered icon pixels")
+ ck(image!=null and image.get_used_rect().has_area() and int(image.get_width())==128 and int(image.get_height())==128,"actual rendered icon pixels")
+ ck(res_icon.get_size()==Vector2(128,128) and asset_icon.get_size()==Vector2(128,128),"canonical 128-pixel resource and asset icon")
  ck(visuals.order.size()<=2,"bounded actual icon cache")
  var scene:=load("res://ration/Camp_Fruit_Nut_Ration.glb").instantiate() as Node3D
  ck(scene!=null,"actual imported pack")

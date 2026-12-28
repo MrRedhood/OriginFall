@@ -24,7 +24,7 @@ func find_woodlands(w)->Dictionary:
 	return found
 func run()->void:
 	ck(World.flora_contract(1)==PUBLISHED_CONTRACT and World.flora_contract(2)=="931dfb888c6d7466ed6c114751201e2b57aac51d9ecaa82c779964054543fc4a" and World.flora_contract(2)!=PUBLISHED_CONTRACT,"Immutable published revision1 and distinct revision2 contract")
-	ck(not World.new().new_world(World.SEED,2) and not World.new().new_world(SEED_OLD,3),"Reference stays revision0; unknown revision rejected")
+	ck(not World.new().new_world(World.SEED,2) and not World.new().new_world(SEED_OLD,5),"Reference stays revision0; unknown revision rejected")
 	var legacy=World.new();var prior=World.new();var modern=World.new()
 	ck(legacy.new_world(SEED_OLD,0) and prior.new_world(SEED_OLD,1) and modern.new_world(SEED_OLD,2),"Three independently generated exact versions")
 	ck(legacy.atlas_hash()==prior.atlas_hash() and prior.atlas_hash()==modern.atlas_hash() and legacy.environment_hash()==prior.environment_hash() and prior.environment_hash()==modern.environment_hash(),"Physical geography identical all revisions")

@@ -148,6 +148,9 @@ jobs:
           done
           cd "$RUNNER_TEMP/integrated-apks"
           sha256sum *.apk > SHA256SUMS.txt
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            sha256sum "OriginFall-integrated-$abi.apk" > "SHA256SUMS-$abi.txt"
+          done
       - name: Upload actual integrated build evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -156,11 +159,36 @@ jobs:
           path: ${{ runner.temp }}/integrated-reports/
           retention-days: 5
           if-no-files-found: error
-      - name: Upload exact developer APKs (temporary debug signing)
+      - name: Upload checked arm64-v8a APK and receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: originfall-integrated-apks
-          path: ${{ runner.temp }}/integrated-apks/
+          name: originfall-integrated-apk-arm64-v8a
+          path: |
+            ${{ runner.temp }}/integrated-apks/OriginFall-integrated-arm64-v8a.apk
+            ${{ runner.temp }}/integrated-apks/arm64-v8a-static.json
+            ${{ runner.temp }}/integrated-apks/SHA256SUMS-arm64-v8a.txt
+          retention-days: 5
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload checked armeabi-v7a APK and receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-integrated-apk-armeabi-v7a
+          path: |
+            ${{ runner.temp }}/integrated-apks/OriginFall-integrated-armeabi-v7a.apk
+            ${{ runner.temp }}/integrated-apks/armeabi-v7a-static.json
+            ${{ runner.temp }}/integrated-apks/SHA256SUMS-armeabi-v7a.txt
+          retention-days: 5
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload checked x86_64 APK and receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-integrated-apk-x86_64
+          path: |
+            ${{ runner.temp }}/integrated-apks/OriginFall-integrated-x86_64.apk
+            ${{ runner.temp }}/integrated-apks/x86_64-static.json
+            ${{ runner.temp }}/integrated-apks/SHA256SUMS-x86_64.txt
           retention-days: 5
           compression-level: 0
           if-no-files-found: error
@@ -195,12 +223,12 @@ jobs:
             /world_generation/tools/smoke_android_preview.py
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: originfall-integrated-apks
+          name: originfall-integrated-apk-${{ matrix.abi }}
           path: ${{ runner.temp }}/integrated-apks
       - name: Check exact build artifact checksums and VM acceleration
         run: |
           cd "$RUNNER_TEMP/integrated-apks"
-          sha256sum --check SHA256SUMS.txt
+          sha256sum --check "SHA256SUMS-${{ matrix.abi }}.txt"
           test -e /dev/kvm
           sudo chmod 0666 /dev/kvm
           mkdir -p "$RUNNER_TEMP/integrated-runtime"

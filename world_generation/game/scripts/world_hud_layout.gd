@@ -1,8 +1,28 @@
 extends RefCounted
-## Scene layout only. No world, input gestures, clock or gameplay command ownership.
-const MARGIN:=12.0
+## Independent-world presentation only. Existing scene controls retain their
+## real callbacks and the stock/clock providers expose only owner-derived values.
+const ThemeFactory=preload("res://game/ui/workbench_theme.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const FrameObservation=preload("res://game/scripts/frame_observation.gd")
+const GOLD:=Color("#e7c989")
+const MARGIN:=10.0
 const GAP:=6.0
-const TOUCH_HEIGHT:=42.0
+const TOUCH_HEIGHT:=48.0
+const STOCK_KEYS:={"maple_log":"Maple logs","oak_branch":"Oak branches","river_pebble":"Pebbles","common_reed_fiber":"Reed fibre","hazelnut":"Hazelnuts","rainwater":"Rainwater"}
+const SPEEDS:=[0.0,1.0,8.0,30.0,120.0]
+const ICONS:={
+	"map":"<path d='M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15 M15 6v15'/>",
+	"info":"<circle cx='12' cy='12' r='9'/><path d='M12 11v6 M12 7v.1'/>",
+	"menu":"<path d='M4 6h16 M4 12h16 M4 18h16'/>",
+	"build":"<path d='M3 12l9-8 9 8 M6 10v10h12V10 M10 20v-6h4v6'/>",
+	"gather":"<path d='M3 10h18l-2 10H5z M7 10l3-6 M17 10l-3-6 M9 13v4 M15 13v4'/>",
+	"guide":"<path d='M12 5v15 M3 5c4-1 6 0 9 2 3-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2z'/>",
+	"cultivate":"<path d='M12 21V9 M12 14C4 15 3 9 4 6c6 0 8 3 8 8 M12 9c1-5 5-6 8-6 0 6-3 9-8 10 M5 21h14'/>",
+	"advance":"<path d='M4 5l8 7-8 7z M12 5l8 7-8 7z' fill='currentColor' stroke='none'/>",
+	"world":"<path d='M3 7h7l2 2h9v10H3z M3 7V4h8l2 2h6v3'/>",
+	"pause":"<path d='M8 5v14 M16 5v14' stroke-width='4'/>",
+	"play":"<path d='M7 4l12 8-12 8z' fill='currentColor' stroke='none'/>"
+}
 var _root:Control
 var _headline:Label
 var _life:Label
@@ -12,76 +32,182 @@ var _actions:Array=[]
 var _menu:Button
 var _clock:HBoxContainer
 var _clock_text:Label
+var _speed_picker:OptionButton
+var _pause_button:Button
+var _resume_speed_index:=2
 var _map:TextureRect
 var _cards:Dictionary={}
 var _pending:=false
-var _details:AcceptDialog
+var _details:Control
 var _detail_text:RichTextLabel
 var _status_button:Button
-var hud_bottom:=0.0
-const ThemeFactory=preload("res://game/ui/workbench_theme.gd")
+var _map_button:Button
+var _advance_button:Button
+var _world_button:Button
+var _calendar:Control
+var _world_dialog:Control
+var _calendar_buttons:Array[Button]=[]
+var _world_buttons:Array[Button]=[]
+var _popup_labels:Array[Label]=[]
+var _dialog_close_buttons:Array[Button]=[]
+var _dialog_titles:Array[Label]=[]
+var _modal_cards:Dictionary={}
+var _modal_sizes:Dictionary={}
+var _detail_actions:HBoxContainer
+var _brand:Label
+var _compact_clock:Label
+var _context:Label
+var _event:Label
 var _header:Panel
 var _dock:Panel
 var _action_top:=0.0
-const STOCK_KEYS:={"maple_log":"Maple logs","oak_branch":"Oak branches","river_pebble":"Pebbles","common_reed_fiber":"Reed fibre","hazelnut":"Hazelnuts","rainwater":"Rainwater"}
+var hud_bottom:=0.0
 var _stock_provider:Callable
+var _time_provider:Callable
 var _stock_cells:Dictionary={}
+var _stock_names:Dictionary={}
 var _stock_row:HBoxContainer
 var _last_stock_update:=-1000
-const FrameObservation=preload("res://game/scripts/frame_observation.gd")
-var frame_observation=FrameObservation.new()
+var _icons:Dictionary={}
+var _last_style_key:Vector3=Vector3.ZERO
+var _touch:=TOUCH_HEIGHT
+var _font:=16
+var _small_font:=14
 var _benchmark_provider:Callable
+var frame_observation=FrameObservation.new()
 var _start_observation_button:Button
 var _copy_observation_button:Button
 
 func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,actions:Array,menu:Button,clock:HBoxContainer,map:TextureRect,clock_text:Label)->void:
-	_root=root;_headline=headline;_life=life;_work=work;_commands=commands;_actions=actions.duplicate();_menu=menu;_clock=clock;_map=map;_clock_text=clock_text
-	for label in [headline,life,work]:
-		# Fixed line budget prevents text changes moving live touch targets.
-		label.clip_text=true
-		label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		label.max_lines_visible=2
-		label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-		label.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	_clock_text.clip_text=true
-	_clock_text.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	_clock_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_root=root;_headline=headline;_life=life;_work=work;_commands=commands;_menu=menu;_clock=clock;_map=map;_clock_text=clock_text
+	# Full authoritative/debug-shaped strings remain in Status, not the HUD.
+	for label in [headline,life,work,clock_text]:
+		label.hide();label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_clock.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	_status_button=Button.new();_status_button.text="Status";_status_button.custom_minimum_size=Vector2(70,TOUCH_HEIGHT);root.add_child(_status_button);_actions.append(_status_button)
-	_status_button.pressed.connect(_open_details)
-	_details=AcceptDialog.new();_details.title="World status";_details.get_ok_button().text="Close";root.add_child(_details)
-	_detail_text=RichTextLabel.new();_detail_text.bbcode_enabled=false;_detail_text.scroll_active=true;_detail_text.selection_enabled=true;_detail_text.custom_minimum_size=Vector2(300,200);_details.add_child(_detail_text)
-	# Quiet, opaque inventory/context bands make text readable over every
-	# biome and daylight condition. They never intercept camera or button input.
-	_header=_band()
-	_dock=_band()
-	ThemeFactory.apply_primary(_actions[0])
+	_clock.minimum_size_changed.connect(_queue_layout)
+	for child in clock.get_children():
+		if child is OptionButton:_speed_picker=child;break
+	if is_instance_valid(_speed_picker):
+		_speed_picker.name="WorldHUDSpeed";_speed_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		_speed_picker.tooltip_text="In-game clock speed; Paused stops automatic advancement."
+		_pause_button=Button.new();_pause_button.name="WorldHUDPause";_pause_button.icon=_icon("pause")
+		_pause_button.tooltip_text="Pause automatic clock";_pause_button.pressed.connect(_toggle_pause)
+		_clock.add_child(_pause_button);_clock.move_child(_pause_button,0)
+	_header=_band("WorldHUDHeader")
+	_dock=_band("WorldHUDDock")
+	_brand=_short_label("OriginFall",GOLD,24);_brand.name="WorldHUDBrand"
+	_compact_clock=_short_label("Preparing world",ThemeFactory.INK,16)
+	_context=_short_label("Generating planet",ThemeFactory.INK,16)
+	_event=_short_label("",ThemeFactory.MUTED,14)
+	_map_button=commands[0];_decorate(_map_button,"Planet map","Map","map","WorldHUDMap")
+	_status_button=_new_button("Status","Status","info","WorldHUDStatus",_open_details)
+	if is_instance_valid(_menu):_decorate(_menu,"Menu","Menu","menu","WorldHUDMenu")
+	# Existing real actions are moved, not recreated or replaced by stubs.
+	_decorate(actions[0],"Build & craft","Build","build","WorldHUDBuild")
+	_decorate(actions[1],"World guide","Guide","guide","WorldHUDGuide")
+	_decorate(actions[2],"Gather nearby","Gather","gather","WorldHUDGather")
+	_decorate(actions[3],"Cultivate","Cultivate","cultivate","WorldHUDCultivate")
+	ThemeFactory.apply_primary(actions[0])
+	_advance_button=_new_button("Advance","Advance","advance","WorldHUDAdvance",_open_calendar)
+	_world_button=_new_button("World","World","world","WorldHUDWorldActions",_open_world)
+	_actions=[actions[0],actions[2],actions[1],actions[3],_clock,_advance_button,_world_button]
+	# Save/Load, new planet (if allowed) and quick tree harvest are explicit
+	# secondary actions. Calendar advances remain the original button signals.
+	_calendar_buttons.assign([commands[6],commands[1],commands[7]])
+	_world_buttons.assign([commands[4],commands[5],commands[3],commands[2]])
+	_calendar=_make_actions_dialog("Advance calendar","Advance by in-game days. Existing simulation work budgets remain in effect; this does not skip or invent completed days.",_calendar_buttons)
+	_world_dialog=_make_actions_dialog("World actions","Save or restore your world, or use the existing nearby tree harvest action.",_world_buttons)
+	var details_view:=_new_modal("World status","WorldHUDStatusDialog")
+	_details=details_view.overlay
+	var details_column:VBoxContainer=details_view.column
+	_detail_text=RichTextLabel.new();_detail_text.bbcode_enabled=false;_detail_text.scroll_active=true;_detail_text.selection_enabled=true;_detail_text.custom_minimum_size=Vector2(300,185);_detail_text.size_flags_vertical=Control.SIZE_EXPAND_FILL;details_column.add_child(_detail_text)
+	_detail_actions=HBoxContainer.new();_detail_actions.add_theme_constant_override("separation",8);details_column.add_child(_detail_actions)
+	_close_control(_details,_detail_actions)
 	root.resized.connect(_queue_layout)
 	_queue_layout()
 
-func _band()->Panel:
-	var band:=Panel.new()
-	band.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	band.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#172622ee"),Color("#709584"),10,0,0))
-	_root.add_child(band)
-	_root.move_child(band,0)
-	return band
+func _short_label(caption:String,color:Color,points:int)->Label:
+	var l:=Label.new();l.text=caption;l.clip_text=true;l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;l.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_size_override("font_size",points);l.add_theme_color_override("font_color",color);_root.add_child(l);return l
 
-# Read-only, small, exact owner-provided values. No inventory projection is
-# permitted to mutate or duplicate the authoritative workshop owner.
+func _icon(key:String)->Texture2D:
+	if not ICONS.has(key):return null
+	if not _icons.has(key):
+		var svg:String="<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' color='#d6e9e1' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>"+ICONS[key]+"</svg>"
+		var image:=Image.new()
+		if image.load_svg_from_string(svg)==OK:_icons[key]=ImageTexture.create_from_image(image)
+	return _icons.get(key)
+
+func _decorate(button:Button,full:String,short:String,icon_key:String,node_name:String)->void:
+	button.name=node_name;button.set_meta("world_action",full);button.set_meta("full_caption",full);button.set_meta("short_caption",short)
+	button.tooltip_text=full;button.icon=_icon(icon_key);button.add_theme_constant_override("icon_max_width",20);button.custom_minimum_size=Vector2(TOUCH_HEIGHT,TOUCH_HEIGHT)
+
+func _new_button(full:String,short:String,icon_key:String,node_name:String,listener:Callable)->Button:
+	var b:=Button.new();_decorate(b,full,short,icon_key,node_name);b.text=full;b.pressed.connect(listener);_root.add_child(b);return b
+
+func _band(node_name:String)->Panel:
+	var band:=Panel.new();band.name=node_name
+	# Empty band space is UI chrome, not an accidental terrain pan target.
+	band.mouse_filter=Control.MOUSE_FILTER_STOP
+	var style:=ThemeFactory.box(Color("#152729f2"),Color("#52756c"),12,0,0)
+	style.shadow_color=Color("#060e12aa");style.shadow_size=5
+	band.add_theme_stylebox_override("panel",style);_root.add_child(band);_root.move_child(band,0);return band
+
+# Root-canvas modal cards share the same exact screen transform as the HUD.
+# This avoids platform-specific embedded Window title/close-button scaling
+# and preserves real GUI hit-testing at the stretched Android viewport.
+func _new_modal(caption:String,node_name:String)->Dictionary:
+	var overlay:=Control.new();overlay.name=node_name;overlay.mouse_filter=Control.MOUSE_FILTER_STOP;_root.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shade:=ColorRect.new();shade.color=Color("#081112a8");shade.mouse_filter=Control.MOUSE_FILTER_STOP;overlay.add_child(shade);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var card:=PanelContainer.new();card.name="ModalCard";card.mouse_filter=Control.MOUSE_FILTER_STOP
+	var style:=ThemeFactory.box(Color("#192c2e"),Color("#729b88"),12,14,12)
+	style.shadow_color=Color("#050d12cf");style.shadow_size=8;card.add_theme_stylebox_override("panel",style);overlay.add_child(card);card.minimum_size_changed.connect(_queue_layout)
+	var column:=VBoxContainer.new();column.add_theme_constant_override("separation",8);card.add_child(column)
+	var title:=Label.new();title.text=caption;title.add_theme_color_override("font_color",GOLD);title.add_theme_font_size_override("font_size",22);column.add_child(title);_dialog_titles.append(title)
+	_modal_cards[overlay]=card
+	overlay.hide()
+	return {"overlay":overlay,"column":column}
+
+func _close_control(dialog:Control,parent:Control)->void:
+	var close:=Button.new();close.text="Close";close.custom_minimum_size=Vector2(TOUCH_HEIGHT,TOUCH_HEIGHT);close.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	close.pressed.connect(func():dialog.hide());parent.add_child(close);_dialog_close_buttons.append(close)
+
+func _make_actions_dialog(caption:String,description:String,buttons:Array[Button])->Control:
+	var view:=_new_modal(caption,"WorldHUDCalendarDialog" if caption=="Advance calendar" else "WorldHUDActionsDialog")
+	var dialog:Control=view.overlay
+	var box:VBoxContainer=view.column
+	var note:=Label.new();note.text=description;note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;note.custom_minimum_size.x=300;note.add_theme_color_override("font_color",ThemeFactory.MUTED);box.add_child(note);_popup_labels.append(note)
+	var row:HBoxContainer
+	for i in buttons.size():
+		var button:=buttons[i]
+		if i%2==0:
+			row=HBoxContainer.new();row.add_theme_constant_override("separation",8);box.add_child(row)
+		button.set_meta("world_action",button.text);button.tooltip_text=button.text
+		button.reparent(row,false);button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;button.custom_minimum_size=Vector2(TOUCH_HEIGHT,TOUCH_HEIGHT)
+		button.pressed.connect(func():dialog.hide())
+	_close_control(dialog,box)
+	return dialog
+
+func configure_time(provider:Callable)->void:
+	_time_provider=provider
+	_refresh_summary()
+
+# Exact owner-provided stock only. These presentation chips have distinct
+# readable names and balances; not aggregate/fabricated food or material totals.
 func configure_stocks(provider:Callable)->void:
 	_stock_provider=provider
-	_stock_row=HBoxContainer.new();_stock_row.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	_stock_row.add_theme_constant_override("separation",4)
-	_root.add_child(_stock_row)
+	_stock_row=HBoxContainer.new();_stock_row.name="WorldHUDStockRow";_stock_row.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_stock_row.add_theme_constant_override("separation",GAP);_root.add_child(_stock_row);_stock_row.minimum_size_changed.connect(_queue_layout)
 	for id in STOCK_KEYS:
-		var l:=Label.new();l.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		l.clip_text=true;l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-		l.size_flags_horizontal=Control.SIZE_EXPAND_FILL;l.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		l.add_theme_font_size_override("font_size",14)
-		_stock_row.add_child(l);_stock_cells[id]=l
-	_refresh_stocks()
-	_queue_layout()
+		var card:=PanelContainer.new();card.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		card.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#223b39"),Color("#3e6258"),8,6,3));_stock_row.add_child(card)
+		var column:=VBoxContainer.new();column.mouse_filter=Control.MOUSE_FILTER_IGNORE;column.add_theme_constant_override("separation",0);card.add_child(column)
+		var name_label:=Label.new();name_label.text=STOCK_KEYS[id];name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;name_label.clip_text=true
+		name_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;name_label.mouse_filter=Control.MOUSE_FILTER_IGNORE;name_label.add_theme_color_override("font_color",ThemeFactory.MUTED);column.add_child(name_label);_stock_names[id]=name_label
+		var value:=Label.new();value.text="—";value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;value.clip_text=true;value.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;value.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		value.add_theme_color_override("font_color",GOLD);column.add_child(value);_stock_cells[id]=value
+	_refresh_stocks();_last_style_key=Vector3.ZERO;_queue_layout()
 
 func _refresh_stocks()->void:
 	if not _stock_provider.is_valid() or not is_instance_valid(_stock_row):return
@@ -89,32 +215,76 @@ func _refresh_stocks()->void:
 	for id in STOCK_KEYS:
 		var amount:Variant=view.get(id) if view is Dictionary else null
 		var value:=str(amount) if amount is int and amount>=0 else "—"
-		_stock_cells[id].text=STOCK_KEYS[id]+"  "+value
+		if _stock_cells[id].text!=value:_stock_cells[id].text=value
 		_stock_cells[id].tooltip_text=STOCK_KEYS[id]+": "+value+" available game units"+(" (not potable)" if id=="rainwater" else "")
+
+func _toggle_pause()->void:
+	if not is_instance_valid(_speed_picker):return
+	_refresh_summary()
+	var current:int=_speed_picker.selected
+	if current>0:_resume_speed_index=current
+	var next:=clampi(_resume_speed_index,1,SPEEDS.size()-1) if current==0 else 0
+	_speed_picker.select(next)
+	# The pre-existing scene listener owns the real clock command.
+	_speed_picker.item_selected.emit(next)
+	_refresh_summary()
+
+func _refresh_summary()->void:
+	if not is_instance_valid(_brand):return
+	var clock_text:String=_clock_text.text
+	var view:Variant=_time_provider.call() if _time_provider.is_valid() else {}
+	var pending:bool=view is Dictionary and bool(view.get("calendar_pending",false))
+	var current_day:int=int(view.get("day",0)) if view is Dictionary else 0
+	var speed:float=float(view.get("speed",8.0)) if view is Dictionary else 8.0
+	if is_instance_valid(_speed_picker):
+		var chosen:int=SPEEDS.find(speed)
+		if chosen>=0 and _speed_picker.selected!=chosen:_speed_picker.select(chosen) # no command signal
+		if chosen>0:_resume_speed_index=chosen
+	if is_instance_valid(_pause_button):
+		var tex:=_icon("play" if speed==0.0 else "pause")
+		if _pause_button.icon!=tex:_pause_button.icon=tex
+		_pause_button.tooltip_text=("Resume automatic clock" if speed==0.0 else "Pause automatic clock")+(" (queued calendar advance continues)" if pending else "")
+	var summary:="Preparing world" if clock_text.is_empty() else clock_text.replace(" local • game day ","  ·  Day ")
+	if pending:summary="Day %d  ·  advancing"%current_day
+	elif speed==0.0 and not clock_text.is_empty():summary+="  ·  Paused"
+	_compact_clock.text=summary
+	_compact_clock.tooltip_text=clock_text+("  •  Calendar target day %s"%str(view.get("calendar_target",current_day)) if pending else "")
+	var headline:String=_headline.text
+	var context:=headline.get_slice("\n",1) if headline.contains("\n") else headline
+	# The full seed/area/technical weather/chunk report remains in Status.
+	# Camera sample is already computed by the scene; this introduces no query.
+	var pieces:=context.split("|")
+	var compact:=context if pieces.size()<3 else pieces[1].strip_edges()+"  ·  "+pieces[2].strip_edges()
+	_context.text=compact
+	_context.tooltip_text=headline
+	var message:String=str(view.get("message","")) if view is Dictionary else ""
+	if message.is_empty():message=_life.text.get_slice("|",0).strip_edges()
+	_event.text="Advancing to day %s"%str(view.get("calendar_target",current_day)) if pending else message
+	_event.tooltip_text=_life.text+"\n"+_work.text
 
 func configure_observation(provider:Callable)->void:
 	_benchmark_provider=provider
-	_start_observation_button=_details.add_button("Start 15s test",true,"frame_start")
-	_copy_observation_button=_details.add_button("Copy report",true,"frame_copy")
-	_details.custom_action.connect(_observation_action)
+	_start_observation_button=Button.new();_start_observation_button.text="Start 15s test";_start_observation_button.pressed.connect(func():_observation_action("frame_start"))
+	_copy_observation_button=Button.new();_copy_observation_button.text="Copy report";_copy_observation_button.pressed.connect(func():_observation_action("frame_copy"))
+	for button in [_start_observation_button,_copy_observation_button]:
+		button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_detail_actions.add_child(button)
+	_detail_actions.move_child(_start_observation_button,0);_detail_actions.move_child(_copy_observation_button,1)
+	_last_style_key=Vector3.ZERO;_queue_layout()
 
 func _observation_action(action:String)->void:
 	if not _benchmark_provider.is_valid():return
 	if action=="frame_start":
 		var view:Variant=_benchmark_provider.call()
-		if view is Dictionary and frame_observation.begin(Time.get_ticks_usec(),view):
-			_details.hide()
-		else:
-			_detail_text.text+="\n\nWorld is still preparing or a test is already running."
+		if view is Dictionary and frame_observation.begin(Time.get_ticks_usec(),view):_details.hide()
+		else:_detail_text.text+="\n\nWorld is still preparing or a test is already running."
 	elif action=="frame_copy" and not frame_observation.report.is_empty():
 		DisplayServer.clipboard_set(JSON.stringify(frame_observation.report,"  "))
 		_detail_text.text+="\nReport copied locally. Paste it into your message when ready."
 
 func observe_frame()->void:
 	var ms:=Time.get_ticks_msec()
-	if _stock_provider.is_valid() and ms-_last_stock_update>=250:
-		_last_stock_update=ms
-		_refresh_stocks()
+	if ms-_last_stock_update>=250:
+		_last_stock_update=ms;_refresh_stocks();_refresh_summary()
 	if not frame_observation.running:return
 	var now:=Time.get_ticks_usec()
 	if frame_observation.sample(now):
@@ -122,113 +292,207 @@ func observe_frame()->void:
 		frame_observation.finish(now,view if view is Dictionary else {},FrameObservation.platform_observation())
 		if _details.visible:_set_detail_text()
 
-func interrupt_observation()->void:
-	frame_observation.interrupt()
+func interrupt_observation()->void:frame_observation.interrupt()
 
 func register_card(card:Control,width:float)->void:
 	if card==null:return
 	_cards[card]=width
-	# Existing early-added panel could be covered by subsequent sibling HUD.
-	# Draw and input order now agree; cards use opaque existing theme.
 	_root.move_child(card,-1)
-	card.visibility_changed.connect(_queue_layout)
-	card.minimum_size_changed.connect(_queue_layout)
-	_queue_layout()
+	card.visibility_changed.connect(_queue_layout);card.minimum_size_changed.connect(_queue_layout);_queue_layout()
 
 func _set_detail_text()->void:
 	_detail_text.text=_headline.text+"\n\n"+_life.text+"\n\n"+_work.text+"\n\n"+_clock_text.text
+	if not _stock_cells.is_empty():
+		_detail_text.text+="\n\nAvailable stock (game units)"
+		for id in STOCK_KEYS:
+			_detail_text.text+="\n"+STOCK_KEYS[id]+": "+_stock_cells[id].text+(" (not potable)" if id=="rainwater" else "")
 	if _benchmark_provider.is_valid():
 		_detail_text.text+="\n\nFrame observation (local only)\n"+frame_observation.readable()
 		_start_observation_button.disabled=frame_observation.running
 		_copy_observation_button.disabled=frame_observation.report.is_empty()
 
-func _open_details()->void:
+func _fit_modal(dialog:Control)->void:
+	if not is_instance_valid(dialog) or not dialog.visible:return
+	var card:PanelContainer=_modal_cards[dialog]
+	var preferred:Vector2=_modal_sizes.get(dialog,Vector2(570,310))
+	var safe:=Geometry.safe_edges(_root,Vector4(12,8,12,8))
+	var available:=Vector2(_root.size.x-safe.x-safe.z,_root.size.y-safe.y-safe.w)
+	# Assign width first so wrapped text computes its actual minimum height.
+	var target_width:=minf(preferred.x,available.x-12.0)
+	card.size=Vector2(target_width,minf(preferred.y,available.y-12.0))
+	var minimum:=card.get_combined_minimum_size()
+	var target_height:=minf(maxf(preferred.y,minimum.y),available.y-12.0)
+	card.size=Vector2(target_width,target_height)
+	card.position=Vector2(safe.x,safe.y)+(available-card.size)*.5
+
+func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
-	_set_detail_text()
-	_details.popup_centered(Vector2i(int(minf(650.0,_root.size.x-36.0)),int(minf(420.0,_root.size.y-36.0))))
+	for other in [_details,_calendar,_world_dialog]:
+		if is_instance_valid(other) and other!=dialog:other.hide()
+	_modal_sizes[dialog]=preferred
+	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
+
+func _open_details()->void:_set_detail_text();_popup(_details,Vector2(680,430))
+func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
+func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
-	if is_instance_valid(_details) and _details.visible:
-		_details.hide()
-		return true
+	for dialog in [_details,_calendar,_world_dialog]:
+		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
 func _queue_layout()->void:
 	if _pending:return
-	_pending=true
-	_layout.call_deferred()
+	_pending=true;_layout.call_deferred()
 
 func _fit_label(label:Label,x:float,y:float,width:float,height:float)->void:
-	label.position=Vector2(x,y)
-	label.size=Vector2(maxf(1.0,width),height)
+	label.position=Vector2(x,y);label.size=Vector2(maxf(1.0,width),maxf(1.0,height))
 
-func _buttons(values:Array,y:float,width:float)->Vector2:
-	var x:=MARGIN
-	var bottom:=y+TOUCH_HEIGHT
-	for button in values:
-		if button==null or not button.visible:continue
-		var wanted:Vector2=button.get_combined_minimum_size()
-		var w:=minf(width,maxf(70.0,wanted.x))
-		var h:=maxf(TOUCH_HEIGHT,wanted.y)
-		if x>MARGIN and x+w>MARGIN+width:
-			y=bottom+GAP;x=MARGIN
-		button.position=Vector2(x,y)
-		button.size=Vector2(w,h)
-		bottom=maxf(bottom,y+h)
-		x+=w+GAP
-	return Vector2(x,bottom)
+func _physical_style()->void:
+	var scale:=maxf(.15,Geometry.screen_from_local(_root).y.length())
+	var physical_touch:=48.0
+	if OS.get_name()=="Android":
+		var dpi:=float(DisplayServer.screen_get_dpi())
+		if dpi>=100 and dpi<=1000:physical_touch=clampf(48.0*dpi/160.0,48.0,76.0)
+	_touch=clampf(physical_touch/scale,TOUCH_HEIGHT,96.0)
+	_font=clampi(roundi(13.0/scale),16,25)
+	_small_font=clampi(roundi(11.0/scale),14,22)
+	var style_key:=Vector3(_touch,_font,_small_font)
+	if _last_style_key.is_equal_approx(style_key):return
+	_last_style_key=style_key
+	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button]
+	all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
+	for control in all:
+		if not is_instance_valid(control):continue
+		control.custom_minimum_size=Vector2(_touch,_touch)
+		if control is BaseButton:
+			control.add_theme_font_size_override("font_size",_font)
+			if control is Button:control.add_theme_constant_override("icon_max_width",clampi(roundi(18.0/scale),18,30))
+	if is_instance_valid(_speed_picker):
+		var popup:=_speed_picker.get_popup()
+		popup.add_theme_font_size_override("font_size",_font)
+		popup.add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
+	_brand.add_theme_font_size_override("font_size",clampi(roundi(18.0/scale),22,34))
+	_compact_clock.add_theme_font_size_override("font_size",_font)
+	_context.add_theme_font_size_override("font_size",_font)
+	_event.add_theme_font_size_override("font_size",_small_font)
+	for name_label in _stock_names.values():name_label.add_theme_font_size_override("font_size",_small_font)
+	for value in _stock_cells.values():value.add_theme_font_size_override("font_size",clampi(roundi(18.0/scale),20,32))
+	for label in _popup_labels:label.add_theme_font_size_override("font_size",_font)
+	for title in _dialog_titles:title.add_theme_font_size_override("font_size",_font+4)
+	_detail_text.add_theme_font_size_override("normal_font_size",_font)
+	for button in [_start_observation_button,_copy_observation_button]:
+		if is_instance_valid(button):
+			button.custom_minimum_size.y=_touch;button.add_theme_font_size_override("font_size",_font)
+
+func _caption(button:Button,compact:bool)->void:
+	if not is_instance_valid(button):return
+	var desired:=str(button.get_meta("short_caption" if compact else "full_caption",button.text))
+	if button.text!=desired:button.text=desired
+
+func _width(control:Control,width:float)->float:
+	return minf(width,maxf(_touch,control.get_combined_minimum_size().x))
+
+func _rows(values:Array,width:float)->Array:
+	var result:Array=[];var row:Array=[];var used:=0.0
+	for control in values:
+		if not is_instance_valid(control) or not control.visible:continue
+		var w:=_width(control,width)
+		if not row.is_empty() and used+GAP+w>width:
+			result.append({"items":row,"used":used});row=[];used=0.0
+		if not row.is_empty():used+=GAP
+		row.append({"control":control,"width":w});used+=w
+	if not row.is_empty():result.append({"items":row,"used":used})
+	return result
 
 func _layout()->void:
 	_pending=false
 	if not is_instance_valid(_root) or not _root.is_inside_tree():return
+	_physical_style()
 	var size:=_root.size
-	var width:=maxf(1.0,size.x-MARGIN*2.0)
-	var headline_width:=width
-	if is_instance_valid(_menu) and _menu.visible:
-		var w:=maxf(62.0,_menu.get_combined_minimum_size().x)
-		_menu.position=Vector2(size.x-MARGIN-w,8.0)
-		_menu.size=Vector2(w,TOUCH_HEIGHT)
-		headline_width-=w+GAP
-	_fit_label(_headline,MARGIN,8.0,headline_width,46.0)
-	# Keep contextual navigation and existing explicit world commands above
-	# the terrain; core city-building tools move to a separate thumb dock.
-	var main:=_buttons(_commands,60.0,width)
-	var split:=floorf(width*.56)
-	_fit_label(_life,MARGIN,main.y+4.0,split,35.0)
-	_fit_label(_work,MARGIN+split+GAP,main.y+4.0,width-split-GAP,35.0)
-	hud_bottom=main.y+39.0
+	var safe:=Geometry.safe_edges(_root,Vector4(MARGIN,6,MARGIN,6))
+	var left:=safe.x;var right:=size.x-safe.z;var width:=maxf(1.0,right-left)
+	var top:=safe.y;var bottom:=size.y-safe.w
+	var compact:=width<960 or width*Geometry.screen_from_local(_root).x.length()<900
+	for control in [_map_button,_status_button,_menu,_advance_button,_world_button]:
+		_caption(control,compact)
+	for control in _actions:
+		if control is Button:_caption(control,compact)
+	# One contextual header row. Technical seed/weather/shop strings are
+	# available via Status rather than crowding taps or being truncated.
+	var inline_stock:=is_instance_valid(_stock_row) and width>=1180 and width*Geometry.screen_from_local(_root).x.length()>=1400
+	# Fit full resource names in the ultrawide single row without using
+	# ellipses for ordinary inventory names. Logical 12px there is ~14px
+	# physical on the target 1600×720 display.
+	var stock_font:=maxi(12,_small_font-2) if inline_stock else _small_font
+	var context_font:=maxi(14,_font-2) if inline_stock else _font
+	for name_label in _stock_names.values():
+		if name_label.get_theme_font_size("font_size")!=stock_font:name_label.add_theme_font_size_override("font_size",stock_font)
+	for label in [_context,_compact_clock]:
+		if label.get_theme_font_size("font_size")!=context_font:label.add_theme_font_size_override("font_size",context_font)
+	var brand_height:=_brand.get_combined_minimum_size().y
+	var context_height:=_context.get_combined_minimum_size().y
+	var header_height:=maxf(_touch,maxf(brand_height+_compact_clock.get_combined_minimum_size().y,context_height+_event.get_combined_minimum_size().y))
+	var stock_height:=maxf(48.0,_stock_row.get_combined_minimum_size().y) if is_instance_valid(_stock_row) else 0.0
+	if inline_stock:header_height=maxf(header_height,stock_height)
+	var x:=right
+	for button in [_menu,_status_button,_map_button]:
+		if not is_instance_valid(button) or not button.visible:continue
+		var w:=_width(button,width);x-=w
+		button.position=Vector2(x,top);button.size=Vector2(w,header_height);x-=GAP
+	var free:=maxf(1.0,x-left)
+	var stock_width:=clampf(free*.62,570.0,700.0) if inline_stock else 0.0
+	if inline_stock and free-stock_width-GAP<320:
+		inline_stock=false;stock_width=0.0
+	var label_free:=free-stock_width-GAP if inline_stock else free
+	var brand_width:=minf(label_free,maxf(180.0,minf(label_free*.48,300.0)))
+	_fit_label(_brand,left,top,brand_width,brand_height)
+	_fit_label(_compact_clock,left,top+brand_height,brand_width,header_height-brand_height)
+	var context_width:=label_free-brand_width-GAP
+	_context.visible=context_width>=120;_event.visible=_context.visible
+	if _context.visible:
+		_fit_label(_context,left+brand_width+GAP,top,context_width,context_height)
+		_fit_label(_event,left+brand_width+GAP,top+context_height,context_width,header_height-context_height)
+	hud_bottom=top+header_height
 	if is_instance_valid(_stock_row):
-		_stock_row.position=Vector2(MARGIN,hud_bottom+2)
-		_stock_row.size=Vector2(width,24)
-		hud_bottom+=27.0
-	_header.position=Vector2(MARGIN-5,3)
-	_header.size=Vector2(width+10,hud_bottom+4)
-	var clock_height:=maxf(TOUCH_HEIGHT,_clock.get_combined_minimum_size().y)
-	_clock.position=Vector2(MARGIN,size.y-clock_height-10.0)
-	_clock.size=Vector2(maxf(_clock.get_combined_minimum_size().x,minf(455.0,width)),clock_height)
-	# Measure wrapping before anchoring the dock to the bottom. For supported
-	# landscape sizes every action stays reachable without overlapping cards.
-	var action_measure:=_buttons(_actions,0.0,width)
-	_action_top=_clock.position.y-action_measure.y-GAP
-	_buttons(_actions,_action_top,width)
-	_dock.position=Vector2(MARGIN-5,_action_top-5)
-	_dock.size=Vector2(width+10,size.y-_action_top-2)
-	var leftmost:=size.x
+		if inline_stock:
+			# On ultrawide physical screens the inventory fits alongside the
+			# title/clock instead of wasting an entire extra terrain row.
+			_stock_row.position=Vector2(left+label_free+GAP,top);_stock_row.size=Vector2(stock_width,header_height)
+			hud_bottom=top+maxf(header_height,_stock_row.size.y)
+		else:
+			_stock_row.position=Vector2(left,hud_bottom+GAP);_stock_row.size=Vector2(width,stock_height);hud_bottom+=GAP+_stock_row.size.y
+	_header.position=Vector2(left-4,top-3);_header.size=Vector2(width+8,hud_bottom-top+7)
+	# One adaptive thumb row. Narrow logical windows may wrap while keeping
+	# all direct actions reachable. Each row distributes surplus width.
+	var rows:=_rows(_actions,width)
+	var dock_height:=float(rows.size())*_touch+float(maxi(0,rows.size()-1))*GAP
+	_action_top=bottom-dock_height
+	var y:=_action_top
+	for row in rows:
+		x=left
+		var extra:=maxf(0.0,(width-float(row.used))/maxi(1,row.items.size()))
+		for item in row.items:
+			var control:Control=item.control;var w:float=float(item.width)+extra
+			control.position=Vector2(x,y);control.size=Vector2(w,_touch);x+=w+GAP
+		y+=_touch+GAP
+	_dock.position=Vector2(left-4,_action_top-4);_dock.size=Vector2(width+8,dock_height+8)
+	var leftmost:=right
 	for card in _cards:
 		if not is_instance_valid(card):continue
-		var card_width:=minf(float(_cards[card]),size.x-MARGIN*2.0)
+		var card_width:=minf(float(_cards[card]),width)
 		var minimum:Vector2=card.get_combined_minimum_size()
 		card_width=maxf(card_width,minimum.x)
-		var bottom:=_action_top-8.0
-		# The panel owns a scrollable body; it may cover a little of the
-		# header on shallow windows rather than covering the interaction dock.
+		var card_bottom:=_action_top-8.0
 		var min_height:=maxf(200.0,minimum.y)
-		var top:=maxf(8.0,minf(hud_bottom+8.0,bottom-min_height))
+		var card_top:=maxf(top,minf(hud_bottom+8.0,card_bottom-min_height))
 		card.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
-		card.offset_left=-card_width-MARGIN;card.offset_right=-MARGIN
-		card.offset_top=top;card.offset_bottom=bottom-size.y
-		if card.visible:leftmost=minf(leftmost,size.x-MARGIN-card_width)
-	var map_width:=minf(490.0,maxf(1.0,leftmost-MARGIN*2.0-GAP))
-	var map_height:=minf(map_width*0.5,maxf(1.0,_action_top-hud_bottom-14.0))
+		card.offset_left=-card_width-safe.z;card.offset_right=-safe.z
+		card.offset_top=card_top;card.offset_bottom=card_bottom-size.y
+		if card.visible:leftmost=minf(leftmost,right-card_width)
+	var map_width:=minf(490.0,maxf(1.0,leftmost-left-GAP))
+	var map_height:=minf(map_width*.5,maxf(1.0,_action_top-hud_bottom-14.0))
 	map_width=minf(map_width,map_height*2.0)
-	_map.position=Vector2(MARGIN,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
+	_map.position=Vector2(left,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
+	_refresh_summary()
+	for modal in [_details,_calendar,_world_dialog]:_fit_modal(modal)

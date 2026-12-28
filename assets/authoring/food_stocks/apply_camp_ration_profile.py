@@ -13,6 +13,19 @@ n=0
 for k,v in new.items():
  if k in record:assert record[k]==v,'conflicting primary ID '+k
  else:record[k]=v;n+=1
+# Correct one exact previously published 160-pixel ration icon revision;
+# all unrelated records and asset/profile counts remain unchanged. Reject
+# partially migrated or divergent records instead of overriding conflicts.
+oldname='camp_fruit_nut_ration_icon.png'
+oldrow={'pack':oldname,'rect':[0,0,160,160],'asset_id':'PFS-000104'}
+oldrecords={'packs':{oldname:{'repository_path':'assets/icons/food_stocks/'+oldname,'sha256':'721ab9e7a2c12f885361ffa7f817ea30619de79dfeb1ffdfe0e8e0b44593ec54'}},'assets':{'PFS-000104':oldrow},'resources':{'camp_fruit_nut_ration':oldrow}}
+legacy=[bind[s].get(k)==v for s,rows in oldrecords.items() for k,v in rows.items()]
+if any(legacy):
+ assert all(legacy),'partial or unexpected legacy ration icon mapping'
+ assert ico['assets']['PFS-000104']['rect']==[0,0,128,128]
+ for sec,rs in ico.items():
+  if sec in ('packs','assets','resources'):
+   for key,val in rs.items():bind[sec][key]=val
 for s in ('packs','assets','resources'):
  for k,v in ico[s].items():
   if k in bind[s]:assert bind[s][k]==v,'conflicting icon '+k

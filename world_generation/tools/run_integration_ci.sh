@@ -45,6 +45,8 @@ run native-knowledge 300 "NATIVE KNOWLEDGE checks=82 failures=0" --script res://
 run native-wellbeing 300 "NATIVE WELLBEING checks=58 failures=0" --script res://character_qa/verify_native_wellbeing.gd
 run native-construction-desk 300 "NATIVE CONSTRUCTION DESK checks=47 failures=0" --script res://character_qa/verify_native_construction_desk.gd
 run native-society-panel 300 "NATIVE SOCIETY PANEL checks=45 failures=0" --script res://character_qa/verify_native_society_panel.gd
+run native-trade-panel 300 "NATIVE TRADE PANEL checks=99 failures=0" --script res://character_qa/verify_native_trade_panel.gd
+run native-farm-panel 300 "NATIVE FARM PANEL checks=73 failures=0" --script res://character_qa/verify_native_farm_panel.gd
 run native-resident-inspector 300 "NATIVE RESIDENT INSPECTOR checks=48 failures=0" --script res://character_qa/verify_native_resident_inspector.gd
 run native-onboarding-guide 300 'NATIVE ONBOARDING GUIDE' --script res://character_qa/verify_native_onboarding_guide.gd
 run native-regional-map 300 'NATIVE_REGIONAL_MAP' --script res://character_qa/verify_native_regional_map.gd

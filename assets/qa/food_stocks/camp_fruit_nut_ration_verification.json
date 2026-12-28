@@ -3,10 +3,10 @@
   "new_primary_count": 1,
   "id": "PFS-000104",
   "resource_id": "camp_fruit_nut_ration",
-  "binary_checks": 47,
+  "binary_checks": 48,
   "reopened_blender_checks": 36,
-  "actual_godot_checks": 41,
-  "total_assertions": 124,
+  "actual_godot_checks": 42,
+  "total_assertions": 126,
   "actual_food_profile_regression": {
     "tested": 532,
     "linked": 202,
@@ -17,7 +17,7 @@
   "canonical_catalog_sha256": "869f9f79e1968fff5d0886600f7b76c8a9c2ace2d7f26343b561e4cceb95bafc",
   "pack_bytes": 848144,
   "source_bytes": 830486,
-  "icon_bytes": 27429,
+  "icon_bytes": 18757,
   "triangle_counts": {
     "R0": 2672,
     "R1": 688,
@@ -31,5 +31,24 @@
   "prior_resource_icon_rows_preserved": 224,
   "prior_icon_packs_preserved": 20,
   "render_review": "Actual final R0, R1, R2 and top renders inspected; dense mixed serving, improved lower tier fullness, exact ground pivots. No real-world preparation, nutrition, shelf-life or measured device FPS claims.",
-  "physical_android_fps": "not verified"
+  "physical_android_fps": "not verified",
+  "icon_correction": {
+    "dimensions": [
+      128,
+      128
+    ],
+    "sha256": "b5e41134d21d0d39d08e32e7fcdad36cda3ddba8b823e2ef5a1829af6bb49157",
+    "canonical_resource_icon_references": 632,
+    "canonical_resource_icon_failures": 0,
+    "icon_cache_max": 2,
+    "exact_staged_packs": 21,
+    "existing_asset_mappings": 407,
+    "existing_resource_mappings": 225,
+    "profile_migrations_added": 0,
+    "all_nonration_icon_rows_identical": true,
+    "profile_and_index_identical": true,
+    "verified_idempotent_migration_twice": true,
+    "search_rows": 4134,
+    "actual_source_render": "Original R0 render, directly resampled/cropped with safe margins to exact 128\u00d7128; no change to GLB, Blender source, or canonical recipe data."
+  }
 }

@@ -60,6 +60,12 @@ class RuntimeMatrixTests(unittest.TestCase):
         self.assertTrue(smoke.valid_checkpoint(good,1,h,7))
         for wrong in ({**good,"sequence":7},{**good,"checkpoint_receipt":{}},{**good,"checkpoint_receipt":{**good["checkpoint_receipt"],"hash":"b"*64}}):
             self.assertFalse(smoke.valid_checkpoint(wrong,1,h,7))
+    def test_only_known_systemui_fullscreen_education(self):
+        xml='<hierarchy><node package="com.android.systemui" text="Viewing full screen"/><node package="com.android.systemui" text="Got it" enabled="true" bounds="[475,166][546,214]"/></hierarchy>'
+        self.assertEqual(common.immersive_education_button(xml),[510,190])
+        self.assertIsNone(common.immersive_education_button(xml.replace("com.android.systemui","com.originfall.preview")))
+        self.assertIsNone(common.immersive_education_button(xml.replace("Viewing full screen","Permission request")))
+        self.assertIsNone(common.immersive_education_button(xml.replace("enabled=\"true\"","enabled=\"false\"")))
     def test_actual_png_world_band_parser(self):
         def chunk(tag,data):
             return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data)&0xffffffff)

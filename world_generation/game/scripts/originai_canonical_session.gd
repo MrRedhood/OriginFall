@@ -557,3 +557,121 @@ func society_page(first:String="1",limit:int=20)->Dictionary:
 		if not e is Dictionary or not Adapter._uint64_string(e.get("actor")) or int(e.actor)>int(r.records) or not Adapter._uint64_string(e.get("peer"),true) or int(e.peer)>int(r.records) or not Adapter._integer(e.get("day"),0,int(r.day)) or int(e.get("kind",0)) not in [4,10,11] or not Adapter._integer(e.get("life"),0,4):return bad
 		if (e.kind==11 and (e.peer!="0" or int(e.life) not in [2,3])) or (e.kind!=11 and (e.peer=="0" or e.life!=0)):return bad
 	return r
+
+# Public native personal barter and physical nonperishable gifts only.
+var trade_queries:=0
+func _trade_leg(leg:Variant)->bool:
+	return leg is Array and leg.size()==3 and Adapter._integer(leg[0],0,1) and Adapter._integer(leg[1],1 if leg[0]==1 else 0,14 if leg[0]==1 else 5) and Adapter._integer(leg[2],1,100)
+
+func _trade_row(row:Variant,kind:int,day:int)->bool:
+	if not row is Dictionary or not Adapter._uint64_string(row.get("id")) or not Adapter._uint64_string(row.get("receiver")) or not Adapter._integer(row.get("posted"),0,day):return false
+	if kind==0:
+		if not Adapter._uint64_string(row.get("maker")) or row.maker==row.receiver or not _trade_leg(row.get("offered")) or not _trade_leg(row.get("requested")) or not Adapter._integer(row.get("status"),1,9) or not Adapter._integer(row.get("expires"),int(row.posted),4294967295):return false
+		return row.get("resolved")==null if row.status==1 else Adapter._integer(row.get("resolved"),int(row.posted),day)
+	if kind!=1 or not Adapter._uint64_string(row.get("actor")) or row.actor==row.receiver or not Adapter._uint64_string(row.get("source")) or not Adapter._uint64_string(row.get("destination")) or row.source==row.destination or not Adapter._integer(row.get("resource"),2,4) or not Adapter._integer(row.get("amount"),1,20) or not Adapter._integer(row.get("status"),1,7) or not Adapter._integer(row.get("consent"),1,6) or not Adapter._integer(row.get("route_steps"),1,4294967295) or not row.get("receiver_present") is bool:return false
+	if row.status==2:return row.get("ended")==null and row.get("end_cell")==null and row.consent==1
+	return Adapter._integer(row.get("ended"),int(row.posted),day) and row.get("end_cell") is Array and row.end_cell.size()==2 and Adapter._integer(row.end_cell[0],-CELL_LIMIT,CELL_LIMIT-1) and Adapter._integer(row.end_cell[1],-CELL_LIMIT,CELL_LIMIT-1)
+
+func trade_status(actor:String="0",peer:String="0")->Dictionary:
+	if not Adapter._uint64_string(actor,true) or not Adapter._uint64_string(peer,true) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid resident or pending day"}
+	trade_queries+=1
+	var r:=_request("trade_status %s %s"%[actor,peer])
+	if not r.ok:return r
+	var bad:={"ok":false,"reason":"Invalid native trade receipt"}
+	if not _production_receipt(r):return bad
+	for k in ["occupied","barter_count","cargo_count","autonomous_barter_accepted","demand_delivered"]:
+		if not Adapter._integer(r.get(k),0,4294967295):return bad
+	for k in ["auto_barter","auto_cargo","demand_cargo"]:
+		if not r.get(k) is bool:return bad
+	for k in ["credited","delivered"]:
+		if not r.get(k) is Array or r[k].size()!=6:return bad
+		for amount in r[k]:
+			if not Adapter._uint64_string(amount,true):return bad
+	for k in ["actor","peer"]:
+		var e:Variant=r.get(k)
+		if e==null:continue
+		if not e is Dictionary or e.get("id")!=(actor if k=="actor" else peer) or not Adapter._integer(e.get("age"),18,4294967295) or not Adapter._integer(e.get("health"),0,100) or not Adapter._integer(e.get("x"),-CELL_LIMIT,CELL_LIMIT-1) or not Adapter._integer(e.get("y"),-CELL_LIMIT,CELL_LIMIT-1) or not _native_counts(e.get("raw"),6) or not _native_counts(e.get("goods"),15):return bad
+	for k in ["barter","cargo"]:
+		if not r.get(k) is Array or r[k].size()!=mini(8,int(r[k+"_count"])):return bad
+		for row in r[k]:
+			if not _trade_row(row,0 if k=="barter" else 1,int(r.day)):return bad
+	return r
+
+func trade_lookup(kind:int,id:String)->Dictionary:
+	if kind not in [0,1] or not Adapter._uint64_string(id) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid transaction record or pending day"}
+	var r:=_request("trade_lookup %d %s"%[kind,id])
+	if r.ok and (not _production_receipt(r) or r.get("kind")!=kind or not _trade_row(r.get("record"),kind,int(r.day)) or r.record.id!=id):return {"ok":false,"reason":"Invalid transaction receipt"}
+	return r
+
+func set_trade_policy(kind:int,enabled:bool)->Dictionary:
+	if kind<0 or kind>2:return {"ok":false,"reason":"Invalid native trade policy"}
+	var r:=_trade_write("trade_policy %d %d"%[kind,int(enabled)],kind,true)
+	if r.ok and r.get("enabled")!=enabled:return {"ok":false,"reason":"Invalid policy receipt"}
+	return r
+
+func offer_barter(actor:String,peer:String,offered:Array,requested:Array)->Dictionary:
+	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(peer) or actor==peer or not _trade_leg(offered) or not _trade_leg(requested):return {"ok":false,"reason":"Invalid barter terms"}
+	return _trade_write("barter_offer %s %s %d %d %d %d %d %d"%[actor,peer,int(offered[0]),int(offered[1]),int(offered[2]),int(requested[0]),int(requested[1]),int(requested[2])],0,false)
+
+func offer_cargo(actor:String,peer:String,resource:int,amount:int)->Dictionary:
+	if not Adapter._uint64_string(actor) or not Adapter._uint64_string(peer) or actor==peer or resource not in [2,3,4] or amount<1 or amount>20:return {"ok":false,"reason":"Invalid cargo terms"}
+	return _trade_write("cargo_offer %s %s %d %d"%[actor,peer,resource,amount],1,false)
+
+func cancel_trade(kind:int,actor:String,id:String)->Dictionary:
+	if kind not in [0,1] or not Adapter._uint64_string(actor) or not Adapter._uint64_string(id):return {"ok":false,"reason":"Invalid trade cancellation"}
+	return _trade_write("trade_cancel %d %s %s"%[kind,actor,id],kind,false)
+
+func _trade_write(command:String,kind:int,policy:bool)->Dictionary:
+	if last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Wait for completed native day"}
+	var r:=_request(command)
+	if r.ok:
+		if not _production_receipt(r) or r.get("kind")!=kind or (not policy and not Adapter._uint64_string(r.get("id"))):return {"ok":false,"reason":"Invalid native transaction acknowledgement"}
+		refresh_state()
+	return r
+
+# Native generic farm plot; all actual planting/harvest work uses the existing
+# native processing transaction APIs, never a second resource owner.
+var farm_queries:=0
+func farm_status(site:String)->Dictionary:
+	if not Adapter._uint64_string(site) or last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Invalid farm site or pending native day"}
+	farm_queries+=1
+	var r:=_request("farm_status "+site)
+	if not r.ok:return r
+	var bad:={"ok":false,"reason":"Invalid native farm receipt"}
+	if not _production_receipt(r) or r.get("site")!=site or not _native_counts(r.get("raw"),6) or not _native_counts(r.get("goods"),15) or not r.get("soil_enabled") is bool:return bad
+	for k in ["sown","failed","harvested","irrigated_total"]:
+		if not Adapter._uint64_string(r.get(k),true):return bad
+	var soil:Variant=r.get("soil")
+	if not soil is Dictionary or not soil.get("supported") is bool or not soil.get("present") is bool:return bad
+	for k in ["base","current"]:
+		if not Adapter._integer(soil.get(k),0,100):return bad
+	if int(soil.current)>int(soil.base):return bad
+	for k in ["harvests","amendments"]:
+		if not Adapter._integer(soil.get(k),0,4294967295):return bad
+	for k in ["depleted","recovered","compost_recovered"]:
+		if not Adapter._uint64_string(soil.get(k),true):return bad
+	for k in ["last_harvest","fallow_anchor","last_amend_day"]:
+		if soil.get(k)!=null and not Adapter._integer(soil[k],0,int(r.day)):return bad
+	if soil.get("last_amender")!=null and not Adapter._uint64_string(soil.last_amender):return bad
+	if soil.get("planted_fertility")!=null and not Adapter._integer(soil.planted_fertility,0,100):return bad
+	var crop:Variant=r.get("crop")
+	if crop!=null:
+		if not crop is Dictionary or not Adapter._integer(crop.get("planted_day"),0,int(r.day)) or not Adapter._integer(crop.get("last_growth_day"),int(crop.planted_day),int(r.day)) or not Adapter._integer(crop.get("growth"),0,20) or not Adapter._integer(crop.get("yield"),0,18) or not crop.get("ripe") is bool:return bad
+		for k in ["moisture","health","fertility"]:
+			if not Adapter._integer(crop.get(k),0,100):return bad
+		for k in ["irrigated","dry_days"]:
+			if not Adapter._integer(crop.get(k),0,4294967295):return bad
+		if crop.ripe!=(int(crop.growth)>=20 and int(crop.health)>0) or (not crop.ripe and int(crop["yield"])!=0):return bad
+	if not r.get("recipes") is Array or r.recipes.size()!=4:return bad
+	for i in 4:
+		var row:Variant=r.recipes[i]
+		if not row is Dictionary or int(row.get("id",-1))!=[12,13,14,6][i] or not Adapter._integer(row.get("labor"),1,1000000) or not Adapter._integer(row.get("skill"),0,100) or not row.get("tool") is bool or not _native_counts(row.get("raw"),6) or not _native_counts(row.get("input"),15) or not _native_counts(row.get("output"),15):return bad
+	return r
+
+func set_soil_care(enabled:bool)->Dictionary:
+	if last_state.is_empty() or int(last_state.get("pending_days",1))>0:return {"ok":false,"reason":"Wait for completed native day"}
+	var r:=_request("soil_policy %d"%int(enabled))
+	if r.ok:
+		if not _production_receipt(r) or r.get("enabled")!=enabled:return {"ok":false,"reason":"Invalid soil policy acknowledgement"}
+		refresh_state()
+	return r

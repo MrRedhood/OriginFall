@@ -19,14 +19,16 @@ var habitat=HabitatRules.new()
 const FLORA_LEGACY:=0
 const FLORA_SUPPLEMENTAL:=1 # immutable published revision
 const FLORA_WOODLAND:=2
-const FLORA_CURRENT:=FLORA_WOODLAND
+const FLORA_REGIONAL_TREES:=3
+const FLORA_WILD_STOCK:=4
+const FLORA_CURRENT:=FLORA_WILD_STOCK
 const SUPPLEMENTAL_GEOGRAPHY_SCHEMA:=2
 var _flora_revision:=FLORA_LEGACY
 
 func flora_revision()->int:return _flora_revision
 
 static func flora_contract(revision:int)->String:
-	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND] else ""
+	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK] else ""
 
 ## Missing metadata denotes the historical revision 0. New revision metadata
 ## must be exact; unknown versions/contracts are never silently accepted.
@@ -34,7 +36,7 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	if not data.has("flora_revision") and not data.has("flora_contract"):return FLORA_LEGACY
 	var value=data.get("flora_revision")
 	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return -1
-	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND:return -1
+	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK:return -1
 	if seed==SEED or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 
@@ -64,7 +66,7 @@ func load_atlas() -> bool:
 	return atlas.size() == WIDTH * HEIGHT * RECORD and features.build(self,world_seed) and environment.build(self,world_seed)
 
 func new_world(seed:int,flora_version:int=FLORA_LEGACY,restore_revision_resolver:Callable=Callable())->bool:
-	if flora_version not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND] or (flora_version!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):return false
+	if flora_version not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK] or (flora_version!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):return false
 	world_seed=seed;reference_mode=false;_flora_revision=flora_version
 	for attempt in range(4):
 		var candidate_seed:=seed+attempt*7919
@@ -75,7 +77,7 @@ func new_world(seed:int,flora_version:int=FLORA_LEGACY,restore_revision_resolver
 			# different saved world cannot select our plant revision.
 			if restore_revision_resolver.is_valid():
 				var selected=restore_revision_resolver.call(seed,atlas_hash(),environment_hash())
-				if typeof(selected)!=TYPE_INT or selected not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND] or (selected!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):atlas.clear();return false
+				if typeof(selected)!=TYPE_INT or selected not in [FLORA_LEGACY,FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK] or (selected!=FLORA_LEGACY and (seed==SEED or environment_revision<=0)):atlas.clear();return false
 				_flora_revision=selected
 			return true
 	atlas.clear()
@@ -299,11 +301,26 @@ func natural_plant_number(row:int,col:int,f:Dictionary,lat:float)->int:
 		var pick:=int(plant_noise(row,col,0,34)*pool.size())
 		return int(pool[pick])
 	if _flora_revision==FLORA_LEGACY or reference_mode or environment_revision<=0:return 0
-	if plant_noise(row,col,0,HabitatRules.SUPPLEMENTAL_DENSITY_SALT)>HabitatRules.SUPPLEMENTAL_DENSITY:return 0
-	var alternate:Array[int]=habitat.supplemental_flora_eligible(f,lat,_flora_revision)
-	if alternate.is_empty():return 0
-	var pick:=mini(alternate.size()-1,int(plant_noise(row,col,0,HabitatRules.SUPPLEMENTAL_PICK_SALT)*alternate.size()))
-	return -alternate[pick]
+	# The complete revision-2 candidate choice is evaluated unchanged before
+	# adding anything. Rev3 is not a new draw from the old supplemental pool.
+	var prior_revision:=mini(_flora_revision,FLORA_WOODLAND)
+	if plant_noise(row,col,0,HabitatRules.SUPPLEMENTAL_DENSITY_SALT)<=HabitatRules.SUPPLEMENTAL_DENSITY:
+		var alternate:Array[int]=habitat.supplemental_flora_eligible(f,lat,prior_revision)
+		if not alternate.is_empty():
+			var pick:=mini(alternate.size()-1,int(plant_noise(row,col,0,HabitatRules.SUPPLEMENTAL_PICK_SALT)*alternate.size()))
+			return -alternate[pick]
+	if _flora_revision>=FLORA_REGIONAL_TREES and plant_noise(row,col,0,HabitatRules.REGIONAL_TREE_DENSITY_SALT)<=HabitatRules.REGIONAL_TREE_DENSITY:
+		var regional:Array[int]=habitat.regional_flora_eligible(f,lat)
+		if not regional.is_empty():
+			var pick:=mini(regional.size()-1,int(plant_noise(row,col,0,HabitatRules.REGIONAL_TREE_PICK_SALT)*regional.size()))
+			return -regional[pick]
+	# The complete revision-3 choice, including its independent draw, has
+	# now been evaluated unchanged. Only previously empty slots reach rev4.
+	if _flora_revision!=FLORA_WILD_STOCK or plant_noise(row,col,0,HabitatRules.WILD_STOCK_DENSITY_SALT)>HabitatRules.WILD_STOCK_DENSITY:return 0
+	var wild:Array[int]=habitat.wild_stock_flora_eligible(f,lat)
+	if wild.is_empty():return 0
+	var pick:=mini(wild.size()-1,int(plant_noise(row,col,0,HabitatRules.WILD_STOCK_PICK_SALT)*wild.size()))
+	return -wild[pick]
 
 func natural_instances(chunk:Vector2i,day:int=0)->Array[Dictionary]:
 	# Globally stable 16m latitude-row grid, longitude spacing adjusted by
@@ -335,7 +352,10 @@ func natural_instances(chunk:Vector2i,day:int=0)->Array[Dictionary]:
 			var choice:=natural_plant_number(row,col,f,lat)
 			if choice==0:continue
 			var plant:Dictionary={"id":"PLANT:%s:%s:%s"%[world_seed,row,col],"lat":lat,"lon":lon,"asset":"PLT-%06d"%absi(choice),"position":Vector3(pos[0]-chunk.x*CHUNK_M,f.height-anchor_height,pos[1]-chunk.y*CHUNK_M),"rotation":plant_noise(row,col,0,35)*TAU,"scale":0.7+plant_noise(row,col,0,36)*0.6}
-			if choice<0:plant["supplemental"]=true
+			if choice<0:
+				plant["supplemental"]=true
+				if _flora_revision>=FLORA_REGIONAL_TREES and HabitatRules.regional_tree_number(absi(choice)):plant["supplemental_revision"]=FLORA_REGIONAL_TREES
+				if _flora_revision==FLORA_WILD_STOCK and HabitatRules.wild_stock_number(absi(choice)):plant["supplemental_revision"]=FLORA_WILD_STOCK
 			result.append(plant)
 	# Catalogued geological objects: one stable global identity per source.
 	var midpoint:=geodesic(anchor_lat,anchor_lon,chunk.x*CHUNK_M+64,-chunk.y*CHUNK_M-64)

@@ -1,0 +1,40 @@
+icon_fix_binary.log
+RATION_BINARY_PASS 48 checks
+
+
+icon_fix_source.log
+RATION_SOURCE_PASS 36 checks
+Blender 4.3.2
+Read blend: "/workspace/scratch/df75830e3e3b/camp_ration_stock_payload/assets/blender/food_stocks/Camp_Fruit_Nut_Ration.blend"
+Read blend: "/workspace/scratch/df75830e3e3b/camp_ration_stock_payload/assets/blender/food_stocks/Camp_Fruit_Nut_Ration.blend"
+
+Blender quit
+
+
+icon_fix_migration.log
+4134 exact reference rows; 348033 bytes
+Added 0 exact camp ration stock profile/icon; no gameplay, recipe or shared visual alias changes
+4134 exact reference rows; 348033 bytes
+Added 0 exact camp ration stock profile/icon; no gameplay, recipe or shared visual alias changes
+
+
+icon_fix_stage.log
+Staged exact 21 verified icon atlases
+
+
+icon_fix_canonical.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RESOURCE ICON QA references=632 failures=0 cache=2
+
+
+icon_fix_ration.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RATION_GODOT_PASS 42 checks; exact resource profile, icon, two real recipes, 3 independent model tiers
+
+
+icon_fix_food_profiles.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FOOD_STOCK_PROFILES_GODOT_PASS 532 profiles; 202 exact resource-backed; 330 explicit no canonical link; 250 exact input/output recipe relations; 4134 search rows; max three profile shards

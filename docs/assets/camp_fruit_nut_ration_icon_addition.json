@@ -3,7 +3,7 @@
   "packs": {
     "camp_fruit_nut_ration_icon.png": {
       "repository_path": "assets/icons/food_stocks/camp_fruit_nut_ration_icon.png",
-      "sha256": "721ab9e7a2c12f885361ffa7f817ea30619de79dfeb1ffdfe0e8e0b44593ec54"
+      "sha256": "b5e41134d21d0d39d08e32e7fcdad36cda3ddba8b823e2ef5a1829af6bb49157"
     }
   },
   "assets": {
@@ -12,8 +12,8 @@
       "rect": [
         0,
         0,
-        160,
-        160
+        128,
+        128
       ],
       "asset_id": "PFS-000104"
     }
@@ -24,8 +24,8 @@
       "rect": [
         0,
         0,
-        160,
-        160
+        128,
+        128
       ],
       "asset_id": "PFS-000104"
     }

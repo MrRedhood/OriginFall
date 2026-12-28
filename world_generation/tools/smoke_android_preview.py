@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import struct
 import zlib
+import xml.etree.ElementTree as ET
 import subprocess
 import time
 
@@ -72,6 +73,44 @@ def screenshot(path):
     with path.open("wb") as out:
         r=subprocess.run(["adb","exec-out","screencap","-p"],stdout=out,stderr=subprocess.PIPE,check=False,timeout=30)
     if r.returncode!=0 or path.stat().st_size<1000:raise RuntimeError("Emulator screenshot failed")
+
+def immersive_education_button(xml):
+    """Only a known Android SystemUI fullscreen education prompt; no generic
+    dismissal of arbitrary dialogs or permissions."""
+    if not isinstance(xml,str) or len(xml)>1_000_000:return None
+    try:root=ET.fromstring(xml)
+    except ET.ParseError:return None
+    nodes=list(root.iter("node"))
+    def system_ui(n):
+        return n.get("package")=="com.android.systemui"
+    if not any(system_ui(n) and n.get("text")=="Viewing full screen" for n in nodes):return None
+    buttons=[n for n in nodes if system_ui(n) and n.get("text")=="Got it" and n.get("enabled")=="true"]
+    if len(buttons)!=1:return None
+    b=re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",buttons[0].get("bounds",""))
+    if not b:return None
+    x0,y0,x1,y1=map(int,b.groups())
+    if not (0<=x0<x1<=10000 and 0<=y0<y1<=10000):return None
+    return [(x0+x1)//2,(y0+y1)//2]
+
+def dismiss_immersive_education(out):
+    """Act on actual UIAutomator evidence in the disposable CI guest."""
+    remote="/data/local/tmp/originfall-immersive-window.xml"
+    try:
+        shell("uiautomator","dump",remote,timeout=25,check=False)
+        xml=shell("cat",remote,timeout=15,check=False)
+        pos=immersive_education_button(xml)
+        if pos is None:return False
+        (out/"immersive-education.xml").write_text(xml)
+        screenshot(out/"immersive-education-before.png")
+        tap(pos)
+        time.sleep(1.0)
+        return True
+    except (RuntimeError,subprocess.TimeoutExpired) as exc:
+        (out/"immersive-education-diagnostic.txt").write_text(str(exc))
+        return False
+    finally:
+        try:shell("rm","-f",remote,timeout=10,check=False)
+        except (RuntimeError,subprocess.TimeoutExpired):pass
 
 def screenshot_world_pixels(path):
     """Inspect the known fixed-seed unobstructed world band, no image dependency.
@@ -215,6 +254,9 @@ def main():
             if not current_pid:time.sleep(.4)
         if not current_pid:raise RuntimeError("Installed developer preview did not retain a process after launch; inspect startup logcat and package ABI receipts")
         home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+90)
+        if api>=34 and dismiss_immersive_education(a.output):
+            context["dismissed_system_fullscreen_education"]=True
+            home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+30)
         screenshot(a.output/"menu_home.png")
         tap(home["play"])
         play=find_marker(current_pid,"ORIGINFALL_MENU_PLAY ",time.monotonic()+45)

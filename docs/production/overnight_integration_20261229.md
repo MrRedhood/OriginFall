@@ -551,3 +551,68 @@ OriginAI exact terrain release 233b8c8 CI 52369411515: actual host verify,
 native three-ABI probes, API24 and API30 emulator jobs all completed
 success. No physical-device or whole-game ARM64 claim from standalone
 native shell probes.
+
+Eighth integrated native APK actual Android7 normal canonical mode succeeded
+on exact new native terrain dependency 233b8c8 (workflow52370166588,
+artifact18083540266). Same actual canonical day1 checkpoint hash
+7e6994aec32cd9c46bcf4d15632201b1306391d4443dc67fec0ebf066c8c4d53;
+APK 07eec280e2f2ffc485794115ba777d9e08841f43e56cf2e9ebc7c72d8fd9e43d.
+Actual 8s passive process samples 175, p50/p95/p99 44.604/58.386/65.21ms,
+21.92 process frames/sec, 75 draw calls, 15,605 primitives, PSS 163,947KiB
+(~160MiB), elapsed31.122s, software emulator only; not 35FPS physical
+target. Native normal-world regression now verified on additive terrain
+API; separate generated local mode actual APK test is ninth workflow.
+
+### Tenth candidate, additional verified game mechanics and Android gates
+Ninth integrated Android API30 **translated ARMv7 actual complete pass**:
+workflow52372771436 job161999187441 artifact18083821758, exact native233b,
+5 real founders, day advance, checkpoint restore same hash, close inspect.
+Passive Godot process frames over 8.017s: 35.06/s, median27.708ms,
+p95 44.986ms, p99 65.082ms, PSS363,649KiB (~355MiB); 73 draw calls,
+15,489 primitives. This is an x86 emulator translated ABI, software
+graphics and process cadence, not physical Android screen FPS. API24
+ordinary same workflow passed; generated mode actual reached source
+generation, day1 and save, but Python could not parse a >1KiB truncated
+Android logcat record. Compact only mapped marker (preserve authoritative
+hash, exact geographic source/receipt, identity, terrain readiness),
+host generated variants <1000 bytes. Full actual generated checkpoint
+restore remains to be rerun. API35 ARM64 experiment actually started
+translated Godot and drew home; OS first-time "Viewing full screen"
+education blocked Play. Actual screenshot diagnosis, exact SystemUI-only
+UIAutomator dismissal test, no blind/permission callbacks. Both previous
+API30 translator SIGILL and API35 partial failure remain accurately
+reported.
+
+New independent HUD: actual 640×320 single-row thumb dock, real grouped
+world/calendar/Status, live six stock chips and time, ultrawide inline
+header. 751 HUD,274 workshop,17 actual frame-observation UI,9 old real
+menu checks; preserves actual Save/Load/harvest and day commands.
+
+Native Trade & Logistics: actual canonical camp local barter day59→60
+with owned stone/wood, voluntary counterpart and alternate cancellation
+refund; independent synthetic actual two-camp 16-step cargo takes real
+time, consent/refusal/cancel/accounting/checkpoint replay. 99 Godot
++32 native fixture assertions, no instant transfer or fabricated markets.
+Native Cultivation: actual canonical voluntary supplies, seed selection
+day18, plant day20, weather-dependent ripe day49, harvest11 units day51,
+soil85→80 and actual resident compost recovery85 day54. Alternate
+30-day untouched fallow restores81. 73 actual Godot +111 native fixture
+assertions including second harvested cycle, irrigation, soil and exact
+save/replay. No named native crop biology or direct agronomic instructions.
+
+Independent flora revision3 adds existing jackfruit/chestnut/stone pine at
+actual appropriate habitats; rev4 adds existing 10 cold berries,
+mulberry/walnut/hickory/pecan, teak and mahogany. Real finite harvest/rules,
+persistence, season and growth; 26,881 rev3 regression assertions,
+56,079 rev4 assertions across seven suites, old world revisions preserved.
+Native mapped source retains explicit flora0, exact seeded digests unchanged
+(actual merged9357 checks). No new asset/resource/recipe counts. Actual
+root merged 29,193 new rev4 assertions, profile2510, new UI16, old flora3
+recheck11647 exit0; native farm73, new HUD751. 
+Prior full independent failures fixed: construction exact station mapped
+486/490 (599/599 checks), paused terrain invariant waits legitimate prior
+owner work (3,685/3,685), ration resource icon 128x128 instead of160
+(632 icon references zero failures, cache2). Exact source visual maintained.
+Per-ABI APK artifacts now individually downloadable instead of one
+multi-ABI 1GB archive; each exact SHA/static report bundled. Runtime
+matrix downloads only needed ABI(s), no redundant artifact duplication.

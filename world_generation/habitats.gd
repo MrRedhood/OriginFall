@@ -152,7 +152,87 @@ const SUPPLEMENTAL_FLORA_RULES_REV2=[
 	[158,[7],-3.0,19.0,.30,.72,2600.0,-30.0] # Cedar; cedar_log
 ]
 
+## Revision 3 adds a sparse second pass into sites empty under revision 2.
+## The envelopes are intentionally conservative game parameters informed by
+## botanical/forestry references, not measurements of real-world geography.
+## [number, landform IDs, biome IDs, soil types, annual C min/max,
+## base moisture min/max, max altitude m, winter proxy C min, fertility min].
+const REGIONAL_TREE_RULES_REV3=[
+	[22,[5,23],[1,5],["humid weathered soil","alluvial loam"],18.0,36.0,.52,.94,1400.0,5.0,.48], # Jackfruit, tropical
+	[29,[6,23,39],[2,4],["forest loam","alluvial loam","alluvial terraces"],8.0,21.0,.34,.80,1500.0,-18.0,.40], # Chestnut
+	[31,[6,26,39],[2,4,12],["forest loam","coastal sand","alluvial terraces"],10.0,25.0,.20,.67,1400.0,-10.0,.25] # Stone pine
+]
+const REGIONAL_TREE_DENSITY:=.09
+const REGIONAL_TREE_DENSITY_SALT:=435
+const REGIONAL_TREE_PICK_SALT:=436
+
+## Revision 4 adds exact wild food and timber stock to ecological regions
+## that lack these pre-existing exterior species. Earlier passes are immutable.
+## Same bounded envelope schema as rev3: game approximations, not exact botany.
+const WILD_STOCK_RULES_REV4=[
+	[6,[6,7,25],[2,3,11],["forest loam","acidic forest soil","peat"],1.0,21.0,.32,.86,1800.0,-32.0,.18], # Blueberry
+	[12,[7,12,25],[3,9,11],["acidic forest soil","thin alpine soil","peat"],-5.0,15.0,.30,.88,2600.0,-40.0,.12], # Bilberry
+	[13,[7,15,25],[3,7,11],["acidic forest soil","permafrost","peat"],-10.0,15.0,.25,.88,2200.0,-46.0,.10], # Lingonberry
+	[14,[7,15,25],[3,7,11],["acidic forest soil","permafrost","peat"],-12.0,10.0,.48,.96,1800.0,-50.0,.05], # Cloudberry
+	[15,[6,23,39],[2,4],["forest loam","alluvial loam","alluvial terraces"],8.0,25.0,.36,.78,1200.0,-18.0,.40], # Mulberry
+	[30,[6,23,39],[2,4],["forest loam","alluvial loam","alluvial terraces"],5.0,23.0,.36,.76,1500.0,-26.0,.45], # Walnut
+	[32,[6,23,39],[2,4],["forest loam","alluvial loam","alluvial terraces"],4.0,24.0,.34,.80,1600.0,-27.0,.40], # Hickory
+	[33,[23,39],[2,4,5],["alluvial loam","alluvial terraces"],12.0,26.0,.38,.78,1000.0,-13.0,.45], # Wild pecan (well drained bottomland)
+	[161,[4,5,23],[1,5],["seasonal loam","humid weathered soil","alluvial loam"],20.0,31.0,.38,.78,1200.0,6.0,.38], # Teak
+	[162,[5,23],[1,5],["humid weathered soil","alluvial loam"],20.0,33.0,.50,.90,1300.0,6.0,.42] # Mahogany
+]
+const WILD_STOCK_DENSITY:=.08
+const WILD_STOCK_DENSITY_SALT:=437
+const WILD_STOCK_PICK_SALT:=438
+
+static func wild_stock_number(number:int)->bool:
+	for rule in WILD_STOCK_RULES_REV4:
+		if rule[0]==number:return true
+	return false
+
+static func wild_stock_winter_min(number:int)->float:
+	for rule in WILD_STOCK_RULES_REV4:
+		if rule[0]==number:return float(rule[9])
+	return INF
+
+static func regional_tree_number(number:int)->bool:
+	for rule in REGIONAL_TREE_RULES_REV3:
+		if rule[0]==number:return true
+	return false
+
+static func regional_tree_winter_min(number:int)->float:
+	for rule in REGIONAL_TREE_RULES_REV3:
+		if rule[0]==number:return float(rule[9])
+	return INF
+
+func regional_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	return _regional_rules_eligible(sample,latitude,REGIONAL_TREE_RULES_REV3)
+
+func wild_stock_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	return _regional_rules_eligible(sample,latitude,WILD_STOCK_RULES_REV4)
+
+func _regional_rules_eligible(sample:Dictionary,latitude:float,rules:Array)->Array[int]:
+	var allowed:Array[int]=[]
+	if sample.get("water","")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity","")!="none":return allowed
+	var cl:Variant=sample.get("climate")
+	if not cl is Dictionary:return allowed
+	for value in [cl.get("annual_temperature_c"),sample.get("moisture"),sample.get("height"),sample.get("soil_fertility")]:
+		if not (value is float or value is int) or not is_finite(float(value)):return allowed
+	if not is_finite(latitude) or absf(latitude)>PI/2:return allowed
+	var annual:=float(cl.annual_temperature_c);var winter:=annual-15*absf(sin(latitude))
+	var wet:=float(sample.moisture);var altitude:=float(sample.height);var fertility:=float(sample.soil_fertility)
+	if wet<0 or wet>1 or altitude<0 or fertility<0 or fertility>1:return allowed
+	for rule in rules:
+		if int(sample.get("landform_id",-1)) not in rule[1] or int(sample.get("biome",-1)) not in rule[2] or str(sample.get("soil_type","")) not in rule[3]:continue
+		if annual<rule[4] or annual>rule[5] or wet<rule[6] or wet>rule[7] or altitude>rule[8] or winter<rule[9] or fertility<rule[10]:continue
+		allowed.append(int(rule[0]))
+	return allowed
+
 static func supplemental_contract(revision:int=1)->String:
+	if revision==4:
+		return JSON.stringify({"revision":4,"algorithm":"revision3_empty_16m_grid_v1","parent_contract":supplemental_contract(3),"added_rules":WILD_STOCK_RULES_REV4,"density":WILD_STOCK_DENSITY,"density_salt":WILD_STOCK_DENSITY_SALT,"pick_salt":WILD_STOCK_PICK_SALT,"daily_dormancy_policy":"regional_wild_stock_winter_v1","automatic_admission":"legacy_then_revision2_then_revision3_then_revision4"}, "",true,true).sha256_text()
+	if revision==3:
+		return JSON.stringify({"revision":3,"algorithm":"revision2_empty_16m_grid_v1","parent_contract":supplemental_contract(2),"added_rules":REGIONAL_TREE_RULES_REV3,"density":REGIONAL_TREE_DENSITY,"density_salt":REGIONAL_TREE_DENSITY_SALT,"pick_salt":REGIONAL_TREE_PICK_SALT,"daily_dormancy_policy":"regional_tree_winter_v1","automatic_admission":"legacy_then_revision2_then_revision3"}, "",true,true).sha256_text()
 	if revision==2:
 		return JSON.stringify({"revision":2,"algorithm":"legacy_empty_16m_grid_v1","parent_contract":supplemental_contract(1),"added_rules":SUPPLEMENTAL_FLORA_RULES_REV2,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 	if revision!=1:return ""
@@ -161,6 +241,14 @@ static func supplemental_contract(revision:int=1)->String:
 	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 
 func supplemental_flora_eligible(sample:Dictionary,latitude:float,revision:int=1)->Array[int]:
+	if revision==4:
+		var prior:=supplemental_flora_eligible(sample,latitude,3)
+		prior.append_array(wild_stock_flora_eligible(sample,latitude))
+		return prior
+	if revision==3:
+		var prior:=supplemental_flora_eligible(sample,latitude,2)
+		prior.append_array(regional_flora_eligible(sample,latitude))
+		return prior
 	var allowed:Array[int]=[]
 	if revision not in [1,2]:return allowed
 	if sample.get("water","")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity","")!="none":return allowed

@@ -1,4 +1,5 @@
 extends SceneTree
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 var checks:=0
 var failures:=0
 var report:Array=[]
@@ -23,8 +24,23 @@ func click(button:Control)->void:
 	await frames()
 func world_button(root_ui:Control,caption:String)->Button:
 	for c in root_ui.get_children():
-		if c is Button and c.text==caption:return c
+		if c is Button and (c.text==caption or c.get_meta("world_action","")==caption):return c
 	return null
+func physical_click(c:Control)->void:
+	var pt:=Geometry.point(c,c.size*.5)
+	for down in [true,false]:
+		var e:=InputEventMouseButton.new();e.position=pt;e.global_position=pt;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=down
+		root.push_input(e,false)
+	await frames()
+func popup_click(c:Control)->void:
+	# Root-canvas modal shares the actual stretched viewport hit path.
+	await physical_click(c)
+func wait_until(condition:Callable,ms:int=15000)->bool:
+	var deadline:=Time.get_ticks_msec()+ms
+	while Time.get_ticks_msec()<deadline:
+		if bool(condition.call()):return true
+		await create_timer(.04).timeout
+	return false
 func run()->void:
 	Input.use_accumulated_input=false
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
@@ -40,7 +56,7 @@ func run()->void:
 	if scene.workshop==null:scene.queue_free();quit(1);return
 	scene.living.game_speed=0
 	await frames()
-	var buttons=["Planet map","+91 days","Cut tree","Save world","Load world","+30 days","+1 year","Build & craft","World guide","Gather nearby","Status","Menu"]
+	var buttons=["Planet map","Build & craft","World guide","Gather nearby","Cultivate","Status","Menu","Advance","World"]
 	for screen in [Vector2i(960,600),Vector2i(1280,720),Vector2i(800,500),Vector2i(720,480)]:
 		root.size=screen
 		await frames()
@@ -60,15 +76,38 @@ func run()->void:
 			var rect:=b.get_global_rect()
 			for previous in rects:ck(not rect.intersects(previous),"buttons never overlap "+text+" "+str(screen))
 			rects.append(rect)
-		var hud_rects:Array[Rect2]=[scene.label.get_global_rect(),scene.life_label.get_global_rect(),scene.workshop_status.get_global_rect()]
-		for label in [scene.label,scene.life_label,scene.workshop_status]:
-			ck(label.get_visible_line_count()<=2,"actual label line budget")
-		for r in hud_rects:
-			ck(in_bounds(r,bounds),"long status bounded "+str(screen)+" "+str(r))
-			for b in rects:ck(not r.intersects(b),"status not over action button "+str(screen)+" "+str(r)+" vs "+str(b))
-		ck(not hud_rects[0].intersects(hud_rects[1]) and not hud_rects[1].intersects(hud_rects[2]),"status blocks separate")
+		ck(not scene.label.visible and not scene.life_label.visible and not scene.workshop_status.visible,"Verbose diagnostics moved into Status, not exposed over game")
+		var hud_rects:Array[Rect2]=[]
+		for label in [scene.hud_layout._brand,scene.hud_layout._compact_clock,scene.hud_layout._context,scene.hud_layout._event]:
+			if not label.visible:continue
+			var r:Rect2=label.get_global_rect()
+			ck(in_bounds(r,bounds),"compact actual label remains bounded")
+			for b in rects:ck(not r.intersects(b),"compact label not over action button "+str(screen))
+			for old in hud_rects:ck(not r.intersects(old),"compact labels separate")
+			hud_rects.append(r)
+		ck(in_bounds(scene.hud_layout._stock_row.get_global_rect(),bounds),"six inventory chips inside viewport")
+		for id in scene.hud_layout.STOCK_KEYS:
+			ck(scene.hud_layout._stock_names[id].text==scene.hud_layout.STOCK_KEYS[id] and scene.hud_layout._stock_cells[id].text==str(scene.workshop.production.available(id)),"Exact displayed stock "+id)
 		var clock:HBoxContainer=scene.clock_picker.get_parent()
 		ck(in_bounds(clock.get_global_rect(),bounds),"clock anchored within viewport")
+		for b in [scene.clock_picker,scene.hud_layout._pause_button]:
+			ck(b.visible and b.size.y>=48,"Real speed/pause control reachable")
+			for r in rects:ck(not r.intersects(b.get_global_rect()),"Time controls never overlap direct buttons")
+		var advance:Button=world_button(scene.ui_root,"Advance")
+		await click(advance)
+		ck(scene.hud_layout._calendar.visible,"Actual grouped calendar modal reachable")
+		ck(scene.hud_layout._calendar_buttons.size()==3,"All existing advance controls retained")
+		for b in scene.hud_layout._calendar_buttons:ck(b.is_visible_in_tree() and b.size.y>=48,"Actual calendar action reachable "+b.text)
+		scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await frames()
+		ck(not scene.hud_layout._calendar.visible,"Android Back closes calendar modal")
+		var world_actions:Button=world_button(scene.ui_root,"World")
+		await click(world_actions)
+		ck(scene.hud_layout._world_dialog.visible,"Actual grouped World actions reachable")
+		for b in scene.hud_layout._world_buttons:
+			if b.text=="New planet":ck(not b.visible,"Menu-managed New planet remains hidden")
+			else:ck(b.is_visible_in_tree() and b.size.y>=48,"Existing real action reachable "+b.text)
+		scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await frames()
+		ck(not scene.hud_layout._world_dialog.visible,"Android Back closes World modal first")
 		# Real GUI input to construction toggle; card must receive subsequent
 		# input in front of lower sibling HUD where compact layout overlaps.
 		var b:Button=scene.workshop_button
@@ -125,5 +164,86 @@ func run()->void:
 		scene.profile_panel.close_profile()
 		await frames()
 		report.append({"size":[screen.x,screen.y],"hud_bottom":scene.hud_layout.hud_bottom,"construction":[card.position.x,card.position.y,card.size.x,card.size.y],"clock":[clock.position.x,clock.position.y,clock.size.x,clock.size.y]})
+	# Verify actual physical stretched input at the target Android screenshots,
+	# not merely logical coordinate geometry. No direct pressed emissions.
+	root.content_scale_size=Vector2i(960,600)
+	root.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
+	for screen in [Vector2i(640,320),Vector2i(1600,720)]:
+		root.size=screen;await frames(10)
+		var controls:Array=[scene.workshop_button,scene.clock_picker,scene.hud_layout._pause_button,scene.hud_layout._map_button,scene.hud_layout._status_button,scene.hud_layout._advance_button,scene.hud_layout._world_button,scene.menu_button,world_button(scene.ui_root,"Gather nearby"),world_button(scene.ui_root,"World guide"),world_button(scene.ui_root,"Cultivate")]
+		for button in controls:
+			var physical:=Geometry.screen_from_local(button)
+			var pt:=Geometry.point(button,button.size*.5)
+			ck(Rect2(Vector2.ZERO,Vector2(screen)).has_point(pt),"Actual physical target inside "+str(screen))
+			ck(button.size.y*physical.y.length()>=47.5 and button.size.x*physical.x.length()>=47.5,"At least 48px physical touch target "+str(screen)+" "+button.name)
+		var stock_rect:Rect2=scene.hud_layout._stock_row.get_global_rect()
+		for label in [scene.hud_layout._brand,scene.hud_layout._compact_clock,scene.hud_layout._context,scene.hud_layout._event]:
+			if label.visible:ck(not stock_rect.intersects(label.get_global_rect()),"Live stock chips never cover contextual labels")
+		for control in controls:ck(not stock_rect.intersects(control.get_global_rect()),"Live stock chips never cover physical touch targets")
+		if screen.x>=1400:
+			ck(is_equal_approx(stock_rect.position.y,scene.hud_layout._map_button.position.y),"Ultrawide stock is inline in one compact header row")
+			for name_label in scene.hud_layout._stock_names.values():
+				var font:Font=name_label.get_theme_font("font")
+				ck(font.get_string_size(name_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,name_label.get_theme_font_size("font_size")).x<=name_label.size.x+1.0,"Full actual stock name fits ultrawide chip "+name_label.text)
+		else:ck(stock_rect.position.y>scene.hud_layout._map_button.position.y,"Small-screen stock stays readable in its own row")
+		await physical_click(scene.workshop_button)
+		ck(scene.construction_panel.visible,"Actual stretched Build hit")
+		await physical_click(scene.workshop_button)
+		ck(not scene.construction_panel.visible,"Actual stretched Build closes")
+		await physical_click(scene.hud_layout._map_button)
+		ck(scene.map_open and scene.atlas_panel.visible,"Actual stretched Map hit")
+		scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await frames()
+		await physical_click(world_button(scene.ui_root,"World guide"))
+		ck(scene.recipe_book.visible,"Actual stretched Guide hit")
+		scene.recipe_book.hide();await frames()
+		await physical_click(world_button(scene.ui_root,"Cultivate"))
+		ck(scene.cultivation_panel.visible,"Actual stretched Cultivate hit")
+		scene.cultivation_panel.hide();await frames()
+		await physical_click(scene.hud_layout._pause_button)
+		ck(scene.living.game_speed>0,"Actual stretched Resume changes real owner clock")
+		await physical_click(scene.hud_layout._pause_button)
+		ck(scene.living.game_speed==0,"Actual stretched Pause changes real owner clock")
+		await physical_click(scene.hud_layout._status_button)
+		ck(scene.hud_layout._details.visible,"Actual stretched Status hit")
+		scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await frames()
+		await physical_click(scene.menu_button)
+		ck(scene.leave_dialog.visible,"Actual stretched Menu opens existing leave confirmation")
+		scene.leave_dialog.hide();await frames()
+		print("WORLD_HUD_TARGET ",screen," ",JSON.stringify(Geometry.diagnostic(scene.ui_root)))
+	# Explicit real GUI actions through grouped windows. Isolated QA user://
+	# paths only; no remote user saves are accessed.
+	var settled:bool=await wait_until(func():return scene.living.focus_job==null and scene.living._at_boundary() and scene.workshop.synchronized(scene._current_game_day()))
+	ck(settled,"Actual paused owner boundary")
+	await physical_click(world_button(scene.ui_root,"Gather nearby"))
+	ck(await wait_until(func():return scene.gather_panel.visible),"Actual Gather opens real nearby source panel")
+	scene.gather_panel.hide();await frames()
+	var saved:Dictionary={"signal":false}
+	scene.world_saved.connect(func(_seed,_day):saved.signal=true)
+	await physical_click(scene.hud_layout._world_button)
+	ck(scene.hud_layout._world_dialog.visible,"Physical World drawer")
+	ck(scene.hud_layout._world_buttons[0].is_visible_in_tree(),"Visible real Save action")
+	await popup_click(scene.hud_layout._world_buttons[0])
+	ck(await wait_until(func():return saved.signal),"Actual touch Save action produces world-saved receipt")
+	var prior_id:int=scene.living.ecology.get_instance_id()
+	var prior_day:int=scene._current_game_day()
+	var prior_stock:int=scene.workshop.production.available("maple_log")
+	await physical_click(scene.hud_layout._world_button)
+	ck(scene.hud_layout._world_dialog.visible and scene.hud_layout._world_buttons[1].is_visible_in_tree(),"Visible real Load action")
+	await popup_click(scene.hud_layout._world_buttons[1])
+	ck(await wait_until(func():return scene.living.ecology.get_instance_id()!=prior_id and scene.living.ready_for_life and scene.living.focus_job==null),"Actual Load restores owner from saved world")
+	ck(scene._current_game_day()==prior_day and scene.workshop.production.available("maple_log")==prior_stock,"Real save/restore preserves day and stock")
+	ck(await wait_until(func():return scene.chunks.size()==25 and scene.workshop.gathering!=null,30000),"Actual local source stream ready after restore")
+	await physical_click(scene.hud_layout._world_button)
+	ck(scene.hud_layout._world_dialog.visible and scene.hud_layout._world_buttons[2].is_visible_in_tree(),"Visible real Cut action")
+	await popup_click(scene.hud_layout._world_buttons[2])
+	ck(await wait_until(func():return scene.workshop.production.available("maple_log")==prior_stock+240),"Actual grouped Cut tree action commits 240 logs")
+	await create_timer(.35).timeout
+	ck(scene.hud_layout._stock_cells["maple_log"].text==str(prior_stock+240),"Exact live inventory chip updates from committed owner")
+	var before_day:int=scene._current_game_day()
+	await physical_click(scene.hud_layout._advance_button)
+	ck(scene.hud_layout._calendar.visible and scene.hud_layout._calendar_buttons[0].is_visible_in_tree(),"Visible real +30 days action")
+	await popup_click(scene.hud_layout._calendar_buttons[0])
+	ck(scene.living.calendar_target==before_day+30 or scene._current_game_day()>=before_day+30,"Actual grouped +30 days requests real simulated calendar duration")
 	print("WORLD HUD LAYOUT checks=",checks," failures=",failures," sizes=",JSON.stringify(report))
 	scene.queue_free();await frames();quit(1 if failures else 0)

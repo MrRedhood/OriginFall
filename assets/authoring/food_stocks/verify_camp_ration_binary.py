@@ -39,7 +39,7 @@ for img in d['images']:
   lengths=np.linalg.norm(tex*2-1,axis=2);ck(np.mean((lengths>.98)&(lengths<1.02))>.99,'normalized atlas relief')
  if 'roughness' in img['name']:ck(np.max(tex[:,:,2]*mat['pbrMetallicRoughness']['metallicFactor'])==0 and np.min(tex[:,:,1])>.40 and np.max(tex[:,:,1])<.98,'nonmetal roughness')
 png=root/m['icon_pack']['repository_path'];ck(sha(png)==m['icon_pack']['sha256'],'exact icon SHA')
-i=Image.open(png);ck(i.size==(160,160) and i.mode=='RGBA' and i.getbbox() is not None,'actual source icon')
+i=Image.open(png);ck(i.size==(128,128) and i.mode=='RGBA' and i.getbbox() is not None,'actual source icon');ck(m['icon']['rect']==[0,0,128,128],'canonical 128-pixel icon region')
 bind=json.loads((root/'docs/assets/camp_fruit_nut_ration_icon_addition.json').read_text())
 ck(bind['resources']=={'camp_fruit_nut_ration':m['icon']} and bind['assets']=={'PFS-000104':m['icon']},'one exact resource/asset identity no alias')
 print('RATION_BINARY_PASS',checks,'checks')

@@ -106,10 +106,14 @@ func _process(_delta:float)->void:
 	names.sort();ids.sort()
 	var report:Dictionary={"schema":1,"canonical_extension":canonical,"workforce_extension":workforce,"scene":scene_name,"buttons":buttons,"population":int(state.get("humans",-1)),"day":int(state.get("day",-1)),"pending_days":int(state.get("pending_days",-1)),"hash":str(state.get("hash","")),"ids":ids,"names":names,"inspect_close":world.inspect_close,"terrain_chunks":world.terrain_nodes.size(),"terrain_expected":world.terrain_stream.wanted.size(),"terrain_pending":world.terrain_stream.pending.size(),"terrain_matches_plan":world.terrain_nodes.size()==world.terrain_stream.wanted.size() and world.terrain_stream.wanted.all(func(c):return world.terrain_nodes.has(c)),"visual_nodes":world.visual_nodes.size(),"status":str(world.last_status),"checkpoint_receipt":world.last_checkpoint_receipt.duplicate(true),"renderer":RenderingServer.get_current_rendering_method(),"os":OS.get_name()}
 	if scene_name!="native_canonical_preview":
+		# Godot Android logging truncates long individual records near 1KiB.
+		# The mapped test already verifies current source/receipt/hash, not the
+		# separate human-readable HUD status or inspect caption.
+		report.erase("status");report.erase("inspect_close")
 		var geo=world.geographic_binding
 		var linked:bool=geo.is_bound() and world.session.is_local_terrain()
 		var meta:Dictionary=geo.metadata if linked else {}
-		report["geographic"]={"bound":linked,"source_digest":str(meta.get("source_digest","")),"planet_seed":str(meta.get("planet_seed","")),"native_seed":str(meta.get("native_seed_u64","")),"mapped_chunks":geo.allowed.size() if linked else 0,"validating":world._geo_worker!=null}
+		report["geographic"]={"bound":linked,"source_digest":str(meta.get("source_digest","")),"planet_seed":str(meta.get("planet_seed","")),"mapped_chunks":geo.allowed.size() if linked else 0,"validating":world._geo_worker!=null}
 		if world._seed.editable and world._seed.is_visible_in_tree():
 			report["seed_input"]=_center(world._seed);report["seed_text"]=world._seed.text
 	_emit("ORIGINFALL_NATIVE_STATE ",report)

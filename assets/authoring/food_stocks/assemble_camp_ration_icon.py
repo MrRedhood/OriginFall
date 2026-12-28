@@ -5,14 +5,14 @@ import hashlib,json
 root=Path(__file__).resolve().parents[3];p=root/'docs/assets/camp_fruit_nut_ration_manifest.json';m=json.loads(p.read_text())
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 im=Image.open(root/'qa/camp_ration_R0.png').convert('RGBA');assert im.getbbox()
-cropped=im.crop(im.getbbox());cropped.thumbnail((150,150),Image.Resampling.LANCZOS);icon=Image.new('RGBA',(160,160));icon.alpha_composite(cropped,((160-cropped.width)//2,(160-cropped.height)//2))
+cropped=im.crop(im.getbbox());cropped.thumbnail((120,120),Image.Resampling.LANCZOS);icon=Image.new('RGBA',(128,128));icon.alpha_composite(cropped,((128-cropped.width)//2,(128-cropped.height)//2))
 ip=root/'assets/icons/food_stocks/camp_fruit_nut_ration_icon.png';icon.save(ip,optimize=True)
 gallery=Image.new('RGB',(4*420,450),(32,38,43));draw=ImageDraw.Draw(gallery)
 for i,view in enumerate(['R0','R1','R2','top']):
  im=Image.open(root/'qa'/f'camp_ration_{view}.png').convert('RGBA');im.thumbnail((420,420),Image.Resampling.LANCZOS);gallery.paste(im,(i*420,0),im)
  draw.text((i*420+12,425),f'Camp ration · {view}',fill=(230,234,240),font=ImageFont.truetype('DejaVuSans.ttf',15))
 gallery.save(root/'assets/qa/food_stocks/camp_fruit_nut_ration_gallery.jpg',quality=92)
-r={'pack':ip.name,'rect':[0,0,160,160],'asset_id':m['id']}
+r={'pack':ip.name,'rect':[0,0,128,128],'asset_id':m['id']}
 m['icon']=r;m['icon_pack']={'repository_path':str(ip.relative_to(root)),'sha256':sha(ip)}
 m['source_sha256']=sha(root/m['source']);m['pack_sha256']=sha(root/m['pack']);m['pack_bytes']=(root/m['pack']).stat().st_size
 m['canonical_recipe_ids']=['camp_prepare_dried_fruit_nut_ration','camp_prepare_fresh_fruit_nut_ration']

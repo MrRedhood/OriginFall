@@ -18,6 +18,19 @@ func await_stream(scene,seconds:float)->void:
 	var deadline:=Time.get_ticks_msec()+int(seconds*1000)
 	while (scene.worker!=null or scene.chunk_worker!=null or not scene.pending.is_empty() or not scene.terrain_detail_pending.is_empty() or scene.living==null or not scene.living.ready_for_life or scene.living.focus_job!=null or scene.workshop==null or not scene.workshop.ready) and Time.get_ticks_msec()<deadline:
 		await create_timer(.05).timeout
+# game_speed=0 stops new clock debt, but previously requested ticks and
+# transactional plant/workshop boundary work may still be legitimately pending.
+# Finish them before the paused render-only invariance baseline; do not cancel
+# or silently ignore work. Later quality changes must preserve exact owners.
+func await_owner_boundary(scene,seconds:float)->bool:
+	var deadline:=Time.get_ticks_msec()+int(seconds*1000)
+	while Time.get_ticks_msec()<deadline:
+		var life=scene.living
+		if life!=null and life.ecology!=null and life.plants!=null and life._at_boundary() and life.focus_job==null and life.tick_target<=life.ecology.tick and life.calendar_target==0 and scene.workshop!=null and scene.workshop.synchronized(scene._current_game_day()):
+			return true
+		await create_timer(.05).timeout
+	return false
+
 func pure(w)->void:
 	var locations:Dictionary={}
 	for y in range(15,485,4):
@@ -104,6 +117,8 @@ func run()->void:
 	ck(scene.chunks.size()==25 and scene.living.ready_for_life and scene.workshop.ready,"real baseline stream ready")
 	if failures>0:scene.queue_free();quit(1);return
 	scene.living.game_speed=0
+	ck(await await_owner_boundary(scene,45.0),"Paused actual ecology, plants and workshop completed boundary before visual test")
+	if failures>0:scene.queue_free();quit(1);return
 	# Existing material must be the same shared material, and medium/low
 	# must never allocate high terrain. Freeze simulated time for comparison.
 	var ecology:String=scene.living.ecology.state_hash()

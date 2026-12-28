@@ -8,7 +8,7 @@ func run()->void:
 	ck(await boundary(scene),"Actual new generated menu-scene configured")
 	if scene.workshop==null or not scene.workshop.ready:scene.queue_free();quit(1);return
 	scene.living.game_speed=0
-	ck(scene.world.flora_revision()==WORLD.FLORA_WOODLAND and scene.workshop.production.inventory_snapshot().is_empty(),"New actual revision2 with no fixture inventory")
+	ck(scene.world.flora_revision()==WORLD.FLORA_CURRENT and scene.workshop.production.inventory_snapshot().is_empty(),"New actual current revision preserves revision-2 woodland with no fixture inventory")
 	var w=scene.world;var row:=43242795;var col:=19989449
 	var step:float=16.0/w.RADIUS_M;var center:float=-PI/2+(row+.5)*step;var columns:=maxi(1,roundi(TAU*w.RADIUS_M*cos(center)/16.0))
 	var lat:float=-PI/2+(row+.15+.7*w.plant_noise(row,col,0,31))*step;var lon:float=(col+.15+.7*w.plant_noise(row,col,0,32))*TAU/columns-PI

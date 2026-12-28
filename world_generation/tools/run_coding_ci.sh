@@ -29,6 +29,10 @@ run mobile-hud 240 'WORLD HUD LAYOUT' --script res://tests/verify_world_hud_layo
 run premium-menu 240 'PREMIUM MOBILE MENU' --script res://tests/verify_premium_mobile_menu.gd
 run workshop-navigation 300 'MOBILE WORKSHOP NAVIGATION' --script res://tests/verify_mobile_workshop_navigation.gd
 run neolithic-road 240 'NEOLITHIC_ROAD_QA' --script res://game/tests/verify_neolithic_dirt_road.gd
+run regional-flora3 900 'REGIONAL_FLORA3_QA' --script res://game/tests/verify_regional_flora_revision3.gd
+run regional-flora-ui 600 'REGIONAL_FLORA3_UI' --script res://game/tests/verify_regional_flora_ui.gd
+run wild-stock4 900 'WILD_STOCK4_QA' --script res://game/tests/verify_wild_stock_flora_revision4.gd
+run wild-stock4-ui 600 'WILD_STOCK4_UI' --script res://game/tests/verify_wild_stock_flora_ui.gd
 run real-neolithic-road 360 'REAL_NEOLITHIC_DIRT_ROAD' --script res://game/tests/verify_real_neolithic_dirt_road.gd
 run path-owner 180 'PEDESTRIAN_PATH_QA' --script res://game/tests/verify_pedestrian_path.gd
 run real-path 360 'REAL_PEDESTRIAN_PATH' --script res://game/tests/verify_real_pedestrian_path.gd

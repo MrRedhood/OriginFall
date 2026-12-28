@@ -103,6 +103,12 @@ jobs:
           cc -std=c11 -O2 -Wall -Wextra -Werror -I_originai/include world_generation/native/canonical/verify_society_fixture.c -L_originai/target/release -loriginai -o "$RUNNER_TEMP/verify_society_fixture"
           LD_LIBRARY_PATH="$GITHUB_WORKSPACE/_originai/target/release" "$RUNNER_TEMP/verify_society_fixture" 2>&1 | tee "$RUNNER_TEMP/integration-reports/society-synthetic-fixture.log"
           grep -F 'NATIVE SOCIETY FIXTURE checks=46 failures=0' "$RUNNER_TEMP/integration-reports/society-synthetic-fixture.log"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -I_originai/include world_generation/native/canonical/verify_trade_fixture.c -L_originai/target/release -loriginai -o "$RUNNER_TEMP/verify_trade_fixture"
+          LD_LIBRARY_PATH="$GITHUB_WORKSPACE/_originai/target/release" "$RUNNER_TEMP/verify_trade_fixture" 2>&1 | tee "$RUNNER_TEMP/integration-reports/trade-synthetic-fixture.log"
+          grep -F 'NATIVE TRADE FIXTURE checks=32 failures=0' "$RUNNER_TEMP/integration-reports/trade-synthetic-fixture.log"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -I_originai/include world_generation/native/canonical/verify_farm_fixture.c -L_originai/target/release -loriginai -o "$RUNNER_TEMP/verify_farm_fixture"
+          LD_LIBRARY_PATH="$GITHUB_WORKSPACE/_originai/target/release" "$RUNNER_TEMP/verify_farm_fixture" 2>&1 | tee "$RUNNER_TEMP/integration-reports/farm-synthetic-fixture.log"
+          grep -F 'NATIVE FARM FIXTURE checks=111 failures=0' "$RUNNER_TEMP/integration-reports/farm-synthetic-fixture.log"
           { echo "$GITHUB_SHA"; echo "$ORIGINAI_REF"; sha256sum _originai/target/release/liboriginai.so "$RUNNER_TEMP/libworkforce.so" "$RUNNER_TEMP/libcanonical.so"; } > "$RUNNER_TEMP/integration-reports/build-identity.txt"
       - name: Stage checked game, tests and native visual assets
         shell: bash

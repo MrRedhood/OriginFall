@@ -35,8 +35,8 @@ func run()->void:
 	ck(panel.visible,"Build & craft opens actual workshop")
 	scene.hud_layout._refresh_stocks()
 	for id in scene.hud_layout.STOCK_KEYS:
-		var expected:String=scene.hud_layout.STOCK_KEYS[id]+"  "+str(scene.workshop.production.available(id))
-		ck(scene.hud_layout._stock_cells[id].text==expected,"stock value sourced exactly: "+id)
+		var expected:String=str(scene.workshop.production.available(id))
+		ck(scene.hud_layout._stock_names[id].text==scene.hud_layout.STOCK_KEYS[id] and scene.hud_layout._stock_cells[id].text==expected,"displayed exact stock name and balance: "+id)
 	ck(panel._tab_pages.size()==4 and panel._tab_buttons.size()==4,"four meaningful existing work lanes")
 	var original_count:int=scene.workshop.construction.instance_count()
 	var stock_before:Dictionary=scene.workshop.production.workshop_stock_view("",30)
@@ -102,6 +102,6 @@ func run()->void:
 	await create_timer(.5).timeout
 	var after:int=scene.workshop.production.available("maple_log")
 	ck(after-before==240,"actual finite tree harvest yields exactly 240 maple logs")
-	ck(scene.hud_layout._stock_cells["maple_log"].text=="Maple logs  "+str(after),"live HUD updates automatically from committed stock")
+	ck(scene.hud_layout._stock_names["maple_log"].text=="Maple logs" and scene.hud_layout._stock_cells["maple_log"].text==str(after),"live HUD updates automatically from committed stock")
 	print("MOBILE WORKSHOP NAVIGATION checks=",checks," failures=",failures," definitions=",source_defs.size()," roles=",JSON.stringify(found_roles))
 	scene.queue_free();await frames();quit(1 if failures else 0)
