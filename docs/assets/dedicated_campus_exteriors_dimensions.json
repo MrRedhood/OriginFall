@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "source": "Existing 15 Campus.expand() inherited canonical kit dimensions; visual-only replacement.",
+  "records": [
+    {
+      "id": "BLD-910001",
+      "name": "Arcane University",
+      "previous_kit": "BLD-000004",
+      "width_m": 5,
+      "depth_m": 5,
+      "site_width_m": 5.0,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-910002",
+      "name": "Ley Observatory",
+      "previous_kit": "BLD-000021",
+      "width_m": 2,
+      "depth_m": 2,
+      "site_width_m": 2.0,
+      "site_depth_m": 2.0
+    },
+    {
+      "id": "BLD-910003",
+      "name": "Restoration Infirmary",
+      "previous_kit": "BLD-000116",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 6.3,
+      "site_depth_m": 5.2
+    },
+    {
+      "id": "BLD-910004",
+      "name": "Verdant Conservatory",
+      "previous_kit": "BLD-000118",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.5,
+      "site_depth_m": 4.5
+    },
+    {
+      "id": "BLD-910005",
+      "name": "Tidal Sanctum",
+      "previous_kit": "BLD-000032",
+      "width_m": 4,
+      "depth_m": 4,
+      "site_width_m": 4.3,
+      "site_depth_m": 4.0
+    },
+    {
+      "id": "BLD-910006",
+      "name": "Runic Forge",
+      "previous_kit": "BLD-000031",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.0,
+      "site_depth_m": 3.0
+    },
+    {
+      "id": "BLD-910007",
+      "name": "Ward Bastion",
+      "previous_kit": "BLD-000002",
+      "width_m": 3,
+      "depth_m": 2,
+      "site_width_m": 3.2,
+      "site_depth_m": 2.2
+    },
+    {
+      "id": "BLD-910008",
+      "name": "Spirit Sanctuary",
+      "previous_kit": "BLD-000001",
+      "width_m": 3,
+      "depth_m": 2,
+      "site_width_m": 3.1,
+      "site_depth_m": 2.2
+    },
+    {
+      "id": "BLD-910009",
+      "name": "Alchemical Dispensary",
+      "previous_kit": "BLD-000025",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.2,
+      "site_depth_m": 4.0
+    },
+    {
+      "id": "BLD-910010",
+      "name": "Magitech Institute",
+      "previous_kit": "BLD-000133",
+      "width_m": 6,
+      "depth_m": 5,
+      "site_width_m": 7.1,
+      "site_depth_m": 5.0
+    },
+    {
+      "id": "BLD-910011",
+      "name": "Battle Magic Academy",
+      "previous_kit": "BLD-000003",
+      "width_m": 4,
+      "depth_m": 4,
+      "site_width_m": 4.1,
+      "site_depth_m": 4.1
+    },
+    {
+      "id": "BLD-910012",
+      "name": "Rift Watchtower",
+      "previous_kit": "BLD-000021",
+      "width_m": 2,
+      "depth_m": 2,
+      "site_width_m": 2.0,
+      "site_depth_m": 2.0
+    },
+    {
+      "id": "BLD-910013",
+      "name": "Wildwood Lodge",
+      "previous_kit": "BLD-000132",
+      "width_m": 8,
+      "depth_m": 5,
+      "site_width_m": 10.1,
+      "site_depth_m": 6.6
+    },
+    {
+      "id": "BLD-910014",
+      "name": "Solar Temple",
+      "previous_kit": "BLD-000031",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.0,
+      "site_depth_m": 3.0
+    },
+    {
+      "id": "BLD-910015",
+      "name": "University of Applied Science",
+      "previous_kit": "BLD-000118",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.5,
+      "site_depth_m": 4.5
+    }
+  ]
+}

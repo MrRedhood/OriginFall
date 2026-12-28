@@ -17,9 +17,47 @@ def valid_founders(state,day):
             and state.get('workforce_extension') is True and state.get('population')==5 and state.get('day')==day
             and state.get('pending_days')==0 and state.get('ids')==['1','2','3','4','5']
             and state.get('names')==['Ananya','Ishita','Kavya','Mira','Om']
-            and state.get('terrain_chunks')==4 and state.get('visual_nodes',0)>0
+            and type(state.get('terrain_expected')) is int and 1<=state['terrain_expected']<=9
+            and state.get('terrain_chunks')==state['terrain_expected'] and state.get('terrain_pending')==0
+            and state.get('terrain_matches_plan') is True and state.get('visual_nodes',0)>0
             and state.get('renderer')=='gl_compatibility' and state.get('os')=='Android'
             and re.fullmatch(r'[a-fA-F0-9]{64}',state.get('hash','')) is not None)
+
+def install_checked_apk(apk,out):
+    """API24 predates modern install streaming. Separate transfer and PM work.
+    Record both durations and guest capacity; fail explicitly at either stage.
+    Only called after dedicated-emulator/API/ABI verification in main().
+    """
+    remote='/data/local/tmp/originfall-integrated-ci.apk'
+    stats={'host_bytes':apk.stat().st_size,'method':'adb_push_then_pm_install'}
+    receipt=out/'install.json'
+    (out/'guest-data-disk.txt').write_text(shell('df','/data',timeout=30,check=False))
+    start=time.monotonic()
+    try:
+        # Large API24 APKs can spend several minutes in transfer or extraction.
+        # No streaming ambiguity, no hidden retries, and no success on timeout.
+        adb('push',apk,remote,timeout=600)
+        stats['transfer_s']=round(time.monotonic()-start,3)
+        remote_bytes=shell('wc','-c',remote,timeout=30).split()[0]
+        if not remote_bytes.isdigit() or int(remote_bytes)!=stats['host_bytes']:
+            raise RuntimeError('APK guest transfer size mismatch')
+        stats['guest_bytes']=int(remote_bytes)
+        stage=time.monotonic()
+        output=shell('pm','install','-r',remote,timeout=720)
+        stats['package_manager_s']=round(time.monotonic()-stage,3)
+        stats['package_manager_result']=output[-400:]
+        if 'Success' not in output.splitlines():
+            raise RuntimeError('Native APK install did not report Success: '+output[-300:])
+        if not shell('pm','path',APP,timeout=30).startswith('package:'):
+            raise RuntimeError('Native package not installed after package manager response')
+        stats['ok']=True
+    except Exception as exc:
+        stats.update(ok=False,error=str(exc))
+        raise
+    finally:
+        receipt.write_text(json.dumps(stats,indent=2))
+        try:shell('rm','-f',remote,timeout=30,check=False)
+        except Exception as exc:(out/'install-cleanup-error.txt').write_text(str(exc))
 
 def main():
     p=argparse.ArgumentParser()
@@ -40,7 +78,7 @@ def main():
     try:
         if shell('pm','list','packages',APP).strip():
             if 'Success' not in adb('uninstall',APP,check=False):raise RuntimeError('Could not remove CI-only package')
-        if 'Success' not in adb('install',args.apk,timeout=240):raise RuntimeError('Native APK installation failed')
+        install_checked_apk(args.apk,out)
         adb('logcat','-c')
         shell('am','start','-W','-n',APP+'/'+report['launcher_activity'],timeout=120)
         deadline=time.monotonic()+60

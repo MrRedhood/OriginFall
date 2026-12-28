@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+ORIGINFALL_MENU_HOME {"exit":[714,329],"play":[714,189],"schema":1,"settings":[714,259],"window_px":[64,64]}
+ORIGINFALL_MENU_PLAY {"reference_seed_entered":false,"schema":1,"seed":[244,323],"start":[244,393],"start_enabled":true,"window_px":[64,64]}
+ORIGINFALL_PREVIEW_PROBE_RESULT {"actual_menu":true,"animal_entities":40,"chunks":25,"elapsed_ms":12691,"engine":"4.8-stable (official)","expected_chunks":25,"failed_animal_packs":0,"life_ready":true,"max_chunk_apply_ms":28,"max_decoration_apply_ms":10,"missing_packs":0,"ok":true,"os":"Linux","p95_process_frame_ms":84.0,"pending_animal_packs":0,"pending_decorations":0,"pending_pack_requests":0,"plant_entities":1152,"process_frame_samples":67,"rendered_animals":8,"renderer":"gl_compatibility","schema":1,"settled_ms":10676,"static_memory_bytes":260945143,"static_memory_peak_bytes":262142899,"ui_ready":true,"workshop_ready":true,"world_elapsed_ms":12469,"world_seed":"20261227"}
+ORIGINFALL_MENU_RETURN_OK

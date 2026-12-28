@@ -1,0 +1,63 @@
+{
+  "primary_asset_candidates": 15,
+  "existing_gameplay_ids_unchanged": true,
+  "mesh_roles": 75,
+  "runtime_glb_bytes": 6074376,
+  "source_blend_bytes": 1113630,
+  "icon_bytes": 375041,
+  "atlas_size": [
+    800,
+    480
+  ],
+  "embedded_pbr_texture_size": [
+    512,
+    512
+  ],
+  "role_triangles": {
+    "R0": [
+      514,
+      2598
+    ],
+    "R1": [
+      330,
+      1510
+    ],
+    "R2": [
+      48,
+      220
+    ],
+    "frame": [
+      204,
+      388
+    ],
+    "damaged": [
+      414,
+      1594
+    ]
+  },
+  "tests": {
+    "binary_icon": {
+      "passed": 657,
+      "failed": 0
+    },
+    "source_blender": {
+      "passed": 529,
+      "failed": 0
+    },
+    "godot_presenter_ui": {
+      "passed": 666,
+      "failed": 0
+    }
+  },
+  "stage": {
+    "local_pack_count": 31,
+    "building_types": 110,
+    "exact_roles": 526,
+    "verify_only_pass": true,
+    "reject_missing_role": true,
+    "android_manifest_discovery_pass": true,
+    "android_reject_duplicate_id": true
+  },
+  "physical_android": "not tested",
+  "root_acceptance_pending": true
+}

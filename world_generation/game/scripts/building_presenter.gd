@@ -11,6 +11,7 @@ const STATUS_BADGE_DISTANCE_M:=125.0
 const PACK_DIR:="res://game/building_assets/"
 const LocalViewSource=preload("res://game/scripts/building_view_source.gd")
 const MANIFEST_PATH:="res://game/data/building_asset_manifest.json"
+const CAMPUS_MANIFEST_PATH:="res://game/data/campus_visual_manifest.json"
 const API_VERSION:=1
 var _source
 var _world_seed:=""
@@ -60,8 +61,10 @@ func bind_source(source)->bool:
 	if seed.length()>20 or not seed.is_valid_int() or str(int(seed))!=seed:return false
 	var manifest=JSON.parse_string(FileAccess.get_file_as_string(MANIFEST_PATH))
 	if not manifest is Dictionary or manifest.get("schema")!=1 or not manifest.get("packs") is Array:return false
+	var campus_manifest=JSON.parse_string(FileAccess.get_file_as_string(CAMPUS_MANIFEST_PATH))
+	if not campus_manifest is Dictionary or campus_manifest.get("schema")!=1 or campus_manifest.get("kind")!="dedicated_campus_visual_packs" or not campus_manifest.get("packs") is Array:return false
 	var approvals:Dictionary={}
-	for pack in manifest.packs:
+	for pack in manifest.packs+campus_manifest.packs:
 		if not pack is Dictionary or not pack.get("file") is String or not pack.get("mesh_names") is Array:return false
 		var name:String=pack.file
 		if name.get_file()!=name or not name.ends_with(".glb") or approvals.has(name):return false
@@ -77,14 +80,17 @@ func bind_source(source)->bool:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
 		if (not id.begins_with("BLD-") and not id.begins_with("PBL-")) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
-		var pack:String=d.pack_file
+		# The authoritative catalog retains historical inherited art references
+		# for backward-compatible saves; only this renderer selects bespoke art.
+		if not approvals.has(str(d.pack_file)):return false
+		var pack:String=Campus.visual_pack(id,str(d.pack_file))
 		if not approvals.has(pack) or d.mesh_roles.size()!=5:return false
 		if not allowed.has(pack):allowed[pack]={}
 		var roles:Dictionary={}
 		for k in ["complete","near","far","construction","damaged"]:
 			if not d.mesh_roles.get(k) is String:return false
 			var role:String=d.mesh_roles[k]
-			var mesh_name:=Campus.exterior(id)+"_"+role
+			var mesh_name:=Campus.visual_id(id)+"_"+role
 			if not approvals[pack].has(mesh_name):return false
 			roles[k]=role;allowed[pack][mesh_name]=true
 		definitions[id]={"id":id,"pack_file":pack,"mesh_roles":roles,"state_mesh_proxy":d.state_mesh_proxy}
@@ -310,14 +316,14 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			if _visible_nodes.has(key):_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw
 			continue
 		_touch(pack)
-		var mesh:Mesh=_cache[pack].get(Campus.exterior(d.id)+"_"+_role(row,d,row.distance_m),null)
+		var mesh:Mesh=_cache[pack].get(Campus.visual_id(d.id)+"_"+_role(row,d,row.distance_m),null)
 		if mesh==null:unresolved+=1;continue
 		var instance:MeshInstance3D
 		if _visible_nodes.has(key):instance=_visible_nodes[key]
 		else:
 			instance=MeshInstance3D.new();instance.name=key;add_child(instance);_visible_nodes[key]=instance
 		instance.mesh=mesh
-		if Campus.exterior(d.id)!=d.id:
+		if Campus.is_campus(d.id):
 			var beacon=instance.get_node_or_null("CampusBeacon")
 			if beacon==null:
 				beacon=Beacon.new()

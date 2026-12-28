@@ -69,15 +69,19 @@ CanonicalSession *canonical_session_create(void){return calloc(1,sizeof(Canonica
 void canonical_session_close(CanonicalSession *s){if(s){if(s->world)originai_v20_close(s->world);free(s);}}
 void canonical_response_free(char *p){free(p);}
 static void state(CanonicalSession *s,Json *j){
-    OriginAIPopulationV20 p;uint8_t hash[64];uint32_t st=originai_v20_population(s->world,&p);
+    OriginAIPopulationV20 p;OriginAIExecutionV20 execution;uint8_t hash[64];uint32_t st=originai_v20_population(s->world,&p);
+    if(!st)st=originai_v20_execution(s->world,&execution);
     if(!st)st=originai_v20_hash(s->world,hash);
     if(st){fail(j,st);return;}
-    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"scenario\":0,\"abi\":20,\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"living\":%"PRIu32",\"humans\":%"PRIu32",\"records\":%"PRIu32",\"game_over\":%s,\"tiers\":",s->token,p.completed_day,p.pending_days,p.living_entities,p.living_humans,p.total_records,p.game_over?"true":"false");u32s(j,p.tiers,5);add(j,",\"hash\":");quoted(j,hash,64);add(j,"}");
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"scenario\":0,\"abi\":20,\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"living\":%"PRIu32",\"humans\":%"PRIu32",\"records\":%"PRIu32",\"game_over\":%s,\"tiers\":",s->token,p.completed_day,p.pending_days,p.living_entities,p.living_humans,p.total_records,p.game_over?"true":"false");u32s(j,p.tiers,5);add(j,",\"loaded_chunks\":%"PRIu32",\"chunk_cache_limit\":%"PRIu32",\"hash\":",execution.loaded_chunks,execution.chunk_cache_limit);quoted(j,hash,64);add(j,"}");
 }
-static int idle(CanonicalSession *s,Json *j){
+static int idle_with_day(CanonicalSession *s,Json *j,uint32_t *day){
     OriginAIPopulationV20 p;uint32_t st=originai_v20_population(s->world,&p);
-    if(st||p.pending_days){fail(j,st?st:ORIGINAI_V20_BUSY);return 0;}return 1;
+    if(st||p.pending_days){fail(j,st?st:ORIGINAI_V20_BUSY);return 0;}
+    if(day)*day=p.completed_day;
+    return 1;
 }
+static int idle(CanonicalSession *s,Json *j){return idle_with_day(s,j,NULL);}
 static void view(CanonicalSession *s,Json *j,char **a,int count){
     int32_t x,y;uint32_t w,h;uint64_t cursor;
     if(count!=6||!signed_text(a[1],-CELL_LIMIT,CELL_LIMIT-1,&x)||!signed_text(a[2],-CELL_LIMIT,CELL_LIMIT-1,&y)||!small(a[3],1,64,&w)||!small(a[4],1,64,&h)||!uint64_text(a[5],&cursor)||(int64_t)x+w>CELL_LIMIT||(int64_t)y+h>CELL_LIMIT){fail(j,1);return;}
@@ -100,9 +104,16 @@ static void view(CanonicalSession *s,Json *j,char **a,int count){
 static void chunk(CanonicalSession *s,Json *j,char **a,int count){
     int32_t x,y;
     if(count!=3||!signed_text(a[1],-CHUNK_LIMIT,CHUNK_LIMIT-1,&x)||!signed_text(a[2],-CHUNK_LIMIT,CHUNK_LIMIT-1,&y)){fail(j,1);return;}
-    if(!idle(s,j))return;
+    uint32_t day;if(!idle_with_day(s,j,&day))return;
     OriginAIChunkV20 c;uint32_t st=originai_v20_chunk(s->world,x,y,&c);if(st){fail(j,st);return;}
-    add(j,"{\"ok\":true,\"x\":%"PRId32",\"y\":%"PRId32",\"terrain\":%"PRIu32",\"travel_cost\":%"PRIu32",\"capacity\":",c.x,c.y,c.terrain,c.travel_cost);u64s(j,c.capacity,6);add(j,",\"available\":");u64s(j,c.available,6);add(j,"}");
+    add(j,"{\"ok\":true,\"world_key\":\"native-canonical-%"PRIu64"\",\"day\":%"PRIu32",\"x\":%"PRId32",\"y\":%"PRId32",\"terrain\":%"PRIu32",\"travel_cost\":%"PRIu32",\"capacity\":",s->token,day,c.x,c.y,c.terrain,c.travel_cost);u64s(j,c.capacity,6);add(j,",\"available\":");u64s(j,c.available,6);
+    /* Optional native storm inundation proxy, not rain/temperature or water
+     * depth. Disabled/unavailable stays null, never fabricated zero weather. */
+    uint32_t inundation=0;
+    uint32_t hazard=originai_v20_inundation_at(s->world,x*32+16,y*32+16,day,&inundation);
+    if(!hazard && inundation<=3)add(j,",\"storm_inundation\":%"PRIu32,inundation);
+    else add(j,",\"storm_inundation\":null");
+    add(j,"}");
 }
 static void stats(CanonicalSession *s,Json *j,char **a,int count){
     uint64_t id;if(count!=2||!uint64_text(a[1],&id)||!id){fail(j,1);return;}if(!idle(s,j))return;
@@ -217,9 +228,15 @@ char *canonical_session_request(CanonicalSession *s,const char *input,size_t len
         add(&j,"{\"ok\":true,\"day\":%"PRIu32",\"pending_days\":%"PRIu32",\"work\":%"PRIu32",\"births\":%"PRIu32"}",r.core.completed_day,r.core.pending_days,r.core.work_used,r.births);
     }else if(!strcmp(a[0],"offer")){
         uint64_t id;int32_t x,y;uint32_t reply;
-        if(n!=4||!uint64_text(a[1],&id)||!id||!signed_text(a[2],-32,31,&x)||!signed_text(a[3],-32,31,&y)){fail(&j,1);goto done;}
+        if(n!=4||!uint64_text(a[1],&id)||!id||!signed_text(a[2],-CELL_LIMIT,CELL_LIMIT-1,&x)||!signed_text(a[3],-CELL_LIMIT,CELL_LIMIT-1,&y)){fail(&j,1);goto done;}
         if(!idle(s,&j))goto done;
-        uint32_t st=originai_v20_offer_travel(s->world,id,x,y,&reply);s->next=0;
+        OriginAIEntityV20 actor;uint32_t st=originai_v20_entity(s->world,id,&actor);
+        if(st){fail(&j,st);goto done;}
+        /* Limited strategic suggestion radius. The actual native route still
+         * decides acceptance, terrain costs and arrival. */
+        int64_t dx=(int64_t)x-actor.x,dy=(int64_t)y-actor.y;
+        if((dx<0?-dx:dx)+(dy<0?-dy:dy)>64){fail(&j,1);goto done;}
+        st=originai_v20_offer_travel(s->world,id,x,y,&reply);s->next=0;
         if(st){fail(&j,st);goto done;}add(&j,"{\"ok\":true,\"reply\":%"PRIu32"}",reply);
     }else fail(&j,1);
 done:

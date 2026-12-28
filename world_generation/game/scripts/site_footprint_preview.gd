@@ -4,6 +4,7 @@ extends Node3D
 const MAX_SIDE_M:=2000.0
 const COLORS:={"suitable":Color("#8ce3ae"),"conditional":Color("#ffd081"),"prohibited":Color("#ff9185"),"pending":Color("#b6c8d8")}
 var marker:MeshInstance3D
+var orientation_marker:MeshInstance3D
 var _material:StandardMaterial3D
 var current:Dictionary={}
 var updates:=0
@@ -11,10 +12,14 @@ var updates:=0
 func _ready()->void:
 	marker=MeshInstance3D.new();marker.name="QuotedSiteOutline";marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_material=StandardMaterial3D.new();_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;_material.cull_mode=BaseMaterial3D.CULL_DISABLED
-	marker.material_override=_material;add_child(marker);clear()
+	marker.material_override=_material;add_child(marker)
+	orientation_marker=MeshInstance3D.new();orientation_marker.name="QuotedCardinalDirection";orientation_marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	orientation_marker.material_override=_material;add_child(orientation_marker);clear()
 
 func clear()->void:
-	current={};if is_instance_valid(marker):marker.hide()
+	current={}
+	if is_instance_valid(marker):marker.hide()
+	if is_instance_valid(orientation_marker):orientation_marker.hide()
 
 func show_quote(world,quote:Dictionary,day:int)->bool:
 	if marker==null or world==null or not quote.get("lat") is float or not quote.get("lon") is float or not quote.get("status") in COLORS or not quote.get("orientation_deg") in [0,90,180,270]:
@@ -26,7 +31,7 @@ func show_quote(world,quote:Dictionary,day:int)->bool:
 	var full:=quote.duplicate(true)
 	full["seed"]=str(world.world_seed);full["anchor_lat"]=world.anchor_lat;full["anchor_lon"]=world.anchor_lon;full["anchor_height"]=world.anchor_height;full["day"]=day
 	if full==current:
-		marker.show();return true
+		marker.show();orientation_marker.show();return true
 	# Quote dimensions already reflect the validated cardinal rotation. Build
 	# a bounded ribbon along exact site perimeter, split at midpoint to follow
 	# local relief. Sample at actual geographic metre offsets, not map pixels.
@@ -51,7 +56,27 @@ func show_quote(world,quote:Dictionary,day:int)->bool:
 
 	var arrays:=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=vertices
 	var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	marker.mesh=mesh;_material.albedo_color=COLORS[quote.status];marker.show()
+	# A separate orientation arrow preserves the exact existing perimeter geometry.
+	# It indicates local authored facing (0=north, 90=east), not an inferred door.
+	var direction:=Vector2(sin(deg_to_rad(float(quote.orientation_deg))),-cos(deg_to_rad(float(quote.orientation_deg))))
+	var side:=Vector2(-direction.y,direction.x)
+	var half_axis:=d/2.0 if int(quote.orientation_deg) in [0,180] else w/2.0
+	var half_cross:=w/2.0 if int(quote.orientation_deg) in [0,180] else d/2.0
+	var length:=minf(half_axis*.76,12.0)
+	var head_width:=minf(half_cross*.55,length*.46)
+	var shaft_width:=head_width*.32
+	var tail:=-direction*length*.4
+	var neck:=direction*length*.38
+	var tip:=direction*length
+	var arrow_offsets:=[tail-side*shaft_width,tail+side*shaft_width,neck+side*shaft_width,tail-side*shaft_width,neck+side*shaft_width,neck-side*shaft_width,neck-side*head_width,neck+side*head_width,tip]
+	var arrow_vertices:=PackedVector3Array()
+	for offset in arrow_offsets:
+		var av:=_at(world,lat,lon,offset,day)
+		if not av.is_finite():clear();return false
+		arrow_vertices.append(av+Vector3(0,.04,0))
+	var arrow_arrays:=[];arrow_arrays.resize(Mesh.ARRAY_MAX);arrow_arrays[Mesh.ARRAY_VERTEX]=arrow_vertices
+	var arrow_mesh:=ArrayMesh.new();arrow_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrow_arrays)
+	marker.mesh=mesh;orientation_marker.mesh=arrow_mesh;_material.albedo_color=COLORS[quote.status];marker.show();orientation_marker.show()
 	current=full;updates+=1;return true
 
 static func _at(world,lat:float,lon:float,offset:Vector2,day:int)->Vector3:

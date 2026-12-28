@@ -22,7 +22,10 @@ run() {
 }
 run import 900 '' --editor --import
 run mobile-hud 240 'WORLD HUD LAYOUT' --script res://tests/verify_world_hud_layout.gd
+run premium-menu 240 'PREMIUM MOBILE MENU' --script res://tests/verify_premium_mobile_menu.gd
 run workshop-navigation 300 'MOBILE WORKSHOP NAVIGATION' --script res://tests/verify_mobile_workshop_navigation.gd
+run placement-review 180 'LIVE_PLACEMENT_REVIEW' --script res://game/tests/verify_live_placement_review.gd
+run placement-touch 360 'REAL_LIVE_PLACEMENT_TOUCH' --script res://game/tests/verify_real_live_placement_touch.gd
 run recipes-gathering 300 'RECIPE WORKFLOW:' --script res://game/tests/verify_recipe_workflow.gd
 run independent-session 300 'INDEPENDENT QA' --script res://game/tests/verify_independent_session.gd
 run chronology 240 'DISTRICT_CALENDAR_FIX' --script res://game/tests/verify_originai_calendar_chronology.gd

@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORIGINFALL_PREVIEW_PROBE_START {"debug":true,"engine":"4.8-stable (official)","os":"Linux","renderer_requested":"gl_compatibility","schema":1}
+COMMON_ADVANCED_BUILDING_PROFILE_QA profiles=250 recipes=11 scopes={ "art_only": 244, "construction_only_operation_blocked": 2, "future_unplaceable_station": 4 } families={ "education": 50, "research": 50, "housing": 50, "civic": 50, "speculative_advanced": 50 } checks=2034 failures=0

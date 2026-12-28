@@ -1,6 +1,6 @@
 # New OriginFall assets
 
-**Latest verified production checkpoint (28 December 2026): 4,176 distinct checked primary assets.** Includes the audited 4,050 noncitizen primaries and 126 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). The 126 existing citizen archetypes were subsequently refined without introducing duplicate primary IDs; see the citizen visual status. Original unnamed allocations remain planning targets, not completed design catalogs.
+**Latest verified production checkpoint (28 December 2026): 4,191 distinct checked primary assets.** Includes 4,065 noncitizen primaries and 126 citizen visual archetypes. Legacy priority wave 2 addressed all 515 newly selected concepts: 514 new visual primaries and one checked non-counted road alternative. Its named queue was completed at that checkpoint; later pending campus/other entries remain below. See [wave-2 report](docs/assets/legacy_priority_wave2_report_20261227.md). The 126 existing citizen archetypes were subsequently refined without introducing duplicate primary IDs; see the citizen visual status. Original unnamed allocations remain planning targets, not completed design catalogs.
 
 **Repository:** `MrRedhood/OriginFall` (public; visibility changed by owner)  
 **Branch:** `main`  
@@ -9,25 +9,44 @@
 
 ## Dedicated magic and science campuses
 
-All 15 gameplay definitions have separate construction, wear and staffing. Bespoke models and icons remain pending. The current visual references reuse verified civilian exterior kits with animated roof ornaments. Keep the gameplay IDs when replacing the temporary exteriors.
+All 15 gameplay definitions retain their construction, wear and staffing. ✅ Dedicated exterior, 5 visual roles, unique icon and World Guide profile verified for every ID; [production and QA](docs/assets/dedicated_campus_exteriors_status.md). The runtime renderer uses bespoke art without changing the inherited gameplay catalog/save fingerprint. Existing roof ornaments remain visual-only.
 
-| Gameplay ID | Pending custom exterior and icon |
+| Gameplay ID | Verified custom exterior and icon |
 |---|---|
-| BLD-910001 | Arcane University |
-| BLD-910002 | Ley Observatory |
-| BLD-910003 | Restoration Infirmary |
-| BLD-910004 | Verdant Conservatory |
-| BLD-910005 | Tidal Sanctum |
-| BLD-910006 | Runic Forge |
-| BLD-910007 | Ward Bastion |
-| BLD-910008 | Spirit Sanctuary |
-| BLD-910009 | Alchemical Dispensary |
-| BLD-910010 | Magitech Institute |
-| BLD-910011 | Battle Magic Academy |
-| BLD-910012 | Rift Watchtower |
-| BLD-910013 | Wildwood Lodge |
-| BLD-910014 | Solar Temple |
-| BLD-910015 | University of Applied Science |
+| ✅ BLD-910001 | Arcane University |
+| ✅ BLD-910002 | Ley Observatory |
+| ✅ BLD-910003 | Restoration Infirmary |
+| ✅ BLD-910004 | Verdant Conservatory |
+| ✅ BLD-910005 | Tidal Sanctum |
+| ✅ BLD-910006 | Runic Forge |
+| ✅ BLD-910007 | Ward Bastion |
+| ✅ BLD-910008 | Spirit Sanctuary |
+| ✅ BLD-910009 | Alchemical Dispensary |
+| ✅ BLD-910010 | Magitech Institute |
+| ✅ BLD-910011 | Battle Magic Academy |
+| ✅ BLD-910012 | Rift Watchtower |
+| ✅ BLD-910013 | Wildwood Lodge |
+| ✅ BLD-910014 | Solar Temple |
+| ✅ BLD-910015 | University of Applied Science |
+
+## Native human early-life visual stages
+
+Existing native lifecycle API distinguishes infant, young child and adolescent stages; they currently have no approved visual mapping. Create age-appropriate separate models with original clothing, real scale and authored appropriate animations. These are new visual IDs, not new people or reproductive mechanics. Do not infer biological sex from a presentation-body field. Add ✅ only after Blender, GLB, Android budgets and actual Godot mapping verification.
+
+| Pending stable ID | Visual requirement |
+|---|---|
+| CIT-SPC-000001-infant-male-01 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 1 |
+| CIT-SPC-000001-infant-male-02 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 2 |
+| CIT-SPC-000001-infant-female-01 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 1 |
+| CIT-SPC-000001-infant-female-02 | Fully clothed infant; swaddled/age-appropriate resting motion; presentation variant 2 |
+| CIT-SPC-000001-young-child-male-01 | Young child; age-appropriate body and gait; presentation variant 1 |
+| CIT-SPC-000001-young-child-male-02 | Young child; age-appropriate body and gait; presentation variant 2 |
+| CIT-SPC-000001-young-child-female-01 | Young child; age-appropriate body and gait; presentation variant 1 |
+| CIT-SPC-000001-young-child-female-02 | Young child; age-appropriate body and gait; presentation variant 2 |
+| CIT-SPC-000001-adolescent-male-01 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 1 |
+| CIT-SPC-000001-adolescent-male-02 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 2 |
+| CIT-SPC-000001-adolescent-female-01 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 1 |
+| CIT-SPC-000001-adolescent-female-02 | Adolescent; age-appropriate clothing and distinct proportions; presentation variant 2 |
 
 ## OriginAI magic visuals
 

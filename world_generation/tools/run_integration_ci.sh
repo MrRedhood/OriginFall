@@ -35,4 +35,9 @@ run resource 180 'OriginAI resource view:' --script res://character_qa/verify_or
 run geography-audit 240 'NATIVE SPATIAL SNAPSHOT' --script res://character_qa/verify_native_spatial_snapshot.gd
 run native-canonical 300 'CANONICAL_NATIVE_GAMEPLAY' --script res://character_qa/verify_native_canonical_gameplay.gd
 run native-menu 300 'NATIVE MENU GAMEPLAY' --script res://character_qa/verify_native_menu_gameplay.gd
+run native-stream 300 'NATIVE_CHUNK_STREAM' --script res://character_qa/verify_native_chunk_stream.gd
+run native-time-controller 300 'NATIVE_TIME_CONTROLLER' --script res://character_qa/verify_native_time_controller.gd
+run native-time-scene 300 'NATIVE_TIME_SCENE' --script res://character_qa/verify_native_time_scene.gd
+run native-management-ui 300 'NATIVE MANAGEMENT UI' --script res://character_qa/verify_native_management_ui.gd
+run native-voluntary-founding 300 'NATIVE_VOLUNTARY_FOUNDING' --script res://character_qa/verify_native_voluntary_founding.gd
 echo "ORIGINFALL_INTEGRATION_CI_PASS"

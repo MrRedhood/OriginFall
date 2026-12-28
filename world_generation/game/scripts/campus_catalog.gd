@@ -1,8 +1,22 @@
 extends RefCounted
-## The source catalog remains the signed set of civilian mesh kits.
-## These permanent gameplay IDs share only the approved kit and icon.
+## Preserve inherited gameplay kit fields for existing save compatibility.
+## Dedicated visual pack and icons are selected separately from simulation.
 const NAMES = ["Arcane University","Ley Observatory","Restoration Infirmary","Verdant Conservatory","Tidal Sanctum","Runic Forge","Ward Bastion","Spirit Sanctuary","Alchemical Dispensary","Magitech Institute","Battle Magic Academy","Rift Watchtower","Wildwood Lodge","Solar Temple","University of Applied Science"]
 const KITS = [4,21,116,118,32,31,2,1,25,133,3,21,132,31,118]
+const VISUAL_PACK := "Dedicated_Campuses_001.glb"
+
+# Visual-only overrides. Do not change exterior() or expand(): their inherited
+# kit fields form part of the existing construction/save catalog fingerprint.
+static func is_campus(id: String) -> bool:
+	if not id.begins_with("BLD-910") or id.length()!=10:return false
+	var n:=id.right(3).to_int()
+	return n>=1 and n<=NAMES.size() and id=="BLD-%06d" % (910000+n)
+
+static func visual_id(id: String) -> String:
+	return id if is_campus(id) else exterior(id)
+
+static func visual_pack(id: String, inherited_pack: String) -> String:
+	return VISUAL_PACK if is_campus(id) else inherited_pack
 
 static func exterior(id: String) -> String:
 	if id.begins_with("BLD-910") and id.length()==10:

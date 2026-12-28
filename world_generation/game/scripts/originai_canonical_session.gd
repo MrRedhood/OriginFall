@@ -7,11 +7,15 @@ const Adapter=preload("res://game/scripts/originai_citizen_page_adapter.gd")
 const ResourceView=preload("res://game/scripts/originai_resource_view.gd")
 const VIEW_MIN:=-32
 const VIEW_SIDE:=64
+const CELL_LIMIT:=20000000
+const CHUNK_SIDE:=32
+const CHUNK_LIMIT:=625000
 const MAX_BUDGET:=512
 var _bridge: Object
 var world_key:=""
 var last_state: Dictionary={}
 var error:=""
+var chunk_queries:=0
 
 static func available()->bool:
 	if not ClassDB.class_exists("OriginAICanonicalWorld"):
@@ -35,13 +39,21 @@ func _install(candidate:Object)->Dictionary:
 	_bridge=candidate;world_key=state.world_key;last_state=state.duplicate(true)
 	return state
 
-func start(seed:String)->Dictionary:
+func start(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
 	if _bridge!=null or not Adapter._uint64_string(seed,true):return {"ok":false,"reason":"Invalid seed or world already active"}
 	if not available():return {"ok":false,"reason":"Native canonical extension not staged"}
 	var candidate:Object=ClassDB.instantiate("OriginAICanonicalWorld")
 	var result:=_request_on(candidate,"start "+seed)
 	if not result.ok:return result
 	if result.get("day")!=0 or result.get("humans")!=5 or result.get("records")!=5:return {"ok":false,"reason":"Unexpected canonical arrival"}
+	# Real player entry opts in to two existing native policies, before the
+	# new world is installed. Neither creates stock, founders or forced consent.
+	# Raw engine/session calls retain the disabled-policy compatibility default.
+	if enable_autonomous_camp:
+		var autonomy:=_request_on(candidate,"autonomy 1")
+		if not autonomy.ok:return {"ok":false,"reason":"Native voluntary founding policy unavailable"}
+		var camp:=_request_on(candidate,"camp 1")
+		if not camp.ok:return {"ok":false,"reason":"Native voluntary reserve policy unavailable"}
 	return _install(candidate)
 
 func refresh_state()->Dictionary:
@@ -58,22 +70,37 @@ func step(days:int,budget:int=32)->Dictionary:
 		if state.day!=result.day or state.pending_days!=result.pending_days:return {"ok":false,"reason":"Native clock mismatch"}
 	return result
 
-func citizen_page(cursor:String="0")->Dictionary:
-	if not Adapter._uint64_string(cursor,true):return {"ok":false,"reason":"Invalid cursor"}
-	var raw:=_request("view %d %d %d %d %s"%[VIEW_MIN,VIEW_MIN,VIEW_SIDE,VIEW_SIDE,cursor])
+func citizen_page(cursor:String="0",origin:Vector2i=Vector2i(VIEW_MIN,VIEW_MIN))->Dictionary:
+	if not Adapter._uint64_string(cursor,true) or origin.x< -CELL_LIMIT or origin.y< -CELL_LIMIT or origin.x>CELL_LIMIT-VIEW_SIDE or origin.y>CELL_LIMIT-VIEW_SIDE:
+		return {"ok":false,"reason":"Invalid cursor or native view rectangle"}
+	var raw:=_request("view %d %d %d %d %s"%[origin.x,origin.y,VIEW_SIDE,VIEW_SIDE,cursor])
 	if not raw.ok:return raw
 	if raw.get("world_key")!=world_key or raw.get("day")!=last_state.get("day") or not Adapter._uint64_string(raw.get("next"),true):
 		return {"ok":false,"reason":"Stale native page"}
 	var decoded:=Adapter.decode(raw)
 	if decoded.ok:
 		decoded["next"]=raw.next
+		decoded["origin"]=origin
+		for row in raw.rows:
+			if int(row.cell_x)<origin.x or int(row.cell_x)>=origin.x+VIEW_SIDE or int(row.cell_y)<origin.y or int(row.cell_y)>=origin.y+VIEW_SIDE:
+				return {"ok":false,"reason":"Native citizen outside requested rectangle"}
 		decoded["native_rows"]=raw.rows.duplicate(true)
 	return decoded
 
 func chunk(x:int,y:int)->Dictionary:
-	# This slice exposes exactly the four authoritative 32x32-tile chunks.
-	if x not in [-1,0] or y not in [-1,0]:return {"ok":false,"reason":"Outside visible native rectangle"}
-	return _request("chunk %d %d"%[x,y])
+	# Actual native addressable chunk limit; presentation owns its own smaller cache.
+	if x< -CHUNK_LIMIT or y< -CHUNK_LIMIT or x>=CHUNK_LIMIT or y>=CHUNK_LIMIT:
+		return {"ok":false,"reason":"Outside native chunk bounds"}
+	if last_state.is_empty() or last_state.get("pending_days",1)>0:return {"ok":false,"reason":"Wait for a completed native day"}
+	chunk_queries+=1
+	var receipt:=_request("chunk %d %d"%[x,y])
+	if not receipt.ok:return receipt
+	if receipt.get("world_key")!=world_key or receipt.get("day")!=last_state.get("day") or receipt.get("x")!=x or receipt.get("y")!=y or not receipt.get("capacity") is Array or receipt.capacity.size()!=6 or not receipt.get("available") is Array or receipt.available.size()!=6:
+		return {"ok":false,"reason":"Invalid completed-day native chunk receipt"}
+	for amount in receipt.capacity+receipt.available:
+		if not Adapter._uint64_string(amount,true):return {"ok":false,"reason":"Invalid native chunk units"}
+	if receipt.get("storm_inundation")!=null and not Adapter._integer(receipt.storm_inundation,0,3):return {"ok":false,"reason":"Invalid storm proxy"}
+	return receipt
 
 func entity_stats(entity_id:String)->Dictionary:
 	if not Adapter._uint64_string(entity_id):return {"ok":false,"reason":"Invalid entity ID"}
@@ -93,8 +120,8 @@ func entity_stats(entity_id:String)->Dictionary:
 	return data
 
 func offer_travel(entity_id:String,cell:Vector2i)->Dictionary:
-	if not Adapter._uint64_string(entity_id) or cell.x<VIEW_MIN or cell.y<VIEW_MIN or cell.x>=VIEW_MIN+VIEW_SIDE or cell.y>=VIEW_MIN+VIEW_SIDE:
-		return {"ok":false,"reason":"Outside native visible rectangle"}
+	if not Adapter._uint64_string(entity_id) or cell.x< -CELL_LIMIT or cell.y< -CELL_LIMIT or cell.x>=CELL_LIMIT or cell.y>=CELL_LIMIT:
+		return {"ok":false,"reason":"Outside native coordinates"}
 	var result:=_request("offer %s %d %d"%[entity_id,cell.x,cell.y])
 	if result.ok:refresh_state()
 	return result

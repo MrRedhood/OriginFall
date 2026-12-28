@@ -1,0 +1,1391 @@
+{
+  "schema": 1,
+  "kind": "dedicated_campus_exterior_visuals",
+  "model_count": 15,
+  "required_mesh_count": 75,
+  "records": [
+    {
+      "id": "BLD-910001",
+      "name": "Arcane University",
+      "previous_kit": "BLD-000004",
+      "width_m": 5,
+      "depth_m": 5,
+      "site_width_m": 5.0,
+      "site_depth_m": 5.0,
+      "design": "Cross-ridged slate hall and rear turret",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910001_R0",
+          "triangles": 2598,
+          "bounds_min_xyz_m": [
+            -2.325,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.325,
+            2.325,
+            5.4945
+          ],
+          "geometry_sha256": "69cf165b9161b0973875d3cd0b0045d5a0307d289bb309e64b30834e2037f982"
+        },
+        "R1": {
+          "node": "BLD-910001_R1",
+          "triangles": 1510,
+          "bounds_min_xyz_m": [
+            -2.325,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.325,
+            2.325,
+            5.4945
+          ],
+          "geometry_sha256": "0bbbad6782ae699132c81bc4983a0f9bf49052af234b23e0218c9c964677efab"
+        },
+        "R2": {
+          "node": "BLD-910001_R2",
+          "triangles": 140,
+          "bounds_min_xyz_m": [
+            -2.325,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.325,
+            2.325,
+            5.1195
+          ],
+          "geometry_sha256": "c1a4ae15c161033ae2546a3a87d26cc3e57cc8cfe012bdaf170d84c5b4bdfcbe"
+        },
+        "frame": {
+          "node": "BLD-910001_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -2.325,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.325,
+            2.325,
+            5.1045
+          ],
+          "geometry_sha256": "72f46c6b000c94d8b14acd310f952d849fcfe39916ba0c955bcd4bb4f62e538c"
+        },
+        "damaged": {
+          "node": "BLD-910001_damaged",
+          "triangles": 1594,
+          "bounds_min_xyz_m": [
+            -2.325,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.325,
+            2.325,
+            5.4945
+          ],
+          "geometry_sha256": "e9a6a6a801f3b7044b786e92d1c8141746961b5306cef855a84eb574ed935686"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910002",
+      "name": "Ley Observatory",
+      "previous_kit": "BLD-000021",
+      "width_m": 2,
+      "depth_m": 2,
+      "site_width_m": 2.0,
+      "site_depth_m": 2.0,
+      "design": "Raised circular copper dome and ornamental ring",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910002_R0",
+          "triangles": 1366,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.9212,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.9212,
+            2.9402
+          ],
+          "geometry_sha256": "30e705dfb9cbdec87e20f2a092561d31c0240d05457166a6555eba275399b4b8"
+        },
+        "R1": {
+          "node": "BLD-910002_R1",
+          "triangles": 766,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.8868,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.8761,
+            2.9437
+          ],
+          "geometry_sha256": "7050a6428735ba507ebc5dbf5c3481be27dd21838209f6c63d55cc215bb433e9"
+        },
+        "R2": {
+          "node": "BLD-910002_R2",
+          "triangles": 220,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.8761,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.8761,
+            2.5878
+          ],
+          "geometry_sha256": "b95c41a9843fe5447b058c652bdcb9b2c8c85ad8ee1f15786d74159fcadd16e9"
+        },
+        "frame": {
+          "node": "BLD-910002_frame",
+          "triangles": 388,
+          "bounds_min_xyz_m": [
+            -0.9114,
+            -0.8668,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9114,
+            0.8668,
+            1.9045
+          ],
+          "geometry_sha256": "772f233317e44f84073283908749295194bf7835771c9e483d20d99b5ed16b0d"
+        },
+        "damaged": {
+          "node": "BLD-910002_damaged",
+          "triangles": 850,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.8914,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.8761,
+            2.9437
+          ],
+          "geometry_sha256": "2a58f081cda1c2b69a7bd155d50e1004b968a1068081e49842b2e764a14b4b72"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910003",
+      "name": "Restoration Infirmary",
+      "previous_kit": "BLD-000116",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 6.3,
+      "site_depth_m": 5.2,
+      "design": "Low pale plaster clinic with green roof and planters",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910003_R0",
+          "triangles": 1392,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.8179
+          ],
+          "geometry_sha256": "cfb1e456b24e16c4b245a5358791620a8cfe0ab82bf3adc4d51a145b27370547"
+        },
+        "R1": {
+          "node": "BLD-910003_R1",
+          "triangles": 556,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.6865
+          ],
+          "geometry_sha256": "7d2fee81974d503ff15793cc4c043a528b7609c036e44547e00c9a627e5e2653"
+        },
+        "R2": {
+          "node": "BLD-910003_R2",
+          "triangles": 64,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.6865
+          ],
+          "geometry_sha256": "02997e0904bd52b138c8fdee35e8529d60ed7249720011594a34cd9c4d7c627b"
+        },
+        "frame": {
+          "node": "BLD-910003_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.2527
+          ],
+          "geometry_sha256": "a6271e41fb42cc7c49565edb4b31937f36346a8ef9e80d4da71357a82e7d4bc2"
+        },
+        "damaged": {
+          "node": "BLD-910003_damaged",
+          "triangles": 640,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.6865
+          ],
+          "geometry_sha256": "201a1898b1b8d114ed02c45114ecca20c298a334c2534ffe0d9facbf65e15de2"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910004",
+      "name": "Verdant Conservatory",
+      "previous_kit": "BLD-000118",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.5,
+      "site_depth_m": 4.5,
+      "design": "Opaque glazed framed conservatory",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910004_R0",
+          "triangles": 836,
+          "bounds_min_xyz_m": [
+            -1.92,
+            -1.425,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.92,
+            1.425,
+            2.851
+          ],
+          "geometry_sha256": "f469c67819dc3fd348dbe2cecc23fc7bd99520ecc1ab71ca27e60a577515b375"
+        },
+        "R1": {
+          "node": "BLD-910004_R1",
+          "triangles": 520,
+          "bounds_min_xyz_m": [
+            -1.92,
+            -1.425,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.92,
+            1.425,
+            2.851
+          ],
+          "geometry_sha256": "63d09b64c3696edaa0f69ef31fa55914d4802b2b4d2c56efb07f38816b9ef35f"
+        },
+        "R2": {
+          "node": "BLD-910004_R2",
+          "triangles": 64,
+          "bounds_min_xyz_m": [
+            -1.9,
+            -1.425,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.9,
+            1.425,
+            2.851
+          ],
+          "geometry_sha256": "983f7e2c6b4b4d30726c0f5f23f0aff31db60ccfdb9307b32726415c8419bddd"
+        },
+        "frame": {
+          "node": "BLD-910004_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.6427
+          ],
+          "geometry_sha256": "70736cb9f146f1c7111203f8e4e458fa9b63ab4975429c4ace5738b1e80289ea"
+        },
+        "damaged": {
+          "node": "BLD-910004_damaged",
+          "triangles": 604,
+          "bounds_min_xyz_m": [
+            -1.92,
+            -1.425,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.92,
+            1.425,
+            2.851
+          ],
+          "geometry_sha256": "86c991fd6b0a7f0abaa7be78e044af47fd0946280fb495d7c6d82ef209a1f9ac"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910005",
+      "name": "Tidal Sanctum",
+      "previous_kit": "BLD-000032",
+      "width_m": 4,
+      "depth_m": 4,
+      "site_width_m": 4.3,
+      "site_depth_m": 4.0,
+      "design": "Circular turquoise shrine and exterior basins",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910005_R0",
+          "triangles": 1030,
+          "bounds_min_xyz_m": [
+            -1.8816,
+            -1.8816,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.8816,
+            1.8816,
+            3.8956
+          ],
+          "geometry_sha256": "9ad082a9a3dea0bb11a95fb13eb22d37ca13b0c7361fc0cea501d8882176dd6e"
+        },
+        "R1": {
+          "node": "BLD-910005_R1",
+          "triangles": 694,
+          "bounds_min_xyz_m": [
+            -1.8816,
+            -1.7895,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.8816,
+            1.7895,
+            3.8956
+          ],
+          "geometry_sha256": "a5fba220adad4675d167de3586dfb29094850cdf0901441a1f17b0c02be15640"
+        },
+        "R2": {
+          "node": "BLD-910005_R2",
+          "triangles": 156,
+          "bounds_min_xyz_m": [
+            -1.8816,
+            -1.7895,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.8816,
+            1.7895,
+            3.3756
+          ],
+          "geometry_sha256": "dc571dd301619cf4b6672fc50de47502a38175d44ecf4eec932c3ac0ebe74671"
+        },
+        "frame": {
+          "node": "BLD-910005_frame",
+          "triangles": 388,
+          "bounds_min_xyz_m": [
+            -1.8228,
+            -1.7336,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.8228,
+            1.7336,
+            3.2489
+          ],
+          "geometry_sha256": "ee4fabea0d60f8bf1fbe09e02b7fd875af7e157364388b34ea00e967c923c3b3"
+        },
+        "damaged": {
+          "node": "BLD-910005_damaged",
+          "triangles": 778,
+          "bounds_min_xyz_m": [
+            -1.8816,
+            -1.8251,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.8816,
+            1.7895,
+            3.8956
+          ],
+          "geometry_sha256": "4757aecd81a3297d16c8f351cacf755a80fbcd3ccaa304a6040f3ae4a2b7f987"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910006",
+      "name": "Runic Forge",
+      "previous_kit": "BLD-000031",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.0,
+      "site_depth_m": 3.0,
+      "design": "Blackened masonry craft hall and chimney",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910006_R0",
+          "triangles": 1796,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.6135
+          ],
+          "geometry_sha256": "2541770c5d3c71a5d1a4810155b4447ac38270a9a2d38c5b1378167a61c8202c"
+        },
+        "R1": {
+          "node": "BLD-910006_R1",
+          "triangles": 956,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.6135
+          ],
+          "geometry_sha256": "ebdbb7eef0cb6ee223a51aeb34b425ea96cbfa17ebc6f78226afba8e3645bfee"
+        },
+        "R2": {
+          "node": "BLD-910006_R2",
+          "triangles": 88,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.6135
+          ],
+          "geometry_sha256": "57e2b587dfb0000831cac215542b4a7393a5c865f00ca97c57442ac24397f43d"
+        },
+        "frame": {
+          "node": "BLD-910006_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.6427
+          ],
+          "geometry_sha256": "70736cb9f146f1c7111203f8e4e458fa9b63ab4975429c4ace5738b1e80289ea"
+        },
+        "damaged": {
+          "node": "BLD-910006_damaged",
+          "triangles": 1040,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.6135
+          ],
+          "geometry_sha256": "3704c3f9409460f3641e11348fe2bf7acc9d56e33744dec1cc76d4142b8c3260"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910007",
+      "name": "Ward Bastion",
+      "previous_kit": "BLD-000002",
+      "width_m": 3,
+      "depth_m": 2,
+      "site_width_m": 3.2,
+      "site_depth_m": 2.2,
+      "design": "Compact protective stone hall and crenellated sculpture",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910007_R0",
+          "triangles": 734,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.93,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            2.3278
+          ],
+          "geometry_sha256": "943fe3f28bff0105fcf5152c1ee8084082691e85805836b1976584f541cf8d9a"
+        },
+        "R1": {
+          "node": "BLD-910007_R1",
+          "triangles": 330,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.93,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            2.3278
+          ],
+          "geometry_sha256": "163ca0eea861d3407cdf25109ece585d196a9925c772c81a1a6ec2df56ee7309"
+        },
+        "R2": {
+          "node": "BLD-910007_R2",
+          "triangles": 48,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.93,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            1.8878
+          ],
+          "geometry_sha256": "04c1b0e3bbdded7c9a5bf3c6237a1789eb389c73aa5f2a8df4d7a9dcef70d598"
+        },
+        "frame": {
+          "node": "BLD-910007_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.93,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            1.5018
+          ],
+          "geometry_sha256": "76cf6834fb89fea4f21d1067d986a06107d7e12079df7e271cbdbedd7ecfdc6e"
+        },
+        "damaged": {
+          "node": "BLD-910007_damaged",
+          "triangles": 414,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.93,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            2.3278
+          ],
+          "geometry_sha256": "6086533d46c1190985038286648567f795f595d183e12d993ceb89894c0af2f4"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910008",
+      "name": "Spirit Sanctuary",
+      "previous_kit": "BLD-000001",
+      "width_m": 3,
+      "depth_m": 2,
+      "site_width_m": 3.1,
+      "site_depth_m": 2.2,
+      "design": "Stepped timber shrine with external lantern pillars",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910008_R0",
+          "triangles": 514,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.96,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            2.2878
+          ],
+          "geometry_sha256": "e977b0e2e94cad88d3970c23a237b962cf7a1f498accdbae60fc1f673936e9fc"
+        },
+        "R1": {
+          "node": "BLD-910008_R1",
+          "triangles": 422,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.96,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            2.2878
+          ],
+          "geometry_sha256": "035a963799b7aee5610e80ea39e8166b54ac6ac3a84bfcc581acbd1e9d8f611a"
+        },
+        "R2": {
+          "node": "BLD-910008_R2",
+          "triangles": 60,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.93,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            2.0678
+          ],
+          "geometry_sha256": "f4c37b0c3419fe0c73393d041eb4a698ceb98c2820e178def0b9f2ef822d410a"
+        },
+        "frame": {
+          "node": "BLD-910008_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.93,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            1.7618
+          ],
+          "geometry_sha256": "70a45a2ff3cfbd95a222ab943dda149d3c764db10ec9e8b17506940847764508"
+        },
+        "damaged": {
+          "node": "BLD-910008_damaged",
+          "triangles": 506,
+          "bounds_min_xyz_m": [
+            -1.395,
+            -0.96,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.395,
+            0.93,
+            2.2878
+          ],
+          "geometry_sha256": "252e3461b9740174462e0fca734ed1bd5ea19021df3a5f8ddfc6d04fa6b20ecb"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910009",
+      "name": "Alchemical Dispensary",
+      "previous_kit": "BLD-000025",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.2,
+      "site_depth_m": 4.0,
+      "design": "Timber bay-window dispensary and terracotta roof",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910009_R0",
+          "triangles": 1400,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.0645
+          ],
+          "geometry_sha256": "5a5d62e88d220071a6a669684d4be79395dcad1990b06c4fe86165705cd12a2d"
+        },
+        "R1": {
+          "node": "BLD-910009_R1",
+          "triangles": 504,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.0645
+          ],
+          "geometry_sha256": "5e333e57b93eac43b083c6d68e112554095087b675bd96c94f546d2ca857d991"
+        },
+        "R2": {
+          "node": "BLD-910009_R2",
+          "triangles": 88,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.0645
+          ],
+          "geometry_sha256": "441c746129f4f821faaad40169bce3fe418fb78673ea23567a4ad2f942bd77b3"
+        },
+        "frame": {
+          "node": "BLD-910009_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.6427
+          ],
+          "geometry_sha256": "70736cb9f146f1c7111203f8e4e458fa9b63ab4975429c4ace5738b1e80289ea"
+        },
+        "damaged": {
+          "node": "BLD-910009_damaged",
+          "triangles": 588,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.0645
+          ],
+          "geometry_sha256": "c5b3f4b0d3892c7e4a046691799189cf3e11a12947d74c658f16fab9e0ecaf50"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910010",
+      "name": "Magitech Institute",
+      "previous_kit": "BLD-000133",
+      "width_m": 6,
+      "depth_m": 5,
+      "site_width_m": 7.1,
+      "site_depth_m": 5.0,
+      "design": "Asymmetric tiered laboratory and abstract research ornament",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910010_R0",
+          "triangles": 1350,
+          "bounds_min_xyz_m": [
+            -2.79,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.79,
+            2.325,
+            4.8885
+          ],
+          "geometry_sha256": "6ae662d3baaf2198379765d928eef8efa213a6618d13ce751eaa8803bffef6ff"
+        },
+        "R1": {
+          "node": "BLD-910010_R1",
+          "triangles": 558,
+          "bounds_min_xyz_m": [
+            -2.79,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.79,
+            2.325,
+            4.844
+          ],
+          "geometry_sha256": "33602434be998939441b8ea5857625db20be898a0a9ccd9431085f590f9d112c"
+        },
+        "R2": {
+          "node": "BLD-910010_R2",
+          "triangles": 84,
+          "bounds_min_xyz_m": [
+            -2.79,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.79,
+            2.325,
+            4.4695
+          ],
+          "geometry_sha256": "4151532ce4aaa509f0ba2dc20febeb41b8226b863db89260ca4a1577136e7d0f"
+        },
+        "frame": {
+          "node": "BLD-910010_frame",
+          "triangles": 204,
+          "bounds_min_xyz_m": [
+            -2.79,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.79,
+            2.325,
+            3.9345
+          ],
+          "geometry_sha256": "9570792cfe85ca7f8b5aea9e45a3dbf0245a5ddd36b2c4b770d47fc69007da31"
+        },
+        "damaged": {
+          "node": "BLD-910010_damaged",
+          "triangles": 642,
+          "bounds_min_xyz_m": [
+            -2.79,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            2.79,
+            2.325,
+            4.844
+          ],
+          "geometry_sha256": "74822fe4968cf804983d1f1f359645565186f154c1b3b4552c8e55e5c4d087be"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910011",
+      "name": "Battle Magic Academy",
+      "previous_kit": "BLD-000003",
+      "width_m": 4,
+      "depth_m": 4,
+      "site_width_m": 4.1,
+      "site_depth_m": 4.1,
+      "design": "Burgundy-roofed educational hall and institutional banner",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910011_R0",
+          "triangles": 1680,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.86,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.86,
+            3.8272
+          ],
+          "geometry_sha256": "e6439b509cc0c4ea93b78ff547c7989bb253303b3129ce9c4b1f08c837fc3d51"
+        },
+        "R1": {
+          "node": "BLD-910011_R1",
+          "triangles": 852,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.86,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.86,
+            3.8272
+          ],
+          "geometry_sha256": "9fccaa1a04ad0f9c9620ba89505ebf9199db2e1e25920a66e90756d899fd07c3"
+        },
+        "R2": {
+          "node": "BLD-910011_R2",
+          "triangles": 64,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.86,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.86,
+            3.8272
+          ],
+          "geometry_sha256": "ffad5bb482df732db3824d09d46b8ef93e96ee4857433c3b1f2ff53f388193f1"
+        },
+        "frame": {
+          "node": "BLD-910011_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.86,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.86,
+            3.5236
+          ],
+          "geometry_sha256": "0500486327cec2f9f340c1e8d40df5f84421ba90e5b10251d8c9a3789c76552b"
+        },
+        "damaged": {
+          "node": "BLD-910011_damaged",
+          "triangles": 936,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.86,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.86,
+            3.8272
+          ],
+          "geometry_sha256": "d38c614e7793cd598c75041da179972f73bd515c0adfaa62c155e71ee6ae0054"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910012",
+      "name": "Rift Watchtower",
+      "previous_kit": "BLD-000021",
+      "width_m": 2,
+      "depth_m": 2,
+      "site_width_m": 2.0,
+      "site_depth_m": 2.0,
+      "design": "Slender tapered watchtower and enclosed observation drum",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910012_R0",
+          "triangles": 1070,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.9212,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.9212,
+            4.0238
+          ],
+          "geometry_sha256": "b7b7d884170cb533d23e5221dae90e2cb7eb279388a31352c61b21205b55bd96"
+        },
+        "R1": {
+          "node": "BLD-910012_R1",
+          "triangles": 660,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.8761,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.8761,
+            4.0171
+          ],
+          "geometry_sha256": "8276c29a746e1dc0318fc869f85c8379ccd013dcf82026bce36a5e59217b5ed3"
+        },
+        "R2": {
+          "node": "BLD-910012_R2",
+          "triangles": 152,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.8761,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.8761,
+            3.5778
+          ],
+          "geometry_sha256": "a233ce6066b663b3b2e677396bf44313363711c54b5af6b1684214332abaeed7"
+        },
+        "frame": {
+          "node": "BLD-910012_frame",
+          "triangles": 388,
+          "bounds_min_xyz_m": [
+            -0.9114,
+            -0.8668,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9114,
+            0.8668,
+            2.6229
+          ],
+          "geometry_sha256": "4c8fcae00fbfa26a2d16bfefdaade60c94c367d4e7d92f770637a32007f24d84"
+        },
+        "damaged": {
+          "node": "BLD-910012_damaged",
+          "triangles": 744,
+          "bounds_min_xyz_m": [
+            -0.9212,
+            -0.9061,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            0.9212,
+            0.8761,
+            4.0171
+          ],
+          "geometry_sha256": "0cef275b8a881c907cd18ecc0a0190195277e3c69a71acd99b7794d1583f5a2e"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910013",
+      "name": "Wildwood Lodge",
+      "previous_kit": "BLD-000132",
+      "width_m": 8,
+      "depth_m": 5,
+      "site_width_m": 10.1,
+      "site_depth_m": 6.6,
+      "design": "Asymmetric timber lodge with annex and covered stoop",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910013_R0",
+          "triangles": 1692,
+          "bounds_min_xyz_m": [
+            -3.72,
+            -2.9098,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            3.72,
+            2.325,
+            5.5615
+          ],
+          "geometry_sha256": "b507ae9b5e7c6532bd884d409396c0a91ad3c870a2b28ae081cd22c07b2f9096"
+        },
+        "R1": {
+          "node": "BLD-910013_R1",
+          "triangles": 768,
+          "bounds_min_xyz_m": [
+            -3.72,
+            -2.9098,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            3.72,
+            2.325,
+            5.5615
+          ],
+          "geometry_sha256": "bf81c822a0c5b0d6b628efb72c0543d314cdcc36890096cb1c217e1ba99aa38f"
+        },
+        "R2": {
+          "node": "BLD-910013_R2",
+          "triangles": 128,
+          "bounds_min_xyz_m": [
+            -3.72,
+            -2.9098,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            3.72,
+            2.325,
+            5.5615
+          ],
+          "geometry_sha256": "0507342a7a5c6dffa23304365744726b0783982746fa6b0910692210c7d1fbe7"
+        },
+        "frame": {
+          "node": "BLD-910013_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -3.72,
+            -2.325,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            3.72,
+            2.325,
+            4.4045
+          ],
+          "geometry_sha256": "a73086008875d6a623cef87949b9254ac684a6d51c5bba9d4b8daac8ecc8b04f"
+        },
+        "damaged": {
+          "node": "BLD-910013_damaged",
+          "triangles": 852,
+          "bounds_min_xyz_m": [
+            -3.72,
+            -2.9098,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            3.72,
+            2.325,
+            5.5615
+          ],
+          "geometry_sha256": "07363a9bc1bdd9925279b2d04aa97e609123a0442859f770cd99c5a9dbe848ab"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910014",
+      "name": "Solar Temple",
+      "previous_kit": "BLD-000031",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.0,
+      "site_depth_m": 3.0,
+      "design": "Warm sandstone portico and sun-disc ornament",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910014_R0",
+          "triangles": 1356,
+          "bounds_min_xyz_m": [
+            -1.92,
+            -1.44,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.92,
+            1.44,
+            3.8187
+          ],
+          "geometry_sha256": "1e47909c7466b1a9d52b4525dc346380cbc133a84f4d5bc92904e7f9fd981e4e"
+        },
+        "R1": {
+          "node": "BLD-910014_R1",
+          "triangles": 736,
+          "bounds_min_xyz_m": [
+            -1.92,
+            -1.44,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.92,
+            1.44,
+            3.8187
+          ],
+          "geometry_sha256": "9f233f33d082dc8f4ce49bad306b5c4caba9d5a93f531b51e34d66150844e26e"
+        },
+        "R2": {
+          "node": "BLD-910014_R2",
+          "triangles": 80,
+          "bounds_min_xyz_m": [
+            -1.92,
+            -1.44,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.92,
+            1.44,
+            3.3717
+          ],
+          "geometry_sha256": "18148c61bb7f5f218f9fb158293ba737f004fa409c7b011ab590d3c4f6566120"
+        },
+        "frame": {
+          "node": "BLD-910014_frame",
+          "triangles": 252,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.2527
+          ],
+          "geometry_sha256": "6b23bb165d82fc17ae5c5ef657f2bb876063793e3a252ae5fff8b8ff6232c6ad"
+        },
+        "damaged": {
+          "node": "BLD-910014_damaged",
+          "triangles": 820,
+          "bounds_min_xyz_m": [
+            -1.92,
+            -1.44,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.92,
+            1.44,
+            3.8187
+          ],
+          "geometry_sha256": "fcbfe022b8779064f9173f042e652f913eb4aaf04f304f351dfec1499c33c88a"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    },
+    {
+      "id": "BLD-910015",
+      "name": "University of Applied Science",
+      "previous_kit": "BLD-000118",
+      "width_m": 4,
+      "depth_m": 3,
+      "site_width_m": 4.5,
+      "site_depth_m": 4.5,
+      "design": "Brick academic laboratory and glazed roof pavilion",
+      "runtime_mesh_roles": {
+        "R0": {
+          "node": "BLD-910015_R0",
+          "triangles": 1272,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.1917
+          ],
+          "geometry_sha256": "2030e4606ea087e45d441f77ebf6cec7c597659cc2dfaf235c6366fe6f1a31fe"
+        },
+        "R1": {
+          "node": "BLD-910015_R1",
+          "triangles": 500,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.1917
+          ],
+          "geometry_sha256": "9f0d37b70c87c6300cc5884a26c3d0d81352be3c98187dacb854dad1a41ed041"
+        },
+        "R2": {
+          "node": "BLD-910015_R2",
+          "triangles": 72,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.1917
+          ],
+          "geometry_sha256": "58bb79de2f7de789f6c0f0f54033ed4557f0aba3da7511c14e028369fc99ed12"
+        },
+        "frame": {
+          "node": "BLD-910015_frame",
+          "triangles": 204,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            2.3607
+          ],
+          "geometry_sha256": "77073663f22ad4b1011aaab36956af1438584266e2d41d7883518162bb96b57e"
+        },
+        "damaged": {
+          "node": "BLD-910015_damaged",
+          "triangles": 584,
+          "bounds_min_xyz_m": [
+            -1.86,
+            -1.395,
+            0.0
+          ],
+          "bounds_max_xyz_m": [
+            1.86,
+            1.395,
+            3.1917
+          ],
+          "geometry_sha256": "11d4f967a9428d63efd3f20c9464db6758954126cea7c9317b64149bdbd43a4e"
+        }
+      },
+      "material": "CampusExterior_PBR",
+      "atlas_dimensions": 512,
+      "asset_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "source_path": "assets/blender/buildings/Dedicated_Campuses_001.blend"
+    }
+  ],
+  "runtime_sha256": "7a6ae8ca0430bbe5981a216a024cd720048f47974223a1a6b6e4334d9ed57c68",
+  "runtime_bytes": 6074376,
+  "source_sha256": "510bfb75658e8813a2da361fe3346cad9303e897c10b98b48cc1bfaa8e829d6c",
+  "source_bytes": 1113630,
+  "material_names": [
+    "CampusExterior_PBR"
+  ],
+  "texture_dimensions": [
+    512,
+    512
+  ],
+  "role_budgets": {
+    "R0": 4200,
+    "R1": 1800,
+    "R2": 400,
+    "frame": 600,
+    "damaged": 1950
+  }
+}

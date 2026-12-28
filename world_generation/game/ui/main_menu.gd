@@ -23,6 +23,16 @@ var start_button: Button
 var pending_settings: Dictionary
 var last_graphics_application: Dictionary = {}
 var _built := false
+var _margin:MarginContainer
+var _nav:HBoxContainer
+var _footer:BoxContainer
+var _responsive_rows:Array[Dictionary]=[]
+var _layout_pending:=false
+var _home_flow:BoxContainer
+var _home_hero:PanelContainer
+var _home_actions:PanelContainer
+const GOLD:=Color("#d8bb85")
+const BASE_TOUCH:=60.0
 
 func _ready() -> void:
 	settings = storage.read_settings()
@@ -36,38 +46,115 @@ func _apply_theme() -> void:
 
 func _build() -> void:
 	_apply_theme()
-	var backdrop := ColorRect.new()
-	backdrop.color = BG
+	# Original restrained forest-to-slate gradient; no external game art.
+	var backdrop:=TextureRect.new()
+	var gradient:=Gradient.new()
+	gradient.colors=PackedColorArray([Color("#142723"),Color("#0c1519"),Color("#1a2927")])
+	gradient.offsets=PackedFloat32Array([0.0,0.56,1.0])
+	var texture:=GradientTexture2D.new()
+	texture.gradient=gradient;texture.width=64;texture.height=64
+	texture.fill_from=Vector2(0.05,0.05);texture.fill_to=Vector2(0.95,0.95)
+	backdrop.texture=texture;backdrop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	add_child(backdrop)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 26 if side in ["left", "right"] else 20)
-	add_child(margin)
-	main_stack = VBoxContainer.new()
-	main_stack.add_theme_constant_override("separation", 12)
-	margin.add_child(main_stack)
-	# Scroll every page, including 1.5x accessibility text on small landscape screens.
-	scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_margin=MarginContainer.new()
+	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_margin)
+	main_stack=VBoxContainer.new()
+	main_stack.add_theme_constant_override("separation",10)
+	_margin.add_child(main_stack)
+	_nav=HBoxContainer.new()
+	_nav.add_theme_constant_override("separation",12)
+	main_stack.add_child(_nav);_nav.hide()
+	# All content remains scrollable at accessibility scales. Navigation and
+	# page feedback remain reachable even at the bottom of a long save list.
+	scroll=ScrollContainer.new()
+	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	main_stack.add_child(scroll)
-	body = VBoxContainer.new()
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 12)
+	body=VBoxContainer.new()
+	body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation",12)
 	scroll.add_child(body)
-	_built = true
+	_footer=BoxContainer.new()
+	_footer.add_theme_constant_override("separation",8)
+	main_stack.add_child(_footer);_footer.hide()
+	resized.connect(_queue_layout)
+	_built=true
+	_adapt_layout()
+
+func _queue_layout()->void:
+	if _layout_pending:return
+	_layout_pending=true
+	_adapt_layout.call_deferred()
+
+func _adapt_layout()->void:
+	_layout_pending=false
+	if not is_instance_valid(_margin):return
+	var edges:Dictionary={"left":18,"right":18,"top":14,"bottom":14}
+	# Safe-area screen pixels are converted back into logical UI coordinates.
+	# Never invent insets on desktop, or apply an invalid Android safe area.
+	if OS.get_name()=="Android":
+		var safe:Rect2i=DisplayServer.get_display_safe_area()
+		if safe.size.x>0 and safe.size.y>0:
+			var inv:=get_screen_transform().affine_inverse()
+			var a:=inv*Vector2(safe.position)
+			var b:=inv*Vector2(safe.end)
+			if a.is_finite() and b.is_finite() and b.x>a.x and b.y>a.y:
+				edges.left=maxi(18,ceili(clampf(a.x,0,size.x*0.25)))
+				edges.right=maxi(18,ceili(clampf(size.x-b.x,0,size.x*0.25)))
+				edges.top=maxi(14,ceili(clampf(a.y,0,size.y*0.25)))
+				edges.bottom=maxi(14,ceili(clampf(size.y-b.y,0,size.y*0.25)))
+	for side in edges:_margin.add_theme_constant_override("margin_"+side,int(edges[side]))
+	var usable:=maxf(0,size.x-float(edges.left)-float(edges.right))
+	for entry in _responsive_rows:
+		var row:BoxContainer=entry.row
+		if is_instance_valid(row):
+			row.vertical=usable<float(entry.threshold)*float(settings.menu_scale)
+	_footer.vertical=usable<580.0*float(settings.menu_scale)
+	# On a compact screen put Play first instead of forcing a scroll past
+	# promotional text. Large landscape keeps the hero at the left.
+	if is_instance_valid(_home_flow) and is_instance_valid(_home_hero) and is_instance_valid(_home_actions):
+		_home_flow.move_child(_home_actions if _home_flow.vertical else _home_hero,0)
+	for control in find_children("*","BaseButton",true,false):
+		if control is Button:
+			control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
+	for control in find_children("*","LineEdit",true,false):
+		control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
+
+func _touch_height()->float:
+	var required:=BASE_TOUCH
+	if OS.get_name()=="Android":
+		var dpi:=float(DisplayServer.screen_get_dpi())
+		var canvas_scale:=get_screen_transform().y.length()
+		if dpi>=100 and dpi<=1000 and canvas_scale>0.01:
+			# Approximate Android 48dp from display density and physical canvas
+			# scale. The conservative logical floor still applies if unavailable.
+			required=maxf(required,48.0*dpi/160.0/canvas_scale)
+	return clampf(required,BASE_TOUCH,100.0)
+
+func _clear_container(container:Container)->void:
+	for child in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
 
 func _clear() -> void:
-	for child in body.get_children():
-		body.remove_child(child)
-		child.queue_free()
-	scroll.scroll_vertical = 0
-	status = null
-	seed_editor = null
-	start_button = null
+	_responsive_rows.clear()
+	_home_flow=null;_home_hero=null;_home_actions=null
+	_clear_container(body);_clear_container(_nav);_clear_container(_footer)
+	_nav.hide();_footer.hide()
+	scroll.scroll_vertical=0
+	status=null;seed_editor=null;start_button=null
+
+func _flow(parent:Container,threshold:float=780.0)->BoxContainer:
+	var row:=BoxContainer.new()
+	row.add_theme_constant_override("separation",12)
+	row.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	parent.add_child(row)
+	_responsive_rows.append({"row":row,"threshold":threshold})
+	return row
 
 func _label(text_value: String, size: int = 18, color: Color = INK) -> Label:
 	var l := Label.new()
@@ -82,29 +169,48 @@ func _button(text_value: String, target: Callable, node_name: String = "") -> Bu
 	if not node_name.is_empty():
 		b.name = node_name
 	b.text = text_value
-	b.custom_minimum_size.y = maxf(60.0, 43.0 * float(settings.menu_scale))
+	b.custom_minimum_size.y = maxf(_touch_height(),43.0*float(settings.menu_scale))
+	b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if node_name in ["PlayButton", "StartNewButton", "SavePreferencesButton"]:
+	if node_name in ["PlayButton", "StartNewButton", "SavePreferencesButton", "NativeSettlementButton"]:
 		UI.apply_primary(b)
 	b.pressed.connect(target)
 	return b
 
-func _card() -> VBoxContainer:
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(panel)
-	var container := VBoxContainer.new()
-	container.add_theme_constant_override("separation", 12)
-	panel.add_child(container)
-	return container
+func _card(parent:Container=null,accent:bool=false) -> VBoxContainer:
+	var panel:=PanelContainer.new()
+	panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel",UI.box(Color("#172925") if accent else Color("#1b2a2c"),Color("#759484") if accent else UI.BORDER,14,18,14))
+	(body if parent==null else parent).add_child(panel)
+	var col:=VBoxContainer.new()
+	col.add_theme_constant_override("separation",10)
+	panel.add_child(col)
+	return col
 
-func _header(kicker: String, caption: String, subtitle: String) -> void:
-	body.add_child(_label(kicker, 15, TEAL))
-	body.add_child(_label(caption, 34))
-	body.add_child(_label(subtitle, 17, MUTED))
+func _tag(parent:Container,text_value:String,color:Color=GOLD)->void:
+	var label:=_label(text_value,13,color)
+	parent.add_child(label)
 
-func _back() -> void:
-	body.add_child(_button("‹  Back", show_home, "BackButton"))
+func _page_header(kicker:String,title:String,subtitle:String)->void:
+	_nav.show()
+	var back:=_button("‹  Back",show_home,"BackButton")
+	back.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+	back.custom_minimum_size.x=90
+	_nav.add_child(back)
+	var heading:=VBoxContainer.new()
+	heading.add_theme_constant_override("separation",2)
+	heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_nav.add_child(heading)
+	heading.add_child(_label(kicker,12,GOLD))
+	heading.add_child(_label(title,28))
+	body.add_child(_label(subtitle,15,MUTED))
+
+func _page_feedback(text_value:String="")->void:
+	_footer.show()
+	status=_label(text_value,14,MUTED)
+	status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	status.custom_minimum_size.y=22
+	_footer.add_child(status)
 
 var exit_dialog:ConfirmationDialog
 func _ask_exit()->void:
@@ -117,63 +223,93 @@ func _ask_exit()->void:
 	exit_dialog.popup_centered()
 
 func show_home() -> void:
-	if not _built:
-		return
-	page = Page.HOME
+	if not _built:return
+	page=Page.HOME
 	_clear()
-	_header("O R I G I N F A L L", "Every world begins somewhere.", "A seed. A living world. A civilization shaped over time.")
-	var card := _card()
-	card.add_child(_button("Play", show_play, "PlayButton"))
-	card.add_child(_button("Settings", show_settings, "SettingsButton"))
-	card.add_child(_button("Exit", _ask_exit, "ExitButton"))
-	body.add_child(_label("WORLD WORKBENCH   /   DEVELOPMENT BUILD", 12, MUTED))
+	var row:=_flow(body,720.0);row.size_flags_vertical=Control.SIZE_EXPAND_FILL;_home_flow=row
+	var hero:=_card(row,true);_home_hero=hero.get_parent()
+	_tag(hero,"WORLD STRATEGY")
+	var emblem:=TextureRect.new()
+	emblem.texture=preload("res://game/ui/preview_icon.svg")
+	emblem.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.custom_minimum_size=Vector2(0,88)
+	emblem.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	hero.add_child(emblem)
+	hero.add_child(_label("ORIGINFALL",46))
+	hero.add_child(_label("Every world begins somewhere.",24,GOLD))
+	hero.add_child(_label("Explore a vast procedural planet, gather resources and develop a settlement over game time.",17,MUTED))
+	var divider:=HSeparator.new();hero.add_child(divider)
+	_tag(hero,"OFFLINE PLAY  •  PROCEDURAL WORLD  •  MOBILE")
+	var actions:=_card(row);_home_actions=actions.get_parent()
+	_tag(actions,"MAIN MENU",TEAL)
+	actions.add_child(_label("Choose your journey",26))
+	actions.add_child(_label("Open a new or saved world, or prepare the game for your device.",15,MUTED))
+	actions.add_child(_button("Play",show_play,"PlayButton"))
+	actions.add_child(_button("Settings",show_settings,"SettingsButton"))
+	actions.add_child(_button("Exit",_ask_exit,"ExitButton"))
+	body.add_child(_label("DEVELOPMENT BUILD  •  Local saves stay on this device.",13,MUTED))
+	_adapt_layout()
 
 func show_play() -> void:
-	page = Page.PLAY
+	page=Page.PLAY
 	_clear()
-	_header("W O R L D S", "Choose a world", "Resume a saved world or generate a new one.")
-	_back()
-	var new_card := _card()
-	new_card.add_child(_label("Start New", 23))
-	new_card.add_child(_label("Leave the seed blank for a new world, or enter an exact nonzero signed integer seed.", 15, MUTED))
-	seed_editor = LineEdit.new()
-	seed_editor.name = "WorldSeed"
-	seed_editor.placeholder_text = "Optional seed"
-	seed_editor.max_length = 20
-	seed_editor.custom_minimum_size.y = 54.0
+	_page_header("WORLD SELECT","Choose a world","Independent planet and native canonical settlement are separate, offline simulations. Their saves do not mix.")
+	var modes:=_flow(body,810.0)
+	var new_card:=_card(modes,true)
+	_tag(new_card,"01  /  PROCEDURAL WORLD",TEAL)
+	new_card.add_child(_label("Independent planet",24))
+	new_card.add_child(_label("Explore the 10 trillion km² seeded world, build and gather with the local workshop.",15,MUTED))
+	new_card.add_child(_label("World seed",15))
+	seed_editor=LineEdit.new()
+	seed_editor.name="WorldSeed"
+	seed_editor.placeholder_text="Leave blank for random"
+	seed_editor.max_length=20
+	seed_editor.custom_minimum_size.y=BASE_TOUCH
 	seed_editor.text_changed.connect(_validate_seed)
 	new_card.add_child(seed_editor)
-	start_button = _button("Start New", _start_new, "StartNewButton")
+	start_button=_button("Start New",_start_new,"StartNewButton")
 	new_card.add_child(start_button)
-	status = _label("", 15, MUTED)
-	new_card.add_child(status)
-	var native_card:=_card()
-	native_card.add_child(_label("Native settlement",23))
-	native_card.add_child(_label("OriginAI owns the citizens, stocks and calendar in this separate local world. Experimental native geography; independent planetary saves stay separate.",15,MUTED))
+	new_card.add_child(_label("An exact nonzero signed integer reproduces a seed. Blank creates a new world.",13,MUTED))
+	var native_card:=_card(modes)
+	_tag(native_card,"02  /  ORIGINAI CANONICAL",GOLD)
+	native_card.add_child(_label("Native settlement",24))
+	native_card.add_child(_label("Meet the five founders. OriginAI owns their state, resources and calendar; citizens act autonomously.",15,MUTED))
+	native_card.add_child(_label("Experimental local geography and native checkpoint. Not the full procedural planet; independent saves remain separate.",14,MUTED))
 	var native_button:=_button("Play native settlement",func():native_requested.emit(),"NativeSettlementButton")
 	native_button.disabled=not ClassDB.class_exists("OriginAICanonicalWorld")
 	native_card.add_child(native_button)
 	if native_button.disabled:native_card.add_child(_label("Available in a native-enabled build.",14,MUTED))
-	body.add_child(_label("Saved worlds", 23))
-	var listing: Dictionary = storage.list_worlds()
-	if listing.truncated:
-		body.add_child(_label("The saved-world list reached its safe display limit.", 14, MUTED))
+	var listing:Dictionary=storage.list_worlds()
+	body.add_child(_label("Saved independent worlds (%d)"%listing.worlds.size(),23))
+	body.add_child(_label("Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))
+	if listing.truncated:body.add_child(_label("The saved-world list reached its safe display limit.",14,MUTED))
 	if listing.worlds.is_empty():
-		body.add_child(_label("No saved worlds yet.", 16, MUTED))
-	for record: Dictionary in listing.worlds:
-		var c := _card()
-		c.add_child(_label("World seed " + str(record.seed), 20))
+		var empty:=_card()
+		empty.add_child(_label("No saved worlds yet.",17))
+		empty.add_child(_label("Start a new independent world and save it in-game to see it here.",14,MUTED))
+	for record:Dictionary in listing.worlds:
+		var card:=_card()
+		var line:=_flow(card,620.0)
+		var details:=VBoxContainer.new();details.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		line.add_child(details)
+		details.add_child(_label("World seed "+str(record.seed),20))
 		if record.current_available:
-			var details := "Last recorded day " + str(record.day) if record.metadata_valid else "Save found • metadata unavailable"
-			c.add_child(_label(details + " • compatibility checked on load", 14, MUTED))
+			var current:="Last recorded day "+str(record.day) if record.metadata_valid else "Save found • metadata unavailable"
+			details.add_child(_label(current+" • compatibility checked on load",14,MUTED))
 		if record.previous_available:
-			c.add_child(_label("Previous generation available — recovery checked on load", 14, MUTED))
-		c.add_child(_button("Load World", _load_world.bind(int(record.seed)), "LoadSeed_" + str(record.seed)))
+			details.add_child(_label("Previous generation available — recovery checked on load",14,MUTED))
+		var load_button:=_button("Load World",_load_world.bind(int(record.seed)),"LoadSeed_"+str(record.seed))
+		load_button.custom_minimum_size.x=140;load_button.size_flags_horizontal=Control.SIZE_FILL
+		line.add_child(load_button)
+	_page_feedback("Choose a seed or continue a saved world.")
+	_adapt_layout()
 
 func _validate_seed(text_value: String) -> void:
 	var valid := text_value.is_empty() or (storage.canonical_seed(text_value) and text_value != "0")
 	start_button.disabled = not valid
-	status.text = "" if valid else "Enter a nonzero signed integer seed (no spaces or leading zeros)."
+	status.text = ("Random world seed will be generated." if text_value.is_empty() else "Exact seed is valid.") if valid else "Enter a nonzero signed integer seed (no spaces or leading zeros)."
+	status.add_theme_color_override("font_color",MUTED if valid else UI.WARNING)
 
 func _start_new() -> void:
 	if seed_editor == null:
@@ -184,12 +320,14 @@ func _start_new() -> void:
 	var seed: int = text_value.to_int() if not text_value.is_empty() else int(Time.get_unix_time_from_system()) * 1000000 + int(randi() % 1000000)
 	if storage.save_exists(seed):
 		status.text = "This seed already has a saved generation. Use Load World, or choose another seed."
+		status.add_theme_color_override("font_color",UI.WARNING)
 		return
 	start_requested.emit(seed, false)
 
 func _load_world(seed: int) -> void:
 	if not storage.has_load_candidate(seed):
 		status.text = "No nonempty saved generation is available. Return and refresh the list."
+		status.add_theme_color_override("font_color",UI.WARNING)
 		return
 	start_requested.emit(seed, true)
 
@@ -197,9 +335,12 @@ func show_settings() -> void:
 	page = Page.SETTINGS
 	_clear()
 	pending_settings = settings.duplicate(true)
-	_header("P R E F E R E N C E S", "Make it yours", "These preferences are saved on this device.")
-	_back()
-	var audio_card := _card()
+	_page_header("DEVICE PREFERENCES","Make it yours","Settings apply only when saved. Choose a graphics balance appropriate for your device.")
+	var columns:=_flow(body,830.0)
+	var basics:=VBoxContainer.new()
+	basics.size_flags_horizontal=Control.SIZE_EXPAND_FILL;basics.add_theme_constant_override("separation",12);columns.add_child(basics)
+	var audio_card:=_card(basics)
+	_tag(audio_card,"AUDIO",TEAL)
 	var volume_label := _label("Master volume: %d%%" % roundi(float(settings.master_volume) * 100.0), 20)
 	audio_card.add_child(volume_label)
 	var slider := HSlider.new()
@@ -208,22 +349,24 @@ func show_settings() -> void:
 	slider.max_value = 1
 	slider.step = 0.05
 	slider.value = float(settings.master_volume)
-	slider.custom_minimum_size.y = 42
+	slider.custom_minimum_size.y = BASE_TOUCH
 	slider.value_changed.connect(func(value: float): pending_settings.master_volume = value; volume_label.text = "Master volume: %d%%" % roundi(value * 100.0))
 	audio_card.add_child(slider)
 	audio_card.add_child(_label("Applies to the game's master audio bus.", 14, MUTED))
-	var access_card := _card()
+	var access_card := _card(basics)
+	_tag(access_card,"ACCESSIBILITY",TEAL)
 	access_card.add_child(_label("Menu text size", 20))
 	var scale := OptionButton.new()
 	scale.name = "MenuScale"
-	scale.custom_minimum_size.y = 52
+	scale.custom_minimum_size.y = BASE_TOUCH
 	for value in [1.0, 1.25, 1.5]:
 		scale.add_item("%d%%" % roundi(value * 100.0))
 	scale.selected = [1.0, 1.25, 1.5].find(float(settings.menu_scale))
 	scale.item_selected.connect(func(index: int): pending_settings.menu_scale = [1.0, 1.25, 1.5][index])
 	access_card.add_child(scale)
 	access_card.add_child(_label("Larger text in these menus; does not change world rendering.", 14, MUTED))
-	var graphics_card := _card()
+	var graphics_card := _card(columns,true)
+	_tag(graphics_card,"DISPLAY & PERFORMANCE",GOLD)
 	var graphics_panel := GraphicsPanel.new()
 	graphics_panel.name = "GraphicsPreferences"
 	graphics_panel.set_preferences(storage.graphics_preferences(settings))
@@ -234,19 +377,25 @@ func show_settings() -> void:
 	for label in graphics_panel.find_children("*", "Label", true, false):
 		if label.has_theme_font_size_override("font_size"):
 			label.add_theme_font_size_override("font_size", roundi(float(label.get_theme_font_size("font_size"))*float(settings.menu_scale)))
-	body.add_child(_button("Save Preferences", _commit_settings, "SavePreferencesButton"))
-	status = _label("", 15, TEAL)
-	body.add_child(status)
+	for control in graphics_panel.find_children("*","OptionButton",true,false):
+		control.custom_minimum_size.y=BASE_TOUCH
+	_page_feedback("Preferences are not applied until saved.")
+	var apply_button:=_button("Save Preferences",_commit_settings,"SavePreferencesButton")
+	apply_button.custom_minimum_size.x=170;apply_button.size_flags_horizontal=Control.SIZE_FILL
+	_footer.add_child(apply_button)
+	_adapt_layout()
 
 func _commit_settings() -> void:
 	if not storage.write_settings(pending_settings):
 		status.text = "Preferences could not be saved. Try again."
+		status.add_theme_color_override("font_color",UI.WARNING)
 		return
 	settings = pending_settings.duplicate(true)
 	storage.apply_audio(settings)
 	last_graphics_application = storage.apply_graphics(settings, get_viewport())
 	_apply_theme()
 	show_settings()
+	status.add_theme_color_override("font_color",TEAL)
 	status.text = "Preferences saved." if last_graphics_application.get("viewport_applied",false) else "Preferences saved. The world will reapply graphics scaling when opened."
 
 func _notification(what: int) -> void:

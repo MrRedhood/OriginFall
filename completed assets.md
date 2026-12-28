@@ -39,16 +39,17 @@
 | Advanced civilian stock | 49 | [APE verified stock](docs/assets/advanced_civilian_stock_001_009_status.md) |
 | Early timber and fibre stock | 8 | [Verified Stone Age stock exteriors](docs/assets/early_timber_fiber_001_status.md) |
 | Citizen visual archetypes | 126 | [Citizen visual status](docs/assets/citizen_visual_status.md) |
-| **TOTAL** | **4176** | **Unique primary IDs; LODs/aliases excluded** |
+| Dedicated magic and science campuses | 15 | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| **TOTAL** | **4191** | **Unique primary IDs; LODs/aliases excluded** |
 
 ## Mandatory update contract for Astra 6.3, Dot and other asset creators
 
-1. **After each actual asset is created and validated**, add exactly one row under its category with `✅`, stable canonical primary ID, clear name, and source status document. Commit this tracker update on private `main` with the asset and its validation records, or immediately after if batching.
+1. **After each actual asset is created and validated**, add exactly one row under its category with `✅`, stable canonical primary ID, clear name, and source status document. Commit this tracker update on existing `main` with the asset and its validation records, or immediately after if batching.
 2. Only mark `✅` if editable Blender source and Android-oriented GLB/LOD exports exist and mesh/import/visual QA have passed. Add evidence in the relevant `docs/assets/*_status.md` and/or QA manifest; never mark a mere planned catalog profile, prompt, preview, missing file, cosmetic variant, shared alias, LOD or animation state as a new primary.
 3. **Created visual art is not the same as gameplay-integrated.** Keep simulation, interactions, physical-device FPS and full variants explicitly pending until separately verified. No claims of operational power, water, mining, transport or other systems based on exterior art alone.
 4. Do not double-count any primary ID across categories; preserve existing files and names. If an existing model covers a new requested category, reference its canonical ID rather than creating a second entry.
 5. Before every batch, read this file, `New OriginFall assets.md`, `docs/production/START_HERE.md`, the relevant category status file and canonical manifests. Reconcile with the latest `main` to avoid conflicting concurrent updates; do not overwrite other agents' newly added rows.
-6. Keep only in private `MrRedhood/OriginFall`, branch `main`; never commit these assets or this tracker to a public asset repository.
+6. Keep only in `MrRedhood/OriginFall`, branch `main`; repository visibility is the owner’s decision. Never mirror these assets to a different public asset repository.
 7. The **TOTAL** and category totals must be updated after every addition, and must equal the number of distinct checked primary IDs in the tables. Preserve the historical baseline and add new rows rather than resetting progress.
 8. If a previous status checkmark is found erroneous, document evidence and correct the status transparently; do not silently delete rows or claim a count not supported by actual source files.
 
@@ -4689,4 +4690,24 @@ Original strategy-scale citizen visuals, separate from the simulated population.
 
 ## Citizen realism refinement (28 December 2026)
 
-✅ Refined all 126 existing citizen IDs in the citizen visual register, including adult and child variants for 15 species and four human elder variants. The verified count stays 4,176, not 4,302. See [exact registry and art QA](docs/assets/citizen_visual_status.md).
+✅ Refined all 126 existing citizen IDs in the citizen visual register, including adult and child variants for 15 species and four human elder variants. That refinement did not change the then-verified count of 4,176; the dedicated campus batch below adds 15 distinct primaries. See [exact registry and art QA](docs/assets/citizen_visual_status.md).
+
+## Dedicated magic and science campus exteriors (28 December 2026)
+
+| Status | Stable ID | Name | Source |
+|---|---|---|---|
+| ✅ | BLD-910001 | Arcane University | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910002 | Ley Observatory | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910003 | Restoration Infirmary | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910004 | Verdant Conservatory | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910005 | Tidal Sanctum | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910006 | Runic Forge | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910007 | Ward Bastion | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910008 | Spirit Sanctuary | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910009 | Alchemical Dispensary | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910010 | Magitech Institute | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910011 | Battle Magic Academy | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910012 | Rift Watchtower | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910013 | Wildwood Lodge | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910014 | Solar Temple | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |
+| ✅ | BLD-910015 | University of Applied Science | [Verified campus exteriors](docs/assets/dedicated_campus_exteriors_status.md) |

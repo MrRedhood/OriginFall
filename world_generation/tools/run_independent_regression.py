@@ -24,6 +24,7 @@ CORE = {
     "tests/verify_production.gd": ("PRODUCTION_QA:", 180),
     "tests/verify_additive_compatibility.gd": ("ADDITIVE_QA:", 120),
     "game/tests/verify_construction.gd": ("SUMMARY ", 180),
+    "game/tests/verify_live_placement_review.gd": ("LIVE_PLACEMENT_REVIEW ", 180),
     "game/tests/verify_construction_spatial_index.gd": ("CONSTRUCTION_SPATIAL ", 180),
     "game/tests/verify_station_expansion.gd": ("STATION_EXPANSION_CHECKS ", 240),
     "game/tests/verify_local_water_service.gd": ("WATER_QA ", 240),
@@ -133,6 +134,7 @@ SCENE = {
     "game/tests/verify_real_bamboo_gather_ui.gd": ("BAMBOO_UI_QA ", 300),
     "game/tests/verify_real_gather_feedback.gd": ("GATHER_FEEDBACK_QA ", 300),
     "game/tests/verify_real_site_clearance_ui.gd": ("REAL_SITE_CLEARANCE_UI ", 360),
+    "game/tests/verify_real_live_placement_touch.gd": ("REAL_LIVE_PLACEMENT_TOUCH ", 360),
     "game/tests/verify_real_rainwater_ui.gd": ("REAL_RAINWATER_UI ", 360),
     "game/tests/verify_real_recovery_ui.gd": ("ACTUAL RECOVERY UI ", 360),
     "game/tests/verify_async_world_menu.gd": ("ASYNC_WORLD_MENU ", 900),
@@ -144,6 +146,8 @@ SCENE = {
     "tests/test_workbench_theme.gd": ("WORKBENCH_THEME ", 300),
     "tests/verify_world_hud_layout.gd": ("WORLD HUD LAYOUT ", 300),
     "tests/verify_mobile_workshop_navigation.gd": ("MOBILE WORKSHOP NAVIGATION", 300),
+    "tests/verify_premium_mobile_menu.gd": ("PREMIUM MOBILE MENU", 240),
+    "game/tests/verify_dedicated_campus_visuals.gd": ("CAMPUS_DEDICATED_VISUALS", 240),
     "game/tests/verify_frame_observation.gd": ("FRAME_OBSERVATION ", 180),
 }
 # Never execute helper scripts as suites: these generate fixtures, benchmarks,
@@ -157,7 +161,11 @@ EXCLUDED = {"tests/stub_world.gd", "tests/counting_plant_ecology.gd",
     "tests/benchmark_decoration_startup.gd",
     "game/tests/benchmark_animal_proximity.gd",
             "tests/build_compatibility_manifest.gd", "tests/export_environment_gallery.gd",
-            "tests/export_world_evidence.gd", "game/tests/repro_visible_maple.gd"}
+            "tests/export_world_evidence.gd", "game/tests/repro_visible_maple.gd",
+            # Required by android-integrated.yml after both extensions and
+            # the stage-only instrumentation have been installed; not an
+            # independent-app regression or silently skipped workflow check.
+            "tests/verify_integrated_native_probe_host.gd"}
 # Native workforce is an opt-in runtime built from OriginAI; the independent
 # app can be tested without it. Native suites remain explicitly classified and
 # run in --suite native or complete (never reported as passed by all-independent).
@@ -183,6 +191,9 @@ def missing_native_files(project: Path, selected: list[str]) -> list[str]:
 EXTERNAL_EVIDENCE = {
     "game/tests/verify_active_construction_icons.gd":
         ("assets/qa/active_construction_profiles_001_manifest.json",),
+    "game/tests/verify_dedicated_campus_visuals.gd":
+        ("docs/assets/dedicated_campus_exteriors_manifest.json",
+         "docs/assets/dedicated_campus_exteriors_icon_manifest.json"),
 }
 
 # This deliberately missing .tscn fixture emits precise loader diagnostics.

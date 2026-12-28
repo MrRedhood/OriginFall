@@ -88,3 +88,90 @@ jobs:
           path: ${{ runner.temp }}/coding-reports/
           retention-days: 5
           if-no-files-found: error
+
+  complete-independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - name: Read exact independent-world regression sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /world_generation/project.godot
+            /world_generation/export_presets.cfg
+            /world_generation/*.gd
+            /world_generation/*.gdshader
+            /world_generation/*.tscn
+            /world_generation/*.tres
+            /world_generation/data/
+            /world_generation/game/data/
+            /world_generation/game/scripts/
+            /world_generation/game/ui/
+            /world_generation/game/assets/terrain_detail.png
+            /world_generation/game/tests/
+            /world_generation/tests/
+            /world_generation/tools/
+            /assets/qa/active_construction_profiles_001_manifest.json
+            /docs/assets/dedicated_campus_exteriors_manifest.json
+            /docs/assets/dedicated_campus_exteriors_icon_manifest.json
+      - name: Fetch only checked visual references
+        run: |
+          set -euo pipefail
+          git sparse-checkout list > "$RUNNER_TEMP/full-paths"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --manifest-only >> "$RUNNER_TEMP/full-paths"
+          sort -u "$RUNNER_TEMP/full-paths" -o "$RUNNER_TEMP/full-paths"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/full-paths"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install checksum-verified Godot host
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/full-godot"
+          curl --fail --location --retry 3 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/full-godot.zip"
+          printf '%s  %s\n' 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893' "$RUNNER_TEMP/full-godot.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/full-godot.zip" -d "$RUNNER_TEMP/full-godot"
+          GODOT="$RUNNER_TEMP/full-godot/Godot_v4.8-stable_linux.x86_64"
+          test "$("$GODOT" --version)" = "4.8.stable.official.6b1d9928d"
+          echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
+      - name: Stage exact independent project and fixed test-only evidence
+        run: |
+          set -euo pipefail
+          input="$RUNNER_TEMP/full-input"
+          project="$input/world_generation"
+          mkdir -p "$input/assets/qa" "$input/docs/assets"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --output "$project"
+          cp -a world_generation/game/tests "$project/game/"
+          cp -a world_generation/tests "$project/"
+          cp world_generation/game/scripts/test_*.gd "$project/game/scripts/"
+          # These two station-profile suites need authoring evidence excluded
+          # from the production APK. Stage the fixed exact file for QA only.
+          cp world_generation/game/data/station_expansion_report.json "$project/game/data/"
+          cp assets/qa/active_construction_profiles_001_manifest.json "$input/assets/qa/"
+          cp docs/assets/dedicated_campus_exteriors_{manifest,icon_manifest}.json "$input/docs/assets/"
+          echo "FULL_PROJECT=$project" >> "$GITHUB_ENV"
+      - name: Execute every classified independent regression with strict diagnostics
+        run: |
+          set -euo pipefail
+          python3 world_generation/tools/run_independent_regression.py --project "$FULL_PROJECT" --godot "$GODOT_BIN" --output "$RUNNER_TEMP/full-reports" --suite all --source-label "$GITHUB_SHA"
+          python3 - "$RUNNER_TEMP/full-reports/summary.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert report["status"]=="pass"
+          assert report["counts"]=={"pass":len(report["selected"])}
+          assert not report["missing_scripts"] and not report["unclassified_scripts"]
+          print("STRICT_FULL_INDEPENDENT_PASS",len(report["selected"]))
+          PY
+      - name: Upload strict independent regression receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-full-independent-reports
+          path: |
+            ${{ runner.temp }}/full-reports/*.log
+            ${{ runner.temp }}/full-reports/summary.json
+            ${{ runner.temp }}/full-reports/input-files.json
+          retention-days: 5
+          if-no-files-found: error

@@ -68,6 +68,10 @@
     "active_construction_profiles_001.png": {
       "repository_path": "assets/icons/buildings/active_construction_profiles_001.png",
       "sha256": "ebbe137d8ea403fb00d8127055da548e46a5e499178a7469fe9680105d40fe8d"
+    },
+    "dedicated_campus_exteriors_001.png": {
+      "repository_path": "assets/icons/buildings/dedicated_campus_exteriors_001.png",
+      "sha256": "ad00b8f8a3015eb7e3a516a181fdd74769ba3e799df7ff3fc5bdb039d1126115"
     }
   },
   "assets": {
@@ -3620,6 +3624,156 @@
         96
       ],
       "asset_id": "PBL-000157"
+    },
+    "BLD-910001": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910001"
+    },
+    "BLD-910002": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910002"
+    },
+    "BLD-910003": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910003"
+    },
+    "BLD-910004": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910004"
+    },
+    "BLD-910005": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        640,
+        0,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910005"
+    },
+    "BLD-910006": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        0,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910006"
+    },
+    "BLD-910007": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910007"
+    },
+    "BLD-910008": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        320,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910008"
+    },
+    "BLD-910009": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        480,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910009"
+    },
+    "BLD-910010": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        640,
+        160,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910010"
+    },
+    "BLD-910011": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        0,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910011"
+    },
+    "BLD-910012": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        160,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910012"
+    },
+    "BLD-910013": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        320,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910013"
+    },
+    "BLD-910014": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        480,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910014"
+    },
+    "BLD-910015": {
+      "pack": "dedicated_campus_exteriors_001.png",
+      "rect": [
+        640,
+        320,
+        160,
+        160
+      ],
+      "asset_id": "BLD-910015"
     }
   },
   "resources": {

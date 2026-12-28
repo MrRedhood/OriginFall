@@ -32,8 +32,22 @@ def main():
         expected[file]['ids'].add(row['id'])
         expected[file]['meshes'].update(row['id']+'_'+role for role in row['mesh_roles'].values())
     if len(expected)!=len(manifest['packs']) or sum(len(x['ids']) for x in expected.values())!=manifest['model_count'] or sum(len(x['meshes']) for x in expected.values())!=manifest['required_mesh_count']: raise RuntimeError('Definition/pack manifest mismatch')
+    campus=json.loads((project/'game/data/campus_visual_manifest.json').read_text())
+    campus_ids={"BLD-%06d"%(910001+i) for i in range(15)}
+    campus_meshes={id+'_'+role for id in campus_ids for role in ['R0','R1','R2','frame','damaged']}
+    if campus.get('schema')!=1 or campus.get('kind')!='dedicated_campus_visual_packs' or campus.get('model_count')!=15 or campus.get('required_mesh_count')!=75 or not isinstance(campus.get('packs'),list):
+        raise RuntimeError('Unsupported campus visual manifest')
+    covered_ids=set();covered_meshes=set()
+    for row in campus['packs']:
+        ids=set(row['model_ids']);meshes=set(row['mesh_names'])
+        if not ids or len(ids)!=len(row['model_ids']) or len(meshes)!=len(row['mesh_names']) or ids&covered_ids or meshes&covered_meshes or not ids<=campus_ids or meshes!={id+'_'+role for id in ids for role in ['R0','R1','R2','frame','damaged']}:
+            raise RuntimeError('Campus visual membership mismatch')
+        if row['file'] in expected:raise RuntimeError('Campus pack name collides with canonical assets')
+        expected[row['file']]={'path':row['repository_path'],'ids':ids,'meshes':meshes}
+        covered_ids.update(ids);covered_meshes.update(meshes)
+    if covered_ids!=campus_ids or covered_meshes!=campus_meshes:raise RuntimeError('Incomplete campus visual catalog')
     seen=set();mapping={}
-    for row in manifest['packs']:
+    for row in manifest['packs']+campus['packs']:
         name=row['file'];source_rel=Path(row['repository_path'])
         if name in seen or name not in expected or name!=source_rel.name or name!=Path(name).name or source_rel.is_absolute() or '..' in source_rel.parts or source_rel.parts[:3]!=('assets','runtime','buildings') or not name.endswith('.glb'):
             raise RuntimeError('Unsafe/duplicate building pack path')
@@ -62,6 +76,6 @@ def main():
                 os.replace(tmp,path)
             finally:
                 if os.path.exists(tmp):os.remove(tmp)
-    print('BUILDING_ASSET_STAGING_OK',len(mapping),'files',sum(src.stat().st_size for src,_ in mapping.values()),'bytes',manifest['model_count'],'canonical building types',manifest['required_mesh_count'],'explicit runtime roles')
+    print('BUILDING_ASSET_STAGING_OK',len(mapping),'files',sum(src.stat().st_size for src,_ in mapping.values()),'bytes',manifest['model_count']+campus['model_count'],'canonical and campus visual types',manifest['required_mesh_count']+campus['required_mesh_count'],'explicit runtime roles')
 
 if __name__=='__main__':main()

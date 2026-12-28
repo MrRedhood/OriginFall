@@ -1,0 +1,5 @@
+TEST_ONLY_NATIVE_CAMP established using actual API, 5 voluntary members, no stock
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+NATIVE_SHELTER accepted_day=44 completed_day=50
+NATIVE_SETTLEMENT_GAMEPLAY checks=28 failures=0

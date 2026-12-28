@@ -28,7 +28,7 @@ DATA_ROOT_FILES = {
 GAME_DATA_FILES = {
     "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json",
     "animal_species.json", "juvenile_growth_scales.json", "juvenile_model_bindings.json",
-    "juvenile_motion_library.json", "building_definitions.json", "building_asset_manifest.json",
+    "juvenile_motion_library.json", "building_definitions.json", "building_asset_manifest.json", "campus_visual_manifest.json",
 }
 SOURCE_EXT = {".gd", ".gdshader", ".tscn", ".tres"}
 NATURAL_ROOTS = {"flora", "resources", "terrain", "crops"}
@@ -132,7 +132,22 @@ def manifest_assets(project):
     expected_packs = {d["asset_path"] for d in read_json(project / "game/data/building_definitions.json")["records"]}
     if {r["repository_path"] for r in building["packs"]} != expected_packs:
         raise ValueError("Building pack/definition mapping mismatch")
-    for row in building["packs"]:
+    # Dedicated visual-only campus packs do not alter construction catalog hashes.
+    campus=read_json(project / "game/data/campus_visual_manifest.json")
+    campus_ids={"BLD-%06d"%(910001+i) for i in range(15)}
+    campus_meshes={id+'_'+role for id in campus_ids for role in ['R0','R1','R2','frame','damaged']}
+    if campus.get("schema")!=1 or campus.get("kind")!="dedicated_campus_visual_packs" or campus.get("model_count")!=15 or campus.get("required_mesh_count")!=75 or not isinstance(campus.get("packs"),list):
+        raise ValueError("Unsupported campus visual manifest")
+    covered_ids=set();covered_meshes=set();campus_files=set()
+    for row in campus["packs"]:
+        ids=set(row["model_ids"]);meshes=set(row["mesh_names"])
+        if not ids or len(ids)!=len(row["model_ids"]) or len(meshes)!=len(row["mesh_names"]) or ids&covered_ids or meshes&covered_meshes or not ids<=campus_ids or meshes!={id+'_'+role for id in ids for role in ['R0','R1','R2','frame','damaged']}:
+            raise ValueError("Campus visual membership mismatch")
+        if row["file"] in campus_files or row["repository_path"] in expected_packs:
+            raise ValueError("Campus visual pack collision")
+        campus_files.add(row["file"]);covered_ids.update(ids);covered_meshes.update(meshes)
+    if covered_ids!=campus_ids or covered_meshes!=campus_meshes:raise ValueError("Incomplete campus visual catalog")
+    for row in building["packs"]+campus["packs"]:
         p = safe_rel(row["repository_path"])
         if p.parts[:3] != ("assets", "runtime", "buildings") or (len(p.parts) == 5 and p.parts[3] != "priority"):
             raise ValueError(f"Invalid building pack root {p}")

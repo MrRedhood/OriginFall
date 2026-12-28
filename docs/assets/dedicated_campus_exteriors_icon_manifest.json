@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "kind": "dedicated_campus_exterior_icons",
+  "repository_path": "assets/icons/buildings/dedicated_campus_exteriors_001.png",
+  "atlas_sha256": "ad00b8f8a3015eb7e3a516a181fdd74769ba3e799df7ff3fc5bdb039d1126115",
+  "atlas_size": [
+    800,
+    480
+  ],
+  "records": [
+    {
+      "id": "BLD-910001",
+      "name": "Arcane University",
+      "rect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "83f5431e40312573635dc7fb9724d5a2c18122c07645b693c10f895295f72971",
+      "source_render_sha256": "c00ecce19eca90fe23130d34598c706a07025456531190cf2cb3ed0e7340aa16"
+    },
+    {
+      "id": "BLD-910002",
+      "name": "Ley Observatory",
+      "rect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "fb7e18c5fb763c56d1191fe7400d415bc9ebdb3acf63a469305e2f3e93d8b005",
+      "source_render_sha256": "93374fd92e77ecb0f86e2e9a5177d761642d1b467ff003c850a2b1f7ecc1b0ef"
+    },
+    {
+      "id": "BLD-910003",
+      "name": "Restoration Infirmary",
+      "rect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "cb9692a2d0f5bb682d0dba7f767c904a31b0d0d2e40f95aa7dddda2ab5ed5e02",
+      "source_render_sha256": "e009c698cf1e71767d15f1edd3f8f38afe5fc06f304bd9b7e0921121ce647387"
+    },
+    {
+      "id": "BLD-910004",
+      "name": "Verdant Conservatory",
+      "rect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "ed214f8d8931071b6d0e5688ae91221add5e275e9a8ccfcde1003fa7b11167eb",
+      "source_render_sha256": "036dd27a5149129ab18556c387b4ef1619dd672410efad626165c37435fc370e"
+    },
+    {
+      "id": "BLD-910005",
+      "name": "Tidal Sanctum",
+      "rect": [
+        640,
+        0,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "0c7ec7c26baba52cf7689888174d18e98bf45575448b47fe416f2b32ec31357e",
+      "source_render_sha256": "59f4b637af2f3959b72ee503d9e194ac7c263f4cb4cc2701eb375c37fb0c72a3"
+    },
+    {
+      "id": "BLD-910006",
+      "name": "Runic Forge",
+      "rect": [
+        0,
+        160,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "ba43e5937ea9192d5c6b8169d7c7348130013386b855df409578a1b04c98ea3d",
+      "source_render_sha256": "76b80837e96c9d1e583bd7071b3fbfb2f1f8212e06d974913d10a9a3c5ddf2c7"
+    },
+    {
+      "id": "BLD-910007",
+      "name": "Ward Bastion",
+      "rect": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "7a00a206c0ef3031c7abbe0ddc45ad75dbace262b22a6fd83e0f0e87dc29e74d",
+      "source_render_sha256": "1e9f884dfaa17272f068c7e39e290cb6c4944573d03c134060f1eab394172f02"
+    },
+    {
+      "id": "BLD-910008",
+      "name": "Spirit Sanctuary",
+      "rect": [
+        320,
+        160,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "e6e15a6abf51f3428b765be8649603d683f48fc3823b778ba0cd9ed19bc1b9d7",
+      "source_render_sha256": "ab1b0caa9907bbe266679ce108dcae964c4e56dc80887fb72e35b5fe86d7ecd6"
+    },
+    {
+      "id": "BLD-910009",
+      "name": "Alchemical Dispensary",
+      "rect": [
+        480,
+        160,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "1e3d8350ca89164d0f72ddedb11f12a5cb38bc611e12bd1a196ab27c73ceaa07",
+      "source_render_sha256": "c0a7c46ab4891faf6473d63867cadf3dbd64deb16c2773a0df2638b5f9826ce0"
+    },
+    {
+      "id": "BLD-910010",
+      "name": "Magitech Institute",
+      "rect": [
+        640,
+        160,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "c281db2dbab9599ef923c2b82608539b28ca5339110c1ab2aa2ca295c5270229",
+      "source_render_sha256": "799623513fab3d927bb1d24d58693b9d05945814b15aa22c51ad88657c6c76e7"
+    },
+    {
+      "id": "BLD-910011",
+      "name": "Battle Magic Academy",
+      "rect": [
+        0,
+        320,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "4f82a9c21eb5d42b87b693e98cda5a307eae69cba1263b72753ebda869afe5be",
+      "source_render_sha256": "e3263609a697a2d3a912a59e3454b83a3ffab754d58abdac43dc601ad7ff600d"
+    },
+    {
+      "id": "BLD-910012",
+      "name": "Rift Watchtower",
+      "rect": [
+        160,
+        320,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "9677235395487e5ad9c7ead4b4fd7faf670df4e6ccd65445c46e2bcfecbf319d",
+      "source_render_sha256": "d126bb54f9b7cfd949a723b8efcb43cd6494af3ed1d6e72b2a81cc95b2b7f841"
+    },
+    {
+      "id": "BLD-910013",
+      "name": "Wildwood Lodge",
+      "rect": [
+        320,
+        320,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "8fc8fe0722b87aff7323f7a741c8d1f3aa6675ec87cbbfc1ceb74ae2331c47cd",
+      "source_render_sha256": "42cda0696b23e4f712c1dca84f886a66b851500ac1c04668830584ea63d5851a"
+    },
+    {
+      "id": "BLD-910014",
+      "name": "Solar Temple",
+      "rect": [
+        480,
+        320,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "afd014b3d9813b77b062ee2a2806c98aaecb8a65b7da8bbccb4ac18436063210",
+      "source_render_sha256": "6363beace552a16a334ec633d3476f254d89d26d3184aae0ef0d49bcbaf80749"
+    },
+    {
+      "id": "BLD-910015",
+      "name": "University of Applied Science",
+      "rect": [
+        640,
+        320,
+        160,
+        160
+      ],
+      "coverage_and_opaque_rgba_sha256": "00519f55859b0c39961218d91be8e3078d783018cda7084153c57af7ec74e9ef",
+      "source_render_sha256": "1f413a90411ec230df74a2879f4ec553baf2cb5782ed0141d05411e48cf02501"
+    }
+  ]
+}

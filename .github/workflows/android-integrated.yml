@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ORIGINAI_REF: '0a7eb56d4b4f0c1415020f26e7759e75a86a64ec'
+  ORIGINAI_REF: '755e27c80d099bd76c646f42335fc87c7633245d'
   NDK_REVISION: '28.2.13676358'
 
 jobs:
@@ -78,6 +78,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/integrated-reports" "$RUNNER_TEMP/integrated-apks"
           python3 world_generation/tools/test_integrated_android_apk_verifier.py
+          python3 world_generation/tools/test_integrated_android_smoke_helpers.py
           python3 world_generation/tools/stage_integrated_android.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --output "$RUNNER_TEMP/integrated-export"
           cp "$RUNNER_TEMP/integrated-export.manifest.json" "$RUNNER_TEMP/integrated-reports/stage-manifest.json"
       - name: Install pinned Rust targets, Android API24 NDK and exact Godot export SDK
@@ -158,7 +159,7 @@ jobs:
   native-android-api24:
     needs: integrated-build
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -191,7 +192,7 @@ jobs:
           ram-size: 3072M
           heap-size: 256M
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -partition-size 4096
           enable-hw-keyboard: true
           disable-animations: true
           script: python3 world_generation/tools/smoke_integrated_android.py --apk "$RUNNER_TEMP/integrated-apks/OriginFall-integrated-x86_64.apk" --static-report "$RUNNER_TEMP/integrated-apks/x86_64-static.json" --output "$RUNNER_TEMP/integrated-runtime"

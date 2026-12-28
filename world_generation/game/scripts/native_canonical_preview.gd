@@ -8,14 +8,21 @@ const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
+const NativeChunkStream=preload("res://game/scripts/native_chunk_stream.gd")
+const NativeManagementPanel=preload("res://game/scripts/native_management_panel.gd")
+const NativeTime=preload("res://game/scripts/native_time_controller.gd")
+const TIME_VIEW_INTERVAL:=0.25
 const CELL_M:=100.0
 const CHUNK_M:=3200.0
 const MAX_VISUALS:=8
 const TRAVEL_REPLIES:=["Unknown","Accepted","Refused: health","Refused: scarcity","Refused: weather","Refused: preference","Refused: no route"]
 const APPEARANCE_NAMESPACE:="originai-native-canonical"
 const TERRAIN_NAMES:=["Plains","Forest","Hills","Mountains","Rivers","Lakes","Wetlands","Desert","Coast"]
-const TERRAIN_COLORS:=[Color("#66845a"),Color("#304d38"),Color("#93815c"),Color("#686d78"),Color("#426f8b"),Color("#305d83"),Color("#536b60"),Color("#bc9d69"),Color("#8b9b83")]
 var session:=Session.new()
+var time_controller:=NativeTime.new()
+var _time_view_dirty:=false
+var _time_view_elapsed:=0.0
+var _leaving:=false
 var resolver:=Resolver.new()
 var presenter:=Presenter.new()
 var rows:Dictionary={}
@@ -23,7 +30,15 @@ var raw_rows:Dictionary={}
 var marker_nodes:Dictionary={}
 var visual_nodes:Dictionary={}
 var visual_jobs:Array[Dictionary]=[]
+var terrain_stream:=NativeChunkStream.new()
 var terrain_nodes:Dictionary={}
+var render_origin_cell:=Vector2i.ZERO
+var _camera_view_dirty:=false
+var _initial_focus_pending:=false
+var chunk_detail:Dictionary={}
+var _pending_chunk_detail:Variant=null
+var _chunk_detail_label:Label
+var management_panel:Control
 var selected_id:=""
 var inspect_close:=false
 var pending_step:=false
@@ -43,6 +58,10 @@ var _seed:LineEdit
 var _target_x:SpinBox
 var _target_y:SpinBox
 var _advance:Button
+var _time_toggle:Button
+var _time_speed:OptionButton
+var _time_caption:Label
+var _save_leave_button:Button
 var _suggest:Button
 var _save:Button
 var _inspect:Button
@@ -86,61 +105,137 @@ func _button(parent:Control,label:String,callback:Callable)->Button:
 func _build_ui()->void:
 	var layer:=CanvasLayer.new();add_child(layer)
 	var root:=Control.new();layer.add_child(root);root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.theme=UITheme.create(false,1.0)
-	var panel:=PanelContainer.new();root.add_child(panel);panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE);panel.offset_bottom=100
+	var panel:=PanelContainer.new();root.add_child(panel);panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE);panel.offset_bottom=176
 	var top:=VBoxContainer.new();panel.add_child(top)
 	var headline:=Label.new();headline.text="ORIGINFALL  •  NATIVE CANONICAL SETTLEMENT";top.add_child(headline)
 	var buttons:=HBoxContainer.new();top.add_child(buttons)
 	_seed=LineEdit.new();_seed.text="20261227";_seed.placeholder_text="World seed";_seed.custom_minimum_size.x=120;buttons.add_child(_seed)
-	_button(buttons,"New founders",func():start_world(_seed.text))
-	_advance=_button(buttons,"+1 day",func():advance_day())
+	var new_button:=_button(buttons,"New founders",func():start_world(_seed.text,true));new_button.name="NativeNewFounders"
+	new_button.tooltip_text="Start five founders with voluntary settlement and camp-reserve planning enabled. Disable either in Settlement policies."
 	_save=_button(buttons,"Save",func():save_world())
 	_button(buttons,"Load",func():load_world())
-	_button(buttons,"Overview",func():inspect_close=false;_follow_selected=true;_camera.size=220.0;refresh_visuals())
+	_button(buttons,"Overview",_overview)
 	_inspect=_button(buttons,"Inspect",func():inspect_close=true;_follow_selected=true;_camera.size=8.0;refresh_visuals())
 	_button(buttons,"Menu",_request_exit)
-	_leave_dialog=ConfirmationDialog.new();_leave_dialog.title="Return to menu?";_leave_dialog.dialog_text="Save the native settlement first if you wish to keep its current progress.";root.add_child(_leave_dialog);_leave_dialog.confirmed.connect(func():exit_requested.emit())
-	_status=Label.new();top.add_child(_status)
-	var side:=PanelContainer.new();root.add_child(side);side.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE);side.offset_left=-320;side.offset_top=105;side.offset_bottom=-10
-	var scroll:=ScrollContainer.new();scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;side.add_child(scroll)
-	var stack:=VBoxContainer.new();stack.custom_minimum_size.x=280;scroll.add_child(stack)
-	var title:=Label.new();title.text="Residents (native, visible cells)";stack.add_child(title)
-	_resident_list=ItemList.new();_resident_list.custom_minimum_size=Vector2(285,148);_resident_list.item_selected.connect(func(index:int):select_citizen(str(_resident_list.get_item_metadata(index))));stack.add_child(_resident_list)
-	_detail=Label.new();_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_detail.custom_minimum_size.x=270;stack.add_child(_detail)
-	var target:=HBoxContainer.new();stack.add_child(target)
+	var time_row:=HBoxContainer.new();time_row.name="NativeTimeControls";top.add_child(time_row)
+	_time_toggle=_button(time_row,"Play",_toggle_native_time);_time_toggle.name="NativeTimeToggle";_time_toggle.custom_minimum_size.x=82
+	_advance=_button(time_row,"+1 day",func():advance_day());_advance.name="NativeAdvanceDay";_advance.custom_minimum_size.x=112
+	_time_speed=OptionButton.new();_time_speed.name="NativeTimeSpeed";_time_speed.custom_minimum_size=Vector2(172,48)
+	_time_speed.tooltip_text="Target game-day requests per real second; native work may take longer."
+	for label in NativeTime.SPEED_LABELS:_time_speed.add_item(label)
+	_time_speed.select(time_controller.speed_index());_time_speed.item_selected.connect(_select_native_speed);time_row.add_child(_time_speed)
+	_time_caption=Label.new();_time_caption.name="NativeTimeCaption";_time_caption.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_time_caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;time_row.add_child(_time_caption)
+	_leave_dialog=ConfirmationDialog.new();_leave_dialog.title="Return to menu?";root.add_child(_leave_dialog)
+	_leave_dialog.get_ok_button().text="Leave without saving";_leave_dialog.confirmed.connect(_confirm_leave)
+	_save_leave_button=_leave_dialog.add_button("Save & leave",true,"save_leave")
+	_leave_dialog.custom_action.connect(func(action:StringName):
+		if action==&"save_leave":_save_and_leave())
+	_status=Label.new();_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;top.add_child(_status)
+	management_panel=NativeManagementPanel.new()
+	management_panel.configure(root,panel,func():
+		if session.last_state.is_empty():return {}
+		return {"day":session.last_state.day,"humans":session.last_state.humans,"visible":rows.size(),"sites":settlements.size()})
+	var stack:VBoxContainer=management_panel.page(0)
+	NativeManagementPanel.heading(stack,"Visible native residents")
+	NativeManagementPanel.hint(stack,"Choose a resident to inspect or suggest travel. The citizen may refuse.")
+	_resident_list=ItemList.new();_resident_list.custom_minimum_size=Vector2(0,184)
+	_resident_list.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_resident_list.add_theme_constant_override("v_separation",28)
+	_resident_list.item_selected.connect(func(index:int):select_citizen(str(_resident_list.get_item_metadata(index))));stack.add_child(_resident_list)
+	_detail=Label.new();_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_detail)
+	NativeManagementPanel.heading(stack,"Travel suggestion")
+	var target:=GridContainer.new();target.columns=2;stack.add_child(target)
 	for axis in ["X","Y"]:
-		var l:=Label.new();l.text=axis;target.add_child(l)
-		var box:=SpinBox.new();box.min_value=-32;box.max_value=31;box.step=1;box.custom_minimum_size.x=95;target.add_child(box)
+		var l:=Label.new();l.text="Target "+axis;target.add_child(l)
+		var box:=NativeManagementPanel.spin(target);box.min_value=-32;box.max_value=31;box.step=1
 		if axis=="X":_target_x=box
 		else:_target_y=box
 	_suggest=_button(stack,"Suggest travel (may refuse)",func():suggest_selected(Vector2i(int(_target_x.value),int(_target_y.value))))
-	_autonomy_box=CheckButton.new();_autonomy_box.text="Autonomous founding";stack.add_child(_autonomy_box);_autonomy_box.toggled.connect(toggle_settlement_autonomy)
-	_camp_box=CheckButton.new();_camp_box.text="Camp reserve planning";stack.add_child(_camp_box);_camp_box.toggled.connect(toggle_camp_provisioning)
-	_site_summary=Label.new();_site_summary.text="Native settlements unavailable";stack.add_child(_site_summary)
-	_site_list=OptionButton.new();stack.add_child(_site_list);_site_list.item_selected.connect(func(index:int):select_site(str(_site_list.get_item_metadata(index))))
+	stack=management_panel.page(1)
+	NativeManagementPanel.heading(stack,"Settlement policies")
+	NativeManagementPanel.hint(stack,"Founding, supply and construction proposals use actual native stocks and voluntary decisions.")
+	_autonomy_box=NativeManagementPanel.toggle(stack,"Autonomous founding");_autonomy_box.toggled.connect(toggle_settlement_autonomy)
+	_camp_box=NativeManagementPanel.toggle(stack,"Camp reserve planning");_camp_box.toggled.connect(toggle_camp_provisioning)
+	NativeManagementPanel.heading(stack,"Visible settlements")
+	_site_summary=Label.new();_site_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_site_summary.text="Native settlements unavailable";stack.add_child(_site_summary)
+	_site_list=NativeManagementPanel.option(stack);_site_list.item_selected.connect(func(index:int):select_site(str(_site_list.get_item_metadata(index))))
 	_site_detail=Label.new();_site_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stack.add_child(_site_detail)
+	NativeManagementPanel.heading(stack,"Supply proposal")
 	var supply_row:=HBoxContainer.new();stack.add_child(supply_row)
-	_resource_choice=OptionButton.new()
+	_resource_choice=NativeManagementPanel.option(supply_row)
 	for name in ["Food","Water","Wood","Stone","Fiber","Medicine"]:_resource_choice.add_item(name)
-	_resource_choice.select(2);supply_row.add_child(_resource_choice)
-	_supply_amount=SpinBox.new();_supply_amount.min_value=1;_supply_amount.max_value=100;_supply_amount.value=12;supply_row.add_child(_supply_amount)
+	_resource_choice.select(2)
+	_supply_amount=NativeManagementPanel.spin(supply_row);_supply_amount.min_value=1;_supply_amount.max_value=100;_supply_amount.value=12
 	_supply_button=_button(stack,"Request supplies",func():post_supply_selected(_resource_choice.selected,int(_supply_amount.value)))
-	_structure_choice=OptionButton.new();_structure_choice.add_item("Basic shelter");_structure_choice.add_item("Basic storage");stack.add_child(_structure_choice)
+	NativeManagementPanel.heading(stack,"Construction proposal")
+	_structure_choice=NativeManagementPanel.option(stack);_structure_choice.add_item("Basic shelter");_structure_choice.add_item("Basic storage")
 	_build_button=_button(stack,"Propose construction",func():propose_selected(_structure_choice.selected+1))
-	_notice=Label.new();_notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_notice.text="Native 100 m tile / 3.2 km terrain chunks. Shared-cell markers are not invented placements. Independent spherical map and workshop are inactive.";stack.add_child(_notice)
+	stack=management_panel.page(2)
+	NativeManagementPanel.heading(stack,"Native terrain")
+	NativeManagementPanel.hint(stack,"Move the camera to a location and inspect its current native terrain and available raw stock.")
+	_button(stack,"Inspect terrain here",inspect_chunk_here)
+	_chunk_detail_label=Label.new();_chunk_detail_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_chunk_detail_label.text="Inspect a native chunk for known terrain and stock.";stack.add_child(_chunk_detail_label)
+	_notice=NativeManagementPanel.hint(stack,"Native 100 m tile / 3.2 km chunk classes, streamed near camera. Flat visual surface, no native elevation data. Shared-cell markers are not invented placements. Spherical workshop inactive.")
 	_update_buttons()
 
 func _message(msg:String)->void:
 	last_status=msg
-	if _status!=null:
-		var p:=session.last_state
-		_status.text=msg if p.is_empty() else "Day %d  •  living humans %d  •  pending %d  |  %s"%[int(p.day),int(p.humans),int(p.pending_days),msg]
+	if _status!=null and _status.text!=msg:_status.text=msg
+	_update_time_caption()
+
+func _update_time_caption()->void:
+	if _time_caption==null:return
+	var c:=time_controller.snapshot()
+	var labels:={"inactive":"No world","paused":"Paused","running":"Playing","single_day":"Single day","blocked":"Blocked","ended":"Extinction"}
+	var text:=str(labels.get(c.mode,"Paused"))
+	if c.mode!="inactive":
+		text+=" • Completed day %d"%int(c.completed_day)
+		text+=" • pending day %d"%(int(c.completed_day)+1) if int(c.pending_days)>0 else " • no pending day"
+		var rendered:Variant=current_page.get("day")
+		if rendered==null:text+=" • view waiting"
+		elif int(rendered)!=int(c.completed_day) or int(c.pending_days)>0:text+=" • view day %d"%int(rendered)
+		text+=" • humans %d"%int(session.last_state.get("humans",0))
+		if c.mode=="blocked":text+=" • tap Play to retry"
+	if _time_caption.text!=text:_time_caption.text=text
+
+func _select_native_speed(index:int)->void:
+	if time_controller.set_speed(index):
+		_message("Target: "+NativeTime.SPEED_LABELS[index]+". Native days advance only after their work completes.")
+
+func _pause_native_time(refresh_view:bool=true)->void:
+	time_controller.pause()
+	if refresh_view and _time_view_dirty and not time_controller.pending():
+		_time_view_dirty=false;_refresh_complete()
+	_update_buttons()
+
+func _toggle_native_time()->void:
+	if time_controller.is_advancing():
+		_pause_native_time()
+		_message("Paused — pending native work is retained" if time_controller.pending() else "Native time paused")
+	elif time_controller.resume():
+		_message("Playing at target "+NativeTime.SPEED_LABELS[time_controller.speed_index()])
+	else:
+		_message("Time cannot play: "+str(time_controller.snapshot().error))
+	_update_buttons()
 
 func _update_buttons()->void:
 	if _advance==null:return
 	var active:=not session.last_state.is_empty()
-	var busy:bool=pending_step or (active and session.last_state.get("pending_days",0)>0)
-	_advance.disabled=not active or busy or session.last_state.get("game_over",false)
-	_save.disabled=not active
+	pending_step=active and int(session.last_state.get("pending_days",0))>0
+	var stale_view:bool=active and current_page.get("day",-1)!=session.last_state.get("day")
+	var busy:bool=pending_step or stale_view
+	var ended:bool=active and session.last_state.get("game_over",false) and not pending_step
+	_advance.disabled=not active or ended or time_controller.is_advancing() or _leaving
+	var advance_caption:="Finish day" if pending_step and not time_controller.is_advancing() else "+1 day"
+	if _advance.text!=advance_caption:_advance.text=advance_caption
+	var toggle_caption:="Pause" if time_controller.is_advancing() else "Play"
+	if _time_toggle.text!=toggle_caption:_time_toggle.text=toggle_caption
+	_time_toggle.disabled=not active or ended or _leaving
+	_time_speed.disabled=not active or ended or _leaving
+	_save.disabled=not active or _leaving
+	_update_time_caption()
 	_inspect.disabled=selected_id.is_empty()
 	_suggest.disabled=not active or busy or selected_id.is_empty()
 	if _autonomy_box!=null:
@@ -155,36 +250,143 @@ func _focus_camera(target:Vector3)->void:
 	var distance:=maxf(4.0,_camera.size*0.6)
 	_camera.position=target+Vector3(0,distance,distance)
 	_camera.look_at(target+Vector3(0,0.8,0))
+	_camera_view_dirty=true
+	if not session.last_state.is_empty():_plan_terrain()
 
-func start_world(seed:String)->Dictionary:
-	var result:=session.start(seed)
+func start_world(seed:String,enable_autonomous_camp:bool=false)->Dictionary:
+	var result:=session.start(seed,enable_autonomous_camp)
 	if not result.ok:
 		_message("Start failed: "+str(result));return result
+	time_controller.bind(session);_time_view_dirty=false;_time_view_elapsed=0.0
+	_reset_stream()
 	_refresh_complete()
+	if enable_autonomous_camp:_message("Five founders arrive without supplies • voluntary camp planning enabled")
 	return result
 
-func _material(color:Color)->StandardMaterial3D:
-	var material:=StandardMaterial3D.new();material.albedo_color=color;material.roughness=0.95;return material
+# Native integer cells remain authoritative. Only Godot scene coordinates rebase.
+func render_position(cell:Vector2i)->Vector3:
+	return native_position(cell-render_origin_cell)
+
+func camera_native_cell()->Vector2i:
+	return render_origin_cell+Vector2i(floori(_camera_focus.x/CELL_M),floori(_camera_focus.z/CELL_M))
+
+func _view_origin()->Vector2i:
+	var c:=camera_native_cell()
+	# Quantize camera queries on 16-cell centres; nearby camera motion does
+	# not churn an entire visible citizen page every frame.
+	var cx:=floori(float(c.x+8)/16.0)*16
+	var cy:=floori(float(c.y+8)/16.0)*16
+	return Vector2i(clampi(cx-32,-Session.CELL_LIMIT,Session.CELL_LIMIT-Session.VIEW_SIDE),clampi(cy-32,-Session.CELL_LIMIT,Session.CELL_LIMIT-Session.VIEW_SIDE))
+
+func _cell_in_page(cell:Vector2i)->bool:
+	var origin:Vector2i=current_page.get("origin",_view_origin())
+	return cell.x>=origin.x and cell.x<origin.x+Session.VIEW_SIDE and cell.y>=origin.y and cell.y<origin.y+Session.VIEW_SIDE
+
+func _rebase_for_cell(cell:Vector2i)->void:
+	var relative:=cell-render_origin_cell
+	if absi(relative.x)<64 and absi(relative.y)<64:return
+	var next:=Vector2i(floori(float(cell.x)/32.0)*32,floori(float(cell.y)/32.0)*32)
+	var delta:=next-render_origin_cell
+	if not terrain_stream.rebase(next):return
+	render_origin_cell=next
+	_camera_focus-=Vector3(float(delta.x)*CELL_M,0,float(delta.y)*CELL_M)
+	for key in marker_nodes:
+		if is_instance_valid(marker_nodes[key]):marker_nodes[key].position=render_position(key)+Vector3(0,3,0)
+	for id in visual_nodes:
+		if rows.has(id) and is_instance_valid(visual_nodes[id]):visual_nodes[id].position=render_position(rows[id].native_cell)
+	for id in site_markers:
+		if settlements.has(id) and is_instance_valid(site_markers[id]):site_markers[id].position=render_position(settlements[id].native_cell)+Vector3(0,6,0)
+
+func focus_native_cell(cell:Vector2i,follow:bool=false)->bool:
+	if cell.x< -Session.CELL_LIMIT or cell.x>=Session.CELL_LIMIT or cell.y< -Session.CELL_LIMIT or cell.y>=Session.CELL_LIMIT:return false
+	_follow_selected=follow
+	_rebase_for_cell(cell)
+	_focus_camera(render_position(cell))
+	return true
+
+func _plan_terrain()->bool:
+	if session.last_state.is_empty():return false
+	var rect:=get_viewport().get_visible_rect().size
+	var aspect:=rect.x/maxf(1.0,rect.y)
+	return terrain_stream.schedule(_camera_focus,_camera.size,aspect)
 
 func _load_terrain()->bool:
-	for node in terrain_nodes.values():
-		if is_instance_valid(node):
-			node.get_parent().remove_child(node);node.queue_free()
-	terrain_nodes.clear()
-	for y in [-1,0]:
-		for x in [-1,0]:
-			var chunk:=session.chunk(x,y)
-			if not chunk.ok or int(chunk.get("terrain",0))<1 or int(chunk.terrain)>TERRAIN_NAMES.size():return false
-			var tile:=MeshInstance3D.new();var mesh:=PlaneMesh.new();mesh.size=Vector2(CHUNK_M,CHUNK_M);tile.mesh=mesh
-			tile.material_override=_material(TERRAIN_COLORS[int(chunk.terrain)-1]);tile.position=Vector3((x+0.5)*CHUNK_M,-0.1,(y+0.5)*CHUNK_M)
-			tile.set_meta("native_chunk",Vector2i(x,y));tile.set_meta("native_terrain",int(chunk.terrain));tile.set_meta("native_travel_cost",int(chunk.travel_cost))
-			_terrain_root.add_child(tile);terrain_nodes[Vector2i(x,y)]=tile
-	return true
+	# Initial local view prepares four tiles synchronously as a bounded startup.
+	# Every subsequent camera/day stream processes at most one chunk per frame.
+	if not _plan_terrain():return false
+	var result:=terrain_stream.pump(true)
+	return result.ok and not terrain_nodes.is_empty()
+
+func _service_terrain()->void:
+	if session.last_state.is_empty() or session.last_state.get("pending_days",1)>0:return
+	var result:=terrain_stream.pump()
+	if result.get("loaded",0)>0 and not selected_id.is_empty():_refresh_details(false)
+	# An explicit terrain detail request shares the same single native chunk
+	# query per frame budget; do not duplicate the streaming query.
+	elif result.get("loaded",0)==0 and _pending_chunk_detail is Vector2i:
+		var c:Vector2i=_pending_chunk_detail;_pending_chunk_detail=null
+		chunk_detail=session.chunk(c.x,c.y)
+		_show_chunk_detail()
+
+func inspect_chunk_here()->void:
+	var cell:=camera_native_cell()
+	_pending_chunk_detail=Vector2i(floori(float(cell.x)/32.0),floori(float(cell.y)/32.0))
+	if _chunk_detail_label!=null:_chunk_detail_label.text="Waiting for completed-day native chunk receipt…"
+
+func _show_chunk_detail()->void:
+	if _chunk_detail_label==null:return
+	if not chunk_detail.get("ok",false):
+		_chunk_detail_label.text="Native chunk details unavailable.";return
+	var names:=["Food","Water","Wood","Stone","Fiber","Medicine"]
+	var rows_text:Array[String]=[]
+	for i in names.size():rows_text.append("%s %s/%s"%[names[i],chunk_detail.available[i],chunk_detail.capacity[i]])
+	var terrain:=int(chunk_detail.get("terrain",0))
+	if terrain<1 or terrain>TERRAIN_NAMES.size():
+		_chunk_detail_label.text="Unknown native terrain";return
+	var traversal:="impassable" if int(chunk_detail.travel_cost)==0 else str(int(chunk_detail.travel_cost))
+	var storm:="Storm proxy unavailable" if chunk_detail.get("storm_inundation")==null else "Native storm inundation proxy %d/3"%int(chunk_detail.storm_inundation)
+	_chunk_detail_label.text="%s chunk (%d,%d) • day %d
+Base travel cost: %s (weather excluded)
+%s
+Native integer game units (stock/capacity; not kg):
+%s"%[TERRAIN_NAMES[terrain-1],int(chunk_detail.x),int(chunk_detail.y),int(chunk_detail.day),traversal,storm,"
+".join(rows_text)]
+
+func _reset_stream()->void:
+	render_origin_cell=Vector2i.ZERO
+	current_page={}
+	_camera_focus=Vector3.ZERO
+	_follow_selected=true
+	_camera_view_dirty=true
+	chunk_detail.clear();_pending_chunk_detail=null
+	if _chunk_detail_label!=null:_chunk_detail_label.text="Inspect a native chunk for known terrain and stock."
+	terrain_stream.bind(_terrain_root,session,render_origin_cell)
+	terrain_nodes=terrain_stream.nodes
+	_focus_camera(Vector3.ZERO)
 
 func _refresh_complete()->bool:
 	if session.last_state.get("pending_days",1)>0:
 		pending_step=true;_update_buttons();return false
-	var page:=session.citizen_page()
+	pending_step=false
+	if _initial_focus_pending:
+		_initial_focus_pending=false
+		# Check known canonical founder identities directly. A restored actor
+		# may be many chunks away; never reset their actual position to origin.
+		for id in ["1","2","3","4","5"]:
+			var returning:=session.entity_stats(id)
+			if returning.ok and int(returning.life)==1:
+				selected_id=id
+				focus_native_cell(Vector2i(int(returning.cell_x),int(returning.cell_y)),true)
+				break
+	if chunk_detail.get("ok",false) and chunk_detail.get("day")!=session.last_state.get("day"):
+		_pending_chunk_detail=Vector2i(int(chunk_detail.x),int(chunk_detail.y))
+	# Follow actual native movement before querying a new completed-day view.
+	# The last rendered rectangle is not a limit on authoritative travel.
+	if _follow_selected and not selected_id.is_empty():
+		var tracked:=session.entity_stats(selected_id)
+		if tracked.ok and int(tracked.life)==1:
+			focus_native_cell(Vector2i(int(tracked.cell_x),int(tracked.cell_y)),true)
+	var page:=session.citizen_page("0",_view_origin())
 	if not page.ok:
 		_message("Native citizen page unavailable: "+str(page));return false
 	current_page=page.duplicate(true)
@@ -194,17 +396,21 @@ func _refresh_complete()->bool:
 	if not rows.has(selected_id):selected_id="" if rows.is_empty() else str(rows.keys()[0])
 	if terrain_nodes.is_empty() and not _load_terrain():
 		_message("Native terrain unavailable");return false
+	_plan_terrain()
 	_resident_list.clear()
 	for id in rows:
 		var r:Dictionary=rows[id];var raw:Dictionary=raw_rows[id]
 		var i:=_resident_list.add_item("%s  ·  %dy  ·  (%d,%d)"%[r.display_name,int(raw.age),r.native_cell.x,r.native_cell.y]);_resident_list.set_item_metadata(i,id)
 		if id==selected_id:_resident_list.select(i)
 	_refresh_details();refresh_visuals();_refresh_site_state()
+	_camera_view_dirty=current_page.get("origin")!=_view_origin()
+	_time_view_dirty=false;_time_view_elapsed=0.0
 	_message("Completed-day native view • %d represented, %d unsupported%s"%[rows.size(),page.unsupported.size()," • page limited" if page.next!="0" else ""])
 	_update_buttons();return true
 
-func _refresh_details()->void:
+func _refresh_details(update_target:bool=true)->void:
 	if _detail==null:return
+	if time_controller.pending() or current_page.get("day",-1)!=session.last_state.get("day",-2):return
 	if selected_id.is_empty() or not rows.has(selected_id):
 		_detail.text="No supported living citizen visible.";return
 	var r:Dictionary=rows[selected_id]
@@ -220,7 +426,10 @@ func _refresh_details()->void:
 		for item in stock.resources.rows:
 			if int(item.native_amount)>0:amounts.append("%s: %d"%[item.label,int(item.native_amount)])
 	_detail.text="%s\nID %s | Age %d | Health %d\nCell (%d, %d) — %s\nNative stock (game units): %s"%[r.display_name,selected_id,int(stock.age),int(stock.health),int(stock.cell_x),int(stock.cell_y),terrain,", ".join(amounts) if not amounts.is_empty() else "none"]
-	_target_x.value=r.native_cell.x;_target_y.value=r.native_cell.y
+	if update_target:
+		_target_x.min_value=maxi(-Session.CELL_LIMIT,r.native_cell.x-64);_target_x.max_value=mini(Session.CELL_LIMIT-1,r.native_cell.x+64)
+		_target_y.min_value=maxi(-Session.CELL_LIMIT,r.native_cell.y-64);_target_y.max_value=mini(Session.CELL_LIMIT-1,r.native_cell.y+64)
+		_target_x.value=r.native_cell.x;_target_y.value=r.native_cell.y
 
 func select_citizen(id:String)->bool:
 	if not rows.has(id):return false
@@ -245,14 +454,14 @@ func refresh_visuals()->void:
 		if not grouped.has(cell):grouped[cell]=[]
 		grouped[cell].append(id)
 	for cell in grouped:
-		var ids:Array=grouped[cell];var pos:=native_position(cell)
+		var ids:Array=grouped[cell];var pos:=render_position(cell)
 		var label:=Label3D.new();label.position=pos+Vector3(0,3,0);label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.pixel_size=0.06;label.outline_size=8;label.modulate=Color.WHITE
 		var names:Array[String]=[]
 		for id in ids:names.append(str(rows[id].display_name))
 		label.text=str(ids.size())+" • "+", ".join(names) if ids.size()>1 else names[0];label.set_meta("native_cell",cell);label.set_meta("entity_ids",ids.duplicate())
 		_citizens.add_child(label);marker_nodes[cell]=label
 	var ordered:Array=grouped.keys()
-	var focus:Vector2i=rows[selected_id].native_cell if rows.has(selected_id) else Vector2i.ZERO
+	var focus:Vector2i=rows[selected_id].native_cell if rows.has(selected_id) else camera_native_cell()
 	ordered.sort_custom(func(a:Vector2i,b:Vector2i)->bool:
 		var da:=a.distance_squared_to(focus);var db:=b.distance_squared_to(focus)
 		return da<db if da!=db else (a.y<b.y if a.y!=b.y else a.x<b.x))
@@ -261,7 +470,7 @@ func refresh_visuals()->void:
 		var recipe:=resolver.resolve(rows[id],APPEARANCE_NAMESPACE,"R0" if inspect_close else "R1")
 		if recipe.ok:
 			visual_jobs.append({"id":id,"cell":cell,"recipe":recipe})
-	if _follow_selected and rows.has(selected_id):_focus_camera(native_position(rows[selected_id].native_cell))
+	if _follow_selected and rows.has(selected_id):focus_native_cell(rows[selected_id].native_cell,true)
 
 func _service_visuals()->void:
 	if not presenter.pending.is_empty():
@@ -280,7 +489,7 @@ func _service_visuals()->void:
 		if made.get("reason","")=="Active citizen render budget reached":visual_jobs.push_front(job)
 		return
 	var actor:Node3D=made.actor
-	actor.position=native_position(job.cell);_citizens.add_child(actor);visual_nodes[job.id]=actor
+	actor.position=render_position(job.cell);_citizens.add_child(actor);visual_nodes[job.id]=actor
 	if actor.get_node_or_null("CitizenMotion") is AnimationPlayer:
 		var motion:AnimationPlayer=actor.get_node("CitizenMotion")
 		# Only play an explicitly authored idle clip if present, never invent walking.
@@ -288,25 +497,45 @@ func _service_visuals()->void:
 			if str(name).to_lower().contains("idle"):
 				motion.play(made.animation_map[name]);break
 
-func advance_day(budget:int=32)->Dictionary:
-	if pending_step:return {"ok":false,"reason":"Native day already pending"}
-	var result:=session.step(1,budget)
-	if result.ok:
-		pending_step=int(result.pending_days)>0
-		if not pending_step:_refresh_complete()
-		else:_message("Advancing native day in budgeted slices")
-	else:_message("Advance blocked: "+str(result))
-	_update_buttons();return result
+func _handle_native_time_result(result:Dictionary)->void:
+	if not result.get("performed",false):return
+	pending_step=time_controller.pending()
+	if not result.get("ok",false):
+		_message("Time stopped: "+str(result.get("reason","Native step failed")))
+	elif result.get("completed",false):
+		# At high target rates, coalesce costly citizen-model rebuilds. The
+		# displayed page is still an exact completed-day snapshot, labelled.
+		_time_view_dirty=true
+		if not time_controller.is_automatic():
+			_time_view_dirty=false;_refresh_complete()
+		else:_message("Completed native day; refreshing the view shortly")
+	else:_message("Working on pending native day — bounded slice %d"%int(result.get("work",0)))
+	_update_buttons()
 
-func _process(_delta:float)->void:
-	if pending_step:
-		var result:=session.step(0,32)
-		if not result.ok:
-			pending_step=false;_message("Native step blocked: "+str(result))
-		elif int(result.pending_days)==0:
-			pending_step=false;_refresh_complete()
-		_update_buttons()
+func advance_day(budget:int=32)->Dictionary:
+	# Legacy diagnostic callers may request up to the ABI limit (512);
+	# this mobile presentation still caps every slice at 32 work items.
+	if budget<1 or budget>Session.MAX_BUDGET or _leaving:return {"ok":false,"reason":"Invalid budget or leaving"}
+	var result:=time_controller.single_day(mini(budget,NativeTime.MAX_BUDGET))
+	if not result.get("ok",false) and not result.get("performed",false):_message("Advance blocked: "+str(result.get("reason","Unavailable")))
+	_handle_native_time_result(result)
+	return result
+
+func _process(delta:float)->void:
+	if _leaving:return
+	if is_finite(delta) and delta>=0:_time_view_elapsed=minf(TIME_VIEW_INTERVAL,_time_view_elapsed+minf(delta,TIME_VIEW_INTERVAL))
+	var result:=time_controller.tick(delta)
+	_handle_native_time_result(result)
+	if not session.last_state.is_empty() and session.last_state.get("pending_days",1)==0:
+		if _camera_view_dirty:
+			_camera_view_dirty=false
+			if current_page.get("origin")!=_view_origin():_refresh_complete()
+		if _time_view_dirty and (not time_controller.is_automatic() or _time_view_elapsed>=TIME_VIEW_INTERVAL):
+			_time_view_dirty=false
+			if not _refresh_complete():time_controller.pause()
+	_service_terrain()
 	_service_visuals()
+	_update_buttons()
 
 func suggest_selected(cell:Vector2i)->Dictionary:
 	var result:=session.offer_travel(selected_id,cell)
@@ -315,32 +544,60 @@ func suggest_selected(cell:Vector2i)->Dictionary:
 	return result
 
 func save_world(directory:String=ProjectSettings.globalize_path("user://native_canonical"))->Dictionary:
+	_pause_native_time(false)
+	if _leaving:return {"ok":false,"reason":"Already leaving"}
 	var r:=session.save_checkpoint(directory)
-	_message("Native checkpoint generation "+str(r.get("generation")) if r.ok else "Native checkpoint failed: "+str(r))
+	var state:=session.last_state
+	if r.get("ok",false) and (r.get("hash")!=state.get("hash") or r.get("day")!=state.get("day") or r.get("pending_days")!=state.get("pending_days")):
+		r={"ok":false,"reason":"Native checkpoint receipt mismatch"}
+	_message("Saved completed day %d%s; time paused"%[int(r.day)," with pending native work" if int(r.pending_days)>0 else ""] if r.ok else "Native checkpoint failed: "+str(r))
 	return r
 
 func load_world(directory:String=ProjectSettings.globalize_path("user://native_canonical"))->Dictionary:
+	_pause_native_time(false)
+	if _leaving:return {"ok":false,"reason":"Already leaving"}
 	var r:=session.load_checkpoint(directory)
 	if not r.ok:
-		_message("Native restore failed: "+str(r));return r
+		_message("Native restore failed; previous world paused: "+str(r));return r
+	time_controller.bind(session);_time_view_dirty=false;_time_view_elapsed=0.0
 	_free_visuals()
-	for n in terrain_nodes.values():
-		if is_instance_valid(n):
-			n.get_parent().remove_child(n);n.queue_free()
-	terrain_nodes.clear();rows.clear();raw_rows.clear();selected_id=""
+	rows.clear();raw_rows.clear();selected_id=""
+	_reset_stream()
+	_initial_focus_pending=true
 	for marker in site_markers.values():
 		if is_instance_valid(marker):marker.get_parent().remove_child(marker);marker.queue_free()
 	site_markers.clear();settlements.clear();selected_site_id="";_tracked_task=""
-	_resident_list.clear();_detail.text=""
+	_resident_list.clear();_detail.text="";_site_list.clear();_site_detail.text="";_site_summary.text="Awaiting completed native day"
 	pending_step=int(session.last_state.pending_days)>0
 	if not pending_step:_refresh_complete()
-	else:_message("Restored pending native day; resuming")
+	else:_message("Restored pending native day, paused — Finish day or Play to resume")
 	_update_buttons();return r
 
 
-func _request_exit()->void:
-	if is_instance_valid(_leave_dialog):
+func _overview()->void:
+	inspect_close=false;_follow_selected=true;_camera.size=220.0;refresh_visuals()
+	if selected_id.is_empty():focus_native_cell(Vector2i.ZERO)
+		
+func _confirm_leave()->void:
+	if _leaving:return
+	_pause_native_time(false);_leaving=true
+	exit_requested.emit()
+
+func _save_and_leave(directory:String=ProjectSettings.globalize_path("user://native_canonical"))->void:
+	var r:=save_world(directory)
+	if r.get("ok",false):
+		_leave_dialog.hide();_confirm_leave()
+	else:
+		_leave_dialog.dialog_text="Checkpoint failed. Your native world is still open and paused. Retry saving or cancel."
 		_leave_dialog.popup_centered()
+
+func _request_exit()->void:
+	if not is_instance_valid(_leave_dialog) or _leaving:return
+	_pause_native_time(false)
+	var c:=time_controller.snapshot()
+	_save_leave_button.disabled=c.mode=="inactive"
+	_leave_dialog.dialog_text="No native world is active." if c.mode=="inactive" else "Completed day %d%s. Save & leave preserves the exact native checkpoint. Leave without saving discards changes since the last checkpoint."%[int(c.completed_day)," (next day pending)" if int(c.pending_days)>0 else ""]
+	_leave_dialog.popup_centered()
 
 func _input(event:InputEvent)->void:
 	_gestures.observe(event)
@@ -354,7 +611,7 @@ func _unhandled_input(event:InputEvent)->void:
 		var nearest:=""
 		var distance:=30.0
 		for id in rows:
-			var pos:=native_position(rows[id].native_cell)
+			var pos:=render_position(rows[id].native_cell)
 			if _camera.is_position_behind(pos):continue
 			var d:=_camera.unproject_position(pos).distance_to(gesture.tap)
 			if d<distance or (is_equal_approx(d,distance) and (nearest.is_empty() or str(id)<nearest)):
@@ -367,15 +624,18 @@ func _unhandled_input(event:InputEvent)->void:
 	var old:=_camera.size
 	_camera.size=clampf(old*factor,8.0,1800.0)
 	var metres_per_screen_pixel:float=(old+_camera.size)*0.5/maxf(1.0,get_viewport().get_visible_rect().size.y)
-	_camera_focus.x=clampf(_camera_focus.x-clampf(pan.x,-4096,4096)*metres_per_screen_pixel,-3200.0,3200.0)
-	_camera_focus.z=clampf(_camera_focus.z-clampf(pan.y,-4096,4096)*metres_per_screen_pixel,-3200.0,3200.0)
+	_camera_focus.x=clampf(_camera_focus.x-clampf(pan.x,-4096,4096)*metres_per_screen_pixel,float(-Session.CELL_LIMIT-render_origin_cell.x)*CELL_M,float(Session.CELL_LIMIT-render_origin_cell.x)*CELL_M-1.0)
+	_camera_focus.z=clampf(_camera_focus.z-clampf(pan.y,-4096,4096)*metres_per_screen_pixel,float(-Session.CELL_LIMIT-render_origin_cell.y)*CELL_M,float(Session.CELL_LIMIT-render_origin_cell.y)*CELL_M-1.0)
 	if pan!=Vector2.ZERO:_follow_selected=false
+	_rebase_for_cell(camera_native_cell())
 	_focus_camera(_camera_focus)
 	if inspect_close and (not _follow_selected or _camera.size>14.0):
 		inspect_close=false;refresh_visuals()
 
 func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:_gestures.reset(true)
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED] and time_controller.is_active():
+		_pause_native_time(false);_message("Native time paused for application background")
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST:_request_exit()
 func _resource_text(items:Array)->String:
 	var values:Array[String]=[]
@@ -405,8 +665,8 @@ func _refresh_site_state()->void:
 	site_markers.clear()
 	for id in settlements:
 		var row:Dictionary=settlements[id];var cell:Vector2i=row.native_cell
-		if cell.x<-32 or cell.x>31 or cell.y<-32 or cell.y>31:continue
-		var marker:=Label3D.new();marker.position=native_position(cell)+Vector3(0,6,0);marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED;marker.pixel_size=0.08
+		if not _cell_in_page(cell):continue
+		var marker:=Label3D.new();marker.position=render_position(cell)+Vector3(0,6,0);marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED;marker.pixel_size=0.08
 		marker.modulate=Color("#f1d5a1");marker.outline_size=8
 		marker.text="%s • %s"%[row.name,"shelter built" if row.shelter else ("project %d/%d"%[int(row.work),int(row.required)] if row.project>0 else "camp")]
 		marker.set_meta("native_settlement_id",id);_citizens.add_child(marker);site_markers[id]=marker
@@ -461,4 +721,6 @@ func _exit_tree()->void:
 			ResourceLoader.load_threaded_get(path)
 		presenter.pending=""
 	presenter.clear_cache()
+	terrain_stream.release_tree()
+	time_controller.bind(null)
 	session=null
