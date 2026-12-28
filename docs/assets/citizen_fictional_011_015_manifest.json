@@ -1,0 +1,1457 @@
+{
+  "schema": 1,
+  "asset_category": "character_visual_archetypes",
+  "stage_scope": [
+    "adult",
+    "child"
+  ],
+  "species_ids": [
+    "SPC-000011",
+    "SPC-000012",
+    "SPC-000013",
+    "SPC-000014",
+    "SPC-000015"
+  ],
+  "models": [
+    {
+      "id": "CIT-SPC-000011-adult-male-01",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000011-adult-male-01",
+      "r1_node": "CIT-SPC-000011-adult-male-01__R1",
+      "r0_mesh": "CIT-SPC-000011-adult-male-01__R0__mesh",
+      "r0_triangles": 1456,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-adult-male-01__idle",
+        "CIT-SPC-000011-adult-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "insulated-cowl"
+      ],
+      "height_m": 1.923,
+      "geometry_sha256": "403ce6118dcf862588431db2bfa977e1c4e4ceeecc890e53746351f657de6aa7",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000011-adult-male-02",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000011-adult-male-02",
+      "r1_node": "CIT-SPC-000011-adult-male-02__R1",
+      "r0_mesh": "CIT-SPC-000011-adult-male-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-adult-male-02__idle",
+        "CIT-SPC-000011-adult-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "insulated-cowl"
+      ],
+      "height_m": 2.04,
+      "geometry_sha256": "11e001170e7e40008ba04d8091834996b910cd126c509c50144786505bc7a7ab",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000011-adult-female-01",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000011-adult-female-01",
+      "r1_node": "CIT-SPC-000011-adult-female-01__R1",
+      "r0_mesh": "CIT-SPC-000011-adult-female-01__R0__mesh",
+      "r0_triangles": 1456,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-adult-female-01__idle",
+        "CIT-SPC-000011-adult-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "insulated-cowl"
+      ],
+      "height_m": 1.846,
+      "geometry_sha256": "7308e32921c5af83b63329a12a54432eca242add62088789b6baa20dc37ec2af",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000011-adult-female-02",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000011-adult-female-02",
+      "r1_node": "CIT-SPC-000011-adult-female-02__R1",
+      "r0_mesh": "CIT-SPC-000011-adult-female-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-adult-female-02__idle",
+        "CIT-SPC-000011-adult-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "insulated-cowl"
+      ],
+      "height_m": 1.959,
+      "geometry_sha256": "2a6221e9660304000124bbb453cbe42a8cdf79e0ba567318334b3b8edcf92e57",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000011-child-male-01",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000011-child-male-01",
+      "r1_node": "CIT-SPC-000011-child-male-01__R1",
+      "r0_mesh": "CIT-SPC-000011-child-male-01__R0__mesh",
+      "r0_triangles": 1456,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-child-male-01__idle",
+        "CIT-SPC-000011-child-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "insulated-cowl"
+      ],
+      "height_m": 1.25,
+      "geometry_sha256": "8d2dc6050f934c2d22e676e0b3782b5eacbb03e1032d28e0c8c06543d8669d21",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000011-child-male-02",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000011-child-male-02",
+      "r1_node": "CIT-SPC-000011-child-male-02__R1",
+      "r0_mesh": "CIT-SPC-000011-child-male-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-child-male-02__idle",
+        "CIT-SPC-000011-child-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "insulated-cowl"
+      ],
+      "height_m": 1.327,
+      "geometry_sha256": "d8a7489c1e6845708c6c1c6cb43d771b5de6233b3acdde962184d30dc513275e",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000011-child-female-01",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000011-child-female-01",
+      "r1_node": "CIT-SPC-000011-child-female-01__R1",
+      "r0_mesh": "CIT-SPC-000011-child-female-01__R0__mesh",
+      "r0_triangles": 1456,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-child-female-01__idle",
+        "CIT-SPC-000011-child-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "insulated-cowl"
+      ],
+      "height_m": 1.189,
+      "geometry_sha256": "810a23cb96c342a52ecd6b491d2634e7a062872263f5511b0818b080db80ad86",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000011-child-female-02",
+      "species_id": "SPC-000011",
+      "species": "Frostbound",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000011-child-female-02",
+      "r1_node": "CIT-SPC-000011-child-female-02__R1",
+      "r0_mesh": "CIT-SPC-000011-child-female-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000011-child-female-02__idle",
+        "CIT-SPC-000011-child-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "insulated-cowl"
+      ],
+      "height_m": 1.262,
+      "geometry_sha256": "2f3ff877d337759e372f60eed76a626c535f84148d842db97a5df4d8ee65a9e8",
+      "runtime_path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000011_citizens.blend",
+      "runtime_sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+      "source_sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20"
+    },
+    {
+      "id": "CIT-SPC-000012-adult-male-01",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000012-adult-male-01",
+      "r1_node": "CIT-SPC-000012-adult-male-01__R1",
+      "r0_mesh": "CIT-SPC-000012-adult-male-01__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-adult-male-01__idle",
+        "CIT-SPC-000012-adult-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "feather-crest"
+      ],
+      "height_m": 1.807,
+      "geometry_sha256": "b072fb06dfbf33634a08dae98314c8bfc8b97fe3d276c6838a65a017f059fe78",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000012-adult-male-02",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000012-adult-male-02",
+      "r1_node": "CIT-SPC-000012-adult-male-02__R1",
+      "r0_mesh": "CIT-SPC-000012-adult-male-02__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-adult-male-02__idle",
+        "CIT-SPC-000012-adult-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "feather-crest"
+      ],
+      "height_m": 1.918,
+      "geometry_sha256": "f4f9f4355745b3bbb512f04aedbb1fbff345836a8d332b51949ce32154c0b342",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000012-adult-female-01",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000012-adult-female-01",
+      "r1_node": "CIT-SPC-000012-adult-female-01__R1",
+      "r0_mesh": "CIT-SPC-000012-adult-female-01__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-adult-female-01__idle",
+        "CIT-SPC-000012-adult-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "feather-crest"
+      ],
+      "height_m": 1.735,
+      "geometry_sha256": "98899ffc78cd074a4df9b86f7b0ed2b2cd3d04a12baeca8fa1267a00b3f67919",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000012-adult-female-02",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000012-adult-female-02",
+      "r1_node": "CIT-SPC-000012-adult-female-02__R1",
+      "r0_mesh": "CIT-SPC-000012-adult-female-02__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-adult-female-02__idle",
+        "CIT-SPC-000012-adult-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "feather-crest"
+      ],
+      "height_m": 1.841,
+      "geometry_sha256": "46b53a985e791ad8407027947576ed50badd8a8848a9594d142620768fad15b4",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000012-child-male-01",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000012-child-male-01",
+      "r1_node": "CIT-SPC-000012-child-male-01__R1",
+      "r0_mesh": "CIT-SPC-000012-child-male-01__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-child-male-01__idle",
+        "CIT-SPC-000012-child-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "feather-crest"
+      ],
+      "height_m": 1.175,
+      "geometry_sha256": "df006b64074a452c223bdd049444cf098c9cf4568c889c6395435c1621d85596",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000012-child-male-02",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000012-child-male-02",
+      "r1_node": "CIT-SPC-000012-child-male-02__R1",
+      "r0_mesh": "CIT-SPC-000012-child-male-02__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-child-male-02__idle",
+        "CIT-SPC-000012-child-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "feather-crest"
+      ],
+      "height_m": 1.247,
+      "geometry_sha256": "2b201c33e8483e0e5e7701fa909bb339e9e73a387b19e9019dcd0b4a19bbb5b5",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000012-child-female-01",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000012-child-female-01",
+      "r1_node": "CIT-SPC-000012-child-female-01__R1",
+      "r0_mesh": "CIT-SPC-000012-child-female-01__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-child-female-01__idle",
+        "CIT-SPC-000012-child-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "feather-crest"
+      ],
+      "height_m": 1.118,
+      "geometry_sha256": "a994734a4a87db7f7271ed2bba0e577f0aaa8489ad986712a3123b584d300487",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000012-child-female-02",
+      "species_id": "SPC-000012",
+      "species": "Aerie",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000012-child-female-02",
+      "r1_node": "CIT-SPC-000012-child-female-02__R1",
+      "r0_mesh": "CIT-SPC-000012-child-female-02__R0__mesh",
+      "r0_triangles": 1428,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000012-child-female-02__idle",
+        "CIT-SPC-000012-child-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "feather-crest"
+      ],
+      "height_m": 1.186,
+      "geometry_sha256": "eb1fd6b49613740b4aa1db32b6b9eda65209bd2a964c5ec3951e9ee3185d867b",
+      "runtime_path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000012_citizens.blend",
+      "runtime_sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+      "source_sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358"
+    },
+    {
+      "id": "CIT-SPC-000013-adult-male-01",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000013-adult-male-01",
+      "r1_node": "CIT-SPC-000013-adult-male-01__R1",
+      "r0_mesh": "CIT-SPC-000013-adult-male-01__R0__mesh",
+      "r0_triangles": 1452,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-adult-male-01__idle",
+        "CIT-SPC-000013-adult-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "light-shield"
+      ],
+      "height_m": 1.716,
+      "geometry_sha256": "f1ab4d7e8e0815317d4116001db60268ed0f1f3cd477eff1d4bfdcf3cb95f505",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000013-adult-male-02",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000013-adult-male-02",
+      "r1_node": "CIT-SPC-000013-adult-male-02__R1",
+      "r0_mesh": "CIT-SPC-000013-adult-male-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-adult-male-02__idle",
+        "CIT-SPC-000013-adult-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "light-shield"
+      ],
+      "height_m": 1.821,
+      "geometry_sha256": "bcbf9fb49517f1d455ee8e7d6929496d40073e5fa54afeb474c15602d76b7d17",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000013-adult-female-01",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000013-adult-female-01",
+      "r1_node": "CIT-SPC-000013-adult-female-01__R1",
+      "r0_mesh": "CIT-SPC-000013-adult-female-01__R0__mesh",
+      "r0_triangles": 1452,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-adult-female-01__idle",
+        "CIT-SPC-000013-adult-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "light-shield"
+      ],
+      "height_m": 1.648,
+      "geometry_sha256": "f6034dcc0425ef5e2e8a806dd3eb2df6691eea5e1b5b4eb3dc7e59259f33f89e",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000013-adult-female-02",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000013-adult-female-02",
+      "r1_node": "CIT-SPC-000013-adult-female-02__R1",
+      "r0_mesh": "CIT-SPC-000013-adult-female-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-adult-female-02__idle",
+        "CIT-SPC-000013-adult-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "light-shield"
+      ],
+      "height_m": 1.749,
+      "geometry_sha256": "ab7160fc70b386702ff855c9b37a6f0f2ca69b81f66a3d65227d35f6445e007c",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000013-child-male-01",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000013-child-male-01",
+      "r1_node": "CIT-SPC-000013-child-male-01__R1",
+      "r0_mesh": "CIT-SPC-000013-child-male-01__R0__mesh",
+      "r0_triangles": 1452,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-child-male-01__idle",
+        "CIT-SPC-000013-child-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "light-shield"
+      ],
+      "height_m": 1.116,
+      "geometry_sha256": "4087390e5cd920eb6b89548e064071cf074e0c4957520485098917fe9fd43e94",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000013-child-male-02",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000013-child-male-02",
+      "r1_node": "CIT-SPC-000013-child-male-02__R1",
+      "r0_mesh": "CIT-SPC-000013-child-male-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-child-male-02__idle",
+        "CIT-SPC-000013-child-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "light-shield"
+      ],
+      "height_m": 1.184,
+      "geometry_sha256": "c9db1b32719c2d8da4c9e8f6a9fcf332e12504246adfb4c5e34b59fda6261210",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000013-child-female-01",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000013-child-female-01",
+      "r1_node": "CIT-SPC-000013-child-female-01__R1",
+      "r0_mesh": "CIT-SPC-000013-child-female-01__R0__mesh",
+      "r0_triangles": 1452,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-child-female-01__idle",
+        "CIT-SPC-000013-child-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "light-shield"
+      ],
+      "height_m": 1.061,
+      "geometry_sha256": "ed14960e2fc96710728b7c1ae12448da38eb031f1a7d9044d64ba1a1237e8b7d",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000013-child-female-02",
+      "species_id": "SPC-000013",
+      "species": "Noctari",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000013-child-female-02",
+      "r1_node": "CIT-SPC-000013-child-female-02__R1",
+      "r0_mesh": "CIT-SPC-000013-child-female-02__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 470,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000013-child-female-02__idle",
+        "CIT-SPC-000013-child-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "light-shield"
+      ],
+      "height_m": 1.126,
+      "geometry_sha256": "f702f97661bd666f95b82ba00ed902f29f72deec7a3c926b2b9881ca003860b6",
+      "runtime_path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000013_citizens.blend",
+      "runtime_sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+      "source_sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a"
+    },
+    {
+      "id": "CIT-SPC-000014-adult-male-01",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000014-adult-male-01",
+      "r1_node": "CIT-SPC-000014-adult-male-01__R1",
+      "r0_mesh": "CIT-SPC-000014-adult-male-01__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-adult-male-01__idle",
+        "CIT-SPC-000014-adult-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.748,
+      "geometry_sha256": "a6daa764edccbff5a2851d3e60feb40a95ce5b15df8d700ac0af221b88f3e294",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000014-adult-male-02",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000014-adult-male-02",
+      "r1_node": "CIT-SPC-000014-adult-male-02__R1",
+      "r0_mesh": "CIT-SPC-000014-adult-male-02__R0__mesh",
+      "r0_triangles": 1438,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-adult-male-02__idle",
+        "CIT-SPC-000014-adult-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.855,
+      "geometry_sha256": "50b8b6cea1d0eba0f6efe4fdb1338daea93743978c77b12f1526589a56d6693e",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000014-adult-female-01",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000014-adult-female-01",
+      "r1_node": "CIT-SPC-000014-adult-female-01__R1",
+      "r0_mesh": "CIT-SPC-000014-adult-female-01__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-adult-female-01__idle",
+        "CIT-SPC-000014-adult-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.678,
+      "geometry_sha256": "7eea3bb8d2caeba796f6099989cbd7badab1b9733a43e1b4c07eeba56827810c",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000014-adult-female-02",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000014-adult-female-02",
+      "r1_node": "CIT-SPC-000014-adult-female-02__R1",
+      "r0_mesh": "CIT-SPC-000014-adult-female-02__R0__mesh",
+      "r0_triangles": 1438,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-adult-female-02__idle",
+        "CIT-SPC-000014-adult-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.781,
+      "geometry_sha256": "962c9daecfb5f258f5b71698f739a519304a902fd2df8f8b77125fea217bbfd0",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000014-child-male-01",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000014-child-male-01",
+      "r1_node": "CIT-SPC-000014-child-male-01__R1",
+      "r0_mesh": "CIT-SPC-000014-child-male-01__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-child-male-01__idle",
+        "CIT-SPC-000014-child-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.136,
+      "geometry_sha256": "2ba97908bfed628f1310eac4b35f7ebc60fa11c2120ee98b4a5d0f3101edeb5d",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000014-child-male-02",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000014-child-male-02",
+      "r1_node": "CIT-SPC-000014-child-male-02__R1",
+      "r0_mesh": "CIT-SPC-000014-child-male-02__R0__mesh",
+      "r0_triangles": 1438,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-child-male-02__idle",
+        "CIT-SPC-000014-child-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.206,
+      "geometry_sha256": "5dcd138f7194a13a2bf4836bc54a23b76f71c5e0ba8faf424c77cf126cb2b0d7",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000014-child-female-01",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000014-child-female-01",
+      "r1_node": "CIT-SPC-000014-child-female-01__R1",
+      "r0_mesh": "CIT-SPC-000014-child-female-01__R0__mesh",
+      "r0_triangles": 1440,
+      "r1_triangles": 474,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-child-female-01__idle",
+        "CIT-SPC-000014-child-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.081,
+      "geometry_sha256": "fce209316b34ba171aebc7c7f72b7bd4e604ef49a5486a960bfe252650e6ebe7",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000014-child-female-02",
+      "species_id": "SPC-000014",
+      "species": "Verdant Mycari",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000014-child-female-02",
+      "r1_node": "CIT-SPC-000014-child-female-02__R1",
+      "r0_mesh": "CIT-SPC-000014-child-female-02__R0__mesh",
+      "r0_triangles": 1438,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000014-child-female-02__idle",
+        "CIT-SPC-000014-child-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "symbiotic-mantle"
+      ],
+      "height_m": 1.147,
+      "geometry_sha256": "8122fd17286e478c7b877696a6fd218bf21cf289dcabd05608ef1ec659bf9e56",
+      "runtime_path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000014_citizens.blend",
+      "runtime_sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+      "source_sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4"
+    },
+    {
+      "id": "CIT-SPC-000015-adult-male-01",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000015-adult-male-01",
+      "r1_node": "CIT-SPC-000015-adult-male-01__R1",
+      "r0_mesh": "CIT-SPC-000015-adult-male-01__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-adult-male-01__idle",
+        "CIT-SPC-000015-adult-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "travel-padded"
+      ],
+      "height_m": 1.853,
+      "geometry_sha256": "e336efd4cd600b27ddefaf5cc66e71f100d50353d99f2dd314ec3ccf7a4860f1",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    },
+    {
+      "id": "CIT-SPC-000015-adult-male-02",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000015-adult-male-02",
+      "r1_node": "CIT-SPC-000015-adult-male-02__R1",
+      "r0_mesh": "CIT-SPC-000015-adult-male-02__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-adult-male-02__idle",
+        "CIT-SPC-000015-adult-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "travel-padded"
+      ],
+      "height_m": 1.966,
+      "geometry_sha256": "66e09cc083de01a1b8e1a9fe62ba181c7fbc6f3259b4cf809911bb9c66c34eab",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    },
+    {
+      "id": "CIT-SPC-000015-adult-female-01",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000015-adult-female-01",
+      "r1_node": "CIT-SPC-000015-adult-female-01__R1",
+      "r0_mesh": "CIT-SPC-000015-adult-female-01__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-adult-female-01__idle",
+        "CIT-SPC-000015-adult-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "travel-padded"
+      ],
+      "height_m": 1.779,
+      "geometry_sha256": "3ba3209d0efe3ca8bf18af3e8ad3f570ef01bd1cf77d90051de02b7d6cda3d7e",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    },
+    {
+      "id": "CIT-SPC-000015-adult-female-02",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000015-adult-female-02",
+      "r1_node": "CIT-SPC-000015-adult-female-02__R1",
+      "r0_mesh": "CIT-SPC-000015-adult-female-02__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-adult-female-02__idle",
+        "CIT-SPC-000015-adult-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "travel-padded"
+      ],
+      "height_m": 1.888,
+      "geometry_sha256": "8cab61a79fbe580a77f5eba14785d3534fd02cab849fe86202f8b14e50571ac8",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    },
+    {
+      "id": "CIT-SPC-000015-child-male-01",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000015-child-male-01",
+      "r1_node": "CIT-SPC-000015-child-male-01__R1",
+      "r0_mesh": "CIT-SPC-000015-child-male-01__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-child-male-01__idle",
+        "CIT-SPC-000015-child-male-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "travel-padded"
+      ],
+      "height_m": 1.205,
+      "geometry_sha256": "2104916b55c22c5c9208a11e8434e771238254ca3581e23d4efba61bf9d643c7",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    },
+    {
+      "id": "CIT-SPC-000015-child-male-02",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000015-child-male-02",
+      "r1_node": "CIT-SPC-000015-child-male-02__R1",
+      "r0_mesh": "CIT-SPC-000015-child-male-02__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-child-male-02__idle",
+        "CIT-SPC-000015-child-male-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "travel-padded"
+      ],
+      "height_m": 1.278,
+      "geometry_sha256": "b08328f0c6c6da91a05997796102ed61b03a61689df35feb471c09382eefc7d1",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    },
+    {
+      "id": "CIT-SPC-000015-child-female-01",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "r0_node": "CIT-SPC-000015-child-female-01",
+      "r1_node": "CIT-SPC-000015-child-female-01__R1",
+      "r0_mesh": "CIT-SPC-000015-child-female-01__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-child-female-01__idle",
+        "CIT-SPC-000015-child-female-01__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "close-wrapped",
+        "travel-padded"
+      ],
+      "height_m": 1.146,
+      "geometry_sha256": "6e3cfd8c26491d1955cf117a456c4d1527466ddc39bb8221baca77e074048daf",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    },
+    {
+      "id": "CIT-SPC-000015-child-female-02",
+      "species_id": "SPC-000015",
+      "species": "Astral Nomads",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "r0_node": "CIT-SPC-000015-child-female-02",
+      "r1_node": "CIT-SPC-000015-child-female-02__R1",
+      "r0_mesh": "CIT-SPC-000015-child-female-02__R0__mesh",
+      "r0_triangles": 1492,
+      "r1_triangles": 472,
+      "materials": 1,
+      "bones": 18,
+      "animations": [
+        "idle",
+        "walk"
+      ],
+      "clip_names": [
+        "CIT-SPC-000015-child-female-02__idle",
+        "CIT-SPC-000015-child-female-02__walk"
+      ],
+      "material_names": [
+        "CitizenSharedVertexPalette"
+      ],
+      "variation_tags": [
+        "layered-outwear",
+        "travel-padded"
+      ],
+      "height_m": 1.216,
+      "geometry_sha256": "850860ee6035a4fe76bc9086745db1b7563f3077311cd2f69e96e2958e77d242",
+      "runtime_path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+      "source_path": "assets/blender/citizens/SPC-000015_citizens.blend",
+      "runtime_sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+      "source_sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96"
+    }
+  ]
+}

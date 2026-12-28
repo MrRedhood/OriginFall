@@ -1,0 +1,3534 @@
+{
+  "schema": 1,
+  "scope": "Original clothed hominin visual archetypes; no population or names authority.",
+  "records": [
+    {
+      "id": "CIT-SPC-000001-adult-male-01",
+      "species_id": "SPC-000001",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.685,
+      "body_frame": 0.11024,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-adult-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adult-male-01__R0",
+        "CIT-SPC-000001-adult-male-01__R1"
+      ],
+      "triangles": [
+        1262,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adult-male-01_woven_overgarment",
+        "CIT-SPC-000001-adult-male-01_skin",
+        "CIT-SPC-000001-adult-male-01_leather",
+        "CIT-SPC-000001-adult-male-01_trouser",
+        "CIT-SPC-000001-adult-male-01_hair",
+        "CIT-SPC-000001-adult-male-01_eye",
+        "CIT-SPC-000001-adult-male-01_iris",
+        "CIT-SPC-000001-adult-male-01_fastener",
+        "CIT-SPC-000001-adult-male-01_lip",
+        "CIT-SPC-000001-adult-male-01_cloth_seam",
+        "CIT-SPC-000001-adult-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-adult-male-01_skin",
+          "CIT-SPC-000001-adult-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-adult-male-01_hair",
+          "CIT-SPC-000001-adult-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-adult-male-01_woven_overgarment",
+          "CIT-SPC-000001-adult-male-01_trouser",
+          "CIT-SPC-000001-adult-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-adult-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
+      "sha256": "b3bbe57aba9838c33a725c955af4cdec0f28fef79d67adc10394408183744ac7",
+      "bytes": 107148,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "25df17e4557103ba6b9ab35456030e2c99bf590838c93ecb6a5d1338d55a7127",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-adult-male-02",
+      "species_id": "SPC-000001",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.8035,
+      "body_frame": 0.11685,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-adult-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adult-male-02__R0",
+        "CIT-SPC-000001-adult-male-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adult-male-02_woven_overgarment",
+        "CIT-SPC-000001-adult-male-02_skin",
+        "CIT-SPC-000001-adult-male-02_leather",
+        "CIT-SPC-000001-adult-male-02_trouser",
+        "CIT-SPC-000001-adult-male-02_hair",
+        "CIT-SPC-000001-adult-male-02_eye",
+        "CIT-SPC-000001-adult-male-02_iris",
+        "CIT-SPC-000001-adult-male-02_fastener",
+        "CIT-SPC-000001-adult-male-02_lip",
+        "CIT-SPC-000001-adult-male-02_cloth_seam",
+        "CIT-SPC-000001-adult-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-adult-male-02_skin",
+          "CIT-SPC-000001-adult-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-adult-male-02_hair",
+          "CIT-SPC-000001-adult-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-adult-male-02_woven_overgarment",
+          "CIT-SPC-000001-adult-male-02_trouser",
+          "CIT-SPC-000001-adult-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-adult-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-02.glb",
+      "sha256": "dd6c51527094c2b41bb9b3e03fa426e6005af5a1ffe9f7d0df05751950e049a2",
+      "bytes": 107376,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "126631254c3eb731a60b6c3a6691d81e89d892292f6a4aba3f34e0f5ec39689a",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-01",
+      "species_id": "SPC-000001",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.6028,
+      "body_frame": 0.106,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-adult-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adult-female-01__R0",
+        "CIT-SPC-000001-adult-female-01__R1"
+      ],
+      "triangles": [
+        1310,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adult-female-01_woven_overgarment",
+        "CIT-SPC-000001-adult-female-01_skin",
+        "CIT-SPC-000001-adult-female-01_leather",
+        "CIT-SPC-000001-adult-female-01_trouser",
+        "CIT-SPC-000001-adult-female-01_hair",
+        "CIT-SPC-000001-adult-female-01_eye",
+        "CIT-SPC-000001-adult-female-01_iris",
+        "CIT-SPC-000001-adult-female-01_fastener",
+        "CIT-SPC-000001-adult-female-01_lip",
+        "CIT-SPC-000001-adult-female-01_cloth_seam",
+        "CIT-SPC-000001-adult-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-adult-female-01_skin",
+          "CIT-SPC-000001-adult-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-adult-female-01_hair",
+          "CIT-SPC-000001-adult-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-adult-female-01_woven_overgarment",
+          "CIT-SPC-000001-adult-female-01_trouser",
+          "CIT-SPC-000001-adult-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-adult-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+      "sha256": "51a070eb4b65c797a2e461094f465f0011327b24746e6b2901ec2ed1a13b99e2",
+      "bytes": 108556,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "3e53922fd6586739833f423c2a6e2be40a10de20e20e1335ad626632408ff4d2",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-02",
+      "species_id": "SPC-000001",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.7155,
+      "body_frame": 0.11236,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-adult-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adult-female-02__R0",
+        "CIT-SPC-000001-adult-female-02__R1"
+      ],
+      "triangles": [
+        1238,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adult-female-02_woven_overgarment",
+        "CIT-SPC-000001-adult-female-02_skin",
+        "CIT-SPC-000001-adult-female-02_leather",
+        "CIT-SPC-000001-adult-female-02_trouser",
+        "CIT-SPC-000001-adult-female-02_hair",
+        "CIT-SPC-000001-adult-female-02_eye",
+        "CIT-SPC-000001-adult-female-02_iris",
+        "CIT-SPC-000001-adult-female-02_fastener",
+        "CIT-SPC-000001-adult-female-02_lip",
+        "CIT-SPC-000001-adult-female-02_cloth_seam",
+        "CIT-SPC-000001-adult-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-adult-female-02_skin",
+          "CIT-SPC-000001-adult-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-adult-female-02_hair",
+          "CIT-SPC-000001-adult-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-adult-female-02_woven_overgarment",
+          "CIT-SPC-000001-adult-female-02_trouser",
+          "CIT-SPC-000001-adult-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-adult-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+      "sha256": "1782e879bddee8a8f4611673ba2fc706e29398ea71be04f9355a0985c04868a8",
+      "bytes": 106672,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "9ac301a359409850b30f3a0626e3cff3a69b190283068b6618b72bfa2c12b949",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-03",
+      "species_id": "SPC-000001",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 3,
+      "height_m": 1.626,
+      "body_frame": 0.09964,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-adult-female-03__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adult-female-03__R0",
+        "CIT-SPC-000001-adult-female-03__R1"
+      ],
+      "triangles": [
+        1262,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adult-female-03_woven_overgarment",
+        "CIT-SPC-000001-adult-female-03_skin",
+        "CIT-SPC-000001-adult-female-03_leather",
+        "CIT-SPC-000001-adult-female-03_trouser",
+        "CIT-SPC-000001-adult-female-03_hair",
+        "CIT-SPC-000001-adult-female-03_eye",
+        "CIT-SPC-000001-adult-female-03_iris",
+        "CIT-SPC-000001-adult-female-03_fastener",
+        "CIT-SPC-000001-adult-female-03_lip",
+        "CIT-SPC-000001-adult-female-03_cloth_seam",
+        "CIT-SPC-000001-adult-female-03_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-adult-female-03_skin",
+          "CIT-SPC-000001-adult-female-03_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-adult-female-03_hair",
+          "CIT-SPC-000001-adult-female-03_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-adult-female-03_woven_overgarment",
+          "CIT-SPC-000001-adult-female-03_trouser",
+          "CIT-SPC-000001-adult-female-03_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-adult-female-03_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+      "sha256": "d62bde3b10594f70e0411c4ce166b2d587dd2b1e5f86e35292f5fede3497ad72",
+      "bytes": 106880,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "06b95ac9358b5df0bcce9bf50183bb1719ea914601471b978b51d0e5118674f9",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-adult-female-04",
+      "species_id": "SPC-000001",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 4,
+      "height_m": 1.7387,
+      "body_frame": 0.106,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-adult-female-04__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-adult-female-04__R0",
+        "CIT-SPC-000001-adult-female-04__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-adult-female-04_woven_overgarment",
+        "CIT-SPC-000001-adult-female-04_skin",
+        "CIT-SPC-000001-adult-female-04_leather",
+        "CIT-SPC-000001-adult-female-04_trouser",
+        "CIT-SPC-000001-adult-female-04_hair",
+        "CIT-SPC-000001-adult-female-04_eye",
+        "CIT-SPC-000001-adult-female-04_iris",
+        "CIT-SPC-000001-adult-female-04_fastener",
+        "CIT-SPC-000001-adult-female-04_lip",
+        "CIT-SPC-000001-adult-female-04_cloth_seam",
+        "CIT-SPC-000001-adult-female-04_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-adult-female-04_skin",
+          "CIT-SPC-000001-adult-female-04_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-adult-female-04_hair",
+          "CIT-SPC-000001-adult-female-04_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-adult-female-04_woven_overgarment",
+          "CIT-SPC-000001-adult-female-04_trouser",
+          "CIT-SPC-000001-adult-female-04_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-adult-female-04_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+      "sha256": "d07bca80162c0928d82fce88487fed4319b8ed6fe1601a2f2fd5aa7412bccd07",
+      "bytes": 107428,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "e79ac3b8cfbaa8512fd599f17662e72b1378f12a6543d5d3a854b16986efaf67",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-child-male-01",
+      "species_id": "SPC-000001",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.1205,
+      "body_frame": 0.098,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-child-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-child-male-01__R0",
+        "CIT-SPC-000001-child-male-01__R1"
+      ],
+      "triangles": [
+        1262,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-child-male-01_woven_overgarment",
+        "CIT-SPC-000001-child-male-01_skin",
+        "CIT-SPC-000001-child-male-01_leather",
+        "CIT-SPC-000001-child-male-01_trouser",
+        "CIT-SPC-000001-child-male-01_hair",
+        "CIT-SPC-000001-child-male-01_eye",
+        "CIT-SPC-000001-child-male-01_iris",
+        "CIT-SPC-000001-child-male-01_fastener",
+        "CIT-SPC-000001-child-male-01_lip",
+        "CIT-SPC-000001-child-male-01_cloth_seam",
+        "CIT-SPC-000001-child-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-child-male-01_skin",
+          "CIT-SPC-000001-child-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-child-male-01_hair",
+          "CIT-SPC-000001-child-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-child-male-01_woven_overgarment",
+          "CIT-SPC-000001-child-male-01_trouser",
+          "CIT-SPC-000001-child-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-child-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-male-01.glb",
+      "sha256": "ef9551e0755e1065e3d83701cf1444120cf6f77bec826e7cc15c047fda804523",
+      "bytes": 107012,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "da20953aac892d3f616dec4e3f16de8945fd01b0d2813064769d8597b7b1af8e",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-child-male-02",
+      "species_id": "SPC-000001",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.1542,
+      "body_frame": 0.10388,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-child-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-child-male-02__R0",
+        "CIT-SPC-000001-child-male-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-child-male-02_woven_overgarment",
+        "CIT-SPC-000001-child-male-02_skin",
+        "CIT-SPC-000001-child-male-02_leather",
+        "CIT-SPC-000001-child-male-02_trouser",
+        "CIT-SPC-000001-child-male-02_hair",
+        "CIT-SPC-000001-child-male-02_eye",
+        "CIT-SPC-000001-child-male-02_iris",
+        "CIT-SPC-000001-child-male-02_fastener",
+        "CIT-SPC-000001-child-male-02_lip",
+        "CIT-SPC-000001-child-male-02_cloth_seam",
+        "CIT-SPC-000001-child-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-child-male-02_skin",
+          "CIT-SPC-000001-child-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-child-male-02_hair",
+          "CIT-SPC-000001-child-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-child-male-02_woven_overgarment",
+          "CIT-SPC-000001-child-male-02_trouser",
+          "CIT-SPC-000001-child-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-child-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-male-02.glb",
+      "sha256": "f68b28ea14508059ffb42cf245eb0d714abe8d9db41c4d664e3974df2a00d5ff",
+      "bytes": 107312,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "beb7ecbc61084a5b26603973831ec892979e9be0d8477f5768845797056bbc6b",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-child-female-01",
+      "species_id": "SPC-000001",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.0659,
+      "body_frame": 0.098,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-child-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-child-female-01__R0",
+        "CIT-SPC-000001-child-female-01__R1"
+      ],
+      "triangles": [
+        1310,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-child-female-01_woven_overgarment",
+        "CIT-SPC-000001-child-female-01_skin",
+        "CIT-SPC-000001-child-female-01_leather",
+        "CIT-SPC-000001-child-female-01_trouser",
+        "CIT-SPC-000001-child-female-01_hair",
+        "CIT-SPC-000001-child-female-01_eye",
+        "CIT-SPC-000001-child-female-01_iris",
+        "CIT-SPC-000001-child-female-01_fastener",
+        "CIT-SPC-000001-child-female-01_lip",
+        "CIT-SPC-000001-child-female-01_cloth_seam",
+        "CIT-SPC-000001-child-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-child-female-01_skin",
+          "CIT-SPC-000001-child-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-child-female-01_hair",
+          "CIT-SPC-000001-child-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-child-female-01_woven_overgarment",
+          "CIT-SPC-000001-child-female-01_trouser",
+          "CIT-SPC-000001-child-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-child-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-female-01.glb",
+      "sha256": "1ea8e5f8ced2e312176c1216923f6d16f03a550281bea2e9a343fb3564b59280",
+      "bytes": 108520,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "522a8b5236b587d4e21a5894621fc1ef9ba248b7697e083742f6a87e182b973d",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000001-child-female-02",
+      "species_id": "SPC-000001",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.0979,
+      "body_frame": 0.10388,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000001-child-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000001-child-female-02__R0",
+        "CIT-SPC-000001-child-female-02__R1"
+      ],
+      "triangles": [
+        1238,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000001-child-female-02_woven_overgarment",
+        "CIT-SPC-000001-child-female-02_skin",
+        "CIT-SPC-000001-child-female-02_leather",
+        "CIT-SPC-000001-child-female-02_trouser",
+        "CIT-SPC-000001-child-female-02_hair",
+        "CIT-SPC-000001-child-female-02_eye",
+        "CIT-SPC-000001-child-female-02_iris",
+        "CIT-SPC-000001-child-female-02_fastener",
+        "CIT-SPC-000001-child-female-02_lip",
+        "CIT-SPC-000001-child-female-02_cloth_seam",
+        "CIT-SPC-000001-child-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000001-child-female-02_skin",
+          "CIT-SPC-000001-child-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000001-child-female-02_hair",
+          "CIT-SPC-000001-child-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000001-child-female-02_woven_overgarment",
+          "CIT-SPC-000001-child-female-02_trouser",
+          "CIT-SPC-000001-child-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000001-child-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000001.blend",
+      "runtime": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-female-02.glb",
+      "sha256": "1d6b466b5121a402402989c8f7004977fa910d5ead1140558d2483f491c3c34f",
+      "bytes": 106596,
+      "fictional_interpretation": false,
+      "r0_position_sha256": "24df30ca6d5bd08fb5f63732e93d16f0d81721e3f04bf5492f6cd4eadc062eb2",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-adult-male-01",
+      "species_id": "SPC-000002",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.6255,
+      "body_frame": 0.12457,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-adult-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-adult-male-01__R0",
+        "CIT-SPC-000002-adult-male-01__R1"
+      ],
+      "triangles": [
+        1310,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-adult-male-01_woven_overgarment",
+        "CIT-SPC-000002-adult-male-01_skin",
+        "CIT-SPC-000002-adult-male-01_leather",
+        "CIT-SPC-000002-adult-male-01_trouser",
+        "CIT-SPC-000002-adult-male-01_hair",
+        "CIT-SPC-000002-adult-male-01_eye",
+        "CIT-SPC-000002-adult-male-01_iris",
+        "CIT-SPC-000002-adult-male-01_fastener",
+        "CIT-SPC-000002-adult-male-01_lip",
+        "CIT-SPC-000002-adult-male-01_cloth_seam",
+        "CIT-SPC-000002-adult-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-adult-male-01_skin",
+          "CIT-SPC-000002-adult-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-adult-male-01_hair",
+          "CIT-SPC-000002-adult-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-adult-male-01_woven_overgarment",
+          "CIT-SPC-000002-adult-male-01_trouser",
+          "CIT-SPC-000002-adult-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-adult-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-male-01.glb",
+      "sha256": "9f3dd089e6ee00c342e6e77718cdd7199cf6dad7d544c44bcf823ce60ce07d62",
+      "bytes": 108608,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "a1cee77c0203cd75ba5049bf2116675f3207437efe8dd4ccbad56a9606e04808",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-adult-male-02",
+      "species_id": "SPC-000002",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.7398,
+      "body_frame": 0.13205,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-adult-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-adult-male-02__R0",
+        "CIT-SPC-000002-adult-male-02__R1"
+      ],
+      "triangles": [
+        1238,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-adult-male-02_woven_overgarment",
+        "CIT-SPC-000002-adult-male-02_skin",
+        "CIT-SPC-000002-adult-male-02_leather",
+        "CIT-SPC-000002-adult-male-02_trouser",
+        "CIT-SPC-000002-adult-male-02_hair",
+        "CIT-SPC-000002-adult-male-02_eye",
+        "CIT-SPC-000002-adult-male-02_iris",
+        "CIT-SPC-000002-adult-male-02_fastener",
+        "CIT-SPC-000002-adult-male-02_lip",
+        "CIT-SPC-000002-adult-male-02_cloth_seam",
+        "CIT-SPC-000002-adult-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-adult-male-02_skin",
+          "CIT-SPC-000002-adult-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-adult-male-02_hair",
+          "CIT-SPC-000002-adult-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-adult-male-02_woven_overgarment",
+          "CIT-SPC-000002-adult-male-02_trouser",
+          "CIT-SPC-000002-adult-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-adult-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-male-02.glb",
+      "sha256": "a8772f56ed3a88dc925548f30067b09e8c2f4fbec1e946a2090de18028a4ce5c",
+      "bytes": 106680,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "7a370be888e84c4b7cdccdcdd2590b224c5d9e05c178525ba6204b7e1333f796",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-adult-female-01",
+      "species_id": "SPC-000002",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.5462,
+      "body_frame": 0.11978,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-adult-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-adult-female-01__R0",
+        "CIT-SPC-000002-adult-female-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-adult-female-01_woven_overgarment",
+        "CIT-SPC-000002-adult-female-01_skin",
+        "CIT-SPC-000002-adult-female-01_leather",
+        "CIT-SPC-000002-adult-female-01_trouser",
+        "CIT-SPC-000002-adult-female-01_hair",
+        "CIT-SPC-000002-adult-female-01_eye",
+        "CIT-SPC-000002-adult-female-01_iris",
+        "CIT-SPC-000002-adult-female-01_fastener",
+        "CIT-SPC-000002-adult-female-01_lip",
+        "CIT-SPC-000002-adult-female-01_cloth_seam",
+        "CIT-SPC-000002-adult-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-adult-female-01_skin",
+          "CIT-SPC-000002-adult-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-adult-female-01_hair",
+          "CIT-SPC-000002-adult-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-adult-female-01_woven_overgarment",
+          "CIT-SPC-000002-adult-female-01_trouser",
+          "CIT-SPC-000002-adult-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-adult-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-female-01.glb",
+      "sha256": "d7e015a164b9c37e957585f395c21e0ff55b1a35a4ed3444cd06bd3e1e7cd101",
+      "bytes": 106628,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "825a93dd4934ec440f4d82560b561a5a40b2f14a698586cb0914b9663d8e8d26",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-adult-female-02",
+      "species_id": "SPC-000002",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.655,
+      "body_frame": 0.12697,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-adult-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-adult-female-02__R0",
+        "CIT-SPC-000002-adult-female-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-adult-female-02_woven_overgarment",
+        "CIT-SPC-000002-adult-female-02_skin",
+        "CIT-SPC-000002-adult-female-02_leather",
+        "CIT-SPC-000002-adult-female-02_trouser",
+        "CIT-SPC-000002-adult-female-02_hair",
+        "CIT-SPC-000002-adult-female-02_eye",
+        "CIT-SPC-000002-adult-female-02_iris",
+        "CIT-SPC-000002-adult-female-02_fastener",
+        "CIT-SPC-000002-adult-female-02_lip",
+        "CIT-SPC-000002-adult-female-02_cloth_seam",
+        "CIT-SPC-000002-adult-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-adult-female-02_skin",
+          "CIT-SPC-000002-adult-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-adult-female-02_hair",
+          "CIT-SPC-000002-adult-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-adult-female-02_woven_overgarment",
+          "CIT-SPC-000002-adult-female-02_trouser",
+          "CIT-SPC-000002-adult-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-adult-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-female-02.glb",
+      "sha256": "e91ebdb7cb7140bdee7e9d9a11664155cfbb07b9ff74445167b44c474a3c301c",
+      "bytes": 107564,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "09817c8f60e7ca6ebcba56db057c156caa0e0882b30a57c1176ca068a3ed3774",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-child-male-01",
+      "species_id": "SPC-000002",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.081,
+      "body_frame": 0.11074,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-child-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-child-male-01__R0",
+        "CIT-SPC-000002-child-male-01__R1"
+      ],
+      "triangles": [
+        1310,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-child-male-01_woven_overgarment",
+        "CIT-SPC-000002-child-male-01_skin",
+        "CIT-SPC-000002-child-male-01_leather",
+        "CIT-SPC-000002-child-male-01_trouser",
+        "CIT-SPC-000002-child-male-01_hair",
+        "CIT-SPC-000002-child-male-01_eye",
+        "CIT-SPC-000002-child-male-01_iris",
+        "CIT-SPC-000002-child-male-01_fastener",
+        "CIT-SPC-000002-child-male-01_lip",
+        "CIT-SPC-000002-child-male-01_cloth_seam",
+        "CIT-SPC-000002-child-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-child-male-01_skin",
+          "CIT-SPC-000002-child-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-child-male-01_hair",
+          "CIT-SPC-000002-child-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-child-male-01_woven_overgarment",
+          "CIT-SPC-000002-child-male-01_trouser",
+          "CIT-SPC-000002-child-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-child-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-male-01.glb",
+      "sha256": "c2b4df1ed78a9ee9ae7ba0cc07949349a511bb213761f43fe01b1a9e7bdd88b1",
+      "bytes": 108460,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "046baa38466e9ff18b46da0cc465e5968bff612c2fdcc6f16204668a2f0cec72",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-child-male-02",
+      "species_id": "SPC-000002",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.1135,
+      "body_frame": 0.11738,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-child-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-child-male-02__R0",
+        "CIT-SPC-000002-child-male-02__R1"
+      ],
+      "triangles": [
+        1238,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-child-male-02_woven_overgarment",
+        "CIT-SPC-000002-child-male-02_skin",
+        "CIT-SPC-000002-child-male-02_leather",
+        "CIT-SPC-000002-child-male-02_trouser",
+        "CIT-SPC-000002-child-male-02_hair",
+        "CIT-SPC-000002-child-male-02_eye",
+        "CIT-SPC-000002-child-male-02_iris",
+        "CIT-SPC-000002-child-male-02_fastener",
+        "CIT-SPC-000002-child-male-02_lip",
+        "CIT-SPC-000002-child-male-02_cloth_seam",
+        "CIT-SPC-000002-child-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-child-male-02_skin",
+          "CIT-SPC-000002-child-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-child-male-02_hair",
+          "CIT-SPC-000002-child-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-child-male-02_woven_overgarment",
+          "CIT-SPC-000002-child-male-02_trouser",
+          "CIT-SPC-000002-child-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-child-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-male-02.glb",
+      "sha256": "45d22076c3ea0b4195e7bc5f8a819828701e45bd47c90cef90c6fdec3dd8d343",
+      "bytes": 106532,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "16d705f9f2ce9c0ac63054c66cc498919f968d20a6dbbb563b821b8ffc0b8f91",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-child-female-01",
+      "species_id": "SPC-000002",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.0282,
+      "body_frame": 0.11074,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-child-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-child-female-01__R0",
+        "CIT-SPC-000002-child-female-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-child-female-01_woven_overgarment",
+        "CIT-SPC-000002-child-female-01_skin",
+        "CIT-SPC-000002-child-female-01_leather",
+        "CIT-SPC-000002-child-female-01_trouser",
+        "CIT-SPC-000002-child-female-01_hair",
+        "CIT-SPC-000002-child-female-01_eye",
+        "CIT-SPC-000002-child-female-01_iris",
+        "CIT-SPC-000002-child-female-01_fastener",
+        "CIT-SPC-000002-child-female-01_lip",
+        "CIT-SPC-000002-child-female-01_cloth_seam",
+        "CIT-SPC-000002-child-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-child-female-01_skin",
+          "CIT-SPC-000002-child-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-child-female-01_hair",
+          "CIT-SPC-000002-child-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-child-female-01_woven_overgarment",
+          "CIT-SPC-000002-child-female-01_trouser",
+          "CIT-SPC-000002-child-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-child-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-female-01.glb",
+      "sha256": "94d85a5cfe0e1fe50d22e167435a7576880cc6977c5315d86232536efd6f707a",
+      "bytes": 106568,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "38d164499586884aba8ce984220a92c545827b786ee56b4f84edb72ff026ed01",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000002-child-female-02",
+      "species_id": "SPC-000002",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.0592,
+      "body_frame": 0.11738,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000002-child-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000002-child-female-02__R0",
+        "CIT-SPC-000002-child-female-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000002-child-female-02_woven_overgarment",
+        "CIT-SPC-000002-child-female-02_skin",
+        "CIT-SPC-000002-child-female-02_leather",
+        "CIT-SPC-000002-child-female-02_trouser",
+        "CIT-SPC-000002-child-female-02_hair",
+        "CIT-SPC-000002-child-female-02_eye",
+        "CIT-SPC-000002-child-female-02_iris",
+        "CIT-SPC-000002-child-female-02_fastener",
+        "CIT-SPC-000002-child-female-02_lip",
+        "CIT-SPC-000002-child-female-02_cloth_seam",
+        "CIT-SPC-000002-child-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000002-child-female-02_skin",
+          "CIT-SPC-000002-child-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000002-child-female-02_hair",
+          "CIT-SPC-000002-child-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000002-child-female-02_woven_overgarment",
+          "CIT-SPC-000002-child-female-02_trouser",
+          "CIT-SPC-000002-child-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000002-child-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000002.blend",
+      "runtime": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-female-02.glb",
+      "sha256": "fa4fdcf61bbd118803d077fca1a6c58af278ebd4f98e2019a778242daa83c8fa",
+      "bytes": 107516,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "4e770555501ff2a465f725ad1f9cead4c56fbe9eb6c214e47bd16eb5497df04c",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-adult-male-01",
+      "species_id": "SPC-000003",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.7048,
+      "body_frame": 0.11741,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-adult-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-adult-male-01__R0",
+        "CIT-SPC-000003-adult-male-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-adult-male-01_woven_overgarment",
+        "CIT-SPC-000003-adult-male-01_skin",
+        "CIT-SPC-000003-adult-male-01_leather",
+        "CIT-SPC-000003-adult-male-01_trouser",
+        "CIT-SPC-000003-adult-male-01_hair",
+        "CIT-SPC-000003-adult-male-01_eye",
+        "CIT-SPC-000003-adult-male-01_iris",
+        "CIT-SPC-000003-adult-male-01_fastener",
+        "CIT-SPC-000003-adult-male-01_lip",
+        "CIT-SPC-000003-adult-male-01_cloth_seam",
+        "CIT-SPC-000003-adult-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-adult-male-01_skin",
+          "CIT-SPC-000003-adult-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-adult-male-01_hair",
+          "CIT-SPC-000003-adult-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-adult-male-01_woven_overgarment",
+          "CIT-SPC-000003-adult-male-01_trouser",
+          "CIT-SPC-000003-adult-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-adult-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-male-01.glb",
+      "sha256": "ef74c42184e9495f304c0116c4fd307b06d0f8d638d969b9f4b9a81be2bb920e",
+      "bytes": 106664,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "55fc3f3acbaedc992847b50a71a72ee0d5dc16627ba5c2637a198d05fa9df4ef",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-adult-male-02",
+      "species_id": "SPC-000003",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.8247,
+      "body_frame": 0.12445,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-adult-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-adult-male-02__R0",
+        "CIT-SPC-000003-adult-male-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-adult-male-02_woven_overgarment",
+        "CIT-SPC-000003-adult-male-02_skin",
+        "CIT-SPC-000003-adult-male-02_leather",
+        "CIT-SPC-000003-adult-male-02_trouser",
+        "CIT-SPC-000003-adult-male-02_hair",
+        "CIT-SPC-000003-adult-male-02_eye",
+        "CIT-SPC-000003-adult-male-02_iris",
+        "CIT-SPC-000003-adult-male-02_fastener",
+        "CIT-SPC-000003-adult-male-02_lip",
+        "CIT-SPC-000003-adult-male-02_cloth_seam",
+        "CIT-SPC-000003-adult-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-adult-male-02_skin",
+          "CIT-SPC-000003-adult-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-adult-male-02_hair",
+          "CIT-SPC-000003-adult-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-adult-male-02_woven_overgarment",
+          "CIT-SPC-000003-adult-male-02_trouser",
+          "CIT-SPC-000003-adult-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-adult-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-male-02.glb",
+      "sha256": "45e6646cecc77a0e1344152a6a86fa35d92a83d64b7beb379831604a3cc067e0",
+      "bytes": 107336,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "8c7a9d1cbba893c3b5094eedf66c4cde7fe75f5e7f2686e0f8dfcf8928df3928",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-adult-female-01",
+      "species_id": "SPC-000003",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.6217,
+      "body_frame": 0.11289,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-adult-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-adult-female-01__R0",
+        "CIT-SPC-000003-adult-female-01__R1"
+      ],
+      "triangles": [
+        1214,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-adult-female-01_woven_overgarment",
+        "CIT-SPC-000003-adult-female-01_skin",
+        "CIT-SPC-000003-adult-female-01_leather",
+        "CIT-SPC-000003-adult-female-01_trouser",
+        "CIT-SPC-000003-adult-female-01_hair",
+        "CIT-SPC-000003-adult-female-01_eye",
+        "CIT-SPC-000003-adult-female-01_iris",
+        "CIT-SPC-000003-adult-female-01_fastener",
+        "CIT-SPC-000003-adult-female-01_lip",
+        "CIT-SPC-000003-adult-female-01_cloth_seam",
+        "CIT-SPC-000003-adult-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-adult-female-01_skin",
+          "CIT-SPC-000003-adult-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-adult-female-01_hair",
+          "CIT-SPC-000003-adult-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-adult-female-01_woven_overgarment",
+          "CIT-SPC-000003-adult-female-01_trouser",
+          "CIT-SPC-000003-adult-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-adult-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-female-01.glb",
+      "sha256": "d1147c58b709c7d64b86b9741a6b3d0d68f448c2526d028c05a021afd666ce08",
+      "bytes": 105872,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "9a393626a2c04db0264f5a48bfc7353baba5e942faafdd8fd24221059f8ffd1f",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-adult-female-02",
+      "species_id": "SPC-000003",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.7357,
+      "body_frame": 0.11966,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-adult-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-adult-female-02__R0",
+        "CIT-SPC-000003-adult-female-02__R1"
+      ],
+      "triangles": [
+        1286,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-adult-female-02_woven_overgarment",
+        "CIT-SPC-000003-adult-female-02_skin",
+        "CIT-SPC-000003-adult-female-02_leather",
+        "CIT-SPC-000003-adult-female-02_trouser",
+        "CIT-SPC-000003-adult-female-02_hair",
+        "CIT-SPC-000003-adult-female-02_eye",
+        "CIT-SPC-000003-adult-female-02_iris",
+        "CIT-SPC-000003-adult-female-02_fastener",
+        "CIT-SPC-000003-adult-female-02_lip",
+        "CIT-SPC-000003-adult-female-02_cloth_seam",
+        "CIT-SPC-000003-adult-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-adult-female-02_skin",
+          "CIT-SPC-000003-adult-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-adult-female-02_hair",
+          "CIT-SPC-000003-adult-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-adult-female-02_woven_overgarment",
+          "CIT-SPC-000003-adult-female-02_trouser",
+          "CIT-SPC-000003-adult-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-adult-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-female-02.glb",
+      "sha256": "10ec4b2dce5b16d96dd23d96f45688b04a5e59a007f722fdcf672e6b33bf0707",
+      "bytes": 108024,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "6cd939c5703e30a9ccf39ecc450088e22c2f5d220f1276e5884a0306b6fc54b6",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-child-male-01",
+      "species_id": "SPC-000003",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.1337,
+      "body_frame": 0.10437,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-child-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-child-male-01__R0",
+        "CIT-SPC-000003-child-male-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-child-male-01_woven_overgarment",
+        "CIT-SPC-000003-child-male-01_skin",
+        "CIT-SPC-000003-child-male-01_leather",
+        "CIT-SPC-000003-child-male-01_trouser",
+        "CIT-SPC-000003-child-male-01_hair",
+        "CIT-SPC-000003-child-male-01_eye",
+        "CIT-SPC-000003-child-male-01_iris",
+        "CIT-SPC-000003-child-male-01_fastener",
+        "CIT-SPC-000003-child-male-01_lip",
+        "CIT-SPC-000003-child-male-01_cloth_seam",
+        "CIT-SPC-000003-child-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-child-male-01_skin",
+          "CIT-SPC-000003-child-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-child-male-01_hair",
+          "CIT-SPC-000003-child-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-child-male-01_woven_overgarment",
+          "CIT-SPC-000003-child-male-01_trouser",
+          "CIT-SPC-000003-child-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-child-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-male-01.glb",
+      "sha256": "59615cc44a88c536e8ef35af06f01d1a738a6d1d703bb41636f1ddaae5f5e714",
+      "bytes": 106520,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "e0d3d008ffb0a202cd19a9b9e284231ea5a029ad4bf21809a0cc034393d0c192",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-child-male-02",
+      "species_id": "SPC-000003",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.1678,
+      "body_frame": 0.11063,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-child-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-child-male-02__R0",
+        "CIT-SPC-000003-child-male-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-child-male-02_woven_overgarment",
+        "CIT-SPC-000003-child-male-02_skin",
+        "CIT-SPC-000003-child-male-02_leather",
+        "CIT-SPC-000003-child-male-02_trouser",
+        "CIT-SPC-000003-child-male-02_hair",
+        "CIT-SPC-000003-child-male-02_eye",
+        "CIT-SPC-000003-child-male-02_iris",
+        "CIT-SPC-000003-child-male-02_fastener",
+        "CIT-SPC-000003-child-male-02_lip",
+        "CIT-SPC-000003-child-male-02_cloth_seam",
+        "CIT-SPC-000003-child-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-child-male-02_skin",
+          "CIT-SPC-000003-child-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-child-male-02_hair",
+          "CIT-SPC-000003-child-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-child-male-02_woven_overgarment",
+          "CIT-SPC-000003-child-male-02_trouser",
+          "CIT-SPC-000003-child-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-child-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-male-02.glb",
+      "sha256": "a6b05b1b4416ce1cb4614d8db81fcc4daa4aff1e09fdd097636a4c4e22ea5daf",
+      "bytes": 107468,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "eede9acd9bb6543635ebc6c0e8a31867b26beb4d9988653681641b23099e1f67",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-child-female-01",
+      "species_id": "SPC-000003",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.0784,
+      "body_frame": 0.10437,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-child-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-child-female-01__R0",
+        "CIT-SPC-000003-child-female-01__R1"
+      ],
+      "triangles": [
+        1214,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-child-female-01_woven_overgarment",
+        "CIT-SPC-000003-child-female-01_skin",
+        "CIT-SPC-000003-child-female-01_leather",
+        "CIT-SPC-000003-child-female-01_trouser",
+        "CIT-SPC-000003-child-female-01_hair",
+        "CIT-SPC-000003-child-female-01_eye",
+        "CIT-SPC-000003-child-female-01_iris",
+        "CIT-SPC-000003-child-female-01_fastener",
+        "CIT-SPC-000003-child-female-01_lip",
+        "CIT-SPC-000003-child-female-01_cloth_seam",
+        "CIT-SPC-000003-child-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-child-female-01_skin",
+          "CIT-SPC-000003-child-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-child-female-01_hair",
+          "CIT-SPC-000003-child-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-child-female-01_woven_overgarment",
+          "CIT-SPC-000003-child-female-01_trouser",
+          "CIT-SPC-000003-child-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-child-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-female-01.glb",
+      "sha256": "b852725a0b680431b3d3c3c68508ec81b6d6b9cabc994c369771f711534785fb",
+      "bytes": 106008,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "36e03cf4f4077fba53bf87691d09a10f955a9dac17dbbd748511c6bd78e97613",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000003-child-female-02",
+      "species_id": "SPC-000003",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.1108,
+      "body_frame": 0.11063,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000003-child-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000003-child-female-02__R0",
+        "CIT-SPC-000003-child-female-02__R1"
+      ],
+      "triangles": [
+        1286,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000003-child-female-02_woven_overgarment",
+        "CIT-SPC-000003-child-female-02_skin",
+        "CIT-SPC-000003-child-female-02_leather",
+        "CIT-SPC-000003-child-female-02_trouser",
+        "CIT-SPC-000003-child-female-02_hair",
+        "CIT-SPC-000003-child-female-02_eye",
+        "CIT-SPC-000003-child-female-02_iris",
+        "CIT-SPC-000003-child-female-02_fastener",
+        "CIT-SPC-000003-child-female-02_lip",
+        "CIT-SPC-000003-child-female-02_cloth_seam",
+        "CIT-SPC-000003-child-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000003-child-female-02_skin",
+          "CIT-SPC-000003-child-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000003-child-female-02_hair",
+          "CIT-SPC-000003-child-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000003-child-female-02_woven_overgarment",
+          "CIT-SPC-000003-child-female-02_trouser",
+          "CIT-SPC-000003-child-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000003-child-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000003.blend",
+      "runtime": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-female-02.glb",
+      "sha256": "fbee21bfee27541a7018ba8fdfe6adfa384a71ba775b3f58763be4c0c1e20960",
+      "bytes": 107996,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "b1c8fb665249fcd3dce8adea48f3a4420e23d1e80689f9c8ed6c89bfbdada542",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-adult-male-01",
+      "species_id": "SPC-000004",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.6751,
+      "body_frame": 0.10583,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-adult-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-adult-male-01__R0",
+        "CIT-SPC-000004-adult-male-01__R1"
+      ],
+      "triangles": [
+        1214,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-adult-male-01_woven_overgarment",
+        "CIT-SPC-000004-adult-male-01_skin",
+        "CIT-SPC-000004-adult-male-01_leather",
+        "CIT-SPC-000004-adult-male-01_trouser",
+        "CIT-SPC-000004-adult-male-01_hair",
+        "CIT-SPC-000004-adult-male-01_eye",
+        "CIT-SPC-000004-adult-male-01_iris",
+        "CIT-SPC-000004-adult-male-01_fastener",
+        "CIT-SPC-000004-adult-male-01_lip",
+        "CIT-SPC-000004-adult-male-01_cloth_seam",
+        "CIT-SPC-000004-adult-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-adult-male-01_skin",
+          "CIT-SPC-000004-adult-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-adult-male-01_hair",
+          "CIT-SPC-000004-adult-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-adult-male-01_woven_overgarment",
+          "CIT-SPC-000004-adult-male-01_trouser",
+          "CIT-SPC-000004-adult-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-adult-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-male-01.glb",
+      "sha256": "b55a8211edff8528478c874d687c9e28d38f848f0b563baff6bd8d56c6be50f5",
+      "bytes": 105768,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "a0b2193f2526ccfca932037358dd5ff2578bf784ef4b4f5ad5d2642e2c31d9d8",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-adult-male-02",
+      "species_id": "SPC-000004",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.7929,
+      "body_frame": 0.11218,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-adult-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-adult-male-02__R0",
+        "CIT-SPC-000004-adult-male-02__R1"
+      ],
+      "triangles": [
+        1286,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-adult-male-02_woven_overgarment",
+        "CIT-SPC-000004-adult-male-02_skin",
+        "CIT-SPC-000004-adult-male-02_leather",
+        "CIT-SPC-000004-adult-male-02_trouser",
+        "CIT-SPC-000004-adult-male-02_hair",
+        "CIT-SPC-000004-adult-male-02_eye",
+        "CIT-SPC-000004-adult-male-02_iris",
+        "CIT-SPC-000004-adult-male-02_fastener",
+        "CIT-SPC-000004-adult-male-02_lip",
+        "CIT-SPC-000004-adult-male-02_cloth_seam",
+        "CIT-SPC-000004-adult-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-adult-male-02_skin",
+          "CIT-SPC-000004-adult-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-adult-male-02_hair",
+          "CIT-SPC-000004-adult-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-adult-male-02_woven_overgarment",
+          "CIT-SPC-000004-adult-male-02_trouser",
+          "CIT-SPC-000004-adult-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-adult-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-male-02.glb",
+      "sha256": "66f933dfc8d1c30c29a5b0ee65d7c0fbaa28783fc694671587485a5a587d545d",
+      "bytes": 107920,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "0275c15a16ec6d16547c0e645584585f1430d9f0535157ae1a7b980c631e2b50",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-adult-female-01",
+      "species_id": "SPC-000004",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.5934,
+      "body_frame": 0.10176,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-adult-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-adult-female-01__R0",
+        "CIT-SPC-000004-adult-female-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-adult-female-01_woven_overgarment",
+        "CIT-SPC-000004-adult-female-01_skin",
+        "CIT-SPC-000004-adult-female-01_leather",
+        "CIT-SPC-000004-adult-female-01_trouser",
+        "CIT-SPC-000004-adult-female-01_hair",
+        "CIT-SPC-000004-adult-female-01_eye",
+        "CIT-SPC-000004-adult-female-01_iris",
+        "CIT-SPC-000004-adult-female-01_fastener",
+        "CIT-SPC-000004-adult-female-01_lip",
+        "CIT-SPC-000004-adult-female-01_cloth_seam",
+        "CIT-SPC-000004-adult-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-adult-female-01_skin",
+          "CIT-SPC-000004-adult-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-adult-female-01_hair",
+          "CIT-SPC-000004-adult-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-adult-female-01_woven_overgarment",
+          "CIT-SPC-000004-adult-female-01_trouser",
+          "CIT-SPC-000004-adult-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-adult-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-female-01.glb",
+      "sha256": "5f4ec169139a4ce83f05038a5255242ea820419833aa33fa1c68e0112ddb9baf",
+      "bytes": 106528,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "73804526a9f95bcf1a6fe6df95d40600c889fe01ff716880850d853718b09009",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-adult-female-02",
+      "species_id": "SPC-000004",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.7054,
+      "body_frame": 0.10787,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-adult-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-adult-female-02__R0",
+        "CIT-SPC-000004-adult-female-02__R1"
+      ],
+      "triangles": [
+        1334,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-adult-female-02_woven_overgarment",
+        "CIT-SPC-000004-adult-female-02_skin",
+        "CIT-SPC-000004-adult-female-02_leather",
+        "CIT-SPC-000004-adult-female-02_trouser",
+        "CIT-SPC-000004-adult-female-02_hair",
+        "CIT-SPC-000004-adult-female-02_eye",
+        "CIT-SPC-000004-adult-female-02_iris",
+        "CIT-SPC-000004-adult-female-02_fastener",
+        "CIT-SPC-000004-adult-female-02_lip",
+        "CIT-SPC-000004-adult-female-02_cloth_seam",
+        "CIT-SPC-000004-adult-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-adult-female-02_skin",
+          "CIT-SPC-000004-adult-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-adult-female-02_hair",
+          "CIT-SPC-000004-adult-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-adult-female-02_woven_overgarment",
+          "CIT-SPC-000004-adult-female-02_trouser",
+          "CIT-SPC-000004-adult-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-adult-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-female-02.glb",
+      "sha256": "3610af9a541a1c24fbd617a7c135ad81d98a43db8edd9c38ecf2feee000cc284",
+      "bytes": 109448,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "44ae450f663bf097f1923cd9347f6de486d008fc3c40f3162c69ad215ed0742a",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-child-male-01",
+      "species_id": "SPC-000004",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.1139,
+      "body_frame": 0.09408,
+      "hair_style": 0,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-child-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-child-male-01__R0",
+        "CIT-SPC-000004-child-male-01__R1"
+      ],
+      "triangles": [
+        1214,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-child-male-01_woven_overgarment",
+        "CIT-SPC-000004-child-male-01_skin",
+        "CIT-SPC-000004-child-male-01_leather",
+        "CIT-SPC-000004-child-male-01_trouser",
+        "CIT-SPC-000004-child-male-01_hair",
+        "CIT-SPC-000004-child-male-01_eye",
+        "CIT-SPC-000004-child-male-01_iris",
+        "CIT-SPC-000004-child-male-01_fastener",
+        "CIT-SPC-000004-child-male-01_lip",
+        "CIT-SPC-000004-child-male-01_cloth_seam",
+        "CIT-SPC-000004-child-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-child-male-01_skin",
+          "CIT-SPC-000004-child-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-child-male-01_hair",
+          "CIT-SPC-000004-child-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-child-male-01_woven_overgarment",
+          "CIT-SPC-000004-child-male-01_trouser",
+          "CIT-SPC-000004-child-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-child-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-male-01.glb",
+      "sha256": "50555e37f1987863aaccbf013ece4a61fcbdb5396771e3ed00de7dfcc1f6ad4d",
+      "bytes": 105680,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "bee96d6d6044618de57b1057eb5d582e22c2f411284755629514d56d4e72e25a",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-child-male-02",
+      "species_id": "SPC-000004",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.1474,
+      "body_frame": 0.09972,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-child-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-child-male-02__R0",
+        "CIT-SPC-000004-child-male-02__R1"
+      ],
+      "triangles": [
+        1286,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-child-male-02_woven_overgarment",
+        "CIT-SPC-000004-child-male-02_skin",
+        "CIT-SPC-000004-child-male-02_leather",
+        "CIT-SPC-000004-child-male-02_trouser",
+        "CIT-SPC-000004-child-male-02_hair",
+        "CIT-SPC-000004-child-male-02_eye",
+        "CIT-SPC-000004-child-male-02_iris",
+        "CIT-SPC-000004-child-male-02_fastener",
+        "CIT-SPC-000004-child-male-02_lip",
+        "CIT-SPC-000004-child-male-02_cloth_seam",
+        "CIT-SPC-000004-child-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-child-male-02_skin",
+          "CIT-SPC-000004-child-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-child-male-02_hair",
+          "CIT-SPC-000004-child-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-child-male-02_woven_overgarment",
+          "CIT-SPC-000004-child-male-02_trouser",
+          "CIT-SPC-000004-child-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-child-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-male-02.glb",
+      "sha256": "2ff4973d7c9a957ba76b385fe9870372fef844eb26a1f7860e7e0915927707d8",
+      "bytes": 107880,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "e79cbb8b4b0b179a83f6b6cb3e14de767bddd014c33042dacaee907696ab5f00",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-child-female-01",
+      "species_id": "SPC-000004",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.0596,
+      "body_frame": 0.09408,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-child-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-child-female-01__R0",
+        "CIT-SPC-000004-child-female-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-child-female-01_woven_overgarment",
+        "CIT-SPC-000004-child-female-01_skin",
+        "CIT-SPC-000004-child-female-01_leather",
+        "CIT-SPC-000004-child-female-01_trouser",
+        "CIT-SPC-000004-child-female-01_hair",
+        "CIT-SPC-000004-child-female-01_eye",
+        "CIT-SPC-000004-child-female-01_iris",
+        "CIT-SPC-000004-child-female-01_fastener",
+        "CIT-SPC-000004-child-female-01_lip",
+        "CIT-SPC-000004-child-female-01_cloth_seam",
+        "CIT-SPC-000004-child-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-child-female-01_skin",
+          "CIT-SPC-000004-child-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-child-female-01_hair",
+          "CIT-SPC-000004-child-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-child-female-01_woven_overgarment",
+          "CIT-SPC-000004-child-female-01_trouser",
+          "CIT-SPC-000004-child-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-child-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-female-01.glb",
+      "sha256": "7d0d1deed47124afcacca921ef6fac9533d7057c1f70c5e6e2f200d03f62eca4",
+      "bytes": 106588,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "132c5f6b0df1414f8b577b0fe25064df8af72d452fccbe784819add36e26c438",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000004-child-female-02",
+      "species_id": "SPC-000004",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.0915,
+      "body_frame": 0.09972,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000004-child-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000004-child-female-02__R0",
+        "CIT-SPC-000004-child-female-02__R1"
+      ],
+      "triangles": [
+        1334,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000004-child-female-02_woven_overgarment",
+        "CIT-SPC-000004-child-female-02_skin",
+        "CIT-SPC-000004-child-female-02_leather",
+        "CIT-SPC-000004-child-female-02_trouser",
+        "CIT-SPC-000004-child-female-02_hair",
+        "CIT-SPC-000004-child-female-02_eye",
+        "CIT-SPC-000004-child-female-02_iris",
+        "CIT-SPC-000004-child-female-02_fastener",
+        "CIT-SPC-000004-child-female-02_lip",
+        "CIT-SPC-000004-child-female-02_cloth_seam",
+        "CIT-SPC-000004-child-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000004-child-female-02_skin",
+          "CIT-SPC-000004-child-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000004-child-female-02_hair",
+          "CIT-SPC-000004-child-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000004-child-female-02_woven_overgarment",
+          "CIT-SPC-000004-child-female-02_trouser",
+          "CIT-SPC-000004-child-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000004-child-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000004.blend",
+      "runtime": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-female-02.glb",
+      "sha256": "8ef83c347a2a91ae8c177fbeeb894fd983f8fa2c0d6b51e675953f4f608069f1",
+      "bytes": 109244,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "a8ef4d3e2688be918408a98b59eca11eb6848d26cf29470a25fa40900f3ae828",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-adult-male-01",
+      "species_id": "SPC-000005",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 1.0705,
+      "body_frame": 0.10142,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-adult-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-adult-male-01__R0",
+        "CIT-SPC-000005-adult-male-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-adult-male-01_woven_overgarment",
+        "CIT-SPC-000005-adult-male-01_skin",
+        "CIT-SPC-000005-adult-male-01_leather",
+        "CIT-SPC-000005-adult-male-01_trouser",
+        "CIT-SPC-000005-adult-male-01_hair",
+        "CIT-SPC-000005-adult-male-01_eye",
+        "CIT-SPC-000005-adult-male-01_iris",
+        "CIT-SPC-000005-adult-male-01_fastener",
+        "CIT-SPC-000005-adult-male-01_lip",
+        "CIT-SPC-000005-adult-male-01_cloth_seam",
+        "CIT-SPC-000005-adult-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-adult-male-01_skin",
+          "CIT-SPC-000005-adult-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-adult-male-01_hair",
+          "CIT-SPC-000005-adult-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-adult-male-01_woven_overgarment",
+          "CIT-SPC-000005-adult-male-01_trouser",
+          "CIT-SPC-000005-adult-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-adult-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-male-01.glb",
+      "sha256": "267c087be1c91f94fae56736551a7092a7b3ff5ef4b2ade3804dea9e8f22e229",
+      "bytes": 106588,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "4b1f24075b6fc5f61fe0d8af4bf38315477601a3049032b05dcee7476280f1ed",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-adult-male-02",
+      "species_id": "SPC-000005",
+      "stage": "adult",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 1.1457,
+      "body_frame": 0.10751,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-adult-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-adult-male-02__R0",
+        "CIT-SPC-000005-adult-male-02__R1"
+      ],
+      "triangles": [
+        1334,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-adult-male-02_woven_overgarment",
+        "CIT-SPC-000005-adult-male-02_skin",
+        "CIT-SPC-000005-adult-male-02_leather",
+        "CIT-SPC-000005-adult-male-02_trouser",
+        "CIT-SPC-000005-adult-male-02_hair",
+        "CIT-SPC-000005-adult-male-02_eye",
+        "CIT-SPC-000005-adult-male-02_iris",
+        "CIT-SPC-000005-adult-male-02_fastener",
+        "CIT-SPC-000005-adult-male-02_lip",
+        "CIT-SPC-000005-adult-male-02_cloth_seam",
+        "CIT-SPC-000005-adult-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-adult-male-02_skin",
+          "CIT-SPC-000005-adult-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-adult-male-02_hair",
+          "CIT-SPC-000005-adult-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-adult-male-02_woven_overgarment",
+          "CIT-SPC-000005-adult-male-02_trouser",
+          "CIT-SPC-000005-adult-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-adult-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-male-02.glb",
+      "sha256": "fba67e6621d1efa7a9f5e055b14f9d28f1557c6722ade7c1e1eff3afb317cbd1",
+      "bytes": 109428,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "ff1228b29cd8314b58e7230d1e837a8f7d8ffb786302c951c2a2267dc167385b",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-adult-female-01",
+      "species_id": "SPC-000005",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 1.0183,
+      "body_frame": 0.09752,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-adult-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-adult-female-01__R0",
+        "CIT-SPC-000005-adult-female-01__R1"
+      ],
+      "triangles": [
+        1262,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-adult-female-01_woven_overgarment",
+        "CIT-SPC-000005-adult-female-01_skin",
+        "CIT-SPC-000005-adult-female-01_leather",
+        "CIT-SPC-000005-adult-female-01_trouser",
+        "CIT-SPC-000005-adult-female-01_hair",
+        "CIT-SPC-000005-adult-female-01_eye",
+        "CIT-SPC-000005-adult-female-01_iris",
+        "CIT-SPC-000005-adult-female-01_fastener",
+        "CIT-SPC-000005-adult-female-01_lip",
+        "CIT-SPC-000005-adult-female-01_cloth_seam",
+        "CIT-SPC-000005-adult-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-adult-female-01_skin",
+          "CIT-SPC-000005-adult-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-adult-female-01_hair",
+          "CIT-SPC-000005-adult-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-adult-female-01_woven_overgarment",
+          "CIT-SPC-000005-adult-female-01_trouser",
+          "CIT-SPC-000005-adult-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-adult-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-female-01.glb",
+      "sha256": "b1a0b9fbe11816dd2da3b81e17df1480e971b9f6325912001ea29952d26d6e6a",
+      "bytes": 107172,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "44a83d0b1f06c07b00a728c62dd950b17fbf192f8a0d5aa04c3ceccda9545b39",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-adult-female-02",
+      "species_id": "SPC-000005",
+      "stage": "adult",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 1.0899,
+      "body_frame": 0.10337,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-adult-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-adult-female-02__R0",
+        "CIT-SPC-000005-adult-female-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-adult-female-02_woven_overgarment",
+        "CIT-SPC-000005-adult-female-02_skin",
+        "CIT-SPC-000005-adult-female-02_leather",
+        "CIT-SPC-000005-adult-female-02_trouser",
+        "CIT-SPC-000005-adult-female-02_hair",
+        "CIT-SPC-000005-adult-female-02_eye",
+        "CIT-SPC-000005-adult-female-02_iris",
+        "CIT-SPC-000005-adult-female-02_fastener",
+        "CIT-SPC-000005-adult-female-02_lip",
+        "CIT-SPC-000005-adult-female-02_cloth_seam",
+        "CIT-SPC-000005-adult-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-adult-female-02_skin",
+          "CIT-SPC-000005-adult-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-adult-female-02_hair",
+          "CIT-SPC-000005-adult-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-adult-female-02_woven_overgarment",
+          "CIT-SPC-000005-adult-female-02_trouser",
+          "CIT-SPC-000005-adult-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-adult-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-female-02.glb",
+      "sha256": "4c97365e7a8df7b96c926a41d654a835a6d6669f460a3761e92484adf5a91240",
+      "bytes": 107376,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "be209a24bee7536c36ef519b330551e6ead9c385c143f05c94477e62358eca43",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-child-male-01",
+      "species_id": "SPC-000005",
+      "stage": "child",
+      "sex": "male",
+      "variant": 1,
+      "height_m": 0.7119,
+      "body_frame": 0.09016,
+      "hair_style": 1,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-child-male-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-child-male-01__R0",
+        "CIT-SPC-000005-child-male-01__R1"
+      ],
+      "triangles": [
+        1246,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-child-male-01_woven_overgarment",
+        "CIT-SPC-000005-child-male-01_skin",
+        "CIT-SPC-000005-child-male-01_leather",
+        "CIT-SPC-000005-child-male-01_trouser",
+        "CIT-SPC-000005-child-male-01_hair",
+        "CIT-SPC-000005-child-male-01_eye",
+        "CIT-SPC-000005-child-male-01_iris",
+        "CIT-SPC-000005-child-male-01_fastener",
+        "CIT-SPC-000005-child-male-01_lip",
+        "CIT-SPC-000005-child-male-01_cloth_seam",
+        "CIT-SPC-000005-child-male-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-child-male-01_skin",
+          "CIT-SPC-000005-child-male-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-child-male-01_hair",
+          "CIT-SPC-000005-child-male-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-child-male-01_woven_overgarment",
+          "CIT-SPC-000005-child-male-01_trouser",
+          "CIT-SPC-000005-child-male-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-child-male-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-male-01.glb",
+      "sha256": "9052646f30eab4db43bea23c2efe131eb4abfbda5fb3712d110efc8e1e639370",
+      "bytes": 106724,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "7bada448b94a83776ca21941a651a89a938ea83fdbbbd0874c85d1dfa09c925d",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-child-male-02",
+      "species_id": "SPC-000005",
+      "stage": "child",
+      "sex": "male",
+      "variant": 2,
+      "height_m": 0.7333,
+      "body_frame": 0.09557,
+      "hair_style": 3,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-child-male-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-child-male-02__R0",
+        "CIT-SPC-000005-child-male-02__R1"
+      ],
+      "triangles": [
+        1334,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-child-male-02_woven_overgarment",
+        "CIT-SPC-000005-child-male-02_skin",
+        "CIT-SPC-000005-child-male-02_leather",
+        "CIT-SPC-000005-child-male-02_trouser",
+        "CIT-SPC-000005-child-male-02_hair",
+        "CIT-SPC-000005-child-male-02_eye",
+        "CIT-SPC-000005-child-male-02_iris",
+        "CIT-SPC-000005-child-male-02_fastener",
+        "CIT-SPC-000005-child-male-02_lip",
+        "CIT-SPC-000005-child-male-02_cloth_seam",
+        "CIT-SPC-000005-child-male-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-child-male-02_skin",
+          "CIT-SPC-000005-child-male-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-child-male-02_hair",
+          "CIT-SPC-000005-child-male-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-child-male-02_woven_overgarment",
+          "CIT-SPC-000005-child-male-02_trouser",
+          "CIT-SPC-000005-child-male-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-child-male-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-male-02.glb",
+      "sha256": "f6e811a84b1525374d605fb3866e73121d68077bedec60f4b3142c2fdb600126",
+      "bytes": 109672,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "11be236d11f11e817e2730aef23952f57e7da16e6f0e666c4433c7a041318faa",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-child-female-01",
+      "species_id": "SPC-000005",
+      "stage": "child",
+      "sex": "female",
+      "variant": 1,
+      "height_m": 0.6771,
+      "body_frame": 0.09016,
+      "hair_style": 2,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-child-female-01__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-child-female-01__R0",
+        "CIT-SPC-000005-child-female-01__R1"
+      ],
+      "triangles": [
+        1262,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-child-female-01_woven_overgarment",
+        "CIT-SPC-000005-child-female-01_skin",
+        "CIT-SPC-000005-child-female-01_leather",
+        "CIT-SPC-000005-child-female-01_trouser",
+        "CIT-SPC-000005-child-female-01_hair",
+        "CIT-SPC-000005-child-female-01_eye",
+        "CIT-SPC-000005-child-female-01_iris",
+        "CIT-SPC-000005-child-female-01_fastener",
+        "CIT-SPC-000005-child-female-01_lip",
+        "CIT-SPC-000005-child-female-01_cloth_seam",
+        "CIT-SPC-000005-child-female-01_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-child-female-01_skin",
+          "CIT-SPC-000005-child-female-01_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-child-female-01_hair",
+          "CIT-SPC-000005-child-female-01_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-child-female-01_woven_overgarment",
+          "CIT-SPC-000005-child-female-01_trouser",
+          "CIT-SPC-000005-child-female-01_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-child-female-01_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-female-01.glb",
+      "sha256": "fbd39d244a6528dbdaf983b21de455731792801e6caa0e7c89daa36859522c6e",
+      "bytes": 107056,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "0ba29456663a05757d116b201a4f3360ef2764a493d7e1f77febfda4c096b137",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    },
+    {
+      "id": "CIT-SPC-000005-child-female-02",
+      "species_id": "SPC-000005",
+      "stage": "child",
+      "sex": "female",
+      "variant": 2,
+      "height_m": 0.6975,
+      "body_frame": 0.09557,
+      "hair_style": 4,
+      "rig_family": "hominin_biped_v1",
+      "rig_node": "CIT-SPC-000005-child-female-02__RIG",
+      "lod_nodes": [
+        "CIT-SPC-000005-child-female-02__R0",
+        "CIT-SPC-000005-child-female-02__R1"
+      ],
+      "triangles": [
+        1270,
+        500
+      ],
+      "material_count": 11,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "bones": [
+        "root",
+        "pelvis",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "material_names": [
+        "CIT-SPC-000005-child-female-02_woven_overgarment",
+        "CIT-SPC-000005-child-female-02_skin",
+        "CIT-SPC-000005-child-female-02_leather",
+        "CIT-SPC-000005-child-female-02_trouser",
+        "CIT-SPC-000005-child-female-02_hair",
+        "CIT-SPC-000005-child-female-02_eye",
+        "CIT-SPC-000005-child-female-02_iris",
+        "CIT-SPC-000005-child-female-02_fastener",
+        "CIT-SPC-000005-child-female-02_lip",
+        "CIT-SPC-000005-child-female-02_cloth_seam",
+        "CIT-SPC-000005-child-female-02_hair_variation"
+      ],
+      "material_semantics": {
+        "skin": [
+          "CIT-SPC-000005-child-female-02_skin",
+          "CIT-SPC-000005-child-female-02_lip"
+        ],
+        "hair": [
+          "CIT-SPC-000005-child-female-02_hair",
+          "CIT-SPC-000005-child-female-02_hair_variation"
+        ],
+        "cloth": [
+          "CIT-SPC-000005-child-female-02_woven_overgarment",
+          "CIT-SPC-000005-child-female-02_trouser",
+          "CIT-SPC-000005-child-female-02_cloth_seam"
+        ],
+        "leather": [
+          "CIT-SPC-000005-child-female-02_leather"
+        ]
+      },
+      "source": "assets/blender/citizens/SPC-000005.blend",
+      "runtime": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-female-02.glb",
+      "sha256": "daf9623a7f408068e2e34495d02e8c9a3a5796239253d0ef8da6e7641ec85b78",
+      "bytes": 107776,
+      "fictional_interpretation": true,
+      "r0_position_sha256": "a446d425d8058f46dbeba149c75cb77decd4c76701e2ae0ebd3cdecfcf523f6a",
+      "lod_visibility_rule": "Use only selected render LOD mesh; both share a single skeleton. R1 hidden by runtime adapter when R0 selected."
+    }
+  ],
+  "founder_appearance_bindings": [
+    {
+      "founder_name": "Om",
+      "initial_age": 18,
+      "species_id": "SPC-000001",
+      "appearance_id": "CIT-SPC-000001-adult-male-01"
+    },
+    {
+      "founder_name": "Mira",
+      "initial_age": 28,
+      "species_id": "SPC-000001",
+      "appearance_id": "CIT-SPC-000001-adult-female-01"
+    },
+    {
+      "founder_name": "Ananya",
+      "initial_age": 23,
+      "species_id": "SPC-000001",
+      "appearance_id": "CIT-SPC-000001-adult-female-02"
+    },
+    {
+      "founder_name": "Kavya",
+      "initial_age": 25,
+      "species_id": "SPC-000001",
+      "appearance_id": "CIT-SPC-000001-adult-female-03"
+    },
+    {
+      "founder_name": "Ishita",
+      "initial_age": 30,
+      "species_id": "SPC-000001",
+      "appearance_id": "CIT-SPC-000001-adult-female-04"
+    }
+  ],
+  "qa": {
+    "gltf_static_assertions": 1050,
+    "unique_r0_position_payloads": 42,
+    "godot_version": "4.8",
+    "physical_android_performance_verified": false,
+    "godot_assertions": 3276,
+    "godot_archetypes_imported": 42,
+    "godot_failed": 0,
+    "contact_sheet": "assets/qa/citizens/hominins_contact_sheet.jpg"
+  }
+}

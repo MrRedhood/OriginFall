@@ -1,0 +1,552 @@
+[
+  {
+    "path": "assets/authoring/citizens/create_hominins.py",
+    "sha256": "48bfceec8361ed10d6b6b93f2fce258404e9e806bec75f1367ce9667b63c7b62",
+    "bytes": 19560
+  },
+  {
+    "path": "assets/authoring/citizens/render_hominins_gallery.py",
+    "sha256": "e872c9a2e6260211fdc5c87bf18972e69b88ab21ac95b202bbbf884125b441dc",
+    "bytes": 1442
+  },
+  {
+    "path": "assets/authoring/citizens/verify_hominins.gd",
+    "sha256": "29c8c7fc2b302996ee734f806a1ca4bf3f6215daba29b3bbd81941d4a3f4206f",
+    "bytes": 2685
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000001.blend",
+    "sha256": "95747e03cbdcdef940f3609d6599eccbc1dddd11da27d76008148c57265386da",
+    "bytes": 396427
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000002.blend",
+    "sha256": "fd8ec3549cfbdd19d0f1918d9efeec78e08fb7b0287268ca8fffabe3e5bdafeb",
+    "bytes": 347074
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000003.blend",
+    "sha256": "0b463557968d0f6afb4f5214a93043131eac884b2af946241a326276b6312ee4",
+    "bytes": 341914
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000004.blend",
+    "sha256": "47247bbc9080ecc35bafb8415dbb9017ad468901948e9336fe203cb59bf93601",
+    "bytes": 342151
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000005.blend",
+    "sha256": "c22a52351a750f03337385d5a77e17a005c4363ee419d51021ea90433dca926a",
+    "bytes": 343215
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000001_gallery.jpg",
+    "sha256": "c24fe026ba024f8842ea0df7af4628758d34f6954f02fdf07c04a4a6c5c423ad",
+    "bytes": 138950
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000002_gallery.jpg",
+    "sha256": "6fc15b8a246b2fd11118b93f009b34a11fd1d8cdc5f6ad65b1bbd964e403f7d2",
+    "bytes": 126815
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000003_gallery.jpg",
+    "sha256": "02cf39a4a308f9b8128a2e3b5ab97dc14c61517073d1598caa28a271b96e4b46",
+    "bytes": 128170
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000004_gallery.jpg",
+    "sha256": "d3e7a30b741d54af4ac5442bbd7957e568f892533264cc2a606c61ce777dcc2b",
+    "bytes": 124225
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000005_gallery.jpg",
+    "sha256": "3fc6c24ffaa57ec2fa79a4f3b860f95c6c1940d9da7c4a833d7e9c43e6ea9f02",
+    "bytes": 101492
+  },
+  {
+    "path": "assets/qa/citizens/hominins_contact_sheet.jpg",
+    "sha256": "333502476ee6aefb2e6f1d06ed703b3dd78787af205c6cde6a958becf87e1b27",
+    "bytes": 152538
+  },
+  {
+    "path": "assets/qa/citizens/hominins_godot_test.log",
+    "sha256": "d08068605c7e42d954c3f6ffe1d155cff230babad9c19884c19d049228c5796a",
+    "bytes": 117
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+    "sha256": "51a070eb4b65c797a2e461094f465f0011327b24746e6b2901ec2ed1a13b99e2",
+    "bytes": 108556
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+    "sha256": "1782e879bddee8a8f4611673ba2fc706e29398ea71be04f9355a0985c04868a8",
+    "bytes": 106672
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+    "sha256": "d62bde3b10594f70e0411c4ce166b2d587dd2b1e5f86e35292f5fede3497ad72",
+    "bytes": 106880
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+    "sha256": "d07bca80162c0928d82fce88487fed4319b8ed6fe1601a2f2fd5aa7412bccd07",
+    "bytes": 107428
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
+    "sha256": "b3bbe57aba9838c33a725c955af4cdec0f28fef79d67adc10394408183744ac7",
+    "bytes": 107148
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-02.glb",
+    "sha256": "dd6c51527094c2b41bb9b3e03fa426e6005af5a1ffe9f7d0df05751950e049a2",
+    "bytes": 107376
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-female-01.glb",
+    "sha256": "1ea8e5f8ced2e312176c1216923f6d16f03a550281bea2e9a343fb3564b59280",
+    "bytes": 108520
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-female-02.glb",
+    "sha256": "1d6b466b5121a402402989c8f7004977fa910d5ead1140558d2483f491c3c34f",
+    "bytes": 106596
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-male-01.glb",
+    "sha256": "ef9551e0755e1065e3d83701cf1444120cf6f77bec826e7cc15c047fda804523",
+    "bytes": 107012
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-male-02.glb",
+    "sha256": "f68b28ea14508059ffb42cf245eb0d714abe8d9db41c4d664e3974df2a00d5ff",
+    "bytes": 107312
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-female-01.glb",
+    "sha256": "d7e015a164b9c37e957585f395c21e0ff55b1a35a4ed3444cd06bd3e1e7cd101",
+    "bytes": 106628
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-female-02.glb",
+    "sha256": "e91ebdb7cb7140bdee7e9d9a11664155cfbb07b9ff74445167b44c474a3c301c",
+    "bytes": 107564
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-male-01.glb",
+    "sha256": "9f3dd089e6ee00c342e6e77718cdd7199cf6dad7d544c44bcf823ce60ce07d62",
+    "bytes": 108608
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-adult-male-02.glb",
+    "sha256": "a8772f56ed3a88dc925548f30067b09e8c2f4fbec1e946a2090de18028a4ce5c",
+    "bytes": 106680
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-female-01.glb",
+    "sha256": "94d85a5cfe0e1fe50d22e167435a7576880cc6977c5315d86232536efd6f707a",
+    "bytes": 106568
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-female-02.glb",
+    "sha256": "fa4fdcf61bbd118803d077fca1a6c58af278ebd4f98e2019a778242daa83c8fa",
+    "bytes": 107516
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-male-01.glb",
+    "sha256": "c2b4df1ed78a9ee9ae7ba0cc07949349a511bb213761f43fe01b1a9e7bdd88b1",
+    "bytes": 108460
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000002/CIT-SPC-000002-child-male-02.glb",
+    "sha256": "45d22076c3ea0b4195e7bc5f8a819828701e45bd47c90cef90c6fdec3dd8d343",
+    "bytes": 106532
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-female-01.glb",
+    "sha256": "d1147c58b709c7d64b86b9741a6b3d0d68f448c2526d028c05a021afd666ce08",
+    "bytes": 105872
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-female-02.glb",
+    "sha256": "10ec4b2dce5b16d96dd23d96f45688b04a5e59a007f722fdcf672e6b33bf0707",
+    "bytes": 108024
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-male-01.glb",
+    "sha256": "ef74c42184e9495f304c0116c4fd307b06d0f8d638d969b9f4b9a81be2bb920e",
+    "bytes": 106664
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-adult-male-02.glb",
+    "sha256": "45e6646cecc77a0e1344152a6a86fa35d92a83d64b7beb379831604a3cc067e0",
+    "bytes": 107336
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-female-01.glb",
+    "sha256": "b852725a0b680431b3d3c3c68508ec81b6d6b9cabc994c369771f711534785fb",
+    "bytes": 106008
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-female-02.glb",
+    "sha256": "fbee21bfee27541a7018ba8fdfe6adfa384a71ba775b3f58763be4c0c1e20960",
+    "bytes": 107996
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-male-01.glb",
+    "sha256": "59615cc44a88c536e8ef35af06f01d1a738a6d1d703bb41636f1ddaae5f5e714",
+    "bytes": 106520
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000003/CIT-SPC-000003-child-male-02.glb",
+    "sha256": "a6b05b1b4416ce1cb4614d8db81fcc4daa4aff1e09fdd097636a4c4e22ea5daf",
+    "bytes": 107468
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-female-01.glb",
+    "sha256": "5f4ec169139a4ce83f05038a5255242ea820419833aa33fa1c68e0112ddb9baf",
+    "bytes": 106528
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-female-02.glb",
+    "sha256": "3610af9a541a1c24fbd617a7c135ad81d98a43db8edd9c38ecf2feee000cc284",
+    "bytes": 109448
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-male-01.glb",
+    "sha256": "b55a8211edff8528478c874d687c9e28d38f848f0b563baff6bd8d56c6be50f5",
+    "bytes": 105768
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-adult-male-02.glb",
+    "sha256": "66f933dfc8d1c30c29a5b0ee65d7c0fbaa28783fc694671587485a5a587d545d",
+    "bytes": 107920
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-female-01.glb",
+    "sha256": "7d0d1deed47124afcacca921ef6fac9533d7057c1f70c5e6e2f200d03f62eca4",
+    "bytes": 106588
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-female-02.glb",
+    "sha256": "8ef83c347a2a91ae8c177fbeeb894fd983f8fa2c0d6b51e675953f4f608069f1",
+    "bytes": 109244
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-male-01.glb",
+    "sha256": "50555e37f1987863aaccbf013ece4a61fcbdb5396771e3ed00de7dfcc1f6ad4d",
+    "bytes": 105680
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000004/CIT-SPC-000004-child-male-02.glb",
+    "sha256": "2ff4973d7c9a957ba76b385fe9870372fef844eb26a1f7860e7e0915927707d8",
+    "bytes": 107880
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-female-01.glb",
+    "sha256": "b1a0b9fbe11816dd2da3b81e17df1480e971b9f6325912001ea29952d26d6e6a",
+    "bytes": 107172
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-female-02.glb",
+    "sha256": "4c97365e7a8df7b96c926a41d654a835a6d6669f460a3761e92484adf5a91240",
+    "bytes": 107376
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-male-01.glb",
+    "sha256": "267c087be1c91f94fae56736551a7092a7b3ff5ef4b2ade3804dea9e8f22e229",
+    "bytes": 106588
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-adult-male-02.glb",
+    "sha256": "fba67e6621d1efa7a9f5e055b14f9d28f1557c6722ade7c1e1eff3afb317cbd1",
+    "bytes": 109428
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-female-01.glb",
+    "sha256": "fbd39d244a6528dbdaf983b21de455731792801e6caa0e7c89daa36859522c6e",
+    "bytes": 107056
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-female-02.glb",
+    "sha256": "daf9623a7f408068e2e34495d02e8c9a3a5796239253d0ef8da6e7641ec85b78",
+    "bytes": 107776
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-male-01.glb",
+    "sha256": "9052646f30eab4db43bea23c2efe131eb4abfbda5fb3712d110efc8e1e639370",
+    "bytes": 106724
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000005/CIT-SPC-000005-child-male-02.glb",
+    "sha256": "f6e811a84b1525374d605fb3866e73121d68077bedec60f4b3142c2fdb600126",
+    "bytes": 109672
+  },
+  {
+    "path": "docs/assets/citizen_hominins_registry.json",
+    "sha256": "0fafceee6bc2013f6bcd49557c436e524937d645f66bda699fa4c4518f4e47ca",
+    "bytes": 112006
+  },
+  {
+    "path": "docs/assets/citizen_hominins_status.md",
+    "sha256": "7a2e1373d62f8643462c33234889b995e99f4eac94ee2a1be4b897b6f6487205",
+    "bytes": 3678
+  },
+  {
+    "path": "assets/authoring/citizens/fictional_006_010/README.md",
+    "sha256": "1099f19a9a5cb79ece6263bde60f6443d29a18f659ed343f19a99774ba05f203",
+    "bytes": 2433
+  },
+  {
+    "path": "assets/authoring/citizens/fictional_006_010/build.py",
+    "sha256": "f453a289bf83d95c9a2eb2d1e89d6ef46404d27e15b4b3118a12ef79b9766c02",
+    "bytes": 16979
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000006_R0.glb",
+    "sha256": "45ced2c694324426bfd638ab8fe180bf057fccab0d0d0a0d4f4626e1aa404b62",
+    "bytes": 587616
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000006_R1.glb",
+    "sha256": "b002a349a920c4c67fc3d4285cacdbdb04169029877da6274ebbcdd8d1deb637",
+    "bytes": 394224
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000007_R0.glb",
+    "sha256": "db6cb3f763d22745b2475ecaebb6f9332315d9487048007e6e2d1c9af5c212ff",
+    "bytes": 579384
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000007_R1.glb",
+    "sha256": "ff31addd533d564184f7aaaf1b8751d43917cfc4c25a5f3c5469c31829c1ac5b",
+    "bytes": 393848
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000008_R0.glb",
+    "sha256": "10a88ebd9433ef7e6e3a3dec097a077ed10a5c99167fba907a37f67d4cf067bf",
+    "bytes": 568908
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000008_R1.glb",
+    "sha256": "83ab08269cd868aae08a3a97051006e856687b68f3e468b74dbffeda6b080742",
+    "bytes": 380764
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000009_R0.glb",
+    "sha256": "33d127af2a1285360d18150ca24b203bffa9cf9b3e3db89ca95dfb3c44713bdd",
+    "bytes": 546852
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000009_R1.glb",
+    "sha256": "87c83e4e101646a182586b98893fd47b14533cd36b8c0c7d19f73c87b7ddb690",
+    "bytes": 384004
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000010_R0.glb",
+    "sha256": "60407651e34a104d6f9d39bf08e06c935d04b391240ce8dbe00879d6a3d45630",
+    "bytes": 578588
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000010_R1.glb",
+    "sha256": "d3f6b53f05720e4b4366fc9846bb63d16504051982c808dd848343864f04fffe",
+    "bytes": 393724
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000006.png",
+    "sha256": "4487a404628aa5e874726656bb99929d225655c3e39b276039f4c9d8896066df",
+    "bytes": 907193
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000007.png",
+    "sha256": "11bd934e86936a50cbf3b0809db1eedb82a1174e7383531823cfe9c3624e9e8c",
+    "bytes": 911006
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000008.png",
+    "sha256": "dcb5d6c9e8d4fe41fcf572d7b08df525802ce3854e667242099a45b122bcc71c",
+    "bytes": 898530
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000009.png",
+    "sha256": "fe339d0f54af2334de4e81e6b4cbfe644bda044fad9237dfea1a225354bb1c4b",
+    "bytes": 898635
+  },
+  {
+    "path": "assets/qa/citizens/SPC-000010.png",
+    "sha256": "2b9bf1289e8682d0918ab53ed5e8f4804e50383fb82a83bc3dcb7e7fc49d1123",
+    "bytes": 916632
+  },
+  {
+    "path": "docs/assets/evidence/citizen_species_006_010/godot/extract_probe.gd",
+    "sha256": "4cccdba57b3489a7b3f3d21edd4008c92deaca796f4134f0f5990b5292298155",
+    "bytes": 1953
+  },
+  {
+    "path": "docs/assets/evidence/citizen_species_006_010/godot/probe.gd",
+    "sha256": "e6c95070264204dce79a43d7bff8e999726655ff3a1cf0f5fa007e37547c2342",
+    "bytes": 1988
+  },
+  {
+    "path": "docs/assets/evidence/citizen_species_006_010/godot/project.godot",
+    "sha256": "ce4deb3eb84aacf2198dcde7bfe190b10581b184d3a0ada184be2d283c9557ad",
+    "bytes": 120
+  },
+  {
+    "path": "docs/assets/evidence/citizen_species_006_010/godot_extract.log",
+    "sha256": "1da19c148cd2a9036722e18e10710a0e66de30e99ee926c66274c21310234b40",
+    "bytes": 144
+  },
+  {
+    "path": "docs/assets/evidence/citizen_species_006_010/godot_import.log",
+    "sha256": "b3192d3d8999113a26f752889be27a8a236ef389205a56c7695932531889b020",
+    "bytes": 5255
+  },
+  {
+    "path": "docs/assets/evidence/citizen_species_006_010/godot_probe.log",
+    "sha256": "831e098fb6f46f10790529b30488f9ea7883b92a0c30594b801249d799e82c72",
+    "bytes": 117
+  },
+  {
+    "path": "assets/authoring/citizens/fictional_006_010/qa_manifest.py",
+    "sha256": "f13069989cc824a6ccf92e0982731e1306633a7bb4334dfe2cf2b2e9ecf1ce23",
+    "bytes": 2891
+  },
+  {
+    "path": "docs/assets/citizen_species_006_010/SPC-000006.json",
+    "sha256": "e233a7f96ed32915ceb769a6ff5e44cd1c9db279c6a151103be30aaf31703fcc",
+    "bytes": 23606
+  },
+  {
+    "path": "docs/assets/citizen_species_006_010/SPC-000007.json",
+    "sha256": "6ec9388954640c5abe5257416f2747041598b5aac62611642dd500b7cd555c24",
+    "bytes": 23608
+  },
+  {
+    "path": "docs/assets/citizen_species_006_010/SPC-000008.json",
+    "sha256": "6dbdae4ee2271e5ea48cfa24d6f15cb298536a4e1c990461d708add170633eab",
+    "bytes": 22785
+  },
+  {
+    "path": "docs/assets/citizen_species_006_010/SPC-000009.json",
+    "sha256": "2aba0b7dd4bd0c247e823796fcf1333f361ada73671330ec36e8a2b4289f3b07",
+    "bytes": 22782
+  },
+  {
+    "path": "docs/assets/citizen_species_006_010/SPC-000010.json",
+    "sha256": "e3d118e0ae9213ed5796d960ac0e37bf32965f3584b5b1c097ce6c4f3b9c31ba",
+    "bytes": 23605
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000006.blend",
+    "sha256": "93b38a2e0abf06ebe65ea252169c10583ec677535de72855c066f42d7936bfec",
+    "bytes": 384250
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000007.blend",
+    "sha256": "d4a132b0cc470a3f8cd6d7a3b1cc3d45bf789ac3503402e790d2eb448d0f5a19",
+    "bytes": 517125
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000008.blend",
+    "sha256": "0948bb900acfd651cb1c3d0c590f52c770c51903ecaca824b7abcb889e3b2967",
+    "bytes": 641296
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000009.blend",
+    "sha256": "94b04d965d5afd819bbf12eb8a5ff32f73067cddefa8a04aa9997b430ad58550",
+    "bytes": 766837
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000010.blend",
+    "sha256": "f0f50e51691445c9daeeee00113ffec90a75810c1d081415751dec5bb19997eb",
+    "bytes": 908900
+  },
+  {
+    "path": "assets/authoring/citizens/create_fictional_citizens_011_015.py",
+    "sha256": "8392b215f6a4a053deb7225ff94450590db25539fb6c822ecc8592358db8d893",
+    "bytes": 19092
+  },
+  {
+    "path": "assets/authoring/citizens/render_fictional_citizens_011_015.py",
+    "sha256": "b024b555c641b2e4a0e393a78290988742327acb33bc56054cca766b88f3c261",
+    "bytes": 1084
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000011_citizens.blend",
+    "sha256": "236785641d69908065e93bb2fb3672af746468b5e0c7c02049983eb81961fd20",
+    "bytes": 295654
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000012_citizens.blend",
+    "sha256": "ca16c0dff0c607d0b6dbf32070601807ae647c0d47eb44ffe7f9110d205ae358",
+    "bytes": 317269
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000013_citizens.blend",
+    "sha256": "329a37a343818a8b848613e2ce0b21c945f02106b628343dee4e23cf4fba898a",
+    "bytes": 389354
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000014_citizens.blend",
+    "sha256": "e922dd248900cdb639a5a62c85ba89ce19a8e2d300bc0d291a2c93aed7c9b2c4",
+    "bytes": 471523
+  },
+  {
+    "path": "assets/blender/citizens/SPC-000015_citizens.blend",
+    "sha256": "9d230211972273fbe09e8c6b84fa80bee3164d7e1957d6166868d9cf74a87a96",
+    "bytes": 455083
+  },
+  {
+    "path": "assets/qa/citizens/citizen_fictional_011_015_contact_sheet.jpg",
+    "sha256": "3475f4923451fe2f0f4209c12ed78b1c11793e3487ec0deed2fdfeac841a7c56",
+    "bytes": 162077
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000011_citizens.glb",
+    "sha256": "46cb8a71ecaef37939a3c905d6d4badd90af87fd0765e72f2b3e60f4814fe867",
+    "bytes": 808304
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000012_citizens.glb",
+    "sha256": "accb8aaa84f5770aa26b3400050a9196e5d4d101a524f9edb25d9322d085c196",
+    "bytes": 790004
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000013_citizens.glb",
+    "sha256": "8fc820470138dcc42f7ec223b973b3fcb6106a606c60333f5660906008e7fce5",
+    "bytes": 808004
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000014_citizens.glb",
+    "sha256": "f5894c30a48ed28a5d2efe31913e66862cf8624e5e0fe9d0279bd3b560a68a5b",
+    "bytes": 838920
+  },
+  {
+    "path": "assets/runtime/citizens/SPC-000015_citizens.glb",
+    "sha256": "c1cf7028369c27eb344dfa34e465e94fa9c01e47530d018e242021cf5d15aaac",
+    "bytes": 794904
+  },
+  {
+    "path": "docs/assets/citizen_fictional_011_015_manifest.json",
+    "sha256": "b325fb0338f689c3e2fb04c9c110a24a00701259e871bb5585be227de17706ca",
+    "bytes": 49823
+  },
+  {
+    "path": "docs/assets/citizen_fictional_011_015_readme.md",
+    "sha256": "01094953b49ceefc84a8d6151e932dba5703cec11f408fda276c9e1faf349623",
+    "bytes": 3553
+  },
+  {
+    "path": "tests/verify_fictional_citizens_011_015.gd",
+    "sha256": "4ed16b2a0adb2021878d4105be72a6d594e2dfbfbc4aea83e8f328e23039513c",
+    "bytes": 2575
+  },
+  {
+    "path": "tests/verify_fictional_citizens_011_015.py",
+    "sha256": "8b87753d18ff57aa2d4b9e17f7bc7d161908fe39671050f57de8e81de9d36799",
+    "bytes": 2285
+  }
+]
