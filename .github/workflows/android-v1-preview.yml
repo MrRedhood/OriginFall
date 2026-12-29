@@ -58,6 +58,7 @@ jobs:
             /assets_archive/v1_archive_index.json
             /docs/assets/building_visual_index/
             /docs/assets/vehicles/
+            /docs/assets/citizen_v1_lod_report.json
             /completed assets.md
             /assets/authoring/citizens/v1_lowpoly/
       - name: Fetch exact canonical V1 packs and geometry audit inputs

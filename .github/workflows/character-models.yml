@@ -126,6 +126,7 @@ jobs:
             /assets/runtime/fauna/Rabbit_mobile.glb
             /docs/assets/early_wildlife_close_coat_manifest.json
             /world_generation/tools/optimize_preview_texture_imports.py
+            /world_generation/tools/audit_runtime_glb_textures.py
             /assets/runtime/resources/Priority_Resources_Minerals_007.glb
             /assets/runtime/machinery/Priority_Machinery_fiction_tools.glb
             /assets/runtime/advanced/Advanced_Civilian_Stock_018_026.glb
