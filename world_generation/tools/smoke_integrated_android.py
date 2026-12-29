@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import time
 
-from smoke_android_preview import APP, adb, shell, getprop, pid, logs_for_pid, find_marker, tap, screenshot, install_checked_apk, prepare_ci_immersive_confirmation, restore_ci_immersive_confirmation, dismiss_immersive_education
+from smoke_android_preview import landscape_home, APP, adb, shell, getprop, pid, logs_for_pid, find_marker, tap, screenshot, install_checked_apk, prepare_ci_immersive_confirmation, restore_ci_immersive_confirmation, dismiss_immersive_education
 
 def wait(process,marker,seconds=90,predicate=lambda data:True):
     return find_marker(process,marker,time.monotonic()+seconds,predicate)
@@ -78,10 +78,10 @@ def main():
             process=pid()
             if not process:time.sleep(.5)
         if not process:raise RuntimeError('Native APK never started')
-        home=wait(process,'ORIGINFALL_NATIVE_HOME ')
+        home=wait(process,'ORIGINFALL_NATIVE_HOME ',90,landscape_home)
         if api>=34 and dismiss_immersive_education(out):
             context['dismissed_system_fullscreen_education']=True
-            home=wait(process,'ORIGINFALL_NATIVE_HOME ',30)
+            home=wait(process,'ORIGINFALL_NATIVE_HOME ',30,landscape_home)
         if home.get('canonical_extension') is not True or home.get('workforce_extension') is not True or home.get('os')!='Android':
             raise RuntimeError(f'Native class registration failed: {home}')
         screenshot(out/'native_menu_home.png');tap(home['play'])

@@ -219,6 +219,16 @@ def manifest_icons(project):
         out.append({"repo_path":str(p),"target":"game/resource_icons/"+name,"sha256":row["sha256"],"expected_bytes":None})
     return out
 
+def prepare_exterior_import(dst):
+    # Godot imports WebP as lossless by default, expanding our thumbnail
+    # sheets fourfold. Only the isolated Android stage receives these hints.
+    sidecar = dst.with_suffix(".webp.import")
+    sidecar.write_text(
+        '[remap]\nimporter="texture"\ntype="CompressedTexture2D"\n\n'
+        '[params]\ncompress/mode=1\ncompress/lossy_quality=0.9\nmipmaps/generate=false\n',
+        encoding="utf-8",
+    )
+
 def source_paths(project):
     paths = [Path("project.godot"), Path("export_presets.cfg")]
     if (project / "game/ui/colony_art.gd").is_file():
@@ -391,6 +401,8 @@ def main():
             oid=verified_blobs[str((project/rel).relative_to(root))]
             if git_blob_sha1(dst)!=oid:raise ValueError("Staged runtime source changed: "+str(rel))
             row["verified_git_blob_sha1"]=oid
+        if re.fullmatch(r"game/ui/exteriors_[0-9]{2}\.webp", rel.as_posix()):
+            prepare_exterior_import(dst)
         report["runtime_sources"].append(row)
     for item in assets+icons:
         dst = dest / item["target"]

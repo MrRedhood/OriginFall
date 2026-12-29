@@ -38,7 +38,7 @@ func run()->void:
 	for d in view.entries:check(Art.picture(d.id)!=null,d.name)
 	await frames()
 	var unique:Dictionary={}
-	for item in view.matches:unique[item.id]=true
+	for item in view.matches:unique[item.id]=Art.category(item)
 	check(view.matches.size()==2162 and unique.size()==2162 and view.exteriors.size()==2044,"All 2146 indexed exteriors, 15 campuses and one path without duplicate roads")
 	check(view.matches[117].id==view.entries[117].id and view.matches[118].has("cell"),"All live blueprints precede gallery-only art")
 	for page in Art.SHEET_COUNT:
@@ -62,8 +62,15 @@ func run()->void:
 		print("LAYOUT ",screen," frame=",view.frame.get_global_rect()," grid=",view.scroll.size," info=",view.info.size)
 		check(bounds.encloses(view.frame.get_global_rect()) and bounds.encloses(view.preview.get_global_rect()),"Frame and preview in bounds")
 		check(view.scroll.size.y>=105 and view.info.size.y>45,"Grid and details usable")
+	var reached:Dictionary={}
 	for tab in view.tabs:
-		tab.pressed.emit();check(view.grid.get_child_count()>0,"Category "+tab.tooltip_text)
+		tab.pressed.emit()
+		check(view.grid.get_child_count()>0,"Category "+tab.tooltip_text)
+		if tab.tooltip_text=="All":continue
+		for item in view.matches:reached[item.id]=tab.tooltip_text
+	check(reached==unique,"Every card can be reached via its category")
+	for pair in [["BLD-000136","Craft"],["BLD-000079","Stores"],["BLD-005891","Food"],["PBL-000106","Services"],["PBL-000187","Homes"],["PBL-000054","Research"],["BLD-000661","Water"],["BLD-000038","Roads"]]:
+		check(reached.get(pair[0])==pair[1],"Category by function "+pair[0]+" in "+pair[1])
 	view._filter("All");view.search.text="hospital";view._populate()
 	check(view.selection.id=="PBL-000039" and "200 m" in view.info.text,"Dedicated general hospital")
 	view.preview.pressed.emit();await frames()
@@ -201,6 +208,24 @@ func check_settlers()->void:
 	visual.queue_free()
 	await frames()
 
+func _touch_strip(start:Vector2,finish:Vector2)->void:
+	var down:=InputEventScreenTouch.new()
+	down.position=start
+	down.pressed=true
+	root.push_input(down,false)
+	await process_frame
+	for i in range(1,9):
+		var drag:=InputEventScreenDrag.new()
+		drag.position=start.lerp(finish,i/8.0)
+		drag.relative=(finish-start)/8.0
+		root.push_input(drag,false)
+		await process_frame
+	var up:=InputEventScreenTouch.new()
+	up.position=finish
+	up.pressed=false
+	root.push_input(up,false)
+	await frames()
+
 func _click_at(pos:Vector2)->void:
 	for down in [true,false]:
 		var e:=InputEventMouseButton.new()
@@ -277,5 +302,28 @@ func check_camp_placement()->void:
 		check(await _wait_for(func():return not scene.settler_view._arriving.is_empty()),"Settler walk-in starts")
 		check(await _wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty()),"All 30 arrive")
 		check(not scene.site_footprint.marker.visible and scene.settler_view.fire.position.distance_to(scene.target)<.2,"Preview replaced by permanent fire")
+		root.size=Vector2i(640,320)
+		await frames()
+		await _click_at(Geometry.point(scene.workshop_button,scene.workshop_button.size*.5))
+		var menu=scene.build_catalog
+		check(menu.visible and menu.matches.size()==2162,"Open full catalog at 640 × 320")
+		var first_id:String=menu.selection.id
+		var strip:ScrollContainer=menu.scroll
+		var start:=Geometry.point(strip,strip.size*Vector2(.83,.4))
+		var finish:=Geometry.point(strip,strip.size*Vector2(.2,.4))
+		await _touch_strip(start,finish)
+		check(strip.scroll_horizontal>300 and menu.selection.id==first_id and not menu._active_tiles.has(0),"Touch swipe across buttons scrolls without selecting")
+		await _touch_strip(finish,start)
+		check(strip.scroll_horizontal<2 and menu._active_tiles.has(0),"Reverse touch swipe recycles the first column")
+		var roads=menu.tabs[menu.GROUPS.find("Roads")]
+		await _click_at(Geometry.point(roads,roads.size*.5))
+		check(menu.group=="Roads" and menu._active_tiles.has(2),"Physical Roads category tap")
+		if menu._active_tiles.has(2):
+			var tile=menu._active_tiles[2]
+			var at:=Geometry.point(tile,tile.size*.5)
+			await _touch_strip(at,at)
+			check(menu.selection.has("cell") and menu.preview.disabled and menu.hero.texture is AtlasTexture and not scene.site_footprint.marker.visible,"Tap a gallery tile with no stale plan")
+		await _click_at(Geometry.point(menu.close_button,menu.close_button.size*.5))
+		check(not menu.visible and menu.grid.get_child_count()==0 and menu.hero.texture==null and not scene.construction_panel.visible,"Close releases images and restores gameplay")
 	controller.queue_free()
 	await frames()

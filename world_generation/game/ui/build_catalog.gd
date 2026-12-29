@@ -28,6 +28,13 @@ var stride:Vector2
 var columns:=0
 var _range:=Vector2i(-1,-1)
 var _active_tiles:Dictionary={}
+var _finger:=-1
+var _origin:=Vector2.ZERO
+var _start_offset:=0
+var _dragged:=false
+var _tap_card:=-1
+var _coast:=0.0
+var _fraction:=0.0
 var _normal:StyleBoxFlat
 var _selected:StyleBoxFlat
 var scroll:ScrollContainer
@@ -138,6 +145,7 @@ func configure(parent:Control,owner:Control)->void:
 	scroll.resized.connect(_show_window)
 	visibility_changed.connect(func():
 		if not visible:
+			_stop_drag()
 			_clear_tiles()
 			hero.texture=null)
 	side=VBoxContainer.new();body.add_child(side)
@@ -187,6 +195,7 @@ func _layout()->void:
 # Keep a single horizontal strip in column-major order. The visible window
 # owns its textures. No page remains pinned by an off-screen pool of buttons.
 func _arrange()->void:
+	_stop_drag()
 	stride=Vector2(maxf(136,font_size*8.0)+7,tile_height+7)
 	columns=ceili(float(matches.size())/rows)
 	grid.custom_minimum_size=Vector2(maxf(0,columns*stride.x-7),rows*stride.y-7)
@@ -282,8 +291,68 @@ func _refresh_access(force:bool=false)->void:
 func _valid_owner()->bool:
 	return workshop._binding_current() and owner_id==workshop._authority.get_instance_id() and owner_revision==workshop._binding_revision
 
+# A swipe can start directly on a Button. Capture only the card strip so
+# recycling the pressed button cannot interrupt the gesture or place a site.
+func _stop_drag()->void:
+	_finger=-1
+	_tap_card=-1
+	_coast=0
+	_fraction=0
+
+func _notification(what:int)->void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:_stop_drag()
+
+func _card_at(pos:Vector2)->int:
+	if not scroll.get_global_rect().has_point(pos):return -1
+	for i in _active_tiles:
+		if _active_tiles[i].get_global_rect().has_point(pos):return i
+	return -1
+
+func _input(event:InputEvent)->void:
+	if not is_visible_in_tree() or not is_instance_valid(scroll):return
+	if not (event is InputEventScreenTouch or event is InputEventScreenDrag):return
+	var pos:Vector2=get_canvas_transform().affine_inverse()*event.position
+	if event is InputEventScreenTouch and event.pressed and not event.canceled:
+		if not scroll.get_global_rect().has_point(pos):return
+		var bar:=scroll.get_h_scroll_bar()
+		if bar.visible and bar.get_global_rect().has_point(pos):return
+		get_viewport().set_input_as_handled()
+		if _finger>=0 and _finger!=event.index:
+			_tap_card=-1
+			return
+		_stop_drag()
+		_finger=event.index
+		_origin=pos
+		_start_offset=scroll.scroll_horizontal
+		_dragged=false
+		_tap_card=_card_at(pos)
+		return
+	if _finger<0 or event.index!=_finger:return
+	get_viewport().set_input_as_handled()
+	if event is InputEventScreenTouch and event.canceled:
+		_stop_drag()
+		return
+	if _origin.distance_to(pos)>10:_dragged=true
+	if _dragged:
+		scroll.scroll_horizontal=maxi(0,roundi(_start_offset+_origin.x-pos.x))
+		if event is InputEventScreenDrag:
+			_coast=clampf(-event.velocity.x,-3500,3500)
+	if event is InputEventScreenTouch:
+		var chosen:=_tap_card
+		_finger=-1
+		_tap_card=-1
+		if not _dragged and chosen>=0 and _card_at(pos)==chosen:_select(chosen)
+
 func _process(_delta:float)->void:
 	if not visible:return
+	if _finger<0 and absf(_coast)>18:
+		var dt:=minf(_delta,.06)
+		_fraction+=_coast*dt
+		var step:=roundi(_fraction)
+		_fraction-=step
+		var old:=scroll.scroll_horizontal
+		scroll.scroll_horizontal=maxi(0,old+step)
+		_coast=0 if step!=0 and scroll.scroll_horizontal==old else _coast*exp(-5.5*dt)
 	if not _valid_owner():hide();return
 	if Time.get_ticks_msec()-last_poll>600:
 		last_poll=Time.get_ticks_msec()

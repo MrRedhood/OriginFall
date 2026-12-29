@@ -14,6 +14,15 @@ import smoke_integrated_android as smoke
 import smoke_android_preview as common
 import smoke_native_generated_android as mapped
 
+class MenuTests(unittest.TestCase):
+    def test_wait_for_rotation_before_tapping_play(self):
+        portrait={"screen_geometry":{"window_px":[320,640]},"play":[238,70]}
+        landscape={"screen_geometry":{"window_px":[640,320]},"play":[477,98]}
+        self.assertFalse(common.landscape_home(portrait))
+        self.assertTrue(common.landscape_home(landscape))
+        self.assertFalse(common.landscape_home({**landscape,"play":[640,42]}))
+        self.assertFalse(common.landscape_home({"play":[0,1]}))
+
 class InstallTests(unittest.TestCase):
     def run_case(self, size, pm_output, push_failure=False):
         with tempfile.TemporaryDirectory() as temp:

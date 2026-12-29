@@ -2,7 +2,7 @@
 """Real Android API24 generated local geographic native mode, no direct callbacks."""
 import argparse,hashlib,json,math,re,time
 from pathlib import Path
-from smoke_android_preview import APP,adb,shell,getprop,pid,logs_for_pid,tap,screenshot,install_checked_apk
+from smoke_android_preview import landscape_home,APP,adb,shell,getprop,pid,logs_for_pid,tap,screenshot,install_checked_apk
 from smoke_integrated_android import wait,valid_checkpoint,valid_weather
 
 SOURCE="8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691"
@@ -65,7 +65,7 @@ def main():
             proc=pid()
             if not proc:time.sleep(.4)
         if not proc:raise RuntimeError("No native generated-mode process")
-        home=wait(proc,"ORIGINFALL_NATIVE_HOME ",90);tap(home["play"])
+        home=wait(proc,"ORIGINFALL_NATIVE_HOME ",90,landscape_home);tap(home["play"])
         play=wait(proc,"ORIGINFALL_NATIVE_PLAY ",60,lambda x:x.get("seeded_enabled") is True)
         for _ in range(8):
             if play.get("seeded_in_scroll_view"):break

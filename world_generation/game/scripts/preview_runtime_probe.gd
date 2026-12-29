@@ -30,6 +30,8 @@ var _map_sequence:=0
 var _map_deadline:=0
 var _camp_reported:=false
 var _catalog_state:=""
+var _pending_catalog:=""
+var _catalog_frame:=0
 var _camp_button:Array=[]
 
 func _ready()->void:
@@ -134,6 +136,11 @@ func _observe_catalog(scene:Node)->void:
 	var state:String=catalog.group
 	if state=="All" and strip.scroll_horizontal>30:state="scrolled"
 	if _catalog_state==state:return
+	if state!=_pending_catalog:
+		_pending_catalog=state
+		_catalog_frame=_render_frames
+		return
+	if _render_frames<_catalog_frame+2:return
 	var road_ready:=false
 	for tile in catalog._active_tiles.values():
 		if tile.data.id=="BLD-000038" and tile.picture is AtlasTexture:

@@ -81,6 +81,18 @@ def find_marker(pid_value,marker,deadline,condition=lambda data:True):
         time.sleep(.4)
     raise RuntimeError(f"Timed out waiting for {marker}")
 
+def landscape_home(event):
+    # The API 24 guest can publish a portrait frame while Android is still
+    # rotating. Never send that frame's coordinates to the landscape menu.
+    geometry=event.get("screen_geometry")
+    if not isinstance(geometry,dict):
+        return False
+    size=geometry.get("window_px")
+    point=event.get("play")
+    return (isinstance(size,list) and len(size)==2 and all(type(v) is int for v in size)
+            and size[0]>size[1]>0 and isinstance(point,list) and len(point)==2
+            and all(type(v) is int and 0<=v<size[i] for i,v in enumerate(point)))
+
 def tap(pos):
     if len(pos)!=2 or any(not isinstance(x,int) or x<0 or x>10000 for x in pos):
         raise RuntimeError("Invalid screen-coordinate probe")
@@ -372,10 +384,10 @@ def main():
             current_pid=pid()
             if not current_pid:time.sleep(.4)
         if not current_pid:raise RuntimeError("Installed developer preview did not retain a process after launch; inspect startup logcat and package ABI receipts")
-        home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+90)
+        home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+90,landscape_home)
         if api>=34 and dismiss_immersive_education(a.output):
             context["dismissed_system_fullscreen_education"]=True
-            home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+30)
+            home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+30,landscape_home)
         screenshot(a.output/"menu_home.png")
         tap(home["play"])
         play=find_marker(current_pid,"ORIGINFALL_MENU_PLAY ",time.monotonic()+45)
