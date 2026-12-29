@@ -664,17 +664,42 @@
     },
     "VEH-000006": {
       "priority": 78,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "VEH-000006_FP_CART_MASTER/R0/R1/R2",
       "scope": "Cargo handcart with slatted cargo box, spoked wheels, separate iron tires and twin handles",
-      "evidence": "docs/first_person/verification/CIVILIAN_CARTS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CIVILIAN_CARTS_QA_20261230.json",
+      "published_commit": "236b86f6ebb6f8be3338afc2977528796aa7b04c",
+      "ci_run": 52636432766
     },
     "VEH-000020": {
       "priority": 79,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "VEH-000020_FP_CART_MASTER/R0/R1/R2",
       "scope": "High-sided ox cart with iron braces, spoked wheels, central drawbar and yoke",
-      "evidence": "docs/first_person/verification/CIVILIAN_CARTS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CIVILIAN_CARTS_QA_20261230.json",
+      "published_commit": "236b86f6ebb6f8be3338afc2977528796aa7b04c",
+      "ci_run": 52636432766
+    },
+    "BLD-000033": {
+      "priority": 80,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000033_FP_WATER_MASTER/R0/R1/R2",
+      "scope": "Hand-dug well with staggered masonry, hollow open rim, raised timber and separate suspended bucket",
+      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json"
+    },
+    "WTR-000069": {
+      "priority": 81,
+      "status": "candidate_verified_local",
+      "variant": "WTR-000069_FP_WATER_MASTER/R0/R1/R2",
+      "scope": "Timber flume, open channel, longitudinal plank, supporting frame and pegged brace",
+      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json"
+    },
+    "WTR-000070": {
+      "priority": 82,
+      "status": "candidate_verified_local",
+      "variant": "WTR-000070_FP_WATER_MASTER/R0/R1/R2",
+      "scope": "Paddled water wheel, independent rotor pivot, timber frame, bearing and open collection trough",
+      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json"
     }
   }
 }
