@@ -1,0 +1,11 @@
+# Selective functional facilities, batch 4
+
+Original existing visual IDs (not new primary IDs):
+
+- BLD-000820 Emergency Care Treatment Clinic: 33 × 25 m original nominal footprint, single functional floor; seven reachable areas with separate reception, triage, treatment, observation, consultation, staff/supplies and circulation. The source is newly authored original game art, with actual layered pillow and draped quilt/curtain geometry, roof standing seams, service desk furnishings and decorative room signage; not a medical equipment or real construction design.
+- BLD-003031 Teacher Training College: 21 × 17 m, seven reachable teaching/practice, library, seminar and staff areas, distinctive collegiate brick/wood entrance and raised clerestory envelope. Only ground-floor access is advertised; roof structures have no explorable story interiors.
+- BLD-000923 Crop Selection Applied Research Laboratory: 27 × 22 m, seven accessible areas including seed archive, germination, crop trials, observation, soil study and office. Supported crop experiment benches, manually modeled leaf blades, reference seed jars, and paired sawtooth roof panels with standing seams. Scenery only, not agricultural simulation.
+
+Dimensions preserve original nominal footprints; actual decorative overhangs are recorded by independent binary QA instead of silently changing gameplay footprint. No ordinary-house or unreleased story interiors, no OriginAI changes, no production/game integration.
+
+PBR source textures: Poly Haven CC0, pinned exact bytes in selective_pbr_source_manifest.json with source URL/role/checksum. Master retains packed photographic and original geometry; runtime textures capped at 512px. Runtime export evaluates original meshes once, explicitly retains UV/material/transform information, merges by zone/material, reduces tiny bevels and textile subdivisions only in derived copies, checks finite nondegenerate binary output, and enforces the 120k triangle cap. Actual Godot capsule entry and 0.25m grid reachability check each room independently. All original city-builder sources and archives are untouched. This is realistic-style game art, not photorealism or physical Android performance evidence.

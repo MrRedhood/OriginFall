@@ -457,10 +457,33 @@
     },
     "PAN-000024": {
       "priority": 55,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000024_FP_MASTER/R0/R1/R2",
       "scope": "Original donkey rig and 15 clips, refined long ears, muzzle, coat, mane, hoof, four-influence skin; verified candidate, not integrated",
-      "evidence": "docs/first_person/verification/DONKEY_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/DONKEY_FP_QA_20261230.json",
+      "published_commit": "da1cfb1ce898aa63786ea1b7c169ae755a0c4992",
+      "ci_run": 52613061179
+    },
+    "BLD-000820": {
+      "priority": 56,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000820_FP_PILOT",
+      "scope": "Emergency clinic, seven accessible functional zones; distinct roof/medical furnishings, draped fabric; isolated candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH4_QA_20261230.json"
+    },
+    "BLD-003031": {
+      "priority": 57,
+      "status": "candidate_verified_local",
+      "variant": "BLD-003031_FP_PILOT",
+      "scope": "Teacher training college, seven accessible functional zones; distinct brick/wood clerestory entry, desks/books; isolated candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH4_QA_20261230.json"
+    },
+    "BLD-000923": {
+      "priority": 58,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000923_FP_PILOT",
+      "scope": "Crop selection lab, seven accessible functional zones; supported crop trial benches, seed archive and sawtooth roof; isolated candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH4_QA_20261230.json"
     }
   }
 }
