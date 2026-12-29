@@ -158,3 +158,6 @@ Corrected prop [run 52589051300](https://github.com/MrRedhood/OriginFall/actions
 
 ### Red fox candidate, 03:12 IST
 FAU-000007 reconstructed from exact original and repaired masters. Revised curved ears and coat surface; 17,355/6,248/1,136 LOD triangles, original 23 bones and 15 actions; 225 runtime poses, 24 master poses, 159 Godot and three binary checks passed locally, visual review complete. Await independent CI. 63 published, one local, 4,179 unstarted; nine protagonist stages separate.
+
+### Verified red fox publication (03:18 IST)
+Independent [CI 52620118963](https://github.com/MrRedhood/OriginFall/actions/runs/52620118963) passed build and publisher. Commit `ea2c787196fdc2827acbc870068888107a4277ee`; remote three LODs 17,355/6,248/1,136 triangles, 10,491,168/4,202,384/1,315,996 bytes, zero degenerate triangles, original coat palette checks pass. **64 published / 4,243 original IDs; 4,179 not started**, nine protagonist stages separate. New flowering Jacaranda candidate under visual iteration; not counted. Its original lilac-flowering R0 was rendered, official CC0 source hashes pinned, and first authoring attempt visibly too sparse; improve panicle silhouette before acceptance.
