@@ -265,31 +265,35 @@
     },
     "BLD-000883": {
       "priority": 33,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000883_FP_PILOT",
       "scope": "Functional agronomy technical school; 6 reachable rooms, 46 CC0 scene furnishing instances; not gameplay integrated",
-      "evidence": "docs/first_person/verification/AGRONOMY_QA_20261230.json"
+      "evidence": "docs/first_person/verification/AGRONOMY_QA_20261230.json",
+      "published_commit": "7a3fcf89d76638245eb9901f9e2939e567e78676"
     },
     "PLT-000041": {
       "priority": 34,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PLT-000041_FP_SCAN",
       "scope": "Dandelion plant (leaf resource visual); alpha preserved; no ecology or growth changes",
-      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json",
+      "published_commit": "afedef78aeefdefe197f4f72aee7099670f4e3b9"
     },
     "PLT-000042": {
       "priority": 35,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PLT-000042_FP_SCAN",
       "scope": "Nettle plant (leaf resource visual); alpha preserved; no ecology or growth changes",
-      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json",
+      "published_commit": "afedef78aeefdefe197f4f72aee7099670f4e3b9"
     },
     "PLT-000270": {
       "priority": 36,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PLT-000270_FP_SCAN",
       "scope": "Moss cushion; alpha preserved; no ecology or growth changes",
-      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json",
+      "published_commit": "afedef78aeefdefe197f4f72aee7099670f4e3b9"
     }
   }
 }
