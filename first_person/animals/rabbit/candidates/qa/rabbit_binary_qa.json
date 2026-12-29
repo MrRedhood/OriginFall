@@ -1,0 +1,125 @@
+[
+  {
+    "id": "FAU-000031_FP_R0",
+    "triangles": 13440,
+    "vertices": 10505,
+    "degenerate_triangles": 0,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "hop": 1.3333,
+      "bound": 1.0,
+      "run": 0.8333,
+      "sniff": 3.0,
+      "alert": 3.0,
+      "forage": 3.0,
+      "groom": 3.0,
+      "crouch": 3.0,
+      "rise": 3.0,
+      "thump": 3.0,
+      "ear_scan": 3.0,
+      "burrow_dig": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "bounds": [
+      [
+        -0.09765,
+        0.00265,
+        -0.23
+      ],
+      [
+        0.09709,
+        0.33479,
+        0.26901
+      ]
+    ],
+    "max_texture_px": 2048,
+    "texture_bytes": 9364191,
+    "bytes": 10683388,
+    "sha256": "2af2ee2199f4665de8692d6e9b5800de2cfa999f9fc5a42a3fa559d6ad3104dc"
+  },
+  {
+    "id": "FAU-000031_FP_R1",
+    "triangles": 4316,
+    "vertices": 4050,
+    "degenerate_triangles": 0,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "hop": 1.3333,
+      "bound": 1.0,
+      "run": 0.8333,
+      "sniff": 3.0,
+      "alert": 3.0,
+      "forage": 3.0,
+      "groom": 3.0,
+      "crouch": 3.0,
+      "rise": 3.0,
+      "thump": 3.0,
+      "ear_scan": 3.0,
+      "burrow_dig": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "bounds": [
+      [
+        -0.09733,
+        0.00188,
+        -0.23
+      ],
+      [
+        0.09713,
+        0.33505,
+        0.26901
+      ]
+    ],
+    "max_texture_px": 1024,
+    "texture_bytes": 3283926,
+    "bytes": 4134080,
+    "sha256": "99dc7d646a3b0e3e82f28ade4e71dd9479466e40a8e53c63661180da81a885cc"
+  },
+  {
+    "id": "FAU-000031_FP_R2",
+    "triangles": 846,
+    "vertices": 1114,
+    "degenerate_triangles": 0,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.1920928955078125e-07,
+    "poses": {
+      "idle": 3.0,
+      "hop": 1.3333,
+      "bound": 1.0,
+      "run": 0.8333,
+      "sniff": 3.0,
+      "alert": 3.0,
+      "forage": 3.0,
+      "groom": 3.0,
+      "crouch": 3.0,
+      "rise": 3.0,
+      "thump": 3.0,
+      "ear_scan": 3.0,
+      "burrow_dig": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "bounds": [
+      [
+        -0.09845,
+        0.00172,
+        -0.23078
+      ],
+      [
+        0.09797,
+        0.33601,
+        0.26944
+      ]
+    ],
+    "max_texture_px": 512,
+    "texture_bytes": 752712,
+    "bytes": 1393324,
+    "sha256": "8af9694ef878456bd8cbabe22e7e0894e2279dcfac0a9c5ef38a3e18d8da7125"
+  }
+]

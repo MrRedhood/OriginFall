@@ -1,0 +1,184 @@
+{
+  "body_skin": {
+    "vertices": 169360,
+    "max_weight_error": 1.1920928955078125e-07,
+    "max_influences": 4
+  },
+  "fur_skin": {
+    "vertices": 140000,
+    "max_weight_error": 1.1920928955078125e-07,
+    "max_influences": 4
+  },
+  "sampled_frames": 24,
+  "fur_max_envelope_extension_m": 0.007538318634033203,
+  "records": [
+    {
+      "clip": "idle",
+      "frame": 18.28,
+      "body_motion_max_m": 0.009146211175611518,
+      "fur_motion_max_m": 0.010175844959624028,
+      "fur_envelope_extension_m": 0.007530868053436279
+    },
+    {
+      "clip": "idle",
+      "frame": 38.44,
+      "body_motion_max_m": 0.0052418173606086395,
+      "fur_motion_max_m": 0.004950645088111459,
+      "fur_envelope_extension_m": 0.007283851504325867
+    },
+    {
+      "clip": "idle",
+      "frame": 60.04,
+      "body_motion_max_m": 0.007318403336024788,
+      "fur_motion_max_m": 0.007545285670839971,
+      "fur_envelope_extension_m": 0.007276564836502075
+    },
+    {
+      "clip": "bound",
+      "frame": 6.76,
+      "body_motion_max_m": 0.0429195738227744,
+      "fur_motion_max_m": 0.043173727151001484,
+      "fur_envelope_extension_m": 0.007538318634033203
+    },
+    {
+      "clip": "bound",
+      "frame": 13.48,
+      "body_motion_max_m": 0.07438351002650564,
+      "fur_motion_max_m": 0.07483136531263172,
+      "fur_envelope_extension_m": 0.007285714149475098
+    },
+    {
+      "clip": "bound",
+      "frame": 20.68,
+      "body_motion_max_m": 0.040149315614964334,
+      "fur_motion_max_m": 0.04070994047937745,
+      "fur_envelope_extension_m": 0.007279947400093079
+    },
+    {
+      "clip": "forage",
+      "frame": 18.28,
+      "body_motion_max_m": 0.04910236660849568,
+      "fur_motion_max_m": 0.0377808032724763,
+      "fur_envelope_extension_m": 0.007530868053436279
+    },
+    {
+      "clip": "forage",
+      "frame": 38.44,
+      "body_motion_max_m": 0.09147766505065513,
+      "fur_motion_max_m": 0.07051656398321812,
+      "fur_envelope_extension_m": 0.007283851504325867
+    },
+    {
+      "clip": "forage",
+      "frame": 60.04,
+      "body_motion_max_m": 0.021340076374568074,
+      "fur_motion_max_m": 0.016797345255791685,
+      "fur_envelope_extension_m": 0.007276564836502075
+    },
+    {
+      "clip": "run",
+      "frame": 5.8,
+      "body_motion_max_m": 0.043233836033847145,
+      "fur_motion_max_m": 0.04346412325278744,
+      "fur_envelope_extension_m": 0.007525458931922913
+    },
+    {
+      "clip": "run",
+      "frame": 11.4,
+      "body_motion_max_m": 0.06547062440938932,
+      "fur_motion_max_m": 0.06536089410836655,
+      "fur_envelope_extension_m": 0.0072721391916275024
+    },
+    {
+      "clip": "run",
+      "frame": 17.4,
+      "body_motion_max_m": 0.03946166009010296,
+      "fur_motion_max_m": 0.040034965558905906,
+      "fur_envelope_extension_m": 0.007278218865394592
+    },
+    {
+      "clip": "ear_scan",
+      "frame": 18.28,
+      "body_motion_max_m": 0.01267649209838132,
+      "fur_motion_max_m": 0.010175844959624028,
+      "fur_envelope_extension_m": 0.007530868053436279
+    },
+    {
+      "clip": "ear_scan",
+      "frame": 38.44,
+      "body_motion_max_m": 0.016844355271892507,
+      "fur_motion_max_m": 0.004950645088111459,
+      "fur_envelope_extension_m": 0.007283851504325867
+    },
+    {
+      "clip": "ear_scan",
+      "frame": 60.04,
+      "body_motion_max_m": 0.00929782198905839,
+      "fur_motion_max_m": 0.007545285670839971,
+      "fur_envelope_extension_m": 0.007276564836502075
+    },
+    {
+      "clip": "crouch",
+      "frame": 18.28,
+      "body_motion_max_m": 0.009780747091819775,
+      "fur_motion_max_m": 0.010553497050181496,
+      "fur_envelope_extension_m": 0.007530868053436279
+    },
+    {
+      "clip": "crouch",
+      "frame": 38.44,
+      "body_motion_max_m": 0.019291640314952768,
+      "fur_motion_max_m": 0.018789271430595614,
+      "fur_envelope_extension_m": 0.007283851504325867
+    },
+    {
+      "clip": "crouch",
+      "frame": 60.04,
+      "body_motion_max_m": 0.03334786064920306,
+      "fur_motion_max_m": 0.029940474548102464,
+      "fur_envelope_extension_m": 0.007276564836502075
+    },
+    {
+      "clip": "rise",
+      "frame": 18.28,
+      "body_motion_max_m": 0.03648001758059577,
+      "fur_motion_max_m": 0.0354304762996517,
+      "fur_envelope_extension_m": 0.007530868053436279
+    },
+    {
+      "clip": "rise",
+      "frame": 38.44,
+      "body_motion_max_m": 0.017030140043219528,
+      "fur_motion_max_m": 0.01658293740183609,
+      "fur_envelope_extension_m": 0.007283851504325867
+    },
+    {
+      "clip": "rise",
+      "frame": 60.04,
+      "body_motion_max_m": 0.00848094610245634,
+      "fur_motion_max_m": 0.0077095488528445616,
+      "fur_envelope_extension_m": 0.007276564836502075
+    },
+    {
+      "clip": "death",
+      "frame": 18.28,
+      "body_motion_max_m": 0.04770246448957606,
+      "fur_motion_max_m": 0.04040737427891044,
+      "fur_envelope_extension_m": 0.007530868053436279
+    },
+    {
+      "clip": "death",
+      "frame": 38.44,
+      "body_motion_max_m": 0.15033825964689906,
+      "fur_motion_max_m": 0.12583843392055855,
+      "fur_envelope_extension_m": 0.007283851504325867
+    },
+    {
+      "clip": "death",
+      "frame": 60.04,
+      "body_motion_max_m": 0.2814200535655268,
+      "fur_motion_max_m": 0.19240326796816012,
+      "fur_envelope_extension_m": 0.007276564836502075
+    }
+  ]
+}

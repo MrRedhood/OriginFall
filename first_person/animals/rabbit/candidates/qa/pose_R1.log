@@ -1,0 +1,7 @@
+20:05:36 | INFO: Data are loaded, start creating Blender stuff
+20:05:36 | INFO: Blender create Mesh node rabbit compact oval hunched body.001
+20:05:36 | INFO: glTF import finished in 0.09s
+RABBIT_POSE_QA FAU-000031_FP_R1 75 frames 8002 edges 1.8429981920685123 max ratio 0.0 fraction >2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
