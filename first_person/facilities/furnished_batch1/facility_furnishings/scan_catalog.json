@@ -1,0 +1,7 @@
+{
+ "SUPPORT-SCHOOL-CHAIR": {"source":"SchoolChair_01","name":"School chair, scene furnishing","policy":"auxiliary furniture mesh, not a new canonical resource ID"},
+ "SUPPORT-SCHOOL-DESK": {"source":"WoodenTable_01","name":"Long classroom desk, scene furnishing","policy":"auxiliary mesh; proportions calibrated to adult workspace"},
+ "SUPPORT-BOOKCASE": {"source":"wooden_bookshelf_worn","name":"Worn wooden bookcase","policy":"auxiliary furniture mesh"},
+ "SUPPORT-WATERING-CAN": {"source":"watering_can_metal_01","name":"Watering can","policy":"auxiliary scenic farm tool; no water inventory"},
+ "SUPPORT-PLANTER": {"source":"planter_box_01","name":"Wooden planter box","policy":"auxiliary scenery"}
+}

@@ -73,31 +73,35 @@
     },
     "PBL-000106": {
       "priority": 9,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PBL-000106_FP_PILOT",
       "scope": "Veterinary clinic; accessible ground-floor art candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json",
+      "published_commit": "b2a765735d4e1708cb2ae4cfa40af16442b025ff"
     },
     "PBL-000074": {
       "priority": 10,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PBL-000074_FP_PILOT",
       "scope": "Seed and farm-supply shop; accessible ground-floor art candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json",
+      "published_commit": "b2a765735d4e1708cb2ae4cfa40af16442b025ff"
     },
     "BLD-000058": {
       "priority": 11,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000058_FP_PILOT",
       "scope": "Hay barn; accessible ground-floor art candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json",
+      "published_commit": "b2a765735d4e1708cb2ae4cfa40af16442b025ff"
     },
     "BLD-003176": {
       "priority": 12,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-003176_FP_PILOT",
       "scope": "Maternity and family health facility; accessible ground-floor art candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json",
+      "published_commit": "b2a765735d4e1708cb2ae4cfa40af16442b025ff"
     },
     "PFS-000002": {
       "priority": 13,
@@ -248,6 +252,13 @@
       "variant": "PMC-000235_FP_SCAN",
       "scope": "Modern fire extinguisher; static candidate, no gameplay integration",
       "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "BLD-000883": {
+      "priority": 33,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000883_FP_PILOT",
+      "scope": "Functional agronomy technical school; 6 reachable rooms, 46 CC0 scene furnishing instances; not gameplay integrated",
+      "evidence": "docs/first_person/verification/AGRONOMY_QA_20261230.json"
     }
   }
 }
