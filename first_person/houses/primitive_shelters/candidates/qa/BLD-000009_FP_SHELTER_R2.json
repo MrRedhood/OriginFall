@@ -1,0 +1,16 @@
+{
+  "id": "BLD-000009",
+  "tier": "R2",
+  "triangles": 424,
+  "dimensions_blender_m": [
+    3.2929765,
+    3.74560642,
+    2.02110869
+  ],
+  "source_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+  "texture_cap": 128,
+  "exterior_only": true,
+  "parts": 1,
+  "actual_leaf_count": 0,
+  "bytes": 119032
+}

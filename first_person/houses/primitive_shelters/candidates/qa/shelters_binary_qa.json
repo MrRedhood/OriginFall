@@ -1,0 +1,326 @@
+[
+  {
+    "id": "BLD-000001",
+    "tier": "R0",
+    "triangles": 13002,
+    "degenerate_triangles": 0,
+    "bytes": 3296920,
+    "sha256": "a81f1e9942d14e0cdfbcffcb2841e1e00bd429d1ac8ad268e8bb8347a7b59e0e",
+    "dimensions_m": [
+      2.990000009536743,
+      1.9871349334716797,
+      2.0955605506896973
+    ],
+    "bounds_min": [
+      -1.4950000047683716,
+      0.0,
+      -1.0477802753448486
+    ],
+    "bounds_max": [
+      1.4950000047683716,
+      1.9871349334716797,
+      1.0477802753448486
+    ],
+    "max_texture_px": 512,
+    "normal_materials": 6,
+    "rough_materials": 6,
+    "exterior_only": true,
+    "physical_leaf_count": 950,
+    "actual_geometry_rays": {
+      "roof_height_front_back": [
+        1.6048462662962792,
+        0.7540303703881676
+      ]
+    }
+  },
+  {
+    "id": "BLD-000001",
+    "tier": "R1",
+    "triangles": 2504,
+    "degenerate_triangles": 0,
+    "bytes": 915580,
+    "sha256": "873e27f89923e4153d1fc59ed3ff4679f455be3e133fe8cdca360849ef348d91",
+    "dimensions_m": [
+      2.990000009536743,
+      1.9871349334716797,
+      2.0955605506896973
+    ],
+    "bounds_min": [
+      -1.4950000047683716,
+      0.0,
+      -1.0477802753448486
+    ],
+    "bounds_max": [
+      1.4950000047683716,
+      1.9871349334716797,
+      1.0477802753448486
+    ],
+    "max_texture_px": 256,
+    "normal_materials": 5,
+    "rough_materials": 5,
+    "exterior_only": true,
+    "physical_leaf_count": 259,
+    "actual_geometry_rays": {
+      "roof_height_front_back": [
+        1.5299475241057623,
+        0.7414928667061921
+      ]
+    }
+  },
+  {
+    "id": "BLD-000001",
+    "tier": "R2",
+    "triangles": 636,
+    "degenerate_triangles": 0,
+    "bytes": 301760,
+    "sha256": "36141f5ca25676acec23cf8f46c37cf487cc31e833af5d0cb35bf6031fedeec3",
+    "dimensions_m": [
+      2.990000009536743,
+      1.9871346950531006,
+      2.0955605506896973
+    ],
+    "bounds_min": [
+      -1.4950000047683716,
+      0.0,
+      -1.0477802753448486
+    ],
+    "bounds_max": [
+      1.4950000047683716,
+      1.9871346950531006,
+      1.0477802753448486
+    ],
+    "max_texture_px": 128,
+    "normal_materials": 5,
+    "rough_materials": 5,
+    "exterior_only": true,
+    "physical_leaf_count": 35,
+    "actual_geometry_rays": {
+      "roof_height_front_back": [
+        1.5716311359868933,
+        0.7623568180255234
+      ]
+    }
+  },
+  {
+    "id": "BLD-000004",
+    "tier": "R0",
+    "triangles": 7162,
+    "degenerate_triangles": 0,
+    "bytes": 2461324,
+    "sha256": "dbdc0741c223935eba843f79ba35dd91766beda43eedd34c3d57769bdb4c382b",
+    "dimensions_m": [
+      4.633495807647705,
+      2.6982920169830322,
+      4.491237640380859
+    ],
+    "bounds_min": [
+      -2.3167479038238525,
+      0.0,
+      -2.2456188201904297
+    ],
+    "bounds_max": [
+      2.3167479038238525,
+      2.6982920169830322,
+      2.2456188201904297
+    ],
+    "max_texture_px": 512,
+    "normal_materials": 4,
+    "rough_materials": 4,
+    "exterior_only": true,
+    "physical_leaf_count": 0,
+    "actual_geometry_rays": {
+      "entrance_first_hit_z": [
+        -2.2026566655551654,
+        -2.220679281718963
+      ],
+      "roof_height": [
+        2.6713171232050072
+      ]
+    }
+  },
+  {
+    "id": "BLD-000004",
+    "tier": "R1",
+    "triangles": 2498,
+    "degenerate_triangles": 0,
+    "bytes": 652760,
+    "sha256": "98f98c94ecb81422ad1de8224d422df6c406ce200725b48db9197d7c9aa978af",
+    "dimensions_m": [
+      4.633495807647705,
+      2.6982920169830322,
+      4.491237640380859
+    ],
+    "bounds_min": [
+      -2.3167479038238525,
+      0.0,
+      -2.2456188201904297
+    ],
+    "bounds_max": [
+      2.3167479038238525,
+      2.6982920169830322,
+      2.2456188201904297
+    ],
+    "max_texture_px": 256,
+    "normal_materials": 3,
+    "rough_materials": 3,
+    "exterior_only": true,
+    "physical_leaf_count": 0,
+    "actual_geometry_rays": {
+      "entrance_first_hit_z": [
+        -2.1386300755256746,
+        -2.1574995949911946
+      ],
+      "roof_height": [
+        2.6702759114507355
+      ]
+    }
+  },
+  {
+    "id": "BLD-000004",
+    "tier": "R2",
+    "triangles": 1094,
+    "degenerate_triangles": 0,
+    "bytes": 217348,
+    "sha256": "b66c351530ced781588c2e0ebeabb4cf97523579b1b3a4a34b09dd442d8f1502",
+    "dimensions_m": [
+      4.633495807647705,
+      2.6982920169830322,
+      4.491237640380859
+    ],
+    "bounds_min": [
+      -2.3167479038238525,
+      0.0,
+      -2.2456188201904297
+    ],
+    "bounds_max": [
+      2.3167479038238525,
+      2.6982920169830322,
+      2.2456188201904297
+    ],
+    "max_texture_px": 128,
+    "normal_materials": 3,
+    "rough_materials": 3,
+    "exterior_only": true,
+    "physical_leaf_count": 0,
+    "actual_geometry_rays": {
+      "entrance_first_hit_z": [
+        -2.0084138036369192,
+        -2.0084138036369192
+      ],
+      "roof_height": [
+        2.671790444780667
+      ]
+    }
+  },
+  {
+    "id": "BLD-000009",
+    "tier": "R0",
+    "triangles": 4756,
+    "degenerate_triangles": 0,
+    "bytes": 1231872,
+    "sha256": "8a2b596e26abacdef8397bdb8babc0827e36e9a5ce8219e9b06babd794412c21",
+    "dimensions_m": [
+      3.2929766178131104,
+      2.021108627319336,
+      3.7456064224243164
+    ],
+    "bounds_min": [
+      -1.6464883089065552,
+      0.0,
+      -1.8728032112121582
+    ],
+    "bounds_max": [
+      1.6464883089065552,
+      2.021108627319336,
+      1.8728032112121582
+    ],
+    "max_texture_px": 512,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "physical_leaf_count": 0,
+    "actual_geometry_rays": {
+      "entrance_first_hit_z": [
+        -1.718274355566078,
+        -1.715341432812325
+      ],
+      "roof_height": [
+        2.000268648436352
+      ]
+    }
+  },
+  {
+    "id": "BLD-000009",
+    "tier": "R1",
+    "triangles": 1616,
+    "degenerate_triangles": 0,
+    "bytes": 402116,
+    "sha256": "02603040ab9375fe622e9c3b7918a65941a8be9585897755f672d6440fe6d678",
+    "dimensions_m": [
+      3.2929766178131104,
+      2.021108627319336,
+      3.7456061840057373
+    ],
+    "bounds_min": [
+      -1.6464883089065552,
+      0.0,
+      -1.8728030920028687
+    ],
+    "bounds_max": [
+      1.6464883089065552,
+      2.021108627319336,
+      1.8728030920028687
+    ],
+    "max_texture_px": 256,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "physical_leaf_count": 0,
+    "actual_geometry_rays": {
+      "entrance_first_hit_z": [
+        -1.7143301036424656,
+        -1.7145106659213396
+      ],
+      "roof_height": [
+        1.9914645779582163
+      ]
+    }
+  },
+  {
+    "id": "BLD-000009",
+    "tier": "R2",
+    "triangles": 424,
+    "degenerate_triangles": 0,
+    "bytes": 119032,
+    "sha256": "b8bf8fbdc193484d5023d4b53a20b9bea130d2d3dbe5d142f09d243404581756",
+    "dimensions_m": [
+      3.2929766178131104,
+      2.021108627319336,
+      3.7456061840057373
+    ],
+    "bounds_min": [
+      -1.6464883089065552,
+      0.0,
+      -1.8728030920028687
+    ],
+    "bounds_max": [
+      1.6464883089065552,
+      2.021108627319336,
+      1.8728030920028687
+    ],
+    "max_texture_px": 128,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "physical_leaf_count": 0,
+    "actual_geometry_rays": {
+      "entrance_first_hit_z": [
+        -1.665729447419737,
+        -1.6765374958448545
+      ],
+      "roof_height": [
+        1.9489868079591095
+      ]
+    }
+  }
+]

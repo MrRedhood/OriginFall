@@ -1,0 +1,15 @@
+{
+  "id": "BLD-000001",
+  "tier": "MASTER",
+  "triangles": 27942,
+  "dimensions_blender_m": [
+    2.99000001,
+    2.09556055,
+    1.98713481
+  ],
+  "source_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+  "texture_cap": 1024,
+  "exterior_only": true,
+  "parts": 88,
+  "actual_leaf_count": 2600
+}
