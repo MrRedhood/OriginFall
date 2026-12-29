@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PRS-000122 R0 triangles=8064 mesh_groups=1
+PRS-000122 R1 triangles=1752 mesh_groups=1
+PRS-000122 R2 triangles=84 mesh_groups=1
+PRS-000129 R0 triangles=5760 mesh_groups=1
+PRS-000129 R1 triangles=2010 mesh_groups=1
+PRS-000129 R2 triangles=600 mesh_groups=1
+PRS-000130 R0 triangles=5760 mesh_groups=1
+PRS-000130 R1 triangles=1800 mesh_groups=1
+PRS-000130 R2 triangles=120 mesh_groups=1
+PRS-000131 R0 triangles=4968 mesh_groups=1
+PRS-000131 R1 triangles=528 mesh_groups=1
+PRS-000131 R2 triangles=120 mesh_groups=1
+GEO_GODOT_QA 168 checks failures=0

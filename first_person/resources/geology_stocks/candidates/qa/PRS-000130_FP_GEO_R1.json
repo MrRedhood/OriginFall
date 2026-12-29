@@ -1,0 +1,16 @@
+{
+  "id": "PRS-000130",
+  "tier": "R1",
+  "triangles": 1800,
+  "source_components": 5,
+  "dimensions_blender_m": [
+    0.83796322,
+    0.76567611,
+    0.42252787
+  ],
+  "source_sha256": "c9092aae3f8c7f906c3bd6eb4a0d8ba74a70f503b75e757b61820a2b72168314",
+  "texture_cap": 256,
+  "kind": "basalt",
+  "parts": 1,
+  "bytes": 408312
+}
