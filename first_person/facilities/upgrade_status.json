@@ -297,10 +297,18 @@
     },
     "PAN-000026": {
       "priority": 37,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000026_FP_MASTER",
       "scope": "Improved original rigged adult draft cattle; master-only 38000 fibres, 3 close-view LODs, 15 preserved clips; no gameplay integration",
-      "evidence": "docs/first_person/verification/CATTLE_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CATTLE_FP_QA_20261230.json",
+      "published_commit": "a168c9e609b237cfb448132517358040d9d8e0fe"
+    },
+    "PAN-000023": {
+      "priority": 38,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000023_FP_MASTER",
+      "scope": "Domestic horse, 40000 master fibres; bounded 1500/300 runtime mane and tail strands, 15 original clips; not gameplay integrated",
+      "evidence": "docs/first_person/verification/HORSE_FP_QA_20261230.json"
     }
   }
 }
