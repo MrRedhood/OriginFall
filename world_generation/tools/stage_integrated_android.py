@@ -8,6 +8,34 @@ import sys
 
 from stage_android_preview import sha256, verify_git_snapshot, verify_glb
 
+def merge_citizen_packs(project, manifest, citizen, blobs):
+    """Reconcile the independent human rigs with the complete native roster."""
+    staged = {row['target']: row for row in manifest['asset_packs']}
+    if len(staged) != len(manifest['asset_packs']):
+        raise ValueError('Duplicate independent GLB target')
+    seen = set()
+    additions = []
+    for row in citizen['entries']:
+        target = row['target']
+        if target in seen:
+            raise ValueError('Duplicate citizen GLB target')
+        seen.add(target)
+        file = project / target
+        verify_glb(file)
+        if file.stat().st_size != row['bytes'] or sha256(file) != row['sha256']:
+            raise ValueError('Citizen stage changed after verification')
+        expected = {'repo_path': row['repo_path'], 'target': target,
+                    'expected_bytes': row['bytes'], 'actual_bytes': row['bytes'],
+                    'actual_sha256': row['sha256'], 'verified_git_blob_sha1': blobs[row['repo_path']]}
+        if target in staged:
+            if any(staged[target].get(k) != v for k, v in expected.items()):
+                raise ValueError('Conflicting citizen pack at ' + target)
+            continue
+        additions.append(expected)
+    manifest['asset_packs'].extend(additions)
+    manifest['raw_glb_bytes'] += sum(row['actual_bytes'] for row in additions)
+    manifest['verified_git_blob_count'] += len({row['repo_path'] for row in additions})
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--repo-root',type=Path,required=True)
@@ -30,19 +58,9 @@ def main():
     registry='game/data/citizen_visual_registry.json'
     if registry not in {r['path'] for r in manifest['runtime_sources']}:
         raise ValueError('Citizen registry is absent from checked export data')
-    used={r['target'] for r in manifest['asset_packs']}
-    for row in citizen['entries']:
-        if row['target'] in used:
-            raise ValueError('Duplicate citizen GLB target')
-        file=project/row['target'];verify_glb(file)
-        if sha256(file)!=row['sha256']:
-            raise ValueError('Citizen stage changed after verification')
-        used.add(row['target'])
-        manifest['asset_packs'].append({'repo_path':row['repo_path'],'target':row['target'],'expected_bytes':row['bytes'],'actual_bytes':row['bytes'],'actual_sha256':row['sha256'],'verified_git_blob_sha1':blobs[row['repo_path']]})
-    manifest['raw_glb_bytes']+=citizen['bytes']
+    merge_citizen_packs(project,manifest,citizen,blobs)
     if manifest['raw_glb_bytes']>420*1024**2 or len(manifest['asset_packs'])>380:
         raise ValueError('Combined integrated visual stage exceeds bounded export budget')
-    manifest['verified_git_blob_count']+=len(blobs)
     manifest['citizen_packs']=citizen['packs']
     manifest['citizen_bytes']=citizen['bytes']
     probe='game/scripts/integrated_native_probe.gd'
