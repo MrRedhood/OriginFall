@@ -1,0 +1,302 @@
+{
+  "source": "Poly Haven CC0 assets: https://polyhaven.com/license",
+  "records": [
+    {
+      "asset_id": "white_plaster_rough_01",
+      "role": "diffuse",
+      "file": "white_plaster_rough_01_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_diff_1k.jpg",
+      "md5": "c0964b0628920619f0364f19f2d9973d",
+      "sha256": "8d3b209ec5bbcee3db7a883c6c2eee982b7c18a268e6f43766ee540c7c28ebcb",
+      "bytes": 628421,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/white_plaster_rough_01"
+    },
+    {
+      "asset_id": "white_plaster_rough_01",
+      "role": "normal",
+      "file": "white_plaster_rough_01_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/white_plaster_rough_01/white_plaster_rough_01_nor_gl_1k.png",
+      "md5": "a68f5d57274a34ff526ceb640e6c8b6d",
+      "sha256": "db029b8cdb754eb503f0d29dd70ef4ea2615fafb9010bf25e6e9d065190f08e4",
+      "bytes": 1349604,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/white_plaster_rough_01"
+    },
+    {
+      "asset_id": "white_plaster_rough_01",
+      "role": "roughness",
+      "file": "white_plaster_rough_01_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_01/white_plaster_rough_01_rough_1k.jpg",
+      "md5": "6a4f00696f958e42ad7bf3b1d48794d5",
+      "sha256": "459ab1eec7395a4617b4e043760be51eaac87828aae8816b6bf2c6030907225a",
+      "bytes": 594450,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/white_plaster_rough_01"
+    },
+    {
+      "asset_id": "concrete_tiles",
+      "role": "diffuse",
+      "file": "concrete_tiles_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tiles/concrete_tiles_diff_1k.jpg",
+      "md5": "e1036bb4366e86873c886952dd09e756",
+      "sha256": "9a27af696bf55f65dca0c99c1add9c6c785b7d74fa9e6ec81013218776edef9d",
+      "bytes": 868831,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/concrete_tiles"
+    },
+    {
+      "asset_id": "concrete_tiles",
+      "role": "normal",
+      "file": "concrete_tiles_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_tiles/concrete_tiles_nor_gl_1k.png",
+      "md5": "66812673042205f7814dff5533c5b7f7",
+      "sha256": "16300ff72d47a2ff56a2159c7feaba3b99463c2f0f17aef4f8a42e5fbf61c323",
+      "bytes": 5608602,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/concrete_tiles"
+    },
+    {
+      "asset_id": "concrete_tiles",
+      "role": "roughness",
+      "file": "concrete_tiles_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tiles/concrete_tiles_rough_1k.jpg",
+      "md5": "1c059293b25a6d0087b52e520fe02f56",
+      "sha256": "63533c6837bf2e53c14be2a25c4353970821b70b6ad9c26287a9fd6fb7b9c252",
+      "bytes": 470959,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/concrete_tiles"
+    },
+    {
+      "asset_id": "smooth_concrete_floor",
+      "role": "diffuse",
+      "file": "smooth_concrete_floor_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/smooth_concrete_floor/smooth_concrete_floor_diff_1k.jpg",
+      "md5": "321efe0af2d0809ab958b78a008fa116",
+      "sha256": "079587ae48fb3e2bfb0d0f9209eb75dc26ee30e213403d96377a30f6f6955092",
+      "bytes": 861674,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/smooth_concrete_floor"
+    },
+    {
+      "asset_id": "smooth_concrete_floor",
+      "role": "normal",
+      "file": "smooth_concrete_floor_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/smooth_concrete_floor/smooth_concrete_floor_nor_gl_1k.png",
+      "md5": "da9344e29599ceb9d992232d766e59be",
+      "sha256": "eca8fe3aafab185e12de4f39f98cb7888636fb6bb378fd4f4b692370368fa648",
+      "bytes": 5270878,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/smooth_concrete_floor"
+    },
+    {
+      "asset_id": "smooth_concrete_floor",
+      "role": "roughness",
+      "file": "smooth_concrete_floor_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/smooth_concrete_floor/smooth_concrete_floor_rough_1k.jpg",
+      "md5": "d69e03eafb7442684db178e26896a1ee",
+      "sha256": "89082ede1efd3a60fd600a49e381a5822c89ee3bf75456ad883b3057190042a5",
+      "bytes": 488628,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/smooth_concrete_floor"
+    },
+    {
+      "asset_id": "oak_wood_planks",
+      "role": "diffuse",
+      "file": "oak_wood_planks_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_wood_planks/oak_wood_planks_diff_1k.jpg",
+      "md5": "e9e25ac7abcc482f73214fda23e2de25",
+      "sha256": "f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634",
+      "bytes": 696814,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/oak_wood_planks"
+    },
+    {
+      "asset_id": "oak_wood_planks",
+      "role": "normal",
+      "file": "oak_wood_planks_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/oak_wood_planks/oak_wood_planks_nor_gl_1k.png",
+      "md5": "46df51c08e38f09e40a0f84e2b810b66",
+      "sha256": "7d6b3a8a4982e3adaad8ddcf69b4a41ec5d30c76a4d52172c8176a1bc8a6790c",
+      "bytes": 4910752,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/oak_wood_planks"
+    },
+    {
+      "asset_id": "oak_wood_planks",
+      "role": "roughness",
+      "file": "oak_wood_planks_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_wood_planks/oak_wood_planks_rough_1k.jpg",
+      "md5": "3609ef0a3155ae90b69395431bf8cec1",
+      "sha256": "10ced559145df3c537bf1ccef6dc767ef6c47e134c21a9650bab261fa95ecacf",
+      "bytes": 845590,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/oak_wood_planks"
+    },
+    {
+      "asset_id": "clay_roof_tiles",
+      "role": "diffuse",
+      "file": "clay_roof_tiles_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles/clay_roof_tiles_diff_1k.jpg",
+      "md5": "d862ac9932b09b0918b5971ddb77099c",
+      "sha256": "aac0f4e742a2cce21afb5dfb523b47c720c6a8e2782a312b823608fe3f80eae6",
+      "bytes": 878367,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/clay_roof_tiles"
+    },
+    {
+      "asset_id": "clay_roof_tiles",
+      "role": "normal",
+      "file": "clay_roof_tiles_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/clay_roof_tiles/clay_roof_tiles_nor_gl_1k.png",
+      "md5": "4d77fe7956a96288a31cd357a12b218b",
+      "sha256": "c36aca4343b0e223ca7b4bc0f6600946c11a2e80ea995bc73abf30a109651956",
+      "bytes": 5756083,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/clay_roof_tiles"
+    },
+    {
+      "asset_id": "clay_roof_tiles",
+      "role": "roughness",
+      "file": "clay_roof_tiles_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles/clay_roof_tiles_rough_1k.jpg",
+      "md5": "a5881067d2ba78e439f4782b1f6045bd",
+      "sha256": "9dbddfda928ea582e520d5e6fe7fadcfb886a169df9aa8ecaefa689363679b58",
+      "bytes": 306665,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/clay_roof_tiles"
+    },
+    {
+      "asset_id": "wood_plank_wall",
+      "role": "diffuse",
+      "file": "wood_plank_wall_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_plank_wall/wood_plank_wall_diff_1k.jpg",
+      "md5": "7ecc889d40023f64b311dd5868a296d5",
+      "sha256": "680a9959d3f805254e00b3ce9adaffb7b01dccbe84f3e89379bb5f91a116ada5",
+      "bytes": 498698,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/wood_plank_wall"
+    },
+    {
+      "asset_id": "wood_plank_wall",
+      "role": "normal",
+      "file": "wood_plank_wall_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_plank_wall/wood_plank_wall_nor_gl_1k.png",
+      "md5": "5b31fc468e8bb3d0bf0f0cceab8bb1a4",
+      "sha256": "c26881ef61099335dc5d597d5224423b7e8f7a20f074d5151e99ea2c4472d5f3",
+      "bytes": 5395975,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/wood_plank_wall"
+    },
+    {
+      "asset_id": "wood_plank_wall",
+      "role": "roughness",
+      "file": "wood_plank_wall_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_plank_wall/wood_plank_wall_rough_1k.jpg",
+      "md5": "3257d0accf11735c74be50ef5897f86e",
+      "sha256": "11f02759e2e5f49c9963848ea537a7e020661c4913b734e6be7a432e23b75210",
+      "bytes": 384348,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/wood_plank_wall"
+    },
+    {
+      "asset_id": "sandstone_brick_wall_01",
+      "role": "diffuse",
+      "file": "sandstone_brick_wall_01_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_brick_wall_01/sandstone_brick_wall_01_diff_1k.jpg",
+      "md5": "b455d0cac83224ad41be76cf9a5f4813",
+      "sha256": "cfce6a385d1098273edfc1fb8ac78bec2f8e0dfd0846b2b59461d1ab03f23998",
+      "bytes": 956416,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/sandstone_brick_wall_01"
+    },
+    {
+      "asset_id": "sandstone_brick_wall_01",
+      "role": "normal",
+      "file": "sandstone_brick_wall_01_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/sandstone_brick_wall_01/sandstone_brick_wall_01_nor_gl_1k.png",
+      "md5": "fc266dfe3151b889eab502d8aaf69b9f",
+      "sha256": "1c1a05c0ee2db89e2eb36d790c21f904e715807772e0b431268073311ecc7302",
+      "bytes": 5669825,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/sandstone_brick_wall_01"
+    },
+    {
+      "asset_id": "sandstone_brick_wall_01",
+      "role": "roughness",
+      "file": "sandstone_brick_wall_01_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_brick_wall_01/sandstone_brick_wall_01_rough_1k.jpg",
+      "md5": "b4e364d6364e7519641298a4942fedce",
+      "sha256": "9c774b0701750137171f8639d27430923d517fd13de358867ad2cc635bde9fa0",
+      "bytes": 658216,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/sandstone_brick_wall_01"
+    },
+    {
+      "asset_id": "thatch_roof_angled",
+      "role": "diffuse",
+      "file": "thatch_roof_angled_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_diff_1k.jpg",
+      "md5": "645a32cd470a4b14aa033793d0e7aa83",
+      "sha256": "ad84b9bf0a826c6e573f4bac09a0b96f33aec673a7e31cdd360667dc355f3599",
+      "bytes": 860319,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/thatch_roof_angled"
+    },
+    {
+      "asset_id": "thatch_roof_angled",
+      "role": "normal",
+      "file": "thatch_roof_angled_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/thatch_roof_angled/thatch_roof_angled_nor_gl_1k.png",
+      "md5": "3d91b8298369b319027efe8c22248b38",
+      "sha256": "cfe7b6084739d26965b692c25d9d1649e64497b2b27209edbd2ec68d20bb13ce",
+      "bytes": 5907083,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/thatch_roof_angled"
+    },
+    {
+      "asset_id": "thatch_roof_angled",
+      "role": "roughness",
+      "file": "thatch_roof_angled_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_rough_1k.jpg",
+      "md5": "6368f0014bf7411f38950d5dc23bd2e2",
+      "sha256": "81891e8df23ad0019c467095f5eb9631fef44e558a66ed2a472842349a7449ba",
+      "bytes": 588100,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/thatch_roof_angled"
+    },
+    {
+      "asset_id": "farm_soil",
+      "role": "diffuse",
+      "file": "farm_soil_diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_diff_1k.jpg",
+      "md5": "29fad1e29469e644759032c3ade249fa",
+      "sha256": "bfa2850109d1018ecb25342d9f17a5a81e826f7c67edfcaa7c878b60e62cc010",
+      "bytes": 735837,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/farm_soil"
+    },
+    {
+      "asset_id": "farm_soil",
+      "role": "normal",
+      "file": "farm_soil_normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/farm_soil/farm_soil_nor_gl_1k.png",
+      "md5": "b96b971e8b496cbc7c56b9db4c1efd4f",
+      "sha256": "8cf1b9569b403a531a635759b91457fd9cf2c2cf2576ca8edb61d5dfab50e4d9",
+      "bytes": 7129440,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/farm_soil"
+    },
+    {
+      "asset_id": "farm_soil",
+      "role": "roughness",
+      "file": "farm_soil_roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_rough_1k.jpg",
+      "md5": "e671f4453ea99fb209d53ded77e7f82b",
+      "sha256": "e20991112d705bfb0fce2fe2e8f770b5ec62dfd31c5636aa096b9e0dd2765c17",
+      "bytes": 279247,
+      "license": "CC0-1.0",
+      "credit_url": "https://polyhaven.com/a/farm_soil"
+    }
+  ]
+}
