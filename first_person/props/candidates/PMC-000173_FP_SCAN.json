@@ -1,0 +1,24 @@
+{
+  "parent_visual_id": "PMC-000173",
+  "variant_id": "PMC-000173_FP_SCAN",
+  "description": "Industrial maintenance adjustable wrench",
+  "source_asset": "adjustable_wrench",
+  "source_license": "CC0-1.0",
+  "scope": "static maintenance tool",
+  "source_objects": [
+    "adjustable_wrench_jaw",
+    "adjustable_wrench_nut",
+    "adjustable_wrench"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "loose side resting",
+  "excluded_objects": [],
+  "master_triangles": 5390,
+  "dimensions_m": [
+    0.06834,
+    0.25413,
+    0.03059
+  ],
+  "packed_master_bytes": 2724872,
+  "state": "candidate; independent runtime QA required"
+}

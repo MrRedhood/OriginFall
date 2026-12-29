@@ -1,0 +1,31 @@
+{
+  "parent_visual_id": "PFS-000019",
+  "variant_id": "PFS-000019_FP_SCAN",
+  "description": "Banana fruit bunch",
+  "source_asset": "bananas",
+  "source_license": "CC0-1.0",
+  "scope": "retain the bunch, omit an isolated single if separate",
+  "source_objects": [
+    "bananas_bunch",
+    "bananas_c",
+    "bananas_d",
+    "bananas_a",
+    "bananas_b"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [
+    "bananas_c",
+    "bananas_d",
+    "bananas_a",
+    "bananas_b"
+  ],
+  "master_triangles": 25876,
+  "dimensions_m": [
+    0.13385,
+    0.22287,
+    0.17877
+  ],
+  "packed_master_bytes": 2434958,
+  "state": "candidate; independent runtime QA required"
+}

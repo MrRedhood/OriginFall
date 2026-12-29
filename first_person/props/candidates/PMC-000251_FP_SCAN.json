@@ -1,0 +1,22 @@
+{
+  "parent_visual_id": "PMC-000251",
+  "variant_id": "PMC-000251_FP_SCAN",
+  "description": "Manual wheelchair",
+  "source_asset": "wheelchair_01",
+  "source_license": "CC0-1.0",
+  "scope": "static medical mobility aid; no patient or movement simulation",
+  "source_objects": [
+    "wheelchair_01"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 40252,
+  "dimensions_m": [
+    0.82409,
+    1.09087,
+    1.1035
+  ],
+  "packed_master_bytes": 2162982,
+  "state": "candidate; independent runtime QA required"
+}

@@ -1,0 +1,22 @@
+{
+  "parent_visual_id": "PFS-000021",
+  "variant_id": "PFS-000021_FP_SCAN",
+  "description": "Lemon harvest stock",
+  "source_asset": "lemon",
+  "source_license": "CC0-1.0",
+  "scope": "single representative fruit; not inventory count",
+  "source_objects": [
+    "lemon"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "loose side resting",
+  "excluded_objects": [],
+  "master_triangles": 4012,
+  "dimensions_m": [
+    0.06868,
+    0.09537,
+    0.06826
+  ],
+  "packed_master_bytes": 2002298,
+  "state": "candidate; independent runtime QA required"
+}

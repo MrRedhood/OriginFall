@@ -1,0 +1,22 @@
+{
+  "parent_visual_id": "PMC-000204",
+  "variant_id": "PMC-000204_FP_SCAN",
+  "description": "Woodworking hand saw",
+  "source_asset": "handsaw_wood",
+  "source_license": "CC0-1.0",
+  "scope": "static woodworking tool only",
+  "source_objects": [
+    "handsaw_wood"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "loose side resting",
+  "excluded_objects": [],
+  "master_triangles": 2548,
+  "dimensions_m": [
+    0.16652,
+    0.63298,
+    0.04083
+  ],
+  "packed_master_bytes": 2572324,
+  "state": "candidate; independent runtime QA required"
+}

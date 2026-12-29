@@ -1,0 +1,9 @@
+{
+  "id": "PFS-000021_FP_SCAN",
+  "tier": "R2",
+  "triangles": 431,
+  "cap": 450,
+  "texture_cap": 256,
+  "source_triangles": 4012,
+  "bytes": 106416
+}

@@ -1,0 +1,26 @@
+{
+  "parent_visual_id": "PFS-000002",
+  "variant_id": "PFS-000002_FP_SCAN",
+  "description": "Asian pear harvest stock",
+  "source_asset": "food_pears_asian_01",
+  "source_license": "CC0-1.0",
+  "scope": "keep complete cultivar-specific produce scan; no tree or crop state",
+  "source_objects": [
+    "food_pears_asian_01_b",
+    "food_pears_asian_01_c",
+    "food_pears_asian_01_e",
+    "food_pears_asian_01_d",
+    "food_pears_asian_01_a"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 12572,
+  "dimensions_m": [
+    0.12615,
+    0.16695,
+    0.07118
+  ],
+  "packed_master_bytes": 1987849,
+  "state": "candidate; independent runtime QA required"
+}
