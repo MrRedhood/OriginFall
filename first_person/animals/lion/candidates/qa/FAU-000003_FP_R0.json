@@ -1,0 +1,18 @@
+{
+  "id": "FAU-000003",
+  "tier": "R0",
+  "triangles": 37078,
+  "pre_export_triangles": 37078,
+  "exporter_removed_triangles": 0,
+  "removed_invalid_topology_faces": 2,
+  "runtime_ruff_strands": 5000,
+  "cap": 38000,
+  "texture_cap": 2048,
+  "bytes": 14841116,
+  "source_triangles": 451052,
+  "weight_fallback_vertices": 0,
+  "body_vertices": 11122,
+  "expected_clips": 15,
+  "expected_bones": 23,
+  "source_armature": "original FAU-000003_RIG"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "FAU-000003",
+  "source_sha256": "6d844f301797af876b1289fa19bbcec0a1502744b7ff71e8bd92d628a9150361",
+  "body_triangles": 451052,
+  "hair_strands": 70300,
+  "mane_strands": 44000,
+  "tail_strands": 3682,
+  "hair_triangles": 210900,
+  "bones": 23,
+  "actions": [
+    "alert",
+    "death",
+    "drink",
+    "groom",
+    "hurt",
+    "idle",
+    "pounce",
+    "rest",
+    "rise",
+    "roar_pose",
+    "run",
+    "social_rub",
+    "stalk",
+    "trot",
+    "walk"
+  ],
+  "pupils_reshaped": 2,
+  "ears_rebuilt": 2,
+  "old_nose_replaced": true,
+  "master_bytes": 40714624,
+  "status": "authored candidate; visual, pose and binary QA required"
+}

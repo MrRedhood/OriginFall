@@ -1,0 +1,8 @@
+{
+  "rig_actions_sha256": "207f4cada5fd67bca2d92dca2010b8ad5f6e1fb17f8f3d1d1245e43a13eaee99",
+  "bone_signature": "fb0c7c9d67b2f22d487bb59fa59bc1248e78150016373bda25ff3398e43f285f",
+  "action_signature": "6cbf661677c78be703f2e731aac0be82ebc39b3f1d04a5045da4e2ad4bdc7046",
+  "bones": 23,
+  "action_count": 15,
+  "curve_count": 2070
+}

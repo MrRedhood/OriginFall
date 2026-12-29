@@ -1,0 +1,8 @@
+22:31:59 | INFO: Data are loaded, start creating Blender stuff
+22:31:59 | INFO: Blender create Mesh node muscular body.001
+22:31:59 | INFO: Blender create Mesh node Flowing lion mane strands
+22:31:59 | INFO: glTF import finished in 0.10s
+LION_POSE_QA FAU-000003_FP_R1 75 frames 15471 edges 2.366469373221194 max ratio 0.00038782237735117316 fraction >2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
