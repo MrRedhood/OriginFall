@@ -322,10 +322,19 @@
     },
     "PAN-000051": {
       "priority": 40,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000051_FP_MASTER",
       "scope": "Domestic sheep, 36000 weighted authoring fibres, three original-rig LODs with exact 15 clips; first-person candidate",
-      "evidence": "docs/first_person/verification/SHEEP_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/SHEEP_FP_QA_20261230.json",
+      "published_commit": "59d1d32f8decfb62a202ec805171bac84ec12361",
+      "workflow_run": 52601277673
+    },
+    "FAU-000030": {
+      "priority": 41,
+      "status": "candidate_verified_local",
+      "variant": "FAU-000030_FP_MASTER",
+      "scope": "Adult antlered deer; original rig and 15 clips, rigid antlers and 36000 weighted master fibres; isolated first-person candidate",
+      "evidence": "docs/first_person/verification/DEER_FP_QA_20261230.json"
     }
   }
 }
