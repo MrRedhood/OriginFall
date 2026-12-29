@@ -5,6 +5,15 @@ const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Linux verification may opt in to --preview-probe-exit; normal app remains open.
 const TIMEOUT_MS:=180000
 const MAX_REPORT_SAMPLES:=256
+# Godot's Android print transport can truncate around 1024 bytes before
+# logcat's own (larger) record limit. Keep complete JSON messages below it.
+const STARTUP_LOG_MAX_BYTES:=950
+const STARTUP_MARKER:="ORIGINFALL_PREVIEW_PROBE_RESULT "
+const DIAGNOSTIC_MARKER:="ORIGINFALL_PREVIEW_PROBE_DIAGNOSTICS "
+const STARTUP_DIAGNOSTICS:=["world_elapsed_ms","settled_ms","max_chunk_apply_ms","max_decoration_apply_ms","process_frame_samples","p95_process_frame_ms","static_memory_bytes","static_memory_peak_bytes","engine"]
+const WINDOW_REQUIRED:=["render_window_km","coarse_loaded","coarse_requested","coarse_pending","coarse_bounds_m"]
+var _startup_result_line:=""
+var _startup_diagnostic_line:=""
 var _started:int
 var _ready_at:int=-1
 var _reported:=false
@@ -312,8 +321,36 @@ func _process(_delta:float)->void:
 		report["world_contract"]=virtual_contract;report["world_size_km"]=[1000,1000]
 		report["virtual_window"]=virtual_window;report["v1_citizen_registry_ready"]=virtual_art_ready
 		report["content_tier"]=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")
-	print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify(report))
-	if _exit_after:call_deferred("_finish_headless",ok,active,scene)
+	var published_ok:=_publish_startup_report(report)
+	if _exit_after:call_deferred("_finish_headless",ok and published_ok,active,scene)
+
+# Keep acceptance fields in the primary marker, and preserve observational
+# metrics in a separate compact record. No data is fabricated or truncated.
+func _publish_startup_report(report:Dictionary)->bool:
+	var primary:Dictionary=report.duplicate(true)
+	var diagnostic:Dictionary={"schema":1}
+	for k in STARTUP_DIAGNOSTICS:
+		if primary.has(k):diagnostic[k]=primary[k];primary.erase(k)
+	if primary.has("virtual_window"):
+		var core:Dictionary={}
+		var extra:Dictionary={}
+		for k in primary.virtual_window:
+			if k in WINDOW_REQUIRED:core[k]=primary.virtual_window[k]
+			else:extra[k]=primary.virtual_window[k]
+		primary.virtual_window=core;diagnostic["virtual_window_diagnostics"]=extra
+	_startup_result_line=STARTUP_MARKER+JSON.stringify(primary)
+	_startup_diagnostic_line=DIAGNOSTIC_MARKER+JSON.stringify(diagnostic)
+	if _startup_result_line.to_utf8_buffer().size()>STARTUP_LOG_MAX_BYTES or _startup_diagnostic_line.to_utf8_buffer().size()>STARTUP_LOG_MAX_BYTES:
+		# Explicit failed receipt rather than invalid/truncated success JSON.
+		_startup_result_line=STARTUP_MARKER+JSON.stringify({"schema":1,"ok":false,"reason":"startup_probe_payload_exceeds_android_log_limit"})
+		_startup_diagnostic_line=""
+		print(_startup_result_line)
+		return false
+	# Diagnostics precede the primary receipt; the external reader can merge
+	# both without waiting for a later rendering frame.
+	print(_startup_diagnostic_line)
+	print(_startup_result_line)
+	return true
 
 func _finish_headless(ok:bool,controller:Node,scene:Node)->void:
 	# Exercise the ordinary menu-return lifetime instead of destroying the

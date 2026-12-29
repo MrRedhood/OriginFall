@@ -48,6 +48,17 @@ func run()->void:
 	ck(await click(controller.menu.find_child("StartNewButton",true,false)),"real Start New")
 	ck(await wait_until(func():return p._reported and p._map_sequence>0),"actual stable independent scene and initial map probe")
 	if failures:quit(1);return
+	# Measure actual Godot emitted bytes, not a synthetic Python dictionary.
+	var primary_line:String=p._startup_result_line
+	var diagnostic_line:String=p._startup_diagnostic_line
+	ck(not primary_line.is_empty() and primary_line.to_utf8_buffer().size()<=p.STARTUP_LOG_MAX_BYTES and not diagnostic_line.is_empty() and diagnostic_line.to_utf8_buffer().size()<=p.STARTUP_LOG_MAX_BYTES,"complete Android-safe startup log receipts <=950 UTF8 bytes")
+	var primary=JSON.parse_string(primary_line.trim_prefix(p.STARTUP_MARKER))
+	var detail=JSON.parse_string(diagnostic_line.trim_prefix(p.DIAGNOSTIC_MARKER))
+	var required:=["schema","ok","elapsed_ms","actual_menu","world_seed","os","renderer","world_contract","world_size_km","virtual_window","v1_citizen_registry_ready","content_tier","missing_packs","chunks","expected_chunks","rendered_animals","workshop_ready"]
+	ck(primary is Dictionary and required.all(func(k):return primary.has(k)) and primary.ok and primary.actual_menu and primary.world_seed=="20261227" and primary.world_size_km==[1000,1000] and primary.renderer=="gl_compatibility","actual exact startup acceptance fields remain in primary JSON")
+	ck(primary is Dictionary and primary.virtual_window.keys().size()==5 and p.WINDOW_REQUIRED.all(func(k):return primary.virtual_window.has(k)) and primary.virtual_window.render_window_km==12 and primary.virtual_window.coarse_loaded==36 and primary.virtual_window.coarse_pending==0,"actual complete compact virtual window receipt")
+	ck(detail is Dictionary and p.STARTUP_DIAGNOSTICS.all(func(k):return detail.has(k)) and detail.virtual_window_diagnostics.coarse_triangles==18432,"all prior observational metrics separately preserved")
+	print("PREVIEW_STARTUP_LOG_BYTES primary=",primary_line.to_utf8_buffer().size()," diagnostics=",diagnostic_line.to_utf8_buffer().size())
 	var w:Node=controller.world
 	var map=w.map
 	var globe:=w.find_child("WorldHUDMap",true,false) as Button

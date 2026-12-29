@@ -74,6 +74,16 @@ class RuntimeMatrixTests(unittest.TestCase):
                     {"coarse_bounds_m":[494000,494000,508000,506000]},
                     {"coarse_bounds_m":[-2000,0,10000,12000]}):
             self.assertFalse(common.valid_map_state({**virtual,**bad},True,True,3))
+    def test_split_startup_receipt_is_exact_and_cannot_override_acceptance(self):
+        primary={"schema":1,"ok":True,"actual_menu":True,"world_seed":"20261227","os":"Android","renderer":"gl_compatibility","world_contract":common.VIRTUAL_CONTRACT,"world_size_km":[1000,1000],"virtual_window":{"render_window_km":12,"coarse_loaded":36,"coarse_requested":36,"coarse_pending":0,"coarse_bounds_m":[494000,494000,506000,506000]}}
+        diagnostic={"schema":1,"world_elapsed_ms":4000,"settled_ms":2000,"max_chunk_apply_ms":8,"max_decoration_apply_ms":4,"process_frame_samples":32,"p95_process_frame_ms":70.0,"static_memory_bytes":100000000,"static_memory_peak_bytes":150000000,"engine":"4.8-stable (official)","virtual_window_diagnostics":{"coarse_sector_m":2000,"coarse_triangles":18432,"coarse_max_upload_usec":4000,"coarse_publications":36,"coarse_evictions":0}}
+        full=common.reconstruct_startup_report(primary,diagnostic)
+        self.assertTrue(common.valid_virtual_window({**full,**full["virtual_window"]}))
+        self.assertEqual(full["static_memory_peak_bytes"],150000000)
+        self.assertEqual(full["virtual_window"]["coarse_triangles"],18432)
+        for bad in [{**diagnostic,"ok":False},{**diagnostic,"virtual_window_diagnostics":{**diagnostic["virtual_window_diagnostics"],"coarse_loaded":0}},{k:v for k,v in diagnostic.items() if k!="engine"}]:
+            with self.assertRaises(RuntimeError):common.reconstruct_startup_report(primary,bad)
+        with self.assertRaises(RuntimeError):common.reconstruct_startup_report({**primary,"engine":"wrong"},diagnostic)
     def test_actual_weather_receipt(self):
         state={"day":1,"hash":"a"*64}
         good={"schema":1,"day":1,"hash":"a"*64,"source":"","x":0,"y":0,"temperature_deci_c":197,"rainfall_mm":10,"wind_kmh":15,"drought":False,"storm":False,"heat_exposure":0,"cold_exposure":0,"particles":160,"queries":2,"state_sequence":7}
@@ -113,6 +123,7 @@ class RuntimeMatrixTests(unittest.TestCase):
     def test_only_known_systemui_fullscreen_education(self):
         xml='<hierarchy><node package="com.android.systemui" text="Viewing full screen"/><node package="com.android.systemui" text="Got it" enabled="true" bounds="[475,166][546,214]"/></hierarchy>'
         self.assertEqual(common.immersive_education_button(xml),[510,190])
+        self.assertEqual(common.immersive_education_button(xml.replace("Got it","GOT IT")),[510,190])
         self.assertIsNone(common.immersive_education_button(xml.replace("com.android.systemui","com.originfall.preview")))
         self.assertIsNone(common.immersive_education_button(xml.replace("Viewing full screen","Permission request")))
         self.assertIsNone(common.immersive_education_button(xml.replace("enabled=\"true\"","enabled=\"false\"")))
@@ -125,8 +136,16 @@ class RuntimeMatrixTests(unittest.TestCase):
             self.assertEqual(receipt,{"previous":"null","verified":"confirmed"})
             common.restore_ci_immersive_confirmation(receipt)
             self.assertEqual(sh.call_args_list[-1].args,("settings","delete","secure","immersive_mode_confirmations"))
+        with patch.object(common,"getprop",return_value="0"),patch.object(common,"shell") as sh:
+            with self.assertRaises(RuntimeError):common.prepare_ci_immersive_confirmation(24)
+            sh.assert_not_called()
+        with patch.object(common,"getprop",return_value="1"),patch.object(common,"shell",side_effect=["null","","confirmed",""]) as sh:
+            receipt=common.prepare_ci_immersive_confirmation(24)
+            self.assertEqual(receipt,{"previous":"null","verified":"confirmed"})
+            common.restore_ci_immersive_confirmation(receipt)
+            self.assertEqual(sh.call_args_list[-1].args,("settings","delete","secure","immersive_mode_confirmations"))
         with patch.object(common,"shell") as sh:
-            self.assertIsNone(common.prepare_ci_immersive_confirmation(24))
+            self.assertIsNone(common.prepare_ci_immersive_confirmation(23))
             sh.assert_not_called()
     def test_pid_logcat_recovers_transient_read_without_inventing_markers(self):
         ours='12-28 20:47:15.713  3314  3439 I godot : ORIGINFALL_NATIVE_STATE {"day":1}'

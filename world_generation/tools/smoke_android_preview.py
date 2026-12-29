@@ -100,6 +100,32 @@ def tap(pos):
 
 VIRTUAL_CONTRACT = "originfall.virtual_square.v1"
 
+STARTUP_LOG_MAX_BYTES = 950
+STARTUP_MARKER = "ORIGINFALL_PREVIEW_PROBE_RESULT "
+STARTUP_DIAGNOSTIC_MARKER = "ORIGINFALL_PREVIEW_PROBE_DIAGNOSTICS "
+STARTUP_DIAGNOSTICS = {"world_elapsed_ms", "settled_ms", "max_chunk_apply_ms", "max_decoration_apply_ms", "process_frame_samples", "p95_process_frame_ms", "static_memory_bytes", "static_memory_peak_bytes", "engine"}
+WINDOW_REQUIRED = {"render_window_km", "coarse_loaded", "coarse_requested", "coarse_pending", "coarse_bounds_m"}
+WINDOW_DIAGNOSTICS = {"coarse_sector_m", "coarse_triangles", "coarse_max_upload_usec", "coarse_publications", "coarse_evictions"}
+
+def reconstruct_startup_report(primary, diagnostic):
+    """Restore the complete prior startup receipt without accepting an override."""
+    if not isinstance(primary, dict) or not isinstance(diagnostic, dict) or primary.get("schema") != 1 or diagnostic.get("schema") != 1:
+        raise RuntimeError("Invalid startup receipt schema")
+    if any(k in primary for k in STARTUP_DIAGNOSTICS) or not STARTUP_DIAGNOSTICS.issubset(diagnostic):
+        raise RuntimeError("Missing or overlapping startup diagnostics")
+    expected = STARTUP_DIAGNOSTICS | {"schema"}
+    combined = {**primary, **{k: diagnostic[k] for k in STARTUP_DIAGNOSTICS}}
+    if "virtual_window" in primary:
+        expected |= {"virtual_window_diagnostics"}
+        core = primary["virtual_window"]
+        extras = diagnostic.get("virtual_window_diagnostics")
+        if not isinstance(core, dict) or set(core) != WINDOW_REQUIRED or not isinstance(extras, dict) or set(extras) != WINDOW_DIAGNOSTICS:
+            raise RuntimeError("Invalid or overlapping virtual window receipt fields")
+        combined["virtual_window"] = {**core, **extras}
+    if set(diagnostic) != expected:
+        raise RuntimeError("Unexpected startup diagnostic fields")
+    return combined
+
 def valid_virtual_window(state):
     bounds=state.get("coarse_bounds_m")
     return (state.get("world_contract")==VIRTUAL_CONTRACT and state.get("world_size_km")==[1000,1000]
@@ -206,7 +232,7 @@ def immersive_education_button(xml):
     def system_ui(n):
         return n.get("package")=="com.android.systemui"
     if not any(system_ui(n) and n.get("text")=="Viewing full screen" for n in nodes):return None
-    buttons=[n for n in nodes if system_ui(n) and n.get("text")=="Got it" and n.get("enabled")=="true"]
+    buttons=[n for n in nodes if system_ui(n) and (n.get("text") or "").casefold()=="got it" and n.get("enabled")=="true"]
     if len(buttons)!=1:return None
     b=re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",buttons[0].get("bounds",""))
     if not b:return None
@@ -239,7 +265,7 @@ def prepare_ci_immersive_confirmation(api):
     Match AOSP CTS's own setup on a verified disposable emulator only.
     https://android.googlesource.com/platform/cts/+/master/tests/tests/systemui/src/android/systemui/cts/WindowInsetsBehaviorTests.java
     """
-    if api<34:return None
+    if api<24:return None
     if getprop("ro.kernel.qemu") not in ("1","true"):
         raise RuntimeError("Refusing CI tutorial setup on a physical device")
     key="immersive_mode_confirmations"
@@ -402,10 +428,12 @@ def main():
             current_pid=pid()
             if not current_pid:time.sleep(.4)
         if not current_pid:raise RuntimeError("Installed developer preview did not retain a process after launch; inspect startup logcat and package ABI receipts")
-        home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+90,landscape_home)
-        if api>=34 and dismiss_immersive_education(a.output):
+        # An actual API24 guest can show the SystemUI tutorial before the
+        # first Godot frame. Look for that exact education UI before waiting
+        # for the home probe; a modal can delay the marker indefinitely.
+        if api>=24 and dismiss_immersive_education(a.output):
             context["dismissed_system_fullscreen_education"]=True
-            home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+30,landscape_home)
+        home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+90,landscape_home)
         screenshot(a.output/"menu_home.png")
         tap(home["play"])
         play=find_marker(current_pid,"ORIGINFALL_MENU_PLAY ",time.monotonic()+45)
@@ -420,7 +448,11 @@ def main():
             entered=find_marker(current_pid,"ORIGINFALL_MENU_PLAY ",time.monotonic()+10,lambda x:x.get("reference_seed_entered") is True and x.get("start_enabled") is True)
         screenshot(a.output/"menu_play.png")
         tap(entered["start"])
-        report=find_marker(current_pid,"ORIGINFALL_PREVIEW_PROBE_RESULT ",time.monotonic()+195)
+        primary=find_marker(current_pid,STARTUP_MARKER,time.monotonic()+195)
+        if primary.get("ok") is not True:
+            raise RuntimeError(f"Preview startup failed: {primary}")
+        diagnostics=find_marker(current_pid,STARTUP_DIAGNOSTIC_MARKER,time.monotonic()+10)
+        report=reconstruct_startup_report(primary,diagnostics)
         if report.get("ok") is not True or report.get("actual_menu") is not True or report.get("world_seed")!="20261227" or report.get("os")!="Android" or report.get("renderer")!="gl_compatibility":
             raise RuntimeError(f"Unexpected Android preview probe result: {report}")
         window=report.get("virtual_window",{})

@@ -269,8 +269,7 @@ func show_play() -> void:
 	var primary_modes:=_flow(body,640.0)
 	var new_card:=_card(primary_modes,true)
 	_tag(new_card,"01  /  SEAMLESS WORLD",TEAL)
-	new_card.add_child(_label("Independent virtual world",24))
-	new_card.add_child(_label("One continuous 1,000 × 1,000 km map. Place a campfire, welcome 30 settlers, gather supplies and unlock new ages.",18,MUTED))
+	new_card.add_child(_label("Independent world",24))
 	seed_editor=LineEdit.new()
 	seed_editor.name="WorldSeed"
 	seed_editor.placeholder_text="World seed (blank = random)"
@@ -281,6 +280,7 @@ func show_play() -> void:
 	new_card.add_child(seed_editor)
 	start_button=_button("Start New",_start_new,"StartNewButton")
 	new_card.add_child(start_button)
+	new_card.add_child(_label("Explore 1,000 × 1,000 km. Place camp, welcome 30 settlers and advance ages.",16,MUTED))
 	var native_card:=_card(primary_modes,true)
 	_tag(native_card,"02  /  AUTONOMOUS FOUNDERS",GOLD)
 	native_card.add_child(_label("Native settlement",24))
