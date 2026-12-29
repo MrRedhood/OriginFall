@@ -116,6 +116,28 @@ def verify_camp_placement(process,out):
     screenshot(out/"camp_arrival.png")
     return result
 
+def verify_build_catalog(process,out,camp):
+    def observe(state):
+        return find_marker(process, "ORIGINFALL_CATALOG ", time.monotonic()+35,
+                           lambda event: event.get("state")==state)
+    tap(camp["build_button"])
+    opened=observe("All")
+    if opened["cards"]!=2162 or opened["live"]!=118 or not 0<opened["tiles"]<48:
+        raise RuntimeError(f"Invalid or unbounded catalog: {opened}")
+    screenshot(out/"build_catalog.png")
+    shell("input","swipe",*opened["swipe"],550)
+    moved=observe("scrolled")
+    if not 0<moved["tiles"]<48:
+        raise RuntimeError(f"Unbounded catalog after swipe: {moved}")
+    tap(moved["roads"])
+    roads=observe("Roads")
+    if roads["road_ready"] is not True or not 2<=roads["cards"]<opened["cards"]:
+        raise RuntimeError(f"Missing dirt road artwork or category filter: {roads}")
+    screenshot(out/"build_roads.png")
+    tap(roads["close"])
+    observe("closed")
+    return {"opened":opened,"scrolled":moved,"roads":roads}
+
 def verify_actual_planet_map(process,out):
     marker="ORIGINFALL_MAP_STATE "
     initial=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False) and "Planet map" in r.get("buttons",{}))
@@ -376,6 +398,7 @@ def main():
         screenshot(a.output/"reference_world.png")
         visual=screenshot_world_pixels(a.output/"reference_world.png")
         context["camp"]=verify_camp_placement(current_pid,a.output)
+        context["catalog"]=verify_build_catalog(current_pid,a.output,context["camp"])
         context["planet_map"]=verify_actual_planet_map(current_pid,a.output)
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)

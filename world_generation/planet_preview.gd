@@ -235,6 +235,7 @@ func _ready()->void:
 	site_footprint.presenter=building_presenter
 	build_catalog=preload("res://game/ui/build_catalog.gd").new()
 	build_catalog.configure(root,construction_panel)
+	build_catalog.exterior_profiles=profile_catalog
 	construction_panel.catalog=build_catalog
 	build_catalog.preview_requested.connect(func(id:String):
 		# Start at a useful inspection scale. The camera target remains the
@@ -1257,7 +1258,8 @@ func _toggle_recipe_book()->void:
 
 func _show_site_quote(quote:Dictionary)->void:
 	if site_footprint==null:return
-	if not construction_panel.visible or map_open or worker!=null or quote.is_empty():
+	var browsing:bool=is_instance_valid(build_catalog) and build_catalog.visible
+	if browsing or not construction_panel.visible or map_open or worker!=null or quote.is_empty():
 		site_footprint.clear();return
 	if quote.has("strip"):
 		site_footprint.show_strip(world,quote.strip,day)

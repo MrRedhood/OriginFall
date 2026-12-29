@@ -16,10 +16,20 @@ const GROUPS=["All","Homes","Food","Stores","Craft","Water","Services","Roads","
 signal preview_requested(id:String)
 signal camp_requested
 var home:Button
+var close_button:Button
 var workshop:Control
 var frame:PanelContainer
 var search:LineEdit
-var grid:GridContainer
+var grid:Control
+var matches:Array=[]
+var exteriors:Array=[]
+var exterior_profiles
+var stride:Vector2
+var columns:=0
+var _range:=Vector2i(-1,-1)
+var _active_tiles:Dictionary={}
+var _normal:StyleBoxFlat
+var _selected:StyleBoxFlat
 var scroll:ScrollContainer
 var info:RichTextLabel
 var hero:TextureRect
@@ -49,7 +59,10 @@ class Tile extends Button:
 		var factor:=minf((size.x-12)/picture.get_width(),h/picture.get_height())
 		var extent:=picture.get_size()*factor
 		draw_texture_rect(picture,Rect2(Vector2((size.x-extent.x)*.5,4+(h-extent.y)*.5),extent),false)
-		if data.get("survey_only",false):
+		if data.has("cell"):
+			draw_rect(Rect2(3,3,75,22),Color("#42535d"))
+			draw_string(font,Vector2(5,19),"View only",HORIZONTAL_ALIGNMENT_CENTER,71,13,Color.WHITE)
+		elif data.get("survey_only",false):
 			draw_rect(Rect2(3,3,64,22),Color("#194e51"))
 			draw_string(font,Vector2(5,19),"Survey",HORIZONTAL_ALIGNMENT_CENTER,59,13,Color.WHITE)
 		elif restricted:
@@ -106,7 +119,8 @@ func configure(parent:Control,owner:Control)->void:
 	for i in range(1,4):
 		var button:=_button(bar,["","Projects","Craft","Stock"][i],_manage.bind(i))
 		button.tooltip_text="Open "+button.text
-	_button(bar,"×",_dismiss).tooltip_text="Close construction"
+	close_button=_button(bar,"×",_dismiss)
+	close_button.tooltip_text="Close construction"
 	var filters:=HBoxContainer.new();col.add_child(filters)
 	for key in GROUPS:
 		var tab:=_button(filters,key,_filter.bind(key))
@@ -115,8 +129,17 @@ func configure(parent:Control,owner:Control)->void:
 	var body:=HBoxContainer.new();body.size_flags_vertical=SIZE_EXPAND_FILL;col.add_child(body)
 	scroll=ScrollContainer.new();scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	scroll.size_flags_horizontal=SIZE_EXPAND_FILL;scroll.scroll_deadzone=10;body.add_child(scroll)
-	grid=GridContainer.new();scroll.add_child(grid)
-	grid.add_theme_constant_override("h_separation",7);grid.add_theme_constant_override("v_separation",7)
+	grid=Control.new();scroll.add_child(grid)
+	grid.mouse_filter=Control.MOUSE_FILTER_PASS
+	_normal=Palette.box(Color("#f4ecd2"),Color("#b4c8b4"),10,0,0)
+	_selected=Palette.box(Color("#ffebba"),Color("#cc8c37"),10,0,0)
+	_selected.set_border_width_all(3)
+	scroll.get_h_scroll_bar().value_changed.connect(func(_v):_show_window())
+	scroll.resized.connect(_show_window)
+	visibility_changed.connect(func():
+		if not visible:
+			_clear_tiles()
+			hero.texture=null)
 	side=VBoxContainer.new();body.add_child(side)
 	hero=TextureRect.new();hero.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;hero.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;side.add_child(hero)
 	info=RichTextLabel.new();info.size_flags_vertical=SIZE_EXPAND_FILL;info.add_theme_color_override("default_color",Art.INK);side.add_child(info)
@@ -160,31 +183,72 @@ func _layout()->void:
 	rows=clampi(int(space/(maxf(128,font_size*7.5)+7)),1,3)
 	tile_height=minf(218,floorf((space+7)/rows)-7)
 	_arrange()
-	for tile in grid.get_children():_size_tile(tile)
 
-# GridContainer fills across. Transpose the visual order so a horizontal
-# swipe reaches all available sites before the first locked column.
+# Keep a single horizontal strip in column-major order. The visible window
+# owns its textures. No page remains pinned by an off-screen pool of buttons.
 func _arrange()->void:
-	var tiles:=grid.get_children()
-	grid.columns=maxi(1,ceili(float(tiles.size())/rows))
-	tiles.sort_custom(func(a,b):return a.get_meta("rank")<b.get_meta("rank"))
-	var pos:=0
-	for row in rows:
-		for col in grid.columns:
-			var i:=col*rows+row
-			if i<tiles.size():
-				grid.move_child(tiles[i],pos)
-				pos+=1
+	stride=Vector2(maxf(136,font_size*8.0)+7,tile_height+7)
+	columns=ceili(float(matches.size())/rows)
+	grid.custom_minimum_size=Vector2(maxf(0,columns*stride.x-7),rows*stride.y-7)
+	_clear_tiles()
+	_show_window()
 
-func _size_tile(tile:Tile)->void:
-	tile.caption_size=font_size-2
-	tile.custom_minimum_size=Vector2(maxf(136,font_size*8.0),tile_height)
-	tile.queue_redraw()
+func _clear_tiles()->void:
+	for tile in _active_tiles.values():
+		grid.remove_child(tile)
+		tile.queue_free()
+	_active_tiles.clear()
+	_range=Vector2i(-1,-1)
+
+func _show_window()->void:
+	if not visible or matches.is_empty() or stride.x<=0 or not is_instance_valid(scroll):return
+	var first:=maxi(0,floori(scroll.scroll_horizontal/stride.x)-1)*rows
+	var last:=mini(matches.size(),(ceili((scroll.scroll_horizontal+scroll.size.x)/stride.x)+1)*rows)
+	if _range==Vector2i(first,last):return
+	_range=Vector2i(first,last)
+	for index in _active_tiles.keys():
+		if index>=first and index<last:continue
+		var old:Tile=_active_tiles[index]
+		_active_tiles.erase(index)
+		grid.remove_child(old)
+		old.queue_free()
+	for i in range(first,last):
+		if _active_tiles.has(i):continue
+		var d:Dictionary=matches[i]
+		var tile:=Tile.new()
+		tile.data=d
+		tile.restricted=locked.has(d.id)
+		tile.picture=_picture(d)
+		tile.caption_size=font_size-2
+		tile.tooltip_text=d.name
+		tile.toggle_mode=true
+		tile.add_theme_stylebox_override("normal",_normal)
+		for state in ["pressed","hover","hover_pressed","focus"]:tile.add_theme_stylebox_override(state,_selected)
+		grid.add_child(tile)
+		tile.position=Vector2(i/rows,i%rows)*stride
+		tile.size=stride-Vector2(7,7)
+		tile.set_pressed_no_signal(selection.get("id","")==d.id)
+		tile.pressed.connect(_select.bind(i))
+		_active_tiles[i]=tile
+
+func _picture(d:Dictionary)->Texture2D:
+	var picture:=Art.exterior(d.cell) if d.has("cell") else Art.picture(d.id)
+	return picture if picture!=null else Art.icon(Art.category(d))
+
+func _read_exteriors()->void:
+	if not exteriors.is_empty():return
+	var records:Array=JSON.parse_string(FileAccess.get_file_as_string(Art.INDEX))
+	# Cell zero is the procedural dirt road's thumbnail, already in the registry.
+	for i in range(1,records.size()):
+		var r:Array=records[i]
+		exteriors.append({"id":r[0],"name":r[1],"gallery_group":r[2],"era":r[3],"cell":i,
+			"keywords":("%s %s %s %s"%r).to_lower()})
 
 func open()->void:
 	if not workshop._guard_binding():return
 	owner_revision=workshop._binding_revision;owner_id=workshop._authority.get_instance_id()
 	entries=workshop._authority.definitions()
+	_read_exteriors()
 	search.release_focus()
 	show();move_to_front();_layout();_refresh_access(true)
 
@@ -230,53 +294,65 @@ func _filter(key:String)->void:
 	group=key;_populate()
 
 func _populate()->void:
-	for child in grid.get_children():
-		grid.remove_child(child);child.queue_free()
+	_clear_tiles()
+	matches.clear()
 	title.text="Construction" if group=="All" else group
 	for i in tabs.size():tabs[i].set_pressed_no_signal(GROUPS[i]==group)
 	var query:=search.text.strip_edges().to_lower()
-	var chosen:Tile
-	var normal:=Palette.box(Color("#f4ecd2"),Color("#b4c8b4"),10,0,0)
-	var active:=Palette.box(Color("#ffebba"),Color("#cc8c37"),10,0,0)
-	active.set_border_width_all(3)
+	var chosen:=0
 	for d in entries:
 		var kind:=Art.category(d)
 		if group!="All" and group!=kind:continue
 		var words:="%s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind]
 		if d.id=="BLD-910003":words+=" clinic health"
 		if not query.is_empty() and not words.to_lower().contains(query):continue
-		var tile:=Tile.new();tile.data=d;tile.restricted=locked.has(d.id);tile.picture=Art.picture(d.id)
-		if tile.picture==null:tile.picture=Art.icon(kind)
-		tile.tooltip_text=d.name;tile.toggle_mode=true;tile.size_flags_horizontal=SIZE_EXPAND_FILL
-		tile.add_theme_stylebox_override("normal",normal)
-		for state in ["pressed","hover","hover_pressed","focus"]:tile.add_theme_stylebox_override(state,active)
-		tile.set_meta("rank",grid.get_child_count())
-		grid.add_child(tile);_size_tile(tile)
-		tile.pressed.connect(_pick.bind(tile))
-		if chosen==null or d.id==selection.get("id",""):chosen=tile
-	_arrange()
+		if d.id==selection.get("id",""):chosen=matches.size()
+		matches.append(d)
+	for d in exteriors:
+		if group!="All" and group!=d.gallery_group:continue
+		if not query.is_empty() and not d.keywords.contains(query):continue
+		if d.id==selection.get("id",""):chosen=matches.size()
+		matches.append(d)
 	scroll.scroll_horizontal=0
-	if chosen!=null:
-		_pick(chosen)
-		_reveal.call_deferred(weakref(chosen))
+	_arrange()
+	if not matches.is_empty():
+		_select(chosen)
+		_reveal.call_deferred(chosen,selection.id)
 	else:
-		selection={};hero.texture=null;preview.disabled=true;info.text="No buildings found. Try another category or search."
+		workshop.site_preview_changed.emit({})
+		selection={};hero.texture=null;preview.disabled=true;preview.text="Preview site";info.text="No buildings found. Try another category or search."
 
-func _reveal(ref:WeakRef)->void:
-	var tile=ref.get_ref()
-	if is_instance_valid(tile) and tile.get_parent()==grid:scroll.ensure_control_visible(tile)
+func _reveal(index:int,id:String)->void:
+	if not visible or selection.get("id","")!=id:return
+	var start:=float(index/rows)*stride.x
+	if start+stride.x>scroll.scroll_horizontal+scroll.size.x or start<scroll.scroll_horizontal:
+		scroll.scroll_horizontal=int(start)
 
-func _pick(tile:Tile)->void:
-	selection=tile.data;hero.texture=tile.picture
-	for other in grid.get_children():
-		other.set_pressed_no_signal(other==tile);other.queue_redraw()
+func _select(index:int)->void:
+	if index<0 or index>=matches.size():return
+	selection=matches[index]
+	hero.texture=_picture(selection)
+	for i in _active_tiles:_active_tiles[i].set_pressed_no_signal(i==index)
+	info.scroll_to_line(0)
+	if selection.has("cell"):
+		workshop.site_preview_changed.emit({})
+		preview.disabled=true
+		preview.text="View only"
+		var details:=PackedStringArray([selection.name,selection.id+" · "+selection.gallery_group])
+		if not selection.era.is_empty():details.append(selection.era)
+		if exterior_profiles!=null:
+			var profile:Dictionary=exterior_profiles.definition(selection.id)
+			if not profile.get("description","").is_empty():details.append(profile.description)
+		details.append("Exterior preview. No construction plan available.")
+		info.text="\n".join(details)
+		return
 	preview.text="Survey range" if selection.survey_only else "Preview site"
 	preview.disabled=locked.has(selection.id) and progress_key[0]
 	if preview.disabled:preview.text="Locked"
 	info.scroll_to_line(0);_describe()
 
 func _describe()->void:
-	if selection.is_empty() or not _valid_owner():return
+	if selection.is_empty() or selection.has("cell") or not _valid_owner():return
 	var d:=selection
 	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
 	var radius:=int(Art.RANGES.get(d.id,0))
@@ -306,7 +382,7 @@ func _describe()->void:
 	if info.text!=body:info.text=body
 
 func _preview()->void:
-	if selection.is_empty() or not _valid_owner() or preview.disabled:return
+	if selection.is_empty() or selection.has("cell") or not _valid_owner() or preview.disabled:return
 	var id:=str(selection.id)
 	if selection.survey_only:
 		hide();workshop.start_survey(selection);preview_requested.emit(id);return

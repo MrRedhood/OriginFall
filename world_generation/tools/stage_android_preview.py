@@ -223,6 +223,11 @@ def source_paths(project):
     paths = [Path("project.godot"), Path("export_presets.cfg")]
     if (project / "game/ui/colony_art.gd").is_file():
         paths.append(Path("game/ui/buildings.webp"))
+    if (project / "game/data/exterior_previews.json").is_file():
+        pages = [Path(f"game/ui/exteriors_{i:02}.webp") for i in range(32)]
+        if sum((project / page).stat().st_size for page in pages) > 6 * 1024**2:
+            raise ValueError("Building preview sheets exceed the 6 MiB budget")
+        paths.extend(pages)
     for folder in [project, project / "game/scripts", project / "game/ui"]:
         if not folder.is_dir():continue
         for p in sorted(folder.iterdir()):

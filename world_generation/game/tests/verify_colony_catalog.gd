@@ -29,13 +29,33 @@ func run()->void:
 	check(panel.bind(s.construction,s.production,func():return ctx),"Workshop binding")
 	var before:Dictionary=s.construction.snapshot()
 	view.open()
-	check(view.grid.get_child_count()==118 and s.construction.definitions().size()==118,"118 blueprints, including three civic sites")
-	check(view.grid.columns>10 and view.locked.has("BLD-000038"),"Horizontal catalog and Stone Age road lock")
+	check(view.entries.size()==118 and s.construction.definitions().size()==118,"118 blueprints, including three civic sites")
+	check(view.columns>10 and view.locked.has("BLD-000038"),"Horizontal catalog and Stone Age road lock")
 	var seen_locked:=false
 	for d in view.entries:
 		if view.locked.has(d.id) or d.survey_only:seen_locked=true
 		elif seen_locked:check(false,"Unlocked entries precede locked entries")
 	for d in view.entries:check(Art.picture(d.id)!=null,d.name)
+	await frames()
+	var unique:Dictionary={}
+	for item in view.matches:unique[item.id]=true
+	check(view.matches.size()==2162 and unique.size()==2162 and view.exteriors.size()==2044,"All 2146 indexed exteriors, 15 campuses and one path without duplicate roads")
+	check(view.matches[117].id==view.entries[117].id and view.matches[118].has("cell"),"All live blueprints precede gallery-only art")
+	for page in Art.SHEET_COUNT:
+		var image:=Art.exterior(page*64) as AtlasTexture
+		check(image!=null and image.atlas.get_size()==Vector2(1024,1024),"Exterior page "+str(page))
+	view.scroll.scroll_horizontal=int(view.scroll.get_h_scroll_bar().max_value)
+	await frames()
+	check(view._active_tiles.has(2161) and view.grid.get_child_count()<48 and not view._active_tiles.has(0),"Swipe window reaches last exterior with bounded controls")
+	if view._active_tiles.has(2161):
+		view._active_tiles[2161].pressed.emit()
+		check(view.selection.id==view.matches.back().id and view.preview.disabled,"Final gallery card cannot plan a site")
+	view.search.text="BLD-000006";view._populate()
+	await frames()
+	check(view.matches.size()==1 and view.selection.name=="Pit House" and view.preview.text=="View only" and view.hero.texture is AtlasTexture,"Find and inspect original Pit House exterior")
+	view._preview()
+	check(view.visible and s.construction.snapshot()==before and not footprint.marker.visible,"Gallery selection never issues a construction command")
+	view.search.clear();view._populate()
 	for screen in [Vector2i(640,320),Vector2i(960,540),Vector2i(1600,720)]:
 		root.size=screen;await frames()
 		var bounds:=Rect2(Vector2.ZERO,root.get_visible_rect().size).grow(2)

@@ -29,6 +29,7 @@ var _map_last_at:=0
 var _map_sequence:=0
 var _map_deadline:=0
 var _camp_reported:=false
+var _catalog_state:=""
 var _camp_button:Array=[]
 
 func _ready()->void:
@@ -118,7 +119,33 @@ func _observe_camp(scene:Node)->void:
 		if person.sex=="male":men+=1
 		if person.sex=="female":women+=1
 	_camp_reported=true
-	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify({"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree()}))
+	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify({"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree(),"build_button":_center(scene.workshop_button)}))
+
+func _observe_catalog(scene:Node)->void:
+	if not _camp_reported:return
+	var catalog=scene.build_catalog
+	if not catalog.is_visible_in_tree():
+		if not _catalog_state.is_empty() and _catalog_state!="closed":
+			_catalog_state="closed"
+			print("ORIGINFALL_CATALOG ",JSON.stringify({"state":"closed"}))
+		return
+	var strip:ScrollContainer=catalog.scroll
+	if strip.size.x<100 or catalog.close_button.size.x<10 or catalog.grid.get_child_count()==0:return
+	var state:String=catalog.group
+	if state=="All" and strip.scroll_horizontal>30:state="scrolled"
+	if _catalog_state==state:return
+	var road_ready:=false
+	for tile in catalog._active_tiles.values():
+		if tile.data.id=="BLD-000038" and tile.picture is AtlasTexture:
+			road_ready=tile.picture.atlas!=null and tile.picture.region==Rect2(0,0,128,128)
+	var start:=ScreenGeometry.point(strip,strip.size*Vector2(.83,.4))
+	var end:=ScreenGeometry.point(strip,strip.size*Vector2(.2,.4))
+	_catalog_state=state
+	print("ORIGINFALL_CATALOG ",JSON.stringify({
+		"state":state,"cards":catalog.matches.size(),"live":catalog.entries.size(),
+		"tiles":catalog.grid.get_child_count(),"road_ready":road_ready,
+		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],
+		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)}))
 
 func _observe_map()->void:
 	if not _map_probe_enabled or _map_probe_done:return
@@ -134,7 +161,9 @@ func _observe_map()->void:
 	var map=_p(scene,"map")
 	if not map is TextureRect or map.texture==null:return
 	var visible_map:bool=map.is_visible_in_tree()
-	if not visible_map:_observe_camp(scene)
+	if not visible_map:
+		_observe_camp(scene)
+		_observe_catalog(scene)
 	var world=_p(scene,"world")
 	var data:Dictionary={"seed":str(_p(world,"world_seed","")),"map_visible":visible_map,"expanded":bool(map.expanded),"hidden_3d":map.get_viewport().disable_3d,"zoom":map.overview_zoom,"center":[map.center_uv.x,map.center_uv.y],"camera":[map.camera_uv.x,map.camera_uv.y],"accepted_points":map.accepted_points,"texture":[int(map.texture.get_width()),int(map.texture.get_height())],"chunks":_safe_count(_p(scene,"chunks",{})),"buttons":{}}
 	var globe:=_p(_p(scene,"hud_layout"),"_map_button") as Button
