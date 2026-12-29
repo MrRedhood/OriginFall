@@ -98,6 +98,76 @@
       "variant": "BLD-003176_FP_PILOT",
       "scope": "Maternity and family health facility; accessible ground-floor art candidate, not gameplay integrated",
       "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+    },
+    "PFS-000002": {
+      "priority": 13,
+      "status": "candidate_verified_local",
+      "variant": "PFS-000002_FP_SCAN",
+      "scope": "Asian pear harvest stock; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PFS-000019": {
+      "priority": 14,
+      "status": "candidate_verified_local",
+      "variant": "PFS-000019_FP_SCAN",
+      "scope": "Banana fruit bunch; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PFS-000021": {
+      "priority": 15,
+      "status": "candidate_verified_local",
+      "variant": "PFS-000021_FP_SCAN",
+      "scope": "Lemon harvest stock; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PFS-000023": {
+      "priority": 16,
+      "status": "candidate_verified_local",
+      "variant": "PFS-000023_FP_SCAN",
+      "scope": "Pomegranate harvest stock; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PFS-000042": {
+      "priority": 17,
+      "status": "candidate_verified_local",
+      "variant": "PFS-000042_FP_SCAN",
+      "scope": "Sweet potato root harvest; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PFS-000050": {
+      "priority": 18,
+      "status": "candidate_verified_local",
+      "variant": "PFS-000050_FP_SCAN",
+      "scope": "Yellow onion bulb harvest; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PRS-000044": {
+      "priority": 19,
+      "status": "candidate_verified_local",
+      "variant": "PRS-000044_FP_SCAN",
+      "scope": "Ginger rhizome stock; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PMC-000251": {
+      "priority": 20,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000251_FP_SCAN",
+      "scope": "Manual wheelchair; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PMC-000204": {
+      "priority": 21,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000204_FP_SCAN",
+      "scope": "Woodworking hand saw; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+    },
+    "PMC-000173": {
+      "priority": 22,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000173_FP_SCAN",
+      "scope": "Industrial maintenance adjustable wrench; verified static first-person candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
     }
   }
 }
