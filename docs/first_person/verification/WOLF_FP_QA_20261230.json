@@ -1,0 +1,209 @@
+{
+  "body": {
+    "parent_visual_id": "FAU-000006",
+    "source_sha256": "0f03eb4d88b1f9c7a99e51ed4206d47d01581e511b73dc804716d3ae7061b141",
+    "master_body_triangles": 289440,
+    "master_fur_strands": 42000,
+    "master_longhair_strands": 20175,
+    "master_fur_triangles": 84000,
+    "bones": 23,
+    "preserved_action_names": [
+      "alert",
+      "death",
+      "drink",
+      "groom",
+      "howl_pose",
+      "hurt",
+      "idle",
+      "leap",
+      "rest",
+      "rise",
+      "run",
+      "sniff_walk",
+      "social_rub",
+      "trot",
+      "walk"
+    ],
+    "source_vertex_groups": 22,
+    "skin_transfer": "existing repaired HQ barycentric skin field; four connected-mesh smoothing iterations; continuous canid ear/skull, original skeleton and actions",
+    "max_body_displacement_m": 0.016340315341949463,
+    "master_bytes": 29701608,
+    "dense_groom_master_only": true,
+    "runtime_ruff_policy": "1500 R0 and 300 R1 weighted neck ruff and tail fibres; R2 none",
+    "status": "authored candidate; rendering, runtime and skin QA required"
+  },
+  "binary": [
+    {
+      "id": "FAU-000006_FP_R0",
+      "triangles": 25080,
+      "vertices": 23419,
+      "degenerate_triangles": 0,
+      "joint_count": 23,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "sniff_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "social_rub": 3.0,
+        "howl_pose": 3.0,
+        "leap": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.2232,
+          -0.01302,
+          -1.08626
+        ],
+        [
+          0.22044,
+          1.1417,
+          1.1284
+        ]
+      ],
+      "max_texture_px": 2048,
+      "texture_bytes": 8662319,
+      "bytes": 10897196,
+      "sha256": "5a95f42ae0a4fdecca7e6d1a336ea4dc8e6d22c55e50a06ce0aacd816de9aee1"
+    },
+    {
+      "id": "FAU-000006_FP_R1",
+      "triangles": 8176,
+      "vertices": 7450,
+      "degenerate_triangles": 0,
+      "joint_count": 23,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "sniff_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "social_rub": 3.0,
+        "howl_pose": 3.0,
+        "leap": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.22008,
+          -0.01359,
+          -1.08763
+        ],
+        [
+          0.21829,
+          1.14196,
+          1.12889
+        ]
+      ],
+      "max_texture_px": 1024,
+      "texture_bytes": 3093692,
+      "bytes": 4261640,
+      "sha256": "b9d90de64eeb65d876df5677e614dbf2530b06e9be38a133151adc8af398cccc"
+    },
+    {
+      "id": "FAU-000006_FP_R2",
+      "triangles": 1522,
+      "vertices": 1569,
+      "degenerate_triangles": 0,
+      "joint_count": 23,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "sniff_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "social_rub": 3.0,
+        "howl_pose": 3.0,
+        "leap": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.19573,
+          -0.01187,
+          -1.04968
+        ],
+        [
+          0.19657,
+          1.14781,
+          1.13061
+        ]
+      ],
+      "max_texture_px": 512,
+      "texture_bytes": 697441,
+      "bytes": 1323292,
+      "sha256": "55c6e9429e9b9cc4e4184f0a8b6f16e53162b1bdc3f83838b0b984d9fd674b24"
+    }
+  ],
+  "pose": [
+    {
+      "id": "FAU-000006_FP_R0",
+      "tested_frames": 75,
+      "edges_per_frame": 24533,
+      "max_stretch": 3.247146345713826,
+      "max_p999": 2.3891531329488807,
+      "max_fraction_over_2": 0.00240492397994538,
+      "min_ground_m": -0.0028261058032512665,
+      "max_ground_m": 0.30640050768852234
+    },
+    {
+      "id": "FAU-000006_FP_R1",
+      "tested_frames": 75,
+      "edges_per_frame": 12101,
+      "max_stretch": 2.9973608883918983,
+      "max_p999": 2.288283507122114,
+      "max_fraction_over_2": 0.0020659449632261795,
+      "min_ground_m": -0.0032351380214095116,
+      "max_ground_m": 0.30615442991256714
+    },
+    {
+      "id": "FAU-000006_FP_R2",
+      "tested_frames": 75,
+      "edges_per_frame": 2947,
+      "max_stretch": 2.2918456110356624,
+      "max_p999": 1.946399738439341,
+      "max_fraction_over_2": 0.0010179843909060061,
+      "min_ground_m": -0.0017265593633055687,
+      "max_ground_m": 0.3057207465171814
+    }
+  ],
+  "master": {
+    "body_skin": {
+      "vertices": 144768,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "fur_skin": {
+      "vertices": 210000,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "sampled_frames": 24,
+    "fur_max_envelope_extension_m": 0.04381680488586426
+  },
+  "godot": "WOLF_FP_GODOT_QA checks=159 failures=0",
+  "repair": "Original low-resolution skin transfer produced excessive forelimb/torso stretching. Two analytic attempts failed unchanged QA. Reconstructed existing repaired HQ source, exact SHA256 f8edac6cb3a19c7ffca313880c5c383d66dc716fdc1622970f47c378dc352f8b, extracted 5,381 vertices/6,744 triangles by named weights, transferred to unchanged original 23-bone rig. All three tiers then passed 75 poses. Reduced periodic old normal amplitude, added irregular directional grain and weighted ruff/tail. No source replacement or action modification.",
+  "visual_review": "Actual master and R0 full renders reviewed: original grey coat, visible ruff/tail fibres, reduced repetitive normal pattern. Source anatomy remains stylized, not photoreal; mobile validation pending."
+}
