@@ -1,0 +1,16 @@
+{
+  "id": "PAN-000027",
+  "tier": "R1",
+  "triangles": 7680,
+  "pre_export_triangles": 7680,
+  "exporter_removed_triangles": 0,
+  "cap": 8000,
+  "texture_cap": 1024,
+  "bytes": 3973632,
+  "source_triangles": 224204,
+  "weight_fallback_vertices": 0,
+  "body_vertices": 3866,
+  "expected_clips": 15,
+  "expected_bones": 25,
+  "source_armature": "original PAN-000027_RIG"
+}
