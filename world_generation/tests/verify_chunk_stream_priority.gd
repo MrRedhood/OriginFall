@@ -57,6 +57,18 @@ func run()->void:
 	visible_identity(scene)
 	var atlas:String=scene.world.atlas_hash();var environment:String=scene.world.environment_hash()
 	var stock:Dictionary=scene.workshop.production.snapshot();var start_focus:Vector3=scene.target
+	# A new camp starts close enough to see the residents. Verify the full
+	# 128 m streaming crossing at a regional zoom using actual input.
+	for i in 24:
+		if scene.zoom>=250:break
+		var wheel:=InputEventMouseButton.new()
+		wheel.button_index=MOUSE_BUTTON_WHEEL_DOWN
+		wheel.position=Vector2(480,310)
+		wheel.global_position=wheel.position
+		wheel.pressed=true
+		root.push_input(wheel,false)
+		await process_frame
+	ck(scene.zoom>=250 and scene.target.is_equal_approx(start_focus),"Regional zoom preserves camera target")
 	await drag()
 	ck(scene.target.distance_to(start_focus)>128,"Real physical pan crosses chunk boundary")
 	ck(await wait_settle(scene),"Pan drains cold/warm queues without starvation")
