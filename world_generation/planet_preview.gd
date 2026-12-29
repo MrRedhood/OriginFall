@@ -356,7 +356,7 @@ func _initial_focus()->void:
 	# Deterministically choose an actual eligible wooded habitat, not merely a
 	# macro biome label. This gives the living preview an honest tree fixture.
 	var found:=false
-	var settle:bool=not requested_restore and not _development_fixture_mode and workshop!=null and workshop.ready
+	var settle:bool=camp_picker!=null and workshop!=null and workshop.ready
 	for i in range(world.environment.provinces.size()):
 		if world.environment.provinces[i] not in [6,42,44]:continue
 		var p:=world.center(Vector2i(i%World.WIDTH,i/World.WIDTH))
@@ -383,7 +383,6 @@ func _initial_focus()->void:
 		_jump(.18,.4)
 
 func _camp_candidate(point:Array)->bool:
-	if camp_picker==null:return workshop.found_camp(point[0],point[1])
 	if not IndependentSession.Camp.site(world,point[0],point[1]).is_empty():return false
 	_suggested_camp=point.duplicate()
 	return true
@@ -398,7 +397,7 @@ func _preview_camp()->void:
 	if map_open or worker!=null or world.atlas.is_empty() or workshop==null or not workshop.ready:return
 	var cell:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
 	var ready:bool=chunks.has(cell) and living.ready_for_life and living.focus_job==null and living.requested.is_empty()
-	var key:=[world.anchor_lat,world.anchor_lon,target,ready]
+	var key:=[world.anchor_lat,world.anchor_lon,target,ready,zoom<90]
 	if key==_camp_preview_key:return
 	_camp_preview_key=key
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -409,7 +408,7 @@ func _preview_camp()->void:
 	var status:="pending" if not ready else ("suitable" if issue.is_empty() else "prohibited")
 	site_footprint.show_quote(world,{"lat":ll[0],"lon":ll[1],"width_m":18.0,"depth_m":18.0,"orientation_deg":0,"status":status},day)
 	site_footprint.orientation_marker.hide()
-	settler_view.preview_fire(target,issue.is_empty())
+	settler_view.preview_fire(target,issue.is_empty(),zoom)
 
 func _place_camp()->void:
 	if camp_picker==null or map_open or worker!=null or workshop==null:return

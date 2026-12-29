@@ -133,6 +133,7 @@ func check_settlers()->void:
 		if visual.actors.size()==30:break
 		await create_timer(.01).timeout
 	check(visual.fire.visible and visual.actors.size()==30 and visual.presenter.active_budget().triangles==15000,"Thirty checked R1 rigs and visible campfire")
+	check(visual.firelight.is_visible_in_tree() and not visual.firelight.shadow_enabled and visual.firelight.omni_range==11.0,"One bounded camp light at close range")
 	var cmd:={"api":1,"action":"place","definition_id":"BLD-000001","lat":p[0],"lon":p[1],"accept_conditional":true}
 	var rejected:Dictionary=s.command(cmd,0)
 	check(not rejected.ok and "Keep the campfire clear" in rejected.get("blockers",[]),"Protect the campfire")
@@ -176,7 +177,7 @@ func check_settlers()->void:
 	raw.production.inventory.hazelnut+=1
 	check(restored.load_snapshot(raw).is_empty(),"Reject inflated opening ledger")
 	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,450,true)
-	check(visual.actors.is_empty(),"Distant rigs retired")
+	check(visual.actors.is_empty() and not visual.firelight.is_visible_in_tree(),"Distant rigs and firelight retired")
 	visual.queue_free()
 	await frames()
 
@@ -241,6 +242,7 @@ func check_camp_placement()->void:
 		scene._jump(wet[0],wet[1])
 		check(await _wait_for(func():return picker.hint.text.contains("dry land")),"Wet ground explains rejection")
 		scene._place_camp()
+		check(not scene.settler_view.firelight.is_visible_in_tree(),"Invalid preview casts no light")
 		check(picker.confirm.disabled and session.camp==null and session.production.inventory_snapshot().is_empty(),"No founding on water")
 	await _click_at(Geometry.point(picker.reset_site,picker.reset_site.size*.5))
 	check(await _wait_for(func():return not picker.confirm.disabled),"Suggested site restored")

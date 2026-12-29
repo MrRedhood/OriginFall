@@ -1,4 +1,5 @@
 extends SceneTree
+const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 var checks:=0
 var failures:=0
@@ -19,6 +20,8 @@ func _run()->void:
 	# Isolated QA XDG directory only; never corrupt a user's actual save.
 	var c=Controller.instantiate();root.add_child(c);await process_frame
 	c._start_world(20261227,false)
+	if not await CampStart.place(self,c.world):
+		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	check(await _wait_world(c),"Actual world started")
 	if c.world==null:quit(1);return
 	var w=c.world

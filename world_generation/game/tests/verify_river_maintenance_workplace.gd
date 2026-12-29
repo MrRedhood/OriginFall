@@ -42,7 +42,10 @@ func run()->void:
 	var old=Session.new();ck(old.configure(w,Catalog.new("res://tests/fixtures/production_catalog_519.json")),"Exact historical 519 catalog owner")
 	var raw_defs:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var previous:Dictionary=Early.expand(Paths.expand_road(Paths.expand(preload("res://game/scripts/campus_catalog.gd").expand(raw_defs))))
-	ck(previous.records.size()==114 and old.definitions.records.size()==115 and previous.records==old.definitions.records.slice(0,114),"Exact earlier runtime identities and new one appended")
+	var with_river:Dictionary=River.expand(previous)
+	var civic=preload("res://game/scripts/civic_catalog.gd")
+	ck(previous.records.size()==114 and with_river.records.size()==115 and previous.records==with_river.records.slice(0,114) and with_river.records[114].id==River.ID,"River workplace preserves all 114 earlier identities")
+	ck(old.definitions.records.size()==118 and old.definitions.records.slice(0,115)==with_river.records and old.definitions.records.slice(115)==civic.data().records,"Three civic records follow the complete river catalog")
 	var old_hash:String
 	old.definitions=previous
 	ck(old.construction.configure(w,old.production,previous,0,2),"Exact historical 114 building owner")
@@ -87,7 +90,7 @@ func run()->void:
 	ck(pending.ok and old.production.available("green_firewood")==0,"Actual new 519 route pending, no free output")
 	var saved:="user://river_prior519.json";var prior_inventory:=JSON.stringify(old.production.inventory_snapshot(),"",true,true)
 	ck(old.save(e,saved),"Genuine prior 519/114 complete checkpoint")
-	var s=Session.new();ck(s.configure(w) and s.construction.catalog_fingerprint()!=old_hash,"Actual 522/115 owner")
+	var s=Session.new();ck(s.configure(w) and s.construction.catalog_fingerprint()!=old_hash,"Actual 522/118 owner")
 	var restored:Dictionary=s.restore_file(saved)
 	ck(not restored.is_empty() and s.production.job(pending.job_id).status=="running" and JSON.stringify(s.production.inventory_snapshot(),"",true,true)==prior_inventory,"Exact historical 519/114 pending state restored")
 	if restored.is_empty():quit(1);return

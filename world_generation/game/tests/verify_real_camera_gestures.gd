@@ -1,4 +1,5 @@
 extends SceneTree
+const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 var checks:=0
 var failures:=0
@@ -44,9 +45,18 @@ func _run()->void:
 	menu.menu.find_child("PlayButton",true,false).pressed.emit()
 	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false);seed.text="20261227";seed.text_changed.emit(seed.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	if not await CampStart.place(self,menu.world):
+		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	ck(await wait_world(menu),"actual reference world launches")
 	if menu.world==null:quit(1);return
 	var sc=menu.world;sc.living.game_speed=0.0
+	# The opening close-up is already near the pinch limit. Zoom out with
+	# real wheel events before testing landscape picks and large pans.
+	for i in 24:
+		if sc.zoom>=250:break
+		mouse(Vector2(480,310),true,MOUSE_BUTTON_WHEEL_DOWN)
+		await process_frame
+	ck(sc.zoom>=250,"Player can zoom out from camp to landscape scale")
 	ck(root.size==Vector2i(960,600) and Input.emulate_mouse_from_touch,"960x600 headless window with real GUI mouse emulation enabled")
 	var start:=Vector2(300,470);var target0:Vector3=sc.target
 	var picks:int=sc.last_pick_ms

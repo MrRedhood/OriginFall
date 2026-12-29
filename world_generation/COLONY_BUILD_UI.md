@@ -1,6 +1,6 @@
 # Construction and service planning on Android
 
-Choose Play → Start New to preview a campfire on a suggested site. Drag, tap the ground or open the planet map to scout another location. Reset site returns to the suggestion. The 18 m outline follows the terrain. Water and steep slopes block placement. The clock and workshop wait for confirmation.
+Choose Play → Start New to preview a campfire on a suggested site. Drag, tap the ground or open the planet map to scout another location. Reset site returns to the suggestion. The 18 m outline follows the terrain. Water and steep slopes block placement. The clock and workshop wait for confirmation. The fire casts warm light within 11 m. Its single shadowless light fades out at landscape scale.
 
 Tap Place campfire to receive one opening shipment and 30 adult settlers (10 men and 20 women). Nearby settlers walk into camp on short dry approaches. They appear at their positions directly if an approach is unsuitable. This opening animation does not run again when loading a save or zooming back in. Tap Build → Camp to return there. Crew assignments to building, repair and production sites still change displayed positions directly. The separate OriginAI world keeps its five founders. Loading an existing independent save preserves its original population and stock.
 

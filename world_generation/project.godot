@@ -16,7 +16,7 @@ window/stretch/aspect="expand"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
-; Compatibility low-end shader bounds. No current scene uses positional lights or decals.
+; Compatibility low-end shader bounds. One short-range shadowless camp light. No decals.
 limits/opengl/max_lights_per_object=2
 limits/opengl/max_renderable_lights=8
 limits/opengl/max_decals=8

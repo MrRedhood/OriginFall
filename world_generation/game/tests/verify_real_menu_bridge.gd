@@ -1,4 +1,5 @@
 extends SceneTree
+const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 var checked:=0
 var failed:=0
@@ -19,6 +20,8 @@ func _run()->void:
 	var seed_input:LineEdit=menu.menu.find_child("WorldSeed",true,false)
 	seed_input.text="20261227";seed_input.text_changed.emit(seed_input.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	if not await CampStart.place(self,menu.world):
+		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	check(await _wait_world(menu),"Actual Play / Start New launches seeded world")
 	if menu.world==null:quit(1);return
 	check(not menu.menu.visible and menu.world.menu_managed and not menu.world.new_button.visible,"World and menu separation")

@@ -110,7 +110,8 @@ def verify_camp_placement(process,out):
     result = find_marker(process, "ORIGINFALL_CAMP_SETTLED ", time.monotonic()+90)
     expected = {"men":10, "women":20, "actors":30, "branches":54}
     if (any(result.get(k) != v for k,v in expected.items())
-            or result.get("fire") is not True or result.get("build") is not True):
+            or result.get("fire") is not True or result.get("firelight") is not True
+            or result.get("build") is not True):
         raise RuntimeError(f"Invalid opening scene after confirmation: {result}")
     screenshot(out/"camp_arrival.png")
     return result

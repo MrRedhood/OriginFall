@@ -1,4 +1,5 @@
 extends SceneTree
+const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 const Session=preload("res://game/scripts/independent_session.gd")
 const MAPLE_ID="PLANT:20261227:50718072:40507738"
@@ -34,6 +35,8 @@ func _run()->void:
 	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false)
 	seed.text="20261227";seed.text_changed.emit(seed.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	if not await CampStart.place(self,menu.world,32.0):
+		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	ck(await _wait_world(menu),"real menu launches reference world and bound authority")
 	if menu.world==null or menu.world.workshop.site_clearance==null:quit(1);return
 	var scene=menu.world
@@ -46,6 +49,7 @@ func _run()->void:
 	ck(await _wait_world(menu),"live focus region and authoritative boundary ready")
 	scene.living.game_speed=0.0
 	scene._toggle_workshop()
+	scene.build_catalog._manage(0)
 	var panel=scene.construction_panel
 	ck(panel.visible and panel.select_building_definition("BLD-000001"),"real construction UI selected shelter at exact location")
 	var outline=scene.site_footprint

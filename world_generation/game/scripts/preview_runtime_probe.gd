@@ -118,7 +118,7 @@ func _observe_camp(scene:Node)->void:
 		if person.sex=="male":men+=1
 		if person.sex=="female":women+=1
 	_camp_reported=true
-	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify({"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree()}))
+	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify({"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree()}))
 
 func _observe_map()->void:
 	if not _map_probe_enabled or _map_probe_done:return

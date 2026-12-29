@@ -9,6 +9,7 @@ var presenter:=Presenter.new()
 var actors:Dictionary={}
 var fire:Node3D
 var flames:Node3D
+var firelight:OmniLight3D
 var _phase:=0.0
 var _camp_id:=0
 var _targets:Array=[]
@@ -46,6 +47,21 @@ func _make_fire()->void:
 	fire=Node3D.new()
 	fire.name="Campfire"
 	add_child(fire)
+	# One short-range, shadowless source for faces and ground at night.
+	# Its parent also hides it during a rejected placement and on teardown.
+	firelight=OmniLight3D.new()
+	firelight.name="Firelight"
+	firelight.position=Vector3(0,1.45,0)
+	firelight.light_color=Color("#ffb366")
+	firelight.light_energy=2.4
+	firelight.light_specular=.15
+	firelight.omni_range=11.0
+	firelight.omni_attenuation=1.25
+	firelight.shadow_enabled=false
+	firelight.distance_fade_enabled=true
+	firelight.distance_fade_begin=70
+	firelight.distance_fade_length=25
+	fire.add_child(firelight)
 	var stone:=SphereMesh.new()
 	stone.radial_segments=7
 	stone.rings=3
@@ -69,10 +85,11 @@ func _make_fire()->void:
 		flame.material=_surface(Color("#ff651c") if i==0 else Color("#ffb735"),true)
 		_piece(flames,flame,Vector3(.18*i,.54+.13*i,0),Vector3(.68-.29*i,.52,.68-.29*i),0)
 
-func preview_fire(at:Vector3,valid:bool)->void:
+func preview_fire(at:Vector3,valid:bool,zoom:float)->void:
 	if fire==null:_make_fire()
 	fire.position=at
 	fire.visible=valid
+	firelight.visible=zoom<90
 	_paused=true
 
 # An opening walk is presentation only. Never replay it after loading a
@@ -184,6 +201,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool)->void:
 		_locate(w,camp,sites)
 	_paused=paused
 	fire.visible=fire.position.distance_to(focus)<LIMIT_M*2
+	firelight.visible=zoom<90 and fire.position.distance_squared_to(focus)<90.0*90.0
 	_queue.clear()
 	for i in _targets.size():
 		var dest:Vector3=_targets[i].pos
@@ -206,6 +224,7 @@ func _process(delta:float)->void:
 	if fire!=null and fire.visible and not _paused:
 		_phase=fmod(_phase+delta,TAU)
 		flames.scale.y=1.0+.09*sin(_phase*12)+.07*cos(_phase*21)
+		if firelight.visible:firelight.light_energy=2.4+.12*sin(_phase*7)+.08*cos(_phase*13)
 	if _queue.is_empty() or not presenter.pending.is_empty():return
 	var index:int=_queue.front()
 	var recipe:Dictionary=_recipes[index]

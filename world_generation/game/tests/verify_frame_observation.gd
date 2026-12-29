@@ -1,4 +1,5 @@
 extends SceneTree
+const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
@@ -32,6 +33,8 @@ func run()->void:
 	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false)
 	seed.text="20261227";seed.text_changed.emit(seed.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	if not await CampStart.place(self,menu.world):
+		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	var deadline:=Time.get_ticks_msec()+150000
 	while Time.get_ticks_msec()<deadline:
 		if menu.world!=null and menu.world._frame_observation_snapshot().ready:break

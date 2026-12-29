@@ -1,4 +1,5 @@
 extends SceneTree
+const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 const World=preload("res://planet_world.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
@@ -75,6 +76,8 @@ func _run()->void:
 		ck(w.world.flora_revision()==expected_flora,label+" actual new-world selected explicit flora revision before life")
 		ck(w.world.world_seed==seed and w.living.ecology.world==w.world,label+" selected world and ecology own same actual seed")
 		ck(w.workshop.production.inventory_snapshot().is_empty(),label+" no free reference or fixture stock")
+		if not await CampStart.place(self,menu.world):
+			push_error("Start New must accept the campfire before gameplay");quit(1);return
 		ck(w.map.texture!=null and w.living.ecology.entities.size()>0 and w.living.plants.plants.size()>0,label+" actual map/entities and plants")
 		var atlas_hash:String=w.world.atlas_hash()
 		var env_hash:String=w.world.environment_hash()
@@ -93,8 +96,10 @@ func _run()->void:
 		ck(await _wait_world(menu,seed,label+"_reload_ready_ms"),label+" reload real chosen seed")
 		if menu.world==null or menu.world.workshop==null:quit(1);return
 		var reload=menu.world
+		ck(reload.camp_picker==null,label+" reload skips the placement step")
 		var end:=Time.get_ticks_msec()+30000
 		while reload.workshop_save!="" and Time.get_ticks_msec()<end:await create_timer(.1).timeout
+		ck(reload.workshop.camp!=null and reload.workshop.camp.residents.size()==30,label+" restored settlement")
 		ck(reload.world.atlas_hash()==atlas_hash and reload.world.environment_hash()==env_hash,label+" restore preserves exact seed geography")
 		ck(reload.world.flora_revision()==expected_flora,label+" startup restore selects saved flora revision before life/geometry")
 		ck(reload.living.message=="World restored" or reload.workshop.save_status.get("restore_generation")=="current",label+" actual combined saved world restored")

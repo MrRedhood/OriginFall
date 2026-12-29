@@ -1,4 +1,5 @@
 extends SceneTree
+const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 ## Actual independent-world menu, touch camera, review panel and ghost marker.
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 var checks:=0
@@ -101,6 +102,8 @@ func run()->void:
 	menu.menu.find_child("PlayButton",true,false).pressed.emit()
 	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false);seed.text="20261227";seed.text_changed.emit(seed.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	if not await CampStart.place(self,menu.world):
+		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	ck(await wait_world(menu),"actual menu launches deterministic world and local owners")
 	if menu.world==null or menu.world.workshop==null:quit(1);return
 	var sc=menu.world;sc.living.game_speed=0.0
@@ -108,7 +111,8 @@ func run()->void:
 	# the test-only frame cap after launch so the click phase actually runs
 	# with the requested slow frames.
 	if slow_fps>=5 and slow_fps<=60:Engine.max_fps=slow_fps
-	sc._toggle_workshop();var panel=sc.construction_panel
+	sc._toggle_workshop()
+	sc.build_catalog._manage(0);var panel=sc.construction_panel
 	ck(panel.visible and panel.select_building_definition("BLD-000001") and await wait_quote(sc),"actual Build tab and both authoritative ghost markers visible")
 	var initial:Dictionary=sc.site_footprint.current.duplicate(true)
 	var before_stock:String=JSON.stringify(sc.workshop.production.snapshot()).sha256_text()
