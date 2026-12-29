@@ -601,24 +601,58 @@
     },
     "BLD-001301": {
       "priority": 71,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-001301_FP_EXT_MASTER/R0/R1/R2",
       "scope": "Hot Sand Desert adobe courtyard exterior with east lookout, warm plaster and vigas, true exterior-only closed shell, three LODs.",
-      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json",
+      "published_commit": "7661ed63aa9fa06c957751a749c3bff5b8e19ea0",
+      "ci_run": 52629258261
     },
     "BLD-001351": {
       "priority": 72,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-001351_FP_EXT_MASTER/R0/R1/R2",
       "scope": "Granite alpine stone cottage exterior, steep clay tiled roof, grey dressed stones, closed door, timber shutters and porch; three LODs.",
-      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json",
+      "published_commit": "7661ed63aa9fa06c957751a749c3bff5b8e19ea0",
+      "ci_run": 52629258261
     },
     "BLD-001281": {
       "priority": 73,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-001281_FP_EXT_MASTER/R0/R1/R2",
       "scope": "Temperate bamboo exterior raised deck, green culm cladding, cross-gabled porch, rails and steps; three LODs, no inside.",
-      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json",
+      "published_commit": "7661ed63aa9fa06c957751a749c3bff5b8e19ea0",
+      "ci_run": 52629258261
+    },
+    "FOD-000006": {
+      "priority": 74,
+      "status": "candidate_verified_local",
+      "variant": "FOD-000006_FP_CRAFT_MASTER/R0/R1/R2",
+      "scope": "Grinding slab and handstone",
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
+    },
+    "FOD-000007": {
+      "priority": 75,
+      "status": "candidate_verified_local",
+      "variant": "FOD-000007_FP_CRAFT_MASTER/R0/R1/R2",
+      "scope": "Two-stone hand quern with open central aperture and wooden grip",
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
+    },
+    "FOD-000010": {
+      "priority": 76,
+      "status": "candidate_verified_local",
+      "variant": "FOD-000010_FP_CRAFT_MASTER/R0/R1/R2",
+      "scope": "Lidded fermentation vessel with braided cordage",
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
+    },
+    "FOD-000016": {
+      "priority": 77,
+      "status": "candidate_verified_local",
+      "variant": "FOD-000016_FP_CRAFT_MASTER/R0/R1/R2",
+      "scope": "Hollow stone mortar and pestle",
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
     }
   }
 }

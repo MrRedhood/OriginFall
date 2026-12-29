@@ -1,0 +1,410 @@
+{
+  "scope": "Local Blender 4.3.2 and Godot 4.8 close-detail candidate verification",
+  "binary": [
+    {
+      "id": "FOD-000006_FP_CRAFT_MASTER_R0",
+      "triangles": 2424,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.2495,
+        0.0,
+        -0.182
+      ],
+      "bounds_max": [
+        0.2495,
+        0.212,
+        0.182
+      ],
+      "max_texture_px": 512,
+      "bytes": 1863696,
+      "sha256": "4e2565e46d56dbf4ca398adaec79ccad5520f3cd03262916a540f238cfc698be",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.499,
+        0.364,
+        0.212
+      ],
+      "actual_dimensions_m": [
+        0.49900001287460327,
+        0.36399999260902405,
+        0.21199999749660492
+      ],
+      "vertical_ray_heights_m": []
+    },
+    {
+      "id": "FOD-000006_FP_CRAFT_MASTER_R1",
+      "triangles": 2112,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.2495,
+        0.0,
+        -0.182
+      ],
+      "bounds_max": [
+        0.2495,
+        0.212,
+        0.182
+      ],
+      "max_texture_px": 256,
+      "bytes": 551208,
+      "sha256": "280f9a341a5cc6ee2330b46917f2b467aaa386498922ebb70433827b2c0f488c",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.499,
+        0.364,
+        0.212
+      ],
+      "actual_dimensions_m": [
+        0.49900001287460327,
+        0.36399999260902405,
+        0.21199999749660492
+      ],
+      "vertical_ray_heights_m": []
+    },
+    {
+      "id": "FOD-000006_FP_CRAFT_MASTER_R2",
+      "triangles": 528,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.24899,
+        0.0,
+        -0.18139
+      ],
+      "bounds_max": [
+        0.25012,
+        0.2124,
+        0.1822
+      ],
+      "max_texture_px": 128,
+      "bytes": 145396,
+      "sha256": "5874fead66d19f98a1666e2e6e1dd5d318b79128862e0789b48a2c07085eed02",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.499,
+        0.364,
+        0.212
+      ],
+      "actual_dimensions_m": [
+        0.49911290407180786,
+        0.3635833412408829,
+        0.21239971366594546
+      ],
+      "vertical_ray_heights_m": []
+    },
+    {
+      "id": "FOD-000007_FP_CRAFT_MASTER_R0",
+      "triangles": 3064,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.241,
+        0.0,
+        -0.2415
+      ],
+      "bounds_max": [
+        0.241,
+        0.344,
+        0.2415
+      ],
+      "max_texture_px": 512,
+      "bytes": 1466968,
+      "sha256": "18c4623823e735cc50543cd1a76ff41aaad0199f513b7ab79ea7d7008661def6",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.482,
+        0.483,
+        0.344
+      ],
+      "actual_dimensions_m": [
+        0.4819999933242798,
+        0.4830000102519989,
+        0.3440000116825104
+      ],
+      "vertical_ray_heights_m": [
+        0.1421813612362834,
+        0.14220948681856943,
+        0.1421532356539973
+      ]
+    },
+    {
+      "id": "FOD-000007_FP_CRAFT_MASTER_R1",
+      "triangles": 2112,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.241,
+        0.0,
+        -0.2415
+      ],
+      "bounds_max": [
+        0.241,
+        0.34401,
+        0.2415
+      ],
+      "max_texture_px": 256,
+      "bytes": 427984,
+      "sha256": "98e641db78b8eb114e7bc0b31a7822410fa77985831499e7b89cc1537c6fa45f",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.482,
+        0.483,
+        0.344
+      ],
+      "actual_dimensions_m": [
+        0.4819999933242798,
+        0.4830000102519989,
+        0.34401176780284004
+      ],
+      "vertical_ray_heights_m": [
+        0.14233238623273856,
+        0.14233420830289545,
+        0.14233056416258172
+      ]
+    },
+    {
+      "id": "FOD-000007_FP_CRAFT_MASTER_R2",
+      "triangles": 576,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.24103,
+        0.0,
+        -0.24103
+      ],
+      "bounds_max": [
+        0.24109,
+        0.34403,
+        0.24204
+      ],
+      "max_texture_px": 128,
+      "bytes": 114176,
+      "sha256": "5540ea40d4e1fb6dd88571fd4b15faa00ce9e3f878a22d9f25914caf74c13bfa",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.482,
+        0.483,
+        0.344
+      ],
+      "actual_dimensions_m": [
+        0.4821256399154663,
+        0.48307232558727264,
+        0.3440268937556539
+      ],
+      "vertical_ray_heights_m": [
+        0.14238203287839393,
+        0.14242417339016822,
+        0.14235467496597126
+      ]
+    },
+    {
+      "id": "FOD-000010_FP_CRAFT_MASTER_R0",
+      "triangles": 12480,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.24,
+        0.0,
+        -0.24
+      ],
+      "bounds_max": [
+        0.24,
+        0.85502,
+        0.24
+      ],
+      "max_texture_px": 512,
+      "bytes": 1990572,
+      "sha256": "970882a9910b22be4155a5cd5001dc4f9b6834574e107e7555fcde215c8504b8",
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "source_dimensions_m": [
+        0.48,
+        0.48,
+        0.855
+      ],
+      "actual_dimensions_m": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.8550235519669513
+      ],
+      "vertical_ray_heights_m": [
+        0.8549042634029042
+      ]
+    },
+    {
+      "id": "FOD-000010_FP_CRAFT_MASTER_R1",
+      "triangles": 3358,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.24015,
+        0.0,
+        -0.24071
+      ],
+      "bounds_max": [
+        0.23972,
+        0.85501,
+        0.24053
+      ],
+      "max_texture_px": 256,
+      "bytes": 491320,
+      "sha256": "de0141eb8fbcdd9b9063483b270dc49349d578cb5978c5fbdc2230ca31500dd1",
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "source_dimensions_m": [
+        0.48,
+        0.48,
+        0.855
+      ],
+      "actual_dimensions_m": [
+        0.47987231612205505,
+        0.4812399446964264,
+        0.8550083837180864
+      ],
+      "vertical_ray_heights_m": [
+        0.8548286832294827
+      ]
+    },
+    {
+      "id": "FOD-000010_FP_CRAFT_MASTER_R2",
+      "triangles": 864,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.24646,
+        0.0,
+        -0.24112
+      ],
+      "bounds_max": [
+        0.23691,
+        0.85359,
+        0.23979
+      ],
+      "max_texture_px": 128,
+      "bytes": 120848,
+      "sha256": "a006ff0ed45d417bd1be7745f58d2bd9b16dea99d9f06bd1bb0ec225a2a0f7cc",
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "source_dimensions_m": [
+        0.48,
+        0.48,
+        0.855
+      ],
+      "actual_dimensions_m": [
+        0.48337312042713165,
+        0.4809093773365021,
+        0.853586120181717
+      ],
+      "vertical_ray_heights_m": [
+        0.8532968505887686
+      ]
+    },
+    {
+      "id": "FOD-000016_FP_CRAFT_MASTER_R0",
+      "triangles": 3384,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.149,
+        0.0,
+        -0.1488
+      ],
+      "bounds_max": [
+        0.149,
+        0.3055,
+        0.1488
+      ],
+      "max_texture_px": 512,
+      "bytes": 1884832,
+      "sha256": "c133d1f737facce45abdce1fba6094a54f8602cc12b96a0d7595971149841394",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.298,
+        0.2976,
+        0.3055
+      ],
+      "actual_dimensions_m": [
+        0.2980000078678131,
+        0.29760000109672546,
+        0.30550000071525574
+      ],
+      "vertical_ray_heights_m": [
+        0.08069860899637578,
+        0.07806672201334994,
+        0.07695125018402287
+      ]
+    },
+    {
+      "id": "FOD-000016_FP_CRAFT_MASTER_R1",
+      "triangles": 2112,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.149,
+        0.0,
+        -0.1488
+      ],
+      "bounds_max": [
+        0.149,
+        0.30554,
+        0.1488
+      ],
+      "max_texture_px": 256,
+      "bytes": 551280,
+      "sha256": "c0e25a68de31e8b2ba38ef2519c2a9ba4e479746e47103d76e5218a4b0f1c053",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.298,
+        0.2976,
+        0.3055
+      ],
+      "actual_dimensions_m": [
+        0.2980000078678131,
+        0.29760000109672546,
+        0.30553634302850696
+      ],
+      "vertical_ray_heights_m": [
+        0.08069092591541387,
+        0.0780458093446742,
+        0.07710863202209453
+      ]
+    },
+    {
+      "id": "FOD-000016_FP_CRAFT_MASTER_R2",
+      "triangles": 576,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.14917,
+        0.0,
+        -0.14891
+      ],
+      "bounds_max": [
+        0.14898,
+        0.30518,
+        0.14851
+      ],
+      "max_texture_px": 128,
+      "bytes": 146456,
+      "sha256": "788730e81fe637c380d729c7bb75ee570e39cc486aa71687861fbe78d7a6ee4a",
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "source_dimensions_m": [
+        0.298,
+        0.2976,
+        0.3055
+      ],
+      "actual_dimensions_m": [
+        0.2981469929218292,
+        0.2974156141281128,
+        0.30518320882401895
+      ],
+      "vertical_ray_heights_m": [
+        0.08150060899945527,
+        0.07819189525792059,
+        0.07738335731705731
+      ]
+    }
+  ],
+  "godot_log": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nFOD-000006 R0 triangles=2424 material_batches=1\nFOD-000006 R1 triangles=2112 material_batches=1\nFOD-000006 R2 triangles=528 material_batches=1\nFOD-000007 R0 triangles=3064 material_batches=1\nFOD-000007 R1 triangles=2112 material_batches=1\nFOD-000007 R2 triangles=576 material_batches=1\nFOD-000010 R0 triangles=12480 material_batches=1\nFOD-000010 R1 triangles=3358 material_batches=1\nFOD-000010 R2 triangles=864 material_batches=1\nFOD-000016 R0 triangles=3384 material_batches=1\nFOD-000016 R1 triangles=2112 material_batches=1\nFOD-000016 R2 triangles=576 material_batches=1\nCRAFT_GODOT_QA 186 checks failures=0\n",
+  "visual_review": "Reviewed four actual R0 renders after improving multiscale stone and clay maps; original canonical dimensions and palette retained.",
+  "physical_android": "unverified"
+}
