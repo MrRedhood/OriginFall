@@ -1,0 +1,38 @@
+{
+  "parent_visual_id": "PAN-000053",
+  "source_sha256": "b857c9517a19f0d513fb8ba022e6d283cbc6856b2c03bfea0e45bf669a8e0394",
+  "master_body_triangles": 369176,
+  "master_fur_strands": 24000,
+  "master_fur_triangles": 48000,
+  "bones": 25,
+  "preserved_action_names": [
+    "alert",
+    "alert_display",
+    "charge",
+    "death",
+    "drink",
+    "forage_step",
+    "hurt",
+    "idle",
+    "rest",
+    "rise",
+    "root_dig",
+    "root_soil",
+    "run",
+    "trot",
+    "walk"
+  ],
+  "source_vertex_groups": 24,
+  "skin_transfer": "original HQ barycentric field; five connected-mesh smoothing iterations; continuous domestic pig ear-root and literal face-overlay field",
+  "source_sculpt_rebuilt": true,
+  "inherited_dorsal_crest_removed": true,
+  "curled_tail_rebuilt_and_weighted": true,
+  "palette_calibration_linear_rgb": [
+    0.56,
+    0.51,
+    0.49
+  ],
+  "master_bytes": 28965400,
+  "fibre_only_master": true,
+  "status": "authored candidate; rendering, runtime and skin QA required"
+}

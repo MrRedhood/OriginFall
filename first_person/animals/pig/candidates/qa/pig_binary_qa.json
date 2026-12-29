@@ -1,0 +1,140 @@
+[
+  {
+    "id": "PAN-000053_FP_R0",
+    "triangles": 24000,
+    "vertices": 16570,
+    "degenerate_triangles": 0,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "root_soil": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "forage_step": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "root_dig": 3.0,
+      "alert_display": 3.0,
+      "charge": 1.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "pig_body_median_linear_rgb": [
+      0.32470571994781494,
+      0.1681850552558899,
+      0.13131283223628998
+    ],
+    "bounds": [
+      [
+        -0.28567,
+        0.00661,
+        -0.71085
+      ],
+      [
+        0.28616,
+        0.87938,
+        0.93489
+      ]
+    ],
+    "max_texture_px": 2048,
+    "texture_bytes": 6965368,
+    "bytes": 8726704,
+    "sha256": "93df87ec74f59d5e883baacb59db90b941e84cdfa86bac0e72c98c00c9806450"
+  },
+  {
+    "id": "PAN-000053_FP_R1",
+    "triangles": 7680,
+    "vertices": 6075,
+    "degenerate_triangles": 0,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "root_soil": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "forage_step": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "root_dig": 3.0,
+      "alert_display": 3.0,
+      "charge": 1.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "pig_body_median_linear_rgb": [
+      0.3246585726737976,
+      0.1681191474199295,
+      0.13124579191207886
+    ],
+    "bounds": [
+      [
+        -0.28575,
+        0.00669,
+        -0.71096
+      ],
+      [
+        0.28597,
+        0.87935,
+        0.93463
+      ]
+    ],
+    "max_texture_px": 1024,
+    "texture_bytes": 2685741,
+    "bytes": 3677444,
+    "sha256": "cb618ab64927915fbf1f76fa68e50d1247cb2a5293a26332692cc6359ca09060"
+  },
+  {
+    "id": "PAN-000053_FP_R2",
+    "triangles": 1433,
+    "vertices": 1550,
+    "degenerate_triangles": 0,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "root_soil": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "forage_step": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "root_dig": 3.0,
+      "alert_display": 3.0,
+      "charge": 1.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "pig_body_median_linear_rgb": [
+      0.3243345022201538,
+      0.16795124113559723,
+      0.13113147020339966
+    ],
+    "bounds": [
+      [
+        -0.28667,
+        0.00747,
+        -0.71082
+      ],
+      [
+        0.28506,
+        0.88343,
+        0.93556
+      ]
+    ],
+    "max_texture_px": 512,
+    "texture_bytes": 631562,
+    "bytes": 1295096,
+    "sha256": "ffe1a9fb827eac8852156bd51fbfcbb9cfd1e439d2141713c3ab4923e07b0a02"
+  }
+]
