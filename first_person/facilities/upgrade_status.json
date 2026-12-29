@@ -382,6 +382,34 @@
       "evidence": "docs/first_person/verification/CAT_FP_QA_20261230.json",
       "published_commit": "b39ff228acffa97576c1464b7f008c2d04c623c8",
       "workflow_run": 52608146356
+    },
+    "LGT-000028": {
+      "priority": 47,
+      "status": "candidate_verified_local",
+      "variant": "LGT-000028_FP_SCAN",
+      "scope": "Covered candle lantern; verified CC0 exact source wooden_lantern_01; independent first-person candidate",
+      "evidence": "docs/first_person/verification/PROP_BATCH4_QA_20261230.json"
+    },
+    "LGT-000047": {
+      "priority": 48,
+      "status": "candidate_verified_local",
+      "variant": "LGT-000047_FP_SCAN",
+      "scope": "Industrial caged bulkhead lamp; verified CC0 exact source industrial_wall_lamp; independent first-person candidate",
+      "evidence": "docs/first_person/verification/PROP_BATCH4_QA_20261230.json"
+    },
+    "LGT-000097": {
+      "priority": 49,
+      "status": "candidate_verified_local",
+      "variant": "LGT-000097_FP_SCAN",
+      "scope": "Handheld electric flashlight; verified CC0 exact source small_plastic_torch; independent first-person candidate",
+      "evidence": "docs/first_person/verification/PROP_BATCH4_QA_20261230.json"
+    },
+    "FOD-000015": {
+      "priority": 50,
+      "status": "candidate_verified_local",
+      "variant": "FOD-000015_FP_SCAN",
+      "scope": "Open woven food basket, existing profile-only ID without resolved original mesh; verified CC0 exact source wicker_basket_01; independent first-person candidate",
+      "evidence": "docs/first_person/verification/PROP_BATCH4_QA_20261230.json"
     }
   }
 }
