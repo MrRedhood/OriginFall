@@ -661,6 +661,20 @@
       "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json",
       "published_commit": "50615c0b75b85021d6fd2a0eb9f4de82bbe7b8ce",
       "ci_run": 52630000801
+    },
+    "VEH-000006": {
+      "priority": 78,
+      "status": "candidate_verified_local",
+      "variant": "VEH-000006_FP_CART_MASTER/R0/R1/R2",
+      "scope": "Cargo handcart with slatted cargo box, spoked wheels, separate iron tires and twin handles",
+      "evidence": "docs/first_person/verification/CIVILIAN_CARTS_QA_20261230.json"
+    },
+    "VEH-000020": {
+      "priority": 79,
+      "status": "candidate_verified_local",
+      "variant": "VEH-000020_FP_CART_MASTER/R0/R1/R2",
+      "scope": "High-sided ox cart with iron braces, spoked wheels, central drawbar and yoke",
+      "evidence": "docs/first_person/verification/CIVILIAN_CARTS_QA_20261230.json"
     }
   }
 }
