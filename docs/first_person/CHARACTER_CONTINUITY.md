@@ -40,3 +40,15 @@ Female names and exact childhood ages not specified; these are provisional IDs a
 Interiors are selective: hospitals, schools, universities and important story/gameplay buildings first. Most ordinary houses and buildings remain exterior-only. Character work remains first; no global interior rebuild or city-builder changes.
 
 Checkpoint: actual nine first-pass packed Blender candidates exist locally (not yet final visual approval). Licensed official MPFB2 source and system CC0 pack verified; nine authoring/QA files committed in e30dd09d007f5604c189166c3cfcd9a8018c137f. Om adult prototype exported and actual prior Godot checks passed; final source revisions and all-tier batch validation are actively running. Model acceptance remains pending until all final revisions pass and actual render problems are corrected.
+
+## Scope correction 2026-12-29 23:36 IST (latest)
+
+Initial selective interior upgrades: **hospitals, universities, schools, farms and comparable functional facilities**. Ordinary residences remain exterior-only. Story-specific buildings are explicitly deferred until story development; do not create them now. This supersedes the earlier story-location wording.
+
+## Source and CI checkpoint 23:38 IST
+
+- Nine packed, clothed first-person Blender master candidates generated. Each uses 53 bones, five facial morph channels, four body clips and five facial performance clips after the face pass. Source-only fiber groom on each candidate; close-up quality still under visual review.
+- Source pipeline: `first_person/authoring/`, commit `e30dd09d007f5604c189166c3cfcd9a8018c137f`. Pinned independent official Blender 4.3.2 smoke regenerated Om adult R0 byte-identically (`29deb17967e1bfad47221ebd2aae55ad1dff149e90c5538da1e0b23a51cf9d22`) with 50,754 triangles, 53 joints, zero bad weights/degenerates, 9 motion/face clips and 5 morphs. Local Godot 4.8 three-tier preliminary checks: 122/122, actual skeleton and face movement. Later source revisions of lower tiers are being rechecked.
+- Fixed actual visual defects from candidate renders: floating/clipped goggles, Om colors and shoes, hair appearance, hands intersecting trousers, socks clipping calves, source shirt logo. Final adult renders inspected; quality is realistic-style but not yet reference-level photorealism. Six younger age models remain age-appropriate clothed and remove covered body mesh/unused skin texture areas.
+- Dedicated [candidate CI](https://github.com/MrRedhood/OriginFall/actions/runs/52582163041) started on `1441b5191a435b439f6ca5faae85e7121751ee79`. Build uses exact Blender/Godot and CC0 pack checksums. On successful binary and Godot validation it will publish only the isolated candidate assets to `first_person/candidates/`, keeping all original city-builder and OriginAI files untouched. CI status currently running; no remote asset publication claimed.
+- Next: finish visual review of all nine and actual 27-GLB validation; record exact receipts, then begin functional facility interior pilot. Never conflate candidate approval with final production/physical Android verification.
