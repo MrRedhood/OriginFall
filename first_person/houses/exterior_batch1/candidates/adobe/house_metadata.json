@@ -1,0 +1,17 @@
+{
+  "parent_visual_id": "BLD-001301",
+  "variant": "BLD-001301_FP_EXT_MASTER",
+  "existing_nominal_width_depth_height_m": [
+    8.845,
+    8.385,
+    4.48
+  ],
+  "exterior_only": true,
+  "interior_rooms": 0,
+  "source_objects": 144,
+  "detail_tiers": {
+    "0": "silhouette",
+    "1": "near and mid",
+    "2": "near only"
+  }
+}

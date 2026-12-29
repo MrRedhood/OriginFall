@@ -1,0 +1,10 @@
+{
+  "id": "BLD-001301",
+  "tier": "R1",
+  "triangles": 5768,
+  "cap": 7500,
+  "texture_cap": 256,
+  "mesh_batches": 10,
+  "exterior_only": true,
+  "bytes": 1465112
+}

@@ -1,0 +1,37 @@
+{
+  "id": "BLD-001281_FP_EXT_MASTER",
+  "license": "CC0-1.0",
+  "provider": "Poly Haven",
+  "materials": [
+    {
+      "material": "Bamboo woven green exterior",
+      "source": "bamboo_wall_02",
+      "tile_m": 1.5
+    },
+    {
+      "material": "Granary rough sandstone plinth",
+      "source": "sandstone_brick_wall_01",
+      "tile_m": 2.0
+    },
+    {
+      "material": "Natural structural timber",
+      "source": "wood_plank_wall",
+      "tile_m": 1.0
+    },
+    {
+      "material": "Oak laminate",
+      "source": "oak_wood_planks",
+      "tile_m": 1.2
+    },
+    {
+      "material": "Red clay school roof",
+      "source": "clay_roof_tiles",
+      "tile_m": 4.0
+    },
+    {
+      "material": "Weathered bamboo culm",
+      "source": "bamboo_wall_02",
+      "tile_m": 1.0
+    }
+  ]
+}

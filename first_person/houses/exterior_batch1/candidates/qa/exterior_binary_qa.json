@@ -1,0 +1,290 @@
+[
+  {
+    "id": "BLD-001301_FP_EXT_R0",
+    "triangles": 13808,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -4.4325,
+      0.0,
+      -4.1925
+    ],
+    "bounds_max": [
+      4.4325,
+      4.475,
+      4.1925
+    ],
+    "max_texture_px": 512,
+    "bytes": 5629860,
+    "sha256": "1ca5d4fa70be4213b0d9a90230bea3bfb20553a7d00d38245dea06635a33d518",
+    "normal_materials": 6,
+    "rough_materials": 6,
+    "exterior_only": true,
+    "mesh_batches": 10,
+    "nominal_width_depth_height_m": [
+      8.845,
+      8.385,
+      4.48
+    ],
+    "actual_width_depth_height_m": [
+      8.864999771118164,
+      8.385000228881836,
+      4.475000262260437
+    ]
+  },
+  {
+    "id": "BLD-001301_FP_EXT_R1",
+    "triangles": 5768,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -4.4325,
+      0.0,
+      -4.1925
+    ],
+    "bounds_max": [
+      4.4325,
+      4.475,
+      4.1925
+    ],
+    "max_texture_px": 256,
+    "bytes": 1465112,
+    "sha256": "8f4adcb16ecd910301ee9b432c58fe47882bb25765e72f05c0451292417572de",
+    "normal_materials": 6,
+    "rough_materials": 6,
+    "exterior_only": true,
+    "mesh_batches": 10,
+    "nominal_width_depth_height_m": [
+      8.845,
+      8.385,
+      4.48
+    ],
+    "actual_width_depth_height_m": [
+      8.864999771118164,
+      8.385000228881836,
+      4.475000262260437
+    ]
+  },
+  {
+    "id": "BLD-001301_FP_EXT_R2",
+    "triangles": 840,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -4.4325,
+      0.0,
+      -4.1925
+    ],
+    "bounds_max": [
+      4.4325,
+      4.475,
+      4.1925
+    ],
+    "max_texture_px": 128,
+    "bytes": 240948,
+    "sha256": "6a8597566047e713325eed30ad888c26e6449354348dd075c0e3b794a87f70ec",
+    "normal_materials": 4,
+    "rough_materials": 4,
+    "exterior_only": true,
+    "mesh_batches": 7,
+    "nominal_width_depth_height_m": [
+      8.845,
+      8.385,
+      4.48
+    ],
+    "actual_width_depth_height_m": [
+      8.864999771118164,
+      8.385000228881836,
+      4.475000262260437
+    ]
+  },
+  {
+    "id": "BLD-001351_FP_EXT_R0",
+    "triangles": 24550,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -2.9925,
+      0.0,
+      -3.14125
+    ],
+    "bounds_max": [
+      2.9925,
+      6.6385,
+      3.14125
+    ],
+    "max_texture_px": 512,
+    "bytes": 6235336,
+    "sha256": "5a49d164f560c628999e7dfef222cc60fc7929281223e26630178e02b21d9415",
+    "normal_materials": 5,
+    "rough_materials": 5,
+    "exterior_only": true,
+    "mesh_batches": 7,
+    "nominal_width_depth_height_m": [
+      5.89,
+      6.35,
+      6.64
+    ],
+    "actual_width_depth_height_m": [
+      5.985001277051269,
+      6.282500086568646,
+      6.638500557296182
+    ]
+  },
+  {
+    "id": "BLD-001351_FP_EXT_R1",
+    "triangles": 6084,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -2.9925,
+      0.0,
+      -3.14125
+    ],
+    "bounds_max": [
+      2.9925,
+      6.6385,
+      3.14125
+    ],
+    "max_texture_px": 256,
+    "bytes": 1508604,
+    "sha256": "0783bf8c72399e2fbc25189bad73dacecb5c8aaba7d52bad8716de9d6560f2ed",
+    "normal_materials": 5,
+    "rough_materials": 5,
+    "exterior_only": true,
+    "mesh_batches": 7,
+    "nominal_width_depth_height_m": [
+      5.89,
+      6.35,
+      6.64
+    ],
+    "actual_width_depth_height_m": [
+      5.985001277051269,
+      6.282500086568646,
+      6.638500557296182
+    ]
+  },
+  {
+    "id": "BLD-001351_FP_EXT_R2",
+    "triangles": 976,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -2.9925,
+      -0.0,
+      -3.14125
+    ],
+    "bounds_max": [
+      2.9925,
+      6.63,
+      3.14125
+    ],
+    "max_texture_px": 128,
+    "bytes": 311068,
+    "sha256": "4f0880ea855afc1a13db06806ca582bea99d63d13582769fca428253757d6315",
+    "normal_materials": 4,
+    "rough_materials": 4,
+    "exterior_only": true,
+    "mesh_batches": 5,
+    "nominal_width_depth_height_m": [
+      5.89,
+      6.35,
+      6.64
+    ],
+    "actual_width_depth_height_m": [
+      5.985001278327408,
+      6.282500099768157,
+      6.6300002722806655
+    ]
+  },
+  {
+    "id": "BLD-001281_FP_EXT_R0",
+    "triangles": 24550,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -3.3425,
+      0.0,
+      -3.80115
+    ],
+    "bounds_max": [
+      3.3425,
+      5.2025,
+      3.80115
+    ],
+    "max_texture_px": 512,
+    "bytes": 5843000,
+    "sha256": "43b0c5c96c5018fc69c715c78bbc8529a3e2282423dfe202f8de9b6073fb4184",
+    "normal_materials": 6,
+    "rough_materials": 6,
+    "exterior_only": true,
+    "mesh_batches": 8,
+    "nominal_width_depth_height_m": [
+      6.6,
+      7.62,
+      5.201
+    ],
+    "actual_width_depth_height_m": [
+      6.685000419616699,
+      7.602299600839615,
+      5.202500343322754
+    ]
+  },
+  {
+    "id": "BLD-001281_FP_EXT_R1",
+    "triangles": 7020,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -3.3425,
+      0.0,
+      -3.80115
+    ],
+    "bounds_max": [
+      3.3425,
+      5.2025,
+      3.80115
+    ],
+    "max_texture_px": 256,
+    "bytes": 1496920,
+    "sha256": "0608c7f06f8692b5ea684afa7ee7d3eaab0a3033755cb7075c5d8cbb54e6297e",
+    "normal_materials": 6,
+    "rough_materials": 6,
+    "exterior_only": true,
+    "mesh_batches": 8,
+    "nominal_width_depth_height_m": [
+      6.6,
+      7.62,
+      5.201
+    ],
+    "actual_width_depth_height_m": [
+      6.685000419616699,
+      7.602299600839615,
+      5.202500343322754
+    ]
+  },
+  {
+    "id": "BLD-001281_FP_EXT_R2",
+    "triangles": 856,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -3.3425,
+      0.0,
+      -3.795
+    ],
+    "bounds_max": [
+      3.3425,
+      5.2025,
+      3.795
+    ],
+    "max_texture_px": 128,
+    "bytes": 328840,
+    "sha256": "c4aa4060a3b0596ec2137fe59b8134909ec737ade6374676209e1357cb6a227e",
+    "normal_materials": 6,
+    "rough_materials": 6,
+    "exterior_only": true,
+    "mesh_batches": 7,
+    "nominal_width_depth_height_m": [
+      6.6,
+      7.62,
+      5.201
+    ],
+    "actual_width_depth_height_m": [
+      6.685000419616699,
+      7.5900000631809235,
+      5.202500343322754
+    ]
+  }
+]
