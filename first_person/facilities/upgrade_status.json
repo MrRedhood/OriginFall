@@ -49,24 +49,27 @@
     },
     "PFS-000001": {
       "priority": 6,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFS-000001_FP_SCAN",
       "scope": "Apple harvest stock; original ID retained, not yet production integration",
-      "evidence": "docs/first_person/verification/PROP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_QA_20261230.json",
+      "published_commit": "94d9cd3e93fca6098792f50f1b64dc91fc48cf88"
     },
     "HUT-000039": {
       "priority": 7,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "HUT-000039_FP_SCAN",
       "scope": "Modern covered rain collection barrel; original ID retained, not yet production integration",
-      "evidence": "docs/first_person/verification/PROP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_QA_20261230.json",
+      "published_commit": "94d9cd3e93fca6098792f50f1b64dc91fc48cf88"
     },
     "LGT-000040": {
       "priority": 8,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "LGT-000040_FP_SCAN",
       "scope": "Unlit hurricane lantern; original ID retained, not yet production integration",
-      "evidence": "docs/first_person/verification/PROP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_QA_20261230.json",
+      "published_commit": "94d9cd3e93fca6098792f50f1b64dc91fc48cf88"
     },
     "PBL-000106": {
       "priority": 9,
