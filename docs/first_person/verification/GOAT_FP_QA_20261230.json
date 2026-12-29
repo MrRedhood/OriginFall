@@ -1,0 +1,215 @@
+{
+  "master": {
+    "parent_visual_id": "PAN-000052",
+    "source_sha256": "26d790b1fc0e8bd7d805c1854f1ff94f0298e09d923f6cfd4484c225de812ecb",
+    "master_body_triangles": 258296,
+    "master_fur_strands": 24000,
+    "master_longhair_strands": 5626,
+    "master_fur_triangles": 48000,
+    "bones": 25,
+    "preserved_action_names": [
+      "alert",
+      "climb_step",
+      "death",
+      "drink",
+      "graze_walk",
+      "hop",
+      "hurt",
+      "idle",
+      "ledge_step",
+      "listen",
+      "rest",
+      "rise",
+      "run",
+      "trot",
+      "walk"
+    ],
+    "source_vertex_groups": 24,
+    "skin_transfer": "original deformation-tested R0 barycentric field; four connected-mesh smoothing iterations; continuous caprine ear-root and rigid horn field",
+    "max_body_displacement_m": 0.010960653424263,
+    "master_bytes": 23640878,
+    "dense_groom_master_only": true,
+    "status": "authored candidate; rendering, runtime and skin QA required",
+    "runtime_beard_policy": "500 R0 and 100 R1 weighted beard/tail strands; R2 none"
+  },
+  "binary": [
+    {
+      "id": "PAN-000052_FP_R0",
+      "triangles": 17317,
+      "vertices": 14935,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "graze_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "ledge_step": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "climb_step": 3.0,
+        "listen": 3.0,
+        "hop": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.21986,
+          0.00575,
+          -0.62829
+        ],
+        [
+          0.22013,
+          1.02217,
+          0.81332
+        ]
+      ],
+      "max_texture_px": 2048,
+      "texture_bytes": 8663134,
+      "bytes": 10314648,
+      "sha256": "9bd265fbce981f70ea9cfecf4e08971334e0eab94dbddf38f41faf2454f403c9"
+    },
+    {
+      "id": "PAN-000052_FP_R1",
+      "triangles": 5767,
+      "vertices": 5378,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "graze_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "ledge_step": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "climb_step": 3.0,
+        "listen": 3.0,
+        "hop": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.21999,
+          0.00554,
+          -0.57561
+        ],
+        [
+          0.22083,
+          1.0224,
+          0.81405
+        ]
+      ],
+      "max_texture_px": 1024,
+      "texture_bytes": 4181848,
+      "bytes": 5171516,
+      "sha256": "163e357c43f7407e49f048ce02857e2c45043916352e16e44e550799dc915a7b"
+    },
+    {
+      "id": "PAN-000052_FP_R2",
+      "triangles": 1143,
+      "vertices": 1382,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "graze_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "ledge_step": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "climb_step": 3.0,
+        "listen": 3.0,
+        "hop": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.22201,
+          0.00371,
+          -0.56835
+        ],
+        [
+          0.22281,
+          1.02145,
+          0.8118
+        ]
+      ],
+      "max_texture_px": 512,
+      "texture_bytes": 928554,
+      "bytes": 1599032,
+      "sha256": "f115e4a653974c17849d69f799556a8e39bab75dabeecd472e5c47e820d45dc3"
+    }
+  ],
+  "master_motion": {
+    "body_skin": {
+      "vertices": 129168,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "fur_skin": {
+      "vertices": 120000,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "sampled_frames": 24,
+    "fur_max_envelope_extension_m": 0.07864129543304443
+  },
+  "runtime_pose_summary": [
+    {
+      "id": "PAN-000052_FP_R0",
+      "tested_frames": 75,
+      "edges_per_frame": 20493,
+      "max_stretch": 2.098018746458822,
+      "max_p999": 1.6089468065072168,
+      "max_fraction_over_2": 9.759430049285121e-05,
+      "min_ground_m": 0.0006131250411272049,
+      "max_ground_m": 0.007426904514431953,
+      "max_beard_motion_m": 0.5465469356041368,
+      "max_beard_envelope_extension_m": 0.05899685621261597
+    },
+    {
+      "id": "PAN-000052_FP_R1",
+      "tested_frames": 75,
+      "edges_per_frame": 9535,
+      "max_stretch": 1.840380256222879,
+      "max_p999": 1.4829736754519598,
+      "max_fraction_over_2": 0.0,
+      "min_ground_m": 0.0013071666471660137,
+      "max_ground_m": 0.007056649774312973,
+      "max_beard_motion_m": 0.5272051485164386,
+      "max_beard_envelope_extension_m": 0.015738189220428467
+    },
+    {
+      "id": "PAN-000052_FP_R2",
+      "tested_frames": 75,
+      "edges_per_frame": 2352,
+      "max_stretch": 1.4239308981319692,
+      "max_p999": 1.3884519570065639,
+      "max_fraction_over_2": 0.0,
+      "min_ground_m": 0.001994562800973654,
+      "max_ground_m": 0.0071247778832912445,
+      "max_beard_motion_m": 0,
+      "max_beard_envelope_extension_m": 0
+    }
+  ],
+  "godot_checks": 159,
+  "godot_failures": 0,
+  "physical_android": "not tested"
+}

@@ -305,10 +305,18 @@
     },
     "PAN-000023": {
       "priority": 38,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000023_FP_MASTER",
       "scope": "Domestic horse, 40000 master fibres; bounded 1500/300 runtime mane and tail strands, 15 original clips; not gameplay integrated",
-      "evidence": "docs/first_person/verification/HORSE_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/HORSE_FP_QA_20261230.json",
+      "published_commit": "b9fe9245c6cbbc1096e94f198fe32b62169606ae"
+    },
+    "PAN-000052": {
+      "priority": 39,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000052_FP_MASTER",
+      "scope": "Domestic goat; 24000 master fibres, 500/100 weighted runtime beard/tail strands, 15 original clips; isolated first-person candidate",
+      "evidence": "docs/first_person/verification/GOAT_FP_QA_20261230.json"
     }
   }
 }
