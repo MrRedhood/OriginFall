@@ -1,0 +1,22 @@
+{
+  "id": "PBL-000201_FP_PILOT",
+  "license": "CC0-1.0",
+  "provider": "Poly Haven",
+  "materials": [
+    {
+      "material": "Natural structural timber",
+      "source": "wood_plank_wall",
+      "tile_m": 1.0
+    },
+    {
+      "material": "Sealed concrete",
+      "source": "smooth_concrete_floor",
+      "tile_m": 2.0
+    },
+    {
+      "material": "Weathered barn boards",
+      "source": "wood_plank_wall",
+      "tile_m": 1.0
+    }
+  ]
+}

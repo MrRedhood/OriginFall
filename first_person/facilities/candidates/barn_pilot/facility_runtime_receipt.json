@@ -1,0 +1,19 @@
+{
+  "id": "PBL-000201_FP_PILOT",
+  "triangles": 16854,
+  "vertices": 9606,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 152,
+  "static_zone_material_batches": 20,
+  "batches_per_zone": {
+    "Exterior": 6,
+    "Ground": 2,
+    "Roof": 2,
+    "WestStalls": 3,
+    "EastStalls": 5,
+    "Storage": 2
+  },
+  "glb_bytes": 2996288,
+  "source_objects": 183,
+  "downscaled_pbr_maps": 7
+}

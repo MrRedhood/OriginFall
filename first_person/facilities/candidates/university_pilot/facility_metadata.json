@@ -1,0 +1,1940 @@
+{
+  "parent_visual_id": "PBL-000047",
+  "first_person_variant_id": "PBL-000047_FP_PILOT",
+  "state": "functional art pilot, not game integrated",
+  "existing_nominal_footprint_m": [
+    20,
+    16
+  ],
+  "entry_m": [
+    0,
+    -7.0,
+    0.12
+  ],
+  "accessible_floors": [
+    0
+  ],
+  "locked_upper_envelopes": [
+    1,
+    2
+  ],
+  "rooms": {
+    "LectureHall": [
+      -2.65,
+      -4.3
+    ],
+    "Library": [
+      2.65,
+      -4.3
+    ],
+    "Seminar": [
+      -2.65,
+      4.1
+    ],
+    "TeachingLab": [
+      2.65,
+      4.1
+    ]
+  },
+  "portals": [
+    {
+      "name": "Campus lobby entrance0",
+      "position": [
+        0.0,
+        -7.6,
+        0.08
+      ],
+      "width": 3.0,
+      "height": 2.15
+    },
+    {
+      "name": "Academic corridor rooms0",
+      "position": [
+        -1.55,
+        -4.4,
+        0.08
+      ],
+      "width": 1.7000000000000002,
+      "height": 2.15
+    },
+    {
+      "name": "Academic corridor rooms1",
+      "position": [
+        -1.55,
+        4.15,
+        0.08
+      ],
+      "width": 1.7000000000000002,
+      "height": 2.15
+    },
+    {
+      "name": "Academic corridor rooms0",
+      "position": [
+        1.55,
+        -4.4,
+        0.08
+      ],
+      "width": 1.7000000000000002,
+      "height": 2.15
+    },
+    {
+      "name": "Academic corridor rooms1",
+      "position": [
+        1.55,
+        4.15,
+        0.08
+      ],
+      "width": 1.7000000000000002,
+      "height": 2.15
+    }
+  ],
+  "collision_aabbs": [
+    {
+      "name": "Academic ground floor",
+      "zone": "Ground",
+      "center": [
+        0,
+        0,
+        0.055
+      ],
+      "size": [
+        19.45,
+        15.4,
+        0.11
+      ]
+    },
+    {
+      "name": "Campus front wing_Solid",
+      "zone": "Exterior",
+      "center": [
+        -9.325,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        0.75,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Campus front wing_Sill",
+      "zone": "Exterior",
+      "center": [
+        -7.999999999999999,
+        -7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        1.9000000000000004,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Campus front wing_Header",
+      "zone": "Exterior",
+      "center": [
+        -7.999999999999999,
+        -7.6,
+        2.785
+      ],
+      "size": [
+        1.9000000000000004,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Campus front wing_Solid",
+      "zone": "Exterior",
+      "center": [
+        -5.624999999999999,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        2.8499999999999996,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Campus front wing_Sill",
+      "zone": "Exterior",
+      "center": [
+        -3.2499999999999996,
+        -7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        1.8999999999999995,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Campus front wing_Header",
+      "zone": "Exterior",
+      "center": [
+        -3.2499999999999996,
+        -7.6,
+        2.785
+      ],
+      "size": [
+        1.8999999999999995,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Campus front wing_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -1.9749999999999999,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        0.6499999999999999,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Campus front wing_Solid",
+      "zone": "Exterior",
+      "center": [
+        2.025,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        0.75,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Campus front wing_Sill",
+      "zone": "Exterior",
+      "center": [
+        3.3499999999999996,
+        -7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        1.9,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Campus front wing_Header",
+      "zone": "Exterior",
+      "center": [
+        3.3499999999999996,
+        -7.6,
+        2.785
+      ],
+      "size": [
+        1.9,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Campus front wing_Solid",
+      "zone": "Exterior",
+      "center": [
+        5.725,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        2.8499999999999996,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Campus front wing_Sill",
+      "zone": "Exterior",
+      "center": [
+        8.1,
+        -7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        1.8999999999999995,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Campus front wing_Header",
+      "zone": "Exterior",
+      "center": [
+        8.1,
+        -7.6,
+        2.785
+      ],
+      "size": [
+        1.8999999999999995,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Campus front wing_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        9.375,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        0.6500000000000004,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Campus lobby entrance_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -1.575,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        0.1499999999999999,
+        0.26,
+        3.05
+      ]
+    },
+    {
+      "name": "Campus lobby entrance_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        -7.6,
+        2.6799999999999997
+      ],
+      "size": [
+        3.0,
+        0.26,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Campus lobby entrance_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        1.575,
+        -7.6,
+        1.605
+      ],
+      "size": [
+        0.1499999999999999,
+        0.26,
+        3.05
+      ]
+    },
+    {
+      "name": "University rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        -8.95,
+        7.6,
+        1.605
+      ],
+      "size": [
+        1.5,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "University rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        -7.1,
+        7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        2.1999999999999993,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "University rear_Header",
+      "zone": "Exterior",
+      "center": [
+        -7.1,
+        7.6,
+        2.785
+      ],
+      "size": [
+        2.1999999999999993,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "University rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        -5.15,
+        7.6,
+        1.605
+      ],
+      "size": [
+        1.7000000000000002,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "University rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        -3.2,
+        7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        2.1999999999999997,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "University rear_Header",
+      "zone": "Exterior",
+      "center": [
+        -3.2,
+        7.6,
+        2.785
+      ],
+      "size": [
+        2.1999999999999997,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "University rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        7.6,
+        1.605
+      ],
+      "size": [
+        4.2,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "University rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        3.2,
+        7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        2.1999999999999997,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "University rear_Header",
+      "zone": "Exterior",
+      "center": [
+        3.2,
+        7.6,
+        2.785
+      ],
+      "size": [
+        2.1999999999999997,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "University rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        5.15,
+        7.6,
+        1.605
+      ],
+      "size": [
+        1.7000000000000002,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "University rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        7.1,
+        7.6,
+        0.47000000000000003
+      ],
+      "size": [
+        2.1999999999999993,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "University rear_Header",
+      "zone": "Exterior",
+      "center": [
+        7.1,
+        7.6,
+        2.785
+      ],
+      "size": [
+        2.1999999999999993,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "University rear_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        8.95,
+        7.6,
+        1.605
+      ],
+      "size": [
+        1.5,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        -7.1,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.0,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        -5.55,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        -5.55,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        -3.65,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.7000000000000002,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        -1.75,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        -1.75,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        0.35,
+        1.605
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        2.45,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.1,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        2.45,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.1,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        4.25,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.5,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        6.0,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.0,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        6.0,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.0,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -9.7,
+        7.3,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.5999999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Wall0",
+      "zone": "Ground",
+      "center": [
+        -1.55,
+        -6.325,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.1500000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.55,
+        -4.4,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.7000000000000002,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Wall1",
+      "zone": "Ground",
+      "center": [
+        -1.55,
+        -0.125,
+        1.605
+      ],
+      "size": [
+        0.18,
+        6.85,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Lintel1",
+      "zone": "Ground",
+      "center": [
+        -1.55,
+        4.15,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.7000000000000002,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -1.55,
+        6.2,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.4000000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic cross wall",
+      "zone": "Ground",
+      "center": [
+        -5.6000000000000005,
+        0.0,
+        1.605
+      ],
+      "size": [
+        7.9,
+        0.18,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        -7.1,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.0,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        -5.55,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        -5.55,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        -3.65,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.7000000000000002,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        -1.75,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        -1.75,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        0.35,
+        1.605
+      ],
+      "size": [
+        0.27,
+        2.0999999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        2.45,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.1,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        2.45,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.1,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        4.25,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.5,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        6.0,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.0,
+        0.78
+      ]
+    },
+    {
+      "name": "Academic lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        6.0,
+        2.785
+      ],
+      "size": [
+        0.27,
+        2.0,
+        0.69
+      ]
+    },
+    {
+      "name": "Academic lateral facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        9.7,
+        7.3,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.5999999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Wall0",
+      "zone": "Ground",
+      "center": [
+        1.55,
+        -6.325,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.1500000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Lintel0",
+      "zone": "Ground",
+      "center": [
+        1.55,
+        -4.4,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.7000000000000002,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Wall1",
+      "zone": "Ground",
+      "center": [
+        1.55,
+        -0.125,
+        1.605
+      ],
+      "size": [
+        0.18,
+        6.85,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_Lintel1",
+      "zone": "Ground",
+      "center": [
+        1.55,
+        4.15,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.7000000000000002,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Academic corridor rooms_WallEnd",
+      "zone": "Ground",
+      "center": [
+        1.55,
+        6.2,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.4000000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Academic cross wall",
+      "zone": "Ground",
+      "center": [
+        5.6000000000000005,
+        0.0,
+        1.605
+      ],
+      "size": [
+        7.9,
+        0.18,
+        3.05
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -7.8,
+        -5.65,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -7.8,
+        -6.23,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -7.8,
+        -3.75,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -7.8,
+        -4.33,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -7.8,
+        -1.8,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -7.8,
+        -2.38,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -6.0,
+        -5.65,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -6.0,
+        -6.23,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -6.0,
+        -3.75,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -6.0,
+        -4.33,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -6.0,
+        -1.8,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -6.0,
+        -2.38,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -4.2,
+        -5.65,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -4.2,
+        -6.23,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -4.2,
+        -3.75,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -4.2,
+        -4.33,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LectureHall",
+      "center": [
+        -4.2,
+        -1.8,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LectureHall",
+      "center": [
+        -4.2,
+        -2.38,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Lectern",
+      "zone": "LectureHall",
+      "center": [
+        -7.7,
+        -0.72,
+        0.65
+      ],
+      "size": [
+        0.65,
+        0.53,
+        1.15
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Library",
+      "center": [
+        5.4,
+        -6.1,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Library",
+      "center": [
+        5.4,
+        -5.52,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Library",
+      "center": [
+        5.4,
+        -2.4,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Library",
+      "center": [
+        5.4,
+        -1.8199999999999998,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Library",
+      "center": [
+        7.8,
+        -6.1,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Library",
+      "center": [
+        7.8,
+        -5.52,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Library",
+      "center": [
+        7.8,
+        -2.4,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Library",
+      "center": [
+        7.8,
+        -1.8199999999999998,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "Library",
+      "center": [
+        4.1,
+        -0.3,
+        0.12
+      ],
+      "size": [
+        1.13,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        3.5349999999999997,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        4.664999999999999,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "Library",
+      "center": [
+        5.6,
+        -0.3,
+        0.12
+      ],
+      "size": [
+        1.13,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        5.035,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        6.164999999999999,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "Library",
+      "center": [
+        7.1,
+        -0.3,
+        0.12
+      ],
+      "size": [
+        1.13,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        6.535,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        7.664999999999999,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "Library",
+      "center": [
+        8.6,
+        -0.3,
+        0.12
+      ],
+      "size": [
+        1.13,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        8.035,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Library",
+      "center": [
+        9.165,
+        -0.3,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Seminar",
+      "center": [
+        -7.7,
+        2.0,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Seminar",
+      "center": [
+        -7.7,
+        2.58,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Seminar",
+      "center": [
+        -7.7,
+        5.4,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Seminar",
+      "center": [
+        -7.7,
+        5.98,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Seminar",
+      "center": [
+        -5.6,
+        2.0,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Seminar",
+      "center": [
+        -5.6,
+        2.58,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Seminar",
+      "center": [
+        -5.6,
+        5.4,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Seminar",
+      "center": [
+        -5.6,
+        5.98,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Laboratory teaching workbench",
+      "zone": "TeachingLab",
+      "center": [
+        5.2,
+        4.3,
+        0.91
+      ],
+      "size": [
+        1.8,
+        1.1,
+        0.09
+      ]
+    },
+    {
+      "name": "Laboratory teaching workbench",
+      "zone": "TeachingLab",
+      "center": [
+        7.7,
+        4.3,
+        0.91
+      ],
+      "size": [
+        1.8,
+        1.1,
+        0.09
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "TeachingLab",
+      "center": [
+        4.3,
+        7.1,
+        0.12
+      ],
+      "size": [
+        1.25,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeachingLab",
+      "center": [
+        3.675,
+        7.1,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeachingLab",
+      "center": [
+        4.925,
+        7.1,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "TeachingLab",
+      "center": [
+        6.2,
+        7.1,
+        0.12
+      ],
+      "size": [
+        1.25,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeachingLab",
+      "center": [
+        5.575,
+        7.1,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeachingLab",
+      "center": [
+        6.825,
+        7.1,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "TeachingLab",
+      "center": [
+        8.1,
+        7.1,
+        0.12
+      ],
+      "size": [
+        1.25,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeachingLab",
+      "center": [
+        7.475,
+        7.1,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeachingLab",
+      "center": [
+        8.725,
+        7.1,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    }
+  ],
+  "ground_grid_reachable": {
+    "LectureHall": true,
+    "Library": true,
+    "Seminar": true,
+    "TeachingLab": true
+  },
+  "reachable_grid_cells": 3078,
+  "walkable_bounds_xy": [
+    -9.35,
+    9.35,
+    -7.35,
+    7.25
+  ],
+  "camera_presets": [
+    {
+      "name": "Exterior",
+      "position": [
+        26,
+        -27,
+        14
+      ],
+      "target": [
+        0,
+        0,
+        3.2
+      ]
+    },
+    {
+      "name": "LectureHall",
+      "position": [
+        -2.65,
+        -4.3,
+        1.65
+      ],
+      "target": [
+        -7,
+        -0.25,
+        1.25
+      ]
+    },
+    {
+      "name": "Library",
+      "position": [
+        2.65,
+        -4.3,
+        1.65
+      ],
+      "target": [
+        8.4,
+        -1.0,
+        1.25
+      ]
+    },
+    {
+      "name": "Cutaway",
+      "position": [
+        0,
+        0,
+        25
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "cutaway": true
+    }
+  ],
+  "units": "Blender Z-up meters; GLB exported Y-up"
+}

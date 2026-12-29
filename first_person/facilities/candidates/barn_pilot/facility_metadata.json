@@ -1,0 +1,1114 @@
+{
+  "parent_visual_id": "PBL-000201",
+  "first_person_variant_id": "PBL-000201_FP_PILOT",
+  "state": "functional art pilot, not game integrated",
+  "existing_nominal_footprint_m": [
+    12.2,
+    9.6
+  ],
+  "entry_m": [
+    0,
+    -4.15,
+    0.12
+  ],
+  "accessible_floors": [
+    0
+  ],
+  "locked_upper_envelopes": [],
+  "rooms": {
+    "FeedLane": [
+      0,
+      0
+    ],
+    "WestStalls": [
+      -2.15,
+      -2.4
+    ],
+    "EastStalls": [
+      2.15,
+      -2.4
+    ],
+    "StorageAccess": [
+      -2.2,
+      3.2
+    ]
+  },
+  "portals": [
+    {
+      "name": "Barn front entrance0",
+      "position": [
+        0.0,
+        -4.5,
+        0.08
+      ],
+      "width": 3.0,
+      "height": 2.15
+    }
+  ],
+  "collision_aabbs": [
+    {
+      "name": "Barn concrete feed aisle",
+      "zone": "Ground",
+      "center": [
+        0,
+        0,
+        0.055
+      ],
+      "size": [
+        11.7,
+        9.05,
+        0.11
+      ]
+    },
+    {
+      "name": "Barn front entrance_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -3.65,
+        -4.5,
+        1.605
+      ],
+      "size": [
+        4.3,
+        0.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn front entrance_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        -4.5,
+        2.6799999999999997
+      ],
+      "size": [
+        3.0,
+        0.2,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Barn front entrance_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        3.65,
+        -4.5,
+        1.605
+      ],
+      "size": [
+        4.3,
+        0.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn rear ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        -5.3,
+        4.5,
+        1.605
+      ],
+      "size": [
+        1.0,
+        0.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn rear ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        -4.0,
+        4.5,
+        0.47000000000000003
+      ],
+      "size": [
+        1.5999999999999996,
+        0.2,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn rear ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        -4.0,
+        4.5,
+        2.785
+      ],
+      "size": [
+        1.5999999999999996,
+        0.2,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn rear ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        4.5,
+        1.605
+      ],
+      "size": [
+        6.4,
+        0.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn rear ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        4.0,
+        4.5,
+        0.47000000000000003
+      ],
+      "size": [
+        1.5999999999999996,
+        0.2,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn rear ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        4.0,
+        4.5,
+        2.785
+      ],
+      "size": [
+        1.5999999999999996,
+        0.2,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn rear ventilation_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        5.3,
+        4.5,
+        1.605
+      ],
+      "size": [
+        1.0,
+        0.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        -4.1,
+        1.605
+      ],
+      "size": [
+        0.2,
+        0.7999999999999998,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        -2.85,
+        0.47000000000000003
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        -2.85,
+        2.785
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        -1.4,
+        1.605
+      ],
+      "size": [
+        0.2,
+        1.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        0.0,
+        0.47000000000000003
+      ],
+      "size": [
+        0.2,
+        1.6,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        0.0,
+        2.785
+      ],
+      "size": [
+        0.2,
+        1.6,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        1.4,
+        1.605
+      ],
+      "size": [
+        0.2,
+        1.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        2.85,
+        0.47000000000000003
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        2.85,
+        2.785
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn side ventilation_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -5.8,
+        4.1,
+        1.605
+      ],
+      "size": [
+        0.2,
+        0.7999999999999998,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        -4.1,
+        1.605
+      ],
+      "size": [
+        0.2,
+        0.7999999999999998,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        -2.85,
+        0.47000000000000003
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        -2.85,
+        2.785
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        -1.4,
+        1.605
+      ],
+      "size": [
+        0.2,
+        1.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        0.0,
+        0.47000000000000003
+      ],
+      "size": [
+        0.2,
+        1.6,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        0.0,
+        2.785
+      ],
+      "size": [
+        0.2,
+        1.6,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Solid",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        1.4,
+        1.605
+      ],
+      "size": [
+        0.2,
+        1.2,
+        3.05
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Sill",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        2.85,
+        0.47000000000000003
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.78
+      ]
+    },
+    {
+      "name": "Barn side ventilation_Header",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        2.85,
+        2.785
+      ],
+      "size": [
+        0.2,
+        1.7000000000000002,
+        0.69
+      ]
+    },
+    {
+      "name": "Barn side ventilation_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        5.8,
+        4.1,
+        1.605
+      ],
+      "size": [
+        0.2,
+        0.7999999999999998,
+        3.05
+      ]
+    },
+    {
+      "name": "Feed trough",
+      "zone": "WestStalls",
+      "center": [
+        -3.1,
+        -2.45,
+        0.48
+      ],
+      "size": [
+        0.62,
+        1.4,
+        0.62
+      ]
+    },
+    {
+      "name": "Feed trough",
+      "zone": "WestStalls",
+      "center": [
+        -3.1,
+        0.5,
+        0.48
+      ],
+      "size": [
+        0.62,
+        1.4,
+        0.62
+      ]
+    },
+    {
+      "name": "Feed trough",
+      "zone": "WestStalls",
+      "center": [
+        -3.1,
+        3.0,
+        0.48
+      ],
+      "size": [
+        0.62,
+        1.4,
+        0.62
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -1.7,
+        -3.65,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -5.4,
+        -3.65,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        -3.65,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        -3.65,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -1.7,
+        -0.95,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -5.4,
+        -0.95,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        -0.95,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        -0.95,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -1.7,
+        1.8,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -5.4,
+        1.8,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        1.8,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        1.8,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -1.7,
+        4.3,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "WestStalls",
+      "center": [
+        -5.4,
+        4.3,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        4.3,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "WestStalls",
+      "center": [
+        -3.55,
+        4.3,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Feed trough",
+      "zone": "EastStalls",
+      "center": [
+        3.1,
+        -2.45,
+        0.48
+      ],
+      "size": [
+        0.62,
+        1.4,
+        0.62
+      ]
+    },
+    {
+      "name": "Feed trough",
+      "zone": "EastStalls",
+      "center": [
+        3.1,
+        0.5,
+        0.48
+      ],
+      "size": [
+        0.62,
+        1.4,
+        0.62
+      ]
+    },
+    {
+      "name": "Feed trough",
+      "zone": "EastStalls",
+      "center": [
+        3.1,
+        3.0,
+        0.48
+      ],
+      "size": [
+        0.62,
+        1.4,
+        0.62
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        1.7,
+        -3.65,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        5.4,
+        -3.65,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        -3.65,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        -3.65,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        1.7,
+        -0.95,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        5.4,
+        -0.95,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        -0.95,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        -0.95,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        1.7,
+        1.8,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        5.4,
+        1.8,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        1.8,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        1.8,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        1.7,
+        4.3,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall fence post",
+      "zone": "EastStalls",
+      "center": [
+        5.4,
+        4.3,
+        0.85
+      ],
+      "size": [
+        0.13,
+        0.13,
+        1.6
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        4.3,
+        0.5
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Stall partition rail",
+      "zone": "EastStalls",
+      "center": [
+        3.55,
+        4.3,
+        1.1
+      ],
+      "size": [
+        3.75,
+        0.1,
+        0.12
+      ]
+    },
+    {
+      "name": "Baled hay",
+      "zone": "Storage",
+      "center": [
+        -4.8,
+        3.75,
+        0.55
+      ],
+      "size": [
+        1.03,
+        0.7,
+        0.8
+      ]
+    },
+    {
+      "name": "Baled hay",
+      "zone": "Storage",
+      "center": [
+        -3.65,
+        3.75,
+        0.55
+      ],
+      "size": [
+        1.03,
+        0.7,
+        0.8
+      ]
+    },
+    {
+      "name": "Water bucket",
+      "zone": "EastStalls",
+      "center": [
+        5.1,
+        3.9,
+        0.32
+      ],
+      "size": [
+        0.58,
+        0.58,
+        0.48
+      ]
+    }
+  ],
+  "ground_grid_reachable": {
+    "FeedLane": true,
+    "WestStalls": true,
+    "EastStalls": true,
+    "StorageAccess": true
+  },
+  "reachable_grid_cells": 980,
+  "walkable_bounds_xy": [
+    -5.55,
+    5.55,
+    -4.35,
+    4.2
+  ],
+  "camera_presets": [
+    {
+      "name": "Exterior",
+      "position": [
+        17,
+        -18,
+        10
+      ],
+      "target": [
+        0,
+        0,
+        2.0
+      ]
+    },
+    {
+      "name": "FeedLane",
+      "position": [
+        0,
+        -4.0,
+        1.65
+      ],
+      "target": [
+        0,
+        3.2,
+        1.1
+      ]
+    },
+    {
+      "name": "Cutaway",
+      "position": [
+        0,
+        0,
+        18
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "cutaway": true
+    }
+  ],
+  "units": "Blender Z-up meters; GLB exported Y-up"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "PBL-000045_FP_PILOT",
+  "triangles": 44410,
+  "vertices": 27670,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 8,
+  "static_zone_material_batches": 43,
+  "batches_per_zone": {
+    "Exterior": 8,
+    "Ground": 4,
+    "Roof": 3,
+    "ClassroomWest": 5,
+    "ClassroomEast": 5,
+    "Library": 9,
+    "StaffOffice": 9
+  },
+  "glb_bytes": 7481556,
+  "source_objects": 381,
+  "downscaled_pbr_maps": 16
+}

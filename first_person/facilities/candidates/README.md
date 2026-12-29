@@ -1,0 +1,1 @@
+Experimental ground-level functional facility pilots; no story-specific interiors. Existing city-builder assets and export remain unchanged. See docs/first_person/FUNCTIONAL_FACILITY_UPGRADE_QUEUE.md.
