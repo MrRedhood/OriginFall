@@ -1,0 +1,19 @@
+{
+  "id": "PBL-000106_FP_PILOT",
+  "triangles": 14278,
+  "vertices": 8458,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 4,
+  "static_zone_material_batches": 29,
+  "batches_per_zone": {
+    "Exterior": 6,
+    "Ground": 3,
+    "Roof": 3,
+    "Waiting": 6,
+    "Exam": 3,
+    "Supply": 8
+  },
+  "glb_bytes": 5067604,
+  "source_objects": 165,
+  "downscaled_pbr_maps": 16
+}

@@ -1,0 +1,22 @@
+{
+  "id": "BLD-003176_FP_PILOT",
+  "triangles": 40220,
+  "vertices": 22060,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 12,
+  "static_zone_material_batches": 47,
+  "batches_per_zone": {
+    "Exterior": 7,
+    "Ground": 4,
+    "Roof": 6,
+    "Waiting": 6,
+    "Consultation": 4,
+    "Recovery": 5,
+    "FamilyCare": 4,
+    "Staff": 7,
+    "Supplies": 4
+  },
+  "glb_bytes": 7594856,
+  "source_objects": 472,
+  "downscaled_pbr_maps": 15
+}

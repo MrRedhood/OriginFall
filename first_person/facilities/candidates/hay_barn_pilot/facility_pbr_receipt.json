@@ -1,0 +1,32 @@
+{
+  "id": "BLD-000058_FP_PILOT",
+  "license": "CC0-1.0",
+  "provider": "Poly Haven",
+  "materials": [
+    {
+      "material": "Dry straw golden tan",
+      "source": "thatch_roof_angled",
+      "tile_m": 1.5
+    },
+    {
+      "material": "Natural structural timber",
+      "source": "wood_plank_wall",
+      "tile_m": 1.0
+    },
+    {
+      "material": "Soil",
+      "source": "farm_soil",
+      "tile_m": 2.0
+    },
+    {
+      "material": "Weathered barn boards",
+      "source": "wood_plank_wall",
+      "tile_m": 1.0
+    },
+    {
+      "material": "Weathered hay shed roof shingles",
+      "source": "wood_plank_wall",
+      "tile_m": 1.0
+    }
+  ]
+}

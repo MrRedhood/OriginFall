@@ -1,0 +1,876 @@
+{
+  "parent_visual_id": "PBL-000106",
+  "first_person_variant_id": "PBL-000106_FP_PILOT",
+  "state": "functional art pilot, not game integrated",
+  "existing_nominal_footprint_m": [
+    7.35,
+    5.85
+  ],
+  "entry_m": [
+    0,
+    -2.3,
+    0.12
+  ],
+  "accessible_floors": [
+    0
+  ],
+  "locked_upper_envelopes": [],
+  "rooms": {
+    "Waiting": [
+      0,
+      -1.35
+    ],
+    "Exam": [
+      -1.35,
+      0.65
+    ],
+    "Supply": [
+      1.35,
+      0.65
+    ]
+  },
+  "portals": [
+    {
+      "name": "Clinic central entry0",
+      "position": [
+        0.0,
+        -2.78,
+        0.08
+      ],
+      "width": 1.44,
+      "height": 2.15
+    },
+    {
+      "name": "Rear service partition0",
+      "position": [
+        -1.3,
+        -0.1,
+        0.08
+      ],
+      "width": 1.2999999999999998,
+      "height": 2.15
+    },
+    {
+      "name": "Rear service partition1",
+      "position": [
+        1.3,
+        -0.1,
+        0.08
+      ],
+      "width": 1.2999999999999998,
+      "height": 2.15
+    }
+  ],
+  "collision_aabbs": [
+    {
+      "name": "Clinic sealed floor",
+      "zone": "Ground",
+      "center": [
+        0,
+        0,
+        0.055
+      ],
+      "size": [
+        7.1,
+        5.6,
+        0.11
+      ]
+    },
+    {
+      "name": "Clinic front flank_Solid",
+      "zone": "Exterior",
+      "center": [
+        -3.3949999999999996,
+        -2.78,
+        1.605
+      ],
+      "size": [
+        0.3500000000000001,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic front flank_Sill",
+      "zone": "Exterior",
+      "center": [
+        -2.21,
+        -2.78,
+        0.47000000000000003
+      ],
+      "size": [
+        2.0199999999999996,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic front flank_Header",
+      "zone": "Exterior",
+      "center": [
+        -2.21,
+        -2.78,
+        2.785
+      ],
+      "size": [
+        2.0199999999999996,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic front flank_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -1.025,
+        -2.78,
+        1.605
+      ],
+      "size": [
+        0.35,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic front flank_Solid",
+      "zone": "Exterior",
+      "center": [
+        1.025,
+        -2.78,
+        1.605
+      ],
+      "size": [
+        0.35,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic front flank_Sill",
+      "zone": "Exterior",
+      "center": [
+        2.21,
+        -2.78,
+        0.47000000000000003
+      ],
+      "size": [
+        2.0199999999999996,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic front flank_Header",
+      "zone": "Exterior",
+      "center": [
+        2.21,
+        -2.78,
+        2.785
+      ],
+      "size": [
+        2.0199999999999996,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic front flank_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        3.3949999999999996,
+        -2.78,
+        1.605
+      ],
+      "size": [
+        0.3500000000000001,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic central entry_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -0.7849999999999999,
+        -2.78,
+        1.605
+      ],
+      "size": [
+        0.13,
+        0.22,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic central entry_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        -2.78,
+        2.6799999999999997
+      ],
+      "size": [
+        1.44,
+        0.22,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Clinic central entry_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        0.7849999999999999,
+        -2.78,
+        1.605
+      ],
+      "size": [
+        0.13,
+        0.22,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic side wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -3.57,
+        -2.44,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.6799999999999997,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic side wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -3.57,
+        -1.4,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        1.4000000000000001,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic side wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -3.57,
+        -1.4,
+        2.785
+      ],
+      "size": [
+        0.27,
+        1.4000000000000001,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic side wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -3.57,
+        0.10000000000000003,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.6,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic side wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -3.57,
+        1.5,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        1.2000000000000002,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic side wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -3.57,
+        1.5,
+        2.785
+      ],
+      "size": [
+        0.27,
+        1.2000000000000002,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic side wall_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -3.57,
+        2.44,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.6799999999999997,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic side wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        3.57,
+        -2.44,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.6799999999999997,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic side wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        3.57,
+        -1.4,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        1.4000000000000001,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic side wall_Header",
+      "zone": "Exterior",
+      "center": [
+        3.57,
+        -1.4,
+        2.785
+      ],
+      "size": [
+        0.27,
+        1.4000000000000001,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic side wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        3.57,
+        0.10000000000000003,
+        1.605
+      ],
+      "size": [
+        0.27,
+        1.6,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic side wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        3.57,
+        1.5,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        1.2000000000000002,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic side wall_Header",
+      "zone": "Exterior",
+      "center": [
+        3.57,
+        1.5,
+        2.785
+      ],
+      "size": [
+        0.27,
+        1.2000000000000002,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic side wall_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        3.57,
+        2.44,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.6799999999999997,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        -3.26,
+        2.78,
+        1.605
+      ],
+      "size": [
+        0.6199999999999997,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        -2.3,
+        2.78,
+        0.47000000000000003
+      ],
+      "size": [
+        1.3000000000000003,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic rear_Header",
+      "zone": "Exterior",
+      "center": [
+        -2.3,
+        2.78,
+        2.785
+      ],
+      "size": [
+        1.3000000000000003,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        2.78,
+        1.605
+      ],
+      "size": [
+        3.3,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Clinic rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        2.3,
+        2.78,
+        0.47000000000000003
+      ],
+      "size": [
+        1.3000000000000003,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Clinic rear_Header",
+      "zone": "Exterior",
+      "center": [
+        2.3,
+        2.78,
+        2.785
+      ],
+      "size": [
+        1.3000000000000003,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Clinic rear_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        3.26,
+        2.78,
+        1.605
+      ],
+      "size": [
+        0.6199999999999997,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Rear service partition_Wall0",
+      "zone": "Ground",
+      "center": [
+        -2.685,
+        -0.1,
+        1.605
+      ],
+      "size": [
+        1.47,
+        0.18,
+        3.05
+      ]
+    },
+    {
+      "name": "Rear service partition_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.3,
+        -0.1,
+        2.6799999999999997
+      ],
+      "size": [
+        1.2999999999999998,
+        0.18,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Rear service partition_Wall1",
+      "zone": "Ground",
+      "center": [
+        0.0,
+        -0.1,
+        1.605
+      ],
+      "size": [
+        1.3,
+        0.18,
+        3.05
+      ]
+    },
+    {
+      "name": "Rear service partition_Lintel1",
+      "zone": "Ground",
+      "center": [
+        1.3,
+        -0.1,
+        2.6799999999999997
+      ],
+      "size": [
+        1.2999999999999998,
+        0.18,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Rear service partition_WallEnd",
+      "zone": "Ground",
+      "center": [
+        2.685,
+        -0.1,
+        1.605
+      ],
+      "size": [
+        1.47,
+        0.18,
+        3.05
+      ]
+    },
+    {
+      "name": "Rear separation",
+      "zone": "Ground",
+      "center": [
+        0,
+        1.275,
+        1.58
+      ],
+      "size": [
+        0.16,
+        2.75,
+        3.0
+      ]
+    },
+    {
+      "name": "Waiting seat",
+      "zone": "Waiting",
+      "center": [
+        -3.02,
+        -2.15,
+        0.48
+      ],
+      "size": [
+        0.69,
+        0.67,
+        0.16
+      ]
+    },
+    {
+      "name": "Waiting backrest",
+      "zone": "Waiting",
+      "center": [
+        -3.3,
+        -2.15,
+        0.85
+      ],
+      "size": [
+        0.14,
+        0.67,
+        0.68
+      ]
+    },
+    {
+      "name": "Waiting seat",
+      "zone": "Waiting",
+      "center": [
+        -3.02,
+        -1.22,
+        0.48
+      ],
+      "size": [
+        0.69,
+        0.67,
+        0.16
+      ]
+    },
+    {
+      "name": "Waiting backrest",
+      "zone": "Waiting",
+      "center": [
+        -3.3,
+        -1.22,
+        0.85
+      ],
+      "size": [
+        0.14,
+        0.67,
+        0.68
+      ]
+    },
+    {
+      "name": "Reception desk",
+      "zone": "Waiting",
+      "center": [
+        2.58,
+        -1.7,
+        0.59
+      ],
+      "size": [
+        1.08,
+        0.67,
+        1.05
+      ]
+    },
+    {
+      "name": "Examination table",
+      "zone": "Exam",
+      "center": [
+        -2.43,
+        1.68,
+        0.86
+      ],
+      "size": [
+        1.1,
+        0.7,
+        0.1
+      ]
+    },
+    {
+      "name": "Table leg",
+      "zone": "Exam",
+      "center": [
+        -2.85,
+        1.68,
+        0.48
+      ],
+      "size": [
+        0.08,
+        0.59,
+        0.72
+      ]
+    },
+    {
+      "name": "Table leg",
+      "zone": "Exam",
+      "center": [
+        -2.02,
+        1.68,
+        0.48
+      ],
+      "size": [
+        0.08,
+        0.59,
+        0.72
+      ]
+    },
+    {
+      "name": "Exam worktop",
+      "zone": "Exam",
+      "center": [
+        -3.04,
+        0.69,
+        0.87
+      ],
+      "size": [
+        0.7,
+        0.62,
+        0.09
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "Supply",
+      "center": [
+        2.65,
+        2.35,
+        0.12
+      ],
+      "size": [
+        1.12,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Supply",
+      "center": [
+        2.09,
+        2.35,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Supply",
+      "center": [
+        3.21,
+        2.35,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Closed supply cabinet",
+      "zone": "Supply",
+      "center": [
+        3.05,
+        0.66,
+        0.65
+      ],
+      "size": [
+        0.64,
+        0.67,
+        1.25
+      ]
+    },
+    {
+      "name": "Closed supply cabinet",
+      "zone": "Supply",
+      "center": [
+        3.05,
+        1.56,
+        0.65
+      ],
+      "size": [
+        0.64,
+        0.67,
+        1.25
+      ]
+    }
+  ],
+  "ground_grid_reachable": {
+    "Waiting": true,
+    "Exam": true,
+    "Supply": true
+  },
+  "reachable_grid_cells": 294,
+  "walkable_bounds_xy": [
+    -3.3,
+    3.3,
+    -2.6,
+    2.6
+  ],
+  "camera_presets": [
+    {
+      "name": "Exterior",
+      "position": [
+        11,
+        -12,
+        7
+      ],
+      "target": [
+        0,
+        0,
+        1.5
+      ]
+    },
+    {
+      "name": "Waiting",
+      "position": [
+        0,
+        -2.2,
+        1.65
+      ],
+      "target": [
+        0,
+        -0.3,
+        1.3
+      ]
+    },
+    {
+      "name": "Exam",
+      "position": [
+        -1.22,
+        0.6,
+        1.65
+      ],
+      "target": [
+        -2.7,
+        1.6,
+        0.9
+      ]
+    },
+    {
+      "name": "Cutaway",
+      "position": [
+        0,
+        0,
+        13
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "cutaway": true
+    }
+  ],
+  "units": "Blender Z-up meters; GLB exported Y-up"
+}
