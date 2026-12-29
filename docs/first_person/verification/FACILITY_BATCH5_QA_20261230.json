@@ -1,0 +1,370 @@
+{
+  "state": "locally_verified_candidate_pending_independent_ci",
+  "original_primary_ids_retained": true,
+  "physical_android_verified": false,
+  "gameplay_integrated": false,
+  "facilities": [
+    {
+      "facility": "granary",
+      "binary": {
+        "id": "BLD-000027_FP_PILOT",
+        "bytes": 4588824,
+        "sha256": "ae7f0e9ef4a0aff3ff8eac0b3eac7fe01f345e4dc7d6e707117c4d6f7eb47163",
+        "triangles": 15658,
+        "degenerate_triangles": 0,
+        "mesh_batches": 23,
+        "zones": [
+          "EastStorage",
+          "Exterior",
+          "Ground",
+          "Loading",
+          "ReserveStock",
+          "Roof",
+          "WestStorage"
+        ],
+        "actual_bounds_y_up_m": {
+          "min": [
+            -6.041,
+            0.0,
+            -4.4282
+          ],
+          "max": [
+            6.041,
+            4.657,
+            4.4632
+          ],
+          "width_depth_height": [
+            12.0819,
+            8.8915,
+            4.657
+          ]
+        },
+        "original_nominal_width_depth_m": [
+          12.0,
+          8.716484
+        ],
+        "textures": 16,
+        "texture_max_px": 512,
+        "embedded_texture_bytes": 3453333,
+        "rooms": 6,
+        "collision_boxes": 29,
+        "accessible_floors": [
+          0
+        ],
+        "licensed_pbr_materials": 6,
+        "actual_normal_mapped_materials": 6,
+        "actual_roughness_mapped_materials": 6
+      },
+      "runtime": {
+        "id": "BLD-000027_FP_PILOT",
+        "triangles": 15658,
+        "vertices": 9598,
+        "degenerate_runtime_triangles": 0,
+        "collapsed_triangles_removed": 4,
+        "static_zone_material_batches": 23,
+        "batches_per_zone": {
+          "Exterior": 7,
+          "Ground": 1,
+          "Roof": 3,
+          "WestStorage": 4,
+          "EastStorage": 4,
+          "ReserveStock": 2,
+          "Loading": 2
+        },
+        "glb_bytes": 4588824,
+        "source_objects": 217,
+        "tiny_chamfer_segment_reductions": 188,
+        "runtime_textile_reductions": 8,
+        "tiny_detail_bevels_removed": 0,
+        "downscaled_pbr_maps": 14
+      },
+      "pbr": {
+        "id": "BLD-000027_FP_PILOT",
+        "license": "CC0-1.0",
+        "provider": "Poly Haven",
+        "materials": [
+          {
+            "material": "Ancient earthen brick and mortar",
+            "source": "sandstone_brick_wall_01",
+            "tile_m": 2.0
+          },
+          {
+            "material": "Ancient fired clay roof tile",
+            "source": "clay_roof_tiles",
+            "tile_m": 4.0
+          },
+          {
+            "material": "Granary rough sandstone plinth",
+            "source": "sandstone_brick_wall_01",
+            "tile_m": 2.0
+          },
+          {
+            "material": "Natural structural timber",
+            "source": "wood_plank_wall",
+            "tile_m": 1.0
+          },
+          {
+            "material": "Oak laminate",
+            "source": "oak_wood_planks",
+            "tile_m": 1.2
+          },
+          {
+            "material": "Weathered barn boards",
+            "source": "wood_plank_wall",
+            "tile_m": 1.0
+          }
+        ]
+      },
+      "ground_all_reachable": true,
+      "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nFACILITY_GODOT_QA id=BLD-000027_FP_PILOT meshes=23 boxes=29 reachable_grid=775 rooms=6 checks=52 failures=0",
+      "master_bytes": 28412460,
+      "master_state": "packed original-ID independent candidate"
+    },
+    {
+      "facility": "tech_college",
+      "binary": {
+        "id": "PBL-000046_FP_PILOT",
+        "bytes": 7482664,
+        "sha256": "cad2103cdb7887c42aaa56157b3a13d84e2dc41e4d6614adbf70c9a752c3b361",
+        "triangles": 54101,
+        "degenerate_triangles": 0,
+        "mesh_batches": 51,
+        "zones": [
+          "AppliedClassroom",
+          "EquipmentStudy",
+          "Exterior",
+          "Ground",
+          "LearningResources",
+          "MechanicalWorkshop",
+          "Roof"
+        ],
+        "actual_bounds_y_up_m": {
+          "min": [
+            -9.15,
+            -0.01,
+            -7.15
+          ],
+          "max": [
+            9.17,
+            4.3841,
+            7.655
+          ],
+          "width_depth_height": [
+            18.32,
+            14.805,
+            4.3941
+          ]
+        },
+        "original_nominal_width_depth_m": [
+          18.3,
+          14.3
+        ],
+        "textures": 17,
+        "texture_max_px": 512,
+        "embedded_texture_bytes": 3895721,
+        "rooms": 5,
+        "collision_boxes": 104,
+        "accessible_floors": [
+          0
+        ],
+        "licensed_pbr_materials": 5,
+        "actual_normal_mapped_materials": 5,
+        "actual_roughness_mapped_materials": 5
+      },
+      "runtime": {
+        "id": "PBL-000046_FP_PILOT",
+        "triangles": 54101,
+        "vertices": 44724,
+        "degenerate_runtime_triangles": 0,
+        "collapsed_triangles_removed": 179,
+        "static_zone_material_batches": 51,
+        "batches_per_zone": {
+          "Exterior": 8,
+          "Ground": 4,
+          "Roof": 5,
+          "AppliedClassroom": 8,
+          "LearningResources": 10,
+          "MechanicalWorkshop": 8,
+          "EquipmentStudy": 8
+        },
+        "glb_bytes": 7482664,
+        "source_objects": 700,
+        "tiny_chamfer_segment_reductions": 352,
+        "runtime_textile_reductions": 0,
+        "tiny_detail_bevels_removed": 185,
+        "downscaled_pbr_maps": 15
+      },
+      "pbr": {
+        "id": "PBL-000046_FP_PILOT",
+        "license": "CC0-1.0",
+        "provider": "Poly Haven",
+        "materials": [
+          {
+            "material": "Hospital terrazzo tile",
+            "source": "concrete_tiles",
+            "tile_m": 1.85
+          },
+          {
+            "material": "Oak laminate",
+            "source": "oak_wood_planks",
+            "tile_m": 1.2
+          },
+          {
+            "material": "Sealed concrete",
+            "source": "smooth_concrete_floor",
+            "tile_m": 2.0
+          },
+          {
+            "material": "Technical institute warm brick",
+            "source": "sandstone_brick_wall_01",
+            "tile_m": 2.0
+          },
+          {
+            "material": "Warm chalk-painted classroom walls",
+            "source": "white_plaster_rough_01",
+            "tile_m": 1.0
+          }
+        ]
+      },
+      "ground_all_reachable": true,
+      "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nFACILITY_GODOT_QA id=PBL-000046_FP_PILOT meshes=51 boxes=104 reachable_grid=2576 rooms=5 checks=126 failures=0",
+      "master_bytes": 29908504,
+      "master_state": "packed original-ID independent candidate"
+    },
+    {
+      "facility": "vet_station",
+      "binary": {
+        "id": "PBL-000062_FP_PILOT",
+        "bytes": 7179612,
+        "sha256": "41970afa0e0842f6ced4e14f04a9370c8af60103ba352e30c9017126436cffc0",
+        "triangles": 43112,
+        "degenerate_triangles": 0,
+        "mesh_batches": 51,
+        "zones": [
+          "AnimalExam",
+          "EcologySampleRoom",
+          "Exterior",
+          "FieldRecords",
+          "Ground",
+          "ObservationPen",
+          "Roof"
+        ],
+        "actual_bounds_y_up_m": {
+          "min": [
+            -7.2056,
+            -0.005,
+            -6.235
+          ],
+          "max": [
+            7.2056,
+            4.89,
+            6.56
+          ],
+          "width_depth_height": [
+            14.4111,
+            12.795,
+            4.895
+          ]
+        },
+        "original_nominal_width_depth_m": [
+          14.3,
+          12.3
+        ],
+        "textures": 21,
+        "texture_max_px": 512,
+        "embedded_texture_bytes": 4510182,
+        "rooms": 5,
+        "collision_boxes": 94,
+        "accessible_floors": [
+          0
+        ],
+        "licensed_pbr_materials": 7,
+        "actual_normal_mapped_materials": 7,
+        "actual_roughness_mapped_materials": 7
+      },
+      "runtime": {
+        "id": "PBL-000062_FP_PILOT",
+        "triangles": 43112,
+        "vertices": 36142,
+        "degenerate_runtime_triangles": 0,
+        "collapsed_triangles_removed": 46,
+        "static_zone_material_batches": 51,
+        "batches_per_zone": {
+          "Exterior": 9,
+          "Ground": 4,
+          "Roof": 4,
+          "AnimalExam": 10,
+          "ObservationPen": 7,
+          "EcologySampleRoom": 9,
+          "FieldRecords": 8
+        },
+        "glb_bytes": 7179612,
+        "source_objects": 524,
+        "tiny_chamfer_segment_reductions": 261,
+        "runtime_textile_reductions": 0,
+        "tiny_detail_bevels_removed": 125,
+        "downscaled_pbr_maps": 19
+      },
+      "pbr": {
+        "id": "PBL-000062_FP_PILOT",
+        "license": "CC0-1.0",
+        "provider": "Poly Haven",
+        "materials": [
+          {
+            "material": "Granary rough sandstone plinth",
+            "source": "sandstone_brick_wall_01",
+            "tile_m": 2.0
+          },
+          {
+            "material": "Hospital terrazzo tile",
+            "source": "concrete_tiles",
+            "tile_m": 1.85
+          },
+          {
+            "material": "Natural structural timber",
+            "source": "wood_plank_wall",
+            "tile_m": 1.0
+          },
+          {
+            "material": "Oak laminate",
+            "source": "oak_wood_planks",
+            "tile_m": 1.2
+          },
+          {
+            "material": "Sealed concrete",
+            "source": "smooth_concrete_floor",
+            "tile_m": 2.0
+          },
+          {
+            "material": "Warm chalk-painted classroom walls",
+            "source": "white_plaster_rough_01",
+            "tile_m": 1.0
+          },
+          {
+            "material": "Weathered barn boards",
+            "source": "wood_plank_wall",
+            "tile_m": 1.0
+          }
+        ]
+      },
+      "ground_all_reachable": true,
+      "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nFACILITY_GODOT_QA id=PBL-000062_FP_PILOT meshes=51 boxes=94 reachable_grid=1607 rooms=5 checks=116 failures=0",
+      "master_bytes": 36588453,
+      "master_state": "packed original-ID independent candidate"
+    }
+  ],
+  "summary": {
+    "ids": 3,
+    "rooms": 16,
+    "collision_boxes": 227,
+    "triangles": 112871,
+    "glb_bytes": 19251100,
+    "godot_checks": 294,
+    "pbr_materials": 18
+  },
+  "fixed_during_validation": [
+    "Granary visual review identified coplanar cap overlap causing dark corners; shortened side cap joints and added ridge cap and two sacks.",
+    "Workshop visual review added varied scenery props and supporting opaque toolboard.",
+    "Vet station roof seam center lines lowered into sheet top; monitor and wash basin moved apart. All final binary and Godot checks repeated."
+  ]
+}

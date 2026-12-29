@@ -506,6 +506,27 @@
       "variant": "PAN-000053_FP_MASTER/R0/R1/R2",
       "scope": "Domestic pig reconstructed using original project sculpt helpers; inherited boar dorsal crest removed, curled tail and actual original pink coat corrected; exact rig and 15 clips retained, pending CI",
       "evidence": "docs/first_person/verification/PIG_FP_QA_20261230.json"
+    },
+    "BLD-000027": {
+      "priority": 61,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000027_FP_PILOT",
+      "scope": "Bronze-Age-compatible community granary, six accessible ground-level stock areas, original grain and sack surface materials; no actual stock quantity; isolated art candidate",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH5_QA_20261230.json"
+    },
+    "PBL-000046": {
+      "priority": 62,
+      "status": "candidate_verified_local",
+      "variant": "PBL-000046_FP_PILOT",
+      "scope": "Technical college, five reachable ground-level teaching, workshop and resource areas; inert educational props; isolated art candidate",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH5_QA_20261230.json"
+    },
+    "PBL-000062": {
+      "priority": 63,
+      "status": "candidate_verified_local",
+      "variant": "PBL-000062_FP_PILOT",
+      "scope": "Rural veterinary/ecology station, five accessible ground-floor exam, observation, sample, records areas; no invented species biology; isolated art candidate",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH5_QA_20261230.json"
     }
   }
 }
