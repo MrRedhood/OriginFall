@@ -1,0 +1,5 @@
+{
+ "PLT-000041": {"source":"dandelion_01","name":"Dandelion plant (leaf resource visual)","policy":"actual dandelion individual selected from source variants; no edible/medicine or growth state changes","caps":[9000,2400,500]},
+ "PLT-000042": {"source":"nettle_plant","name":"Nettle plant (leaf resource visual)","policy":"actual nettle individual; no harvest or growth state changes","caps":[8500,2200,450]},
+ "PLT-000270": {"source":"moss_01","name":"Moss cushion","policy":"49 deterministic instances using 12 authentic source sprig forms; generic cushion, no taxonomic species claim","caps":[9000,2500,600]}
+}

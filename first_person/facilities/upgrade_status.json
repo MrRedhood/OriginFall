@@ -185,73 +185,83 @@
     },
     "PMC-000252": {
       "priority": 23,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000252_FP_SCAN",
       "scope": "Vintage analog film camera; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "PMC-000240": {
       "priority": 24,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000240_FP_SCAN",
       "scope": "Vintage shop cash register; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "PRS-000193": {
       "priority": 25,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PRS-000193_FP_SCAN",
       "scope": "Cement bag stock; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "APE-000006": {
       "priority": 26,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "APE-000006_FP_SCAN",
       "scope": "Printed circuit board stock; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "PFD-000152": {
       "priority": 27,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFD-000152_FP_SCAN",
       "scope": "Baked croissant; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "PMC-000179": {
       "priority": 28,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000179_FP_SCAN",
       "scope": "Workshop drill press; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "ENG-000152": {
       "priority": 29,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "ENG-000152_FP_SCAN",
       "scope": "Portable petrol generator; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "PMC-000039": {
       "priority": 30,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000039_FP_SCAN",
       "scope": "Traditional spinning wheel; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "PMC-000232": {
       "priority": 31,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000232_FP_SCAN",
       "scope": "Laboratory microscope; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "PMC-000235": {
       "priority": 32,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000235_FP_SCAN",
       "scope": "Modern fire extinguisher; static candidate, no gameplay integration",
-      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json",
+      "published_commit": "81c290e99ea5e6a246168ac849522bed1dbe0bf3"
     },
     "BLD-000883": {
       "priority": 33,
@@ -259,6 +269,27 @@
       "variant": "BLD-000883_FP_PILOT",
       "scope": "Functional agronomy technical school; 6 reachable rooms, 46 CC0 scene furnishing instances; not gameplay integrated",
       "evidence": "docs/first_person/verification/AGRONOMY_QA_20261230.json"
+    },
+    "PLT-000041": {
+      "priority": 34,
+      "status": "candidate_verified_local",
+      "variant": "PLT-000041_FP_SCAN",
+      "scope": "Dandelion plant (leaf resource visual); alpha preserved; no ecology or growth changes",
+      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json"
+    },
+    "PLT-000042": {
+      "priority": 35,
+      "status": "candidate_verified_local",
+      "variant": "PLT-000042_FP_SCAN",
+      "scope": "Nettle plant (leaf resource visual); alpha preserved; no ecology or growth changes",
+      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json"
+    },
+    "PLT-000270": {
+      "priority": 36,
+      "status": "candidate_verified_local",
+      "variant": "PLT-000270_FP_SCAN",
+      "scope": "Moss cushion; alpha preserved; no ecology or growth changes",
+      "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json"
     }
   }
 }

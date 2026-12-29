@@ -1,0 +1,199 @@
+{
+  "binary": [
+    {
+      "id": "PLT-000041_FP_SCAN_R0",
+      "triangles": 8640,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.11017,
+        0.0,
+        -0.12883
+      ],
+      "bounds_max": [
+        0.11017,
+        0.16423,
+        0.12883
+      ],
+      "max_texture_px": 1024,
+      "alpha_textures": 1,
+      "bytes": 2266848,
+      "sha256": "6dc4c259070d156ca8f968563d59ef1f4ac08676eb73f8573ff3b1e34d14fb4d",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000041_FP_SCAN_R1",
+      "triangles": 2304,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.11044,
+        0.0,
+        -0.12901
+      ],
+      "bounds_max": [
+        0.11185,
+        0.16442,
+        0.12848
+      ],
+      "max_texture_px": 512,
+      "alpha_textures": 1,
+      "bytes": 831460,
+      "sha256": "6a9f02354413a2680c671cb34b32bc0afd51b6db55d9af3114f81bfc79fae5ff",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000041_FP_SCAN_R2",
+      "triangles": 480,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.10996,
+        0.0,
+        -0.12857
+      ],
+      "bounds_max": [
+        0.11187,
+        0.16109,
+        0.12514
+      ],
+      "max_texture_px": 256,
+      "alpha_textures": 1,
+      "bytes": 253144,
+      "sha256": "c4e57554f750b1fe3138b942cc403ea22b1bd675337d2eb7fa0f0ab1ccee8f96",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000042_FP_SCAN_R0",
+      "triangles": 5896,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.03864,
+        0.0,
+        -0.04453
+      ],
+      "bounds_max": [
+        0.03864,
+        0.13149,
+        0.04453
+      ],
+      "max_texture_px": 1024,
+      "alpha_textures": 1,
+      "bytes": 2130492,
+      "sha256": "189f5ed99fe42f930ad71001fbb4b42c8382ced074f58901966538f805b4d387",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000042_FP_SCAN_R1",
+      "triangles": 2112,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.03864,
+        0.0,
+        -0.0446
+      ],
+      "bounds_max": [
+        0.03864,
+        0.1315,
+        0.04456
+      ],
+      "max_texture_px": 512,
+      "alpha_textures": 1,
+      "bytes": 866368,
+      "sha256": "511b431fd6ce3a83d1ce78fd65b7879a1cdb203e2f585bf1ab1517e139c4fb65",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000042_FP_SCAN_R2",
+      "triangles": 432,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.03974,
+        0.0,
+        -0.04558
+      ],
+      "bounds_max": [
+        0.0384,
+        0.13116,
+        0.04429
+      ],
+      "max_texture_px": 256,
+      "alpha_textures": 1,
+      "bytes": 270924,
+      "sha256": "616b5228aa1638495c6461db50e123cc019d987307aa81738f2d0b6dedd98519",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000270_FP_SCAN_R0",
+      "triangles": 812,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.09591,
+        -0.0,
+        -0.09659
+      ],
+      "bounds_max": [
+        0.09591,
+        0.04318,
+        0.09659
+      ],
+      "max_texture_px": 1024,
+      "alpha_textures": 1,
+      "bytes": 1067356,
+      "sha256": "8846ae92168427df198bf06a204dfc0a4f548293effd87aa1b21a1f8bc840296",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000270_FP_SCAN_R1",
+      "triangles": 812,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.09591,
+        -0.0,
+        -0.09659
+      ],
+      "bounds_max": [
+        0.09591,
+        0.04318,
+        0.09659
+      ],
+      "max_texture_px": 512,
+      "alpha_textures": 1,
+      "bytes": 404968,
+      "sha256": "1e5bf4723dd132d4c78ba7f169b2d658dcd44f730872b883c6a08249f05562d6",
+      "normal_materials": 1,
+      "rough_materials": 1
+    },
+    {
+      "id": "PLT-000270_FP_SCAN_R2",
+      "triangles": 576,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.09591,
+        0.0,
+        -0.09659
+      ],
+      "bounds_max": [
+        0.09591,
+        0.04348,
+        0.09659
+      ],
+      "max_texture_px": 256,
+      "alpha_textures": 1,
+      "bytes": 139304,
+      "sha256": "7c816923f2a85471b80b757544d64738128244072ae798c0e69d6f765e6b2f24",
+      "normal_materials": 1,
+      "rough_materials": 1
+    }
+  ],
+  "godot_checks": 37,
+  "godot_imported_glbs": 9,
+  "master_files": 3,
+  "device_validation": "not performed",
+  "runtime_bytes": 8230864,
+  "alpha_sources": "matching official separate alpha PNGs preserved in all nine GLBs"
+}
