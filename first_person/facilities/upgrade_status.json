@@ -745,24 +745,30 @@
     },
     "BLD-000001": {
       "priority": 87,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000001_FP_SHELTER_MASTER/R0/R1/R2",
       "scope": "Lean-to branch shelter exterior; real leafy roof, stable lashings and rear support stones",
-      "evidence": "docs/first_person/verification/PRIMITIVE_SHELTERS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PRIMITIVE_SHELTERS_QA_20261230.json",
+      "published_commit": "84fb8c0521caa04693abb8429350e9ef9cc5fd33",
+      "ci_run": 52639272325
     },
     "BLD-000004": {
       "priority": 88,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000004_FP_SHELTER_MASTER/R0/R1/R2",
       "scope": "Brushwood dome hut exterior; curved woven reed panels, branch ribs and open doorway only",
-      "evidence": "docs/first_person/verification/PRIMITIVE_SHELTERS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PRIMITIVE_SHELTERS_QA_20261230.json",
+      "published_commit": "84fb8c0521caa04693abb8429350e9ef9cc5fd33",
+      "ci_run": 52639272325
     },
     "BLD-000009": {
       "priority": 89,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000009_FP_SHELTER_MASTER/R0/R1/R2",
       "scope": "Snow shelter exterior; staggered snow blocks, curved trimmed doorway and arched tunnel exterior shell",
-      "evidence": "docs/first_person/verification/PRIMITIVE_SHELTERS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PRIMITIVE_SHELTERS_QA_20261230.json",
+      "published_commit": "84fb8c0521caa04693abb8429350e9ef9cc5fd33",
+      "ci_run": 52639272325
     }
   }
 }
