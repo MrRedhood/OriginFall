@@ -592,10 +592,33 @@
     },
     "FAU-000003": {
       "priority": 70,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "FAU-000003_FP_MASTER/R0/R1/R2",
       "scope": "Rebuilt lion cupped ears, rounded nose and round pupils, weighted directional mane/tail/face strands and source palette. Canonical bind and exact current refined animation curves fingerprint unchanged; independent CI pending.",
-      "evidence": "docs/first_person/verification/LION_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/LION_FP_QA_20261230.json",
+      "published_commit": "9e490954672387a58c8db55d2a17af18cbeb2a2d",
+      "ci_run": 52627986718
+    },
+    "BLD-001301": {
+      "priority": 71,
+      "status": "candidate_verified_local",
+      "variant": "BLD-001301_FP_EXT_MASTER/R0/R1/R2",
+      "scope": "Hot Sand Desert adobe courtyard exterior with east lookout, warm plaster and vigas, true exterior-only closed shell, three LODs.",
+      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json"
+    },
+    "BLD-001351": {
+      "priority": 72,
+      "status": "candidate_verified_local",
+      "variant": "BLD-001351_FP_EXT_MASTER/R0/R1/R2",
+      "scope": "Granite alpine stone cottage exterior, steep clay tiled roof, grey dressed stones, closed door, timber shutters and porch; three LODs.",
+      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json"
+    },
+    "BLD-001281": {
+      "priority": 73,
+      "status": "candidate_verified_local",
+      "variant": "BLD-001281_FP_EXT_MASTER/R0/R1/R2",
+      "scope": "Temperate bamboo exterior raised deck, green culm cladding, cross-gabled porch, rails and steps; three LODs, no inside.",
+      "evidence": "docs/first_person/verification/HOUSE_EXTERIORS_QA_20261230.json"
     }
   }
 }

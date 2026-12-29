@@ -1,0 +1,80 @@
+[
+  {
+    "id": "BLD-001301",
+    "name": "Hot Sand Desert Adobe Courtyard Home",
+    "shape": "Adobe Courtyard Homes — Hot Sand Desert / east lookout",
+    "manifest_path": "assets/qa/adobe_courtyard_homes_131_manifest.json",
+    "manifest_git_blob": "e21b8f6327dffd464f3d8e4493412b754eeb3694",
+    "runtime_pack": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+    "pack_sha256": "e9fdb1916bb1a561dd4959cd95a493ec2957f367d0a81122f89244fca01568ca",
+    "original_bounds": {
+      "triangles": 1092,
+      "vertices": 2184,
+      "materials": 1,
+      "min_meters": [
+        -4.394999980926514,
+        0,
+        -4.175000190734863
+      ],
+      "max_meters": [
+        4.449999809265137,
+        4.480000019073486,
+        4.210000038146973
+      ],
+      "degenerate_triangles": 0,
+      "mesh_sha256": "b6c3d6bffa87d158d37a386d78b83ba7d46eeaf3a6be35e8e5a1007f75683b3a"
+    }
+  },
+  {
+    "id": "BLD-001351",
+    "name": "Granite Highlands Alpine Stone Cottage",
+    "shape": "Granite Highlands Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+    "manifest_path": "assets/qa/alpine_stone_cottages_136_manifest.json",
+    "manifest_git_blob": "5b846fbb476a6ca4da76a850dfa83d5e2972a902",
+    "runtime_pack": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+    "pack_sha256": "75982ce526690f64daeebd92b25c305138e1af1a1fd091f81734f052a9467d",
+    "original_bounds": {
+      "triangles": 674,
+      "vertices": 1348,
+      "materials": 1,
+      "min_meters": [
+        -2.944999933242798,
+        0,
+        -2.4749999046325684
+      ],
+      "max_meters": [
+        2.944999933242798,
+        6.639999866485596,
+        3.875
+      ],
+      "degenerate_triangles": 0,
+      "mesh_sha256": "31ef27d5069c97fbf604849c601e2f5e58a86080f11001cc2b0c3cb12bd33198"
+    }
+  },
+  {
+    "id": "BLD-001281",
+    "name": "Temperate Deciduous Bamboo Family House",
+    "shape": "Bamboo Family Houses — Temperate Deciduous / cross gable entry",
+    "manifest_path": "assets/qa/bamboo_family_houses_129_manifest.json",
+    "manifest_git_blob": "d9fe39e1ed6b27f6d77785a8e8fda5be377cfcbb",
+    "runtime_pack": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+    "pack_sha256": "9add93fb161e664b012cd28020294731646a4cadb27446756cb74bb213b582ea",
+    "original_bounds": {
+      "triangles": 962,
+      "vertices": 1924,
+      "materials": 1,
+      "min_meters": [
+        -3.299999952316284,
+        0,
+        -2.7100000381469727
+      ],
+      "max_meters": [
+        3.299999952316284,
+        5.20098352432251,
+        4.909999847412109
+      ],
+      "degenerate_triangles": 0,
+      "mesh_sha256": "e01f489c011cc957f9b2bdaeb27426840af11d63cce56538a63d531325ab5dbe"
+    }
+  }
+]

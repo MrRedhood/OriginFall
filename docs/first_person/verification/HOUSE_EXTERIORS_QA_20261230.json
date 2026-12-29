@@ -1,0 +1,489 @@
+{
+  "status": "candidate_verified_local",
+  "original_reference": [
+    {
+      "id": "BLD-001301",
+      "name": "Hot Sand Desert Adobe Courtyard Home",
+      "shape": "Adobe Courtyard Homes \u2014 Hot Sand Desert / east lookout",
+      "manifest_path": "assets/qa/adobe_courtyard_homes_131_manifest.json",
+      "manifest_git_blob": "e21b8f6327dffd464f3d8e4493412b754eeb3694",
+      "runtime_pack": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "pack_sha256": "e9fdb1916bb1a561dd4959cd95a493ec2957f367d0a81122f89244fca01568ca",
+      "original_bounds": {
+        "triangles": 1092,
+        "vertices": 2184,
+        "materials": 1,
+        "min_meters": [
+          -4.394999980926514,
+          0,
+          -4.175000190734863
+        ],
+        "max_meters": [
+          4.449999809265137,
+          4.480000019073486,
+          4.210000038146973
+        ],
+        "degenerate_triangles": 0,
+        "mesh_sha256": "b6c3d6bffa87d158d37a386d78b83ba7d46eeaf3a6be35e8e5a1007f75683b3a"
+      }
+    },
+    {
+      "id": "BLD-001351",
+      "name": "Granite Highlands Alpine Stone Cottage",
+      "shape": "Granite Highlands Alpine Stone Cottage / Stone plinths, tiled ridge and chimney",
+      "manifest_path": "assets/qa/alpine_stone_cottages_136_manifest.json",
+      "manifest_git_blob": "5b846fbb476a6ca4da76a850dfa83d5e2972a902",
+      "runtime_pack": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "pack_sha256": "75982ce526690f64daeebd92b25c305138e1af1a1fd091f81734f052a9467d",
+      "original_bounds": {
+        "triangles": 674,
+        "vertices": 1348,
+        "materials": 1,
+        "min_meters": [
+          -2.944999933242798,
+          0,
+          -2.4749999046325684
+        ],
+        "max_meters": [
+          2.944999933242798,
+          6.639999866485596,
+          3.875
+        ],
+        "degenerate_triangles": 0,
+        "mesh_sha256": "31ef27d5069c97fbf604849c601e2f5e58a86080f11001cc2b0c3cb12bd33198"
+      }
+    },
+    {
+      "id": "BLD-001281",
+      "name": "Temperate Deciduous Bamboo Family House",
+      "shape": "Bamboo Family Houses \u2014 Temperate Deciduous / cross gable entry",
+      "manifest_path": "assets/qa/bamboo_family_houses_129_manifest.json",
+      "manifest_git_blob": "d9fe39e1ed6b27f6d77785a8e8fda5be377cfcbb",
+      "runtime_pack": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",
+      "pack_sha256": "9add93fb161e664b012cd28020294731646a4cadb27446756cb74bb213b582ea",
+      "original_bounds": {
+        "triangles": 962,
+        "vertices": 1924,
+        "materials": 1,
+        "min_meters": [
+          -3.299999952316284,
+          0,
+          -2.7100000381469727
+        ],
+        "max_meters": [
+          3.299999952316284,
+          5.20098352432251,
+          4.909999847412109
+        ],
+        "degenerate_triangles": 0,
+        "mesh_sha256": "e01f489c011cc957f9b2bdaeb27426840af11d63cce56538a63d531325ab5dbe"
+      }
+    }
+  ],
+  "binary": [
+    {
+      "id": "BLD-001301_FP_EXT_R0",
+      "triangles": 13808,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -4.4325,
+        0.0,
+        -4.1925
+      ],
+      "bounds_max": [
+        4.4325,
+        4.475,
+        4.1925
+      ],
+      "max_texture_px": 512,
+      "bytes": 5629860,
+      "sha256": "1ca5d4fa70be4213b0d9a90230bea3bfb20553a7d00d38245dea06635a33d518",
+      "normal_materials": 6,
+      "rough_materials": 6,
+      "exterior_only": true,
+      "mesh_batches": 10,
+      "nominal_width_depth_height_m": [
+        8.845,
+        8.385,
+        4.48
+      ],
+      "actual_width_depth_height_m": [
+        8.864999771118164,
+        8.385000228881836,
+        4.475000262260437
+      ]
+    },
+    {
+      "id": "BLD-001301_FP_EXT_R1",
+      "triangles": 5768,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -4.4325,
+        0.0,
+        -4.1925
+      ],
+      "bounds_max": [
+        4.4325,
+        4.475,
+        4.1925
+      ],
+      "max_texture_px": 256,
+      "bytes": 1465112,
+      "sha256": "8f4adcb16ecd910301ee9b432c58fe47882bb25765e72f05c0451292417572de",
+      "normal_materials": 6,
+      "rough_materials": 6,
+      "exterior_only": true,
+      "mesh_batches": 10,
+      "nominal_width_depth_height_m": [
+        8.845,
+        8.385,
+        4.48
+      ],
+      "actual_width_depth_height_m": [
+        8.864999771118164,
+        8.385000228881836,
+        4.475000262260437
+      ]
+    },
+    {
+      "id": "BLD-001301_FP_EXT_R2",
+      "triangles": 840,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -4.4325,
+        0.0,
+        -4.1925
+      ],
+      "bounds_max": [
+        4.4325,
+        4.475,
+        4.1925
+      ],
+      "max_texture_px": 128,
+      "bytes": 240948,
+      "sha256": "6a8597566047e713325eed30ad888c26e6449354348dd075c0e3b794a87f70ec",
+      "normal_materials": 4,
+      "rough_materials": 4,
+      "exterior_only": true,
+      "mesh_batches": 7,
+      "nominal_width_depth_height_m": [
+        8.845,
+        8.385,
+        4.48
+      ],
+      "actual_width_depth_height_m": [
+        8.864999771118164,
+        8.385000228881836,
+        4.475000262260437
+      ]
+    },
+    {
+      "id": "BLD-001351_FP_EXT_R0",
+      "triangles": 24550,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -2.9925,
+        -0.0,
+        -3.14125
+      ],
+      "bounds_max": [
+        2.9925,
+        6.6385,
+        3.14125
+      ],
+      "max_texture_px": 512,
+      "bytes": 6235112,
+      "sha256": "2d477fbeb9e9c7ac2499c28c32b676777eb92968a9cf911dfbff0892dd5d5d56",
+      "normal_materials": 5,
+      "rough_materials": 5,
+      "exterior_only": true,
+      "mesh_batches": 7,
+      "nominal_width_depth_height_m": [
+        5.89,
+        6.35,
+        6.64
+      ],
+      "actual_width_depth_height_m": [
+        5.985001277051254,
+        6.282499828852796,
+        6.638500385416764
+      ]
+    },
+    {
+      "id": "BLD-001351_FP_EXT_R1",
+      "triangles": 6084,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -2.9925,
+        -0.0,
+        -3.14125
+      ],
+      "bounds_max": [
+        2.9925,
+        6.6385,
+        3.14125
+      ],
+      "max_texture_px": 256,
+      "bytes": 1509984,
+      "sha256": "1d9b312a7d308ca5b1b032474bad510bf402d3f24f4466ea4d33a5223d42b376",
+      "normal_materials": 5,
+      "rough_materials": 5,
+      "exterior_only": true,
+      "mesh_batches": 7,
+      "nominal_width_depth_height_m": [
+        5.89,
+        6.35,
+        6.64
+      ],
+      "actual_width_depth_height_m": [
+        5.985001277051254,
+        6.282499828852796,
+        6.638500385416764
+      ]
+    },
+    {
+      "id": "BLD-001351_FP_EXT_R2",
+      "triangles": 976,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -2.9925,
+        0.0,
+        -3.14125
+      ],
+      "bounds_max": [
+        2.9925,
+        6.63,
+        3.14125
+      ],
+      "max_texture_px": 128,
+      "bytes": 311072,
+      "sha256": "4aa339f1aff6b98378126d6467d40470c069d5dca90c209e512807f10038258c",
+      "normal_materials": 4,
+      "rough_materials": 4,
+      "exterior_only": true,
+      "mesh_batches": 5,
+      "nominal_width_depth_height_m": [
+        5.89,
+        6.35,
+        6.64
+      ],
+      "actual_width_depth_height_m": [
+        5.985001278327394,
+        6.282499762600517,
+        6.630000219610536
+      ]
+    },
+    {
+      "id": "BLD-001281_FP_EXT_R0",
+      "triangles": 24550,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -3.3425,
+        0.0,
+        -3.80115
+      ],
+      "bounds_max": [
+        3.3425,
+        5.2025,
+        3.80115
+      ],
+      "max_texture_px": 512,
+      "bytes": 5843416,
+      "sha256": "aba305bad2b124b92f3853ed1182f1fbb7381887c99f66b1a93bfb24305772fc",
+      "normal_materials": 6,
+      "rough_materials": 6,
+      "exterior_only": true,
+      "mesh_batches": 8,
+      "nominal_width_depth_height_m": [
+        6.6,
+        7.62,
+        5.201
+      ],
+      "actual_width_depth_height_m": [
+        6.685000419616699,
+        7.602299600839615,
+        5.202500343322754
+      ]
+    },
+    {
+      "id": "BLD-001281_FP_EXT_R1",
+      "triangles": 7020,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -3.3425,
+        0.0,
+        -3.80115
+      ],
+      "bounds_max": [
+        3.3425,
+        5.2025,
+        3.80115
+      ],
+      "max_texture_px": 256,
+      "bytes": 1496760,
+      "sha256": "ba74e54332d937b615b16a180a735ccabbd1c395b0447ed769404441bfa220ff",
+      "normal_materials": 6,
+      "rough_materials": 6,
+      "exterior_only": true,
+      "mesh_batches": 8,
+      "nominal_width_depth_height_m": [
+        6.6,
+        7.62,
+        5.201
+      ],
+      "actual_width_depth_height_m": [
+        6.685000419616699,
+        7.602299600839615,
+        5.202500343322754
+      ]
+    },
+    {
+      "id": "BLD-001281_FP_EXT_R2",
+      "triangles": 856,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -3.3425,
+        0.0,
+        -3.795
+      ],
+      "bounds_max": [
+        3.3425,
+        5.2025,
+        3.795
+      ],
+      "max_texture_px": 128,
+      "bytes": 328840,
+      "sha256": "5abde2f2cb6986f389d015c962de524626902fd53819fe7a81a50854ec5c9f09",
+      "normal_materials": 6,
+      "rough_materials": 6,
+      "exterior_only": true,
+      "mesh_batches": 7,
+      "nominal_width_depth_height_m": [
+        6.6,
+        7.62,
+        5.201
+      ],
+      "actual_width_depth_height_m": [
+        6.685000419616699,
+        7.5900000631809235,
+        5.202500343322754
+      ]
+    }
+  ],
+  "totals": {
+    "runtime_triangles": 84452,
+    "runtime_bytes": 23061104,
+    "asset_ids": 3,
+    "lod_files": 9
+  },
+  "licensed_pbr_materials": [
+    {
+      "id": "BLD-001301_FP_EXT_MASTER",
+      "license": "CC0-1.0",
+      "provider": "Poly Haven",
+      "materials": [
+        {
+          "material": "Ancient fired clay roof tile",
+          "source": "clay_roof_tiles",
+          "tile_m": 4.0
+        },
+        {
+          "material": "Desert adobe plaster",
+          "source": "white_plaster_rough_01",
+          "tile_m": 2.0
+        },
+        {
+          "material": "Granary rough sandstone plinth",
+          "source": "sandstone_brick_wall_01",
+          "tile_m": 2.0
+        },
+        {
+          "material": "Natural structural timber",
+          "source": "wood_plank_wall",
+          "tile_m": 1.0
+        },
+        {
+          "material": "Oak laminate",
+          "source": "oak_wood_planks",
+          "tile_m": 1.2
+        },
+        {
+          "material": "Weathered lime roof render",
+          "source": "white_plaster_rough_01",
+          "tile_m": 2.0
+        }
+      ]
+    },
+    {
+      "id": "BLD-001351_FP_EXT_MASTER",
+      "license": "CC0-1.0",
+      "provider": "Poly Haven",
+      "materials": [
+        {
+          "material": "Granary rough sandstone plinth",
+          "source": "sandstone_brick_wall_01",
+          "tile_m": 2.0
+        },
+        {
+          "material": "Granite exterior masonry",
+          "source": "granite_wall",
+          "tile_m": 2.1
+        },
+        {
+          "material": "Natural structural timber",
+          "source": "wood_plank_wall",
+          "tile_m": 1.0
+        },
+        {
+          "material": "Oak laminate",
+          "source": "oak_wood_planks",
+          "tile_m": 1.2
+        },
+        {
+          "material": "Red clay school roof",
+          "source": "clay_roof_tiles",
+          "tile_m": 4.0
+        }
+      ]
+    },
+    {
+      "id": "BLD-001281_FP_EXT_MASTER",
+      "license": "CC0-1.0",
+      "provider": "Poly Haven",
+      "materials": [
+        {
+          "material": "Bamboo woven green exterior",
+          "source": "bamboo_wall_02",
+          "tile_m": 1.5
+        },
+        {
+          "material": "Granary rough sandstone plinth",
+          "source": "sandstone_brick_wall_01",
+          "tile_m": 2.0
+        },
+        {
+          "material": "Natural structural timber",
+          "source": "wood_plank_wall",
+          "tile_m": 1.0
+        },
+        {
+          "material": "Oak laminate",
+          "source": "oak_wood_planks",
+          "tile_m": 1.2
+        },
+        {
+          "material": "Red clay school roof",
+          "source": "clay_roof_tiles",
+          "tile_m": 4.0
+        },
+        {
+          "material": "Weathered bamboo culm",
+          "source": "bamboo_wall_02",
+          "tile_m": 1.0
+        }
+      ]
+    }
+  ],
+  "godot": "EXTERIOR_GODOT_QA 297 checks failures=0",
+  "visual_review": "Original and R0 comparisons reviewed: adobe coping coplanar corners corrected, alpine stone accent quoin and plinth palette corrected, bamboo culms and cross gable retained. No interiors whatsoever; source geometry and canonical IDs preserved."
+}
