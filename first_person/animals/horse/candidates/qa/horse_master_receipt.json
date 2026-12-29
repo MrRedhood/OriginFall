@@ -1,0 +1,33 @@
+{
+  "parent_visual_id": "PAN-000023",
+  "source_sha256": "0dad8f793aa8aa5012a260f28d3a80782168757199977755b75d3ef7416dec8a",
+  "master_body_triangles": 201460,
+  "master_fur_strands": 40000,
+  "master_longhair_strands": 15912,
+  "master_fur_triangles": 80000,
+  "bones": 25,
+  "preserved_action_names": [
+    "alert",
+    "death",
+    "drink",
+    "graze_walk",
+    "groom",
+    "hurt",
+    "idle",
+    "kick_defense",
+    "listen",
+    "rest",
+    "rise",
+    "run",
+    "stretch",
+    "trot",
+    "walk"
+  ],
+  "source_vertex_groups": 24,
+  "skin_transfer": "original deformation-tested R0 barycentric field; four connected-mesh smoothing iterations; continuous equine ear-root and head field",
+  "max_body_displacement_m": 0.039986491203308105,
+  "master_bytes": 24699904,
+  "dense_groom_master_only": true,
+  "runtime_mane_policy": "1500 R0 and 300 R1 weighted long strands; R2 none",
+  "status": "authored candidate; rendering, runtime and skin QA required"
+}
