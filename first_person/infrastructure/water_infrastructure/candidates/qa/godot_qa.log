@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BLD-000033 R0 triangles=6244 mesh_groups=2
+BLD-000033 R1 triangles=1600 mesh_groups=2
+BLD-000033 R2 triangles=1128 mesh_groups=2
+WTR-000069 R0 triangles=2444 mesh_groups=1
+WTR-000069 R1 triangles=616 mesh_groups=1
+WTR-000069 R2 triangles=168 mesh_groups=1
+WTR-000070 R0 triangles=4744 mesh_groups=2
+WTR-000070 R1 triangles=1696 mesh_groups=2
+WTR-000070 R2 triangles=592 mesh_groups=2
+WATER_GODOT_QA 223 checks failures=0

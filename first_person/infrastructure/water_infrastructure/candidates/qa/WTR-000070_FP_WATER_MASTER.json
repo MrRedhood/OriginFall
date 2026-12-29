@@ -1,0 +1,21 @@
+{
+  "id": "WTR-000070",
+  "tier": "MASTER",
+  "triangles": 7912,
+  "dimensions_blender_m": [
+    1.98000002,
+    1.006,
+    1.85854371
+  ],
+  "source": "Water_Irrigation_003.glb",
+  "source_sha256": "177c73d6b7a5b855cf149d3f7024ddac49c16957c3ce33d0d9265d5118ecda3e",
+  "mechanism_centers": {
+    "Rotor": [
+      0.12999999523162842,
+      0.2596929967403412,
+      0.9194795489311218
+    ]
+  },
+  "texture_cap": 1024,
+  "parts": 59
+}

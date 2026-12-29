@@ -1,0 +1,21 @@
+{
+  "id": "BLD-000033",
+  "tier": "MASTER",
+  "triangles": 13788,
+  "dimensions_blender_m": [
+    2.44373274,
+    2.29999995,
+    2.19609289
+  ],
+  "source": "Settlement_Infrastructure_004.glb",
+  "source_sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+  "mechanism_centers": {
+    "Bucket": [
+      0.0,
+      -0.042202115058898926,
+      0.46672558784484863
+    ]
+  },
+  "texture_cap": 1024,
+  "parts": 101
+}
