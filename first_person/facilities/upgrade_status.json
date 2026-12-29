@@ -376,10 +376,12 @@
     },
     "PAN-000050": {
       "priority": 46,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000050_FP_MASTER",
       "scope": "Domestic tabby; 32000 weighted authoring fibres, 700/140 runtime fibres, preserved original 23-bone rig/15 clips; separate nonoverlapping exact baked runtime coat UV atlas",
-      "evidence": "docs/first_person/verification/CAT_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CAT_FP_QA_20261230.json",
+      "published_commit": "b39ff228acffa97576c1464b7f008c2d04c623c8",
+      "workflow_run": 52608146356
     }
   }
 }
