@@ -46,7 +46,21 @@ for obj in joined:
  removed_degenerate+=len(dead)
  if dead:bmesh.ops.delete(bm,geom=dead,context="FACES_ONLY")
  bm.to_mesh(obj.data);bm.free();obj.data.update()
+# Float32 GLB positions can expose additional collapsed corners even when
+# BMesh double-precision face-area test passed. Remove precisely these
+# invisible triangles from the runtime derivative and revalidate.
 for obj in joined:
+ obj.data.calc_loop_triangles()
+ bad=set()
+ for t in obj.data.loop_triangles:
+  a,b,c=(obj.data.vertices[i].co for i in t.vertices)
+  if (b-a).cross(c-a).length_squared<1e-18:bad.add(t.polygon_index)
+ if bad:
+  bm=bmesh.new();bm.from_mesh(obj.data);bm.faces.ensure_lookup_table()
+  bmesh.ops.delete(bm,geom=[bm.faces[i] for i in sorted(bad)],context="FACES_ONLY")
+  loose=[v for v in bm.verts if not v.link_faces]
+  if loose:bmesh.ops.delete(bm,geom=loose,context="VERTS")
+  bm.to_mesh(obj.data);bm.free();obj.data.update();removed_degenerate+=len(bad)
  obj.data.calc_loop_triangles();tri+=len(obj.data.loop_triangles);verts+=len(obj.data.vertices)
  for t in obj.data.loop_triangles:
   a,b,c=(obj.data.vertices[i].co for i in t.vertices)

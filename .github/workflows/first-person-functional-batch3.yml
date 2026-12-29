@@ -33,7 +33,9 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          curl --fail --location --retry 4 --retry-all-errors --retry-delay 5 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o blender.tar.xz
+          if ! curl --fail --location --retry 2 --retry-all-errors --retry-delay 3 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o blender.tar.xz; then
+            curl --fail --location --retry 3 --retry-all-errors --retry-delay 5 --silent --show-error 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz?download=1' -o blender.tar.xz
+          fi
           printf '%s  %s\n' 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6 blender.tar.xz | sha256sum --check
           tar -xf blender.tar.xz
           "$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | grep -Fx 'Blender 4.3.2'

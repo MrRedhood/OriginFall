@@ -318,14 +318,17 @@ def orchard():
      p0=Vector(tip);axis=Vector((math.cos(ang),math.sin(ang),.29)).normalized()
      cross=Vector((-math.sin(ang),math.cos(ang),0)).normalized()
      length=.105+.013*math.sin(float(x)*21+ang);width=.035
-     verts=[]
-     for j in range(7):
+     # Shared unique tip vertices, not three identical corner vertices.
+     verts=[tuple(p0)]
+     for j in range(1,6):
       t=j/6;mid=p0+axis*(length*t)+Vector((0,0,.018*math.sin(math.pi*t)))
       w=width*math.sin(math.pi*t)**.78
       for sw in (-1,0,1):verts.append(tuple(mid+cross*(w*sw)+Vector((0,0,-abs(sw)*.006*math.sin(math.pi*t)))))
-     faces=[]
-     for j in range(6):
-      for k in (0,1):a=j*3+k;faces.append((a,a+3,a+4,a+1))
+     tip_i=len(verts);verts.append(tuple(p0+axis*length))
+     faces=[(0,1,2),(0,2,3)]
+     for j in range(4):
+      for k in (0,1):a=1+j*3+k;faces.append((a,a+3,a+4,a+1))
+     faces.extend([(13,tip_i,14),(14,tip_i,15)])
      mesh=bpy.data.meshes.new("Curved orchard leaf");mesh.from_pydata(verts,[],faces);mesh.update()
      leaf=bpy.data.objects.new("Curved pointed orchard leaf",mesh);zone(zname).objects.link(leaf);leaf["zone"]=zname;leaf.data.materials.append(MAT["youngleaf"])
      for poly in mesh.polygons:poly.use_smooth=True
