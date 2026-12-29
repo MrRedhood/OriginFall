@@ -1,0 +1,53 @@
+[
+  {
+    "id": "BLD-000883_FP_PILOT",
+    "bytes": 12237292,
+    "sha256": "3d2f93df0567b8ee13717c28cd1ab00cacad08ddca4f1341e7bdd85818d2bb42",
+    "triangles": 101540,
+    "degenerate_triangles": 0,
+    "mesh_batches": 34,
+    "zones": [
+      "Classroom",
+      "Cultivation",
+      "Exterior",
+      "Ground",
+      "Roof",
+      "SeedArchive",
+      "SoilLab",
+      "Study",
+      "Workshop"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -15.5,
+        0.0,
+        -12.0
+      ],
+      "max": [
+        15.5,
+        5.13,
+        12.865
+      ],
+      "width_depth_height": [
+        31.0,
+        24.865,
+        5.13
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      31,
+      24
+    ],
+    "textures": 34,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 6126995,
+    "rooms": 6,
+    "collision_boxes": 145,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 6,
+    "actual_normal_mapped_materials": 11,
+    "actual_roughness_mapped_materials": 11
+  }
+]

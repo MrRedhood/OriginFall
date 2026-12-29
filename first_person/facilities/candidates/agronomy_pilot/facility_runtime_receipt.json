@@ -1,0 +1,22 @@
+{
+  "id": "BLD-000883_FP_PILOT",
+  "triangles": 101540,
+  "vertices": 85412,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 16,
+  "static_zone_material_batches": 34,
+  "batches_per_zone": {
+    "Exterior": 6,
+    "Ground": 4,
+    "Roof": 4,
+    "Classroom": 4,
+    "SoilLab": 4,
+    "Study": 3,
+    "Cultivation": 4,
+    "SeedArchive": 2,
+    "Workshop": 3
+  },
+  "glb_bytes": 12237292,
+  "source_objects": 557,
+  "downscaled_pbr_maps": 33
+}

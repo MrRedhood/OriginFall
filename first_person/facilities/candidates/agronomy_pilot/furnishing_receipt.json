@@ -1,0 +1,62 @@
+{
+  "SUPPORT-SCHOOL-DESK": {
+    "source": "WoodenTable_01",
+    "license": "CC0-1.0",
+    "triangles_per_instance": 952,
+    "source_triangles": 952,
+    "target_m": [
+      1.8,
+      0.66,
+      0.76
+    ],
+    "instances": 10
+  },
+  "SUPPORT-SCHOOL-CHAIR": {
+    "source": "SchoolChair_01",
+    "license": "CC0-1.0",
+    "triangles_per_instance": 1056,
+    "source_triangles": 5072,
+    "target_m": [
+      0.56,
+      0.67,
+      1.0
+    ],
+    "instances": 14
+  },
+  "SUPPORT-BOOKCASE": {
+    "source": "wooden_bookshelf_worn",
+    "license": "CC0-1.0",
+    "triangles_per_instance": 1824,
+    "source_triangles": 10106,
+    "target_m": [
+      1.37,
+      0.58,
+      2.06
+    ],
+    "instances": 10
+  },
+  "SUPPORT-PLANTER": {
+    "source": "planter_box_01",
+    "license": "CC0-1.0",
+    "triangles_per_instance": 960,
+    "source_triangles": 8094,
+    "target_m": [
+      0.91,
+      0.41,
+      0.42
+    ],
+    "instances": 6
+  },
+  "SUPPORT-WATERING-CAN": {
+    "source": "watering_can_metal_01",
+    "license": "CC0-1.0",
+    "triangles_per_instance": 960,
+    "source_triangles": 11837,
+    "target_m": [
+      0.19,
+      0.45,
+      0.2
+    ],
+    "instances": 6
+  }
+}
