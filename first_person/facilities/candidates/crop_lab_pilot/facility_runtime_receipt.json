@@ -1,0 +1,25 @@
+{
+  "id": "BLD-000923_FP_PILOT",
+  "triangles": 119092,
+  "vertices": 109244,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 192,
+  "static_zone_material_batches": 72,
+  "batches_per_zone": {
+    "Exterior": 7,
+    "Ground": 5,
+    "Roof": 4,
+    "SeedArchive": 10,
+    "GerminationLab": 11,
+    "SoilStudy": 8,
+    "PlantTrialRoom": 11,
+    "ObservationLab": 8,
+    "ResearchOffice": 8
+  },
+  "glb_bytes": 10941116,
+  "source_objects": 1743,
+  "tiny_chamfer_segment_reductions": 320,
+  "runtime_textile_reductions": 576,
+  "tiny_detail_bevels_removed": 568,
+  "downscaled_pbr_maps": 16
+}

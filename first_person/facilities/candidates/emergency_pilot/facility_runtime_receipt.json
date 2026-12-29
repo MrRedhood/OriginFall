@@ -1,0 +1,25 @@
+{
+  "id": "BLD-000820_FP_PILOT",
+  "triangles": 99496,
+  "vertices": 72388,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 92,
+  "static_zone_material_batches": 72,
+  "batches_per_zone": {
+    "Exterior": 7,
+    "Ground": 5,
+    "Roof": 5,
+    "Triage": 10,
+    "Observation": 10,
+    "StaffAndSupplies": 9,
+    "Reception": 7,
+    "TreatmentBay": 10,
+    "Consultation": 9
+  },
+  "glb_bytes": 9012936,
+  "source_objects": 1239,
+  "tiny_chamfer_segment_reductions": 598,
+  "runtime_textile_reductions": 28,
+  "tiny_detail_bevels_removed": 249,
+  "downscaled_pbr_maps": 13
+}

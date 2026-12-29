@@ -1,0 +1,53 @@
+[
+  {
+    "id": "BLD-000820_FP_PILOT",
+    "bytes": 9012936,
+    "sha256": "60b6a877e80631f810db9c94f8abe948684bcf1ea8cc48410def35b6e37db21c",
+    "triangles": 99496,
+    "degenerate_triangles": 0,
+    "mesh_batches": 72,
+    "zones": [
+      "Consultation",
+      "Exterior",
+      "Ground",
+      "Observation",
+      "Reception",
+      "Roof",
+      "StaffAndSupplies",
+      "TreatmentBay",
+      "Triage"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -16.5,
+        -0.005,
+        -12.5
+      ],
+      "max": [
+        16.5,
+        4.26,
+        13.23
+      ],
+      "width_depth_height": [
+        33.0,
+        25.73,
+        4.265
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      33.0,
+      25.0
+    ],
+    "textures": 15,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 3009020,
+    "rooms": 7,
+    "collision_boxes": 182,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 5,
+    "actual_normal_mapped_materials": 5,
+    "actual_roughness_mapped_materials": 5
+  }
+]

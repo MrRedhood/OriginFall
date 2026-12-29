@@ -1,0 +1,2206 @@
+{
+  "parent_visual_id": "BLD-000923",
+  "first_person_variant_id": "BLD-000923_FP_PILOT",
+  "state": "functional art pilot, not game integrated",
+  "existing_nominal_footprint_m": [
+    27.0,
+    22.0
+  ],
+  "entry_m": [
+    0,
+    -10.229999999999999,
+    0.12
+  ],
+  "accessible_floors": [
+    0
+  ],
+  "locked_upper_envelopes": [],
+  "rooms": {
+    "SeedArchive": [
+      -3.0,
+      -7.069999999999999
+    ],
+    "GerminationLab": [
+      -3.0,
+      0.0
+    ],
+    "SoilStudy": [
+      -3.0,
+      7.069999999999999
+    ],
+    "PlantTrialRoom": [
+      3.0,
+      -7.069999999999999
+    ],
+    "ObservationLab": [
+      3.0,
+      0.0
+    ],
+    "ResearchOffice": [
+      3.0,
+      7.069999999999999
+    ],
+    "CentralHall": [
+      0,
+      -9.78
+    ]
+  },
+  "portals": [
+    {
+      "name": "Public entry0",
+      "position": [
+        0.0,
+        -10.78,
+        0.08
+      ],
+      "width": 3.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor -1 00",
+      "position": [
+        -1.9,
+        -7.069999999999999,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor -1 10",
+      "position": [
+        -1.9,
+        0.0,
+        0.08
+      ],
+      "width": 1.6,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor -1 20",
+      "position": [
+        -1.9,
+        7.069999999999999,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor 1 00",
+      "position": [
+        1.9,
+        -7.069999999999999,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor 1 10",
+      "position": [
+        1.9,
+        0.0,
+        0.08
+      ],
+      "width": 1.6,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor 1 20",
+      "position": [
+        1.9,
+        7.069999999999999,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    }
+  ],
+  "collision_aabbs": [
+    {
+      "name": "Ground floor surface",
+      "zone": "Ground",
+      "center": [
+        0,
+        0,
+        0.06
+      ],
+      "size": [
+        26.45,
+        21.5,
+        0.12
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.004999999999999,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000007,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -10.434999999999999,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.589999999999998,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -10.434999999999999,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.589999999999998,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -7.59,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        1.1000000000000005,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -4.745,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.59,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -4.745,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.59,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -2.175,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000003,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        2.175,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000003,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        4.745,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.59,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        4.745,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.59,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        7.59,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        1.1000000000000005,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        10.434999999999999,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.589999999999998,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        10.434999999999999,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.589999999999998,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        13.004999999999999,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000007,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Public entry_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -1.8499999999999999,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.10000000000000009,
+        0.26,
+        3.05
+      ]
+    },
+    {
+      "name": "Public entry_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        -10.78,
+        2.6799999999999997
+      ],
+      "size": [
+        3.5999999999999996,
+        0.26,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Public entry_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        1.8499999999999999,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.10000000000000009,
+        0.26,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -6.468,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -4.312,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -4.312,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -2.1560000000000006,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.881784197001252e-16,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.881784197001252e-16,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        2.155999999999999,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        4.3119999999999985,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        4.3119999999999985,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        6.467999999999998,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -6.468,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -4.312,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -4.312,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -2.1560000000000006,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.881784197001252e-16,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.881784197001252e-16,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        2.155999999999999,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        4.3119999999999985,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        4.3119999999999985,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        6.467999999999998,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.004999999999999,
+        10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000007,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -10.623999999999999,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.211999999999998,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -10.623999999999999,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.211999999999998,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -7.968,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.1000000000000005,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -5.312,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -5.312,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -2.6560000000000006,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.0999999999999996,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -8.881784197001252e-16,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -8.881784197001252e-16,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        2.655999999999999,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.0999999999999996,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        5.3119999999999985,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        5.3119999999999985,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        7.967999999999998,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.1000000000000005,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        10.623999999999997,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.211999999999996,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        10.623999999999997,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.211999999999996,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        13.004999999999997,
+        10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000043,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 0_Wall0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -9.254999999999999,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 0_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -7.069999999999999,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor -1 0_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -4.885,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 1_Wall0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -2.15,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 1_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        0.0,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.6,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor -1 1_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        2.15,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        -7.53,
+        -3.5,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 2_Wall0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        4.885,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 2_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        7.069999999999999,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor -1 2_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        9.254999999999999,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        -7.53,
+        3.5,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 0_Wall0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -9.254999999999999,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 0_Lintel0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -7.069999999999999,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor 1 0_WallEnd",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -4.885,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 1_Wall0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -2.15,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 1_Lintel0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        0.0,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.6,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor 1 1_WallEnd",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        2.15,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        7.53,
+        -3.5,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 2_Wall0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        4.885,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 2_Lintel0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        7.069999999999999,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor 1 2_WallEnd",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        9.254999999999999,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.7699999999999996,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        7.53,
+        3.5,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SeedArchive",
+      "center": [
+        -12.0,
+        -4.12,
+        0.44
+      ],
+      "size": [
+        1.3,
+        0.81,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SeedArchive",
+      "center": [
+        -10.5,
+        -4.12,
+        0.44
+      ],
+      "size": [
+        1.3,
+        0.81,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SeedArchive",
+      "center": [
+        -9.0,
+        -4.12,
+        0.44
+      ],
+      "size": [
+        1.3,
+        0.81,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SeedArchive",
+      "center": [
+        -7.5,
+        -4.12,
+        0.44
+      ],
+      "size": [
+        1.3,
+        0.81,
+        0.86
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "SeedArchive",
+      "center": [
+        -10.4,
+        -8.77,
+        0.12
+      ],
+      "size": [
+        1.3,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "SeedArchive",
+      "center": [
+        -11.05,
+        -8.77,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "SeedArchive",
+      "center": [
+        -9.75,
+        -8.77,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "SeedArchive",
+      "center": [
+        -7.7,
+        -8.77,
+        0.12
+      ],
+      "size": [
+        1.3,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "SeedArchive",
+      "center": [
+        -8.35,
+        -8.77,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "SeedArchive",
+      "center": [
+        -7.05,
+        -8.77,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "GerminationLab",
+      "center": [
+        -6.8,
+        -1.45,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "GerminationLab",
+      "center": [
+        -6.8,
+        1.45,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "GerminationLab",
+      "center": [
+        -10.0,
+        -1.45,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "GerminationLab",
+      "center": [
+        -10.0,
+        1.45,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "GerminationLab",
+      "center": [
+        -12.15,
+        -1.8,
+        0.44
+      ],
+      "size": [
+        0.85,
+        1.7,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SoilStudy",
+      "center": [
+        -9.0,
+        5.569999999999999,
+        0.44
+      ],
+      "size": [
+        4.3,
+        0.92,
+        0.86
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "SoilStudy",
+      "center": [
+        -8.0,
+        4.869999999999999,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "SoilStudy",
+      "center": [
+        -10.0,
+        4.869999999999999,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SoilStudy",
+      "center": [
+        -9.0,
+        8.57,
+        0.44
+      ],
+      "size": [
+        4.3,
+        0.92,
+        0.86
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "SoilStudy",
+      "center": [
+        -8.0,
+        7.87,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "SoilStudy",
+      "center": [
+        -10.0,
+        7.87,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SoilStudy",
+      "center": [
+        -12.25,
+        7.069999999999999,
+        0.44
+      ],
+      "size": [
+        0.72,
+        1.9,
+        0.86
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "PlantTrialRoom",
+      "center": [
+        6.8,
+        -8.52,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "PlantTrialRoom",
+      "center": [
+        6.8,
+        -5.619999999999999,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "PlantTrialRoom",
+      "center": [
+        10.0,
+        -8.52,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Supported crop experiment bench",
+      "zone": "PlantTrialRoom",
+      "center": [
+        10.0,
+        -5.619999999999999,
+        0.78
+      ],
+      "size": [
+        2.2,
+        0.92,
+        0.11
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "PlantTrialRoom",
+      "center": [
+        12.15,
+        -8.87,
+        0.44
+      ],
+      "size": [
+        0.85,
+        1.7,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ObservationLab",
+      "center": [
+        9.0,
+        -1.5,
+        0.44
+      ],
+      "size": [
+        4.3,
+        0.92,
+        0.86
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "ObservationLab",
+      "center": [
+        8.0,
+        -2.2,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "ObservationLab",
+      "center": [
+        10.0,
+        -2.2,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ObservationLab",
+      "center": [
+        9.0,
+        1.5,
+        0.44
+      ],
+      "size": [
+        4.3,
+        0.92,
+        0.86
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "ObservationLab",
+      "center": [
+        8.0,
+        0.8,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Research stool upholstered seat",
+      "zone": "ObservationLab",
+      "center": [
+        10.0,
+        0.8,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ObservationLab",
+      "center": [
+        12.25,
+        0.0,
+        0.44
+      ],
+      "size": [
+        0.72,
+        1.9,
+        0.86
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "ResearchOffice",
+      "center": [
+        6.8,
+        5.89,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "ResearchOffice",
+      "center": [
+        6.8,
+        6.47,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "ResearchOffice",
+      "center": [
+        9.0,
+        5.89,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "ResearchOffice",
+      "center": [
+        9.0,
+        6.47,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "ResearchOffice",
+      "center": [
+        11.3,
+        5.89,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "ResearchOffice",
+      "center": [
+        11.3,
+        6.47,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "ResearchOffice",
+      "center": [
+        6.0,
+        10.19,
+        0.12
+      ],
+      "size": [
+        1.3,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        5.35,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        6.65,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "ResearchOffice",
+      "center": [
+        7.8,
+        10.19,
+        0.12
+      ],
+      "size": [
+        1.3,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        7.1499999999999995,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        8.45,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "ResearchOffice",
+      "center": [
+        9.6,
+        10.19,
+        0.12
+      ],
+      "size": [
+        1.3,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        8.95,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        10.25,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "ResearchOffice",
+      "center": [
+        11.4,
+        10.19,
+        0.12
+      ],
+      "size": [
+        1.3,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        10.75,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ResearchOffice",
+      "center": [
+        12.05,
+        10.19,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    }
+  ],
+  "ground_grid_reachable": {
+    "SeedArchive": true,
+    "GerminationLab": true,
+    "SoilStudy": true,
+    "PlantTrialRoom": true,
+    "ObservationLab": true,
+    "ResearchOffice": true,
+    "CentralHall": true
+  },
+  "reachable_grid_cells": 6382,
+  "walkable_bounds_xy": [
+    -13.139999999999999,
+    13.139999999999999,
+    -10.67,
+    10.67
+  ],
+  "camera_presets": [
+    {
+      "name": "Exterior",
+      "position": [
+        36,
+        -40,
+        18
+      ],
+      "target": [
+        0,
+        0,
+        2.1
+      ]
+    },
+    {
+      "name": "SeedArchive",
+      "position": [
+        -3.2,
+        -7.069999999999999,
+        1.65
+      ],
+      "target": [
+        -9.2,
+        -7.069999999999999,
+        1.18
+      ]
+    },
+    {
+      "name": "GerminationLab",
+      "position": [
+        -3.2,
+        0.0,
+        1.65
+      ],
+      "target": [
+        -9.2,
+        0.0,
+        1.18
+      ]
+    },
+    {
+      "name": "SoilStudy",
+      "position": [
+        -3.2,
+        7.069999999999999,
+        1.65
+      ],
+      "target": [
+        -9.2,
+        7.069999999999999,
+        1.18
+      ]
+    },
+    {
+      "name": "PlantTrialRoom",
+      "position": [
+        3.2,
+        -7.069999999999999,
+        1.65
+      ],
+      "target": [
+        9.2,
+        -7.069999999999999,
+        1.18
+      ]
+    },
+    {
+      "name": "ObservationLab",
+      "position": [
+        3.2,
+        0.0,
+        1.65
+      ],
+      "target": [
+        9.2,
+        0.0,
+        1.18
+      ]
+    },
+    {
+      "name": "ResearchOffice",
+      "position": [
+        3.2,
+        7.069999999999999,
+        1.65
+      ],
+      "target": [
+        9.2,
+        7.069999999999999,
+        1.18
+      ]
+    },
+    {
+      "name": "Cutaway",
+      "position": [
+        0,
+        0,
+        33.75
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "cutaway": true
+    }
+  ],
+  "units": "Blender Z-up meters; GLB exported Y-up"
+}

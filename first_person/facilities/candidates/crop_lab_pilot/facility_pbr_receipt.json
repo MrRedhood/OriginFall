@@ -1,0 +1,37 @@
+{
+  "id": "BLD-000923_FP_PILOT",
+  "license": "CC0-1.0",
+  "provider": "Poly Haven",
+  "materials": [
+    {
+      "material": "Hospital terrazzo tile",
+      "source": "concrete_tiles",
+      "tile_m": 1.85
+    },
+    {
+      "material": "Oak laminate",
+      "source": "oak_wood_planks",
+      "tile_m": 1.2
+    },
+    {
+      "material": "Off-white university plaster",
+      "source": "white_plaster_rough_01",
+      "tile_m": 1.0
+    },
+    {
+      "material": "Sealed concrete",
+      "source": "smooth_concrete_floor",
+      "tile_m": 2.0
+    },
+    {
+      "material": "Soil",
+      "source": "farm_soil",
+      "tile_m": 2.0
+    },
+    {
+      "material": "Warm gypsum painted wall",
+      "source": "white_plaster_rough_01",
+      "tile_m": 1.0
+    }
+  ]
+}
