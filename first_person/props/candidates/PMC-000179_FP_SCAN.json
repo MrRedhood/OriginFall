@@ -1,0 +1,34 @@
+{
+  "parent_visual_id": "PMC-000179",
+  "variant_id": "PMC-000179_FP_SCAN",
+  "description": "Workshop drill press",
+  "source_asset": "drill_press_01",
+  "source_license": "CC0-1.0",
+  "scope": "stationary civilian machine visual only; no simulated operating mechanism",
+  "source_objects": [
+    "drill_press_01",
+    "drill_press_01_plate",
+    "drill_press_01_catch",
+    "drill_press_01_lid",
+    "drill_press_01_belt",
+    "drill_press_01_gear_b",
+    "drill_press_01_gear_a",
+    "drill_press_01_handle",
+    "drill_press_01_button_a",
+    "drill_press_01_limiter",
+    "drill_press_01_bit",
+    "drill_press_01_plug",
+    "drill_press_01_button_b"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 58526,
+  "dimensions_m": [
+    0.35435,
+    0.59879,
+    0.90113
+  ],
+  "packed_master_bytes": 4217561,
+  "state": "candidate; independent runtime QA required"
+}

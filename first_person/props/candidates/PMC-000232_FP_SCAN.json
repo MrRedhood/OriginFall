@@ -1,0 +1,23 @@
+{
+  "parent_visual_id": "PMC-000232",
+  "variant_id": "PMC-000232_FP_SCAN",
+  "description": "Laboratory microscope",
+  "source_asset": "industrial_microscope",
+  "source_license": "CC0-1.0",
+  "scope": "static optical lab equipment; no actual diagnostic functionality",
+  "source_objects": [
+    "industrial_microscope_cable",
+    "industrial_microscope"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 16598,
+  "dimensions_m": [
+    0.21453,
+    0.49809,
+    0.46174
+  ],
+  "packed_master_bytes": 2516938,
+  "state": "candidate; independent runtime QA required"
+}

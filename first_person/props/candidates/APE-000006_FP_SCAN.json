@@ -1,0 +1,22 @@
+{
+  "parent_visual_id": "APE-000006",
+  "variant_id": "APE-000006_FP_SCAN",
+  "description": "Printed circuit board stock",
+  "source_asset": "circuit_board",
+  "source_license": "CC0-1.0",
+  "scope": "scenic electronics component, not a functional electrical design",
+  "source_objects": [
+    "circuit_board"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 14430,
+  "dimensions_m": [
+    0.40351,
+    0.39738,
+    0.0783
+  ],
+  "packed_master_bytes": 3183118,
+  "state": "candidate; independent runtime QA required"
+}

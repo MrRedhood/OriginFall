@@ -1,0 +1,22 @@
+{
+  "parent_visual_id": "PMC-000235",
+  "variant_id": "PMC-000235_FP_SCAN",
+  "description": "Modern fire extinguisher",
+  "source_asset": "korean_fire_extinguisher_01",
+  "source_license": "CC0-1.0",
+  "scope": "stationary safety equipment, inspect label before final acceptance",
+  "source_objects": [
+    "korean_fire_extinguisher_01"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 9913,
+  "dimensions_m": [
+    0.27996,
+    0.36744,
+    0.65925
+  ],
+  "packed_master_bytes": 1665525,
+  "state": "candidate; independent runtime QA required"
+}

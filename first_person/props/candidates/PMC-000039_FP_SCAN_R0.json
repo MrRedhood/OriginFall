@@ -1,0 +1,9 @@
+{
+  "id": "PMC-000039_FP_SCAN",
+  "tier": "R0",
+  "triangles": 13439,
+  "cap": 14000,
+  "texture_cap": 1024,
+  "source_triangles": 52023,
+  "bytes": 1173624
+}
