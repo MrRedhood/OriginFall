@@ -1,0 +1,21 @@
+{
+  "id": "PBL-000110_FP_PILOT",
+  "triangles": 19518,
+  "vertices": 14368,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 3366,
+  "static_zone_material_batches": 28,
+  "batches_per_zone": {
+    "Exterior": 2,
+    "Ground": 1,
+    "Roof": 2,
+    "Seedling-1": 7,
+    "Seedling1": 7,
+    "PottingBench": 5,
+    "WaterStore": 4
+  },
+  "glb_bytes": 3778848,
+  "source_objects": 306,
+  "tiny_chamfer_segment_reductions": 177,
+  "downscaled_pbr_maps": 12
+}

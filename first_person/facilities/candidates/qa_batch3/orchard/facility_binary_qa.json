@@ -1,0 +1,51 @@
+[
+  {
+    "id": "PBL-000110_FP_PILOT",
+    "bytes": 3778848,
+    "sha256": "4cb1abaf8a4e9016be794bc5f4f8dfd2cfdacc33b0f8d28415db77da18321313",
+    "triangles": 19518,
+    "degenerate_triangles": 0,
+    "mesh_batches": 28,
+    "zones": [
+      "Exterior",
+      "Ground",
+      "PottingBench",
+      "Roof",
+      "Seedling-1",
+      "Seedling1",
+      "WaterStore"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -4.525,
+        0.0,
+        -3.525
+      ],
+      "max": [
+        4.525,
+        3.6776,
+        3.525
+      ],
+      "width_depth_height": [
+        9.05,
+        7.05,
+        3.6776
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      9.05,
+      7.05
+    ],
+    "textures": 12,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 2586432,
+    "rooms": 5,
+    "collision_boxes": 30,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 4,
+    "actual_normal_mapped_materials": 4,
+    "actual_roughness_mapped_materials": 4
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PBL-000024_FP_PILOT",
+    "bytes": 4871492,
+    "sha256": "ba48890841d37ecd19fdb21302a6b6592c20145341006643227550a5daf203f0",
+    "triangles": 26886,
+    "degenerate_triangles": 0,
+    "mesh_batches": 33,
+    "zones": [
+      "ColdStore",
+      "Exterior",
+      "Ground",
+      "ProcessHall",
+      "Roof",
+      "WashRoom"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -6.075,
+        0.0,
+        -4.275
+      ],
+      "max": [
+        6.075,
+        4.6079,
+        4.275
+      ],
+      "width_depth_height": [
+        12.15,
+        8.55,
+        4.6079
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      12.15,
+      8.55
+    ],
+    "textures": 17,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 3324563,
+    "rooms": 4,
+    "collision_boxes": 50,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 6,
+    "actual_normal_mapped_materials": 6,
+    "actual_roughness_mapped_materials": 6
+  }
+]

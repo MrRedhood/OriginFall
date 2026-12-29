@@ -1,0 +1,2139 @@
+{
+  "parent_visual_id": "BLD-006756",
+  "first_person_variant_id": "BLD-006756_FP_PILOT",
+  "state": "functional art pilot, not game integrated",
+  "existing_nominal_footprint_m": [
+    27.0,
+    22.0
+  ],
+  "entry_m": [
+    0,
+    -10.229999999999999,
+    0.12
+  ],
+  "accessible_floors": [
+    0
+  ],
+  "locked_upper_envelopes": [
+    1,
+    2
+  ],
+  "rooms": {
+    "OutpatientExam": [
+      -3.0,
+      -7.129999999999999
+    ],
+    "SampleReception": [
+      -3.0,
+      0.014999999999999902
+    ],
+    "ImagingSuite": [
+      -3.0,
+      7.1499999999999995
+    ],
+    "ResearchLab": [
+      3.0,
+      -7.129999999999999
+    ],
+    "ClinicalObservation": [
+      3.0,
+      0.014999999999999902
+    ],
+    "RecordsAndStaff": [
+      3.0,
+      7.1499999999999995
+    ],
+    "PublicLobby": [
+      0,
+      -8.75
+    ]
+  },
+  "portals": [
+    {
+      "name": "Public entry0",
+      "position": [
+        0.0,
+        -10.78,
+        0.08
+      ],
+      "width": 3.6999999999999997,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor -1 00",
+      "position": [
+        -1.9,
+        -7.129999999999999,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor -1 10",
+      "position": [
+        -1.9,
+        0.014999999999999902,
+        0.08
+      ],
+      "width": 1.6,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor -1 20",
+      "position": [
+        -1.9,
+        7.1499999999999995,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor 1 00",
+      "position": [
+        1.9,
+        -7.129999999999999,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor 1 10",
+      "position": [
+        1.9,
+        0.014999999999999902,
+        0.08
+      ],
+      "width": 1.6,
+      "height": 2.15
+    },
+    {
+      "name": "Room corridor 1 20",
+      "position": [
+        1.9,
+        7.1499999999999995,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    }
+  ],
+  "collision_aabbs": [
+    {
+      "name": "Ground floor surface",
+      "zone": "Ground",
+      "center": [
+        0,
+        0,
+        0.06
+      ],
+      "size": [
+        26.45,
+        21.5,
+        0.12
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.004999999999999,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000007,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -10.447499999999998,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.5649999999999995,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -10.447499999999998,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.5649999999999995,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -7.614999999999999,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        1.0999999999999996,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -4.782499999999999,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.565,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -4.782499999999999,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.565,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -2.2249999999999996,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.5499999999999992,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        2.225,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.55,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        4.782500000000001,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.565,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        4.782500000000001,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.565,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        7.615,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        1.1000000000000005,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Front facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        10.4475,
+        -10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.564999999999998,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front facade_Header",
+      "zone": "Exterior",
+      "center": [
+        10.4475,
+        -10.78,
+        2.785
+      ],
+      "size": [
+        4.564999999999998,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Front facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        13.004999999999999,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000007,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Public entry_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -1.9,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.10000000000000009,
+        0.26,
+        3.05
+      ]
+    },
+    {
+      "name": "Public entry_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        -10.78,
+        2.6799999999999997
+      ],
+      "size": [
+        3.6999999999999997,
+        0.26,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Public entry_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        1.9,
+        -10.78,
+        1.605
+      ],
+      "size": [
+        0.10000000000000009,
+        0.26,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -6.468,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -4.312,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -4.312,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -2.1560000000000006,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.881784197001252e-16,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        -8.881784197001252e-16,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        2.155999999999999,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        4.3119999999999985,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        4.3119999999999985,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        6.467999999999998,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -13.28,
+        10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999985,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -6.468,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -4.312,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -4.312,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -2.1560000000000006,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.881784197001252e-16,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        -8.881784197001252e-16,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3519999999999994,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        2.155999999999999,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        4.3119999999999985,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        4.3119999999999985,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.351999999999999,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        6.467999999999998,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.05
+      ]
+    },
+    {
+      "name": "Lateral facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        8.623999999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.78
+      ]
+    },
+    {
+      "name": "Lateral facade_Header",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        8.623999999999999,
+        2.785
+      ],
+      "size": [
+        0.27,
+        3.3520000000000003,
+        0.69
+      ]
+    },
+    {
+      "name": "Lateral facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        13.28,
+        10.54,
+        1.605
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -13.004999999999999,
+        10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000007,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -10.623999999999999,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.211999999999998,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -10.623999999999999,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.211999999999998,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -7.968,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.1000000000000005,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -5.312,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -5.312,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        -2.6560000000000006,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.0999999999999996,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        -8.881784197001252e-16,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        -8.881784197001252e-16,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        2.655999999999999,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.0999999999999996,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        5.3119999999999985,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        5.3119999999999985,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.212,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_Solid",
+      "zone": "Exterior",
+      "center": [
+        7.967999999999998,
+        10.78,
+        1.605
+      ],
+      "size": [
+        1.1000000000000005,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Back facade_Sill",
+      "zone": "Exterior",
+      "center": [
+        10.623999999999997,
+        10.78,
+        0.47000000000000003
+      ],
+      "size": [
+        4.211999999999996,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Back facade_Header",
+      "zone": "Exterior",
+      "center": [
+        10.623999999999997,
+        10.78,
+        2.785
+      ],
+      "size": [
+        4.211999999999996,
+        0.27,
+        0.69
+      ]
+    },
+    {
+      "name": "Back facade_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        13.004999999999997,
+        10.78,
+        1.605
+      ],
+      "size": [
+        0.5500000000000043,
+        0.27,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 0_Wall0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -9.284999999999998,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.71,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 0_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -7.129999999999999,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor -1 0_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -4.975,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.709999999999999,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 1_Wall0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        -2.2025,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.835,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 1_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        0.014999999999999902,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.6,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor -1 1_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        2.2325,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.835,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        -7.53,
+        -3.62,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 2_Wall0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        5.0,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.6999999999999997,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor -1 2_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        7.1499999999999995,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor -1 2_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -1.9,
+        9.299999999999999,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.6999999999999993,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        -7.53,
+        3.65,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 0_Wall0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -9.284999999999998,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.71,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 0_Lintel0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -7.129999999999999,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor 1 0_WallEnd",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -4.975,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.709999999999999,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 1_Wall0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        -2.2025,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.835,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 1_Lintel0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        0.014999999999999902,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.6,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor 1 1_WallEnd",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        2.2325,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.835,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        7.53,
+        -3.62,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 2_Wall0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        5.0,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.6999999999999997,
+        3.05
+      ]
+    },
+    {
+      "name": "Room corridor 1 2_Lintel0",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        7.1499999999999995,
+        2.6799999999999997
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        0.8999999999999999
+      ]
+    },
+    {
+      "name": "Room corridor 1 2_WallEnd",
+      "zone": "Ground",
+      "center": [
+        1.9,
+        9.299999999999999,
+        1.605
+      ],
+      "size": [
+        0.18,
+        2.6999999999999993,
+        3.05
+      ]
+    },
+    {
+      "name": "Cross partition",
+      "zone": "Ground",
+      "center": [
+        7.53,
+        3.65,
+        1.605
+      ],
+      "size": [
+        11.26,
+        0.17,
+        3.05
+      ]
+    },
+    {
+      "name": "Bed plinth frame",
+      "zone": "OutpatientExam",
+      "center": [
+        -10.8,
+        -7.129999999999999,
+        0.27
+      ],
+      "size": [
+        1.02,
+        2.13,
+        0.18
+      ]
+    },
+    {
+      "name": "Mattress",
+      "zone": "OutpatientExam",
+      "center": [
+        -10.8,
+        -7.129999999999999,
+        0.51
+      ],
+      "size": [
+        1.01,
+        2.04,
+        0.2
+      ]
+    },
+    {
+      "name": "Headboard",
+      "zone": "OutpatientExam",
+      "center": [
+        -10.8,
+        -8.19,
+        0.6
+      ],
+      "size": [
+        1.13,
+        0.08,
+        0.77
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "OutpatientExam",
+      "center": [
+        -9.9,
+        -8.129999999999999,
+        0.44
+      ],
+      "size": [
+        0.72,
+        0.6,
+        0.86
+      ]
+    },
+    {
+      "name": "Bed plinth frame",
+      "zone": "OutpatientExam",
+      "center": [
+        -7.8,
+        -7.129999999999999,
+        0.27
+      ],
+      "size": [
+        1.02,
+        2.13,
+        0.18
+      ]
+    },
+    {
+      "name": "Mattress",
+      "zone": "OutpatientExam",
+      "center": [
+        -7.8,
+        -7.129999999999999,
+        0.51
+      ],
+      "size": [
+        1.01,
+        2.04,
+        0.2
+      ]
+    },
+    {
+      "name": "Headboard",
+      "zone": "OutpatientExam",
+      "center": [
+        -7.8,
+        -8.19,
+        0.6
+      ],
+      "size": [
+        1.13,
+        0.08,
+        0.77
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "OutpatientExam",
+      "center": [
+        -6.8999999999999995,
+        -8.129999999999999,
+        0.44
+      ],
+      "size": [
+        0.72,
+        0.6,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "OutpatientExam",
+      "center": [
+        -12.48,
+        -8.979999999999999,
+        0.44
+      ],
+      "size": [
+        1.1,
+        0.57,
+        0.86
+      ]
+    },
+    {
+      "name": "Exam visitor upholstered seat",
+      "zone": "OutpatientExam",
+      "center": [
+        -5.7,
+        -5.529999999999999,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SampleReception",
+      "center": [
+        -10.4,
+        -1.635,
+        0.44
+      ],
+      "size": [
+        3.7,
+        0.85,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "SampleReception",
+      "center": [
+        -10.4,
+        1.615,
+        0.44
+      ],
+      "size": [
+        3.7,
+        0.85,
+        0.86
+      ]
+    },
+    {
+      "name": "Circular sample transfer cabinet",
+      "zone": "SampleReception",
+      "center": [
+        -12.2,
+        0.014999999999999902,
+        0.91
+      ],
+      "size": [
+        1.15,
+        1.1,
+        1.75
+      ]
+    },
+    {
+      "name": "Imaging platform",
+      "zone": "ImagingSuite",
+      "center": [
+        -9.15,
+        7.1499999999999995,
+        0.36
+      ],
+      "size": [
+        4.7,
+        1.25,
+        0.65
+      ]
+    },
+    {
+      "name": "Scanner support",
+      "zone": "ImagingSuite",
+      "center": [
+        -9.6,
+        7.1499999999999995,
+        0.61
+      ],
+      "size": [
+        2.2,
+        0.64,
+        1.22
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ImagingSuite",
+      "center": [
+        -12.4,
+        8.95,
+        0.44
+      ],
+      "size": [
+        1.4,
+        0.7,
+        0.86
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ResearchLab",
+      "center": [
+        9.2,
+        -8.629999999999999,
+        0.44
+      ],
+      "size": [
+        4.6,
+        1.0,
+        0.86
+      ]
+    },
+    {
+      "name": "Lab stool upholstered seat",
+      "zone": "ResearchLab",
+      "center": [
+        7.5,
+        -7.949999999999999,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Lab stool upholstered seat",
+      "zone": "ResearchLab",
+      "center": [
+        10.2,
+        -7.949999999999999,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ResearchLab",
+      "center": [
+        9.2,
+        -5.529999999999999,
+        0.44
+      ],
+      "size": [
+        4.6,
+        1.0,
+        0.86
+      ]
+    },
+    {
+      "name": "Lab stool upholstered seat",
+      "zone": "ResearchLab",
+      "center": [
+        7.5,
+        -6.209999999999999,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Lab stool upholstered seat",
+      "zone": "ResearchLab",
+      "center": [
+        10.2,
+        -6.209999999999999,
+        0.46
+      ],
+      "size": [
+        0.52,
+        0.52,
+        0.12
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ResearchLab",
+      "center": [
+        12.35,
+        -7.129999999999999,
+        0.44
+      ],
+      "size": [
+        0.72,
+        2.2,
+        0.86
+      ]
+    },
+    {
+      "name": "Bed plinth frame",
+      "zone": "ClinicalObservation",
+      "center": [
+        7.3,
+        -0.4350000000000001,
+        0.27
+      ],
+      "size": [
+        1.02,
+        2.13,
+        0.18
+      ]
+    },
+    {
+      "name": "Mattress",
+      "zone": "ClinicalObservation",
+      "center": [
+        7.3,
+        -0.4350000000000001,
+        0.51
+      ],
+      "size": [
+        1.01,
+        2.04,
+        0.2
+      ]
+    },
+    {
+      "name": "Headboard",
+      "zone": "ClinicalObservation",
+      "center": [
+        7.3,
+        -1.495,
+        0.6
+      ],
+      "size": [
+        1.13,
+        0.08,
+        0.77
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ClinicalObservation",
+      "center": [
+        8.2,
+        1.015,
+        0.44
+      ],
+      "size": [
+        0.8,
+        0.6,
+        0.86
+      ]
+    },
+    {
+      "name": "Bed plinth frame",
+      "zone": "ClinicalObservation",
+      "center": [
+        10.6,
+        -0.4350000000000001,
+        0.27
+      ],
+      "size": [
+        1.02,
+        2.13,
+        0.18
+      ]
+    },
+    {
+      "name": "Mattress",
+      "zone": "ClinicalObservation",
+      "center": [
+        10.6,
+        -0.4350000000000001,
+        0.51
+      ],
+      "size": [
+        1.01,
+        2.04,
+        0.2
+      ]
+    },
+    {
+      "name": "Headboard",
+      "zone": "ClinicalObservation",
+      "center": [
+        10.6,
+        -1.495,
+        0.6
+      ],
+      "size": [
+        1.13,
+        0.08,
+        0.77
+      ]
+    },
+    {
+      "name": "Casework cabinet",
+      "zone": "ClinicalObservation",
+      "center": [
+        11.5,
+        1.015,
+        0.44
+      ],
+      "size": [
+        0.8,
+        0.6,
+        0.86
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "RecordsAndStaff",
+      "center": [
+        7.2,
+        10.149999999999999,
+        0.12
+      ],
+      "size": [
+        1.18,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        6.61,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        7.79,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "RecordsAndStaff",
+      "center": [
+        8.8,
+        10.149999999999999,
+        0.12
+      ],
+      "size": [
+        1.18,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        8.21,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        9.39,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "RecordsAndStaff",
+      "center": [
+        10.4,
+        10.149999999999999,
+        0.12
+      ],
+      "size": [
+        1.18,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        9.81,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        10.99,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "RecordsAndStaff",
+      "center": [
+        12.0,
+        10.149999999999999,
+        0.12
+      ],
+      "size": [
+        1.18,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        11.41,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "RecordsAndStaff",
+      "center": [
+        12.59,
+        10.149999999999999,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "RecordsAndStaff",
+      "center": [
+        10.5,
+        6.1,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "RecordsAndStaff",
+      "center": [
+        10.5,
+        6.68,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "RecordsAndStaff",
+      "center": [
+        7.5,
+        8.25,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "RecordsAndStaff",
+      "center": [
+        7.5,
+        8.83,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    }
+  ],
+  "ground_grid_reachable": {
+    "OutpatientExam": true,
+    "SampleReception": true,
+    "ImagingSuite": true,
+    "ResearchLab": true,
+    "ClinicalObservation": true,
+    "RecordsAndStaff": true,
+    "PublicLobby": true
+  },
+  "reachable_grid_cells": 6738,
+  "walkable_bounds_xy": [
+    -13.139999999999999,
+    13.139999999999999,
+    -10.67,
+    10.67
+  ],
+  "camera_presets": [
+    {
+      "name": "Exterior",
+      "position": [
+        36,
+        -39,
+        22
+      ],
+      "target": [
+        0,
+        0,
+        4.5
+      ]
+    },
+    {
+      "name": "OutpatientExam",
+      "position": [
+        -3.1,
+        -7.149999999999999,
+        1.62
+      ],
+      "target": [
+        -10.0,
+        -7.129999999999999,
+        1.25
+      ]
+    },
+    {
+      "name": "SampleReception",
+      "position": [
+        -3.1,
+        -0.005000000000000098,
+        1.62
+      ],
+      "target": [
+        -10.0,
+        0.014999999999999902,
+        1.25
+      ]
+    },
+    {
+      "name": "ImagingSuite",
+      "position": [
+        -3.1,
+        7.13,
+        1.62
+      ],
+      "target": [
+        -10.0,
+        7.1499999999999995,
+        1.25
+      ]
+    },
+    {
+      "name": "ResearchLab",
+      "position": [
+        3.1,
+        -7.149999999999999,
+        1.62
+      ],
+      "target": [
+        10.0,
+        -7.129999999999999,
+        1.25
+      ]
+    },
+    {
+      "name": "ClinicalObservation",
+      "position": [
+        3.1,
+        -0.005000000000000098,
+        1.62
+      ],
+      "target": [
+        10.0,
+        0.014999999999999902,
+        1.25
+      ]
+    },
+    {
+      "name": "RecordsAndStaff",
+      "position": [
+        3.1,
+        7.13,
+        1.62
+      ],
+      "target": [
+        10.0,
+        7.1499999999999995,
+        1.25
+      ]
+    },
+    {
+      "name": "Cutaway",
+      "position": [
+        0,
+        0,
+        34
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "cutaway": true
+    }
+  ],
+  "units": "Blender Z-up meters; GLB exported Y-up"
+}
