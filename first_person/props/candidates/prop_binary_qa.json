@@ -1,0 +1,182 @@
+[
+  {
+    "id": "HUT-000039_FP_SCAN_R0",
+    "triangles": 3184,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.24409,
+      0.0,
+      -0.2957
+    ],
+    "bounds_max": [
+      0.24409,
+      0.918,
+      0.2957
+    ],
+    "max_texture_px": 1024,
+    "bytes": 451940,
+    "sha256": "b95b626568fb29b485f8a2f1812cd620c35fd4f3fbfa0c5f8225fe1722fdbd73",
+    "normal_materials": 1,
+    "rough_materials": 1
+  },
+  {
+    "id": "HUT-000039_FP_SCAN_R1",
+    "triangles": 3184,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.24409,
+      0.0,
+      -0.2957
+    ],
+    "bounds_max": [
+      0.24409,
+      0.918,
+      0.2957
+    ],
+    "max_texture_px": 512,
+    "bytes": 333744,
+    "sha256": "817df42ef01ca0d341f0d67e8bcfe8ba10347346e534a809642b1d266cf599c5",
+    "normal_materials": 1,
+    "rough_materials": 1
+  },
+  {
+    "id": "HUT-000039_FP_SCAN_R2",
+    "triangles": 1152,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.24409,
+      0.0,
+      -0.2957
+    ],
+    "bounds_max": [
+      0.24368,
+      0.92004,
+      0.29608
+    ],
+    "max_texture_px": 256,
+    "bytes": 129112,
+    "sha256": "7688e1d1c96e3635c26b2479be31cbbd758cd5cf7776941193c6015cd1464f9a",
+    "normal_materials": 1,
+    "rough_materials": 1
+  },
+  {
+    "id": "LGT-000040_FP_SCAN_R0",
+    "triangles": 23040,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.06104,
+      -0.0,
+      -0.04858
+    ],
+    "bounds_max": [
+      0.06104,
+      0.29422,
+      0.04859
+    ],
+    "max_texture_px": 1024,
+    "bytes": 2317572,
+    "sha256": "42e8092b8a0f4951bea3c691cb30044d23c6bf14a77b261f4867c3781265f8d3",
+    "normal_materials": 2,
+    "rough_materials": 2
+  },
+  {
+    "id": "LGT-000040_FP_SCAN_R1",
+    "triangles": 5760,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.06126,
+      0.0,
+      -0.04868
+    ],
+    "bounds_max": [
+      0.0613,
+      0.29433,
+      0.04833
+    ],
+    "max_texture_px": 512,
+    "bytes": 845304,
+    "sha256": "9f72fa4bb0590df07896446edf4cb4f26686349c3c499978313fa123c3d2cdac",
+    "normal_materials": 2,
+    "rough_materials": 2
+  },
+  {
+    "id": "LGT-000040_FP_SCAN_R2",
+    "triangles": 1152,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.06162,
+      0.0,
+      -0.04975
+    ],
+    "bounds_max": [
+      0.06157,
+      0.29218,
+      0.04774
+    ],
+    "max_texture_px": 256,
+    "bytes": 246936,
+    "sha256": "832f368cada096ad984581472247df6ccb8325d20c19fc1c0eceb6ef6c9670c8",
+    "normal_materials": 2,
+    "rough_materials": 2
+  },
+  {
+    "id": "PFS-000001_FP_SCAN_R0",
+    "triangles": 23040,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.10755,
+      0.0,
+      -0.10836
+    ],
+    "bounds_max": [
+      0.10758,
+      0.14039,
+      0.10837
+    ],
+    "max_texture_px": 1024,
+    "bytes": 890932,
+    "sha256": "cc9b622753cb4acbfb2a3a0f989ef6cb358fe77e59546ed64101003f54f1bc24",
+    "normal_materials": 1,
+    "rough_materials": 1
+  },
+  {
+    "id": "PFS-000001_FP_SCAN_R1",
+    "triangles": 5760,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.1076,
+      0.0,
+      -0.1085
+    ],
+    "bounds_max": [
+      0.1072,
+      0.14034,
+      0.10836
+    ],
+    "max_texture_px": 512,
+    "bytes": 357772,
+    "sha256": "49bd0873bc60b7566f14eb68612a82b15fd6b7e1a74b4c69fa6f69303ebef236",
+    "normal_materials": 1,
+    "rough_materials": 1
+  },
+  {
+    "id": "PFS-000001_FP_SCAN_R2",
+    "triangles": 1152,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -0.10972,
+      0.0,
+      -0.10801
+    ],
+    "bounds_max": [
+      0.1087,
+      0.13862,
+      0.1098
+    ],
+    "max_texture_px": 256,
+    "bytes": 102480,
+    "sha256": "ea24e0973244a72c39b2bb0f47f43c91addce281242ef9a9a085d3b013575fef",
+    "normal_materials": 1,
+    "rough_materials": 1
+  }
+]

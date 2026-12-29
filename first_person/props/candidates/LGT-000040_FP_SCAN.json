@@ -1,0 +1,16 @@
+{
+  "parent_visual_id": "LGT-000040",
+  "variant_id": "LGT-000040_FP_SCAN",
+  "label": "kerosene hurricane lantern, unlit scenic prop",
+  "source_asset": "Lantern_01",
+  "source_license": "CC0-1.0",
+  "master_triangles": 33902,
+  "dimensions_m": [
+    0.1221,
+    0.0972,
+    0.2942
+  ],
+  "source_mesh_objects": 2,
+  "packed_master_bytes": 1679276,
+  "state": "candidate; independent runtime QA required"
+}

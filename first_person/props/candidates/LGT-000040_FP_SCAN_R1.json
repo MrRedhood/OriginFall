@@ -1,0 +1,9 @@
+{
+  "id": "LGT-000040_FP_SCAN",
+  "tier": "R1",
+  "triangles": 5760,
+  "cap": 6000,
+  "texture_cap": 512,
+  "source_triangles": 33902,
+  "bytes": 845304
+}
