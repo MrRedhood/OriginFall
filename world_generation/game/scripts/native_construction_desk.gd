@@ -37,6 +37,10 @@ func configure(context:Callable,post:Callable,cancel:Callable,focus:Callable)->v
 		if not c.get("site",{}).is_empty():_focus.call(c.site.native_cell))
 	for i in range(1,3):
 		var b:=_button(NAMES[i],_choose.bind(i))
+		b.icon=preload("res://game/ui/colony_art.gd").picture("BLD-000001" if i==1 else "BLD-000021")
+		b.expand_icon=true;b.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_constant_override("icon_max_width",80)
+		b.custom_minimum_size.y=78
 		b.toggle_mode=true;cards.append(b)
 	cards[0].set_pressed_no_signal(true)
 	requirements=UI.hint(self,"")

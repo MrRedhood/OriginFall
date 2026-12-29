@@ -419,3 +419,14 @@ func inspection_candidates()->Array:
 		if not _visual_defs.has(asset_id):continue
 		out.append({"id":id,"asset":asset_id,"kind":"building","bounds":n.get_aabb(),"transform":n.global_transform})
 	return out
+
+## Borrow the same approved pack and bounded asynchronous loader as the
+## settlement. No instantiation per camera movement or new placement entity.
+func preview_mesh(id:String)->Mesh:
+	if not _visual_defs.has(id) or Footpath.is_route(id):return null
+	var d:Dictionary=_visual_defs[id]
+	var pack:String=d.pack_file
+	if not _cache.has(pack):
+		_queue(pack)
+		return null
+	return _cache[pack].get(Campus.visual_id(id)+"_"+str(d.mesh_roles.near))

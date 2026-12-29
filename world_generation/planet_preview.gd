@@ -97,6 +97,7 @@ var pending_loose:=""
 var recipe_book
 var workshop
 var construction_panel
+var build_catalog
 var building_presenter
 var workshop_status:Label
 var workshop_button:Button
@@ -215,6 +216,17 @@ func _ready()->void:
 	construction_panel.offset_left=-390;construction_panel.offset_right=-12;construction_panel.offset_top=142;construction_panel.offset_bottom=-12
 	construction_panel.hide()
 	site_footprint=SiteFootprint.new();add_child(site_footprint)
+	site_footprint.presenter=building_presenter
+	build_catalog=preload("res://game/ui/build_catalog.gd").new()
+	build_catalog.configure(root,construction_panel)
+	construction_panel.catalog=build_catalog
+	build_catalog.preview_requested.connect(func(id:String):
+		# Start at a useful inspection scale. The camera target remains the
+		# exact chosen location. Normal pinch and drag controls stay active.
+		var d:Dictionary=workshop.construction.definition(id) if construction_panel.survey.is_empty() else construction_panel.survey
+		var radius:=int(preload("res://game/ui/colony_art.gd").RANGES.get(id,0))
+		zoom=clampf(maxf(maxf(d.site_width_m,d.site_depth_m)*3.5,radius*2.9),35,600)
+		_camera_input_dirty=true)
 	construction_panel.site_preview_changed.connect(_show_site_quote)
 	construction_panel.stock_reference_requested.connect(_open_stock_reference)
 	construction_panel.supply_reference_requested.connect(_open_supply_reference)
@@ -930,6 +942,21 @@ func _unhandled_input(e:InputEvent)->void:
 	get_viewport().set_input_as_handled()
 	if gesture.has("tap"):
 		_flush_camera_input()
+		if construction_panel.visible and (not construction_panel.survey.is_empty() or (construction_panel._review_mode and not construction_panel._preview_cancelled)):
+			# Recenter on tapped terrain. No tap places or reserves a site.
+			var origin:=camera.project_ray_origin(gesture.tap)
+			var ray:=camera.project_ray_normal(gesture.tap)
+			if ray.y>=-.05:return
+			var height:=target.y
+			for i in 4:
+				var t:float=(height-origin.y)/ray.y
+				if t<0 or t>camera.far:return
+				var hit:=origin+ray*t
+				height=float(world.local_sample(hit.x,hit.z,day).height)-world.anchor_height
+				if absf(height-hit.y)<.25:
+					target=hit;_camera_input_dirty=true;_flush_camera_input()
+					construction_panel._refresh_site();break
+			return
 		_tap_profile(gesture.tap)
 		return
 	var pan:Vector2=gesture.get("pan",Vector2.ZERO)
@@ -1140,7 +1167,9 @@ func _toggle_workshop()->void:
 	if gather_panel!=null:gather_panel.hide()
 	if profile_panel!=null:profile_panel.close_profile()
 	construction_panel.visible=not construction_panel.visible
-	if construction_panel.visible:construction_panel.refresh()
+	if construction_panel.visible:
+		construction_panel.refresh()
+		if is_instance_valid(build_catalog):build_catalog.open()
 
 func _cultivation_species_mesh(asset:String="PLT-000027",stage:String="R1")->Mesh:
 	if asset not in ["PLT-000027","PLT-000008","PLT-000005","PLT-000042","PLT-000061","PLT-000007"] or stage not in ["R1","seedling"]:return null
@@ -1409,6 +1438,8 @@ func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_IN,NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_APPLICATION_RESUMED]:
 		_graphics_focused=true;auto_graphics.reset_observation()
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and menu_managed:
+		if is_instance_valid(build_catalog) and build_catalog.visible:
+			build_catalog._dismiss();return
 		if hud_layout!=null and hud_layout.close_details_if_open():return
 		if map_open:_toggle_map()
 		elif profile_panel!=null and profile_panel.visible:profile_panel.close_profile()

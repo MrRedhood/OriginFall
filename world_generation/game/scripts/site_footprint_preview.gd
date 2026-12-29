@@ -20,6 +20,7 @@ func _ready()->void:
 	orientation_marker.material_override=_material;add_child(orientation_marker);clear()
 
 func clear()->void:
+	_hide_preview()
 	current={}
 	if is_instance_valid(marker):marker.hide()
 	if is_instance_valid(orientation_marker):orientation_marker.hide()
@@ -27,6 +28,7 @@ func clear()->void:
 		if is_instance_valid(outline):outline.clear();outline.hide()
 
 func show_strip(world,rows:Array,day:int)->bool:
+	_hide_preview()
 	if rows.is_empty() or rows.size()>MAX_STRIP_SEGMENTS:
 		clear();return false
 	if is_instance_valid(marker):marker.hide()
@@ -104,6 +106,7 @@ func show_quote(world,quote:Dictionary,day:int)->bool:
 	var arrow_arrays:=[];arrow_arrays.resize(Mesh.ARRAY_MAX);arrow_arrays[Mesh.ARRAY_VERTEX]=arrow_vertices
 	var arrow_mesh:=ArrayMesh.new();arrow_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrow_arrays)
 	marker.mesh=mesh;orientation_marker.mesh=arrow_mesh;_material.albedo_color=COLORS[quote.status];marker.show();orientation_marker.show()
+	_draw_preview(world,quote,day,outer_points)
 	current=full;updates+=1;return true
 
 static func _at(world,lat:float,lon:float,offset:Vector2,day:int)->Vector3:
@@ -112,3 +115,78 @@ static func _at(world,lat:float,lon:float,offset:Vector2,day:int)->Vector3:
 	# Display above terrain or water surface to communicate a prohibited wet site.
 	var height:float=maxf(float(site.height),float(site.water_height)) if site.water!="none" else float(site.height)
 	return Vector3(xy[0],height-float(world.anchor_height)+.18,xy[1])
+
+var presenter:Node
+var ghost:MeshInstance3D
+var grid:MeshInstance3D
+var ring:MeshInstance3D
+var _requested:=""
+var _until_ms:=0
+const Art=preload("res://game/ui/colony_art.gd")
+
+func _overlay(label:String,alpha:float)->MeshInstance3D:
+	var node:=MeshInstance3D.new()
+	node.name=label;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat:=StandardMaterial3D.new()
+	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color=Color(1,1,1,alpha)
+	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	node.material_override=mat;node.hide();add_child(node)
+	return node
+
+func _hide_preview()->void:
+	set_process(false);_requested=""
+	if is_instance_valid(ghost):
+		ghost.mesh=null;ghost.hide();ring.hide();grid.hide()
+
+func _process(_delta:float)->void:
+	if _requested.is_empty() or not is_instance_valid(presenter) or Time.get_ticks_msec()>_until_ms:
+		set_process(false);return
+	var mesh:Mesh=presenter.preview_mesh(_requested)
+	if mesh!=null:
+		ghost.mesh=mesh;ghost.show();set_process(false)
+
+func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->void:
+	_hide_preview()
+	var id:=str(quote.get("definition_id",""))
+	if id.is_empty() or Routes.is_route(id) or not is_instance_valid(presenter):return
+	if ghost==null:
+		ghost=_overlay("PlannedExterior",.56)
+		ghost.material_override.shading_mode=BaseMaterial3D.SHADING_MODE_PER_PIXEL
+		ghost.material_override.cull_mode=BaseMaterial3D.CULL_BACK
+		grid=_overlay("PlacementGrid",.8)
+		ring=_overlay("ServiceRadius",.8)
+	var tint:Color=COLORS[quote.status]
+	ghost.material_override.albedo_color=Color(tint,.56)
+	ghost.position=_at(world,quote.lat,quote.lon,Vector2.ZERO,day)-Vector3.UP*.16
+	ghost.rotation.y=-deg_to_rad(float(quote.orientation_deg))
+	if Art.SURVEY_MESH.has(id):
+		ghost.mesh=Art.SURVEY_MESH[id];ghost.show()
+	else:
+		_requested=id;_until_ms=Time.get_ticks_msec()+10000;set_process(true)
+	# Interpolate across the perimeter samples already used by the outline.
+	# No extra terrain reads for each individual grid line.
+	var lines:=ImmediateMesh.new()
+	lines.surface_begin(Mesh.PRIMITIVE_LINES)
+	for axis in 2:
+		var count:=clampi(ceili(float(quote.width_m if axis==0 else quote.depth_m)),2,16)
+		for i in range(1,count):
+			var t:=float(i)/count
+			var j:=axis*2
+			lines.surface_add_vertex(points[j].lerp(points[j+2],t))
+			lines.surface_add_vertex(points[(j+6)%8].lerp(points[j+4],t))
+	lines.surface_end()
+	grid.material_override.albedo_color=Color(tint,.82);grid.mesh=lines;grid.show()
+	var radius:=int(Art.RANGES.get(id,0))
+	if radius==0:return
+	var band:=ImmediateMesh.new()
+	band.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in 49:
+		var dir:=Vector2.from_angle(TAU*float(i%48)/48.0)
+		var point:=_at(world,quote.lat,quote.lon,dir*radius,day)
+		band.surface_add_vertex(point)
+		band.surface_add_vertex(point-Vector3(dir.x,0,dir.y)*maxf(1.0,radius*.017))
+	band.surface_end()
+	ring.material_override.albedo_color=Color("#53dcdacc")
+	ring.mesh=band;ring.show()

@@ -9,6 +9,19 @@ const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
+const Art=preload("res://game/ui/colony_art.gd")
+var catalog:Control:
+	set(value):
+		catalog=value
+		if is_instance_valid(_browse):_browse.visible=is_instance_valid(value)
+var _browse:Button
+var _range_caption:=""
+var survey:Dictionary={}
+var _survey_box:VBoxContainer
+var _survey_info:Label
+var _survey_angle:=0
+var _survey_timer:=0.0
+var _content:VBoxContainer
 var _authority
 var _production
 var _production_view
@@ -128,6 +141,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 	if _authority==null and not _last_ok:_last_ok=true;_last_message=""
 	var next_revision:=int(authority.view_binding_revision()) if authority.has_method("view_binding_revision") else -1
 	if authority!=_authority or production!=_production or next_revision!=_binding_revision or context_provider!=_context:
+		_stop_survey()
 		_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
@@ -156,6 +170,7 @@ func _guard_binding()->bool:
 	return false
 
 func _reject_binding()->bool:
+	_stop_survey()
 	_supply_id="";_supply_rows=[]
 	if is_instance_valid(_supply_box):
 		_supply_box.hide();_supply_picker.clear();_supply_detail.text="";_supply_summary.text="";_supply_guide.disabled=true
@@ -199,6 +214,7 @@ func _option(parent:Container,callback:Callable)->OptionButton:
 	var picker:=OptionButton.new();picker.fit_to_longest_item=false;picker.custom_minimum_size=Vector2(0,42);picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;parent.add_child(picker);picker.item_selected.connect(callback);return picker
 
 func _switch_tab(index:int)->void:
+	_stop_survey()
 	if index<0 or index>=_tab_pages.size():return
 	_set_review_mode(false)
 	if index!=_active_tab:
@@ -227,6 +243,16 @@ func _build_ui()->void:
 	custom_minimum_size=Vector2(300,0)
 	add_theme_stylebox_override("panel",UITheme.panel_box(12,10))
 	var content:=VBoxContainer.new();content.add_theme_constant_override("separation",6);add_child(content)
+	_content=content
+	_survey_box=VBoxContainer.new();add_child(_survey_box);_survey_box.hide()
+	_survey_info=Label.new();_survey_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_survey_info.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	_survey_info.clip_text=true;_survey_box.add_child(_survey_info)
+	var commands:=HBoxContainer.new();_survey_box.add_child(commands)
+	_button(commands,"Rotate",func():
+		_survey_angle=(_survey_angle+90)%360;_update_survey())
+	_button(commands,"Browse",func():
+		_stop_survey();catalog.open())
+	_button(commands,"Close",hide)
 	var title_row:=HBoxContainer.new();content.add_child(title_row)
 	_review_title=Label.new();_review_title.text="Workshop";_review_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_review_title.add_theme_font_size_override("font_size",18);title_row.add_child(_review_title)
 	_review_toggle=Button.new();_review_toggle.name="ReviewPlacement";_review_toggle.text="Review";_review_toggle.tooltip_text="Compact placement controls and current site quote";_review_toggle.pressed.connect(_toggle_review_mode);title_row.add_child(_review_toggle)
@@ -241,6 +267,10 @@ func _build_ui()->void:
 	var body:=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_tab_scroll.add_child(body)
 	for i in 4:body.add_child(_page())
 	var col:=_tab_pages[0]
+	var browse:=_button(col,"Browse buildings",func():
+		if is_instance_valid(catalog):catalog.open())
+	browse.icon=Art.icon("All",Art.PAPER);browse.add_theme_constant_override("icon_max_width",24)
+	_browse=browse;_browse.visible=is_instance_valid(catalog)
 	_heading(col,"Choose a blueprint")
 	_building_search=LineEdit.new();_building_search.placeholder_text="Search name, era or ID";_building_search.custom_minimum_size.y=42;col.add_child(_building_search)
 	_role_picker=OptionButton.new();_role_picker.custom_minimum_size.y=42;col.add_child(_role_picker)
@@ -334,6 +364,9 @@ func _build_ui()->void:
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_review_touch=height;_review_font=font
+	if is_instance_valid(_survey_box):
+		_survey_info.add_theme_font_size_override("font_size",font)
+		for button in _survey_box.get_child(1).get_children():button.custom_minimum_size.y=height
 	if is_instance_valid(_review_card):_review_card.set_mobile_touch_style(height,font)
 	if is_instance_valid(_review_toggle):
 		for button in [_review_toggle,_review_close]:
@@ -561,6 +594,7 @@ func _forget_review()->void:
 	if is_instance_valid(_condition):_condition.set_pressed_no_signal(false)
 
 func _preview_visibility_changed()->void:
+	_stop_survey()
 	if not _ready_ui:return
 	_forget_review()
 	if not is_visible_in_tree():
@@ -577,7 +611,38 @@ func _toggle_site_preview()->void:
 	_forget_review()
 	_refresh_site()
 
+func start_survey(row:Dictionary)->void:
+	if not _guard_binding() or not Art.SURVEY_MESH.has(row.id):return
+	_switch_tab(0)
+	_forget_review();_place.disabled=true
+	survey=row;_survey_angle=0;_content.hide();_survey_box.show()
+	_update_survey()
+
+func _stop_survey()->void:
+	if survey.is_empty():return
+	survey={};_survey_box.hide();_content.show()
+	site_preview_changed.emit({})
+
+func _update_survey()->void:
+	if survey.is_empty() or not _guard_binding():return
+	var c:=_ctx()
+	if not c.has("lat") or not c.has("lon"):
+		site_preview_changed.emit({});_survey_info.text="Waiting for site";return
+	var radius:=int(Art.RANGES[survey.id])
+	var homes:int=_authority.homes_in_radius(c.lat,c.lon,radius)
+	_survey_info.text="%s · Survey only\n%d m radius · %d operational homes\nTap or drag to compare sites. No service or construction."%[survey.name,radius,homes]
+	var swap:=_survey_angle in [90,270]
+	site_preview_changed.emit({"definition_id":survey.id,"lat":float(c.lat),"lon":float(c.lon),
+		"width_m":survey.site_depth_m if swap else survey.site_width_m,
+		"depth_m":survey.site_width_m if swap else survey.site_depth_m,
+		"orientation_deg":_survey_angle,"status":"pending"})
+
 func _process(delta:float)->void:
+	if not survey.is_empty():
+		_survey_timer+=delta
+		if _survey_timer>=.18:
+			_survey_timer=0.0;_update_survey()
+		return
 	if is_visible_in_tree() and _active_tab==1 and _binding_current() and _basket_panel.visible:
 		_basket_poll_elapsed+=delta
 		if _basket_poll_elapsed>=0.5:
@@ -619,6 +684,8 @@ func refresh_pending_site()->void:
 	if waiting_for_site_boundary():_refresh_site()
 
 func _refresh_site()->void:
+	if not survey.is_empty():
+		_update_survey();return
 	_review_total={};_review_hours=0;_review_plan_name=""
 	_refresh_site_impl()
 	_sync_review_card()
@@ -682,12 +749,18 @@ func _refresh_site_impl()->void:
 		site_preview_changed.emit({})
 	else:
 		site_preview_changed.emit({"definition_id":_current_def,"lat":float(ctx.lat),"lon":float(ctx.lon),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status})
+	_range_caption=""
+	var radius:=int(Art.RANGES.get(_current_def,0))
+	if radius>0 and _authority.has_method("homes_in_radius"):
+		var homes:int=_authority.homes_in_radius(key.lat,key.lon,radius)
+		_range_caption="%d m planning radius · %d homes"%[radius,homes]
 	var blockers:PackedStringArray=[]
 	for b in a.get("blockers",[]):blockers.append(str(b))
 	var cautions:PackedStringArray=[]
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
 	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	if not _range_caption.is_empty():_site_label.text+="\n"+_range_caption+" within straight-line range. Does not guarantee service."
 	if _material_rows.size()>1:
 		var chosen_name:String=str(plan.get("name","Original materials"))
 		_site_label.text+="\nMaterial plan: "+chosen_name+" (fixed when placed). First stage: "+_resources(stages[0].materials,true)
@@ -886,6 +959,7 @@ func _send(action:Dictionary)->void:
 	refresh()
 
 func _place_selected()->void:
+	if not survey.is_empty():return
 	if not _guard_binding() or _place.disabled:return
 	var c:=_site_context()
 	if not _review_matches(c):_review_changed();return
@@ -908,6 +982,7 @@ func _cancel_job()->void:_send({"action":"cancel_recipe","job_id":_current_job})
 
 func select_building_definition(id:String)->bool:
 	if not _guard_binding():return false
+	if is_instance_valid(catalog):catalog.hide()
 	# Programmatic selection by stable ID must not be hidden by a player's
 	# previously active filter (e.g. a link from the world guide).
 	_building_search.text=""
@@ -1048,4 +1123,7 @@ func _sync_review_card()->void:
 	if not _last_message.is_empty() and not _last_ok:
 		summary=_last_message+"\n"+summary
 		compact_summary=str(selected.get("name","Choose blueprint"))+"\nReview current site in Details."
+	if not _range_caption.is_empty() and not _preview_cancelled:
+		summary=_range_caption+"\n"+summary
+		compact_summary=_range_caption+"\n"+compact_summary.get_slice("\n",1)
 	_review_card.show_receipt({"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})

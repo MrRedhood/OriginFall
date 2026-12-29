@@ -697,6 +697,16 @@ func workstations()->Array:
 			out.append({"id":k,"definition_id":r.definition_id,"name":_defs[r.definition_id].name})
 	return out
 
+## Geographic planning query only. No service entitlement or resident data.
+func homes_in_radius(lat:float,lon:float,radius:int)->int:
+	if _world==null or not _coord_valid(lat,lon) or radius<=0 or radius>2000:return 0
+	var count:=0
+	for id in _records:
+		var row:Dictionary=_records[id]
+		if not is_operational(id) or _defs[row.definition_id].role!="shelter":continue
+		if _world.distance_m(lat,lon,row.lat,row.lon)<=radius:count+=1
+	return count
+
 func is_operational(id:String)->bool:
 	return _records.has(id) and _records[id].status=="complete" and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
 

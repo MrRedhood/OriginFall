@@ -121,7 +121,18 @@ func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,
 	_decorate(actions[1],"World guide","Guide","guide","WorldHUDGuide")
 	_decorate(actions[2],"Gather nearby","Gather","gather","WorldHUDGather")
 	_decorate(actions[3],"Cultivate","Cultivate","cultivate","WorldHUDCultivate")
-	ThemeFactory.apply_primary(actions[0])
+	var art=preload("res://game/ui/colony_art.gd")
+	var symbols:=["Craft","Guide","Gather","Food"]
+	for i in actions.size():
+		var action:Button=actions[i]
+		action.icon=art.icon(symbols[i])
+		var surface:=ThemeFactory.box(art.GOLD if i==0 else art.PAPER,Color("#458378"),24,6,2)
+		surface.shadow_size=3;surface.shadow_color=Color("#10272166")
+		action.add_theme_stylebox_override("normal",surface)
+		for state in ["hover","pressed","focus","hover_pressed"]:
+			action.add_theme_stylebox_override(state,ThemeFactory.box(Color("#abdfc6"),art.SEA,24,6,2))
+		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
+			action.add_theme_color_override(state,art.INK)
 	_advance_button=_new_button("Advance","Advance","advance","WorldHUDAdvance",_open_calendar)
 	_world_button=_new_button("World","World","world","WorldHUDWorldActions",_open_world)
 	_actions=[actions[0],actions[2],actions[1],actions[3],_clock,_advance_button,_world_button]
@@ -163,7 +174,7 @@ func _band(node_name:String)->Panel:
 	var band:=Panel.new();band.name=node_name
 	# Empty band space is UI chrome, not an accidental terrain pan target.
 	band.mouse_filter=Control.MOUSE_FILTER_STOP
-	var style:=ThemeFactory.box(Color("#152729f2"),Color("#52756c"),12,0,0)
+	var style:=ThemeFactory.box(Color("#163837cc") if node_name=="WorldHUDDock" else Color("#123a39ed"),Color("#659589"),18,0,0)
 	style.shadow_color=Color("#060e12aa");style.shadow_size=5
 	band.add_theme_stylebox_override("panel",style);_root.add_child(band);_root.move_child(band,0);return band
 
@@ -278,7 +289,24 @@ func configure_stocks(provider:Callable)->void:
 		name_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;name_label.mouse_filter=Control.MOUSE_FILTER_IGNORE;name_label.add_theme_color_override("font_color",ThemeFactory.MUTED);column.add_child(name_label);_stock_names[id]=name_label
 		var value:=Label.new();value.text="—";value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;value.clip_text=true;value.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;value.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		value.add_theme_color_override("font_color",GOLD);column.add_child(value);_stock_cells[id]=value
+		var symbol:=_stock_symbol(id)
+		value.draw.connect(func():
+			if value.size.x>value.get_theme_font("font").get_string_size(value.text,HORIZONTAL_ALIGNMENT_LEFT,-1,value.get_theme_font_size("font_size")).x+48:
+				value.draw_texture_rect(symbol,Rect2(1,(value.size.y-22)*.5,22,22),false))
 	_refresh_stocks();_last_style_key=Vector3.ZERO;_queue_layout()
+
+func _stock_symbol(id:String)->Texture2D:
+	var motifs:={
+		"maple_log":"<path fill='#ae653b' d='M3 14L14 3Q22 2 22 10L11 21Z'/><circle cx='7' cy='17' r='5' fill='#ffcd85'/><circle cx='7' cy='17' r='2' fill='#a26139'/>",
+		"oak_branch":"<path stroke='#efb268' stroke-width='3' d='M3 21L19 3M10 13L8 5M13 10L22 9'/><path fill='#aeca77' d='M8 7Q2 9 2 2Q8 1 8 7'/>",
+		"river_pebble":"<path fill='#8cadbc' d='M1 17L5 9L13 3L22 10V17L10 21Z'/><path fill='#e2eaed' d='M5 9L13 3L18 8L10 13Z'/>",
+		"common_reed_fiber":"<path stroke='#ffdb7d' stroke-width='3' d='M10 21L4 5M12 21V2M14 21L20 5'/><path stroke='#aa6839' stroke-width='3' d='M6 15H18'/>",
+		"hazelnut":"<path fill='#e49049' d='M4 8Q0 19 12 22Q23 18 20 8Z'/><path fill='#8ec577' d='M3 10L2 4L10 6L13 1L15 6L22 3L20 10Z'/>",
+		"rainwater":"<path fill='#67c5f6' d='M12 1Q-5 21 12 23Q29 21 12 1'/><path stroke='#eaffff' stroke-width='2' fill='none' d='M7 14Q7 18 11 19'/>"
+	}
+	var image:=Image.new()
+	image.load_svg_from_string("<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'>"+motifs[id]+"</svg>")
+	return ImageTexture.create_from_image(image)
 
 func _refresh_stocks()->void:
 	if not _stock_provider.is_valid() or not is_instance_valid(_stock_row):return

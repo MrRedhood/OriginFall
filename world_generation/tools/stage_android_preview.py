@@ -197,6 +197,8 @@ def manifest_icons(project):
 
 def source_paths(project):
     paths = [Path("project.godot"), Path("export_presets.cfg")]
+    if (project / "game/ui/colony_art.gd").is_file():
+        paths.append(Path("game/ui/buildings.webp"))
     for folder in [project, project / "game/scripts", project / "game/ui"]:
         if not folder.is_dir():continue
         for p in sorted(folder.iterdir()):
@@ -246,7 +248,7 @@ def validate_refs(source, paths, assets, overrides=None):
         text = ((overrides or {}).get(str(rel),source / rel)).read_text(encoding="utf-8")
         # Check static res:// filename literals; dynamically constructed dirs are
         # resolved by manifests above. Runtime file references cannot reach QA dirs.
-        for match in re.findall(r'res://([A-Za-z0-9._/-]+\.(?:gdshader|gd|tscn|tres|json|gz|glb|png|jpg|svg))(?=["\'])', text):
+        for match in re.findall(r'res://([A-Za-z0-9._/-]+\.(?:gdshader|gd|tscn|tres|json|gz|glb|png|jpg|webp|svg))(?=["\'])', text):
             if match not in allowed:
                 raise ValueError(f"Missing staged static reference {match} in {rel}")
 
