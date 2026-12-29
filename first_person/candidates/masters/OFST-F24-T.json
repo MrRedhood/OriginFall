@@ -1,0 +1,23 @@
+{
+  "id": "OFST-F24-T",
+  "age": 15,
+  "mesh_objects": 8,
+  "bones": 53,
+  "visible_skin_vertices": 7628,
+  "master_hair_strands": 5239,
+  "expression_keys": [
+    "Smile",
+    "Anger",
+    "Sadness",
+    "Blink",
+    "MouthOpen"
+  ],
+  "height_m": 1.412,
+  "actions": [
+    "OFST-F24-T_Idle",
+    "OFST-F24-T_Run",
+    "OFST-F24-T_Walk",
+    "OFST-F24-T_Wave"
+  ],
+  "state": "candidate; visual and GLB QA pending"
+}

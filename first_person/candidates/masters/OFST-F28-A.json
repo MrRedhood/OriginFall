@@ -1,0 +1,23 @@
+{
+  "id": "OFST-F28-A",
+  "age": 28,
+  "mesh_objects": 8,
+  "bones": 53,
+  "visible_skin_vertices": 8705,
+  "master_hair_strands": 5500,
+  "expression_keys": [
+    "Smile",
+    "Anger",
+    "Sadness",
+    "Blink",
+    "MouthOpen"
+  ],
+  "height_m": 1.7324,
+  "actions": [
+    "OFST-F28-A_Idle",
+    "OFST-F28-A_Run",
+    "OFST-F28-A_Walk",
+    "OFST-F28-A_Wave"
+  ],
+  "state": "candidate; visual and GLB QA pending"
+}

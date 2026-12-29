@@ -1,0 +1,23 @@
+{
+  "id": "OFST-OM-T",
+  "age": 15,
+  "mesh_objects": 15,
+  "bones": 53,
+  "visible_skin_vertices": 7642,
+  "master_hair_strands": 4290,
+  "expression_keys": [
+    "Smile",
+    "Anger",
+    "Sadness",
+    "Blink",
+    "MouthOpen"
+  ],
+  "height_m": 1.525,
+  "actions": [
+    "OFST-OM-T_Idle",
+    "OFST-OM-T_Run",
+    "OFST-OM-T_Walk",
+    "OFST-OM-T_Wave"
+  ],
+  "state": "candidate; visual and GLB QA pending"
+}
