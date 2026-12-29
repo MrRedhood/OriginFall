@@ -358,10 +358,19 @@
     },
     "FAU-000006": {
       "priority": 44,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "FAU-000006_FP_MASTER",
       "scope": "Grey wolf; 42000 master fibres, 1500/300 runtime ruff/tail fibres, original 23 bones/15 clips; verified repaired HQ weight transfer",
-      "evidence": "docs/first_person/verification/WOLF_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/WOLF_FP_QA_20261230.json",
+      "published_commit": "eb2a178ef39663b8c243de3ad396d21e71073d82",
+      "workflow_run": 52604099855
+    },
+    "PAN-000049": {
+      "priority": 45,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000049_FP_MASTER",
+      "scope": "Domestic floppy-ear short-coat dog; 30000 authoring fibres, 800/160 runtime short ruff/tail fibres; original 23 bones/15 clips",
+      "evidence": "docs/first_person/verification/DOG_FP_QA_20261230.json"
     }
   }
 }
