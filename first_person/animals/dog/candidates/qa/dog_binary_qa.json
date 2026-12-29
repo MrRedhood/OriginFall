@@ -1,0 +1,125 @@
+[
+  {
+    "id": "PAN-000049_FP_R0",
+    "triangles": 19264,
+    "vertices": 16730,
+    "degenerate_triangles": 0,
+    "joint_count": 23,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "sniff_walk": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "groom": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "social_rub": 3.0,
+      "howl_pose": 3.0,
+      "leap": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "bounds": [
+      [
+        -0.1583,
+        -0.00967,
+        -0.75999
+      ],
+      [
+        0.15794,
+        0.77116,
+        0.83035
+      ]
+    ],
+    "max_texture_px": 2048,
+    "texture_bytes": 8662319,
+    "bytes": 10401728,
+    "sha256": "41654fbec5e2135f323d2830378b20fd7c9dde04ae2a22b62ebcef09ac6c95ce"
+  },
+  {
+    "id": "PAN-000049_FP_R1",
+    "triangles": 6244,
+    "vertices": 5614,
+    "degenerate_triangles": 0,
+    "joint_count": 23,
+    "max_weight_sum_error": 1.1920928955078125e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "sniff_walk": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "groom": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "social_rub": 3.0,
+      "howl_pose": 3.0,
+      "leap": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "bounds": [
+      [
+        -0.15822,
+        -0.0101,
+        -0.76513
+      ],
+      [
+        0.15722,
+        0.77131,
+        0.83095
+      ]
+    ],
+    "max_texture_px": 1024,
+    "texture_bytes": 3093692,
+    "bytes": 4073912,
+    "sha256": "4a07c7c62b6249cdd23144ff98deae5afcb85e77d9c4f9b5c0b570a4acafd939"
+  },
+  {
+    "id": "PAN-000049_FP_R2",
+    "triangles": 1187,
+    "vertices": 1301,
+    "degenerate_triangles": 0,
+    "joint_count": 23,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "sniff_walk": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "groom": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "social_rub": 3.0,
+      "howl_pose": 3.0,
+      "leap": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "bounds": [
+      [
+        -0.15764,
+        -0.00882,
+        -0.76032
+      ],
+      [
+        0.15861,
+        0.77182,
+        0.82974
+      ]
+    ],
+    "max_texture_px": 512,
+    "texture_bytes": 697441,
+    "bytes": 1303900,
+    "sha256": "477e9914787fa8d9b6882426d45ffb80a080f435ec22e5ea68ec260c8b45727f"
+  }
+]
