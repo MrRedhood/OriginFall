@@ -267,7 +267,7 @@ func show_play() -> void:
 	var new_card:=_card(primary_modes,true)
 	_tag(new_card,"01  /  PLANET SANDBOX",TEAL)
 	new_card.add_child(_label("Independent planet",24))
-	new_card.add_child(_label("Explore the seeded 10 trillion km² planet; build, gather and craft with the local workshop.",18,MUTED))
+	new_card.add_child(_label("Start with 30 settlers around a campfire. Build shelters, gather supplies and unlock new ages.",18,MUTED))
 	seed_editor=LineEdit.new()
 	seed_editor.name="WorldSeed"
 	seed_editor.placeholder_text="World seed (blank = random)"

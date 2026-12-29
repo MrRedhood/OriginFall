@@ -81,7 +81,7 @@ func run()->void:
 	var raw:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 	var preceding:Dictionary=routes.expand_road(routes.expand(preload("res://game/scripts/campus_catalog.gd").expand(raw)))
-	ck(preceding.records.size()==112 and old.definitions.records.slice(0,112)==preceding.records and old.definitions.records.size()==115,"Exact old 112 runtime records and three appended independent workplaces")
+	ck(preceding.records.size()==112 and old.definitions.records.slice(0,112)==preceding.records and old.definitions.records.size()==118 and old.definitions.records.slice(112,115)==Early.data().records+preload("res://game/scripts/river_workplace_catalog.gd").data().records,"Exact old 112 runtime records and three appended independent workplaces")
 	# Recreate the exact preceding runtime catalog under the actual old recipe
 	# data; no invented building or stock fixture.
 	old.definitions=preceding
@@ -130,7 +130,7 @@ func run()->void:
 	var old_state:Dictionary=old.snapshot(ecology)
 	var saved_path:="user://early_workplaces_500_old.json"
 	ck(old.save(ecology,saved_path),"Actual old expanded world saved")
-	var s=Session.new();ck(s.configure(w),"Current 522/115 owner")
+	var s=Session.new();ck(s.configure(w),"Current 522/118 owner")
 	var resumed:Dictionary=s.restore_file(saved_path)
 	ck(not resumed.is_empty() and s.construction.catalog_fingerprint()!=old_building_hash and s.production.job(pending.job_id).status=="running","Actual old expanded 112 fingerprint and 500 recipe pending work migrate")
 	if resumed.is_empty():quit(1);return

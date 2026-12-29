@@ -2,6 +2,7 @@ class_name OriginFallAssetProfiles
 extends RefCounted
 ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
 ## Load at most three group_ids; do not eagerly load all art or metadata.
+const Civic=preload("res://game/scripts/civic_catalog.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -64,6 +65,14 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and asset_id in Civic.IDS and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
+		var civic:Dictionary=construction_catalog.definition(asset_id)
+		if civic.get("pack_file")==Civic.PACK:
+			result["profile_construction_scope"]="staged_construction"
+			result["use"]=civic.notes
+			result["find"]="Choose drained ground with a slope of at most %d°."%civic.max_slope_deg
+			result["acquire"]="Open Build → Services in the %s era. Supply each stage and assign a crew."%civic.era
+			result["status"]="Construction and maintenance available. Range shows nearby homes."
 	if not result.is_empty() and (asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
 		var built:Dictionary=construction_catalog.definition(asset_id)
 		if built.get("pack_file")==EarlyWorkplaces.PACK and built.get("site_rule")=="forest_edge":

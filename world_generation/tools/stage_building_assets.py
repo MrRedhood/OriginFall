@@ -50,6 +50,10 @@ def main():
     early=load_early_workplaces(project)
     river=load_river_workplace(project)
     extensions=early["visual_manifest"]["packs"]+river["visual_manifest"]["packs"]
+    civic=json.loads((project/'game/data/civic_buildings.json').read_text())["pack"]
+    if civic["sha256"]!="ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b":
+        raise RuntimeError("Unrecognized civic pack")
+    extensions.append(civic)
     for row in extensions:
         if row["file"] in expected:raise RuntimeError("Early workplace pack name collides with canonical assets")
         expected[row["file"]]={"path":row["repository_path"],"ids":set(row["model_ids"]),"meshes":set(row["mesh_names"])}

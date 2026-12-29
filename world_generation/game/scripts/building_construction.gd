@@ -21,7 +21,34 @@ const MAX_VIEW_ROWS:=48
 var _occupied_cells:Dictionary={}
 var _occupation_rank:=0
 var _path_layout_revision:=0 # derived read-only snap-cache invalidation; never persisted
-const MAX_CREW := 16
+const MAX_CREW := 16 # per project
+const MAX_WORKFORCE := 30
+var camp_center:Array=[]
+
+func finished_structures()->int:
+	var count:=0
+	for r in _records.values():
+		if r.status in ["complete","repairing"] and not Footpath.is_route(str(r.definition_id)):count+=1
+	return count
+
+func assign_camp(point:Array)->void:
+	camp_center=point.duplicate()
+	_crew_total=MAX_WORKFORCE
+
+func resident_sites()->Array:
+	var sites:Array=[]
+	for r in _records.values():
+		if r.status in ["planned","building","repairing"]:
+			var radius:=_radius(_defs[r.definition_id])+.85
+			for i in int(r.crew):sites.append({"point":[r.lat,r.lon],"radius":radius})
+	for jid in _stock.active_jobs():
+		var job:Dictionary=_stock.job(jid)
+		var b:Dictionary=_records.get(job.station_instance,{})
+		if not b.is_empty() and is_operational(b.id):
+			var radius:=_radius(_defs[b.definition_id])+.85
+			for i in int(job.workers):sites.append({"point":[b.lat,b.lon],"radius":radius})
+	return sites
+
 const HOURS_PER_DAY := 8
 const MAX_ADVANCE_DAYS := 3660
 const MIN_OPERATIONAL_CONDITION := 3000
@@ -73,7 +100,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_daily_workforce=null
 	_district_tick_target=-1
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
-	_records={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	camp_center=[];_records={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
 	_site_clearance_required=false
 	_site_clearance=Callable()
@@ -376,7 +403,11 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 	if not is_finite(float(sample.get("height",INF))):blockers.append("invalid terrain elevation")
 	if bool(site.get("submerged",true)):blockers.append("footprint crosses water")
 	if not is_finite(float(site.get("slope_degrees",INF))) or float(site.get("slope_degrees",INF))<0 or float(site.get("slope_degrees",INF))>float(d.max_slope_deg):blockers.append("slope exceeds "+str(d.max_slope_deg)+" degrees")
-	if ERA_ORDER.find(era)<ERA_ORDER.find(str(d.era)):blockers.append("requires "+str(d.era))
+	var needed:String=d.era
+	if not camp_center.is_empty():
+		needed=preload("res://game/scripts/settler_camp.gd").required(d,ERA_ORDER)
+		if _world.distance_m(lat,lon,camp_center[0],camp_center[1])<radius+1.5:blockers.append("Keep the campfire clear")
+	if ERA_ORDER.find(era)<ERA_ORDER.find(needed):blockers.append("requires "+needed)
 	for t in d.techs:
 		if t not in techs:blockers.append("requires technology "+str(t))
 	var moisture:=float(site.get("max_moisture",sample.get("soil_moisture",sample.get("moisture",0.5))))
@@ -891,7 +922,7 @@ func restore(data:Dictionary)->bool:
 	if not data.get("calendar_enabled",null) is bool or not _whole(data.get("calendar_offset",null)):return false
 	for k in ["day","serial","crew_capacity","recipe_serial"]:
 		if not _whole(data.get(k,null)):return false
-	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>MAX_CREW:return false
+	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>(MAX_CREW if camp_center.is_empty() else MAX_WORKFORCE):return false
 	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
 	var records:Dictionary={}
 	var day:=int(data.day);var used_crew:=0;var seen_plans:=false
@@ -1225,4 +1256,3 @@ func follow_calendar(district:RefCounted)->bool:
 		return false
 	_daily_workforce=weakref(district)
 	return true
-

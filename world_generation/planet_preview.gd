@@ -99,6 +99,9 @@ var workshop
 var construction_panel
 var build_catalog
 var building_presenter
+const SettlerView=preload("res://game/scripts/settler_view.gd")
+var settler_view:SettlerView
+var settler_refresh:=0.0
 var workshop_status:Label
 var workshop_button:Button
 var workshop_save:=""
@@ -210,6 +213,7 @@ func _ready()->void:
 	Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 	profile_catalog=Profiles.new(ProductionCatalog.new())
 	building_presenter=BuildingPresenter.new();add_child(building_presenter)
+	settler_view=SettlerView.new();add_child(settler_view)
 	cultivation_projection=CultivationProjection.new();add_child(cultivation_projection)
 	construction_panel=ConstructionPanel.new();root.add_child(construction_panel)
 	construction_panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
@@ -233,6 +237,11 @@ func _ready()->void:
 	construction_panel.visibility_changed.connect(func():
 		if not construction_panel.visible:site_footprint.clear())
 	workshop_button=Button.new();workshop_button.text="Build & craft";workshop_button.position=Vector2(18,144);workshop_button.custom_minimum_size=Vector2(125,40);root.add_child(workshop_button);workshop_button.pressed.connect(_toggle_workshop)
+	build_catalog.build_toggle=workshop_button
+	build_catalog.camp_requested.connect(func():
+		if worker!=null or workshop==null or workshop.camp==null:return
+		zoom=38
+		_jump(workshop.camp.point[0],workshop.camp.point[1]))
 	workshop_status=Label.new();workshop_status.position=Vector2(445,153);workshop_status.add_theme_color_override("font_outline_color",UITheme.OUTLINE);workshop_status.add_theme_constant_override("outline_size",5);root.add_child(workshop_status)
 	var world_icon_source=ResourceVisuals.new()
 	recipe_book=RecipeBook.new(world_icon_source);root.add_child(recipe_book)
@@ -329,6 +338,7 @@ func _initial_focus()->void:
 	# Deterministically choose an actual eligible wooded habitat, not merely a
 	# macro biome label. This gives the living preview an honest tree fixture.
 	var found:=false
+	var settle:bool=not requested_restore and not _development_fixture_mode and workshop!=null and workshop.ready
 	for i in range(world.environment.provinces.size()):
 		if world.environment.provinces[i] not in [6,42,44]:continue
 		var p:=world.center(Vector2i(i%World.WIDTH,i/World.WIDTH))
@@ -340,8 +350,19 @@ func _initial_focus()->void:
 			var id:="PLT-%06d"%int(plant_id)
 			if vegetation_bindings.get(id,{}).get("can_fell",false):trees=true;break
 		if trees:
+			if settle and not workshop.found_camp(p[0],p[1]):continue
+			if settle:zoom=38
 			_jump(p[0],p[1]);found=true;break
-	if not found:_jump(.18,.4)
+	if not found:
+		if settle:
+			for i in 256:
+				var at:=int(i*world.environment.provinces.size()/256)
+				var cell:=world.center(Vector2i(at%World.WIDTH,at/World.WIDTH))
+				if workshop.found_camp(cell[0],cell[1]):
+					zoom=38
+					_jump(cell[0],cell[1])
+					return
+		_jump(.18,.4)
 
 func _toggle_map()->void:
 	_camera_gestures.reset()
@@ -387,6 +408,7 @@ func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
 	# Mesh resource caches are bounded to the current biome; no global asset residency.
 	meshes.clear();pack_cache.clear();wind_cache.clear()
 	world.set_anchor(lat,lon);target=Vector3.ZERO
+	settler_refresh=0.0
 	TerrainPresentation.apply_anchor(material,world.world_seed,lat,lon,World.RADIUS_M)
 	if living!=null:living.focus(world,lat,lon)
 	_update_camera();_schedule()
@@ -462,6 +484,10 @@ func _process(_delta:float)->void:
 	_update_solar()
 	if living!=null and life_label!=null:life_label.text=living.status_text()
 	_process_workshop()
+	settler_refresh-=_delta
+	if worker==null and settler_view!=null and workshop!=null and workshop.ready and settler_refresh<=0:
+		settler_refresh=.35
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0)
 	_update_vegetation_motion()
 	if worker!=null:
 		if not worker.is_alive():
@@ -982,6 +1008,7 @@ func _flush_camera_input()->void:
 
 func _setup_workshop()->void:
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
+	if settler_view!=null:settler_view.reset()
 	workshop=IndependentSession.new(_development_fixture_mode)
 	if not workshop.configure(world,profile_catalog.production_catalog):return
 	workshop.set_site_read_guard(func():return living!=null and living.focus_job==null and living.ready_for_life and living.world==world and living._at_boundary() and workshop.synchronized(_current_game_day()))
@@ -1245,6 +1272,8 @@ func _process_workshop()->void:
 	elif cultivation_panel!=null and cultivation_panel.visible and cultivation_panel.boundary_ready!=(living._at_boundary() and workshop.synchronized(d)):cultivation_panel.refresh()
 	if workshop_status!=null and workshop.last_error.is_empty():
 		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
+		if workshop.camp!=null:
+			workshop_status.text="%s  •  %d settlers  •  %d buildings"%[workshop.current_era(),workshop.camp.residents.size(),workshop.camp.completed]
 		if auto_graphics.enabled():workshop_status.text+="  •  "+auto_graphics.label()
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}

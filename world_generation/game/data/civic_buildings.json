@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "PBL-000039",
+      "name": "General Hospital",
+      "era": "Industrial",
+      "width_m": 21,
+      "depth_m": 17,
+      "site_width_m": 21,
+      "site_depth_m": 17,
+      "role": "civic",
+      "capacity": 24,
+      "max_slope_deg": 5,
+      "site_rule": "drained",
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "stages": [
+        {
+          "name": "Drainage and foundations",
+          "labor_hours": 144,
+          "materials": {
+            "river_gravel": 24,
+            "cut_limestone_block": 30
+          }
+        },
+        {
+          "name": "Ward blocks and roof",
+          "labor_hours": 288,
+          "materials": {
+            "fired_brick": 64,
+            "lime_mortar": 22,
+            "roof_tile": 30
+          }
+        },
+        {
+          "name": "Windows and entrance",
+          "labor_hours": 112,
+          "materials": {
+            "glass_pane": 16,
+            "oak_plank": 18
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 5,
+        "glass_pane": 2
+      },
+      "wear_per_day": 4,
+      "workstation_tags": [],
+      "asset_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "pack_file": "Priority_Civic_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "notes": "Planning coverage counts nearby operational homes. Treatment and staffing are not simulated."
+    },
+    {
+      "id": "PBL-000040",
+      "name": "Ambulance Depot",
+      "era": "Modern",
+      "width_m": 12,
+      "depth_m": 9,
+      "site_width_m": 12,
+      "site_depth_m": 9,
+      "role": "civic",
+      "capacity": 6,
+      "max_slope_deg": 5,
+      "site_rule": "drained",
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ],
+      "stages": [
+        {
+          "name": "Level vehicle apron",
+          "labor_hours": 56,
+          "materials": {
+            "river_gravel": 22,
+            "cut_limestone_block": 12
+          }
+        },
+        {
+          "name": "Service bays",
+          "labor_hours": 118,
+          "materials": {
+            "fired_brick": 22,
+            "timber_beam": 8,
+            "roof_tile": 12
+          }
+        },
+        {
+          "name": "Bay doors and glazing",
+          "labor_hours": 48,
+          "materials": {
+            "oak_plank": 12,
+            "glass_pane": 4
+          }
+        }
+      ],
+      "maintenance": {
+        "oak_plank": 3,
+        "roof_tile": 2
+      },
+      "wear_per_day": 5,
+      "workstation_tags": [],
+      "asset_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "pack_file": "Priority_Civic_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "notes": "The coverage estimate excludes vehicle dispatch and travel time."
+    },
+    {
+      "id": "PBL-000045",
+      "name": "Schoolhouse",
+      "era": "Classical",
+      "width_m": 12,
+      "depth_m": 11,
+      "site_width_m": 12,
+      "site_depth_m": 11,
+      "role": "civic",
+      "capacity": 20,
+      "max_slope_deg": 8,
+      "site_rule": "drained",
+      "techs": [
+        "masonry"
+      ],
+      "stages": [
+        {
+          "name": "Footings",
+          "labor_hours": 48,
+          "materials": {
+            "river_pebble": 18,
+            "alluvial_clay": 10
+          }
+        },
+        {
+          "name": "Classroom walls",
+          "labor_hours": 92,
+          "materials": {
+            "fired_brick": 26,
+            "lime_mortar": 8
+          }
+        },
+        {
+          "name": "Roof and benches",
+          "labor_hours": 56,
+          "materials": {
+            "roof_tile": 18,
+            "oak_branch": 12
+          }
+        }
+      ],
+      "maintenance": {
+        "fired_brick": 2,
+        "roof_tile": 3
+      },
+      "wear_per_day": 5,
+      "workstation_tags": [],
+      "asset_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "pack_file": "Priority_Civic_003.glb",
+      "mesh_roles": {
+        "complete": "R1",
+        "near": "R0",
+        "far": "R2",
+        "construction": "R2",
+        "damaged": "R1"
+      },
+      "state_mesh_proxy": true,
+      "notes": "The coverage estimate counts nearby homes. Enrollment and teaching are not simulated."
+    }
+  ],
+  "pack": {
+    "file": "Priority_Civic_003.glb",
+    "repository_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+    "path": "res://game/building_assets/Priority_Civic_003.glb",
+    "bytes": 1690368,
+    "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+    "git_blob_sha1": "482adce4b8c638b7b24ea8cca88a6ac429f8c86b",
+    "model_ids": [
+      "PBL-000039",
+      "PBL-000040",
+      "PBL-000045"
+    ],
+    "mesh_names": [
+      "PBL-000039_R0",
+      "PBL-000039_R1",
+      "PBL-000039_R2",
+      "PBL-000040_R0",
+      "PBL-000040_R1",
+      "PBL-000040_R2",
+      "PBL-000045_R0",
+      "PBL-000045_R1",
+      "PBL-000045_R2"
+    ]
+  }
+}

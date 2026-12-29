@@ -3,8 +3,19 @@ extends ColorRect
 const Art=preload("res://game/ui/colony_art.gd")
 const Palette=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const Camp=preload("res://game/scripts/settler_camp.gd")
+const Construction=preload("res://game/scripts/building_construction.gd")
+var build_toggle:Button
+var locked:Dictionary={}
+var requirements:Dictionary={}
+var progress_key:Array=[]
+var milestone:=""
+var rows:=1
+var tile_height:=112.0
 const GROUPS=["All","Homes","Food","Stores","Craft","Water","Services","Roads","Research"]
 signal preview_requested(id:String)
+signal camp_requested
+var home:Button
 var workshop:Control
 var frame:PanelContainer
 var search:LineEdit
@@ -30,6 +41,7 @@ class Tile extends Button:
 	var picture:Texture2D
 	var data:Dictionary
 	var caption_size:=14
+	var restricted:=false
 	func _draw()->void:
 		var font:=get_theme_font("font")
 		var line:=font.get_height(caption_size)
@@ -37,9 +49,12 @@ class Tile extends Button:
 		var factor:=minf((size.x-12)/picture.get_width(),h/picture.get_height())
 		var extent:=picture.get_size()*factor
 		draw_texture_rect(picture,Rect2(Vector2((size.x-extent.x)*.5,4+(h-extent.y)*.5),extent),false)
-		if Art.SURVEY_MESH.has(data.id):
+		if data.get("survey_only",false):
 			draw_rect(Rect2(3,3,64,22),Color("#194e51"))
 			draw_string(font,Vector2(5,19),"Survey",HORIZONTAL_ALIGNMENT_CENTER,59,13,Color.WHITE)
+		elif restricted:
+			draw_rect(Rect2(3,3,65,22),Color("#563f37"))
+			draw_string(font,Vector2(5,19),"Locked",HORIZONTAL_ALIGNMENT_CENTER,60,13,Color.WHITE)
 		var tint:=Color("#f4c477") if button_pressed else Color("#cce2d1")
 		draw_rect(Rect2(2,h+6,size.x-4,size.y-h-8),tint)
 		var caption:=str(data.name).trim_suffix(" exterior")
@@ -82,6 +97,12 @@ func configure(parent:Control,owner:Control)->void:
 	search=LineEdit.new();search.placeholder_text="Find a building";search.clear_button_enabled=true
 	search.size_flags_horizontal=SIZE_EXPAND_FILL;bar.add_child(search)
 	search.text_changed.connect(func(_s):_populate())
+	home=_button(bar,"Camp",func():
+		if _valid_owner():
+			_dismiss()
+			camp_requested.emit())
+	home.tooltip_text="Return to the campfire"
+	home.hide()
 	for i in range(1,4):
 		var button:=_button(bar,["","Projects","Craft","Stock"][i],_manage.bind(i))
 		button.tooltip_text="Open "+button.text
@@ -92,9 +113,9 @@ func configure(parent:Control,owner:Control)->void:
 		tab.icon=Art.icon(key);tab.tooltip_text=key;tab.toggle_mode=true
 		tab.size_flags_horizontal=SIZE_EXPAND_FILL;tabs.append(tab)
 	var body:=HBoxContainer.new();body.size_flags_vertical=SIZE_EXPAND_FILL;col.add_child(body)
-	scroll=ScrollContainer.new();scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	scroll=ScrollContainer.new();scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	scroll.size_flags_horizontal=SIZE_EXPAND_FILL;scroll.scroll_deadzone=10;body.add_child(scroll)
-	grid=GridContainer.new();grid.size_flags_horizontal=SIZE_EXPAND_FILL;scroll.add_child(grid)
+	grid=GridContainer.new();scroll.add_child(grid)
 	grid.add_theme_constant_override("h_separation",7);grid.add_theme_constant_override("v_separation",7)
 	side=VBoxContainer.new();body.add_child(side)
 	hero=TextureRect.new();hero.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;hero.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;side.add_child(hero)
@@ -106,10 +127,19 @@ func configure(parent:Control,owner:Control)->void:
 		if not workshop.visible:hide())
 	hide()
 
+# Leave the original HUD Build toggle usable while the catalog is open.
+func _has_point(at:Vector2)->bool:
+	if is_instance_valid(build_toggle) and build_toggle.is_visible_in_tree():
+		if build_toggle.get_global_rect().has_point(get_global_transform()*at):return false
+	return Rect2(Vector2.ZERO,size).has_point(at)
+
 func _layout()->void:
 	if not visible or not is_inside_tree():return
 	var edge:=Geometry.safe_edges(self,Vector4(8,8,8,8))
 	var avail:=size-Vector2(edge.x+edge.z,edge.y+edge.w)
+	if is_instance_valid(build_toggle) and build_toggle.is_visible_in_tree():
+		var room:=build_toggle.get_global_rect().position.y-edge.y-6
+		if room>=290:avail.y=minf(avail.y,room)
 	var scale:=maxf(.4,Geometry.screen_from_local(self).y.length())
 	touch=clampf(48.0/scale,48,92);font_size=clampi(roundi(14/scale),16,26)
 	var bounds:=Vector2(minf(1240,avail.x),minf(800,avail.y))
@@ -126,12 +156,29 @@ func _layout()->void:
 	hero.visible=bounds.y>touch*3+240
 	hero.custom_minimum_size.y=clampf(bounds.y*.22,90,175) if hero.visible else 0.0
 	info.add_theme_font_size_override("normal_font_size",font_size)
-	grid.columns=clampi(int((bounds.x-side.custom_minimum_size.x-55)/maxf(117,font_size*7.6)),2,5)
+	var space:=maxf(104,bounds.y-2*touch-76)
+	rows=clampi(int(space/(maxf(128,font_size*7.5)+7)),1,3)
+	tile_height=minf(218,floorf((space+7)/rows)-7)
+	_arrange()
 	for tile in grid.get_children():_size_tile(tile)
+
+# GridContainer fills across. Transpose the visual order so a horizontal
+# swipe reaches all available sites before the first locked column.
+func _arrange()->void:
+	var tiles:=grid.get_children()
+	grid.columns=maxi(1,ceili(float(tiles.size())/rows))
+	tiles.sort_custom(func(a,b):return a.get_meta("rank")<b.get_meta("rank"))
+	var pos:=0
+	for row in rows:
+		for col in grid.columns:
+			var i:=col*rows+row
+			if i<tiles.size():
+				grid.move_child(tiles[i],pos)
+				pos+=1
 
 func _size_tile(tile:Tile)->void:
 	tile.caption_size=font_size-2
-	tile.custom_minimum_size=Vector2(0,maxf(112,font_size*7.9))
+	tile.custom_minimum_size=Vector2(maxf(136,font_size*8.0),tile_height)
 	tile.queue_redraw()
 
 func open()->void:
@@ -139,8 +186,34 @@ func open()->void:
 	owner_revision=workshop._binding_revision;owner_id=workshop._authority.get_instance_id()
 	entries=workshop._authority.definitions()
 	search.release_focus()
-	if workshop._authority.has_method("homes_in_radius"):entries.append_array(Art.SURVEYS)
-	show();move_to_front();_layout();_populate()
+	show();move_to_front();_layout();_refresh_access(true)
+
+func _refresh_access(force:bool=false)->void:
+	var c:Dictionary=workshop._ctx()
+	milestone=c.get("milestone","")
+	var key:=[c.get("camp",false),c.get("era","Stone Age"),c.get("techs",[])]
+	if not force and key==progress_key:return
+	progress_key=key.duplicate(true)
+	home.visible=bool(key[0])
+	locked.clear();requirements.clear()
+	var ready:Array=[]
+	var future:Array=[]
+	var surveys:Array=[]
+	for d in entries:
+		var age:String=Camp.required(d,Construction.ERA_ORDER) if key[0] else d.era
+		requirements[d.id]=age
+		var reasons:=PackedStringArray()
+		if Construction.ERA_ORDER.find(key[1])<Construction.ERA_ORDER.find(age):reasons.append(age)
+		for tech in d.techs:
+			if tech not in key[2]:reasons.append(tech)
+		d["survey_only"]=not reasons.is_empty() and Art.SURVEY_MESH.has(d.id)
+		if d.survey_only:surveys.append(d)
+		elif reasons.is_empty():ready.append(d)
+		else:
+			locked[d.id]=", ".join(reasons)
+			future.append(d)
+	entries=ready+future+surveys
+	_populate()
 
 func _valid_owner()->bool:
 	return workshop._binding_current() and owner_id==workshop._authority.get_instance_id() and owner_revision==workshop._binding_revision
@@ -150,6 +223,7 @@ func _process(_delta:float)->void:
 	if not _valid_owner():hide();return
 	if Time.get_ticks_msec()-last_poll>600:
 		last_poll=Time.get_ticks_msec()
+		_refresh_access()
 		_describe()
 
 func _filter(key:String)->void:
@@ -168,41 +242,53 @@ func _populate()->void:
 	for d in entries:
 		var kind:=Art.category(d)
 		if group!="All" and group!=kind:continue
-		var words:="%s %s %s %s"%[d.name,d.era,d.id,kind]
+		var words:="%s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind]
 		if d.id=="BLD-910003":words+=" clinic health"
 		if not query.is_empty() and not words.to_lower().contains(query):continue
-		var tile:=Tile.new();tile.data=d;tile.picture=Art.picture(d.id)
+		var tile:=Tile.new();tile.data=d;tile.restricted=locked.has(d.id);tile.picture=Art.picture(d.id)
 		if tile.picture==null:tile.picture=Art.icon(kind)
 		tile.tooltip_text=d.name;tile.toggle_mode=true;tile.size_flags_horizontal=SIZE_EXPAND_FILL
 		tile.add_theme_stylebox_override("normal",normal)
 		for state in ["pressed","hover","hover_pressed","focus"]:tile.add_theme_stylebox_override(state,active)
+		tile.set_meta("rank",grid.get_child_count())
 		grid.add_child(tile);_size_tile(tile)
 		tile.pressed.connect(_pick.bind(tile))
 		if chosen==null or d.id==selection.get("id",""):chosen=tile
-	scroll.scroll_vertical=0
-	if chosen!=null:_pick(chosen)
+	_arrange()
+	scroll.scroll_horizontal=0
+	if chosen!=null:
+		_pick(chosen)
+		_reveal.call_deferred(weakref(chosen))
 	else:
 		selection={};hero.texture=null;preview.disabled=true;info.text="No buildings found. Try another category or search."
+
+func _reveal(ref:WeakRef)->void:
+	var tile=ref.get_ref()
+	if is_instance_valid(tile) and tile.get_parent()==grid:scroll.ensure_control_visible(tile)
 
 func _pick(tile:Tile)->void:
 	selection=tile.data;hero.texture=tile.picture
 	for other in grid.get_children():
 		other.set_pressed_no_signal(other==tile);other.queue_redraw()
-	preview.text="Survey range" if Art.SURVEY_MESH.has(selection.id) else "Preview site"
-	preview.disabled=false;info.scroll_to_line(0);_describe()
+	preview.text="Survey range" if selection.survey_only else "Preview site"
+	preview.disabled=locked.has(selection.id) and progress_key[0]
+	if preview.disabled:preview.text="Locked"
+	info.scroll_to_line(0);_describe()
 
 func _describe()->void:
 	if selection.is_empty() or not _valid_owner():return
 	var d:=selection
-	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),d.era],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
+	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
 	var radius:=int(Art.RANGES.get(d.id,0))
 	if radius>0:rows.append("Planning radius  %d m"%radius)
-	if Art.SURVEY_MESH.has(d.id):
-		rows.append("\nSurvey only")
+	if d.survey_only:
+		rows.append("\nSurvey only · Build in "+d.era)
 		rows.append("Compare nearby homes by straight-line distance. Construction and services are unavailable.")
 		var message:="\n".join(rows)
 		if info.text!=message:info.text=message
 		return
+	if locked.has(d.id):rows.append("Locked · "+locked[d.id])
+	if not milestone.is_empty():rows.append("Next · "+milestone)
 	if d.capacity>0:rows.append("Capacity  %d"%d.capacity)
 	if not d.techs.is_empty():rows.append("Requires  "+", ".join(d.techs))
 	var total:Dictionary={}
@@ -220,9 +306,9 @@ func _describe()->void:
 	if info.text!=body:info.text=body
 
 func _preview()->void:
-	if selection.is_empty() or not _valid_owner():return
+	if selection.is_empty() or not _valid_owner() or preview.disabled:return
 	var id:=str(selection.id)
-	if Art.SURVEY_MESH.has(id):
+	if selection.survey_only:
 		hide();workshop.start_survey(selection);preview_requested.emit(id);return
 	if workshop._current_def==id and workshop._current_material_plan!="standard":
 		# The catalog quotes standard materials. Never silently carry an

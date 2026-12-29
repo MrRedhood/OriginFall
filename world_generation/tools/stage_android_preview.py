@@ -165,6 +165,11 @@ def manifest_assets(project):
     early=load_early_workplaces(project)
     river=load_river_workplace(project)
     extensions=early["visual_manifest"]["packs"]+river["visual_manifest"]["packs"]
+    civic = read_json(project / "game/data/civic_buildings.json")["pack"]
+    if (civic["repository_path"] != "assets/runtime/buildings/priority/Priority_Civic_003.glb"
+            or civic["sha256"] != "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b"):
+        raise ValueError("Unrecognized civic building pack")
+    extensions.append(civic)
     for row in extensions:
         if row["file"] in campus_files or row["repository_path"] in expected_packs:
             raise ValueError("Early workplace pack collision")
@@ -176,6 +181,25 @@ def manifest_assets(project):
         if row["path"] != "res://" + target:
             raise ValueError("Building runtime binding mismatch")
         add(str(p), target, row["sha256"], row["bytes"])
+    # Independent worlds use just the six adult human R1 rigs. The
+    # integrated stage can reuse the identical hash-checked files.
+    registry = read_json(project / "game/data/citizen_visual_registry.json")
+    adults = set()
+    for actor in registry["archetypes"]:
+        if actor["species_id"] != "SPC-000001" or actor["stage"] != "adult":
+            continue
+        lod = actor["lods"]["R1"]
+        name = actor["id"] + ".glb"
+        target = "citizen_assets/SPC-000001/" + name
+        if (not re.fullmatch(r"CIT-SPC-000001-adult-(?:male|female)-[0-9]{2}\.glb", name)
+                or lod["repo_path"] != "assets/runtime/citizens/SPC-000001/" + name
+                or lod["path"] != "res://" + target or not lod["sha256"]
+                or not 0 < lod["bytes"] <= 2 * 1024**2 or name in adults):
+            raise ValueError("Invalid adult settler binding")
+        adults.add(name)
+        add(lod["repo_path"], target, lod["sha256"], lod["bytes"])
+    if len(adults) != 6:
+        raise ValueError("Review changed adult population asset budget")
     if len(assets) > MAX_ASSET_PACKS:
         raise ValueError("Asset pack budget exceeded; deliberate release review required")
     return sorted(assets.values(), key=lambda x: x["target"])

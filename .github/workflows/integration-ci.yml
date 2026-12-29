@@ -167,7 +167,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ground-optics-xdg/"{data,config,cache} "$RUNNER_TEMP/integration-reports"
           export XDG_DATA_HOME="$RUNNER_TEMP/ground-optics-xdg/data" XDG_CONFIG_HOME="$RUNNER_TEMP/ground-optics-xdg/config" XDG_CACHE_HOME="$RUNNER_TEMP/ground-optics-xdg/cache"
           export OLD_GROUND_SHADER="$RUNNER_TEMP/old-native-ground.gdshader" LIBGL_ALWAYS_SOFTWARE=1
-          timeout 240 xvfb-run -a -s "-screen 0 960x720x24" "$GODOT_BIN" --path "$ORIGINFALL_TEST_PROJECT" --rendering-method gl_compatibility --script res://character_qa/verify_native_ground_detail_optics.gd 2>&1 | tee "$RUNNER_TEMP/integration-reports/ground-optics.log"
+          timeout 240 xvfb-run -a -s "-screen 0 960x720x24" "$GODOT_BIN" --path "$ORIGINFALL_TEST_PROJECT" --audio-driver Dummy --rendering-method gl_compatibility --script res://character_qa/verify_native_ground_detail_optics.gd 2>&1 | tee "$RUNNER_TEMP/integration-reports/ground-optics.log"
           grep -F 'NATIVE_GROUND_DETAIL_OPTICS checks=15 failures=0' "$RUNNER_TEMP/integration-reports/ground-optics.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/integration-reports/ground-optics.log"; then exit 1; fi
       - name: Upload real verification evidence

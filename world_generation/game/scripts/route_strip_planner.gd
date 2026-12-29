@@ -55,9 +55,9 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 	# Prepare one bounded vegetation-window centered over the exact strip before
 	# individual surveys. The per-segment clearance assessor still decides
 	# each site; union is cache warmup only, never authorization.
-	var entitled:bool=c.ERA_ORDER.find(session.ERA)>=c.ERA_ORDER.find(str(d.era))
+	var entitled:bool=c.ERA_ORDER.find(session.current_era())>=c.ERA_ORDER.find(str(d.era))
 	for tech in d.techs:
-		if tech not in session.TECHS:entitled=false
+		if tech not in session.current_techs():entitled=false
 	if entitled and session.site_clearance!=null:
 		var middle:=direction*length*float(count-1)*.5
 		var mid:Array=w.geodesic(float(first[0]),float(first[1]),middle if axis_east else 0.0,0.0 if axis_east else middle)
@@ -71,7 +71,7 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 	var conditional:=false;var pending:=false
 	for i in rows.size():
 		var row:Dictionary=rows[i]
-		var a:Dictionary=c.assess(id,row.lat,row.lon,day,session.TECHS,session.ERA,orientation)
+		var a:Dictionary=c.assess(id,row.lat,row.lon,day,session.current_techs(),session.current_era(),orientation)
 		var blockers:Array=a.get("blockers",[]).duplicate()
 		var cautions:Array=a.get("cautions",[]).duplicate()
 		var vegetation:Dictionary=a.get("vegetation",{})

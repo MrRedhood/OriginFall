@@ -29,7 +29,12 @@ func run()->void:
 	check(panel.bind(s.construction,s.production,func():return ctx),"Workshop binding")
 	var before:Dictionary=s.construction.snapshot()
 	view.open()
-	check(view.grid.get_child_count()==118,"115 blueprints and three surveys")
+	check(view.grid.get_child_count()==118 and s.construction.definitions().size()==118,"118 blueprints, including three civic sites")
+	check(view.grid.columns>10 and view.locked.has("BLD-000038"),"Horizontal catalog and Stone Age road lock")
+	var seen_locked:=false
+	for d in view.entries:
+		if view.locked.has(d.id) or d.survey_only:seen_locked=true
+		elif seen_locked:check(false,"Unlocked entries precede locked entries")
 	for d in view.entries:check(Art.picture(d.id)!=null,d.name)
 	for screen in [Vector2i(640,320),Vector2i(960,540),Vector2i(1600,720)]:
 		root.size=screen;await frames()
@@ -73,7 +78,103 @@ func run()->void:
 	check(advance(local,4,8),"Complete home")
 	check(local.homes_in_radius(199.9/w.radius,0.0,200)==1,"Operational home just inside")
 	check(local.homes_in_radius(200.1/w.radius,0.0,200)==0,"Home outside excluded")
+	ctx["camp"]=true
+	ctx["era"]="Stone Age"
+	view.open();view.search.text="Arcane University";view._populate()
+	check(view.preview.disabled and "Classical" in view.info.text and view.home.visible,"Campus era shown, locked and camp reachable")
+	ctx["era"]="Industrial"
+	ctx["techs"]=["masonry","industrial_construction"]
+	view.open();view.search.text="hospital";view._populate()
+	check(view.preview.text=="Preview site" and not view.preview.disabled,"Industrial hospital becomes a building")
+	var profiles:=preload("res://game/scripts/asset_profiles.gd").new(s.catalog)
+	profiles.construction_catalog=local
+	for id in Art.SURVEY_MESH:
+		check(profiles.definition(id).get("profile_construction_scope")=="staged_construction","Live construction guide "+id)
+		var civic:Dictionary=local.definition(id)
+		var x:float=100+int(str(id).right(3))*40.0
+		var built:Dictionary=local.place(id,x/w.radius,0,local.current_day(),civic.techs,true,civic.era)
+		check(built.ok,"Civic placement "+id)
+		if not built.ok:continue
+		add_materials(ledger,civic,id)
+		check(local.set_crew(built.instance.id,2).ok and advance(local,local.current_day()+45,8) and local.is_operational(built.instance.id),"Civic construction completes "+id)
+		for i in 300:
+			if presenter.preview_mesh(id)!=null:break
+			await create_timer(.01).timeout
+		check(presenter.preview_mesh(id)!=null,"Checked civic pack "+id)
 	parent.queue_free();footprint.queue_free();presenter.queue_free()
+	await check_settlers()
 	await frames()
 	print("COLONY_BUILD_QA checks=",tested," failures=",failed)
 	quit(int(failed>0))
+
+func check_settlers()->void:
+	var w:=World.new()
+	check(w.load_atlas(),"Reference planet for founding")
+	var s:=Session.new()
+	var ecology:=Session.Ecology.new()
+	check(s.configure(w) and ecology.initialize(w,Session.Plants.new(w.world_seed)) and s.ensure_gathering(ecology),"Ecology and workshop bound")
+	var p:Array=[]
+	for i in w.environment.provinces.size():
+		if w.environment.provinces[i] not in [6,42,44]:continue
+		p=w.center(Vector2i(i%World.WIDTH,i/World.WIDTH))
+		if s.found_camp(p[0],p[1]):break
+	check(s.camp!=null,"Camp on valid land")
+	if s.camp==null:return
+	w.set_anchor(p[0],p[1])
+	var roster:Array=s.camp.residents
+	check(roster.size()==30 and roster.filter(func(a):return a.sex=="male").size()==10 and roster.filter(func(a):return a.sex=="female").size()==20,"Ten men and twenty women")
+	check(not s.found_camp(p[0],p[1]) and s.production.available("oak_branch")==54,"Opening supplies credited once")
+	check(s.construction.crew_capacity()==30 and s.current_era()=="Stone Age","New settlement workforce and age")
+	var visual:=preload("res://game/scripts/settler_view.gd").new()
+	root.add_child(visual)
+	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,38,false)
+	for i in 600:
+		if visual.actors.size()==30:break
+		await create_timer(.01).timeout
+	check(visual.fire.visible and visual.actors.size()==30 and visual.presenter.active_budget().triangles==15000,"Thirty checked R1 rigs and visible campfire")
+	var cmd:={"api":1,"action":"place","definition_id":"BLD-000001","lat":p[0],"lon":p[1],"accept_conditional":true}
+	var rejected:Dictionary=s.command(cmd,0)
+	check(not rejected.ok and "Keep the campfire clear" in rejected.get("blockers",[]),"Protect the campfire")
+	var result:Dictionary={}
+	for i in 60:
+		var ll:Array=w.geodesic(p[0],p[1],15+i*2,13)
+		cmd.lat=ll[0];cmd.lon=ll[1]
+		result=s.command(cmd,0)
+		if result.ok:break
+	check(result.ok and s.construction.resident_sites().size()==1,"Real local building assignment")
+	if not result.ok:
+		print("Site result ",result)
+		visual.queue_free()
+		return
+	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,38,true)
+	check(visual.actors.has(0) and visual.actors[0].position.length()>10,"Builder shown at work site")
+	var later:=cmd.duplicate()
+	later.definition_id="PBL-000039"
+	later.techs=["industrial_construction","masonry"]
+	later.era="Far Future"
+	later.lat=w.geodesic(p[0],p[1],0,60)[0]
+	var blocked:Dictionary=s.command(later,0)
+	check(not blocked.ok and "requires Industrial" in blocked.get("blockers",[]),"Forged client age cannot unlock hospital")
+	for day in range(1,4):
+		for i in 1000:
+			if int(ecology.tick)/ecology.DAY_TICKS>=day:break
+			ecology.advance_days(day,128)
+		for i in 1000:
+			if s.synchronized(day):break
+			if not s.advance(day,8).ok:break
+		check(s.synchronized(day) and int(ecology.tick)/ecology.DAY_TICKS==day,"Bounded calendar day "+str(day))
+	check(s.current_era()=="Neolithic" and s.construction.resident_sites().is_empty(),"Shelter releases crew and unlocks second age")
+	var raw:Dictionary=JSON.parse_string(JSON.stringify(s.snapshot(ecology),"",true,true))
+	var restored:=Session.new()
+	check(restored.configure(w) and not restored.load_snapshot(raw).is_empty(),"Full settlement save round trip")
+	check(restored.camp!=null and restored.camp.residents==roster and restored.current_era()==s.current_era() and restored.production.inventory_snapshot()==s.production.inventory_snapshot(),"Restored residents, age and stock")
+	raw.camp.people[0].entity_id="duplicate"
+	check(restored.load_snapshot(raw).is_empty(),"Reject altered resident identity")
+	raw.camp.people=roster.duplicate(true)
+	raw.production.external["camp:hazelnut"].quantity+=1
+	raw.production.inventory.hazelnut+=1
+	check(restored.load_snapshot(raw).is_empty(),"Reject inflated opening ledger")
+	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,450,true)
+	check(visual.actors.is_empty(),"Distant rigs retired")
+	visual.queue_free()
+	await frames()

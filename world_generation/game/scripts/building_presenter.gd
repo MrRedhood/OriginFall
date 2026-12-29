@@ -81,9 +81,10 @@ func bind_source(source)->bool:
 	if not campus_manifest is Dictionary or campus_manifest.get("schema")!=1 or campus_manifest.get("kind")!="dedicated_campus_visual_packs" or not campus_manifest.get("packs") is Array:return false
 	var early:=EarlyWorkplaces.data()
 	var river:=RiverWorkplace.data()
-	if early.is_empty() or river.is_empty():return false
+	var civic:=preload("res://game/scripts/civic_catalog.gd").data()
+	if early.is_empty() or river.is_empty() or civic.is_empty():return false
 	var approvals:Dictionary={}
-	for pack in manifest.packs+campus_manifest.packs+early.visual_manifest.packs+river.visual_manifest.packs:
+	for pack in manifest.packs+campus_manifest.packs+early.visual_manifest.packs+river.visual_manifest.packs+[civic.pack]:
 		if not pack is Dictionary or not pack.get("file") is String or not pack.get("mesh_names") is Array:return false
 		var name:String=pack.file
 		if name.get_file()!=name or not name.ends_with(".glb") or approvals.has(name):return false

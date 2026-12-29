@@ -413,6 +413,9 @@ func refresh()->void:
 	if not _ready_ui or not _guard_binding():return
 	var current:=_ctx()
 	_all_defs=_authority.definitions()
+	if current.get("camp",false):
+		for def in _all_defs:
+			def.era=preload("res://game/scripts/settler_camp.gd").required(def,_authority.ERA_ORDER)
 	_refresh_definitions(false)
 	_instances=_authority.list_instances()
 	var ii:=_fill(_instance_picker,_instances,_current_instance,func(b):return str(b.id)+" • "+str(_authority.definition(str(b.definition_id)).name),"No placed buildings")
