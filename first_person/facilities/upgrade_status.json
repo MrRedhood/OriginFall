@@ -589,6 +589,13 @@
       "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json",
       "published_commit": "d1fc5c16e36d9e64e0b01a4f5c42797a3669c226",
       "ci_run": 52624712201
+    },
+    "FAU-000003": {
+      "priority": 70,
+      "status": "candidate_verified_local",
+      "variant": "FAU-000003_FP_MASTER/R0/R1/R2",
+      "scope": "Rebuilt lion cupped ears, rounded nose and round pupils, weighted directional mane/tail/face strands and source palette. Canonical bind and exact current refined animation curves fingerprint unchanged; independent CI pending.",
+      "evidence": "docs/first_person/verification/LION_FP_QA_20261230.json"
     }
   }
 }

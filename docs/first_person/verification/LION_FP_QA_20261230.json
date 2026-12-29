@@ -1,0 +1,450 @@
+{
+  "id": "FAU-000003",
+  "status": "candidate_verified_local",
+  "master": {
+    "id": "FAU-000003",
+    "source_sha256": "6d844f301797af876b1289fa19bbcec0a1502744b7ff71e8bd92d628a9150361",
+    "body_triangles": 451052,
+    "hair_strands": 70300,
+    "mane_strands": 44000,
+    "tail_strands": 3682,
+    "hair_triangles": 210900,
+    "bones": 23,
+    "actions": [
+      "alert",
+      "death",
+      "drink",
+      "groom",
+      "hurt",
+      "idle",
+      "pounce",
+      "rest",
+      "rise",
+      "roar_pose",
+      "run",
+      "social_rub",
+      "stalk",
+      "trot",
+      "walk"
+    ],
+    "pupils_reshaped": 2,
+    "ears_rebuilt": 2,
+    "old_nose_replaced": true,
+    "master_bytes": 40719731,
+    "status": "authored candidate; visual, pose and binary QA required"
+  },
+  "rig_signatures": [
+    {
+      "rig_actions_sha256": "207f4cada5fd67bca2d92dca2010b8ad5f6e1fb17f8f3d1d1245e43a13eaee99",
+      "bone_signature": "fb0c7c9d67b2f22d487bb59fa59bc1248e78150016373bda25ff3398e43f285f",
+      "action_signature": "6cbf661677c78be703f2e731aac0be82ebc39b3f1d04a5045da4e2ad4bdc7046",
+      "bones": 23,
+      "action_count": 15,
+      "curve_count": 2070
+    },
+    {
+      "rig_actions_sha256": "47313ef5d29308dd28a9869d0d1a6efcdb89b46d0091b119f45a63580f850e0d",
+      "bone_signature": "fb0c7c9d67b2f22d487bb59fa59bc1248e78150016373bda25ff3398e43f285f",
+      "action_signature": "2f8c446c8c3f4a504ff4d70add30649c7a8c8420fed02c62fef328e787b1e5ad",
+      "bones": 23,
+      "action_count": 15,
+      "curve_count": 2070
+    },
+    {
+      "rig_actions_sha256": "47313ef5d29308dd28a9869d0d1a6efcdb89b46d0091b119f45a63580f850e0d",
+      "bone_signature": "fb0c7c9d67b2f22d487bb59fa59bc1248e78150016373bda25ff3398e43f285f",
+      "action_signature": "2f8c446c8c3f4a504ff4d70add30649c7a8c8420fed02c62fef328e787b1e5ad",
+      "bones": 23,
+      "action_count": 15,
+      "curve_count": 2070
+    }
+  ],
+  "master_qa": {
+    "body_skin": {
+      "vertices": 225608,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "fur_skin": {
+      "vertices": 351500,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "sampled_frames": 24,
+    "fur_max_envelope_extension_m": 0.07534468173980713,
+    "records": [
+      {
+        "clip": "idle",
+        "frame": 18.28,
+        "body_motion_max_m": 0.25308428119635895,
+        "fur_motion_max_m": 0.27086748314164977,
+        "fur_envelope_extension_m": 0.07048869132995605
+      },
+      {
+        "clip": "idle",
+        "frame": 38.44,
+        "body_motion_max_m": 0.1498408676725957,
+        "fur_motion_max_m": 0.16534666283273902,
+        "fur_envelope_extension_m": 0.06889033317565918
+      },
+      {
+        "clip": "idle",
+        "frame": 60.04,
+        "body_motion_max_m": 0.1733357784542302,
+        "fur_motion_max_m": 0.1828816324388858,
+        "fur_envelope_extension_m": 0.06761038303375244
+      },
+      {
+        "clip": "walk",
+        "frame": 12.52,
+        "body_motion_max_m": 0.2541272275757045,
+        "fur_motion_max_m": 0.27209494101025594,
+        "fur_envelope_extension_m": 0.07534468173980713
+      },
+      {
+        "clip": "walk",
+        "frame": 25.96,
+        "body_motion_max_m": 0.15279052462982418,
+        "fur_motion_max_m": 0.16296480400490201,
+        "fur_envelope_extension_m": 0.06555211544036865
+      },
+      {
+        "clip": "walk",
+        "frame": 40.36,
+        "body_motion_max_m": 0.1791525207369718,
+        "fur_motion_max_m": 0.18076261755239809,
+        "fur_envelope_extension_m": 0.06372702121734619
+      },
+      {
+        "clip": "drink",
+        "frame": 18.28,
+        "body_motion_max_m": 0.46102463373832603,
+        "fur_motion_max_m": 0.4341721983083036,
+        "fur_envelope_extension_m": 0.06250810623168945
+      },
+      {
+        "clip": "drink",
+        "frame": 38.44,
+        "body_motion_max_m": 0.891751963643194,
+        "fur_motion_max_m": 0.846936772051484,
+        "fur_envelope_extension_m": 0.05529630184173584
+      },
+      {
+        "clip": "drink",
+        "frame": 60.04,
+        "body_motion_max_m": 0.2594250664561762,
+        "fur_motion_max_m": 0.24266158169997076,
+        "fur_envelope_extension_m": 0.05768299102783203
+      },
+      {
+        "clip": "run",
+        "frame": 6.76,
+        "body_motion_max_m": 0.18052328629841025,
+        "fur_motion_max_m": 0.17498895089873448,
+        "fur_envelope_extension_m": 0.07324731349945068
+      },
+      {
+        "clip": "run",
+        "frame": 13.48,
+        "body_motion_max_m": 0.1886710854591791,
+        "fur_motion_max_m": 0.1897602232249016,
+        "fur_envelope_extension_m": 0.06612265110015869
+      },
+      {
+        "clip": "run",
+        "frame": 20.68,
+        "body_motion_max_m": 0.23508371694923397,
+        "fur_motion_max_m": 0.18328290118870014,
+        "fur_envelope_extension_m": 0.06253516674041748
+      },
+      {
+        "clip": "roar_pose",
+        "frame": 18.28,
+        "body_motion_max_m": 0.25308428119635895,
+        "fur_motion_max_m": 0.27086748314164977,
+        "fur_envelope_extension_m": 0.06250810623168945
+      },
+      {
+        "clip": "roar_pose",
+        "frame": 38.44,
+        "body_motion_max_m": 0.2483840004811164,
+        "fur_motion_max_m": 0.22589206962860942,
+        "fur_envelope_extension_m": 0.05529630184173584
+      },
+      {
+        "clip": "roar_pose",
+        "frame": 60.04,
+        "body_motion_max_m": 0.1733357784542302,
+        "fur_motion_max_m": 0.1828816324388858,
+        "fur_envelope_extension_m": 0.05768299102783203
+      },
+      {
+        "clip": "rest",
+        "frame": 18.28,
+        "body_motion_max_m": 0.25115764514738687,
+        "fur_motion_max_m": 0.2689232541637542,
+        "fur_envelope_extension_m": 0.07270705699920654
+      },
+      {
+        "clip": "rest",
+        "frame": 38.44,
+        "body_motion_max_m": 0.2229389974211305,
+        "fur_motion_max_m": 0.2336811157525262,
+        "fur_envelope_extension_m": 0.06651079654693604
+      },
+      {
+        "clip": "rest",
+        "frame": 60.04,
+        "body_motion_max_m": 0.3431776907735769,
+        "fur_motion_max_m": 0.3166132024328392,
+        "fur_envelope_extension_m": 0.05768299102783203
+      },
+      {
+        "clip": "rise",
+        "frame": 18.28,
+        "body_motion_max_m": 0.3371923127079702,
+        "fur_motion_max_m": 0.35030899087775635,
+        "fur_envelope_extension_m": 0.06250810623168945
+      },
+      {
+        "clip": "rise",
+        "frame": 38.44,
+        "body_motion_max_m": 0.21376903222174284,
+        "fur_motion_max_m": 0.2249469814935305,
+        "fur_envelope_extension_m": 0.0682215690612793
+      },
+      {
+        "clip": "rise",
+        "frame": 60.04,
+        "body_motion_max_m": 0.171226548985346,
+        "fur_motion_max_m": 0.18082383490941958,
+        "fur_envelope_extension_m": 0.06911230087280273
+      },
+      {
+        "clip": "death",
+        "frame": 18.28,
+        "body_motion_max_m": 0.3006840182177697,
+        "fur_motion_max_m": 0.3179857643949658,
+        "fur_envelope_extension_m": 0.06250810623168945
+      },
+      {
+        "clip": "death",
+        "frame": 38.44,
+        "body_motion_max_m": 0.5956839178393415,
+        "fur_motion_max_m": 0.5111440671314464,
+        "fur_envelope_extension_m": 0.05529630184173584
+      },
+      {
+        "clip": "death",
+        "frame": 60.04,
+        "body_motion_max_m": 0.9941654995031921,
+        "fur_motion_max_m": 1.0220233982145142,
+        "fur_envelope_extension_m": 0.06492054462432861
+      }
+    ]
+  },
+  "binary": [
+    {
+      "id": "FAU-000003_FP_R0",
+      "triangles": 37078,
+      "vertices": 54870,
+      "degenerate_triangles": 0,
+      "joint_count": 23,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "stalk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "social_rub": 3.0,
+        "roar_pose": 3.0,
+        "pounce": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "lion_body_palette": {
+        "median_linear_rgb": [
+          0.19159911572933197,
+          0.0830412283539772,
+          0.025915035977959633
+        ],
+        "mane_median_linear_rgb": [
+          0.07498858124017715,
+          0.03630281984806061,
+          0.01669381558895111
+        ],
+        "tawny_fraction": 0.8563106796116505,
+        "cream_fraction": 0.02187020950434338,
+        "dark_mane_fraction": 1.0
+      },
+      "bounds": [
+        [
+          -0.39535,
+          -0.02615,
+          -2.02234
+        ],
+        [
+          0.36223,
+          1.34912,
+          1.43904
+        ]
+      ],
+      "max_texture_px": 2048,
+      "texture_bytes": 10544388,
+      "bytes": 14841116,
+      "sha256": "f4c9fbd7e3bb70ca2c6c8e34eb62038f0d44d1a99c8955de5b4a9e7ffd30feb4"
+    },
+    {
+      "id": "FAU-000003_FP_R1",
+      "triangles": 12086,
+      "vertices": 15339,
+      "degenerate_triangles": 0,
+      "joint_count": 23,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "stalk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "social_rub": 3.0,
+        "roar_pose": 3.0,
+        "pounce": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "lion_body_palette": {
+        "median_linear_rgb": [
+          0.19188416004180908,
+          0.08328282833099365,
+          0.02605961263179779
+        ],
+        "mane_median_linear_rgb": [
+          0.0751926377415657,
+          0.036422908306121826,
+          0.016794683411717415
+        ],
+        "tawny_fraction": 0.8714373590321919,
+        "cream_fraction": 0.03137174492515891,
+        "dark_mane_fraction": 1.0
+      },
+      "bounds": [
+        [
+          -0.37793,
+          -0.02641,
+          -2.01223
+        ],
+        [
+          0.36343,
+          1.31325,
+          1.43859
+        ]
+      ],
+      "max_texture_px": 1024,
+      "texture_bytes": 4988382,
+      "bytes": 6839284,
+      "sha256": "dd038d58e9c126b1c5edbbbe02af7616d9ce387ddea7b759e0f7817735d89803"
+    },
+    {
+      "id": "FAU-000003_FP_R2",
+      "triangles": 1692,
+      "vertices": 2330,
+      "degenerate_triangles": 0,
+      "joint_count": 23,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "stalk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "social_rub": 3.0,
+        "roar_pose": 3.0,
+        "pounce": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "lion_body_palette": {
+        "median_linear_rgb": [
+          0.19069761037826538,
+          0.08255147933959961,
+          0.025854583829641342
+        ],
+        "mane_median_linear_rgb": [
+          0.07618097960948944,
+          0.03690490871667862,
+          0.016948342323303223
+        ],
+        "tawny_fraction": 0.8598993288590604,
+        "cream_fraction": 0.025167785234899327,
+        "dark_mane_fraction": 1.0
+      },
+      "bounds": [
+        [
+          -0.36544,
+          -0.02315,
+          -1.98049
+        ],
+        [
+          0.36514,
+          1.29517,
+          1.442
+        ]
+      ],
+      "max_texture_px": 512,
+      "texture_bytes": 1194932,
+      "bytes": 1871468,
+      "sha256": "cdad1e37863bc5ec49a55da304c27214c2f651d276d4e0914a1f6021a6e571a2"
+    }
+  ],
+  "pose_summary": [
+    {
+      "id": "FAU-000003_FP_R0",
+      "tested_frames": 75,
+      "edges_per_frame": 22996,
+      "max_stretch": 2.1623374635201857,
+      "max_p999": 1.9687392186176818,
+      "max_fraction_over_2": 0.0006957731779439903,
+      "min_ground_m": -0.018341563642024994,
+      "max_ground_m": 0.42926278710365295
+    },
+    {
+      "id": "FAU-000003_FP_R1",
+      "tested_frames": 75,
+      "edges_per_frame": 15471,
+      "max_stretch": 2.366471114826663,
+      "max_p999": 1.9335017425048782,
+      "max_fraction_over_2": 0.00038782237735117316,
+      "min_ground_m": -0.017635423690080643,
+      "max_ground_m": 0.42867228388786316
+    },
+    {
+      "id": "FAU-000003_FP_R2",
+      "tested_frames": 75,
+      "edges_per_frame": 3609,
+      "max_stretch": 2.166021983654685,
+      "max_p999": 1.9423356185517238,
+      "max_fraction_over_2": 0.0005541701302299807,
+      "min_ground_m": -0.01684737578034401,
+      "max_ground_m": 0.42988619208335876
+    }
+  ],
+  "godot": "LION_FP_GODOT_QA checks=159 failures=0",
+  "visual_review": "Original and previous realistic full/head reviewed. Rebuilt nose and ears, reshaped pupils, smoothed mane shape with actual weighted directional groom, calibrated original tawny palette via sRGB-to-linear source evaluation. Near/mid preserve hair subset and dense directional normal map. Source pose discontinuities were reduced; final max 2.3665x and <0.07% edges over 2x in sampled poses. Separate art candidate, not physical device validated."
+}
