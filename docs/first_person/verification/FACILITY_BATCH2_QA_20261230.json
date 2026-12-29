@@ -1,0 +1,206 @@
+{
+  "binary": [
+    {
+      "id": "PBL-000106_FP_PILOT",
+      "bytes": 5067664,
+      "sha256": "f9230b1a974a29aa7273a2b9fcb8521144e08239b9e0b895ea23dd7a425f9e20",
+      "triangles": 14278,
+      "degenerate_triangles": 0,
+      "mesh_batches": 29,
+      "zones": [
+        "Exam",
+        "Exterior",
+        "Ground",
+        "Roof",
+        "Supply",
+        "Waiting"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -3.7506,
+          0.0,
+          -3.02
+        ],
+        "max": [
+          3.7506,
+          3.9975,
+          3.35
+        ],
+        "width_depth_height": [
+          7.5013,
+          6.37,
+          3.9975
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        7.35,
+        5.85
+      ],
+      "textures": 18,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 3747701,
+      "rooms": 3,
+      "collision_boxes": 53,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 6,
+      "actual_normal_mapped_materials": 6,
+      "actual_roughness_mapped_materials": 6
+    },
+    {
+      "id": "PBL-000074_FP_PILOT",
+      "bytes": 6520096,
+      "sha256": "5f30804f20d124f2b5c00041eb15f73912149fbcd417eeb020cd26d8588cd75b",
+      "triangles": 29320,
+      "degenerate_triangles": 0,
+      "mesh_batches": 25,
+      "zones": [
+        "Exterior",
+        "Ground",
+        "Roof",
+        "Sales",
+        "Stock"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -3.69,
+          0.0,
+          -3.0182
+        ],
+        "max": [
+          3.69,
+          3.9047,
+          3.55
+        ],
+        "width_depth_height": [
+          7.38,
+          6.5682,
+          3.9047
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        7,
+        5.9
+      ],
+      "textures": 17,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 3826031,
+      "rooms": 2,
+      "collision_boxes": 51,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 6,
+      "actual_normal_mapped_materials": 6,
+      "actual_roughness_mapped_materials": 6
+    },
+    {
+      "id": "BLD-000058_FP_PILOT",
+      "bytes": 3607052,
+      "sha256": "77d371e427ebb589f42da3a3c2eac5561907fddc358df099d54e5c1d0ea14d92",
+      "triangles": 9602,
+      "degenerate_triangles": 0,
+      "mesh_batches": 10,
+      "zones": [
+        "Exterior",
+        "Ground",
+        "HayEast",
+        "HayWest",
+        "Roof"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -5.0626,
+          0.0,
+          -3.94
+        ],
+        "max": [
+          5.0626,
+          5.4656,
+          3.94
+        ],
+        "width_depth_height": [
+          10.1252,
+          7.88,
+          5.4656
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        10,
+        7.694356
+      ],
+      "textures": 11,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 2655827,
+      "rooms": 4,
+      "collision_boxes": 31,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 5,
+      "actual_normal_mapped_materials": 5,
+      "actual_roughness_mapped_materials": 5
+    },
+    {
+      "id": "BLD-003176_FP_PILOT",
+      "bytes": 7594856,
+      "sha256": "4e11d8130087a573d2ee2e85b42857d1f69dcf00919b5460cc2f4d08e7572657",
+      "triangles": 40220,
+      "degenerate_triangles": 0,
+      "mesh_batches": 47,
+      "zones": [
+        "Consultation",
+        "Exterior",
+        "FamilyCare",
+        "Ground",
+        "Recovery",
+        "Roof",
+        "Staff",
+        "Supplies",
+        "Waiting"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -11.5,
+          0.0,
+          -8.5
+        ],
+        "max": [
+          11.5,
+          4.59,
+          9.68
+        ],
+        "width_depth_height": [
+          23.0,
+          18.18,
+          4.59
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        23,
+        17
+      ],
+      "textures": 16,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 3733860,
+      "rooms": 6,
+      "collision_boxes": 109,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 5,
+      "actual_normal_mapped_materials": 5,
+      "actual_roughness_mapped_materials": 5
+    }
+  ],
+  "godot_checks": {
+    "vet_clinic": 73,
+    "seed_shop": 70,
+    "hay_barn": 52,
+    "maternity": 132
+  },
+  "total_godot_checks": 327,
+  "engine": "4.8.stable.official.6b1d9928d",
+  "device_validation": "not performed"
+}

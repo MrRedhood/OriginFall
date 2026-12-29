@@ -32,6 +32,24 @@ for y in (-2.68,5.48):
  box("Clerestory window band",(0,y,4.06),(10.1,.13,.64),"glass","Roof")
  for x in range(-4,5):box("Clerestory mullion",(x,y,4.06),(.055,.16,.65),"slate","Roof")
 box("Clerestory cap",(0,1.4,4.49),(10.38,8.55,.20),"roof","Roof",.032)
+# Weatherproof parapet coping, maintenance pads and realistic inactive rooftop
+# equipment silhouettes. This is scenic geometry only; no HVAC simulation.
+for y in (-8.10,8.10):
+ box("Roof parapet",(0,y,3.61),(22.45,.16,.39),"ext","Roof",.012)
+ box("Metal parapet coping",(0,y,3.84),(22.53,.22,.075),"roof","Roof",.008)
+for x in (-11.05,11.05):
+ box("Roof side parapet",(x,0,3.61),(.16,16.28,.39),"ext","Roof",.012)
+ box("Side coping",(x,0,3.84),(.22,16.4,.075),"roof","Roof",.008)
+for x,y in [(-8.2,4.9),(8.2,4.9)]:
+ box("Mechanical service curb",(x,y,3.54),(2.3,1.6,.19),"concrete","Roof",.018)
+ box("Closed rooftop ventilation housing",(x,y,3.98),(1.98,1.18,.68),"slate","Roof",.035)
+ for i in range(7):
+  box("Ventilation grille blade",(x-.81+i*.26,y-.606,3.98),(.075,.034,.46),"roof","Roof",.004)
+ for dx in (-.77,.77):
+  cyl("Capped exhaust detail",(x+dx,y+.15,4.41),.16,.20,"roof","Roof",18)
+for x,y in [(-9.3,-6.5),(9.3,-6.5)]:
+ box("Low roof vent curb",(x,y,3.57),(.70,.70,.25),"roof","Roof",.02)
+ box("Vent weather hood",(x,y,3.79),(.85,.85,.18),"slate","Roof",.02)
 # Distinct vertical accent pylons and sheltered drop-off without medical vehicle art.
 for x in (-9.5,-5.6,5.6,9.5):box("Exterior sage panel",(x,-8.29,1.65),(.55,.16,3.10),"warm","Exterior",.018)
 box("Drop-off canopy",(0,-8.88,2.77),(6.1,1.60,.18),"roof","Exterior",.025)

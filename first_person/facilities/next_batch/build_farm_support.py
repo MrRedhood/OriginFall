@@ -30,8 +30,23 @@ def seed_shop():
  box("Shop ceiling",(0,0,3.12),(6.76,5.7,.12),"ceiling","Roof")
  # Low monopitch roof gives the shop a different profile from barns and dwellings.
  r=box("Single pitch roof",(0,0,3.51),(7.38,6.06,.13),"roof","Roof",.018);r.rotation_euler.x=.105
+ # Seal the upper wall envelope underneath the sloped roof. The two ends
+ # are constant height; the side panels use a continuous trapezoid rather
+ # than leaving a visible gap. UVs preserve meter-scale photographic detail.
+ eave_low=3.51-2.82*math.tan(.105)+.035
+ eave_high=3.51+2.82*math.tan(.105)+.035
+ for y,top in [(-2.82,eave_low),(2.82,eave_high)]:
+  box("Upper end wall closure",(0,y,(3.01+top)/2),(7.0,.25,top-3.01),"ext","Roof")
  for side in (-1,1):
-  box("Roof fascia",(side*3.54,0,3.49),(.10,6.04,.16),"roof","Roof",.013)
+  x=side*3.51
+  mesh=bpy.data.meshes.new("Continuous upper wall closure")
+  mesh.from_pydata([(x,-2.82,3.01),(x,2.82,3.01),(x,2.82,eave_high),(x,-2.82,eave_low)],[],[(0,1,2,3) if side>0 else (3,2,1,0)])
+  mesh.update();uv=mesh.uv_layers.new(name="UVMap")
+  for poly in mesh.polygons:
+   for idx in poly.loop_indices:
+    co=mesh.vertices[mesh.loops[idx].vertex_index].co;uv.data[idx].uv=(co.y*.85,co.z*.85)
+  ob=bpy.data.objects.new("Sloped roof side closure",mesh);zone("Roof").objects.link(ob);ob.data.materials.append(MAT["ext"]);ob["zone"]="Roof"
+  fascia=box("Roof fascia",(side*3.54,0,3.51),(.10,6.04,.16),"roof","Roof",.013);fascia.rotation_euler.x=.105
   for yy in (-2.58,2.58):box("Corner timber cladding",(side*3.37,yy,1.57),(.12,.21,3.04),"timber","Exterior",.014)
  box("Entry shade",(0,-3.12,2.54),(2.12,.86,.10),"roof","Exterior",.015)
  sign("Seed supply sign","SEEDS & FARM SUPPLIES",(0,-2.97,2.93),(math.pi/2,0,0),.18,"Exterior","teal")

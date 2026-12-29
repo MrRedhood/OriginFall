@@ -75,8 +75,29 @@
       "priority": 9,
       "status": "candidate_verified_local",
       "variant": "PBL-000106_FP_PILOT",
-      "scope": "Veterinary field clinic waiting, exam and supply rooms; candidate not integrated",
-      "evidence": "docs/first_person/verification/VET_CLINIC_QA_20261230.json"
+      "scope": "Veterinary clinic; accessible ground-floor art candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+    },
+    "PBL-000074": {
+      "priority": 10,
+      "status": "candidate_verified_local",
+      "variant": "PBL-000074_FP_PILOT",
+      "scope": "Seed and farm-supply shop; accessible ground-floor art candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+    },
+    "BLD-000058": {
+      "priority": 11,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000058_FP_PILOT",
+      "scope": "Hay barn; accessible ground-floor art candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
+    },
+    "BLD-003176": {
+      "priority": 12,
+      "status": "candidate_verified_local",
+      "variant": "BLD-003176_FP_PILOT",
+      "scope": "Maternity and family health facility; accessible ground-floor art candidate, not gameplay integrated",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH2_QA_20261230.json"
     }
   }
 }
