@@ -499,6 +499,13 @@
       "evidence": "docs/first_person/verification/BUFFALO_FP_QA_20261230.json",
       "published_commit": "488d0d3e3de53c8722a0bbb92bc94cb6a45df509",
       "ci_run": 52615088923
+    },
+    "PAN-000053": {
+      "priority": 60,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000053_FP_MASTER/R0/R1/R2",
+      "scope": "Domestic pig reconstructed using original project sculpt helpers; inherited boar dorsal crest removed, curled tail and actual original pink coat corrected; exact rig and 15 clips retained, pending CI",
+      "evidence": "docs/first_person/verification/PIG_FP_QA_20261230.json"
     }
   }
 }
