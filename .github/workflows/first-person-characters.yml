@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: originfall-first-person-character-candidates
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04

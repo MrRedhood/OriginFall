@@ -241,6 +241,9 @@ def create(identity,stage):
  for name,w in p["face"]:
   f=TARG/(name+".target.gz")
   if f.exists():T.load_target(b,str(f),weight=w*(.73 if stage=="C" else .88 if stage=="T" else 1))
+ if stage=="C":
+  for target,w in [("head/head-round",.19),("chin/chin-height-decr",.12),("cheek/l-cheek-volume-incr",.16),("cheek/r-cheek-volume-incr",.16)]:
+   T.load_target(b,str(TARG/(target+".target.gz")),weight=w)
  rig=H.add_builtin_rig(b,"game_engine");rig.name=ident+"_Rig";rig["story_age"]=age
  raw_skin=path("skins",p["skin"],".mhmat");H.set_character_skin(str(raw_skin),b,skin_type="GAMEENGINE")
  def add(cat,name,kind):return H.add_mhclo_asset(str(path(cat,name,".mhclo")),b,asset_type=kind,material_type="GAMEENGINE",subdiv_levels=1)
@@ -275,7 +278,11 @@ def create(identity,stage):
  if stage!="A":
   neck=rig.data.bones["neck_01"].head_local.z
   wrist=abs(rig.data.bones["hand_l"].head_local.x)
-  keep=[v.index for v in b.data.vertices if v.co.z>=neck-.012 or abs(v.co.x)>=wrist*.93]
+  # Keep only the non-intimate upper neck/collar region plus hands.
+  # The open collar extends below the skeleton neck joint, so scale this
+  # allowance with height; the fitted garment mask still hides covered skin.
+  collar_floor=neck-.12*rig.data.bones["head"].tail_local.z
+  keep=[v.index for v in b.data.vertices if v.co.z>=collar_floor or abs(v.co.x)>=wrist*.93]
   group=b.vertex_groups.new(name="VisibleMinorSkinOnly");group.add(keep,1.0,"REPLACE")
   mm=b.modifiers.new("Age-appropriate exposed skin only","MASK");mm.vertex_group=group.name
  expr=facial_keys(b)
