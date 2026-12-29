@@ -367,10 +367,19 @@
     },
     "PAN-000049": {
       "priority": 45,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000049_FP_MASTER",
       "scope": "Domestic floppy-ear short-coat dog; 30000 authoring fibres, 800/160 runtime short ruff/tail fibres; original 23 bones/15 clips",
-      "evidence": "docs/first_person/verification/DOG_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/DOG_FP_QA_20261230.json",
+      "published_commit": "35fd31d8e6d95c7f21d41f81abcd62365ca1986e",
+      "workflow_run": 52604936533
+    },
+    "PAN-000050": {
+      "priority": 46,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000050_FP_MASTER",
+      "scope": "Domestic tabby; 32000 weighted authoring fibres, 700/140 runtime fibres, preserved original 23-bone rig/15 clips; separate nonoverlapping exact baked runtime coat UV atlas",
+      "evidence": "docs/first_person/verification/CAT_FP_QA_20261230.json"
     }
   }
 }
