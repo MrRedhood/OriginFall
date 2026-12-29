@@ -156,7 +156,11 @@ jobs:
           run_contract() {
             local rel=$1 marker=$2 label=$3
             shift 3
-            python3 world_generation/tools/run_preview_measured.py --log "$reports/$label.log" --report "$reports/$label-metrics.json" --timeout 360 -- "$@" --path "$stage" --script "res://$rel"
+            local user_args=()
+            # This host oracle intentionally requires the export-only probe
+            # flag. Do not bypass its startup assertion or simulate markers.
+            if [[ "$rel" == "tests/verify_preview_map_probe_host.gd" ]]; then user_args=(-- --preview-map-probe); fi
+            python3 world_generation/tools/run_preview_measured.py --log "$reports/$label.log" --report "$reports/$label-metrics.json" --timeout 360 -- "$@" --path "$stage" --script "res://$rel" "${user_args[@]}"
             grep -E "^$marker .*failures=0( |$)" "$reports/$label.log"
             if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$reports/$label.log"; then exit 1; fi
           }
