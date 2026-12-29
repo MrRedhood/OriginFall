@@ -1,0 +1,22 @@
+{
+  "parent_visual_id": "FOD-000015",
+  "variant_id": "FOD-000015_FP_SCAN",
+  "description": "Woven food basket",
+  "source_asset": "wicker_basket_01",
+  "source_license": "CC0-1.0",
+  "scope": "Canonical food preparation catalog ID currently lacks a resolved repository mesh; create a matched open woven basket candidate without inventing a new ID or inventory quantity.",
+  "source_objects": [
+    "wicker_basket_01"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 22276,
+  "dimensions_m": [
+    0.38322,
+    0.29502,
+    0.11742
+  ],
+  "packed_master_bytes": 3026128,
+  "state": "candidate; independent runtime QA required"
+}

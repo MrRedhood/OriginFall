@@ -1,0 +1,24 @@
+{
+  "parent_visual_id": "LGT-000028",
+  "variant_id": "LGT-000028_FP_SCAN",
+  "description": "Covered candle lantern",
+  "source_asset": "wooden_lantern_01",
+  "source_license": "CC0-1.0",
+  "scope": "Portably handled four-pane lantern candidate with existing canonical lighting ID; static exterior and candle finish, no new light gameplay.",
+  "source_objects": [
+    "wooden_lantern_01",
+    "wooden_lantern_01_door",
+    "wooden_lantern_01_handle"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 8321,
+  "dimensions_m": [
+    0.22105,
+    0.23472,
+    0.53014
+  ],
+  "packed_master_bytes": 3938476,
+  "state": "candidate; independent runtime QA required"
+}
