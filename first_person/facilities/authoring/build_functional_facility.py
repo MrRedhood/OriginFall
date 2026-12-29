@@ -36,12 +36,12 @@ def school():
   # desks sit along outer half of each classroom, leave the door-side aisle clear.
   for xx in (side*3.05,side*4.42):
    for yy in (-3.6,-.95):
-    deskchair(xx,yy,zone_name)
-  board_y=-4.37
+    deskchair(xx,yy,zone_name,facing=-1)
+  board_y=-.12
   box("Chalkboard",(side*3.25,board_y,1.71),(2.65,.075,1.02),"chalk",zone_name,.014)
-  box("Chalkboard rail",(side*3.25,board_y+.055,1.18),(2.66,.15,.055),"wood",zone_name,.009)
-  sign("Lesson title","TODAY:  SCIENCE",(side*3.25,board_y+.05,1.83),(math.pi/2,0,math.pi),.13,zone_name,"paper")
-  box("Teacher desk",(side*4.60,-2.27,.80),(1.08,.63,.08),"wood",zone_name,.03,True)
+  box("Chalkboard rail",(side*3.25,board_y-.055,1.18),(2.66,.15,.055),"wood",zone_name,.009)
+  sign("Lesson title","TODAY:  SCIENCE",(side*3.25,board_y-.05,1.83),(math.pi/2,0,0),.13,zone_name,"paper")
+  box("Teacher desk",(side*4.60,-.45,.80),(1.08,.63,.08),"wood",zone_name,.03,True)
   light_fixture(side*3.15,-2.4,zone_name)
  for x in (-4.75,-3.4):shelf(x,4.12,"Library",width=1.10)
  deskchair(-3.75,.85,"Library")
@@ -50,7 +50,7 @@ def school():
  light_fixture(-3,2.25,"Library");light_fixture(3,2.25,"StaffOffice")
  for y in (-3,0,3):light_fixture(0,y,"Ground")
  rooms={"ClassroomWest":(-1.85,-2.20),"ClassroomEast":(1.85,-2.20),"Library":(-2.05,2.30),"StaffOffice":(2.05,2.30)}
- finalize("PBL-000045",[11.3,10],[0,-4.0,.12],rooms,[-5.15,5.15,-4.35,4.28],[{"name":"Exterior","position":[15,-17,9],"target":[0,0,2.0]},{"name":"Classroom","position":[-1.8,-2.25,1.60],"target":[-4.0,-3.9,1.35]},{"name":"Cutaway","position":[0,0,17],"target":[0,0,0],"cutaway":True}])
+ finalize("PBL-000045",[11.3,10],[0,-4.0,.12],rooms,[-5.15,5.15,-4.35,4.28],[{"name":"Exterior","position":[15,-17,9],"target":[0,0,2.0]},{"name":"Classroom","position":[-1.8,-2.25,1.60],"target":[-4.0,-.25,1.35]},{"name":"Cutaway","position":[0,0,17],"target":[0,0,0],"cutaway":True}])
 def university():
  MAT["ext"]=material("Warm campus brick",(.40,.21,.14),.81,pattern=((145,85,66),"concrete"))
  MAT["wall"]=material("Off-white university plaster",(.78,.77,.71),.82,pattern=((211,209,198),"plaster"))
@@ -80,9 +80,9 @@ def university():
  sign("University sign","ORIGINFALL  UNIVERSITY",(0,-7.78,3.05),(math.pi/2,0,0),.23,"Exterior","white")
  # Lecture room with actual rows and central/side aisles.
  for x in (-7.8,-6.0,-4.2):
-  for y in (-5.65,-3.75,-1.8):deskchair(x,y,"LectureHall")
- box("Lectern",(-7.7,-6.85,.65),(.65,.53,1.15),"wood","LectureHall",.025,True)
- box("Presentation board",(-5.9,-7.42,1.72),(4.0,.09,1.45),"chalk","LectureHall",.015)
+  for y in (-5.65,-3.75,-1.8):deskchair(x,y,"LectureHall",facing=-1)
+ box("Lectern",(-7.7,-.72,.65),(.65,.53,1.15),"wood","LectureHall",.025,True)
+ box("Presentation board",(-5.9,-.12,1.72),(4.0,.09,1.45),"chalk","LectureHall",.015)
  for y in (-5.2,-2.6):light_fixture(-5.8,y,"LectureHall")
  for x in (5.4,7.8):
   for y in (-6.1,-2.4):deskchair(x,y,"Library")
@@ -103,7 +103,7 @@ def university():
  light_fixture(6.5,4.2,"TeachingLab")
  for y in (-5,-2,1,4,6):light_fixture(0,y,"Ground")
  rooms={"LectureHall":(-2.65,-4.3),"Library":(2.65,-4.3),"Seminar":(-2.65,4.1),"TeachingLab":(2.65,4.1)}
- finalize("PBL-000047",[20,16],[0,-7.0,.12],rooms,[-9.35,9.35,-7.35,7.25],[{"name":"Exterior","position":[26,-27,14],"target":[0,0,3.2]},{"name":"LectureHall","position":[-2.65,-4.3,1.65],"target":[-7,-6.7,1.25]},{"name":"Library","position":[2.65,-4.3,1.65],"target":[8.4,-1.0,1.25]},{"name":"Cutaway","position":[0,0,25],"target":[0,0,0],"cutaway":True}],[0],[1,2])
+ finalize("PBL-000047",[20,16],[0,-7.0,.12],rooms,[-9.35,9.35,-7.35,7.25],[{"name":"Exterior","position":[26,-27,14],"target":[0,0,3.2]},{"name":"LectureHall","position":[-2.65,-4.3,1.65],"target":[-7,-.25,1.25]},{"name":"Library","position":[2.65,-4.3,1.65],"target":[8.4,-1.0,1.25]},{"name":"Cutaway","position":[0,0,25],"target":[0,0,0],"cutaway":True}],[0],[1,2])
 def barn():
  MAT["ext"]=MAT["barnwall"];MAT["wall"]=MAT["timber"];MAT["roof"]=material("Weathered galvanized farm roof",(.31,.32,.29),.67,.45)
  box("Farmyard base",(0,0,.02),(12.2,9.6,.04),"earth","Exterior")
@@ -150,15 +150,16 @@ def greenhouse():
   x=side*4.08
   for yy in np.arange(-2.68,2.8,1.10):
    box("Greenhouse upright",(x,float(yy),1.20),(.075,.075,2.40),"slate","Exterior",.008,True)
-  box("Side glazing",(x,0,1.24),(.025,5.55,2.2),"polyglass","Exterior")
+  box("Side glazing",(x,0,1.24),(.025,5.55,2.2),"polyglass","Exterior",coll=True)
   for zz in (.14,.80,1.55,2.4):box("Side mullion",(x,0,zz),(.07,5.55,.065),"slate","Exterior")
  for y in (-2.72,2.72):
   if y<0:
    for x1,x2 in [(-4.08,-.8),(.8,4.08)]:
-    box("Front glazing side",((x1+x2)/2,y,1.25),(x2-x1,.025,2.2),"polyglass","Exterior")
+    box("Front glazing side",((x1+x2)/2,y,1.25),(x2-x1,.025,2.2),"polyglass","Exterior",coll=True)
     for x in (x1,x2):box("Front entry frame",(x,y,1.20),(.075,.075,2.4),"slate","Exterior",.008)
    box("Door top transom",(0,y,2.27),(1.60,.075,.22),"slate","Exterior",.006)
-  else:box("Rear greenhouse glazing",(0,y,1.25),(8.16,.025,2.20),"polyglass","Exterior")
+   PORTALS.append({"name":"GreenhouseEntry","position":[0,y,.13],"width":1.60,"height":2.15})
+  else:box("Rear greenhouse glazing",(0,y,1.25),(8.16,.025,2.20),"polyglass","Exterior",coll=True)
   for x in np.arange(-4.05,4.1,1.10):
    if y<0 and abs(x)<.8:continue
    box("Facade mullion",(float(x),y,1.20),(.075,.075,2.40),"slate","Exterior",.006)
@@ -173,13 +174,26 @@ def greenhouse():
     box("Growing soil",(x,y,.73),(2.33,1.70,.05),"earth",z,.02)
     for dx in (-.82,-.40,.0,.40,.82):
      for dy in (-.52,0,.52):
-      for i in range(4):
-       theta=i*math.pi/2
-       bpy.ops.mesh.primitive_uv_sphere_add(segments=10,ring_count=5,location=(x+dx+.11*math.cos(theta),y+dy+.11*math.sin(theta),.87))
-       o=bpy.context.object;o.name="Vegetable rosette leaf";o.scale=(.17,.07,.045);o.rotation_euler.z=theta;o.data.materials.append(MAT["green"]);move(o,z)
+      for i in range(7):
+       theta=i*math.tau/7+dx*.7+dy
+       length=.185+.04*math.sin(i*2.3+dx);width=.052+.015*math.cos(i+dy)
+       verts=[(x+dx,y+dy,.77)];faces=[]
+       # Curved lanceolate leaf with a raised midrib and gently bent tip.
+       for j in range(1,7):
+        t=j/7;r=t*length;w=width*math.sin(math.pi*t);zz=.77+.14*math.sin(math.pi*t*.75)
+        for side2 in (-1,0,1):
+         verts.append((x+dx+r*math.cos(theta)-side2*w*math.sin(theta),y+dy+r*math.sin(theta)+side2*w*math.cos(theta),zz+(.011 if side2==0 else -.008)))
+       verts.append((x+dx+length*math.cos(theta),y+dy+length*math.sin(theta),.87))
+       faces.extend([(0,1,2),(0,2,3)])
+       for j in range(5):
+        a=1+j*3;b=a+3;faces.extend([(a,b,b+1,a+1),(a+1,b+1,b+2,a+2)])
+       a=16;faces.extend([(a,len(verts)-1,a+1),(a+1,len(verts)-1,a+2)])
+       msh=bpy.data.meshes.new("Lanceolate leaf geometry");msh.from_pydata(verts,[],faces);msh.update()
+       o=bpy.data.objects.new("Vegetable rosette leaf",msh);zone(z).objects.link(o);o.data.materials.append(MAT["green"]);o["zone"]=z
+       for q in msh.polygons:q.use_smooth=True
     for dx in (-1.0,1.0):box("Irrigation drip line",(x+dx,y,.77),(.023,1.65,.021),"black",z,.003)
  for y in (-2.4,2.4):box("Central aisle threshold",(0,y,.14),(1.4,.07,.035),"slate","Ground",.004)
  sign("Greenhouse entry sign","CULTIVATION",(0,-2.79,2.40),(math.pi/2,0,0),.17,"Exterior","teal")
- rooms={"CentralAisle":(0,0),"WestBedAccess":(-1.05,-1.0),"EastBedAccess":(1.05,1.0),"RearAccess":(0,2.25)}
+ rooms={"CentralAisle":(0,0),"WestBedAccess":(-.65,-1.0),"EastBedAccess":(.65,1.0),"RearAccess":(0,2.25)}
  finalize("PBL-000108",[8.5,5.9],[0,-2.45,.15],rooms,[-3.9,3.9,-2.58,2.58],[{"name":"Exterior","position":[12,-13,8],"target":[0,0,1.5]},{"name":"CultivationAisle","position":[0,-2.40,1.65],"target":[0,1.9,1.1]},{"name":"Cutaway","position":[0,0,12],"target":[0,0,0],"cutaway":True}])
 {"school":school,"university":university,"barn":barn,"greenhouse":greenhouse}[arg]()

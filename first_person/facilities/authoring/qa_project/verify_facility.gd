@@ -44,6 +44,12 @@ func run() -> void:
 	var space:=world.get_world_3d().direct_space_state
 	var cap:=CapsuleShape3D.new();cap.radius=.24;cap.height=1.55
 	var query:=PhysicsShapeQueryParameters3D.new();query.shape=cap;query.collide_with_bodies=true;query.collide_with_areas=false
+	# Actual capsule-center samples across the exterior entry opening.
+	for step_i in range(8):
+		var outside_y:float = float(meta.entry_m[1])-1.4+step_i*.2
+		query.transform=Transform3D(Basis.IDENTITY,Vector3(float(meta.entry_m[0]),.92,-outside_y))
+		ensure_ok(space.intersect_shape(query,1).is_empty(),"continuous front entrance capsule sample "+str(step_i))
+	ensure_ok(meta.portals.size()>=1,"actual entry portal metadata")
 	var free: Dictionary={}
 	# Actual physics overlap checks across the small navigable ground bounds.
 	var bounds:Array = meta.walkable_bounds_xy

@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(bpy.data.filepath).parent
 meta=json.loads((root/"facility_metadata.json").read_text())
 scene=bpy.context.scene
-scene.render.engine="CYCLES";scene.cycles.samples=32;scene.cycles.use_denoising=True
+scene.render.engine="CYCLES";scene.cycles.samples=24;scene.cycles.use_denoising=True
 scene.view_settings.view_transform="AgX";scene.render.image_settings.file_format="PNG";scene.render.resolution_percentage=100
 scene.world.use_nodes=True;bg=scene.world.node_tree.nodes["Background"];bg.inputs[0].default_value=(.44,.51,.61,1);bg.inputs[1].default_value=.45
 def aim(obj,point):obj.rotation_euler=(Vector(point)-obj.location).to_track_quat('-Z','Y').to_euler()
@@ -22,7 +22,7 @@ for c in meta["camera_presets"]:
  cam.location=c["position"];aim(cam,c["target"]);cam.data.type="PERSP";cam.data.lens=38 if c["name"]=="Exterior" else 24
  if c.get("cutaway"):
   for o in bpy.data.objects:
-   if o.get("zone") in ("Roof","UpperEnvelope"):o.hide_render=True
+   if o.get("zone") in ("Roof","UpperEnvelope") or "fixture" in o.name.lower() or "ceiling light" in o.name.lower() or "ceiling air vent" in o.name.lower():o.hide_render=True
   cam.data.type="ORTHO";cam.data.ortho_scale=max(meta["existing_nominal_footprint_m"])*1.16
  scene.render.filepath=str(root/(c["name"]+".png"));bpy.ops.render.render(write_still=True)
 print("FACILITY_RENDERS",meta["first_person_variant_id"],len(meta["camera_presets"]),flush=True)

@@ -54,6 +54,9 @@ MAT={
  "ceiling":material("Acoustic white panels",(.74,.77,.75),.93,pattern=((209,215,210),"tile")),
  "light":material("Luminaire diffuser",(.9,.94,1),.36),
 }
+MAT["clear_glass"]=material("Ground floor translucent glazing",(.45,.61,.66),.14,.05)
+g=MAT["clear_glass"].node_tree.nodes.get("Principled BSDF");g.inputs["Alpha"].default_value=.30
+MAT["clear_glass"].surface_render_method="DITHERED"
 p=MAT["light"].node_tree.nodes.get("Principled BSDF");p.inputs["Emission Color"].default_value=(.75,.86,1,1);p.inputs["Emission Strength"].default_value=1.7
 def zone(name):
  c=bpy.data.collections.get(name)
@@ -65,9 +68,13 @@ def move(o,z):
  c.objects.link(o);o["zone"]=z
  return o
 def box(name,xyz,size,m,z,bevel=0,coll=False):
- bpy.ops.mesh.primitive_cube_add(size=1,location=xyz);o=bpy.context.object;o.name=name;o.dimensions=size
- bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
- o.data.materials.append(MAT[m]);move(o,z)
+ # Build directly in local meters; avoid hundreds of context-dependent
+ # operator calls and transform applications while retaining editable boxes.
+ hx,hy,hz=(v/2 for v in size)
+ verts=[(-hx,-hy,-hz),(hx,-hy,-hz),(hx,hy,-hz),(-hx,hy,-hz),(-hx,-hy,hz),(hx,-hy,hz),(hx,hy,hz),(-hx,hy,hz)]
+ faces=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+ mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update();mesh.uv_layers.new(name="UVMap")
+ o=bpy.data.objects.new(name,mesh);zone(z).objects.link(o);o.location=xyz;o["zone"]=z;o.data.materials.append(MAT[m])
  # Meter-scale box UVs are tiled on faces, preserving detail under close inspection.
  uv=o.data.uv_layers.active
  for poly in o.data.polygons:
@@ -119,11 +126,11 @@ def windowwall(name,axis,fixed,start,end,windows,z,base=.08,height=3.05,thick=.2
   segwall(name+"_Header",axis,fixed,a,b,base+2.36,height-2.36,thick,"ext",z)
   center=(a+b)*.5
   if axis=="x":
-   box(name+"_Glass",(center,fixed,base+1.57),(b-a,.045,1.58),"glass",z)
+   box(name+"_Glass",(center,fixed,base+1.57),(b-a,.045,1.58),"clear_glass",z)
    for xx in (a,center,b):box(name+"_Mullion",(xx,fixed,base+1.57),(.052,.10,1.60),"slate",z,.004)
    for zz in (base+.78,base+2.36):box(name+"_Frame",(center,fixed,zz),(b-a,.10,.06),"slate",z,.004)
   else:
-   box(name+"_Glass",(fixed,center,base+1.57),(.045,b-a,1.58),"glass",z)
+   box(name+"_Glass",(fixed,center,base+1.57),(.045,b-a,1.58),"clear_glass",z)
    for yy in (a,center,b):box(name+"_Mullion",(fixed,yy,base+1.57),(.10,.052,1.60),"slate",z,.004)
    for zz in (base+.78,base+2.36):box(name+"_Frame",(fixed,center,zz),(.10,b-a,.06),"slate",z,.004)
   cursor=b
@@ -145,6 +152,14 @@ for side in (-1,1):
  x1,x2=(-9.45,-1.5) if side<0 else (1.5,9.45)
  for y in (-1.7,2.15):
   segwall(prefix+"RoomSeparator","x",y,x1,x2,.08,3.05,.18,"wall","Ground")
+# Six genuinely open examination/room doors, hinged into their rooms.
+for side in (-1,1):
+ for low in (-5.10,-.55,3.65):
+  y=low+.10;x=side*(1.45+.57)
+  box("Open healthcare room leaf",(x,y,1.16),(1.14,.065,2.14),"white","Ground",.018,True)
+  box("Door protective kick plate",(x,y+.039,0.27),(1.04,.018,.28),"slate","Ground",.004)
+  box("Door push plate",(x+side*.42,y+.050,1.07),(.09,.028,.24),"slate","Ground",.006)
+  box("Door lever",(x+side*.43,y+.085,1.08),(.21,.05,.045),"slate","Ground",.008)
 # Upper-level envelopes only, marked locked; no stacked pretend rooms.
 for floor,x1,x2 in [(1,-9.6,9.6),(2,0.0,9.6)]:
  z0=3.18*floor
@@ -232,7 +247,7 @@ for x in (6.0,7.4,8.8):cabinet(x,6.15,"Supply",1.10)
 # Corridor wayfinding, floor trim, ceiling, vents and limited fixtures.
 for x,sgn in [(-1.46,1),(1.46,-1)]:
  for y,label in [(-4.4,"WAITING" if x<0 else "TRIAGE"),(.15,"EXAM" if x<0 else "CONSULT"),(4.35,"WARD" if x<0 else "SUPPLIES")]:
-  sign("Room signage",label,(x+sgn*.08,y,2.48),(math.pi/2,0,math.pi/2*sgn),.13,"Ground","teal")
+  sign("Room signage",label,(x+sgn*.13,y,2.48),(math.pi/2,0,math.pi/2*sgn),.13,"Ground","teal")
 # Wall guards, directional stripe and baseboards following actual solid wall segments.
 for x,sgn in [(-1.45,1),(1.45,-1)]:
  for a,b in [(-6.72,-5.10),(-3.70,-.55),(.85,3.65),(5.05,6.72)]:
@@ -244,7 +259,12 @@ for x,sgn in [(-1.45,1),(1.45,-1)]:
 # Wayfinding markers safely on floor and back wall, non-obstructing.
 for x in (-1.18,1.18):box("Wayfinding floor stripe",(x,0,.102),(.045,13.25,.004),"teal","Ground")
 box("Information board",(.0,6.72,1.68),(1.08,.055,.66),"teal","Ground",.025)
-sign("Information board lettering","WARD  /  EXAMS",(0,6.685,1.69),(math.pi/2,0,math.pi),.13,"Ground","white")
+sign("Information board lettering","WARD  /  EXAMS",(0,6.685,1.69),(math.pi/2,0,0),.13,"Ground","white")
+for side in (-1,1):
+ x=side*1.32
+ for y in (-3.30,1.25):
+  box("Wall mounted sanitizer dispenser",(x,y,1.16),(.12,.17,.26),"white","Ground",.026)
+  box("Dispenser nozzle shadow",(x-side*.065,y,1.055),(.025,.09,.04),"slate","Ground")
 for yy in (-5,-2.5,0,2.5,5):
  box("Recessed corridor light",(0,yy,3.015),(.72,1.12,.045),"light","Ground")
  box("Fixture rim",(0,yy,3.047),(.80,1.20,.035),"slate","Ground",.006)

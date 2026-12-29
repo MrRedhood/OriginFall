@@ -1,7 +1,10 @@
-import bpy,bmesh,json,math,struct
+import bpy,bmesh,json,math,struct,sys
 from pathlib import Path
 root=Path(bpy.data.filepath).parent
 scene=bpy.context.scene
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from optimize_facility_textures import clamp_textures
+texture_derivatives=clamp_textures(root,512)
 # Actual Blender evaluated mesh bake; preserve area batches for room streaming.
 meshes=[]
 for obj in list(scene.objects):
@@ -46,6 +49,6 @@ assert deg==0,(deg,"degenerate source triangles")
 for o in joined: o.select_set(True)
 path=Path(bpy.data.filepath).with_suffix(".glb")
 bpy.ops.export_scene.gltf(filepath=str(path),export_format="GLB",export_extras=True,export_yup=True,export_animations=False,export_apply=False)
-stat={"id":path.stem,"triangles":tri,"vertices":verts,"degenerate_runtime_triangles":deg,"collapsed_triangles_removed":removed_degenerate,"static_zone_material_batches":len(joined),"batches_per_zone":material_counts,"glb_bytes":path.stat().st_size,"source_objects":len(meshes)}
+stat={"id":path.stem,"triangles":tri,"vertices":verts,"degenerate_runtime_triangles":deg,"collapsed_triangles_removed":removed_degenerate,"static_zone_material_batches":len(joined),"batches_per_zone":material_counts,"glb_bytes":path.stat().st_size,"source_objects":len(meshes),"downscaled_pbr_maps":texture_derivatives}
 (root/"facility_runtime_receipt.json").write_text(json.dumps(stat,indent=2)+"\n")
 print("FACILITY_GLB",json.dumps(stat),flush=True)
