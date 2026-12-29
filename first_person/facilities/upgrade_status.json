@@ -484,6 +484,13 @@
       "variant": "BLD-000923_FP_PILOT",
       "scope": "Crop selection lab, seven accessible functional zones; supported crop trial benches, seed archive and sawtooth roof; isolated candidate, not gameplay integrated",
       "evidence": "docs/first_person/verification/FACILITY_BATCH4_QA_20261230.json"
+    },
+    "PAN-000027": {
+      "priority": 59,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000027_FP_MASTER/R0/R1/R2",
+      "scope": "Original draft buffalo, corrected horn/ear skin, gray coat and sparse weighted fibres; all local binary, pose and Godot checks passed",
+      "evidence": "docs/first_person/verification/BUFFALO_FP_QA_20261230.json"
     }
   }
 }
