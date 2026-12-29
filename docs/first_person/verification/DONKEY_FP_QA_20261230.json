@@ -1,0 +1,200 @@
+{
+  "asset_id": "PAN-000024",
+  "state": "local_verified_candidate_pending_independent_ci",
+  "master": {
+    "parent_visual_id": "PAN-000024",
+    "source_sha256": "1491c55326eb7c4c9dfcdaf99726dca89b421e953d816785bca22b1bce764339",
+    "master_body_triangles": 193624,
+    "master_fur_strands": 36000,
+    "master_longhair_strands": 11338,
+    "master_fur_triangles": 72000,
+    "bones": 25,
+    "preserved_action_names": [
+      "alert",
+      "death",
+      "drink",
+      "graze_walk",
+      "groom",
+      "hurt",
+      "idle",
+      "kick_defense",
+      "listen",
+      "rest",
+      "rise",
+      "run",
+      "stretch",
+      "trot",
+      "walk"
+    ],
+    "source_vertex_groups": 24,
+    "skin_transfer": "original HQ barycentric field; four connected-mesh smoothing iterations; continuous equine ear-root and head field",
+    "max_body_displacement_m": 0.035980671644210815,
+    "master_bytes": 23530772,
+    "dense_groom_master_only": true,
+    "runtime_mane_policy": "1000 R0 and 200 R1 weighted long strands; R2 none",
+    "status": "authored candidate; rendering, runtime and skin QA required"
+  },
+  "master_pose_samples": 24,
+  "runtime_binary": [
+    {
+      "id": "PAN-000024_FP_R0",
+      "triangles": 24080,
+      "vertices": 21035,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "graze_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "kick_defense": 3.0,
+        "listen": 3.0,
+        "stretch": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.28621,
+          0.0133,
+          -0.97635
+        ],
+        [
+          0.2862,
+          1.87171,
+          1.21237
+        ]
+      ],
+      "max_texture_px": 2048,
+      "texture_bytes": 7247867,
+      "bytes": 9329616,
+      "sha256": "e23497d6c0d7ade754e5cbfd0959fc890a2e9caceb0fae45b82f95504654b7a4"
+    },
+    {
+      "id": "PAN-000024_FP_R1",
+      "triangles": 7694,
+      "vertices": 6971,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "graze_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "kick_defense": 3.0,
+        "listen": 3.0,
+        "stretch": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.28577,
+          0.01327,
+          -0.97684
+        ],
+        [
+          0.28657,
+          1.87138,
+          1.21232
+        ]
+      ],
+      "max_texture_px": 1024,
+      "texture_bytes": 2767824,
+      "bytes": 3889528,
+      "sha256": "1d7e8791c0ad26e55d3cb0111ed94bb17dffddfd9ee8073f237fc86c6d47145f"
+    },
+    {
+      "id": "PAN-000024_FP_R2",
+      "triangles": 1434,
+      "vertices": 1533,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "graze_walk": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "groom": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "kick_defense": 3.0,
+        "listen": 3.0,
+        "stretch": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.28647,
+          0.01258,
+          -0.87808
+        ],
+        [
+          0.2877,
+          1.87774,
+          1.20875
+        ]
+      ],
+      "max_texture_px": 512,
+      "texture_bytes": 641926,
+      "bytes": 1306328,
+      "sha256": "3a30dba665f004650f5010377b1c6b1ce09fa6dac6cc616a3c031f28e30871fc"
+    }
+  ],
+  "pose_summary": [
+    {
+      "id": "PAN-000024_FP_R0",
+      "tested_frames": 75,
+      "edges_per_frame": 29144,
+      "max_stretch": 3.5663006261014805,
+      "max_p999": 2.006063625553573,
+      "max_fraction_over_2": 0.0010636837771067801,
+      "min_ground_m": -0.0007628342136740685,
+      "max_ground_m": 0.00823560543358326
+    },
+    {
+      "id": "PAN-000024_FP_R1",
+      "tested_frames": 75,
+      "edges_per_frame": 12202,
+      "max_stretch": 3.039176082470256,
+      "max_p999": 1.928125123921691,
+      "max_fraction_over_2": 0.000491722668415014,
+      "min_ground_m": -0.000787992961704731,
+      "max_ground_m": 0.008570974692702293
+    },
+    {
+      "id": "PAN-000024_FP_R2",
+      "tested_frames": 75,
+      "edges_per_frame": 2834,
+      "max_stretch": 1.943224196771702,
+      "max_p999": 1.9090452580685775,
+      "max_fraction_over_2": 0.0,
+      "min_ground_m": -0.002138148993253708,
+      "max_ground_m": 0.00867022667080164
+    }
+  ],
+  "godot_report": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nDONKEY_FP_GODOT_QA checks=159 failures=0",
+  "source_sha256": "1491c55326eb7c4c9dfcdaf99726dca89b421e953d816785bca22b1bce764339",
+  "original_preserved": true,
+  "physical_android_verified": false,
+  "gameplay_integrated": false
+}

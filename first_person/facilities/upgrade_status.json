@@ -454,6 +454,13 @@
       "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json",
       "published_commit": "a9ba536978ba46d4881d890f75a5a28123a9772b",
       "ci_run": 52610146746
+    },
+    "PAN-000024": {
+      "priority": 55,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000024_FP_MASTER/R0/R1/R2",
+      "scope": "Original donkey rig and 15 clips, refined long ears, muzzle, coat, mane, hoof, four-influence skin; verified candidate, not integrated",
+      "evidence": "docs/first_person/verification/DONKEY_FP_QA_20261230.json"
     }
   }
 }
