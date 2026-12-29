@@ -1,0 +1,9 @@
+{
+  "id": "FOD-000005_FP_OPEN_MASTER",
+  "tier": "R1",
+  "triangles": 2400,
+  "cap": 2500,
+  "texture_cap": 512,
+  "source_triangles": 3830,
+  "bytes": 631920
+}
