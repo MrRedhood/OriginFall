@@ -18,6 +18,8 @@ from pathlib import Path
 # All timeouts include any engine/world initialization and are adjustable only
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
+    "game/tests/verify_nearest_geography.gd": ("NEAREST_GEOGRAPHY_QA checks=", 300),
+    "game/tests/verify_project_supplies.gd": ("PROJECT_SUPPLIES_QA checks=", 180),
     "tests/verify_natural_pack_mesh_index.gd": ("NATURAL_PACK_MESH_INDEX",180),
     "tests/verify_prepared_world_map.gd": ("PREPARED_WORLD_MAP",240),
     "tests/verify_chunk_stream_priority.gd": ("CHUNK_STREAM_PRIORITY",240),
@@ -125,6 +127,8 @@ CORE = {
     "tests/verify_geography_build_performance.gd": ("GEOGRAPHY_BUILD_QA ", 240),
 }
 SCENE = {
+    "game/tests/verify_regional_chart.gd": ("REGIONAL_CHART_QA checks=", 180),
+    "game/tests/verify_colony_catalog.gd": ("COLONY_BUILD_QA checks=", 360),
     "game/tests/verify_terrain_surface.gd": ("TERRAIN SURFACE checks=952 failures=0", 240),
     "game/tests/verify_terrain_geometry.gd": ("TERRAIN GEOMETRY checks=3685 failures=0", 240),
     "tests/verify_assets.gd": ("ASSET FAILURES=0", 180),
