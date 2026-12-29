@@ -45,6 +45,8 @@ def inspect(p):
   pic=Image.open(io.BytesIO(b));tex.append(pic.size);tex_bytes+=len(b)
  assert tex and max(max(s) for s in tex)<=rec["texture_cap"]
  assert any("normalTexture" in m for m in j["materials"])
+ # Exact authored coat colour is carried by COLOR_0, never multiplied a second time.
+ assert all("baseColorTexture" not in m.get("pbrMetallicRoughness",{}) for m in j["materials"]),(p,"unexpected duplicate coat texture")
  assert any("metallicRoughnessTexture" in m.get("pbrMetallicRoughness",{}) for m in j["materials"])
  durations={}
  for anim in j["animations"]:

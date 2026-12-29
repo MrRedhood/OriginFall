@@ -144,6 +144,23 @@ q=np.clip(.75+.10*field[::2,::2],.58,.91).astype(np.float32);rgba=np.ones((1024,
 # Original material and colour attribute, with a new physically based normal/roughness.
 bodymat=o.active_material;bodymat.name="Domestic goat natural coat first person"
 nt=bodymat.node_tree;bs=next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
+# Export compatibility: the source uses MixRGB MULTIPLY at factor .7.
+# glTF multiplies texture and vertex colour at full strength, making the
+# cream goat nearly black. Evaluate the authored source mix into the original
+# high-density colour field using its UVs, then export exactly that field.
+mix=nt.nodes.get("Mix (Legacy)")
+if mix and mix.blend_type=="MULTIPLY":
+ factor=float(mix.inputs[0].default_value);atlas=bpy.data.images["domesticgoat_coat_atlas"];aw,ah=atlas.size
+ pix=np.empty(aw*ah*4,np.float32);atlas.pixels.foreach_get(pix);pix=pix.reshape(ah,aw,4)
+ uv=np.empty(len(m.loops)*2,np.float32);m.uv_layers.active.data.foreach_get("uv",uv);uv=uv.reshape(-1,2)%1.0
+ ids=np.empty(len(m.loops),np.int32);m.loops.foreach_get("vertex_index",ids)
+ xx=np.clip((uv[:,0]*(aw-1)).astype(int),0,aw-1);yy=np.clip((uv[:,1]*(ah-1)).astype(int),0,ah-1)
+ counts=np.maximum(np.bincount(ids,minlength=N),1);rgb=np.stack([np.bincount(ids,weights=pix[yy,xx,k],minlength=N)/counts for k in range(3)],axis=1)
+ C[:,:3]*=(1-factor)+factor*rgb;A.data.foreach_set("color",C.astype(np.float32).reshape(-1))
+ for link in list(bs.inputs["Base Color"].links):nt.links.remove(link)
+ color_node=next(n for n in nt.nodes if n.type=="VERTEX_COLOR")
+ nt.links.new(color_node.outputs["Color"],bs.inputs["Base Color"])
+ nt.nodes.remove(mix)
 nmap=next(n for n in nt.nodes if n.type=="NORMAL_MAP");nmap.inputs["Strength"].default_value=.72
 for n in nt.nodes:
  if n.type=="TEX_IMAGE" and n.image and "normal" in n.image.name.lower():n.image=normal
