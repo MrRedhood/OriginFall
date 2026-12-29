@@ -34,3 +34,9 @@ Female names and exact childhood ages not specified; these are provisional IDs a
 - Actual models completed and verified: **0/9**. Currently preparing commercially reusable core human rig, clothing and skin workflow. No art or game implementation has been published.
 - Next: test generic clothed adult generation in Blender (age/face morphs, rig, licensed clothes and skin), then make distinct reusable presets and age variants. Render and inspect actual models before acceptance.
 - 30-minute status checkpoint cadence while active. Each entry must append verified results, exact source/derivative paths, test receipts, unresolved problems, and next action. Do not claim continuous operation if tools or quota prevent it.
+
+## Scope correction 2026-12-29 23:35 IST
+
+Interiors are selective: hospitals, schools, universities and important story/gameplay buildings first. Most ordinary houses and buildings remain exterior-only. Character work remains first; no global interior rebuild or city-builder changes.
+
+Checkpoint: actual nine first-pass packed Blender candidates exist locally (not yet final visual approval). Licensed official MPFB2 source and system CC0 pack verified; nine authoring/QA files committed in e30dd09d007f5604c189166c3cfcd9a8018c137f. Om adult prototype exported and actual prior Godot checks passed; final source revisions and all-tier batch validation are actively running. Model acceptance remains pending until all final revisions pass and actual render problems are corrected.
