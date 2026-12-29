@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "canonical_primary_inventory": "assets_archive/v1_archive_index.json",
+  "canonical_primary_count": 4243,
+  "status_default": "not_started",
+  "allow_new_primary_ids": false,
+  "scope": "First-person close-detail variants, retaining original city-builder meshes and IDs.",
+  "interior_policy": "Functional hospitals, schools, universities, farms and similar approved facilities only; ordinary homes exterior-only; story buildings deferred.",
+  "overrides": {
+    "PBL-000039": {
+      "priority": 1,
+      "status": "pilot_in_progress",
+      "variant": "PBL-000039_FP_PILOT",
+      "scope": "Ground-floor hospital pilot; upper levels locked; no production integration."
+    },
+    "PBL-000045": {"priority": 2, "status": "queued", "scope": "Schoolhouse and yard"},
+    "PBL-000047": {"priority": 3, "status": "queued", "scope": "University teaching and study spaces"},
+    "PBL-000201": {"priority": 4, "status": "queued", "scope": "Cattle barn feed lane and enclosures"},
+    "PBL-000108": {"priority": 5, "status": "queued", "scope": "Greenhouse aisles and cultivation beds"}
+  }
+}
