@@ -313,10 +313,19 @@
     },
     "PAN-000052": {
       "priority": 39,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000052_FP_MASTER",
       "scope": "Domestic goat; 24000 master fibres, 500/100 weighted runtime beard/tail strands, 15 original clips; isolated first-person candidate",
-      "evidence": "docs/first_person/verification/GOAT_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/GOAT_FP_QA_20261230.json",
+      "published_commit": "d521e5af528cb20d57cff83163511fb19f7e36bd",
+      "workflow_run": 52599878967
+    },
+    "PAN-000051": {
+      "priority": 40,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000051_FP_MASTER",
+      "scope": "Domestic sheep, 36000 weighted authoring fibres, three original-rig LODs with exact 15 clips; first-person candidate",
+      "evidence": "docs/first_person/verification/SHEEP_FP_QA_20261230.json"
     }
   }
 }
