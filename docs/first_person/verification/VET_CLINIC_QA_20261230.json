@@ -1,0 +1,56 @@
+{
+  "binary": [
+    {
+      "id": "PBL-000106_FP_PILOT",
+      "bytes": 5067664,
+      "sha256": "f9230b1a974a29aa7273a2b9fcb8521144e08239b9e0b895ea23dd7a425f9e20",
+      "triangles": 14278,
+      "degenerate_triangles": 0,
+      "mesh_batches": 29,
+      "zones": [
+        "Exam",
+        "Exterior",
+        "Ground",
+        "Roof",
+        "Supply",
+        "Waiting"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -3.7506,
+          0.0,
+          -3.02
+        ],
+        "max": [
+          3.7506,
+          3.9975,
+          3.35
+        ],
+        "width_depth_height": [
+          7.5013,
+          6.37,
+          3.9975
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        7.35,
+        5.85
+      ],
+      "textures": 18,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 3747701,
+      "rooms": 3,
+      "collision_boxes": 53,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 6,
+      "actual_normal_mapped_materials": 6,
+      "actual_roughness_mapped_materials": 6
+    }
+  ],
+  "godot_checks": 73,
+  "godot_failures": 0,
+  "source": "Blender 4.3.2 / Godot 4.8 headless",
+  "device_validation": "not performed"
+}

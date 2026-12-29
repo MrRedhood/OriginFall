@@ -9,38 +9,43 @@
   "overrides": {
     "PBL-000039": {
       "priority": 1,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PBL-000039_FP_PILOT",
       "scope": "Ground-floor hospital pilot; upper levels locked; no production integration.",
-      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json",
+      "published_commit": "5bd0a0bae7c198b2ff3b635d206e9a961b4e8e2c"
     },
     "PBL-000045": {
       "priority": 2,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "scope": "Schoolhouse and yard",
       "variant": "PBL-000045_FP_PILOT",
-      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json",
+      "published_commit": "5bd0a0bae7c198b2ff3b635d206e9a961b4e8e2c"
     },
     "PBL-000047": {
       "priority": 3,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "scope": "University teaching and study spaces",
       "variant": "PBL-000047_FP_PILOT",
-      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json",
+      "published_commit": "5bd0a0bae7c198b2ff3b635d206e9a961b4e8e2c"
     },
     "PBL-000201": {
       "priority": 4,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "scope": "Cattle barn feed lane and enclosures",
       "variant": "PBL-000201_FP_PILOT",
-      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json",
+      "published_commit": "5bd0a0bae7c198b2ff3b635d206e9a961b4e8e2c"
     },
     "PBL-000108": {
       "priority": 5,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "scope": "Greenhouse aisles and cultivation beds",
       "variant": "PBL-000108_FP_PILOT",
-      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json",
+      "published_commit": "5bd0a0bae7c198b2ff3b635d206e9a961b4e8e2c"
     },
     "PFS-000001": {
       "priority": 6,
@@ -62,6 +67,13 @@
       "variant": "LGT-000040_FP_SCAN",
       "scope": "Unlit hurricane lantern; original ID retained, not yet production integration",
       "evidence": "docs/first_person/verification/PROP_QA_20261230.json"
+    },
+    "PBL-000106": {
+      "priority": 9,
+      "status": "candidate_verified_local",
+      "variant": "PBL-000106_FP_PILOT",
+      "scope": "Veterinary field clinic waiting, exam and supply rooms; candidate not integrated",
+      "evidence": "docs/first_person/verification/VET_CLINIC_QA_20261230.json"
     }
   }
 }
