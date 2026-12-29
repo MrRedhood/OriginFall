@@ -164,3 +164,6 @@ Independent [CI 52620118963](https://github.com/MrRedhood/OriginFall/actions/run
 
 ### Flowering Jacaranda candidate (03:28 IST)
 Original PLT-000201 pale-lavender flowering art preserved. Licensed CC0 source actual 3,863,832 input triangles, retained branching and bark with 6,500 original authored panicle clusters; near 49,898 triangles, mid 16,786, distant R2 six-triangle three-view impostor. All three binary checks, 79 Godot checks, alpha masks/palette and visual review passed locally. Far R2 is not close 3D; no physical Android claims. 64 published, one local pending independent CI, 4,178 unstarted; nine protagonists separate.
+
+### Verified Jacaranda publication (03:33 IST)
+[CI 52622566153](https://github.com/MrRedhood/OriginFall/actions/runs/52622566153) build/publisher succeeded; commit `c3eebce92dc9bedcdcc2939820cbb756aaecf122`. Actual remote three GLBs 49,898/16,786/6 triangles, 8,236,480/2,879,316/211,592 bytes, zero degenerates; textures 1024/512/256, R2 genuine three-view alpha-scissor impostor, palette verified, 79 Godot checks. **65 published original IDs, 4,178 unstarted** (nine protagonists separate). Next BLD-000811 herbal clinic, BLD-000881 literacy school, PBL-000109 protected polytunnel source footprint checks and local build underway; no ordinary/story interiors or gameplay changes.
