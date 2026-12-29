@@ -1,0 +1,9 @@
+{
+  "id": "PLT-000201",
+  "tier": "R1",
+  "triangles": 16786,
+  "cap": 18000,
+  "texture_cap": 512,
+  "clusters": 1875,
+  "bytes": 2879316
+}

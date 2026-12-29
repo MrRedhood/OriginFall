@@ -1,0 +1,130 @@
+[
+  {
+    "id": "PLT-000201_FP_FLOWERING_R0",
+    "triangles": 49898,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -12.1556,
+      0.0,
+      -9.17975
+    ],
+    "bounds_max": [
+      12.15127,
+      19.47183,
+      9.736
+    ],
+    "max_texture_px": 1024,
+    "bytes": 8236480,
+    "sha256": "165337ec0839041c3ad8fdc98ac0896c09097c7f06465f83c1e246c9579fee9a",
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "alpha_ranges": [
+      {
+        "transparent": 0.5758132934570312,
+        "opaque": 0.4083671569824219,
+        "purple_fraction": 0.8605882740262061,
+        "median_rgb": [
+          0.5843137502670288,
+          0.40784314274787903,
+          0.8392156958580017
+        ]
+      }
+    ],
+    "alpha_cutoff": 0.38,
+    "clusters": 6500,
+    "impostor_views": 0,
+    "far_only": false
+  },
+  {
+    "id": "PLT-000201_FP_FLOWERING_R1",
+    "triangles": 16786,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -12.22793,
+      0.0,
+      -9.25522
+    ],
+    "bounds_max": [
+      12.20012,
+      19.41546,
+      9.36922
+    ],
+    "max_texture_px": 512,
+    "bytes": 2879316,
+    "sha256": "2dde6ad7d5517b975e4da13ddbd3218761a78fa30ad7b6faa2e7778a5a5ea734",
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "alpha_ranges": [
+      {
+        "transparent": 0.5758132934570312,
+        "opaque": 0.4083671569824219,
+        "purple_fraction": 0.8605882740262061,
+        "median_rgb": [
+          0.5843137502670288,
+          0.40784314274787903,
+          0.8392156958580017
+        ]
+      }
+    ],
+    "alpha_cutoff": 0.38,
+    "clusters": 1875,
+    "impostor_views": 0,
+    "far_only": false
+  },
+  {
+    "id": "PLT-000201_FP_FLOWERING_R2",
+    "triangles": 6,
+    "degenerate_triangles": 0,
+    "bounds_min": [
+      -13.2,
+      0.0,
+      -11.43154
+    ],
+    "bounds_max": [
+      13.2,
+      20.625,
+      11.43154
+    ],
+    "max_texture_px": 256,
+    "bytes": 211592,
+    "sha256": "d78fb41b288e643e2fef992282c9291051e4e61c0569c62190f27308b92a5099",
+    "normal_materials": 0,
+    "rough_materials": 0,
+    "alpha_ranges": [
+      {
+        "transparent": 0.59453125,
+        "opaque": 0.3692578125,
+        "purple_fraction": 0.8976399411347904,
+        "median_rgb": [
+          0.6705882549285889,
+          0.5607843399047852,
+          0.8196078538894653
+        ]
+      },
+      {
+        "transparent": 0.66630859375,
+        "opaque": 0.3017578125,
+        "purple_fraction": 0.9053792181757434,
+        "median_rgb": [
+          0.6901960968971252,
+          0.5803921818733215,
+          0.8313725590705872
+        ]
+      },
+      {
+        "transparent": 0.63353515625,
+        "opaque": 0.3309375,
+        "purple_fraction": 0.9007303712720633,
+        "median_rgb": [
+          0.6705882549285889,
+          0.5607843399047852,
+          0.8196078538894653
+        ]
+      }
+    ],
+    "alpha_cutoff": 0.38,
+    "clusters": 0,
+    "impostor_views": 3,
+    "far_only": true
+  }
+]
