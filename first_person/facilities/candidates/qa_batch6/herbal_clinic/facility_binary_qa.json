@@ -1,0 +1,56 @@
+[
+  {
+    "id": "BLD-000811_FP_PILOT",
+    "bytes": 7383488,
+    "sha256": "b43f29922f08ac759559d060c1b873bd964a99e3b33ee2b89721d8f81103155c",
+    "triangles": 45158,
+    "degenerate_triangles": 0,
+    "mesh_batches": 67,
+    "zones": [
+      "Consultation",
+      "Courtyard",
+      "Exterior",
+      "Ground",
+      "HerbArchive",
+      "HerbPreparation",
+      "HerbalGardenWorkshop",
+      "Observation",
+      "RestWard",
+      "Roof",
+      "SupplyRoom",
+      "Waiting"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -11.025,
+        0.0,
+        -9.0
+      ],
+      "max": [
+        11.025,
+        4.49,
+        9.135
+      ],
+      "width_depth_height": [
+        22.05,
+        18.135,
+        4.49
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      22.0,
+      18.0
+    ],
+    "textures": 25,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 5290770,
+    "rooms": 10,
+    "collision_boxes": 132,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 7,
+    "actual_normal_mapped_materials": 7,
+    "actual_roughness_mapped_materials": 7
+  }
+]

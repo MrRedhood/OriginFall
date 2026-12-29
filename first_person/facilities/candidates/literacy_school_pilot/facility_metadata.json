@@ -1,0 +1,2899 @@
+{
+  "parent_visual_id": "BLD-000881",
+  "first_person_variant_id": "BLD-000881_FP_PILOT",
+  "state": "functional art pilot, not game integrated",
+  "existing_nominal_footprint_m": [
+    29.0,
+    23.0
+  ],
+  "entry_m": [
+    -7.65,
+    -10.600000000000001,
+    0.12
+  ],
+  "accessible_floors": [
+    0
+  ],
+  "locked_upper_envelopes": [],
+  "rooms": {
+    "ReadingClassroom": [
+      -11.750000000000002,
+      -6.613333333333333
+    ],
+    "WritingClassroom": [
+      -3.5500000000000003,
+      -6.613333333333333
+    ],
+    "BeginnerHall": [
+      -11.750000000000002,
+      0.9200000000000005
+    ],
+    "TeacherOffice": [
+      -3.5500000000000003,
+      0.9200000000000005
+    ],
+    "ScriptArchive": [
+      -11.750000000000002,
+      8.453333333333335
+    ],
+    "GroupStudy": [
+      -3.5500000000000003,
+      8.453333333333335
+    ],
+    "LibraryReadingRoom": [
+      3.2840000000000007,
+      7.05
+    ],
+    "AssemblyLearningHall": [
+      10.934000000000001,
+      7.05
+    ],
+    "OpenLearningCourtyard": [
+      3.25,
+      -8.100000000000001
+    ],
+    "EntryAisle": [
+      -7.65,
+      -10.600000000000001
+    ]
+  },
+  "portals": [
+    {
+      "name": "Recessed school entry0",
+      "position": [
+        -7.65,
+        -10.520000000000001,
+        0.08
+      ],
+      "width": 1.8200000000000003,
+      "height": 2.15
+    },
+    {
+      "name": "Courtyard passage0",
+      "position": [
+        -1.0,
+        -5.050000000000001,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Courtyard wing door0",
+      "position": [
+        6.65,
+        1.2,
+        0.08
+      ],
+      "width": 1.5199999999999996,
+      "height": 2.15
+    },
+    {
+      "name": "Wing internal doorway0",
+      "position": [
+        -9.200000000000001,
+        -7.533333333333333,
+        0.08
+      ],
+      "width": 1.620000000000001,
+      "height": 2.15
+    },
+    {
+      "name": "Wing internal doorway0",
+      "position": [
+        -9.200000000000001,
+        4.440892098500626e-16,
+        0.08
+      ],
+      "width": 1.62,
+      "height": 2.15
+    },
+    {
+      "name": "Wing internal doorway0",
+      "position": [
+        -9.200000000000001,
+        7.533333333333334,
+        0.08
+      ],
+      "width": 1.6199999999999992,
+      "height": 2.15
+    },
+    {
+      "name": "Wing internal doorway0",
+      "position": [
+        -6.1000000000000005,
+        -7.533333333333333,
+        0.08
+      ],
+      "width": 1.620000000000001,
+      "height": 2.15
+    },
+    {
+      "name": "Wing internal doorway0",
+      "position": [
+        -6.1000000000000005,
+        4.440892098500626e-16,
+        0.08
+      ],
+      "width": 1.62,
+      "height": 2.15
+    },
+    {
+      "name": "Wing internal doorway0",
+      "position": [
+        -6.1000000000000005,
+        7.533333333333334,
+        0.08
+      ],
+      "width": 1.6199999999999992,
+      "height": 2.15
+    },
+    {
+      "name": "Transverse passage0",
+      "position": [
+        7.568000000000001,
+        3.0,
+        0.08
+      ],
+      "width": 1.5999999999999996,
+      "height": 2.15
+    }
+  ],
+  "collision_aabbs": [
+    {
+      "name": "Courtyard sandstone foundation datum",
+      "zone": "Ground",
+      "center": [
+        0.0,
+        0.0,
+        0.0275
+      ],
+      "size": [
+        29.0,
+        23.0,
+        0.055
+      ]
+    },
+    {
+      "name": "Front/main wing floor",
+      "zone": "Ground",
+      "center": [
+        -7.65,
+        0.0,
+        0.06
+      ],
+      "size": [
+        13.3,
+        22.6,
+        0.12
+      ]
+    },
+    {
+      "name": "Transverse rear wing floor",
+      "zone": "Ground",
+      "center": [
+        6.65,
+        6.25,
+        0.06
+      ],
+      "size": [
+        15.3,
+        10.100000000000001,
+        0.12
+      ]
+    },
+    {
+      "name": "Front wing window_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.07,
+        -11.3,
+        1.905
+      ],
+      "size": [
+        0.46000000000000085,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Front wing window_Sill",
+      "zone": "Exterior",
+      "center": [
+        -13.370000000000001,
+        -11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        0.9399999999999995,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front wing window_Header",
+      "zone": "Exterior",
+      "center": [
+        -13.370000000000001,
+        -11.3,
+        3.085
+      ],
+      "size": [
+        0.9399999999999995,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Front wing window_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -10.795000000000002,
+        -11.3,
+        1.905
+      ],
+      "size": [
+        4.209999999999999,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Front wing window_Solid",
+      "zone": "Exterior",
+      "center": [
+        -4.505,
+        -11.3,
+        1.905
+      ],
+      "size": [
+        4.210000000000001,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Front wing window_Sill",
+      "zone": "Exterior",
+      "center": [
+        -1.93,
+        -11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        0.94,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Front wing window_Header",
+      "zone": "Exterior",
+      "center": [
+        -1.93,
+        -11.3,
+        3.085
+      ],
+      "size": [
+        0.94,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Front wing window_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -1.23,
+        -11.3,
+        1.905
+      ],
+      "size": [
+        0.45999999999999996,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Recessed school entry_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -8.625,
+        -10.520000000000001,
+        1.905
+      ],
+      "size": [
+        0.13000000000000078,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Recessed school entry_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        -7.65,
+        -10.520000000000001,
+        2.98
+      ],
+      "size": [
+        1.8200000000000003,
+        0.27,
+        1.5
+      ]
+    },
+    {
+      "name": "Recessed school entry_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        -6.675000000000001,
+        -10.520000000000001,
+        1.905
+      ],
+      "size": [
+        0.1299999999999999,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Portico return wall",
+      "zone": "Exterior",
+      "center": [
+        -8.690000000000001,
+        -10.91,
+        1.905
+      ],
+      "size": [
+        0.2,
+        0.7799999999999994,
+        3.65
+      ]
+    },
+    {
+      "name": "Portico return wall",
+      "zone": "Exterior",
+      "center": [
+        -6.61,
+        -10.91,
+        1.905
+      ],
+      "size": [
+        0.2,
+        0.7799999999999994,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -11.06,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -9.685714285714287,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.268571428571427,
+        0.78
+      ]
+    },
+    {
+      "name": "Long outer wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -9.685714285714287,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.268571428571427,
+        1.29
+      ]
+    },
+    {
+      "name": "Long outer wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -8.071428571428573,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -6.457142857142858,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.2685714285714287,
+        0.78
+      ]
+    },
+    {
+      "name": "Long outer wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -6.457142857142858,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.2685714285714287,
+        1.29
+      ]
+    },
+    {
+      "name": "Long outer wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -4.842857142857143,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -3.2285714285714286,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.268571428571429,
+        0.78
+      ]
+    },
+    {
+      "name": "Long outer wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -3.2285714285714286,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.268571428571429,
+        1.29
+      ]
+    },
+    {
+      "name": "Long outer wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        -1.6142857142857139,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        0.0,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.268571428571428,
+        0.78
+      ]
+    },
+    {
+      "name": "Long outer wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        0.0,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.268571428571428,
+        1.29
+      ]
+    },
+    {
+      "name": "Long outer wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        1.6142857142857139,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.96,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        3.2285714285714278,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.2685714285714274,
+        0.78
+      ]
+    },
+    {
+      "name": "Long outer wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        3.2285714285714278,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.2685714285714274,
+        1.29
+      ]
+    },
+    {
+      "name": "Long outer wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        4.842857142857142,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        6.457142857142857,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.2685714285714305,
+        0.78
+      ]
+    },
+    {
+      "name": "Long outer wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        6.457142857142857,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.2685714285714305,
+        1.29
+      ]
+    },
+    {
+      "name": "Long outer wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        8.071428571428573,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.9600000000000009,
+        3.65
+      ]
+    },
+    {
+      "name": "Long outer wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        9.685714285714287,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.268571428571427,
+        0.78
+      ]
+    },
+    {
+      "name": "Long outer wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        9.685714285714287,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.268571428571427,
+        1.29
+      ]
+    },
+    {
+      "name": "Long outer wall_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -14.3,
+        11.06,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -14.06,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.4800000000000004,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -12.512500000000001,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.6149999999999984,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -12.512500000000001,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.6149999999999984,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -10.725000000000001,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.9600000000000009,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -8.9375,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.615,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -8.9375,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.615,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -7.15,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.9600000000000009,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -5.3625,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.615,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -5.3625,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.615,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        -3.5749999999999993,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.9600000000000004,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        -1.7874999999999996,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.6149999999999993,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        -1.7874999999999996,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.6149999999999993,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        0.0,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.96,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        1.7874999999999996,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.6149999999999993,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        1.7874999999999996,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.6149999999999993,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        3.5749999999999993,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.9600000000000004,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        5.362500000000001,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.615000000000002,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        5.362500000000001,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.615000000000002,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        7.150000000000002,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.9600000000000009,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        8.937500000000002,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.6149999999999984,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        8.937500000000002,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.6149999999999984,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Solid",
+      "zone": "Exterior",
+      "center": [
+        10.725000000000001,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.9600000000000009,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Sill",
+      "zone": "Exterior",
+      "center": [
+        12.512500000000001,
+        11.3,
+        0.47000000000000003
+      ],
+      "size": [
+        2.6149999999999984,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Continuous rear wall_Header",
+      "zone": "Exterior",
+      "center": [
+        12.512500000000001,
+        11.3,
+        3.085
+      ],
+      "size": [
+        2.6149999999999984,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Continuous rear wall_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        14.06,
+        11.3,
+        1.905
+      ],
+      "size": [
+        0.4800000000000004,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Rear exterior end_Solid",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        1.44,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.48,
+        3.65
+      ]
+    },
+    {
+      "name": "Rear exterior end_Sill",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        2.8833333333333337,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.406666666666668,
+        0.78
+      ]
+    },
+    {
+      "name": "Rear exterior end_Header",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        2.8833333333333337,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.406666666666668,
+        1.29
+      ]
+    },
+    {
+      "name": "Rear exterior end_Solid",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        4.566666666666667,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.9599999999999991,
+        3.65
+      ]
+    },
+    {
+      "name": "Rear exterior end_Sill",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        6.250000000000001,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.406666666666668,
+        0.78
+      ]
+    },
+    {
+      "name": "Rear exterior end_Header",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        6.250000000000001,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.406666666666668,
+        1.29
+      ]
+    },
+    {
+      "name": "Rear exterior end_Solid",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        7.9333333333333345,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.9599999999999991,
+        3.65
+      ]
+    },
+    {
+      "name": "Rear exterior end_Sill",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        9.616666666666667,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        2.4066666666666663,
+        0.78
+      ]
+    },
+    {
+      "name": "Rear exterior end_Header",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        9.616666666666667,
+        3.085
+      ],
+      "size": [
+        0.27,
+        2.4066666666666663,
+        1.29
+      ]
+    },
+    {
+      "name": "Rear exterior end_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        14.3,
+        11.06,
+        1.905
+      ],
+      "size": [
+        0.27,
+        0.4800000000000004,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard passage_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -1.0,
+        -8.575000000000001,
+        1.905
+      ],
+      "size": [
+        0.27,
+        5.45,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard passage_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        -1.0,
+        -5.050000000000001,
+        2.98
+      ],
+      "size": [
+        0.27,
+        1.5999999999999996,
+        1.5
+      ]
+    },
+    {
+      "name": "Courtyard passage_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        -1.0,
+        -1.5250000000000004,
+        1.905
+      ],
+      "size": [
+        0.27,
+        5.450000000000001,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Solid",
+      "zone": "Exterior",
+      "center": [
+        -0.76,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.48,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Sill",
+      "zone": "Exterior",
+      "center": [
+        0.7000000000000002,
+        1.2,
+        0.47000000000000003
+      ],
+      "size": [
+        2.4400000000000004,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Header",
+      "zone": "Exterior",
+      "center": [
+        0.7000000000000002,
+        1.2,
+        3.085
+      ],
+      "size": [
+        2.4400000000000004,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Solid",
+      "zone": "Exterior",
+      "center": [
+        2.4000000000000004,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.96,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Sill",
+      "zone": "Exterior",
+      "center": [
+        4.1000000000000005,
+        1.2,
+        0.47000000000000003
+      ],
+      "size": [
+        2.44,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Header",
+      "zone": "Exterior",
+      "center": [
+        4.1000000000000005,
+        1.2,
+        3.085
+      ],
+      "size": [
+        2.44,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        5.5600000000000005,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.4800000000000004,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Solid",
+      "zone": "Exterior",
+      "center": [
+        7.74,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.4800000000000004,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Sill",
+      "zone": "Exterior",
+      "center": [
+        9.2,
+        1.2,
+        0.47000000000000003
+      ],
+      "size": [
+        2.4399999999999995,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Header",
+      "zone": "Exterior",
+      "center": [
+        9.2,
+        1.2,
+        3.085
+      ],
+      "size": [
+        2.4399999999999995,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Solid",
+      "zone": "Exterior",
+      "center": [
+        10.9,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.9600000000000009,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Sill",
+      "zone": "Exterior",
+      "center": [
+        12.600000000000001,
+        1.2,
+        0.47000000000000003
+      ],
+      "size": [
+        2.4399999999999995,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_Header",
+      "zone": "Exterior",
+      "center": [
+        12.600000000000001,
+        1.2,
+        3.085
+      ],
+      "size": [
+        2.4399999999999995,
+        0.27,
+        1.29
+      ]
+    },
+    {
+      "name": "Courtyard-facing windows_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        14.06,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.4800000000000004,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard wing door_Wall0",
+      "zone": "Exterior",
+      "center": [
+        5.845000000000001,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.08999999999999986,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard wing door_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        6.65,
+        1.2,
+        2.98
+      ],
+      "size": [
+        1.5199999999999996,
+        0.27,
+        1.5
+      ]
+    },
+    {
+      "name": "Courtyard wing door_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        7.455,
+        1.2,
+        1.905
+      ],
+      "size": [
+        0.08999999999999986,
+        0.27,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Wall0",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        -9.821666666666667,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        -7.533333333333333,
+        2.98
+      ],
+      "size": [
+        0.18,
+        1.620000000000001,
+        1.5
+      ]
+    },
+    {
+      "name": "Wing internal doorway_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        -5.244999999999999,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666666,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Wall0",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        -2.288333333333333,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        4.440892098500626e-16,
+        2.98
+      ],
+      "size": [
+        0.18,
+        1.62,
+        1.5
+      ]
+    },
+    {
+      "name": "Wing internal doorway_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        2.288333333333334,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing room partition",
+      "zone": "Ground",
+      "center": [
+        -11.675,
+        -3.7666666666666666,
+        1.9449999999999998
+      ],
+      "size": [
+        4.949999999999999,
+        0.18,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Wall0",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        5.245000000000001,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        7.533333333333334,
+        2.98
+      ],
+      "size": [
+        0.18,
+        1.6199999999999992,
+        1.5
+      ]
+    },
+    {
+      "name": "Wing internal doorway_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -9.200000000000001,
+        9.821666666666667,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing room partition",
+      "zone": "Ground",
+      "center": [
+        -11.675,
+        3.7666666666666675,
+        1.9449999999999998
+      ],
+      "size": [
+        4.949999999999999,
+        0.18,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Wall0",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        -9.821666666666667,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        -7.533333333333333,
+        2.98
+      ],
+      "size": [
+        0.18,
+        1.620000000000001,
+        1.5
+      ]
+    },
+    {
+      "name": "Wing internal doorway_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        -5.244999999999999,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666666,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Wall0",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        -2.288333333333333,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        4.440892098500626e-16,
+        2.98
+      ],
+      "size": [
+        0.18,
+        1.62,
+        1.5
+      ]
+    },
+    {
+      "name": "Wing internal doorway_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        2.288333333333334,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing room partition",
+      "zone": "Ground",
+      "center": [
+        -3.5900000000000003,
+        -3.7666666666666666,
+        1.9449999999999998
+      ],
+      "size": [
+        5.0200000000000005,
+        0.18,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Wall0",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        5.245000000000001,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing internal doorway_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        7.533333333333334,
+        2.98
+      ],
+      "size": [
+        0.18,
+        1.6199999999999992,
+        1.5
+      ]
+    },
+    {
+      "name": "Wing internal doorway_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -6.1000000000000005,
+        9.821666666666667,
+        1.905
+      ],
+      "size": [
+        0.18,
+        2.956666666666667,
+        3.65
+      ]
+    },
+    {
+      "name": "Wing room partition",
+      "zone": "Ground",
+      "center": [
+        -3.5900000000000003,
+        3.7666666666666675,
+        1.9449999999999998
+      ],
+      "size": [
+        5.0200000000000005,
+        0.18,
+        3.65
+      ]
+    },
+    {
+      "name": "Transverse passage_Wall0",
+      "zone": "Ground",
+      "center": [
+        7.568000000000001,
+        1.7000000000000002,
+        1.905
+      ],
+      "size": [
+        0.18,
+        1.0000000000000002,
+        3.65
+      ]
+    },
+    {
+      "name": "Transverse passage_Lintel0",
+      "zone": "Ground",
+      "center": [
+        7.568000000000001,
+        3.0,
+        2.98
+      ],
+      "size": [
+        0.18,
+        1.5999999999999996,
+        1.5
+      ]
+    },
+    {
+      "name": "Transverse passage_WallEnd",
+      "zone": "Ground",
+      "center": [
+        7.568000000000001,
+        7.550000000000001,
+        1.905
+      ],
+      "size": [
+        0.18,
+        7.500000000000001,
+        3.65
+      ]
+    },
+    {
+      "name": "Courtyard pergola upright",
+      "zone": "Courtyard",
+      "center": [
+        4.35,
+        -6.3500000000000005,
+        1.23
+      ],
+      "size": [
+        0.14,
+        0.14,
+        2.4
+      ]
+    },
+    {
+      "name": "Courtyard pergola upright",
+      "zone": "Courtyard",
+      "center": [
+        4.35,
+        -4.45,
+        1.23
+      ],
+      "size": [
+        0.14,
+        0.14,
+        2.4
+      ]
+    },
+    {
+      "name": "Courtyard pergola upright",
+      "zone": "Courtyard",
+      "center": [
+        7.65,
+        -6.3500000000000005,
+        1.23
+      ],
+      "size": [
+        0.14,
+        0.14,
+        2.4
+      ]
+    },
+    {
+      "name": "Courtyard pergola upright",
+      "zone": "Courtyard",
+      "center": [
+        7.65,
+        -4.45,
+        1.23
+      ],
+      "size": [
+        0.14,
+        0.14,
+        2.4
+      ]
+    },
+    {
+      "name": "Solid wooden bench seat",
+      "zone": "Courtyard",
+      "center": [
+        6.0,
+        -4.78,
+        0.46
+      ],
+      "size": [
+        2.4,
+        0.42,
+        0.075
+      ]
+    },
+    {
+      "name": "Courtyard raised herb/flower bed",
+      "zone": "Courtyard",
+      "center": [
+        0.6000000000000001,
+        -10.100000000000001,
+        0.18
+      ],
+      "size": [
+        1.25,
+        1.0,
+        0.3
+      ]
+    },
+    {
+      "name": "Courtyard raised herb/flower bed",
+      "zone": "Courtyard",
+      "center": [
+        12.700000000000001,
+        -10.100000000000001,
+        0.18
+      ],
+      "size": [
+        1.25,
+        1.0,
+        0.3
+      ]
+    },
+    {
+      "name": "Solid wooden bench seat",
+      "zone": "Courtyard",
+      "center": [
+        1.2999999999999998,
+        0.29999999999999993,
+        0.46
+      ],
+      "size": [
+        1.6,
+        0.42,
+        0.075
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "ReadingClassroom",
+      "center": [
+        -13.000000000000002,
+        -9.083333333333334,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "ReadingClassroom",
+      "center": [
+        -13.000000000000002,
+        -8.503333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "ReadingClassroom",
+      "center": [
+        -10.500000000000002,
+        -9.083333333333334,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "ReadingClassroom",
+      "center": [
+        -10.500000000000002,
+        -8.503333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "ReadingClassroom",
+      "center": [
+        -13.000000000000002,
+        -7.633333333333333,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "ReadingClassroom",
+      "center": [
+        -13.000000000000002,
+        -7.053333333333333,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "ReadingClassroom",
+      "center": [
+        -10.500000000000002,
+        -7.633333333333333,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "ReadingClassroom",
+      "center": [
+        -10.500000000000002,
+        -7.053333333333333,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "WritingClassroom",
+      "center": [
+        -4.800000000000001,
+        -9.083333333333334,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "WritingClassroom",
+      "center": [
+        -4.800000000000001,
+        -8.503333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "WritingClassroom",
+      "center": [
+        -2.3000000000000003,
+        -9.083333333333334,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "WritingClassroom",
+      "center": [
+        -2.3000000000000003,
+        -8.503333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "WritingClassroom",
+      "center": [
+        -4.800000000000001,
+        -7.633333333333333,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "WritingClassroom",
+      "center": [
+        -4.800000000000001,
+        -7.053333333333333,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "WritingClassroom",
+      "center": [
+        -2.3000000000000003,
+        -7.633333333333333,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "WritingClassroom",
+      "center": [
+        -2.3000000000000003,
+        -7.053333333333333,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "BeginnerHall",
+      "center": [
+        -13.000000000000002,
+        -1.5499999999999996,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "BeginnerHall",
+      "center": [
+        -13.000000000000002,
+        -0.9699999999999996,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "BeginnerHall",
+      "center": [
+        -10.500000000000002,
+        -1.5499999999999996,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "BeginnerHall",
+      "center": [
+        -10.500000000000002,
+        -0.9699999999999996,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "BeginnerHall",
+      "center": [
+        -13.000000000000002,
+        -0.09999999999999956,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "BeginnerHall",
+      "center": [
+        -13.000000000000002,
+        0.4800000000000004,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "BeginnerHall",
+      "center": [
+        -10.500000000000002,
+        -0.09999999999999956,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "BeginnerHall",
+      "center": [
+        -10.500000000000002,
+        0.4800000000000004,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Handcrafted plank table",
+      "zone": "TeacherOffice",
+      "center": [
+        -3.5500000000000003,
+        -1.3999999999999995,
+        0.79
+      ],
+      "size": [
+        1.7,
+        0.75,
+        0.07
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "TeacherOffice",
+      "center": [
+        -3.5500000000000003,
+        2.3500000000000005,
+        0.12
+      ],
+      "size": [
+        2.1,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeacherOffice",
+      "center": [
+        -4.6000000000000005,
+        2.3500000000000005,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "TeacherOffice",
+      "center": [
+        -2.5,
+        2.3500000000000005,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Solid wooden bench seat",
+      "zone": "TeacherOffice",
+      "center": [
+        -4.890000000000001,
+        0.10000000000000045,
+        0.46
+      ],
+      "size": [
+        1.2,
+        0.42,
+        0.075
+      ]
+    },
+    {
+      "name": "Handcrafted plank table",
+      "zone": "ScriptArchive",
+      "center": [
+        -11.750000000000002,
+        6.133333333333335,
+        0.79
+      ],
+      "size": [
+        1.7,
+        0.75,
+        0.07
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "ScriptArchive",
+      "center": [
+        -11.750000000000002,
+        9.883333333333335,
+        0.12
+      ],
+      "size": [
+        2.1,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ScriptArchive",
+      "center": [
+        -12.800000000000002,
+        9.883333333333335,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "ScriptArchive",
+      "center": [
+        -10.700000000000001,
+        9.883333333333335,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Solid wooden bench seat",
+      "zone": "ScriptArchive",
+      "center": [
+        -13.090000000000002,
+        7.633333333333334,
+        0.46
+      ],
+      "size": [
+        1.2,
+        0.42,
+        0.075
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "GroupStudy",
+      "center": [
+        -4.800000000000001,
+        5.983333333333334,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "GroupStudy",
+      "center": [
+        -4.800000000000001,
+        6.563333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "GroupStudy",
+      "center": [
+        -2.3000000000000003,
+        5.983333333333334,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "GroupStudy",
+      "center": [
+        -2.3000000000000003,
+        6.563333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "GroupStudy",
+      "center": [
+        -4.800000000000001,
+        7.4333333333333345,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "GroupStudy",
+      "center": [
+        -4.800000000000001,
+        8.013333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "GroupStudy",
+      "center": [
+        -2.3000000000000003,
+        7.4333333333333345,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "GroupStudy",
+      "center": [
+        -2.3000000000000003,
+        8.013333333333334,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        2.0840000000000005,
+        4.65,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        2.0840000000000005,
+        5.23,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        4.484000000000001,
+        4.65,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        4.484000000000001,
+        5.23,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        2.0840000000000005,
+        6.45,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        2.0840000000000005,
+        7.03,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        4.484000000000001,
+        6.45,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        4.484000000000001,
+        7.03,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        3.2840000000000007,
+        10.65,
+        0.12
+      ],
+      "size": [
+        2.65,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        1.9590000000000007,
+        10.65,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "LibraryReadingRoom",
+      "center": [
+        4.609000000000001,
+        10.65,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        9.734000000000002,
+        4.65,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        9.734000000000002,
+        5.23,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        12.134,
+        4.65,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        12.134,
+        5.23,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        9.734000000000002,
+        6.45,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        9.734000000000002,
+        7.03,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        12.134,
+        6.45,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        12.134,
+        7.03,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        10.934000000000001,
+        10.65,
+        0.12
+      ],
+      "size": [
+        2.65,
+        0.36,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        9.609000000000002,
+        10.65,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "AssemblyLearningHall",
+      "center": [
+        12.259,
+        10.65,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.36,
+        1.6
+      ]
+    }
+  ],
+  "ground_grid_reachable": {
+    "ReadingClassroom": true,
+    "WritingClassroom": true,
+    "BeginnerHall": true,
+    "TeacherOffice": true,
+    "ScriptArchive": true,
+    "GroupStudy": true,
+    "LibraryReadingRoom": true,
+    "AssemblyLearningHall": true,
+    "OpenLearningCourtyard": true,
+    "EntryAisle": true
+  },
+  "reachable_grid_cells": 7624,
+  "walkable_bounds_xy": [
+    -14.16,
+    14.16,
+    -11.200000000000001,
+    11.200000000000001
+  ],
+  "camera_presets": [
+    {
+      "name": "Exterior",
+      "position": [
+        35,
+        -38,
+        25
+      ],
+      "target": [
+        0,
+        0,
+        2.0
+      ]
+    },
+    {
+      "name": "ReadingClassroom",
+      "position": [
+        -11.750000000000002,
+        -4.983333333333333,
+        1.62
+      ],
+      "target": [
+        -11.750000000000002,
+        -10.033333333333333,
+        1.25
+      ]
+    },
+    {
+      "name": "LibraryReadingRoom",
+      "position": [
+        3.2840000000000007,
+        3.3,
+        1.62
+      ],
+      "target": [
+        3.2840000000000007,
+        10.56,
+        1.2
+      ]
+    },
+    {
+      "name": "Cutaway",
+      "position": [
+        0,
+        0,
+        40
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "cutaway": true
+    }
+  ],
+  "units": "Blender Z-up meters; GLB exported Y-up"
+}

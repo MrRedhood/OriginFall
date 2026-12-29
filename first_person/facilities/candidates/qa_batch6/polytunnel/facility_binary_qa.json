@@ -1,0 +1,49 @@
+[
+  {
+    "id": "PBL-000109_FP_PILOT",
+    "bytes": 4153872,
+    "sha256": "aef155e3d7b38bd96f194679ed490896ce9a312df42a700b7c055afc848531dd",
+    "triangles": 37952,
+    "degenerate_triangles": 0,
+    "mesh_batches": 16,
+    "zones": [
+      "CropBeds",
+      "Exterior",
+      "Ground",
+      "Roof",
+      "Staging"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -3.65,
+        0.0,
+        -2.2
+      ],
+      "max": [
+        3.65,
+        2.892,
+        2.2
+      ],
+      "width_depth_height": [
+        7.3,
+        4.4,
+        2.892
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      7.3,
+      4.4
+    ],
+    "textures": 14,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 2602894,
+    "rooms": 4,
+    "collision_boxes": 17,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 4,
+    "actual_normal_mapped_materials": 4,
+    "actual_roughness_mapped_materials": 4
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "PBL-000109_FP_PILOT",
+  "triangles": 37952,
+  "vertices": 24958,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 0,
+  "static_zone_material_batches": 16,
+  "batches_per_zone": {
+    "Ground": 2,
+    "Roof": 2,
+    "Exterior": 3,
+    "CropBeds": 4,
+    "Staging": 5
+  },
+  "glb_bytes": 4153872,
+  "source_objects": 270,
+  "tiny_chamfer_segment_reductions": 157,
+  "runtime_textile_reductions": 0,
+  "tiny_detail_bevels_removed": 0,
+  "downscaled_pbr_maps": 12
+}

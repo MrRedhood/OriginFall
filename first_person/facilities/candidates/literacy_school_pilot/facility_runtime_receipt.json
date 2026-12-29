@@ -1,0 +1,28 @@
+{
+  "id": "BLD-000881_FP_PILOT",
+  "triangles": 31900,
+  "vertices": 19998,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 4,
+  "static_zone_material_batches": 67,
+  "batches_per_zone": {
+    "Ground": 4,
+    "Exterior": 4,
+    "Roof": 3,
+    "Courtyard": 4,
+    "ReadingClassroom": 7,
+    "WritingClassroom": 7,
+    "BeginnerHall": 7,
+    "TeacherOffice": 6,
+    "ScriptArchive": 6,
+    "GroupStudy": 7,
+    "LibraryReadingRoom": 6,
+    "AssemblyLearningHall": 6
+  },
+  "glb_bytes": 8092076,
+  "source_objects": 826,
+  "tiny_chamfer_segment_reductions": 284,
+  "runtime_textile_reductions": 0,
+  "tiny_detail_bevels_removed": 332,
+  "downscaled_pbr_maps": 22
+}
