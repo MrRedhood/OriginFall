@@ -294,6 +294,13 @@
       "scope": "Moss cushion; alpha preserved; no ecology or growth changes",
       "evidence": "docs/first_person/verification/FLORA_BATCH1_QA_20261230.json",
       "published_commit": "afedef78aeefdefe197f4f72aee7099670f4e3b9"
+    },
+    "PAN-000026": {
+      "priority": 37,
+      "status": "candidate_verified_local",
+      "variant": "PAN-000026_FP_MASTER",
+      "scope": "Improved original rigged adult draft cattle; master-only 38000 fibres, 3 close-view LODs, 15 preserved clips; no gameplay integration",
+      "evidence": "docs/first_person/verification/CATTLE_FP_QA_20261230.json"
     }
   }
 }
