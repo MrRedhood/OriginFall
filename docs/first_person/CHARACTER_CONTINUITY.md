@@ -167,3 +167,6 @@ Original PLT-000201 pale-lavender flowering art preserved. Licensed CC0 source a
 
 ### Verified Jacaranda publication (03:33 IST)
 [CI 52622566153](https://github.com/MrRedhood/OriginFall/actions/runs/52622566153) build/publisher succeeded; commit `c3eebce92dc9bedcdcc2939820cbb756aaecf122`. Actual remote three GLBs 49,898/16,786/6 triangles, 8,236,480/2,879,316/211,592 bytes, zero degenerates; textures 1024/512/256, R2 genuine three-view alpha-scissor impostor, palette verified, 79 Godot checks. **65 published original IDs, 4,178 unstarted** (nine protagonists separate). Next BLD-000811 herbal clinic, BLD-000881 literacy school, PBL-000109 protected polytunnel source footprint checks and local build underway; no ordinary/story interiors or gameplay changes.
+
+### Open cooking-pot candidate (03:40 IST)
+FOD-000005 original open terracotta geometry inspected. CC0 source fused lid cut, welded rounded rim and a closed inner cavity constructed; actual original color, two loop lugs, PBR surface and dark foot preserved. 3,830/2,400/528 triangles; zero degenerates; all 15 independent downward ray samples hit cavity floor (~0.05 m) rather than lid, 13 Godot import checks passed. Actual master and R0 renders reviewed. Await independent CI. 65 published, 1 local, 4,177 unstarted; three functional facilities under final verification, not counted.

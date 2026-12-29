@@ -1,0 +1,92 @@
+{
+  "id": "FOD-000005",
+  "status": "candidate_verified_local",
+  "master_triangles": 3830,
+  "master_cavity_manifold": true,
+  "rim_boundary_vertices": 80,
+  "binary": [
+    {
+      "id": "FOD-000005_FP_OPEN_MASTER_R0",
+      "triangles": 3830,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.23241,
+        0.0,
+        -0.215
+      ],
+      "bounds_max": [
+        0.23241,
+        0.414,
+        0.215
+      ],
+      "max_texture_px": 1024,
+      "bytes": 1773668,
+      "sha256": "c650100cef44bbf2cec778b2fed1d8ac3b784297d7ac139a17dd0631b214c732",
+      "normal_materials": 2,
+      "rough_materials": 1,
+      "open_cavity_first_hit_y_m": [
+        0.05205440742394247,
+        0.05205440737754557,
+        0.05205440747033936,
+        0.051682539831726985,
+        0.052419933726140164
+      ]
+    },
+    {
+      "id": "FOD-000005_FP_OPEN_MASTER_R1",
+      "triangles": 2400,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.23241,
+        0.0,
+        -0.21493
+      ],
+      "bounds_max": [
+        0.23241,
+        0.41404,
+        0.21507
+      ],
+      "max_texture_px": 512,
+      "bytes": 631920,
+      "sha256": "ed7dd261ad9a34cebe2cec370f46d67142b242f98b076407db6dc280bc90e0bd",
+      "normal_materials": 2,
+      "rough_materials": 1,
+      "open_cavity_first_hit_y_m": [
+        0.05196867789818891,
+        0.05196819772012926,
+        0.05196915807624855,
+        0.051824957514138716,
+        0.05247786237486302
+      ]
+    },
+    {
+      "id": "FOD-000005_FP_OPEN_MASTER_R2",
+      "triangles": 528,
+      "degenerate_triangles": 0,
+      "bounds_min": [
+        -0.2318,
+        0.0,
+        -0.21382
+      ],
+      "bounds_max": [
+        0.2318,
+        0.41333,
+        0.21416
+      ],
+      "max_texture_px": 256,
+      "bytes": 164848,
+      "sha256": "2a054df503179e2da0acae27e5e80d6fe57d9b052abccd0687f1a73d0b7c8544",
+      "normal_materials": 2,
+      "rough_materials": 1,
+      "open_cavity_first_hit_y_m": [
+        0.050721476866535026,
+        0.050720497228431326,
+        0.05072245650463872,
+        0.05067199523556614,
+        0.050821524083483324
+      ]
+    }
+  ],
+  "godot": "PROP_GODOT_QA 13 checks; 3 imported GLBs",
+  "visual_review": "Original reference confirmed open terracotta. Exact CC0 lidded fused scan converted by cutting lid, welding rounded rim and closed cavity, original palette restored and UV-specific inner clay maps authored. Actual master and R0 reviewed."
+}

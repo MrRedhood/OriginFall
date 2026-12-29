@@ -553,6 +553,13 @@
       "evidence": "docs/first_person/verification/JACARANDA_FP_QA_20261230.json",
       "published_commit": "c3eebce92dc9bedcdcc2939820cbb756aaecf122",
       "ci_run": 52622566153
+    },
+    "FOD-000005": {
+      "priority": 66,
+      "status": "candidate_verified_local",
+      "variant": "FOD-000005_FP_OPEN_MASTER/R0/R1/R2",
+      "scope": "CC0 scanned fused pot opened by welded rim and closed inner wall; original warm terracotta palette and real cavity independently validated; no production logic.",
+      "evidence": "docs/first_person/verification/CLAY_POT_FP_QA_20261230.json"
     }
   }
 }
