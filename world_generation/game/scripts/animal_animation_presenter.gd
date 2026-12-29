@@ -3,6 +3,7 @@ extends Node3D
 ## desired actions; this script never changes population, health or behavior.
 const WaterVisual=preload("res://game/scripts/animal_water_visual.gd")
 const RenderMotion=preload("res://game/scripts/animal_render_motion.gd")
+const V1Batch=preload("res://game/scripts/v1_fauna_batch.gd")
 const BINDINGS_PATH = "res://game/data/animal_animation_bindings.json"
 const MOTION_PATH = "res://game/data/animal_motion_library.json"
 const JUVENILE_BINDINGS_PATH = "res://game/data/juvenile_model_bindings.json"
@@ -40,6 +41,11 @@ const CLOSE_BINDINGS_PATH:="res://game/data/animal_close_bindings.json"
 const CLOSE_MAX_TRIANGLES:=8500
 const CLOSE_NAMES:={"FAU-000029":"WildBoar","FAU-000030":"Deer","FAU-000031":"Rabbit","PAN-000026":"Cattle","PAN-000051":"Sheep","PAN-000052":"DomesticGoat","PAN-000023":"Horse","FAU-000001":"African_Elephant","FAU-000004":"Bengal_Tiger"}
 var _close_bindings:Dictionary={}
+const V1_GEOMETRY_PATH:="res://game/data/v1_geometry_overlay.json"
+var _v1_content:bool=false
+var _v1_far_bindings:Dictionary={}
+var _static_batches:Node3D
+
 var _close_selected_id:=""
 var _close_path:=""
 var _close_pack:PackedScene
@@ -110,6 +116,33 @@ func _read_json(path: String) -> Dictionary:
     var decoded: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
     return decoded if decoded is Dictionary else {}
 
+func _load_v1_far_bindings() -> bool:
+    _v1_far_bindings.clear()
+    var doc:=_read_json(V1_GEOMETRY_PATH)
+    if doc.get("schema")!=1 or not doc.get("packs") is Array:
+        _last_error="V1 geometry overlay missing or invalid"
+        return false
+    for pack in doc.packs:
+        if not pack is Dictionary or not pack.get("models") is Array:continue
+        for row in pack.models:
+            if not row is Dictionary:continue
+            var model_id:=str(row.get("id", ""))
+            if not (model_id.begins_with("FAU-") or model_id.begins_with("PAN-") or model_id.begins_with("JUV-")):continue
+            var entry:Dictionary=_bindings.get(model_id,_juvenile_bindings.get(model_id,{}))
+            var count:Variant=row.get("triangles")
+            if entry.is_empty() or entry.get("repository_path")!=pack.get("repository_path") or row.get("node")!=model_id+"_R2" or not (count is int or count is float) or int(count)!=float(count) or int(count)<=0 or int(count)>150 or _v1_far_bindings.has(model_id):
+                _last_error="Invalid V1 animal geometry role: "+model_id
+                _v1_far_bindings.clear()
+                return false
+            _v1_far_bindings[model_id]={"node":row.node,"triangles":int(count)}
+            if not entry.lods.has(row.node):entry.lods.append(row.node)
+    # Derivative roles are an explicit per-model allowlist, not an invitation
+    # to render an archived model or to change ecological ownership.
+    if _v1_far_bindings.is_empty():
+        _last_error="No V1 fauna geometry roles"
+        return false
+    return true
+
 func _initialize_registry() -> bool:
     if not _bindings.is_empty():
         return true
@@ -158,7 +191,19 @@ func _initialize_registry() -> bool:
                     entry["actions"][action]={"kind":"native","clip":expected}
             _juvenile_bindings[str(model_id)] = entry
             _motion[str(model_id)] = vm.get(model_id,{})
-    _load_close_bindings()
+    _v1_content=ProjectSettings.get_setting("application/config/v1_content_tier", "legacy")=="v1"
+    if _v1_content:
+        # The V1 staging profile deliberately excludes expensive R0C packs.
+        _close_bindings.clear()
+        if not _load_v1_far_bindings():
+            _bindings.clear();_motion.clear();_juvenile_bindings.clear()
+            return false
+        if _static_batches==null:
+            _static_batches=V1Batch.new()
+            _static_batches.name="V1StaticFauna"
+            add_child(_static_batches)
+    else:
+        _load_close_bindings()
     return true
 
 func _pack(path: String) -> PackedScene:
@@ -332,27 +377,49 @@ func _create_motion_player(model: Node3D, skeleton: Skeleton3D, species: String,
         return null
     return player
 
-func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:PackedScene=null) -> Dictionary:
-    var pack = supplied if supplied!=null else _pack(String(entry["path"]))
-    if pack == null:
-        return {}
-    var instance = pack.instantiate()
+func _batch_state(entry:Dictionary,mesh_name:String,far_tier:String,key:String,record:Dictionary,wrapper:Node3D=null)->Dictionary:
+    if wrapper==null:
+        wrapper=Node3D.new();wrapper.name="AnimalEntity";add_child(wrapper)
+    return {"bind_bounds":record.bounds,"wrapper":wrapper,"model":null,"mesh":null,"mesh_name":mesh_name,"mesh_bounds":record.mesh_bounds,"mesh_local_transform":record.local_transform,"skeleton":null,"native":null,"overlay":null,"near":false,"far_tier":far_tier,"batched":true,"batch_key":key,"close":false,"close_triangles":0,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
+
+func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:PackedScene=null, far_tier:String="R1") -> Dictionary:
+    var mesh_name:String=String(entry["mesh"])
+    if not near:
+        var far_list:Array=entry["lods"]
+        var desired:String=mesh_name.trim_suffix("_R0")+"_R1"
+        if _v1_content and far_tier=="R2":
+            var approved:Dictionary=_v1_far_bindings.get(str(entry.species_id),{})
+            if approved.is_empty():
+                _last_error="V1 R2 role is not staged: "+str(entry.species_id)
+                return {}
+            desired=str(approved.node)
+        if far_list.has(desired):mesh_name=desired
+    var batch_key:=str(entry.path)+"|"+mesh_name
+    var can_batch:bool=_v1_content and not near and not close and _static_batches!=null
+    if can_batch:
+        var cached:Dictionary=_static_batches.get_cached(batch_key)
+        if not cached.is_empty():
+            return _batch_state(entry,mesh_name,far_tier,batch_key,cached)
+    var pack=supplied if supplied!=null else _pack(String(entry["path"]))
+    if pack==null:return {}
+    var instance=pack.instantiate()
     if not instance is Node3D:
         instance.free()
         return {}
-    var model = instance as Node3D
-    var mesh_name: String = String(entry["mesh"])
-    if not near:
-        var far_list: Array = entry["lods"]
-        var desired = mesh_name.trim_suffix("_R0") + "_R1"
-        if far_list.has(desired):
-            mesh_name = desired
+    var model=instance as Node3D
     var mesh = model.find_child(mesh_name, true, false) as MeshInstance3D
     if mesh == null:
         _last_error = "Animal mesh node missing: " + mesh_name
         model.free()
         return {}
     var triangles:=0
+    if _v1_content and not near and far_tier=="R2":
+        var approved:Dictionary=_v1_far_bindings.get(str(entry.species_id),{})
+        var actual:=_actual_triangles(mesh.mesh)
+        if approved.is_empty() or mesh_name!=str(approved.node) or actual!=int(approved.triangles) or actual>150:
+            _last_error="V1 R2 geometry budget mismatch: "+mesh_name
+            model.free()
+            return {}
     if close:
         triangles=_actual_triangles(mesh.mesh)
         if triangles<=0 or triangles>CLOSE_MAX_TRIANGLES or triangles!=int(entry.close_triangles):
@@ -402,10 +469,18 @@ func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:Pack
     add_child(wrapper)
     # Cache actual imported bind bounds in wrapper-local coordinates.
     # Neither dynamic skeleton queries nor per-frame mesh allocations.
-    var local_bounds: AABB = (wrapper.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
+    var mesh_local:Transform3D=wrapper.global_transform.affine_inverse()*mesh.global_transform
+    var local_bounds:AABB=mesh_local*mesh.get_aabb()
+    if can_batch:
+        var baked:Dictionary=_static_batches.prepare(batch_key,mesh,skeleton,mesh_local,far_tier)
+        if not baked.is_empty():
+            # Bake was verified; remove the entire rig/mesh. The lightweight
+            # wrapper remains the stable render token/picking transform.
+            wrapper.remove_child(model);model.free()
+            return _batch_state(entry,mesh_name,far_tier,batch_key,baked,wrapper)
     if near:
         _near_count += 1
-    return {"bind_bounds":local_bounds,"wrapper":wrapper,"model":model,"mesh":mesh,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"close":close,"close_triangles":triangles,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
+    return {"bind_bounds":local_bounds,"wrapper":wrapper,"model":model,"mesh":mesh,"mesh_name":mesh_name,"batched":false,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"far_tier":far_tier,"close":close,"close_triangles":triangles,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
 
 func _play(state: Dictionary, requested: String, entry: Dictionary, action_sequence: Variant = null) -> bool:
     if not ACTIONS.has(requested) and not AGE_ACTIONS.has(requested):
@@ -476,6 +551,7 @@ func retains_normal_visual(id: String, want_near: bool, token:int) -> bool:
     if not _entities.has(id) or id==_close_selected_id:return false
     var state:Dictionary=_entities[id]
     if bool(state["close"]):return false
+    if bool(state.get("batched",false)) and (_static_batches==null or _static_batches.actor_transform(id)==null):return false
     var raw:Variant=state.get("wrapper")
     if not is_instance_valid(raw) or not raw is Node3D:return false
     var wrapper:=raw as Node3D
@@ -545,18 +621,20 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
         var default_scale = 0.40 if life_stage in ["newborn","infant","baby","hatchling","larva"] else 0.75 if life_stage=="adolescent" else 0.60
         var requested_scale = float(snapshot.get("visual_scale",default_scale))
         visual_scale = clampf(requested_scale,0.25,0.95) if is_finite(requested_scale) else default_scale
-    var want_near = String(snapshot.get("visual_detail","near")) != "far"
+    var detail:=String(snapshot.get("visual_detail","near"))
+    var want_near:bool=detail!="far" and (not _v1_content or detail not in ["mid","normal"])
+    var far_tier:String="R2" if _v1_content and detail=="far" else "R1"
     if _entities.has(id):
         var previous: Dictionary = _entities[id]
         var previous_near = bool(previous["near"])
         var near = want_near and (_near_count < max_near or (previous_near and _near_count <= max_near))
-        if previous["species_id"] != species or previous_near != near:
+        if previous["species_id"] != species or previous_near != near or (not near and previous.get("far_tier","R1")!=far_tier):
             remove_entity(id)
     if not _entities.has(id):
         if _entities.size() >= max_entities:
             _last_error = "Animal visual entity budget reached"
             return false
-        var state = _instantiate(entry, want_near and _near_count < max_near)
+        var state = _instantiate(entry, want_near and _near_count < max_near,false,null,far_tier)
         if state.is_empty():
             return false
         _entities[id] = state
@@ -601,6 +679,11 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
     wrapper.position = local_position + Vector3.UP * float(pose.offset_y)
     wrapper.rotation.y = bearing
     wrapper.scale = Vector3.ONE * visual_scale
+    if bool(state.get("batched",false)):
+        if _static_batches==null or not _static_batches.update_actor(id,str(state.batch_key),wrapper.transform):
+            _last_error="V1 static fauna batch update rejected"
+            remove_entity(id)
+            return false
     state["water_mode"] = pose.mode
     state["water_offset_y"] = pose.offset_y
     state["observed_action"] = desired_action
@@ -633,6 +716,7 @@ func remove_entity(id: Variant) -> void:
         _close_pack=null;_close_path=""
     if bool(state["near"]):
         _near_count = maxi(0, _near_count-1)
+    if bool(state.get("batched",false)) and _static_batches!=null:_static_batches.remove_actor(key)
     var wrapper = state["wrapper"] as Node3D
     if is_instance_valid(wrapper):
         remove_child(wrapper)
@@ -643,6 +727,7 @@ func clear_entities() -> void:
     set_close_inspection("")
     for id in _entities.keys():
         remove_entity(id)
+    if _static_batches!=null:_static_batches.clear()
 
 func set_detail_limit(maximum: int) -> void:
     max_near = clampi(maximum, 0, 128)
@@ -654,14 +739,20 @@ func get_entity_visual_state(id: Variant) -> Dictionary:
     if not _entities.has(str(id)):
         return {}
     var state: Dictionary = _entities[str(id)]
-    return {"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"close":state.close,"close_triangles":state.close_triangles,"mesh_name":str(state.mesh.name),"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0),"water_mode":state.get("water_mode","unchanged"),"water_offset_y":state.get("water_offset_y",0.0),"observed_action":state.get("observed_action",state["requested"]),"visual_paused":state.get("visual_paused",false),"visual_in_motion":state.get("visual_in_motion",true),"playback_speed":state.get("playback_speed",0.0)}
+    var result:Dictionary={"species_id":state["species_id"],"requested":state["requested"],"resolved":state["resolved"],"clip":state["clip"],"source":state["source"],"near":state["near"],"close":state.close,"close_triangles":state.close_triangles,"mesh_name":str(state.get("mesh_name","")),"requested_model_id":state.get("requested_model_id",state["species_id"]),"adult_species_id":state.get("adult_species_id",state["species_id"]),"life_stage":state.get("life_stage","adult"),"juvenile_visual_fallback":state.get("juvenile_visual_fallback",false),"dedicated_juvenile_model":state.get("dedicated_juvenile_model",false),"visual_scale":state.get("visual_scale",1.0),"water_mode":state.get("water_mode","unchanged"),"water_offset_y":state.get("water_offset_y",0.0),"observed_action":state.get("observed_action",state["requested"]),"visual_paused":state.get("visual_paused",false),"visual_in_motion":state.get("visual_in_motion",true),"playback_speed":state.get("playback_speed",0.0)}
+    if _v1_content:
+        result["batched"]=bool(state.get("batched",false))
+        result["far_tier"]=str(state.get("far_tier","R1"))
+    return result
 
 func get_visual_counts() -> Dictionary:
     var close_count:=0
     var close_triangles:=0
     for state in _entities.values():
         if state.close:close_count+=1;close_triangles+=int(state.close_triangles)
-    return {"active":_entities.size(),"near":_near_count,"far":_entities.size()-_near_count,"cached_packs":_cache.size(),"close":close_count,"close_triangles":close_triangles,"close_pack_cached":_close_pack!=null,"close_requests":_close_requests,"pending_packs":_pending_packs.size()}
+    var result:Dictionary={"active":_entities.size(),"near":_near_count,"far":_entities.size()-_near_count,"cached_packs":_cache.size(),"close":close_count,"close_triangles":close_triangles,"close_pack_cached":_close_pack!=null,"close_requests":_close_requests,"pending_packs":_pending_packs.size()}
+    if _static_batches!=null:result["static_batch"]=_static_batches.metrics()
+    return result
 
 func get_last_error() -> String:
     return _last_error
@@ -672,6 +763,11 @@ func inspection_candidates() -> Array[Dictionary]:
         return result
     for id in _entities:
         var state: Dictionary = _entities[id]
+        if bool(state.get("batched",false)):
+            var wrapper:=state.get("wrapper") as Node3D
+            if is_instance_valid(wrapper) and wrapper.is_visible_in_tree():
+                result.append({"id":id,"asset":state.get("requested_model_id",state["species_id"]),"adult":state.get("adult_species_id",state["species_id"]),"bounds":state.mesh_bounds,"transform":wrapper.global_transform*state.mesh_local_transform,"kind":"animal"})
+            continue
         var mesh := state.get("mesh") as MeshInstance3D
         if not is_instance_valid(mesh) or not mesh.is_visible_in_tree() or mesh.mesh == null:
             continue

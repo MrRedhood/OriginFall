@@ -1,0 +1,2379 @@
+{
+  "schema": 1,
+  "kind": "v1_geometry_derivatives",
+  "baseline": "fd578ad6116e1deff3721c3e2a64d5ede4eb6167",
+  "packs": [
+    {
+      "repository_path": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Adobe_Courtyard_Homes_131.glb",
+      "source_sha256": "e9fdb1916bb1a561dd4959cd95a493ec2957f367d0a81122f89244fca01568ca",
+      "derivative_sha256": "0d35bd2e77ee741f597f1fb7888a30d5686b77b0526cb88b66e2c8630ab872b7",
+      "bytes": 2224044,
+      "source_bytes": 2223700,
+      "models": [
+        {
+          "id": "BLD-001301",
+          "node": "BLD-001301_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1092
+        },
+        {
+          "id": "BLD-001302",
+          "node": "BLD-001302_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1190
+        },
+        {
+          "id": "BLD-001303",
+          "node": "BLD-001303_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 914
+        },
+        {
+          "id": "BLD-001304",
+          "node": "BLD-001304_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1128
+        },
+        {
+          "id": "BLD-001305",
+          "node": "BLD-001305_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1008
+        },
+        {
+          "id": "BLD-001306",
+          "node": "BLD-001306_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1236
+        },
+        {
+          "id": "BLD-001307",
+          "node": "BLD-001307_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 950
+        },
+        {
+          "id": "BLD-001308",
+          "node": "BLD-001308_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1106
+        },
+        {
+          "id": "BLD-001309",
+          "node": "BLD-001309_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1008
+        },
+        {
+          "id": "BLD-001310",
+          "node": "BLD-001310_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1190
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Alpine_Stone_Cottages_136.glb",
+      "source_sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+      "derivative_sha256": "bbe57dade05e1b2e9775fbeea33e251904a1f1adaf1d82510a9913d831129c29",
+      "bytes": 1843096,
+      "source_bytes": 1843080,
+      "models": [
+        {
+          "id": "BLD-001353",
+          "node": "BLD-001353_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 488
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Animal_Processing_009.glb",
+      "source_sha256": "894e82090ae4591fbd17df055f99ab6264e839f03494d65086620a5ff8ccd2a0",
+      "derivative_sha256": "a312b925c11447a9e5194a865470bc5fa32d014987e7d1c4bc66f9a74b10c210",
+      "bytes": 2428644,
+      "source_bytes": 2428728,
+      "models": [
+        {
+          "id": "BLD-000085",
+          "node": "BLD-000085_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 694
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Casting_Foundries_023.glb",
+      "source_sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027",
+      "derivative_sha256": "3cea188bd58f06b8975493772e85e577f8f199ec842432990db033f500e8a384",
+      "bytes": 2506992,
+      "source_bytes": 2507296,
+      "models": [
+        {
+          "id": "BLD-000221",
+          "node": "BLD-000221_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1104
+        },
+        {
+          "id": "BLD-000223",
+          "node": "BLD-000223_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1126
+        },
+        {
+          "id": "BLD-000225",
+          "node": "BLD-000225_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1642
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Crop_Baking_Houses_034.glb",
+      "source_sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+      "derivative_sha256": "8c46ca409a57836ad9f8f257038ff3f060e19c69f4f219484845500d7337a218",
+      "bytes": 2405496,
+      "source_bytes": 2405580,
+      "models": [
+        {
+          "id": "BLD-000331",
+          "node": "BLD-000331_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1006
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Crop_Food_Packaging_Works_035.glb",
+      "source_sha256": "1aee814c29589f8b371a10410ec392d3323858abfe302942538f26b385f42afa",
+      "derivative_sha256": "6b34e70dd4b931c883285ea8e3e8d7d032fd594e02e994f0043f24ee1602dec5",
+      "bytes": 3063280,
+      "source_bytes": 3063360,
+      "models": [
+        {
+          "id": "BLD-000341",
+          "node": "BLD-000341_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1620
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Crop_Grinding_Mills_032.glb",
+      "source_sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "derivative_sha256": "54836fb85ecb65d770a3f55f664ed7acae237e8cef12b268637f5d0dbdb861cd",
+      "bytes": 2511620,
+      "source_bytes": 2512256,
+      "models": [
+        {
+          "id": "BLD-000311",
+          "node": "BLD-000311_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1470
+        },
+        {
+          "id": "BLD-000313",
+          "node": "BLD-000313_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1168
+        },
+        {
+          "id": "BLD-000314",
+          "node": "BLD-000314_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1482
+        },
+        {
+          "id": "BLD-000315",
+          "node": "BLD-000315_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1492
+        },
+        {
+          "id": "BLD-000317",
+          "node": "BLD-000317_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 754
+        },
+        {
+          "id": "BLD-000318",
+          "node": "BLD-000318_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1640
+        },
+        {
+          "id": "BLD-000319",
+          "node": "BLD-000319_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 898
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Dairy_Food_011.glb",
+      "source_sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079",
+      "derivative_sha256": "77d011b069eb3536e0cfeb517d78212538169107bee80bbfe8028f160b04a724",
+      "bytes": 2828984,
+      "source_bytes": 2829248,
+      "models": [
+        {
+          "id": "BLD-000103",
+          "node": "BLD-000103_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 769
+        },
+        {
+          "id": "BLD-000104",
+          "node": "BLD-000104_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1296
+        },
+        {
+          "id": "BLD-000106",
+          "node": "BLD-000106_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1970
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Dedicated_Campuses_001.glb",
+      "source_sha256": "7a6ae8ca0430bbe5981a216a024cd720048f47974223a1a6b6e4334d9ed57c68",
+      "derivative_sha256": "d1b610d8c546f54729f64b877486819a8524150c46b7fe680a196e03260b4e6a",
+      "bytes": 6074392,
+      "source_bytes": 6074376,
+      "models": [
+        {
+          "id": "BLD-910001",
+          "node": "BLD-910001_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 2598
+        },
+        {
+          "id": "BLD-910002",
+          "node": "BLD-910002_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1366
+        },
+        {
+          "id": "BLD-910003",
+          "node": "BLD-910003_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1392
+        },
+        {
+          "id": "BLD-910004",
+          "node": "BLD-910004_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 836
+        },
+        {
+          "id": "BLD-910005",
+          "node": "BLD-910005_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1030
+        },
+        {
+          "id": "BLD-910006",
+          "node": "BLD-910006_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1796
+        },
+        {
+          "id": "BLD-910007",
+          "node": "BLD-910007_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 734
+        },
+        {
+          "id": "BLD-910008",
+          "node": "BLD-910008_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 514
+        },
+        {
+          "id": "BLD-910009",
+          "node": "BLD-910009_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1400
+        },
+        {
+          "id": "BLD-910010",
+          "node": "BLD-910010_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1350
+        },
+        {
+          "id": "BLD-910011",
+          "node": "BLD-910011_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1680
+        },
+        {
+          "id": "BLD-910012",
+          "node": "BLD-910012_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1070
+        },
+        {
+          "id": "BLD-910013",
+          "node": "BLD-910013_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1692
+        },
+        {
+          "id": "BLD-910014",
+          "node": "BLD-910014_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1356
+        },
+        {
+          "id": "BLD-910015",
+          "node": "BLD-910015_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1272
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Early_Fishing_007.glb",
+      "source_sha256": "eba83cb8df5d87e5d7f050c79ab827b48e62800fc2c2c014557aedbb8f4be617",
+      "derivative_sha256": "de750c411e67da68098e3180d4f6bb24fcf0ee8042b6db0e0d64cb3b2b401eaa",
+      "bytes": 2337944,
+      "source_bytes": 2338020,
+      "models": [
+        {
+          "id": "BLD-000064",
+          "node": "BLD-000064_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1032
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Early_Housing_002.glb",
+      "source_sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "derivative_sha256": "90300adc440ed0dbe1594e49cc15a38fc7fea67dc70978dff81724773f1dc64d",
+      "bytes": 2951708,
+      "source_bytes": 2951612,
+      "models": [
+        {
+          "id": "BLD-000011",
+          "node": "BLD-000011_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1586
+        },
+        {
+          "id": "BLD-000012",
+          "node": "BLD-000012_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1176
+        },
+        {
+          "id": "BLD-000013",
+          "node": "BLD-000013_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1322
+        },
+        {
+          "id": "BLD-000014",
+          "node": "BLD-000014_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1490
+        },
+        {
+          "id": "BLD-000015",
+          "node": "BLD-000015_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1060
+        },
+        {
+          "id": "BLD-000016",
+          "node": "BLD-000016_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1402
+        },
+        {
+          "id": "BLD-000017",
+          "node": "BLD-000017_R0",
+          "has_foundation": true,
+          "min_y": -0.18000000715255737,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1270
+        },
+        {
+          "id": "BLD-000019",
+          "node": "BLD-000019_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1366
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Early_Water_008.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Early_Water_008.glb",
+      "source_sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+      "derivative_sha256": "75080617582751b96ef332235ca983c029c93dac2221b6ad96f9d9b621f342d9",
+      "bytes": 1996568,
+      "source_bytes": 1996880,
+      "models": [
+        {
+          "id": "BLD-000075",
+          "node": "BLD-000075_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 970
+        },
+        {
+          "id": "BLD-000076",
+          "node": "BLD-000076_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1132
+        },
+        {
+          "id": "BLD-000077",
+          "node": "BLD-000077_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1035
+        },
+        {
+          "id": "BLD-000078",
+          "node": "BLD-000078_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1007
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Earth_Block_Cottages_152.glb",
+      "source_sha256": "8d9e744edf3074e029b32a4a0b8994e6d107577c96b9ab638b189f7bb9259b29",
+      "derivative_sha256": "27a3829841a93e138b5828212a335d0e896ed597901fae54399b50292d4bc756",
+      "bytes": 2237572,
+      "source_bytes": 2237560,
+      "models": [
+        {
+          "id": "BLD-001513",
+          "node": "BLD-001513_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 702
+        },
+        {
+          "id": "BLD-001515",
+          "node": "BLD-001515_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 660
+        },
+        {
+          "id": "BLD-001518",
+          "node": "BLD-001518_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 678
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Fiber_Preparation_Houses_041.glb",
+      "source_sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+      "derivative_sha256": "b82241366fd642a2f434e1af323ffa82d35807ea765fd45026eefe24628a1827",
+      "bytes": 2644304,
+      "source_bytes": 2644384,
+      "models": [
+        {
+          "id": "BLD-000405",
+          "node": "BLD-000405_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1308
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Forest_Edge_Lodges_130.glb",
+      "source_sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+      "derivative_sha256": "e16573a0d44743b6552a1badf3ffa1d284dd1956f0793d289dc883933a7b0a26",
+      "bytes": 2231760,
+      "source_bytes": 2231756,
+      "models": [
+        {
+          "id": "BLD-001297",
+          "node": "BLD-001297_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 478
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Forest_Gathering_013.glb",
+      "source_sha256": "56b2f410394f79eeb1b815dfdbfeac31aa2cac7a062098d92d718a8850c95129",
+      "derivative_sha256": "676948389bea5a84befdf14de7c88732bc84c70f879c3a2a32658cb51f709d85",
+      "bytes": 2350736,
+      "source_bytes": 2350912,
+      "models": [
+        {
+          "id": "BLD-000121",
+          "node": "BLD-000121_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 396
+        },
+        {
+          "id": "BLD-000130",
+          "node": "BLD-000130_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1297
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Forging_Workshops_024.glb",
+      "source_sha256": "8b4aa7e47d442ff3dfe42b4efc025e4f5dd7aae81fe849bdd5c4d4580a702e74",
+      "derivative_sha256": "b90c2f2f2f06f9e796f2cdd29394e0b8c05fb9ff02aa84e8ff486eb5880f92d4",
+      "bytes": 2279728,
+      "source_bytes": 2279832,
+      "models": [
+        {
+          "id": "BLD-000234",
+          "node": "BLD-000234_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1366
+        },
+        {
+          "id": "BLD-000235",
+          "node": "BLD-000235_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1632
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Geological_Gathering_017.glb",
+      "source_sha256": "8d8f9e74e37b0932f59ebbcb4231236060f9bbaabae19411abba358c28966163",
+      "derivative_sha256": "cb2ce6a4515e7d04fefa51548c56baeefb09b446b8e8935a740723a9eef4e45d",
+      "bytes": 2158092,
+      "source_bytes": 2158172,
+      "models": [
+        {
+          "id": "BLD-000162",
+          "node": "BLD-000162_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1038
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Hide_Textiles_010.glb",
+      "source_sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd",
+      "derivative_sha256": "575187b78bea5c19097a63ccc91c1c65f4355a1052a820e46ca70558f29c46c2",
+      "bytes": 2263672,
+      "source_bytes": 2263932,
+      "models": [
+        {
+          "id": "BLD-000094",
+          "node": "BLD-000094_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1646
+        },
+        {
+          "id": "BLD-000095",
+          "node": "BLD-000095_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1121
+        },
+        {
+          "id": "BLD-000100",
+          "node": "BLD-000100_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 748
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Kiln_Complexes_027.glb",
+      "source_sha256": "1ff94b19ead9279b49efcf0d8ff6ca0e8ace79aeb428b2b3a1a8b953fe2f4237",
+      "derivative_sha256": "503c0f61df4c967487039507892bf09b5a028dc8ea4f702827279db51f3548fe",
+      "bytes": 1895440,
+      "source_bytes": 1895492,
+      "models": [
+        {
+          "id": "BLD-000262",
+          "node": "BLD-000262_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 477
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Masonry_Works_030.glb",
+      "source_sha256": "1bcddf320caeb2fbdf190fbdeae703077b965fed47e022e5b6619eeb0c666ee8",
+      "derivative_sha256": "aaa426343e38dc8ed58b424a361c7686db71a2b10734ce5a8e962615ac1cfaf6",
+      "bytes": 2212676,
+      "source_bytes": 2212828,
+      "models": [
+        {
+          "id": "BLD-000298",
+          "node": "BLD-000298_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1392
+        },
+        {
+          "id": "BLD-000299",
+          "node": "BLD-000299_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1266
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Metal_Finishing_025.glb",
+      "source_sha256": "f360898aa7123dfc78b269de6917c72766f8fa61b8e6f1ff27c1dbcd72a1e388",
+      "derivative_sha256": "f2902f62b2921c3db0b9da7afbc5e089cd61e65a4a9bc979f4e43df90621b398",
+      "bytes": 2218680,
+      "source_bytes": 2218692,
+      "models": [
+        {
+          "id": "BLD-000241",
+          "node": "BLD-000241_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 728
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Mineral_Workshops_020.glb",
+      "source_sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+      "derivative_sha256": "c4c14220e62d9cc354a48b3411adad34ebf2c5b8b05cc376876ad43f3b5d0488",
+      "bytes": 2875280,
+      "source_bytes": 2875508,
+      "models": [
+        {
+          "id": "BLD-000195",
+          "node": "BLD-000195_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1324
+        },
+        {
+          "id": "BLD-000196",
+          "node": "BLD-000196_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1242
+        },
+        {
+          "id": "BLD-000197",
+          "node": "BLD-000197_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1792
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Oasis_Family_Houses_132.glb",
+      "source_sha256": "15cd459d7635f06df62e02618690c417ad0d105c15caad0005380486259de0e4",
+      "derivative_sha256": "bcb7e302fdd9e589f8ca45a9eca5ad70374e07179074f7b1c901cb42b1d7c0ee",
+      "bytes": 2293104,
+      "source_bytes": 2292816,
+      "models": [
+        {
+          "id": "BLD-001311",
+          "node": "BLD-001311_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1178
+        },
+        {
+          "id": "BLD-001312",
+          "node": "BLD-001312_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1178
+        },
+        {
+          "id": "BLD-001313",
+          "node": "BLD-001313_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1226
+        },
+        {
+          "id": "BLD-001314",
+          "node": "BLD-001314_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1200
+        },
+        {
+          "id": "BLD-001315",
+          "node": "BLD-001315_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1202
+        },
+        {
+          "id": "BLD-001316",
+          "node": "BLD-001316_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1224
+        },
+        {
+          "id": "BLD-001317",
+          "node": "BLD-001317_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1238
+        },
+        {
+          "id": "BLD-001318",
+          "node": "BLD-001318_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1190
+        },
+        {
+          "id": "BLD-001319",
+          "node": "BLD-001319_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1238
+        },
+        {
+          "id": "BLD-001320",
+          "node": "BLD-001320_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1178
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Plant_Processing_012.glb",
+      "source_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "derivative_sha256": "0d79bea9df9535d6a11f4aa3f2bdc627abc9f1b9a1d877d3fe75a97db82de817",
+      "bytes": 2326120,
+      "source_bytes": 2326532,
+      "models": [
+        {
+          "id": "BLD-000112",
+          "node": "BLD-000112_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 844
+        },
+        {
+          "id": "BLD-000114",
+          "node": "BLD-000114_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1274
+        },
+        {
+          "id": "BLD-000116",
+          "node": "BLD-000116_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 822
+        },
+        {
+          "id": "BLD-000117",
+          "node": "BLD-000117_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 998
+        },
+        {
+          "id": "BLD-000118",
+          "node": "BLD-000118_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 715
+        },
+        {
+          "id": "BLD-000119",
+          "node": "BLD-000119_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 262
+        },
+        {
+          "id": "BLD-000120",
+          "node": "BLD-000120_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1112
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Primitive_Shelters_001.glb",
+      "source_sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "derivative_sha256": "eb672c860b4d4fec9459ca9111d0bf228aaf23ba5f4e6c0b43eb512857be2a90",
+      "bytes": 2472508,
+      "source_bytes": 2472760,
+      "models": [
+        {
+          "id": "BLD-000001",
+          "node": "BLD-000001_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 814
+        },
+        {
+          "id": "BLD-000002",
+          "node": "BLD-000002_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1876
+        },
+        {
+          "id": "BLD-000003",
+          "node": "BLD-000003_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 539
+        },
+        {
+          "id": "BLD-000004",
+          "node": "BLD-000004_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1392
+        },
+        {
+          "id": "BLD-000005",
+          "node": "BLD-000005_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1167
+        },
+        {
+          "id": "BLD-000008",
+          "node": "BLD-000008_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 688
+        },
+        {
+          "id": "BLD-000010",
+          "node": "BLD-000010_R0",
+          "has_foundation": true,
+          "min_y": -0.20000000298023224,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1026
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Settlement_Infrastructure_004.glb",
+      "source_sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "derivative_sha256": "839786b4dbc6b81d8b84d6f050037fa7029c84b6e0fc063500f2069e58d0e65b",
+      "bytes": 2420480,
+      "source_bytes": 2420508,
+      "models": [
+        {
+          "id": "BLD-000031",
+          "node": "BLD-000031_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 606
+        },
+        {
+          "id": "BLD-000032",
+          "node": "BLD-000032_R0",
+          "has_foundation": true,
+          "min_y": -0.36000001430511475,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 440
+        },
+        {
+          "id": "BLD-000034",
+          "node": "BLD-000034_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 720
+        },
+        {
+          "id": "BLD-000037",
+          "node": "BLD-000037_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 896
+        },
+        {
+          "id": "BLD-000040",
+          "node": "BLD-000040_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 672
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Spinning_Workshops_042.glb",
+      "source_sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78",
+      "derivative_sha256": "dd2be87d538ec3181a0810bbc73ff1b22033eca0b34674db262fe9e061015e0f",
+      "bytes": 2766956,
+      "source_bytes": 2767216,
+      "models": [
+        {
+          "id": "BLD-000411",
+          "node": "BLD-000411_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 970
+        },
+        {
+          "id": "BLD-000413",
+          "node": "BLD-000413_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 2008
+        },
+        {
+          "id": "BLD-000414",
+          "node": "BLD-000414_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1284
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Steppe_Longhouses_153.glb",
+      "source_sha256": "859008b41b94e66a6bfc1714f5acb9131a706a4e8480ce9dcd238823c138c5a6",
+      "derivative_sha256": "6b1d42a157d43f7abfae2d7b368dfefbe70ef1e4fc2ec1a824d59aa524ceebcd",
+      "bytes": 2217384,
+      "source_bytes": 2217340,
+      "models": [
+        {
+          "id": "BLD-001522",
+          "node": "BLD-001522_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 794
+        },
+        {
+          "id": "BLD-001525",
+          "node": "BLD-001525_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 826
+        },
+        {
+          "id": "BLD-001526",
+          "node": "BLD-001526_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 794
+        },
+        {
+          "id": "BLD-001530",
+          "node": "BLD-001530_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 794
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Storage_Preservation_003.glb",
+      "source_sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "derivative_sha256": "5266cbd738e3292d8868a2873d08e76b0d246d205c3c546687d3f48ffd893a0d",
+      "bytes": 2542028,
+      "source_bytes": 2542232,
+      "models": [
+        {
+          "id": "BLD-000021",
+          "node": "BLD-000021_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 762
+        },
+        {
+          "id": "BLD-000023",
+          "node": "BLD-000023_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1236
+        },
+        {
+          "id": "BLD-000024",
+          "node": "BLD-000024_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1018
+        },
+        {
+          "id": "BLD-000025",
+          "node": "BLD-000025_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 634
+        },
+        {
+          "id": "BLD-000027",
+          "node": "BLD-000027_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1002
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Tile_Workshops_029.glb",
+      "source_sha256": "254e1b5502de428e35c4a6d11ec68fbe86337d64a021c737921afbf77beed702",
+      "derivative_sha256": "2eef0fffd3283d6099e3e1544c8f7d6095e7dc2cbd260c8c308e6631b495933f",
+      "bytes": 2283716,
+      "source_bytes": 2283808,
+      "models": [
+        {
+          "id": "BLD-000282",
+          "node": "BLD-000282_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 974
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Timber_Longhouses_128.glb",
+      "source_sha256": "87a29ad49bcdde76921f69031057cc7eae064a8821ce114747105f93eb488a3f",
+      "derivative_sha256": "800e7a0ce0116cb2660761be5cd1be3c4924193f6493bb97921084c941c44ab1",
+      "bytes": 1913656,
+      "source_bytes": 1913544,
+      "models": [
+        {
+          "id": "BLD-001271",
+          "node": "BLD-001271_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 522
+        },
+        {
+          "id": "BLD-001272",
+          "node": "BLD-001272_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 414
+        },
+        {
+          "id": "BLD-001276",
+          "node": "BLD-001276_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 528
+        },
+        {
+          "id": "BLD-001277",
+          "node": "BLD-001277_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 388
+        },
+        {
+          "id": "BLD-001279",
+          "node": "BLD-001279_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 414
+        },
+        {
+          "id": "BLD-001280",
+          "node": "BLD-001280_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 596
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Timber_Sawmills_014.glb",
+      "source_sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814",
+      "derivative_sha256": "3e531e69c047f1d547954fbeaa42081fd0da27ff2ca0e6c086fe3dfa3cb8732b",
+      "bytes": 2879572,
+      "source_bytes": 2879828,
+      "models": [
+        {
+          "id": "BLD-000132",
+          "node": "BLD-000132_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1808
+        },
+        {
+          "id": "BLD-000133",
+          "node": "BLD-000133_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 606
+        },
+        {
+          "id": "BLD-000139",
+          "node": "BLD-000139_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1888
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Weaving_Halls_043.glb",
+      "source_sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d",
+      "derivative_sha256": "cd660679f88dca593b555b0aede9ff0f2964a9cbe0d6632a33ad5155f013242c",
+      "bytes": 2684888,
+      "source_bytes": 2685148,
+      "models": [
+        {
+          "id": "BLD-000421",
+          "node": "BLD-000421_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1520
+        },
+        {
+          "id": "BLD-000423",
+          "node": "BLD-000423_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 2086
+        },
+        {
+          "id": "BLD-000424",
+          "node": "BLD-000424_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 800
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "derivative_path": "assets/runtime/v1/buildings/Woodcraft_Manufacturing_016.glb",
+      "source_sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d",
+      "derivative_sha256": "7e2c4a48653ed1c878a8b2a8389de4e0571eb71e0e4cc4a0fe6dfaa9ac82e387",
+      "bytes": 3013496,
+      "source_bytes": 3013676,
+      "models": [
+        {
+          "id": "BLD-000158",
+          "node": "BLD-000158_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1312
+        },
+        {
+          "id": "BLD-000159",
+          "node": "BLD-000159_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 844
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "derivative_path": "assets/runtime/v1/buildings/priority/Priority_Civic_003.glb",
+      "source_sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "derivative_sha256": "924838cbde7fdf16a59b1f4c46d6b971c9c5c32e56c22f77937ea4de3e7a85a5",
+      "bytes": 1690388,
+      "source_bytes": 1690368,
+      "models": [
+        {
+          "id": "PBL-000039",
+          "node": "PBL-000039_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 1836
+        },
+        {
+          "id": "PBL-000040",
+          "node": "PBL-000040_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 288
+        },
+        {
+          "id": "PBL-000045",
+          "node": "PBL-000045_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 388
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "derivative_path": "assets/runtime/v1/buildings/priority/Priority_Industrial_002.glb",
+      "source_sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "derivative_sha256": "3d5b39b24ba0224e270ba273a3731d23660055b69d6b3d326e94b9a0bb161efe",
+      "bytes": 1457028,
+      "source_bytes": 1457080,
+      "models": [
+        {
+          "id": "PBL-000014",
+          "node": "PBL-000014_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 632
+        },
+        {
+          "id": "PBL-000018",
+          "node": "PBL-000018_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 260
+        },
+        {
+          "id": "PBL-000020",
+          "node": "PBL-000020_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 540
+        },
+        {
+          "id": "PBL-000023",
+          "node": "PBL-000023_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 492
+        },
+        {
+          "id": "PBL-000024",
+          "node": "PBL-000024_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 656
+        },
+        {
+          "id": "PBL-000029",
+          "node": "PBL-000029_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 356
+        },
+        {
+          "id": "PBL-000030",
+          "node": "PBL-000030_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 396
+        },
+        {
+          "id": "PBL-000033",
+          "node": "PBL-000033_R0",
+          "has_foundation": false,
+          "min_y": 0.0,
+          "center_x": 0.0,
+          "center_z": 0.0,
+          "triangles": 704
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Beaver_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Beaver_mobile.glb",
+      "source_sha256": "77f86ffdb748ba38db872ce15bcd4d9827c296f530aea6b2fb160b4540c762da",
+      "derivative_sha256": "8a8ca27b92b9d6f3727602b7b97cf96458d20c6fe1b306990aa1adc26fd542c3",
+      "bytes": 1961156,
+      "source_bytes": 1945836,
+      "models": [
+        {
+          "id": "FAU-000033",
+          "node": "FAU-000033_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Brown_Bear_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Brown_Bear_mobile.glb",
+      "source_sha256": "2f83c865c2f5c3a33d5fa3a3476486f64a5750482446c830d02ca82af57058dd",
+      "derivative_sha256": "ca76cd6c542cadc3f999c5a614b6e47812367feba381d5c3acb905628097d390",
+      "bytes": 1793240,
+      "source_bytes": 1776632,
+      "models": [
+        {
+          "id": "FAU-000008",
+          "node": "FAU-000008_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/CattleCalf_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/CattleCalf_mobile.glb",
+      "source_sha256": "aeec427b8a42afe1f0cd37de7c0d3687729455c5d3b79d00b210dfdea7d7c97a",
+      "derivative_sha256": "43da336965823c2db573824fadf9f91986518342d6078e501f5921b71c42f478",
+      "bytes": 1838136,
+      "source_bytes": 1822088,
+      "models": [
+        {
+          "id": "JUV-PAN-000026",
+          "node": "JUV-PAN-000026_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Cattle_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Cattle_Refined_mobile.glb",
+      "source_sha256": "5c980fb1d1925627f799b771b2b82229ae71c368c74f740f5abac51ef687f8a6",
+      "derivative_sha256": "dcc3ffa66c1ef45bcd372317a5344047e00d7b19434cad31dca3b9686d833258",
+      "bytes": 1756872,
+      "source_bytes": 1740832,
+      "models": [
+        {
+          "id": "PAN-000026",
+          "node": "PAN-000026_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Deer_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Deer_mobile.glb",
+      "source_sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d",
+      "derivative_sha256": "b6cbd921a8552e6bfa05c9eddcee8311d3998b97802bc7c08a08eb83bd6dbd6d",
+      "bytes": 1816396,
+      "source_bytes": 1798780,
+      "models": [
+        {
+          "id": "FAU-000030",
+          "node": "FAU-000030_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/DomesticDog_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/DomesticDog_Refined_mobile.glb",
+      "source_sha256": "8d485b25e40a5ec39fc11cc96ea5992d5ee4de91fd391b9cb7f3f2efb17cdebd",
+      "derivative_sha256": "e6a4e0d28d27b88b797485a160949a2e930f80a0660a90d9906d9af4d52343a9",
+      "bytes": 1637596,
+      "source_bytes": 1621332,
+      "models": [
+        {
+          "id": "PAN-000049",
+          "node": "PAN-000049_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/DomesticGoat_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/DomesticGoat_Refined_mobile.glb",
+      "source_sha256": "0444528d8002a18fe309c6f19cfdd969256afa0bca53f3d116eead60aab1c0ea",
+      "derivative_sha256": "230aa4ea5df8650535ae025497386ee209c5862242ccac0f02d22d0e01363a45",
+      "bytes": 1744888,
+      "source_bytes": 1729468,
+      "models": [
+        {
+          "id": "PAN-000052",
+          "node": "PAN-000052_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Foal_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Foal_mobile.glb",
+      "source_sha256": "c41b8297f5268a97ec9d5c8e31adb0b8a341f0f03a9d487b9b4d5c3317517188",
+      "derivative_sha256": "c443b1bca32526a41b91f12e8768c3d947a8bc3e24b561d11c5e33bbf5111862",
+      "bytes": 1779620,
+      "source_bytes": 1761164,
+      "models": [
+        {
+          "id": "JUV-PAN-000023",
+          "node": "JUV-PAN-000023_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/GoatKid_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/GoatKid_mobile.glb",
+      "source_sha256": "4e988597d62c2b393bdc661033e583b36c11c964fd0d2a354c0a802fc620841b",
+      "derivative_sha256": "68a70c0482f5ae97596591f8f3cd34ed63ff4fd069d418e1791272ad9e7d5574",
+      "bytes": 1755472,
+      "source_bytes": 1739980,
+      "models": [
+        {
+          "id": "JUV-PAN-000052",
+          "node": "JUV-PAN-000052_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Grey_Wolf_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Grey_Wolf_mobile.glb",
+      "source_sha256": "fc58378e0bdd95f9fbce71d949de1c59dcb3b1e01df5a19e43492dbcdc6d1643",
+      "derivative_sha256": "7f3eab3baf6ff17b7039ea9b7ee87f305d5c0dd893980f8ca1b4f5dd7d1230ea",
+      "bytes": 1695328,
+      "source_bytes": 1678996,
+      "models": [
+        {
+          "id": "FAU-000006",
+          "node": "FAU-000006_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Horse_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Horse_Refined_mobile.glb",
+      "source_sha256": "ff20eaa191bc40feed484f8651a6c4310f9b7f7013d3e0801e5b7e3ae1e24d85",
+      "derivative_sha256": "06be84aadf874a1b4d6929ab2f524dc692e38740948c4f1471370223b16e35a7",
+      "bytes": 1694016,
+      "source_bytes": 1674944,
+      "models": [
+        {
+          "id": "PAN-000023",
+          "node": "PAN-000023_R2",
+          "triangles": 149,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/JuvenileBoar_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/JuvenileBoar_mobile.glb",
+      "source_sha256": "31762530f66fc8229af24c48b8f95d08cbd1cd5f06c0fc22f10e868dc5618e35",
+      "derivative_sha256": "9f331389f20777c8b2b0a18d0fa40643140ac923cd70a4b7bf6c8e8aba52f90a",
+      "bytes": 1769600,
+      "source_bytes": 1754000,
+      "models": [
+        {
+          "id": "PAN-000054",
+          "node": "PAN-000054_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Lamb_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Lamb_mobile.glb",
+      "source_sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7",
+      "derivative_sha256": "8403f8474fb04b3c4e26a4f4da1bfca05aeee352f824e601ecc82f763ed6b017",
+      "bytes": 1833444,
+      "source_bytes": 1818740,
+      "models": [
+        {
+          "id": "JUV-PAN-000051",
+          "node": "JUV-PAN-000051_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000001_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000001_Refined_mobile.glb",
+      "source_sha256": "0c9026818ab2f6d255230cf59eec2224ae5de33463737a9999c690f480ee4c19",
+      "derivative_sha256": "20f32efc8deb05590cf9f3b8809c35c3b94165a7da725d2a52e69b3e4bfbbe63",
+      "bytes": 481936,
+      "source_bytes": 468360,
+      "models": [
+        {
+          "id": "PAN-000001",
+          "node": "PAN-000001_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000002_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000002_Refined_mobile.glb",
+      "source_sha256": "ced6979d3fd45cc4f6b825127fa24f7b01d5bb2eaa9a89b60e7c2367a6672549",
+      "derivative_sha256": "4372d65ab0e7b145c3cb1074ccaa7a0f3aa2ee7ec38c18d4edd07324fb3fb2e5",
+      "bytes": 519356,
+      "source_bytes": 505192,
+      "models": [
+        {
+          "id": "PAN-000002",
+          "node": "PAN-000002_R2",
+          "triangles": 149,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000003_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000003_Refined_mobile.glb",
+      "source_sha256": "db5f54c181622c7b6367ac1b0ad43b026f2fedc783bd8ad20f187c427abcbfef",
+      "derivative_sha256": "3d3a30dc3f8a818ea500fc2bb79ad715d1f1cebe85e2bb795f6602f58e9ffdb6",
+      "bytes": 470872,
+      "source_bytes": 459308,
+      "models": [
+        {
+          "id": "PAN-000003",
+          "node": "PAN-000003_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000007_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000007_Refined_mobile.glb",
+      "source_sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5",
+      "derivative_sha256": "b3591026c9264f059953aee958d364ca7e83ff1e3d744f216391621e4f6c9845",
+      "bytes": 510284,
+      "source_bytes": 498292,
+      "models": [
+        {
+          "id": "PAN-000007",
+          "node": "PAN-000007_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000008_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000008_Refined_mobile.glb",
+      "source_sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4",
+      "derivative_sha256": "8ca3e9a38c67899bba0c4213970cf6243ce850543160ac2f215556f0a99e36e0",
+      "bytes": 490288,
+      "source_bytes": 479012,
+      "models": [
+        {
+          "id": "PAN-000008",
+          "node": "PAN-000008_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000013_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000013_Refined_mobile.glb",
+      "source_sha256": "fd32fca00bd0bbdd1c45223b2eb3f286adf046188ee38046fec2230c553d0b85",
+      "derivative_sha256": "6596b632a2bec6fa7329d51fb85cc70534bf48568d69ace5e1be3df17c3c2986",
+      "bytes": 510004,
+      "source_bytes": 497208,
+      "models": [
+        {
+          "id": "PAN-000013",
+          "node": "PAN-000013_R2",
+          "triangles": 149,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Pig_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Pig_Refined_mobile.glb",
+      "source_sha256": "8dc9369b7220097ba1cd08f7663aef9ab9cfbed16b49cd2f37974e56e1aa0733",
+      "derivative_sha256": "c58ab437a3dbf4d2484a3882c3a7d33960988655f45eb79b05ec330c8d7d79e1",
+      "bytes": 1774804,
+      "source_bytes": 1758700,
+      "models": [
+        {
+          "id": "PAN-000053",
+          "node": "PAN-000053_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Piglet_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Piglet_mobile.glb",
+      "source_sha256": "1c02bc74058354b5db0313fc3fb5783761309209e290843172049a1b45aab1e4",
+      "derivative_sha256": "157cb3d77aa47cb3dbb7e6518d74b2870c21da345b3fa52ce5c893ed2e6cf4ab",
+      "bytes": 1873112,
+      "source_bytes": 1857228,
+      "models": [
+        {
+          "id": "JUV-PAN-000053",
+          "node": "JUV-PAN-000053_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Puppy_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Puppy_mobile.glb",
+      "source_sha256": "c6fe2122363fc8d2e736034e2403ef3d871a3b45d996e0262f9573c05485f73d",
+      "derivative_sha256": "b2d2ee55d25006e1d091e4eddf43a9b6d89d9dba6b414b4e88cb941973d084c4",
+      "bytes": 1783256,
+      "source_bytes": 1766864,
+      "models": [
+        {
+          "id": "JUV-PAN-000049",
+          "node": "JUV-PAN-000049_R2",
+          "triangles": 149,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Rabbit_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Rabbit_mobile.glb",
+      "source_sha256": "d6dd03244ec6d668f0a8c00b1865e1fb69a78cdc6bc8f6fa6f6e59be8a60f25d",
+      "derivative_sha256": "f9a9fee386661f6ad2ccddf1f423cd4a787439763d6389f31331ac69d32bcb87",
+      "bytes": 1959264,
+      "source_bytes": 1942708,
+      "models": [
+        {
+          "id": "FAU-000031",
+          "node": "FAU-000031_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Red_Fox_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Red_Fox_mobile.glb",
+      "source_sha256": "a5cbe410833be59c3e62ef301770d0646fc2535903104a8c0a78aaf407af97ef",
+      "derivative_sha256": "40bc8d8870f9fda52008502a3c16e66d692e660d2fb1ec204f95d17b0491c373",
+      "bytes": 1726352,
+      "source_bytes": 1710696,
+      "models": [
+        {
+          "id": "FAU-000007",
+          "node": "FAU-000007_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Sheep_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Sheep_Refined_mobile.glb",
+      "source_sha256": "ac1f578d13d500d4d88e33f8d102cd963ff9aa5896fd1a3aa0fce65fdbb2f4f8",
+      "derivative_sha256": "a519938cb3b6dc2d753fb986da61527816e84e2cec5a91cfdc69cdc9e461342e",
+      "bytes": 1942900,
+      "source_bytes": 1929044,
+      "models": [
+        {
+          "id": "PAN-000051",
+          "node": "PAN-000051_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/WildBoar_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/WildBoar_mobile.glb",
+      "source_sha256": "037cfe07d630b9e2b3bde77bdc860a153fb6bea67cd2166aaa90d0eb2edc3b90",
+      "derivative_sha256": "7e060c46fbf6e959fe2295f8d27880f03ddeb0a67533f25fbccb4e7bd4f90377",
+      "bytes": 1776552,
+      "source_bytes": 1761788,
+      "models": [
+        {
+          "id": "FAU-000029",
+          "node": "FAU-000029_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Wildlife_Aquatic_002.glb",
+      "source_sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
+      "derivative_sha256": "68b537ac1db3054fe5f0f9e31d2fa4704be78edc8f6262f59aeac93d62c9f6b9",
+      "bytes": 3459048,
+      "source_bytes": 3442356,
+      "models": [
+        {
+          "id": "FAU-000092",
+          "node": "FAU-000092_R2",
+          "triangles": 148,
+          "budget": 150
+        },
+        {
+          "id": "FAU-000093",
+          "node": "FAU-000093_R2",
+          "triangles": 148,
+          "budget": 150
+        },
+        {
+          "id": "FAU-000095",
+          "node": "FAU-000095_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Wildlife_Avian_001.glb",
+      "source_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+      "derivative_sha256": "6a16d35fbd5a4e4d3784663b8b557d464927e6e5f45a714f0495c55b6b59d90b",
+      "bytes": 2689196,
+      "source_bytes": 2678820,
+      "models": [
+        {
+          "id": "FAU-000061",
+          "node": "FAU-000061_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/juveniles/Brown_Bear_juvenile.glb",
+      "source_sha256": "9b76dfeea6967e11c21ca2d4bfc3623be590120aba95775f2c7e61c97d73cb3b",
+      "derivative_sha256": "55c149f07d1f97df7b7b3ca89e59dede199eda98a2eb6899c02c65e7c93dfd14",
+      "bytes": 1688668,
+      "source_bytes": 1671804,
+      "models": [
+        {
+          "id": "JUV-FAU-000008",
+          "node": "JUV-FAU-000008_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/juveniles/Deer_juvenile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/juveniles/Deer_juvenile.glb",
+      "source_sha256": "659f785d34be6f99dcdda46aca251a7d2ba211614f100de7850447681ea3a796",
+      "derivative_sha256": "fce17777816cf517bf43ea049154bfc4599b10867b21908dd276ac2099aa31df",
+      "bytes": 1596948,
+      "source_bytes": 1581928,
+      "models": [
+        {
+          "id": "JUV-FAU-000030",
+          "node": "JUV-FAU-000030_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/juveniles/Grey_Wolf_juvenile.glb",
+      "source_sha256": "a36745d93c507a86c7adcf799ea9e949e9247be630cbca18be5f0a71bac31ddc",
+      "derivative_sha256": "9b03db5d103b9266c077439f962b9c54b3180c6d5491256c53217580f05bd2d6",
+      "bytes": 1576560,
+      "source_bytes": 1560140,
+      "models": [
+        {
+          "id": "JUV-FAU-000006",
+          "node": "JUV-FAU-000006_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/juveniles/Red_Fox_juvenile.glb",
+      "source_sha256": "6414ff462c5cc1815cc8e0ae0383468d7e13455f17df643db20b0f77fdfa657e",
+      "derivative_sha256": "5babb9ba0f2fdc6ca28970431c31a4a868f4121063576bf64dcbd1187a15701f",
+      "bytes": 1566548,
+      "source_bytes": 1550632,
+      "models": [
+        {
+          "id": "JUV-FAU-000007",
+          "node": "JUV-FAU-000007_R2",
+          "triangles": 148,
+          "budget": 150
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_Civilian_Farm_008.glb",
+      "source_sha256": "a4006cc32004d21fb54ad1f429ff0346c34a35d1562a7caa649c1a38ca43326a",
+      "derivative_sha256": "3360f60f374cdf55a6c07c80e0b26e687bbad00d3a77bbc95806c9c6d6d018ae",
+      "bytes": 1302312,
+      "source_bytes": 1270440,
+      "models": [
+        {
+          "id": "VEH-000075",
+          "node": "VEH-000075_R2",
+          "triangles": 77,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000078",
+          "node": "VEH-000078_R2",
+          "triangles": 199,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000081",
+          "node": "VEH-000081_R2",
+          "triangles": 199,
+          "budget": 200
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+      "source_sha256": "e22ab82b877c4c4b62ba28cb92b4bdce90b10d549c2e86c5323f16e7d17b08f1",
+      "derivative_sha256": "f09745bdcb17667e1eb0f42f002f41aa4f4cc189ded76c3928b0dd0865063005",
+      "bytes": 1257544,
+      "source_bytes": 1244460,
+      "models": [
+        {
+          "id": "VEH-000091",
+          "node": "VEH-000091_R2",
+          "triangles": 199,
+          "budget": 200
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_Civilian_Freight_007.glb",
+      "source_sha256": "cc39ba9b762a9e09447e4349f576925f96406e8244c0cc71e357389a07cb6f6e",
+      "derivative_sha256": "3f2789bb0b26a12687419e64a9b726205c01085069a5e7a59f3763cee6166d17",
+      "bytes": 1281700,
+      "source_bytes": 1267920,
+      "models": [
+        {
+          "id": "VEH-000065",
+          "node": "VEH-000065_R2",
+          "triangles": 199,
+          "budget": 200
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_Civilian_Road_006.glb",
+      "source_sha256": "a35c18a72e5d341dbb6922805e64354bace568ebcf3db7c70855b56938bda9a3",
+      "derivative_sha256": "cebc059c38c1e7ac8ae697f7ad711f5f5f302ef5a00fe9d271066afa4571fea2",
+      "bytes": 1437720,
+      "source_bytes": 1395420,
+      "models": [
+        {
+          "id": "VEH-000059",
+          "node": "VEH-000059_R2",
+          "triangles": 198,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000061",
+          "node": "VEH-000061_R2",
+          "triangles": 199,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000063",
+          "node": "VEH-000063_R2",
+          "triangles": 199,
+          "budget": 200
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+      "source_sha256": "37ccc62340e57486850f06184a1b009c043c733ac8eb4474090438a465c88ba2",
+      "derivative_sha256": "1274facdd24cf77a5d14652a6c49ee4060946467d188103f0e2ba9bd36c7470a",
+      "bytes": 1229796,
+      "source_bytes": 1218808,
+      "models": [
+        {
+          "id": "VEH-000032",
+          "node": "VEH-000032_R2",
+          "triangles": 144,
+          "budget": 200
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+      "source_sha256": "9e3a4729ab7e7553146dac6f44aa451f0f776bdf2aff46c104cca5e92a6a2454",
+      "derivative_sha256": "956213884e3dcdb8429a95a4a89d66265ac1055424d410d9e6fefb548fd3662a",
+      "bytes": 1458036,
+      "source_bytes": 1438952,
+      "models": [
+        {
+          "id": "VEH-000018",
+          "node": "VEH-000018_R2",
+          "triangles": 88,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000020",
+          "node": "VEH-000020_R2",
+          "triangles": 198,
+          "budget": 200
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_HumanPowered_001.glb",
+      "source_sha256": "28e5f1ccd03ca04fa2a89cadfd15563653539c194a7ae479695ddc09f14f725a",
+      "derivative_sha256": "9e790bd86e03a9419347f3f2d20392ffc4e81bbab91293922cb8e4e330f576b0",
+      "bytes": 1255840,
+      "source_bytes": 1202600,
+      "models": [
+        {
+          "id": "VEH-000002",
+          "node": "VEH-000002_R2",
+          "triangles": 164,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000004",
+          "node": "VEH-000004_R2",
+          "triangles": 92,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000005",
+          "node": "VEH-000005_R2",
+          "triangles": 150,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000006",
+          "node": "VEH-000006_R2",
+          "triangles": 198,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000010",
+          "node": "VEH-000010_R2",
+          "triangles": 198,
+          "budget": 200
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+      "derivative_path": "assets/runtime/v1/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+      "source_sha256": "dfca82b339616cd3927fbde53b0aed68a826eb78f1ad2e78c0049babadc16e10",
+      "derivative_sha256": "56ee0c7027a659f8d118666a0132cf837c2268388e0cb3572c2efad4bdfad0ca",
+      "bytes": 1354072,
+      "source_bytes": 1308020,
+      "models": [
+        {
+          "id": "VEH-000021",
+          "node": "VEH-000021_R2",
+          "triangles": 199,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000026",
+          "node": "VEH-000026_R2",
+          "triangles": 178,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000028",
+          "node": "VEH-000028_R2",
+          "triangles": 152,
+          "budget": 200
+        },
+        {
+          "id": "VEH-000030",
+          "node": "VEH-000030_R2",
+          "triangles": 182,
+          "budget": 200
+        }
+      ]
+    }
+  ]
+}

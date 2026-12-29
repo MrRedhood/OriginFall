@@ -4,6 +4,14 @@ extends Node3D
 const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
 const LIMIT_M:=160.0
+const V1_CLOSE_ZOOM:=55.0
+const V1_CLOSE_LIMIT:=4
+const V1_CLOSE_M:=30.0
+const V1_CROWD_ZOOM:=550.0
+const V1_CROWD_DISTANCE:=480.0
+const V1_CROWD_CACHE_LIMIT:=16
+const V1_SECTOR_M:=128.0
+const V1_INSTANCE_CAP:=64
 var resolver:=Resolver.new()
 var presenter:=Presenter.new()
 var actors:Dictionary={}
@@ -23,6 +31,205 @@ var _arriving:Dictionary={}
 var _entering:Dictionary={}
 var _arrival_world
 var _arrival_point:Array=[]
+var _v1_enabled:=false
+var _v1_people:Array=[]
+var _v1_seed:=""
+var _v1_tiers:Dictionary={}
+var _v1_crowd:Dictionary={}
+var _v1_meshes:Dictionary={}
+var _v1_mesh_order:Array[String]=[]
+var _v1_buckets:Dictionary={}
+var _v1_bucket_signatures:Dictionary={}
+var _v1_crowd_count:=0
+var _v1_crowd_triangles:=0
+var _v1_far_label:Label3D
+
+## Only the V1 virtual world entry calls this. Legacy scenes retain their
+## original 138-model registry and original independent R1 presentation.
+func enable_v1()->bool:
+	if _camp_id!=0:return false
+	if _v1_enabled:return resolver.valid and resolver.v1_mode
+	if not resolver.load_v1_catalog():return false
+	_v1_enabled=true
+	return true
+
+func v1_metrics()->Dictionary:
+	var budget:Dictionary=presenter.active_budget()
+	return {"v1_enabled":_v1_enabled,"individual_actors":actors.size(),"individual_close":budget.close,"individual_triangles":budget.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size()}
+
+func _v1_mesh_key(recipe:Dictionary)->String:
+	return str(recipe.lod.path)+"|"+str(recipe.lod.visible_mesh)
+
+func _v1_forget_bucket(key:String)->void:
+	if _v1_buckets.has(key):
+		var node:MultiMeshInstance3D=_v1_buckets[key]
+		node.hide();node.queue_free();_v1_buckets.erase(key)
+	_v1_bucket_signatures.erase(key)
+
+func _v1_clear_buckets()->void:
+	for key in _v1_buckets.keys():_v1_forget_bucket(str(key))
+	_v1_crowd_count=0;_v1_crowd_triangles=0
+
+## Extract a single verified rest-pose mesh from the exact imported R2 actor.
+## Bone/weight channels are omitted in the static ArrayMesh only. The original
+## rig and authored poses remain unchanged in the GLB and close actor path.
+func _v1_prepare_static(recipe:Dictionary)->bool:
+	var key:=_v1_mesh_key(recipe)
+	if _v1_meshes.has(key):return true
+	if _v1_meshes.size()>=V1_CROWD_CACHE_LIMIT:
+		var needed:Dictionary={}
+		for candidate in _v1_crowd.values():needed[_v1_mesh_key(candidate)]=true
+		var evict:=""
+		for old in _v1_mesh_order:
+			if not needed.has(old):evict=old;break
+		if evict.is_empty():return false
+		_v1_meshes.erase(evict);_v1_mesh_order.erase(evict)
+	var rest_recipe:=recipe.duplicate(true)
+	rest_recipe.scale=Vector3.ONE
+	rest_recipe.cloth_materials=[]
+	var loaded:=presenter.instantiate_ready(rest_recipe)
+	if not loaded.ok:return false
+	var actor:Node3D=loaded.actor
+	var source:MeshInstance3D=null
+	var stack:Array[Node]=[actor]
+	while not stack.is_empty():
+		var node:Node=stack.pop_back()
+		if node is MeshInstance3D and node.visible and node.mesh!=null:
+			if source!=null:actor.free();return false
+			source=node
+		for child in node.get_children():stack.append(child)
+	if source==null or not source.mesh is ArrayMesh:actor.free();return false
+	var local:=Transform3D.IDENTITY
+	var current:Node=source
+	# Actor-local transform, including imported skeleton root basis. No world
+	# position or current animation is sampled to build the reusable static mesh.
+	while current!=actor:
+		if current is Node3D:local=current.transform*local
+		current=current.get_parent()
+	local=actor.transform*local
+	var mesh:=ArrayMesh.new()
+	var triangles:=0
+	for surface in source.mesh.get_surface_count():
+		var arrays:Array=source.mesh.surface_get_arrays(surface)
+		var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+		var indices:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+		var count:=indices.size() if not indices.is_empty() else vertices.size()
+		if count<=0 or count%3!=0:actor.free();return false
+		triangles+=count/3
+		arrays[Mesh.ARRAY_BONES]=null
+		arrays[Mesh.ARRAY_WEIGHTS]=null
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		mesh.surface_set_material(mesh.get_surface_count()-1,source.mesh.surface_get_material(surface))
+	actor.free()
+	if triangles!=int(recipe.lod.triangles) or triangles>Resolver.V1_R2_TRIANGLES:return false
+	_v1_meshes[key]={"mesh":mesh,"transform":local,"triangles":triangles}
+	_v1_mesh_order.append(key)
+	return true
+
+## Each bucket contains one exact asset mesh and material set, within 128 m
+## sectors. Only desired, already-loaded static crowd rows are rendered.
+func _v1_sync_crowd()->void:
+	var groups:Dictionary={}
+	var keys:Array=_v1_crowd.keys();keys.sort()
+	for index in keys:
+		if index>=_targets.size():continue
+		var recipe:Dictionary=_v1_crowd[index]
+		var mesh_key:=_v1_mesh_key(recipe)
+		if not _v1_meshes.has(mesh_key):continue
+		var target:Dictionary=_targets[index]
+		var pos:Vector3=target.pos
+		var sector:=Vector2i(floori(pos.x/V1_SECTOR_M),floori(pos.z/V1_SECTOR_M))
+		var key:=mesh_key+"|%d:%d"%[sector.x,sector.y]
+		if not groups.has(key):groups[key]={"mesh_key":mesh_key,"rows":[]}
+		var basis:=Basis(Vector3.UP,float(target.angle)).scaled(recipe.scale)
+		var local:Transform3D=_v1_meshes[mesh_key].transform
+		groups[key].rows.append({"index":index,"transform":Transform3D(basis,pos)*local})
+	for key in _v1_buckets.keys():
+		if not groups.has(key):_v1_forget_bucket(str(key))
+	_v1_crowd_count=0;_v1_crowd_triangles=0
+	for key in groups:
+		var group:Dictionary=groups[key]
+		var data:Dictionary=_v1_meshes[group.mesh_key]
+		var mesh:ArrayMesh=data.mesh
+		var transforms:Array=[]
+		for row in group.rows:transforms.append(row.transform)
+		_v1_crowd_count+=transforms.size();_v1_crowd_triangles+=transforms.size()*int(data.triangles)
+		if _v1_bucket_signatures.get(key,[])==transforms and _v1_buckets.has(key):continue
+		var node:MultiMeshInstance3D
+		if _v1_buckets.has(key):node=_v1_buckets[key]
+		else:
+			node=MultiMeshInstance3D.new();node.name="CitizenCrowdBucket";node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(node);_v1_buckets[key]=node
+		var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh
+		mm.instance_count=transforms.size()
+		var bounds:=AABB()
+		for i in transforms.size():
+			var xform:Transform3D=transforms[i]
+			mm.set_instance_transform(i,xform)
+			var aabb:=xform*mesh.get_aabb()
+			bounds=aabb if i==0 else bounds.merge(aabb)
+		mm.custom_aabb=bounds.grow(.1)
+		node.multimesh=mm
+		_v1_bucket_signatures[key]=transforms
+		node.show()
+
+func _v1_marker(count:int,zoom:float,focus:Vector3)->void:
+	if _v1_far_label==null:
+		_v1_far_label=Label3D.new();_v1_far_label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		_v1_far_label.font_size=32;_v1_far_label.outline_size=5
+		_v1_far_label.no_depth_test=false
+		add_child(_v1_far_label)
+	_v1_far_label.visible=count>0 and fire!=null and fire.position.distance_to(focus)<=8000.0
+	if _v1_far_label.visible:
+		_v1_far_label.position=fire.position+Vector3(0,maxf(3.0,zoom*.015),0)
+		_v1_far_label.pixel_size=maxf(.015,zoom*.0009)
+		_v1_far_label.text="%d residents"%count
+
+func _v1_refresh(focus:Vector3,zoom:float,paused:bool)->void:
+	var near:Array=[]
+	for i in mini(_targets.size(),V1_INSTANCE_CAP):
+		var d:float=_targets[i].pos.distance_to(focus)
+		if zoom<=V1_CLOSE_ZOOM and d<=V1_CLOSE_M:near.append({"index":i,"distance":d})
+	near.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.index<b.index)
+	var close:Dictionary={}
+	for j in mini(near.size(),V1_CLOSE_LIMIT):close[near[j].index]=true
+	_v1_crowd.clear()
+	var far_count:=0
+	for i in mini(_targets.size(),V1_INSTANCE_CAP):
+		var target:Dictionary=_targets[i]
+		var d:float=target.pos.distance_to(focus)
+		var tier:=""
+		if close.has(i):tier="R0"
+		elif zoom<=215.0 and d<=LIMIT_M:tier="R1"
+		elif zoom<=V1_CROWD_ZOOM and d<=V1_CROWD_DISTANCE:tier="R2"
+		if tier.is_empty():
+			far_count+=1;_entering.erase(i);_v1_tiers.erase(i)
+			if actors.has(i):_retire(i)
+			continue
+		if _v1_tiers.get(i,"")!=tier:
+			# A changed render tier does not create a new resident or job.
+			if actors.has(i):_retire(i)
+			if i<_v1_people.size():
+				_recipes[i]=resolver.resolve(_v1_people[i],_v1_seed,tier)
+			_v1_tiers[i]=tier;_failed.erase(i)
+		var recipe:Dictionary=_recipes[i]
+		if not recipe.get("ok",false):far_count+=1;continue
+		if tier=="R2":
+			_entering.erase(i);_v1_crowd[i]=recipe
+			if actors.has(i):_retire(i)
+			if _v1_meshes.has(_v1_mesh_key(recipe)):_failed.erase(i)
+			elif not _failed.has(i):_queue.append(i)
+			else:far_count+=1
+		elif actors.has(i):
+			var actor:Node3D=actors[i]
+			if not _arriving.has(i):actor.position=target.pos
+			actor.rotation.y=target.angle
+			var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
+			if player!=null:player.speed_scale=0.0 if paused else 1.0
+		elif not _failed.has(i):_queue.append(i)
+		else:far_count+=1
+	_v1_sync_crowd()
+	_v1_marker(far_count+maxi(0,_targets.size()-V1_INSTANCE_CAP),zoom,focus)
 
 func _piece(parent:Node3D,mesh:Mesh,at:Vector3,scale_by:Vector3,angle:float)->void:
 	var part:=MeshInstance3D.new()
@@ -144,6 +351,7 @@ func _retire(index:int)->void:
 	_arriving.erase(index)
 	var actor:Node3D=actors[index]
 	Presenter.retire_overrides(actor)
+	actor.hide()
 	actor.queue_free()
 	actors.erase(index)
 
@@ -157,6 +365,9 @@ func reset()->void:
 	_failed.clear()
 	_last_sites=[]
 	_camp_id=0
+	_v1_people.clear();_v1_seed="";_v1_tiers.clear();_v1_crowd.clear()
+	_v1_clear_buckets()
+	if _v1_far_label!=null:_v1_far_label.hide()
 	if fire!=null:fire.hide()
 
 func _exit_tree()->void:
@@ -165,6 +376,7 @@ func _exit_tree()->void:
 		ResourceLoader.load_threaded_get(presenter.pending)
 		presenter.pending=""
 	presenter.clear_cache()
+	_v1_meshes.clear();_v1_mesh_order.clear()
 
 func _ground(w,point:Array)->Vector3:
 	var xy:Array=w.local_xy(point[0],point[1])
@@ -190,9 +402,12 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool)->void:
 		return
 	if _camp_id!=camp.get_instance_id():
 		reset()
-		if not resolver.valid and not resolver.load_catalog():return
+		if not resolver.valid:
+			if not (resolver.load_v1_catalog() if _v1_enabled else resolver.load_catalog()):return
 		_camp_id=camp.get_instance_id()
 		if fire==null:_make_fire()
+		if _v1_enabled:
+			_v1_people=camp.residents.duplicate(true);_v1_seed=str(w.world_seed)
 		for person in camp.residents:
 			_recipes.append(resolver.resolve(person,str(w.world_seed),"R1"))
 	var sites:Array=owner.resident_sites()
@@ -203,6 +418,9 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool)->void:
 	fire.visible=fire.position.distance_to(focus)<LIMIT_M*2
 	firelight.visible=zoom<90 and fire.position.distance_squared_to(focus)<90.0*90.0
 	_queue.clear()
+	if _v1_enabled:
+		_v1_refresh(focus,zoom,paused)
+		return
 	for i in _targets.size():
 		var dest:Vector3=_targets[i].pos
 		if zoom>215 or dest.distance_to(focus)>LIMIT_M:
@@ -228,11 +446,17 @@ func _process(delta:float)->void:
 	if _queue.is_empty() or not presenter.pending.is_empty():return
 	var index:int=_queue.front()
 	var recipe:Dictionary=_recipes[index]
+	if _v1_enabled and recipe.get("tier","")=="R2" and _v1_meshes.has(_v1_mesh_key(recipe)):
+		_queue.pop_front();_v1_sync_crowd();return
 	var req:=presenter.request(recipe) if not _failed.has(index) else {"ok":false}
 	if req.ok and req.status=="loading":return
 	_queue.pop_front()
 	if not req.ok:
 		_failed[index]=true
+		return
+	if _v1_enabled and recipe.get("tier","")=="R2":
+		if not _v1_prepare_static(recipe):_failed[index]=true
+		_v1_sync_crowd()
 		return
 	var result:=presenter.instantiate_ready(recipe)
 	if not result.ok:
@@ -243,8 +467,11 @@ func _process(delta:float)->void:
 	add_child(actor)
 	actor.position=_targets[index].pos
 	actor.rotation.y=_targets[index].angle
-	var player:AnimationPlayer=actor.get_node("CitizenMotion")
-	player.play(result.animation_map.idle)
-	player.seek(player.current_animation_length*fmod(index*.381966,1.0),true)
-	player.speed_scale=0.0 if _paused else 1.0
-	_start_walk(index,actor,result.animation_map)
+	var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
+	if player!=null:
+		var idle:String=str(result.animation_map.get("idle",result.animation_map.get("idle_rest_breathing","")))
+		if not idle.is_empty():
+			player.play(idle)
+			player.seek(player.current_animation_length*fmod(index*.381966,1.0),true)
+			player.speed_scale=0.0 if _paused else 1.0
+		if result.animation_map.has("idle"):_start_walk(index,actor,result.animation_map)

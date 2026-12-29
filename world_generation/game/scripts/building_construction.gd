@@ -12,6 +12,7 @@ const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
+const VisualVariants=preload("res://game/scripts/v1_variant_catalog.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
 const OCCUPATION_CELL_M := 4096.0
@@ -61,6 +62,8 @@ var _district_tick_target := -1 # ephemeral owner-only dispatch guard
 signal campus_activity(id:String)
 var _stock
 var _defs: Dictionary = {}
+var _housing_styles:Dictionary={} # derived grouped verified archetypes
+var _housing_mechanics:Dictionary={} # derived exact signatures, never persisted
 var _catalog: Dictionary = {}
 var _records: Dictionary = {}
 var _basket_storage=BasketStorage.new()
@@ -100,6 +103,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_daily_workforce=null
 	_district_tick_target=-1
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
+	_build_housing_styles()
 	camp_center=[];_records={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
 	_site_clearance_required=false
@@ -383,6 +387,11 @@ func _stage_materials(record:Dictionary,definition:Dictionary,index:int)->Dictio
 	return MaterialPlans.requirements(definition,str(record.get("material_plan",MaterialPlans.STANDARD)),index)
 
 func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD)->Dictionary:
+	return _assess_excluding(definition_id,lat,lon,day,techs,era,orientation_deg,material_plan,"")
+
+# Public placement never accepts an exclusion. Only the in-place appearance
+# transaction can bypass collision with its *own* identical reserved plot.
+func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Array,era:String,orientation_deg:Variant,material_plan:String,ignored_instance_id:String)->Dictionary:
 	if not valid_orientation(orientation_deg):return _result(false,"invalid_orientation",{"result":"prohibited","blockers":["invalid_orientation"]})
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
 		return _result(false,"invalid_definition_or_location",{"result":"prohibited","blockers":["invalid_definition_or_location"]})
@@ -447,6 +456,7 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 	if str(site.get("result","suitable"))=="conditional" and cautions.is_empty():cautions.append("terrain hazard assessment is conditional")
 	var candidate:={"definition_id":definition_id,"lat":lat,"lon":lon,"orientation_deg":int(orientation_deg)}
 	for k in _overlap_candidates(lat,lon,_occupied_cells,_records):
+		if k==ignored_instance_id:continue
 		var a:Dictionary=_records[k]
 		if str(a.status)=="cancelled":continue
 		if _sites_overlap(candidate,a):
@@ -594,6 +604,40 @@ func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int)->
 		out.append(result)
 	return out
 
+## Wider virtual-world read-only structure markers, not a raised detailed
+## mesh budget. The same authoritative occupation index covers local sectors.
+## Bounded 15 km query includes corners of a sector-aligned 16 km square.
+## The renderer still clips every marker to the actual square bounds.
+const MAX_OVERVIEW_RADIUS_M:=15000.0
+const MAX_OVERVIEW_ROWS:=256
+
+func building_overview_nearest(lat:float,lon:float,max_distance_m:float,limit:int=MAX_OVERVIEW_ROWS)->Array:
+	if _world==null or not _world is SphereWorld or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1.0 or max_distance_m>MAX_OVERVIEW_RADIUS_M or limit<=0 or limit>MAX_OVERVIEW_ROWS:return []
+	var at:=_occupation_cell(lat,lon)
+	var reach:=ceili(max_distance_m/OCCUPATION_CELL_M)+1
+	var nearest:Array=[]
+	for z in range(-reach,reach+1):
+		for y in range(-reach,reach+1):
+			for x in range(-reach,reach+1):
+				var cell:=at+Vector3i(x,y,z)
+				if not _occupied_cells.has(cell):continue
+				for id in _occupied_cells[cell]:
+					var row:Dictionary=_records[id]
+					if row.status=="cancelled" or Footpath.is_route(str(row.definition_id)):continue
+					var dist:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
+					if not is_finite(dist) or dist>max_distance_m:continue
+					if nearest.size()==limit:
+						var last:Array=nearest.back()
+						if dist>float(last[0]) or (dist==float(last[0]) and str(id)>=str(last[1])):continue
+					var candidate:Array=[dist,str(id)]
+					nearest.insert(nearest.bsearch_custom(candidate,_view_nearer),candidate)
+					if nearest.size()>limit:nearest.pop_back()
+	var out:Array=[]
+	for candidate in nearest:
+		var r:Dictionary=_records[candidate[1]]
+		out.append({"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m),"distance_m":float(candidate[0])})
+	return out
+
 func set_crew(id:String,count:int)->Dictionary:
 	if pending_work() or not _records.has(id) or count<0 or count>MAX_CREW:return _result(false,"bad_crew_or_clock_busy")
 	var r:Dictionary=_records[id]
@@ -645,6 +689,73 @@ func cancel(id:String)->Dictionary:
 	_unindex_occupation(id)
 	r.status="cancelled";r.crew=0;r.blocker="cancelled; completed stages consumed"
 	return _result(true)
+
+## V1 non-destructive housing appearance. Only an already validated visual
+## variant of the SAME archetype/material bill and identical reserved footprint
+## can exchange geometry. There is no material credit, capacity gain, new
+## construction or refund; physical upgrades/demolition require an independent
+## work-and-salvage ledger and are deliberately not represented by this action.
+func _build_housing_styles()->void:
+	_housing_styles.clear();_housing_mechanics.clear()
+	if _world==null or not _world.has_method("virtual_contract") or _world.virtual_contract()!="originfall.virtual_square.v1":return
+	for d in _defs.values():
+		if d.role!="shelter":continue
+		var key:String=str(d.get("archetype_id",d.id))
+		if not _defs.has(key) or _defs[key].role!="shelter" or _defs[key].has("archetype_id"):continue
+		var mechanics:Dictionary=d.duplicate(true)
+		for prop in VisualVariants.PRESENTATION_FIELDS:mechanics.erase(prop)
+		_housing_mechanics[d.id]=JSON.stringify(mechanics)
+		if not _housing_styles.has(key):_housing_styles[key]=[]
+		_housing_styles[key].append(d.id)
+	for ids in _housing_styles.values():ids.sort()
+
+func _same_housing_style_group(from_id:String,to_id:String)->bool:
+	if from_id==to_id or not _housing_mechanics.has(from_id) or not _housing_mechanics.has(to_id) or _housing_mechanics[from_id]!=_housing_mechanics[to_id]:return false
+	var from:Dictionary=_defs[from_id]
+	var target:Dictionary=_defs[to_id]
+	if str(from.get("archetype_id",from_id))!=str(target.get("archetype_id",to_id)):return false
+	# An appearance can neither expand nor shrink the original occupied plot.
+	# Expanded/pivot-asymmetric variants are valid separate construction choices,
+	# but never silently move neighboring reservations or cultivation boundaries.
+	return from.site_width_m==target.site_width_m and from.site_depth_m==target.site_depth_m and target.width_m<=from.site_width_m and target.depth_m<=from.site_depth_m
+
+func _housing_appearance_eligible(id:String)->bool:
+	if not is_operational(id):return false
+	var r:Dictionary=_records[id]
+	return not r.has("material_plan") and r.receipt.is_empty() and not r.repair_active and _housing_mechanics.has(r.definition_id) and (not _stock.has_method("station_busy") or not _stock.station_busy(id))
+
+func housing_appearance_options(id:String)->Array:
+	var rows:Array=[]
+	if not _housing_appearance_eligible(id):return rows
+	var d:Dictionary=_defs[_records[id].definition_id]
+	for candidate in _housing_styles.get(str(d.get("archetype_id",d.id)),[]):
+		if _same_housing_style_group(str(d.id),str(candidate)):
+			rows.append({"id":str(candidate),"name":str(_defs[candidate].name),"appearance_only":true})
+	return rows
+
+func redevelop_housing_appearance(id:String,target_definition_id:String,day:int,techs:Array,era:String)->Dictionary:
+	if day!=_day or pending_work() or (_stock.has_method("is_tick_pending") and _stock.is_tick_pending()):return _result(false,"clock_busy_or_day_mismatch")
+	if not _valid_techs(techs) or era not in ERA_ORDER:return _result(false,"invalid_technology_or_era")
+	if not _housing_appearance_eligible(id):return _result(false,"appearance_requires_completed_operational_standard_housing")
+	var r:Dictionary=_records[id]
+	if not _same_housing_style_group(str(r.definition_id),target_definition_id):return _result(false,"appearance_requires_same_archetype_and_reserved_plot")
+	var site:=_assess_excluding(target_definition_id,float(r.lat),float(r.lon),day,techs,era,r.orientation_deg,MaterialPlans.STANDARD,id)
+	if not site.ok or site.result!="suitable":
+		return _result(false,"appearance_requires_current_suitable_site",{"assessment":site})
+	if absf(float(site.height_m)-float(r.height_m))>.05:return _result(false,"existing_foundation_height_changed")
+	var candidate:=r.duplicate(true);candidate.definition_id=target_definition_id
+	if not _valid_record(candidate,_day,_serial):return _result(false,"appearance_would_invalidate_building_record")
+	var current_records:Dictionary={};current_records[id]=r
+	var next_records:Dictionary={};next_records[id]=candidate
+	var receipts:=_expected_receipts(current_records)
+	if receipts!=_expected_receipts(next_records):return _result(false,"appearance_would_change_material_receipts")
+	for receipt in receipts:
+		if not _reserved(receipt,receipts[receipt].requirements,receipts[receipt].status):return _result(false,"existing_material_receipt_invalid")
+	# One atomic authoritative identity exchange; coordinates, plot and
+	# occupation index, construction status, labor, condition and all receipts
+	# remain unchanged. No stock operation is performed.
+	_records[id]=candidate
+	return _result(true,"Housing appearance changed with existing construction preserved.",{"instance":get_instance(id),"appearance_only":true,"previous_definition_id":r.definition_id,"materials_refunded":{}})
 
 func request_repair(id:String)->Dictionary:
 	if pending_work() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
@@ -1194,6 +1305,9 @@ func execute_command(cmd:Dictionary)->Dictionary:
 			return set_crew(str(cmd.get("instance_id","")),int(cmd.workers))
 		"cancel":return cancel(str(cmd.get("instance_id","")))
 		"repair":return request_repair(str(cmd.get("instance_id","")))
+		"redevelop_housing_appearance":
+			if not cmd.get("instance_id") is String or not cmd.get("target_definition_id") is String or not _whole(cmd.get("day")) or not _valid_techs(cmd.get("techs")) or not cmd.get("era") is String:return _result(false,"invalid_command")
+			return redevelop_housing_appearance(cmd.instance_id,cmd.target_definition_id,int(cmd.day),cmd.techs,cmd.era)
 		"start_recipe":
 			if not _valid_techs(cmd.get("techs",null)) or not cmd.get("instance_id",null) is String or not cmd.get("recipe_id",null) is String or not cmd.get("era","Stone Age") is String or not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
 			return start_recipe(str(cmd.get("instance_id","")),str(cmd.get("recipe_id","")),cmd.techs,str(cmd.get("era","Stone Age")),int(cmd.workers))

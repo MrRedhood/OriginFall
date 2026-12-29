@@ -36,6 +36,7 @@ func visual_catalog()->Dictionary:
 			roles[k]=str(d.mesh_roles.get(k,""))
 		var entry:={"id":str(d.id),"pack_file":str(d.pack_file),"mesh_roles":roles,"state_mesh_proxy":bool(d.get("state_mesh_proxy",false))}
 		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true
+		if d.has("archetype_id"):entry["archetype_id"]=str(d.archetype_id)
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}
 

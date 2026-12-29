@@ -121,7 +121,10 @@ func _observe_camp(scene:Node)->void:
 		if person.sex=="male":men+=1
 		if person.sex=="female":women+=1
 	_camp_reported=true
-	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify({"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree(),"build_button":_center(scene.workshop_button)}))
+	var report:Dictionary={"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree(),"build_button":_center(scene.workshop_button)}
+	if view.has_method("v1_metrics"):
+		report["citizen_lod"]=view.v1_metrics()
+	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify(report))
 
 func _observe_catalog(scene:Node)->void:
 	if not _camp_reported:return
@@ -142,15 +145,24 @@ func _observe_catalog(scene:Node)->void:
 		return
 	if _render_frames<_catalog_frame+2:return
 	var road_ready:=false
+	var road_locked:=false
+	var v1:bool=catalog._v1_mode
+	var art=preload("res://game/ui/colony_art.gd")
 	for tile in catalog._active_tiles.values():
 		if tile.data.id=="BLD-000038" and tile.picture is AtlasTexture:
-			road_ready=tile.picture.atlas!=null and tile.picture.region==Rect2(0,0,128,128)
+			var expected:=art.v1_picture("BLD-000038") as AtlasTexture if v1 else art.exterior(0) as AtlasTexture
+			road_ready=expected!=null and tile.picture.atlas!=null and tile.picture.atlas.resource_path==expected.atlas.resource_path and tile.picture.region==expected.region
+			road_locked=bool(tile.restricted)
+	var houses:=0
+	for row in catalog.entries:
+		if row.role=="shelter":houses+=1
 	var start:=ScreenGeometry.point(strip,strip.size*Vector2(.83,.4))
 	var end:=ScreenGeometry.point(strip,strip.size*Vector2(.2,.4))
 	_catalog_state=state
 	print("ORIGINFALL_CATALOG ",JSON.stringify({
 		"state":state,"cards":catalog.matches.size(),"live":catalog.entries.size(),
-		"tiles":catalog.grid.get_child_count(),"road_ready":road_ready,
+		"tiles":catalog.grid.get_child_count(),"road_ready":road_ready,"road_locked":road_locked,
+		"v1":v1,"houses":houses,"gallery_cards":catalog.exteriors.size(),
 		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],
 		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)}))
 
@@ -173,10 +185,23 @@ func _observe_map()->void:
 		_observe_catalog(scene)
 	var world=_p(scene,"world")
 	var data:Dictionary={"seed":str(_p(world,"world_seed","")),"map_visible":visible_map,"expanded":bool(map.expanded),"hidden_3d":map.get_viewport().disable_3d,"zoom":map.overview_zoom,"center":[map.center_uv.x,map.center_uv.y],"camera":[map.camera_uv.x,map.camera_uv.y],"accepted_points":map.accepted_points,"texture":[int(map.texture.get_width()),int(map.texture.get_height())],"chunks":_safe_count(_p(scene,"chunks",{})),"buttons":{}}
+	var is_virtual:bool=world!=null and world.has_method("virtual_contract")
+	if is_virtual:
+		data["world_contract"]=world.virtual_contract()
+		data["world_size_km"]=[1000,1000]
+		var horizon:Dictionary=scene.virtual_horizon.metrics()
+		data["render_window_km"]=horizon.render_window_km
+		data["coarse_loaded"]=horizon.coarse_loaded
+		data["coarse_requested"]=horizon.coarse_requested
+		data["coarse_bounds_m"]=horizon.coarse_bounds_m
+		data["origin_chunk"]=[world.origin_chunk.x,world.origin_chunk.y]
+		data["view_local"]=[scene.target.x,scene.target.z]
+
 	var globe:=_p(_p(scene,"hud_layout"),"_map_button") as Button
 	if globe==null:globe=scene.find_child("WorldHUDMap",true,false) as Button
-	if globe==null:globe=_find_button(scene,"Planet map")
-	if globe!=null and globe.is_visible_in_tree() and not globe.disabled:data.buttons["Planet map"]=_center(globe)
+	var map_caption:="World map" if is_virtual else "Planet map"
+	if globe==null:globe=_find_button(scene,map_caption)
+	if globe!=null and globe.is_visible_in_tree() and not globe.disabled:data.buttons[map_caption]=_center(globe)
 	if visible_map:
 		for b in [map.expand_button,map.zoom_in,map.zoom_out,map.close_button]:
 			if is_instance_valid(b) and b.is_visible_in_tree() and not b.disabled and b.size.x>1:data.buttons[b.text]=_center(b)
@@ -233,6 +258,9 @@ func _process(_delta:float)->void:
 	var life_ready:=false
 	var workshop_ready:=false
 	var ui_ready:=false
+	var virtual_contract:=""
+	var virtual_window:Dictionary={}
+	var virtual_art_ready:=false
 	if scene!=null:
 		var geography=_p(scene,"world")
 		_world_seed_text=str(_p(geography,"world_seed",""))
@@ -256,7 +284,16 @@ func _process(_delta:float)->void:
 		rendered=int(_p(living,"placed_animals",0))
 		workshop_ready=bool(_p(work,"ready",false))
 		ui_ready=_p(scene,"camera")!=null and _p(scene,"profile_panel")!=null and _p(scene,"construction_panel")!=null and _p(scene,"recipe_book")!=null
+		if geography!=null and geography.has_method("virtual_contract"):
+			virtual_contract=geography.virtual_contract()
+			var horizon=_p(scene,"virtual_horizon")
+			if horizon!=null:virtual_window=horizon.metrics()
+			virtual_art_ready=bool(_p(scene,"_virtual_citizen_art_ready",false))
 	var scene_ready=scene!=null and needed_count>0 and chunk_count==needed_count and missing_count==0 and decoration_count==0 and pending_count==0 and animal_pending_count==0 and animal_failed_count==0 and life_ready and actor_count>0 and plant_count>0 and rendered>0 and workshop_ready and ui_ready
+	if not virtual_contract.is_empty():
+		var side:int=int(virtual_window.get("render_window_km",0))/2
+		scene_ready=scene_ready and side>=4 and side<=8 and virtual_window.get("coarse_requested",-1)==side*side and virtual_window.get("coarse_loaded",-1)==side*side and virtual_window.get("coarse_pending",-1)==0
+		if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":scene_ready=scene_ready and virtual_art_ready
 	if scene_ready:
 		if _ready_at<0:_ready_at=now;_last_frame=now
 		elif _frame_ms.size()<MAX_REPORT_SAMPLES:
@@ -271,6 +308,10 @@ func _process(_delta:float)->void:
 	var sorted:=_frame_ms.duplicate();sorted.sort()
 	var p95:=float(sorted[clampi(ceili(sorted.size()*0.95)-1,0,sorted.size()-1)]) if not sorted.is_empty() else -1.0
 	var report={"schema":1,"ok":ok,"elapsed_ms":now-_started,"world_elapsed_ms":now-_world_started,"world_seed":_world_seed_text,"actual_menu":_has_menu,"settled_ms":_ready_at-_started if _ready_at>=0 else -1,"chunks":chunk_count,"expected_chunks":needed_count,"animal_entities":actor_count,"plant_entities":plant_count,"rendered_animals":rendered,"life_ready":life_ready,"workshop_ready":workshop_ready,"ui_ready":ui_ready,"missing_packs":missing_count,"pending_pack_requests":pending_count,"pending_animal_packs":animal_pending_count,"failed_animal_packs":animal_failed_count,"pending_decorations":decoration_count,"max_chunk_apply_ms":chunk_apply_max_ms,"max_decoration_apply_ms":decoration_apply_max_ms,"process_frame_samples":sorted.size(),"p95_process_frame_ms":p95,"static_memory_bytes":OS.get_static_memory_usage(),"static_memory_peak_bytes":OS.get_static_memory_peak_usage(),"renderer":RenderingServer.get_current_rendering_method(),"engine":str(Engine.get_version_info().get("string","")),"os":OS.get_name()}
+	if not virtual_contract.is_empty():
+		report["world_contract"]=virtual_contract;report["world_size_km"]=[1000,1000]
+		report["virtual_window"]=virtual_window;report["v1_citizen_registry_ready"]=virtual_art_ready
+		report["content_tier"]=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")
 	print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify(report))
 	if _exit_after:call_deferred("_finish_headless",ok,active,scene)
 

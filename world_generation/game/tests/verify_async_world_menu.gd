@@ -2,6 +2,8 @@ extends SceneTree
 const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 const World=preload("res://planet_world.gd")
+const Virtual=preload("res://game/scripts/virtual_world.gd")
+const Coordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
 var checks:=0
 var failures:=0
@@ -20,7 +22,7 @@ func _launch_new(menu,seed:int)->int:
 func _assert_unmaterialized(menu,label:String)->void:
 	var w=menu.world
 	ck(w!=null and w.worker!=null,label+" selected worker exists")
-	ck(w.world.atlas.is_empty() and w.workshop==null and w.living.ecology==null and w.chunks.is_empty() and w.needed_cells.is_empty(),label+" zero temporary reference geography, stock, life or chunks")
+	ck(w.world.atlas.is_empty() and w.workshop==null and w.living.ecology==null and w.chunks.is_empty() and w.needed_cells.is_empty() and w.virtual_horizon==null and w.virtual_regions==null,label+" zero temporary geography, stock, life or chunks")
 	ck(w.map.texture==null and not w.map.visible,label+" no false map texture")
 	var before_target:Vector3=w.target
 	var before_zoom:float=w.zoom
@@ -34,7 +36,7 @@ func _wait_world(menu,seed:int,label:String)->bool:
 	var end:=Time.get_ticks_msec()+150000
 	while Time.get_ticks_msec()<end:
 		var w=menu.world
-		if w!=null and w.worker==null and w.world.world_seed==seed and not w.world.atlas.is_empty() and w.workshop!=null and w.workshop.ready and w.living.ready_for_life and w.living.world==w.world and w.chunks.size()==25 and w.decoration_queue.is_empty() and w.pack_requests.is_empty() and w.pack_failures.is_empty() and w.living.placed_animals>0:
+		if w!=null and w.worker==null and w.world.world_seed==seed and not w.world.atlas.is_empty() and w.workshop!=null and w.workshop.ready and w.living.ready_for_life and w.living.world==w.world and w.chunks.size()==25 and w.virtual_horizon!=null and w.virtual_horizon.resident.size()==36 and w.virtual_horizon.pending.is_empty() and w.decoration_queue.is_empty() and w.pack_requests.is_empty() and w.pack_failures.is_empty() and w.living.placed_animals>0:
 			timings[label]=(Time.get_ticks_usec()-t)/1000.0
 			return true
 		await create_timer(.05).timeout
@@ -71,25 +73,32 @@ func _run()->void:
 		ck(await _wait_world(menu,seed,label+"_ready_ms"),label+" actual chunks/life/workshop ready")
 		if menu.world==null or menu.world.worker!=null or menu.world.workshop==null:quit(1);return
 		var w=menu.world
-		ck(w.world.reference_mode==(seed==World.SEED),label+" correct reference mode")
-		var expected_flora:int=World.FLORA_LEGACY if seed==World.SEED else World.FLORA_CURRENT
+		ck(w.world is Virtual and not w.world.reference_mode and w.world.atlas_hash()==Virtual.atlas_identity(seed),label+" exact new virtual geography, including same numeric reference seed")
+		ck(w.virtual_horizon.requested.size()==36 and w.virtual_horizon.render_window_km==12 and w.virtual_horizon.resident.size()==36,label+" actual 12km coarse window plus 25 detail chunks")
+		var expected_flora:int=World.FLORA_CURRENT
 		ck(w.world.flora_revision()==expected_flora,label+" actual new-world selected explicit flora revision before life")
 		ck(w.world.world_seed==seed and w.living.ecology.world==w.world,label+" selected world and ecology own same actual seed")
 		ck(w.workshop.production.inventory_snapshot().is_empty(),label+" no free reference or fixture stock")
 		if not await CampStart.place(self,menu.world):
 			push_error("Start New must accept the campfire before gameplay");quit(1);return
-		ck(w.map.texture!=null and w.living.ecology.entities.size()>0 and w.living.plants.plants.size()>0,label+" actual map/entities and plants")
+		ck(w.map.texture!=null and w.map.texture.get_size()==Vector2(256,256) and w.living.ecology.entities.size()>0 and w.living.plants.plants.size()>0,label+" actual square map/entities and plants")
 		var atlas_hash:String=w.world.atlas_hash()
 		var env_hash:String=w.world.environment_hash()
-		# Build exact authoritative geography independently by the original methods,
-		# proving async transfer did not change any deterministic seed content.
-		var expected=World.new()
-		var expected_ok:bool=expected.load_atlas() if seed==World.SEED else expected.new_world(seed)
-		ck(expected_ok and expected.atlas_hash()==atlas_hash and expected.environment_hash()==env_hash,label+" original deterministic geography parity")
+		# Build exact virtual geography independently, proving async transfer
+		# did not alter any seed content. Legacy sphere parity remains covered
+		# by verify_prepared_world_map and real recovery UI fixtures.
+		var expected=Virtual.new()
+		var expected_ok:bool=expected.configure_virtual(seed)
+		ck(expected_ok and expected.atlas_hash()==atlas_hash and expected.environment_hash()==env_hash,label+" deterministic virtual geography parity")
+		var image_hash:=HashingContext.new()
+		image_hash.start(HashingContext.HASH_SHA256);image_hash.update(expected.environment_map_image().get_data())
+		ck(image_hash.finish().hex_encode()==w.prepared_map_sha256,label+" deterministic actual worker square texture parity")
 		expected=null
 		await _save(menu,seed)
 		var saved:Dictionary=Session._read_verified_payload(menu.storage.save_path(seed))
-		ck(saved.code=="payload" and saved.data.schema==(Session.SCHEMA if expected_flora==0 else Session.SUPPLEMENTAL_SCHEMA) and World.saved_flora_revision(saved.data,seed)==expected_flora,label+" combined world schema and pinned flora metadata")
+		ck(saved.code=="payload" and saved.data.schema==Session.SUPPLEMENTAL_SCHEMA and World.saved_flora_revision(saved.data,seed)==expected_flora,label+" combined world schema and pinned flora metadata")
+		if saved.code=="payload":
+			ck(not Coordinates.to_meters(saved.data.view.virtual_position).is_empty() and saved.data.view.virtual_region_state.seed==str(seed),label+" actual canonical world tuple and sparse regional checkpoint")
 		await _return_home(menu)
 		_load_saved(menu,seed)
 		_assert_unmaterialized(menu,label+"_reload")
@@ -100,7 +109,7 @@ func _run()->void:
 		var end:=Time.get_ticks_msec()+30000
 		while reload.workshop_save!="" and Time.get_ticks_msec()<end:await create_timer(.1).timeout
 		ck(reload.workshop.camp!=null and reload.workshop.camp.residents.size()==30,label+" restored settlement")
-		ck(reload.world.atlas_hash()==atlas_hash and reload.world.environment_hash()==env_hash,label+" restore preserves exact seed geography")
+		ck(reload.world is Virtual and reload.world.atlas_hash()==atlas_hash and reload.world.environment_hash()==env_hash,label+" restore preserves exact virtual seed geography")
 		ck(reload.world.flora_revision()==expected_flora,label+" startup restore selects saved flora revision before life/geometry")
 		ck(reload.living.message=="World restored" or reload.workshop.save_status.get("restore_generation")=="current",label+" actual combined saved world restored")
 		await _return_home(menu)

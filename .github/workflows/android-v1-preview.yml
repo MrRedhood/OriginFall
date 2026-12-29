@@ -1,0 +1,328 @@
+name: OriginFall Android V1 core export
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-v1-preview.yml'
+      - 'world_generation/game/**'
+      - 'world_generation/*.gd'
+      - 'world_generation/*.gdshader'
+      - 'world_generation/*.tscn'
+      - 'world_generation/project.godot'
+      - 'world_generation/export_presets.cfg'
+      - 'world_generation/tools/**'
+      - 'assets/authoring/citizens/v1_lowpoly/**'
+      - 'assets_archive/v1_archive_index.json'
+      - 'docs/assets/building_visual_index/**'
+      - 'docs/assets/vehicles/**'
+      - 'completed assets.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: originfall-v1-android-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Read exact V1 source and build contracts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /world_generation/project.godot
+            /world_generation/export_presets.cfg
+            /world_generation/*.gd
+            /world_generation/*.gdshader
+            /world_generation/*.tscn
+            /world_generation/*.tres
+            /world_generation/data/
+            /world_generation/game/data/
+            /world_generation/game/scripts/
+            /world_generation/game/ui/
+            /world_generation/game/assets/terrain_detail.png
+            /world_generation/game/tests/
+            /world_generation/character_qa/verify_citizen_v1_lod.gd
+            /world_generation/tools/
+            /assets_archive/v1_archive_index.json
+            /docs/assets/building_visual_index/
+            /docs/assets/vehicles/
+            /completed assets.md
+            /assets/authoring/citizens/v1_lowpoly/
+      - name: Fetch exact canonical V1 packs and geometry audit inputs
+        run: |
+          set -euo pipefail
+          git sparse-checkout list > "$RUNNER_TEMP/v1-source-paths"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --content-tier v1 --geometry-root "$RUNNER_TEMP/v1-geometry" --manifest-only >> "$RUNNER_TEMP/v1-source-paths"
+          sort -u "$RUNNER_TEMP/v1-source-paths" -o "$RUNNER_TEMP/v1-source-paths"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/v1-source-paths"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Configure Java 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install pinned geometry and texture toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/v1-reports" "$RUNNER_TEMP/v1-apks" "$RUNNER_TEMP/v1-blender"
+          python3 -m venv "$RUNNER_TEMP/v1-python"
+          "$RUNNER_TEMP/v1-python/bin/python" -m pip install --disable-pip-version-check 'Pillow==13.0.0'
+          curl --fail --location --retry 3 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$RUNNER_TEMP/v1-blender.tar.xz"
+          printf '%s  %s\n' '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6' "$RUNNER_TEMP/v1-blender.tar.xz" | sha256sum --check
+          tar -xJf "$RUNNER_TEMP/v1-blender.tar.xz" --strip-components=1 -C "$RUNNER_TEMP/v1-blender"
+          test "$("$RUNNER_TEMP/v1-blender/blender" --version | head -n1)" = 'Blender 4.3.2'
+          echo "V1_PYTHON=$RUNNER_TEMP/v1-python/bin/python" >> "$GITHUB_ENV"
+          echo "V1_BLENDER=$RUNNER_TEMP/v1-blender/blender" >> "$GITHUB_ENV"
+
+      - name: Reproduce every approved V1 geometry derivative
+        run: |
+          set -euo pipefail
+          "$V1_PYTHON" world_generation/tools/test_v1_texture_pipeline.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/texture-pipeline-unit.log"
+          "$V1_PYTHON" world_generation/tools/test_v1_archive_payload.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/archive-unit.log"
+          "$V1_PYTHON" world_generation/tools/verify_v1_core_catalog.py --root "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/v1-reports/core-catalog.log"
+          grep -F 'V1_CATALOG_QA ' "$RUNNER_TEMP/v1-reports/core-catalog.log"
+          "$V1_PYTHON" world_generation/tools/generate_v1_geometry.py --repo-root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/v1-geometry" --blender "$V1_BLENDER" 2>&1 | tee "$RUNNER_TEMP/v1-reports/geometry.log"
+          "$V1_BLENDER" -b -t 1 --python-exit-code 1 --python assets/authoring/citizens/v1_lowpoly/build.py -- --repo-root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/v1-geometry" --check-expected 2>&1 | tee "$RUNNER_TEMP/v1-reports/citizen-geometry.log"
+          "$V1_PYTHON" assets/authoring/citizens/v1_lowpoly/verify.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$RUNNER_TEMP/v1-geometry" --check-expected 2>&1 | tee "$RUNNER_TEMP/v1-reports/citizen-verify.log"
+          cp "$RUNNER_TEMP/v1-geometry"/v1_*_report.json "$RUNNER_TEMP/v1-reports/"
+
+      - name: Stage isolated V1 core and non-destructive texture derivatives
+        run: |
+          set -euo pipefail
+          "$V1_PYTHON" world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --content-tier v1 --geometry-root "$RUNNER_TEMP/v1-geometry" --output "$RUNNER_TEMP/v1-export"
+          cp "$RUNNER_TEMP/v1-export.manifest.json" "$RUNNER_TEMP/v1-reports/stage-manifest.json"
+
+      - name: Install official checksum-pinned Android API24+ toolchain
+        run: |
+          set -euo pipefail
+          bash world_generation/tools/setup_android_preview_toolchain.sh "$RUNNER_TEMP/v1-toolchain"
+          cp "$RUNNER_TEMP/v1-toolchain/template-badging.txt" "$RUNNER_TEMP/v1-reports/"
+
+      - name: Verify generated geometry, pivots, UVs, rigs and actual Godot imports
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/v1-toolchain/env.sh"
+          "$V1_PYTHON" world_generation/tools/verify_v1_geometry.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$RUNNER_TEMP/v1-geometry" --godot "$GODOT_BIN" --report "$RUNNER_TEMP/v1-reports/geometry-verified.json" 2>&1 | tee "$RUNNER_TEMP/v1-reports/geometry-verified.log"
+          grep -E '^V1_GEOMETRY_VERIFIED .*failures=0$' "$RUNNER_TEMP/v1-reports/geometry-verified.log"
+          grep -E '^V1_FAUNA_RENDER_QA .*failures=0( |$)' "$RUNNER_TEMP/v1-reports/geometry-verified.log"
+          grep -E '^V1_FAUNA_BATCH_QA .*failures=0( |$)' "$RUNNER_TEMP/v1-reports/geometry-verified.log"
+          grep -E '^LEGACY_FAUNA_LOD_COMPAT_QA .*failures=0( |$)' "$RUNNER_TEMP/v1-reports/geometry-verified.log"
+
+      - name: Import actual V1 assets and exact ETC2 mip chains
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/v1-toolchain/env.sh"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/import.log" --report "$RUNNER_TEMP/v1-reports/import-metrics.json" --timeout 1800 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/v1-export" --editor --import
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/v1-reports/import.log"; then exit 1; fi
+          python3 world_generation/tools/optimize_preview_texture_imports.py --project "$RUNNER_TEMP/v1-export" --stage-manifest "$RUNNER_TEMP/v1-export.manifest.json" --report "$RUNNER_TEMP/v1-reports/texture-prepare.json"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/texture-import.log" --report "$RUNNER_TEMP/v1-reports/texture-import-metrics.json" --timeout 1800 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/v1-export" --editor --import
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/v1-reports/texture-import.log"; then exit 1; fi
+          python3 world_generation/tools/optimize_preview_texture_imports.py --project "$RUNNER_TEMP/v1-export" --stage-manifest "$RUNNER_TEMP/v1-export.manifest.json" --verify-only --report "$RUNNER_TEMP/v1-reports/textures.json"
+          mkdir -p "$RUNNER_TEMP/v1-export/tests"
+          cp world_generation/tools/verify_etc2_resources.gd "$RUNNER_TEMP/v1-export/tests/"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/etc2-resources.log" --report "$RUNNER_TEMP/v1-reports/etc2-resources-metrics.json" --timeout 300 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/v1-export" --script res://tests/verify_etc2_resources.gd -- "$RUNNER_TEMP/v1-reports/textures.json" "$RUNNER_TEMP/v1-reports/etc2-actual-resources.json"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/v1-reports/etc2-resources.log"; then exit 1; fi
+
+      - name: Verify actual V1 gameplay, core cards and low-poly runtime rendering
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/v1-toolchain/env.sh"
+          stage="$RUNNER_TEMP/v1-export"
+          reports="$RUNNER_TEMP/v1-reports"
+          mkdir -p "$stage/game/tests" "$stage/tests"
+          # Tests copied AFTER import and excluded from every Android APK.
+          # Only V1-specific suites execute here. The old full-gallery and
+          # spherical/native fixture suites belong in separate legacy jobs.
+          cp world_generation/game/tests/{verify_construction,verify_virtual_game_entry,verify_virtual_world,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog}.gd "$stage/game/tests/"
+          cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
+          cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
+          run_contract() {
+            local rel=$1 marker=$2 label=$3
+            shift 3
+            python3 world_generation/tools/run_preview_measured.py --log "$reports/$label.log" --report "$reports/$label-metrics.json" --timeout 360 -- "$@" --path "$stage" --script "res://$rel"
+            grep -E "^$marker .*failures=0( |$)" "$reports/$label.log"
+            if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$reports/$label.log"; then exit 1; fi
+          }
+          specs=(
+            "game/tests/verify_virtual_world.gd:VIRTUAL_WORLD_QA"
+            "game/tests/verify_virtual_region_state.gd:VIRTUAL_REGION_STATE_QA"
+            "game/tests/verify_virtual_multimesh_buckets.gd:VIRTUAL_MULTIMESH_QA"
+            "game/tests/verify_virtual_structure_markers.gd:VIRTUAL_STRUCTURE_MARKERS_QA"
+            "game/tests/verify_v1_roster_policy.gd:V1_ROSTER_QA"
+            "game/tests/verify_v1_virtual_fauna.gd:V1_VIRTUAL_FAUNA_QA"
+            "game/tests/verify_v1_build_catalog.gd:V1_BUILD_CATALOG_QA"
+            "game/tests/verify_virtual_game_entry.gd:VIRTUAL_GAME_ENTRY_QA"
+            "tests/verify_citizen_v1_lod.gd:V1_CITIZEN_IMPORT_QA"
+            "tests/verify_v1_fauna_roles.gd:V1_FAUNA_RENDER_QA"
+            "tests/verify_v1_fauna_batches.gd:V1_FAUNA_BATCH_QA"
+            "tests/verify_v1_fauna_lod_policy.gd:V1_FAUNA_LOD_POLICY_QA"
+            "tests/verify_v1_living_fauna_lods.gd:V1_LIVING_FAUNA_LOD_QA"
+          )
+          for spec in "${specs[@]}"; do
+            rel="${spec%%:*}"; marker="${spec#*:}"; label="$(basename "$rel" .gd)"
+            run_contract "$rel" "$marker" "$label" "$GODOT_BIN" --headless
+          done
+          # Host software GLES confirms uploaded MultiMesh instance transforms
+          # and touch-layout drawing, not just headless logical bookkeeping.
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update && sudo apt-get install -y xvfb; fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          run_contract tests/verify_v1_fauna_batches.gd V1_FAUNA_BATCH_QA v1-fauna-batches-gles xvfb-run -a "$GODOT_BIN"
+          run_contract game/tests/verify_v1_build_catalog.gd V1_BUILD_CATALOG_QA v1-build-catalog-gles xvfb-run -a "$GODOT_BIN"
+
+      - name: Export and statically inspect all V1 single-ABI Android APKs
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/v1-toolchain/env.sh"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            case "$abi" in
+              arm64-v8a) preset='OriginFall Preview ARM64' ;;
+              armeabi-v7a) preset='OriginFall Preview ARMv7' ;;
+              x86_64) preset='OriginFall Preview x86_64' ;;
+            esac
+            apk="$RUNNER_TEMP/v1-apks/OriginFall-v1-$abi.apk"
+            python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/export-$abi.log" --report "$RUNNER_TEMP/v1-reports/export-$abi-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/v1-export" --export-debug "$preset" "$apk"
+            if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/v1-reports/export-$abi.log"; then exit 1; fi
+            python3 world_generation/tools/verify_android_preview_apk.py --apk "$apk" --abi "$abi" --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/v1-export.manifest.json" --texture-report "$RUNNER_TEMP/v1-reports/textures.json" --report "$RUNNER_TEMP/v1-apks/$abi-static.json"
+          done
+          cd "$RUNNER_TEMP/v1-apks"
+          sha256sum *.apk > SHA256SUMS.txt
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            sha256sum "OriginFall-v1-$abi.apk" > "SHA256SUMS-$abi.txt"
+          done
+
+      - name: Upload exact V1 verification reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-v1-core-reports
+          path: ${{ runner.temp }}/v1-reports/
+          retention-days: 5
+          if-no-files-found: error
+
+      - name: Upload checked V1 ARM64 APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-v1-core-apk-arm64-v8a
+          path: |
+            ${{ runner.temp }}/v1-apks/OriginFall-v1-arm64-v8a.apk
+            ${{ runner.temp }}/v1-apks/arm64-v8a-static.json
+            ${{ runner.temp }}/v1-apks/SHA256SUMS-arm64-v8a.txt
+          retention-days: 5
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Upload checked V1 ARMv7 APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-v1-core-apk-armeabi-v7a
+          path: |
+            ${{ runner.temp }}/v1-apks/OriginFall-v1-armeabi-v7a.apk
+            ${{ runner.temp }}/v1-apks/armeabi-v7a-static.json
+            ${{ runner.temp }}/v1-apks/SHA256SUMS-armeabi-v7a.txt
+          retention-days: 5
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Upload checked V1 x86_64 APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-v1-core-apk-x86_64
+          path: |
+            ${{ runner.temp }}/v1-apks/OriginFall-v1-x86_64.apk
+            ${{ runner.temp }}/v1-apks/x86_64-static.json
+            ${{ runner.temp }}/v1-apks/SHA256SUMS-x86_64.txt
+          retention-days: 5
+          compression-level: 0
+          if-no-files-found: error
+
+  runtime:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 24
+            target: default
+            abi: x86_64
+          - api: 30
+            target: google_apis
+            abi: x86_64
+          - api: 30
+            target: google_apis
+            abi: armeabi-v7a
+          - api: 35
+            target: google_apis
+            abi: arm64-v8a
+    steps:
+      - name: Fetch actual V1 Android touch-smoke test
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /world_generation/tools/smoke_android_preview.py
+      - name: Download exact V1 single-ABI artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: originfall-v1-core-apk-${{ matrix.abi }}
+          path: ${{ runner.temp }}/v1-apks
+      - name: Verify exact APK bytes and prepare hosted emulator
+        env:
+          V1_ABI: ${{ matrix.abi }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/v1-apks"
+          sha256sum --check "SHA256SUMS-$V1_ABI.txt"
+          test -e /dev/kvm
+          sudo chmod 0666 /dev/kvm
+          mkdir -p "$RUNNER_TEMP/v1-runtime-reports"
+      - name: Configure Java 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Actual Android V1 New Game, campfire, citizens and world-map touch
+        uses: reactivecircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc
+        env:
+          V1_API: ${{ matrix.api }}
+          V1_ABI: ${{ matrix.abi }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          emulator-build: 17302827
+          cores: 2
+          ram-size: 3072M
+          heap-size: 256M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swangle -no-snapshot -noaudio -no-boot-anim -camera-back none -partition-size 4096
+          enable-hw-keyboard: true
+          disable-animations: true
+          script: |
+            python3 world_generation/tools/smoke_android_preview.py --apk "$RUNNER_TEMP/v1-apks/OriginFall-v1-$V1_ABI.apk" --static-report "$RUNNER_TEMP/v1-apks/$V1_ABI-static.json" --expected-api "$V1_API" --output "$RUNNER_TEMP/v1-runtime-reports"
+      - name: Upload actual V1 emulator evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-v1-core-runtime-api-${{ matrix.api }}-${{ matrix.abi }}
+          path: ${{ runner.temp }}/v1-runtime-reports/
+          retention-days: 5
+          if-no-files-found: warn

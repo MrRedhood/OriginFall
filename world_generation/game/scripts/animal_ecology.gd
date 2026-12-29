@@ -33,6 +33,10 @@ var world
 var plants # OriginFallPlantEcology: optional during isolated animal tests
 var lifecycle # OriginFallAnimalLifecycle module; configured before execution
 const LifecycleModule=preload("res://game/scripts/animal_lifecycle.gd")
+const V1Roster=preload("res://game/scripts/v1_roster_policy.gd")
+var v1_roster_digest:=""
+var _v1_spawn_ids:Dictionary={}
+var _v1_allowed_models:Dictionary={}
 const ArchiveModule=preload("res://game/scripts/ecology_archive.gd")
 var archive=ArchiveModule.new()
 const ShedStockModule=preload("res://game/scripts/wildlife_shed_stock.gd")
@@ -84,6 +88,7 @@ func _empty_care_totals()->Dictionary:
 
 
 func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool:
+	v1_roster_digest="";_v1_spawn_ids={};_v1_allowed_models={}
 	world=w;plants=plant_engine;lifecycle=life_engine if life_engine!=null else LifecycleModule.new();test_mode=synthetic
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/animal_species.json"))
 	if not data is Dictionary or data.get("schema_version",0)!=SCHEMA:return false
@@ -112,7 +117,21 @@ func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool
 	profile_digest=life_text.sha256_text()
 	var life_data=JSON.parse_string(life_text)
 	if lifecycle==null or not life_data is Dictionary:return false
+	if V1Roster.applies(world):
+		var policy:=V1Roster.read_fauna(profiles,variant_records,life_data)
+		if not policy.ok:return false
+		v1_roster_digest=policy.digest;_v1_spawn_ids=policy.spawn_ids;_v1_allowed_models=policy.allowed_models
 	return bool(lifecycle.configure(data,life_data,overlay).get("ok",false))
+
+func _v1_model_allowed(id:String)->bool:
+	return v1_roster_digest.is_empty() or _v1_allowed_models.has(id)
+
+func _v1_actor_allowed(a:Dictionary)->bool:
+	return _v1_model_allowed(str(a.get("species_id",""))) and _v1_model_allowed(str(a.get("model_id","")))
+
+func v1_fauna_policy()->Dictionary:
+	# Public read-only reporting; no caller can modify the actual restrictions.
+	return {"restricted":not v1_roster_digest.is_empty(),"digest":v1_roster_digest,"spawn_ids":_v1_spawn_ids.keys().duplicate(),"model_ids":_v1_allowed_models.keys().duplicate()}
 
 func tile(lat:float,lon:float)->Vector2i:
 	var row:=clampi(floori((lat+PI/2)*world.RADIUS_M/TILE_M),0,floori(PI*world.RADIUS_M/TILE_M))
@@ -158,6 +177,13 @@ func native_candidates(lat:float,lon:float)->Array[String]:
 	if s.water=="none" and s.temp>=8 and s.temp<=36 and s.moisture>.25 and not s.get("vegetation_pool",[]).is_empty():
 		result.append("PAN-000034");result.append("PAN-000060")
 	if s.water in ["river","freshwater lake","oasis pool"] and s.get("water_depth_m",0.0)>.4:result.append("PAN-000059")
+	if not v1_roster_digest.is_empty():
+		# Intersect the existing terrain/species suitability result, never
+		# invent a matching species for bare/unsupported habitat.
+		var checked:Array[String]=[]
+		for id in result:
+			if _v1_spawn_ids.has(id):checked.append(id)
+		result=checked
 	result.sort()
 	return result
 
@@ -290,6 +316,7 @@ func activate_region(lat:float,lon:float)->int:
 	for z in range(-1,2):
 		for x in range(-1,2):
 			var p:Array=world.geodesic(lat,lon,x*TILE_M,z*TILE_M)
+			if world.has_method("valid_location") and not world.valid_location(p[0],p[1]):continue
 			var t:=tile(p[0],p[1]);desired[key(t)]=t
 	# Under resident pressure, retire only safe cold records in old/inactive
 	# region. The desired region stays protected throughout bounded compaction.
@@ -1069,7 +1096,7 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 	for i in range(children.size()):
 		var spec:Dictionary=children[i]
 		var canonical:String=spec.get("species_id",pr.id)
-		if not profiles.has(canonical) or profiles[canonical].species_key!=parent.species_key:return false
+		if not profiles.has(canonical) or profiles[canonical].species_key!=parent.species_key or not _v1_model_allowed(canonical) or not _v1_model_allowed(str(spec.get("model_id",""))):return false
 		var id:="B:%s:%s:%d"%[world.world_seed,event_id,i]
 		if owns_entity(id):return false
 		var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
@@ -1085,7 +1112,7 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 		child.model_id=spec.model_id;child.species_id=canonical;child.represented_count=spec.represented_count
 		child.hunger=250;child.thirst=170;child.fatigue=300
 		child=lifecycle.initialize(child,profiles[canonical],day,spec.sex)
-		if not lifecycle.validate_actor(child):return false
+		if not lifecycle.validate_actor(child) or not _v1_actor_allowed(child):return false
 		proposed.append(child)
 	# Atomic within one authorized simulation operation: validate before any
 	# registry/cost mutation, persist acknowledgement with admission and IDs.
@@ -1101,7 +1128,7 @@ func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,
 	# Explicit validated adapter boundary for future husbandry. No domestic
 	# animal appears in the founder scenario without a stock admission receipt.
 	var result:Array[String]=[]
-	if not _managed_receipt_id(receipt) or managed_receipts.has(receipt) or managed_receipts.size()>=MAX_MANAGED_RECEIPTS or count<1 or count>20 or not _valid_care_integer(feed_units,MAX_MANAGED_VALUE) or not profiles.has(model_id):return result
+	if not _managed_receipt_id(receipt) or managed_receipts.has(receipt) or managed_receipts.size()>=MAX_MANAGED_RECEIPTS or count<1 or count>20 or not _valid_care_integer(feed_units,MAX_MANAGED_VALUE) or not profiles.has(model_id) or not _v1_model_allowed(model_id):return result
 	if not _valid_geo(lat,lon) or managed_counter>MAX_MANAGED_VALUE-count:return result
 	var p:Dictionary=profiles[model_id]
 	if p.management!="managed" or entities.size()+count>MAX_ENTITIES:return result
@@ -1118,7 +1145,7 @@ func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,
 	return result
 
 func create_test_actor(model_id:String,lat:float,lon:float,sex:String="female")->String:
-	if not test_mode or not profiles.has(model_id) or entities.size()>=MAX_ENTITIES or managed_counter>=MAX_MANAGED_VALUE or not _valid_geo(lat,lon):return ""
+	if not test_mode or not profiles.has(model_id) or not _v1_model_allowed(model_id) or entities.size()>=MAX_ENTITIES or managed_counter>=MAX_MANAGED_VALUE or not _valid_geo(lat,lon):return ""
 	var p:Dictionary=profiles[model_id]
 	if not _domain_ok(p,world.sample(lat,lon,180)) or not _ensure_patch(tile(lat,lon),false):return ""
 	if owns_entity("T:%s:%d"%[world.world_seed,managed_counter+1]) or owns_entity("M:%s:%d"%[world.world_seed,managed_counter+1]):return ""
@@ -1280,6 +1307,7 @@ func _decode_precision(data:Dictionary,records:Dictionary)->Variant:
 
 func snapshot(include_precision:bool=true)->Dictionary:
 	var result={"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
+	if not v1_roster_digest.is_empty():result["v1_fauna_roster_sha256"]=v1_roster_digest
 	if world.has_method("flora_revision") and world.flora_revision()!=WorldFlora.FLORA_LEGACY:
 		result["version"]=SUPPLEMENTAL_SCHEMA;result["flora_revision"]=world.flora_revision();result["flora_contract"]=WorldFlora.flora_contract(world.flora_revision())
 	if care_totals.nursing_events>0 or care_totals.play_events>0:result["care_version"]=1;result["care_totals"]=care_totals.duplicate(true)
@@ -1445,7 +1473,7 @@ func _saved_actor_id_valid(id:String,a:Dictionary,data:Dictionary,history:Dictio
 	return false
 
 func _cold_actor_valid(id:String,a:Dictionary,data:Dictionary,history:Dictionary,native_cache:Dictionary)->bool:
-	if data.entities.has(id) or a.get("id")!=id or not _terminal_actor(a) or not profiles.has(a.get("species_id")) or not a.get("tile") is String or not _saved_actor_id_valid(id,a,data,history,native_cache) or not _managed_actor_valid(a,data.managed_receipts):return false
+	if data.entities.has(id) or a.get("id")!=id or not _terminal_actor(a) or not _v1_actor_allowed(a) or not profiles.has(a.get("species_id")) or not a.get("tile") is String or not _saved_actor_id_valid(id,a,data,history,native_cache) or not _managed_actor_valid(a,data.managed_receipts):return false
 	if not data.patches.has(a.tile) and not history.get("patches",{}).has(a.tile):return false
 	for field in ["lat","lon"]:
 		if typeof(a.get(field)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(a[field])):return false
@@ -1519,6 +1547,7 @@ func _validate_claims(data:Dictionary,archived:Dictionary,max_tick:int)->bool:
 	return true
 
 func restore(data:Dictionary)->bool:
+	if data.get("v1_fauna_roster_sha256","")!=v1_roster_digest:return false
 	var flora:=WorldFlora.saved_flora_revision(data,int(world.world_seed))
 	var current_flora:int=world.flora_revision() if world.has_method("flora_revision") else WorldFlora.FLORA_LEGACY
 	if flora<0 or flora!=current_flora or data.get("version",0)!=(SUPPLEMENTAL_SCHEMA if flora!=WorldFlora.FLORA_LEGACY else SCHEMA):return false
@@ -1549,7 +1578,7 @@ func restore(data:Dictionary)->bool:
 		if p.get("plankton",-1)<0 or p.plankton>p.plankton_capacity or p.plankton_initial+p.plankton_regenerated-p.plankton_consumed!=p.plankton:return false
 	for id in data.entities:
 		var a:Dictionary=data.entities[id]
-		if a.id!=id or not profiles.has(a.species_id) or not data.patches.has(a.tile) or not _managed_actor_valid(a,data.managed_receipts):return false
+		if a.id!=id or not profiles.has(a.species_id) or not _v1_actor_allowed(a) or not data.patches.has(a.tile) or not _managed_actor_valid(a,data.managed_receipts):return false
 		if not is_finite(float(a.lat)) or not is_finite(float(a.lon)) or absf(a.lat)>PI/2 or absf(a.lon)>PI:return false
 		for field in ["health","hunger","thirst","fatigue"]:
 			if a[field]<0 or a[field]>1000:return false

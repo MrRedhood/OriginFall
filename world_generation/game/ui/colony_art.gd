@@ -1,7 +1,10 @@
 extends RefCounted
 ## One offline isometric render per authored R0 exterior. The procedural
 ## footpath uses a symbol. The dirt road uses its indexed exterior.
-const SHEET=preload("res://game/ui/buildings.webp")
+const LEGACY_UI_DIR="res://game/ui/"
+const SHEET_PATH=LEGACY_UI_DIR+"buildings.webp"
+const V1_INDEX="res://game/data/v1_build_card_index.json"
+const V1_ROSTER="res://game/data/v1_core_manifest.json"
 const IDS=["BLD-000001", "BLD-000002", "BLD-000003", "BLD-000004", "BLD-000005", "BLD-000008", "BLD-000010", "BLD-000011", "BLD-000012", "BLD-000013", "BLD-000014", "BLD-000015", "BLD-000016", "BLD-000017", "BLD-000019", "BLD-000021", "BLD-000023", "BLD-000024", "BLD-000025", "BLD-000027", "BLD-000031", "BLD-000032", "BLD-000034", "BLD-000037", "BLD-000040", "BLD-000064", "BLD-000075", "BLD-000076", "BLD-000077", "BLD-000078", "BLD-000085", "BLD-000094", "BLD-000095", "BLD-000100", "BLD-000103", "BLD-000104", "BLD-000106", "BLD-000112", "BLD-000114", "BLD-000116", "BLD-000117", "BLD-000118", "BLD-000119", "BLD-000120", "BLD-000121", "BLD-000130", "BLD-000132", "BLD-000133", "BLD-000139", "BLD-000158", "BLD-000159", "BLD-000162", "BLD-000195", "BLD-000196", "BLD-000197", "BLD-000221", "BLD-000223", "BLD-000225", "BLD-000234", "BLD-000235", "BLD-000241", "BLD-000262", "BLD-000282", "BLD-000298", "BLD-000299", "BLD-000311", "BLD-000313", "BLD-000314", "BLD-000315", "BLD-000317", "BLD-000318", "BLD-000319", "BLD-000331", "BLD-000341", "BLD-000405", "BLD-000411", "BLD-000413", "BLD-000414", "BLD-000421", "BLD-000423", "BLD-000424", "BLD-000631", "BLD-000661", "BLD-000662", "BLD-000928", "BLD-000929", "BLD-910001", "BLD-910002", "BLD-910003", "BLD-910004", "BLD-910005", "BLD-910006", "BLD-910007", "BLD-910008", "BLD-910009", "BLD-910010", "BLD-910011", "BLD-910012", "BLD-910013", "BLD-910014", "BLD-910015", "PBL-000014", "PBL-000018", "PBL-000020", "PBL-000023", "PBL-000024", "PBL-000029", "PBL-000030", "PBL-000033", "PBL-000135", "PBL-000151", "PBL-000155", "PBL-000157","PBL-000039","PBL-000040","PBL-000045"]
 const SURVEY_MESH={"PBL-000039":preload("res://game/ui/survey_39.tres"),"PBL-000040":preload("res://game/ui/survey_40.tres"),"PBL-000045":preload("res://game/ui/survey_45.tres")}
 const RANGES={"PBL-000039":200,"PBL-000040":200,"PBL-000045":140,"BLD-910003":180,"BLD-000032":70,"BLD-000034":60,"BLD-000037":120,"BLD-000661":150,"BLD-000662":150,"BLD-910001":200,"BLD-910015":200}
@@ -34,11 +37,13 @@ static func icon(key:String,color:Color=INK)->Texture2D:
 
 const SHEET_COUNT:=32
 const CELLS_PER_PAGE:=64
-const INDEX="res://game/data/exterior_previews.json"
+const INDEX="res://game/data/"+"exterior_previews.json"
 
 static func exterior(cell:int)->Texture2D:
 	if cell<0 or cell>=SHEET_COUNT*CELLS_PER_PAGE:return null
-	var sheet:=load("res://game/ui/exteriors_%02d.webp"%(cell/CELLS_PER_PAGE)) as Texture2D
+	var path:="res://game/ui/exteriors_%02d.webp"%(cell/CELLS_PER_PAGE)
+	if not ResourceLoader.exists(path,"Texture2D"):return null
+	var sheet:=ResourceLoader.load(path,"Texture2D") as Texture2D
 	if sheet==null:return null
 	var region:=AtlasTexture.new()
 	region.atlas=sheet
@@ -46,13 +51,65 @@ static func exterior(cell:int)->Texture2D:
 	region.filter_clip=true
 	return region
 
+static func legacy_gallery_available()->bool:
+	if not FileAccess.file_exists(INDEX):return false
+	for i in SHEET_COUNT:
+		if not ResourceLoader.exists("res://game/ui/exteriors_%02d.webp"%i,"Texture2D"):return false
+	return true
+
+static var _v1_checked:=false
+static var _v1_index:Dictionary={}
+
+# This index contains only active cards and at most four 1024px atlas pages.
+# No texture is preloaded: visible strip tiles own their AtlasTexture refs.
+static func v1_index()->Dictionary:
+	if _v1_checked:return _v1_index
+	_v1_checked=true
+	if not FileAccess.file_exists(V1_INDEX) or not FileAccess.file_exists(V1_ROSTER):return {}
+	var doc:Variant=JSON.parse_string(FileAccess.get_file_as_string(V1_INDEX))
+	if not doc is Dictionary or doc.get("schema")!=1 or doc.get("roster_sha256")!=FileAccess.get_sha256(V1_ROSTER) or doc.get("cell_size")!=128 or not doc.get("pages") is Array or doc.pages.is_empty() or doc.pages.size()>4 or not doc.get("cards") is Dictionary or doc.cards.is_empty() or doc.cards.size()>256:return {}
+	for i in doc.pages.size():
+		var p:Variant=doc.pages[i]
+		if not p is Dictionary or p.get("path")!="game/ui/v1_build_cards_%02d.webp"%i or not p.get("size") is Array or p.size.size()!=2 or p.size[0]!=1024 or p.size[1]!=1024 or not ResourceLoader.exists("res://"+p.path,"Texture2D"):return {}
+	var cells:Dictionary={}
+	for id in doc.cards:
+		var row:Variant=doc.cards[id]
+		if not id is String or not row is Dictionary:return {}
+		if row.get("kind")=="procedural_symbol":
+			if id!="BLD-920001":return {}
+			continue
+		if row.get("kind")!="authored_render" and not (id=="BLD-000038" and row.get("kind")=="procedural_reference_render"):return {}
+		var page:Variant=row.get("page")
+		var cell:Variant=row.get("cell")
+		if not (page is int or page is float) or not (cell is int or cell is float) or not is_finite(float(page)) or not is_finite(float(cell)) or float(page)!=floorf(float(page)) or float(cell)!=floorf(float(cell)) or page<0 or page>=doc.pages.size() or cell<0 or cell>=64:return {}
+		var key:=Vector2i(int(page),int(cell))
+		if cells.has(key):return {}
+		cells[key]=true
+	_v1_index=doc
+	return _v1_index
+
+static func v1_picture(id:String)->Texture2D:
+	var doc:=v1_index()
+	if not doc.get("cards",{}).has(id):return null
+	var card:Dictionary=doc.cards[id]
+	if card.kind=="procedural_symbol":return icon("Path")
+	var page:=int(card.page);var cell:=int(card.cell)
+	var sheet:=ResourceLoader.load("res://"+doc.pages[page].path,"Texture2D") as Texture2D
+	if sheet==null or sheet.get_size()!=Vector2(1024,1024):return null
+	var region:=AtlasTexture.new()
+	region.atlas=sheet;region.region=Rect2(cell%8*128,(cell/8)*128,128,128);region.filter_clip=true
+	return region
+
 static func picture(id:String)->Texture2D:
 	if id=="BLD-920001":return icon("Path")
-	if id=="BLD-000038":return exterior(0)
+	if id=="BLD-000038":
+		return exterior(0) if ResourceLoader.exists(LEGACY_UI_DIR+"exteriors_00.webp","Texture2D") else v1_picture(id)
 	var i:=IDS.find(id)
-	if i<0:return null
+	if i<0 or not ResourceLoader.exists(SHEET_PATH,"Texture2D"):return v1_picture(id)
+	var sheet:=ResourceLoader.load(SHEET_PATH,"Texture2D") as Texture2D
+	if sheet==null:return v1_picture(id)
 	var t:=AtlasTexture.new()
-	t.atlas=SHEET;t.region=Rect2(i%10*160,i/10*120,160,120);t.filter_clip=true
+	t.atlas=sheet;t.region=Rect2(i%10*160,i/10*120,160,120);t.filter_clip=true
 	return t
 
 static func category(d:Dictionary)->String:

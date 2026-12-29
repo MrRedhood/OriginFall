@@ -121,6 +121,11 @@ jobs:
           python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/texture-import.log" --report "$RUNNER_TEMP/integrated-reports/texture-import-metrics.json" --timeout 1800 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --editor --import
           if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' "$RUNNER_TEMP/integrated-reports/texture-import.log"; then exit 1; fi
           python3 world_generation/tools/optimize_preview_texture_imports.py --project "$RUNNER_TEMP/integrated-export" --stage-manifest "$RUNNER_TEMP/integrated-export.manifest.json" --verify-only --report "$RUNNER_TEMP/integrated-reports/textures.json"
+          mkdir -p "$RUNNER_TEMP/integrated-export/tests"
+          cp world_generation/tools/verify_etc2_resources.gd "$RUNNER_TEMP/integrated-export/tests/"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/etc2-resources.log" --report "$RUNNER_TEMP/integrated-reports/etc2-resources-metrics.json" --timeout 300 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --script res://tests/verify_etc2_resources.gd -- "$RUNNER_TEMP/integrated-reports/textures.json" "$RUNNER_TEMP/integrated-reports/etc2-actual-resources.json"
+          grep -F 'ETC2_RESOURCE_QA textures=' "$RUNNER_TEMP/integrated-reports/etc2-resources.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/integrated-reports/etc2-resources.log"; then exit 1; fi
       - name: Verify both native extensions and checkpoint in isolated actual Godot host scene
         run: |
           set -euo pipefail

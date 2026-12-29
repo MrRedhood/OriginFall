@@ -11,6 +11,9 @@ on:
       - 'world_generation/tools/early_workplace_manifest.py'
       - 'world_generation/game/data/early_workplaces.json'
       - 'world_generation/tools/optimize_preview_texture_imports.py'
+      - 'world_generation/tools/audit_runtime_glb_textures.py'
+      - 'world_generation/tools/v1_stage_contract.py'
+      - 'world_generation/tools/verify_etc2_resources.gd'
       - 'world_generation/tools/run_preview_measured.py'
       - 'world_generation/tools/setup_android_preview_toolchain.sh'
       - 'world_generation/tools/verify_android_preview_apk.py'
@@ -53,6 +56,9 @@ jobs:
             /world_generation/tools/stage_android_preview.py
             /world_generation/tools/early_workplace_manifest.py
             /world_generation/tools/optimize_preview_texture_imports.py
+            /world_generation/tools/audit_runtime_glb_textures.py
+            /world_generation/tools/v1_stage_contract.py
+            /world_generation/tools/verify_etc2_resources.gd
             /world_generation/tools/setup_android_preview_toolchain.sh
             /world_generation/tools/run_preview_measured.py
             /world_generation/tools/verify_android_preview_apk.py
@@ -106,6 +112,11 @@ jobs:
             echo "Mandatory mobile texture reimport failed"; exit 1
           fi
           python3 world_generation/tools/optimize_preview_texture_imports.py --project "$RUNNER_TEMP/originfall-export" --stage-manifest "$RUNNER_TEMP/originfall-export.manifest.json" --verify-only --report "$RUNNER_TEMP/preview-reports/textures.json"
+          mkdir -p "$RUNNER_TEMP/originfall-export/tests"
+          cp world_generation/tools/verify_etc2_resources.gd "$RUNNER_TEMP/originfall-export/tests/"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/preview-reports/etc2-resources.log" --report "$RUNNER_TEMP/preview-reports/etc2-resources-metrics.json" --timeout 300 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/originfall-export" --script res://tests/verify_etc2_resources.gd -- "$RUNNER_TEMP/preview-reports/textures.json" "$RUNNER_TEMP/preview-reports/etc2-actual-resources.json"
+          grep -F 'ETC2_RESOURCE_QA textures=' "$RUNNER_TEMP/preview-reports/etc2-resources.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/preview-reports/etc2-resources.log"; then exit 1; fi
       - name: Verify actual main menu and reference world on Linux headless
         shell: bash
         run: |

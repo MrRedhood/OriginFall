@@ -41,7 +41,11 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	var value=data.get("flora_revision")
 	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return -1
 	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK:return -1
-	if seed==SEED or data.get("flora_contract")!=flora_contract(int(value)):return -1
+	# The archived sphere's special reference seed must remain revision 0.
+	# New virtual worlds have their own exact geography contract, even when
+	# the user chooses the same numerical RNG seed.
+	var virtual_atlas:=("originfall.virtual_square.v1:%s"%str(seed)).sha256_text()
+	if (seed==SEED and data.get("atlas")!=virtual_atlas) or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 
 var generator_revision:=1

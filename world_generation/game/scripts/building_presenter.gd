@@ -2,6 +2,7 @@ class_name OriginFallBuildingPresenter
 extends Node3D
 ## Render-only view of immutable construction snapshots. No inventory or clock writes.
 ## Load existing allowlisted packs lazily; instantiate only a chosen mesh, never a whole scene.
+const V1Variants=preload("res://game/scripts/v1_variant_catalog.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Campus = preload("res://game/scripts/campus_catalog.gd")
@@ -16,6 +17,7 @@ const LocalViewSource=preload("res://game/scripts/building_view_source.gd")
 const MANIFEST_PATH:="res://game/data/building_asset_manifest.json"
 const CAMPUS_MANIFEST_PATH:="res://game/data/campus_visual_manifest.json"
 const API_VERSION:=1
+const BucketRenderer=preload("res://game/scripts/virtual_multimesh_buckets.gd")
 var _source
 var _activity_authority:WeakRef
 var _activity_callable:=Callable()
@@ -25,6 +27,9 @@ var _allowed:Dictionary={}
 var _cache:Dictionary={}
 var _lru:Array[String]=[]
 var _visible_nodes:Dictionary={}
+var _batched:Dictionary={}
+var _batcher:Node3D
+var batch_static:=true
 var _last:Dictionary={}
 var _last_state:Dictionary={}
 var _proxy_ghost:StandardMaterial3D
@@ -84,6 +89,7 @@ func bind_source(source)->bool:
 	var civic:=preload("res://game/scripts/civic_catalog.gd").data()
 	if early.is_empty() or river.is_empty() or civic.is_empty():return false
 	var approvals:Dictionary={}
+	var approval_records:Dictionary={}
 	for pack in manifest.packs+campus_manifest.packs+early.visual_manifest.packs+river.visual_manifest.packs+[civic.pack]:
 		if not pack is Dictionary or not pack.get("file") is String or not pack.get("mesh_names") is Array:return false
 		var name:String=pack.file
@@ -92,7 +98,27 @@ func bind_source(source)->bool:
 		for m in pack.mesh_names:
 			if not m is String:return false
 			names[m]=true
-		approvals[name]=names
+		approvals[name]=names;approval_records[name]=pack
+	# Only a source actually exposing an approved variant needs this catalog.
+	# The legacy owner still uses its exact historical allowlist and fingerprint.
+	var needed_v1:=false
+	var v1_definitions:Dictionary={}
+	for d in raw.definitions:
+		if d is Dictionary and d.get("archetype_id","")!="":needed_v1=true;break
+	if needed_v1:
+		var v1:=V1Variants.read()
+		if v1.is_empty():return false
+		for variant in v1.records:v1_definitions[variant.id]=variant
+		for pack in v1.variant_packs:
+			var file:String=pack.file
+			if approvals.has(file):
+				var prior:Dictionary=approval_records[file]
+				for key in ["repository_path","sha256","path","bytes"]:
+					if prior.get(key)!=pack.get(key):return false
+			else:approvals[file]={}
+			for mesh in pack.mesh_names:
+				if approvals[file].has(mesh):return false
+				approvals[file][mesh]=true
 	var definitions:Dictionary={}
 	var allowed:Dictionary={}
 	if raw.definitions.is_empty() or raw.definitions.size()>1024:return false
@@ -107,6 +133,10 @@ func bind_source(source)->bool:
 			definitions[id]={"id":id,"procedural_path":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
 			continue
 		if d.get("procedural_path",false):return false
+		if d.has("archetype_id"):
+			var approved:Dictionary=v1_definitions.get(id,{})
+			if approved.is_empty() or d.archetype_id!=approved.archetype_id or d.pack_file!=approved.pack_file or d.mesh_roles!=approved.mesh_roles or d.state_mesh_proxy!=bool(approved.get("state_mesh_proxy",false)):return false
+		elif v1_definitions.has(id):return false
 		# The authoritative catalog retains historical inherited art references
 		# for backward-compatible saves; only this renderer selects bespoke art.
 		if not approvals.has(str(d.pack_file)):return false
@@ -171,7 +201,9 @@ func clear_view()->void:
 	if not _active_pack.is_empty():_discard_active=true
 	for n in _visible_nodes.values():
 		if is_instance_valid(n):n.queue_free()
-	_visible_nodes.clear();_last.clear();_last_state.clear();_status_badges.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
+	_visible_nodes.clear();_batched.clear()
+	if is_instance_valid(_batcher):_batcher.clear_view()
+	_last.clear();_last_state.clear();_status_badges.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
 
 func _collect(n:Node,found:Dictionary,allowed:Dictionary)->void:
 	if n is MeshInstance3D and n.mesh!=null:
@@ -337,6 +369,63 @@ func _render_footpath(row:Dictionary,pos:Vector3,yaw:float,state:String)->bool:
 	_last[key]=str(row.definition_id)+"_surface";_last_state[key]=state
 	return true
 
+## Completed authored shells have no individual animation/physics/labels.
+## Keep work/damage proxies, roads and campus beacons individual. Batched
+## picking uses copied asset bounds and transforms, not hidden MeshInstances.
+func _eligible_for_batch(row:Dictionary,d:Dictionary,state:String)->bool:
+	return batch_static and row.status=="complete" and row.condition>=3000 and state=="authored" and not Campus.is_campus(d.id) and not Footpath.is_route(d.id)
+
+func _drop_individual(key:String)->void:
+	if _visible_nodes.has(key):
+		_visible_nodes[key].hide()
+		_visible_nodes[key].queue_free()
+		_visible_nodes.erase(key)
+	if _status_badges.has(key):_status_badges.erase(key)
+
+func _store_batch(key:String,mesh:Mesh,asset_id:String,pack:String,definition_id:String,pos:Vector3,yaw:float,state:String)->void:
+	_drop_individual(key)
+	_batched[key]={"mesh":mesh,"pack":pack,"asset_id":asset_id,"definition_id":definition_id,"pos":pos,"yaw":yaw}
+	_last[key]=asset_id;_last_state[key]=state
+
+func _individual(key:String,mesh:Mesh,definition_id:String,pos:Vector3,yaw:float,state:String,row:Dictionary)->void:
+	_batched.erase(key)
+	var instance:MeshInstance3D
+	if _visible_nodes.has(key):instance=_visible_nodes[key]
+	else:
+		instance=MeshInstance3D.new();instance.name=key;add_child(instance);_visible_nodes[key]=instance
+	instance.mesh=mesh
+	if Campus.is_campus(definition_id):
+		var beacon=instance.get_node_or_null("CampusBeacon")
+		if beacon==null:
+			beacon=Beacon.new();beacon.name="CampusBeacon";instance.add_child(beacon);beacon.build(definition_id,[])
+		beacon.position.y=mesh.get_aabb().end.y
+		beacon.visible=row.status=="complete" and row.condition>=3000
+	instance.position=pos;instance.rotation.y=yaw
+	_apply_state(instance,state);_last_state[key]=state
+
+func _sync_batches()->void:
+	if _batched.is_empty():
+		if is_instance_valid(_batcher):_batcher.clear_view()
+		return
+	if not is_instance_valid(_batcher):
+		_batcher=BucketRenderer.new();_batcher.name="StaticBuildingSectors";add_child(_batcher)
+	var rows:Array=[]
+	for key in _batched:
+		var r:Dictionary=_batched[key]
+		rows.append({"id":key,"pack":r.pack,"mesh_node":r.asset_id,"mesh":r.mesh,"transform":Transform3D(Basis(Vector3.UP,r.yaw),r.pos)})
+	if _batcher.set_instances(rows):return
+	# A guard never makes an existing building disappear. Restore the small
+	# individually-rendered legacy view, and release any rejected GPU groups.
+	_batcher.clear_view()
+	for key in _batched.keys():
+		var r:Dictionary=_batched[key]
+		_individual(key,r.mesh,r.definition_id,r.pos,r.yaw,"authored",{"status":"complete","condition":10000})
+
+func batch_metrics()->Dictionary:
+	if not is_instance_valid(_batcher):
+		return {"instances":0,"buckets":0,"active_triangles":0,"surface_submissions":0,"updated_buckets":0}
+	return _batcher.metrics()
+
 func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	if _source==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m):return {"ok":false}
 	max_distance_m=clampf(max_distance_m,1,2000)
@@ -359,49 +448,44 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			continue
 		var asset_id:=str(d.id)+"_"+_role(row,d,row.distance_m)
 		var pack:=str(d.pack_file)
-		# Existing current-signature mesh survives pack eviction; don't reload it.
-		if _visible_nodes.has(key) and str(_last.get(key,""))==asset_id:
-			_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw
-			var ornament=_visible_nodes[key].get_node_or_null("CampusBeacon")
-			if ornament!=null:
-				ornament.visible=row.status=="complete" and row.condition>=3000
-			if str(_last_state.get(key,""))!=state:_apply_state(_visible_nodes[key],state);_last_state[key]=state
-			continue
-		if not _cache.has(pack):
-			_queue(pack);unresolved+=1
-			if _visible_nodes.has(key):_visible_nodes[key].position=pos;_visible_nodes[key].rotation.y=yaw
-			continue
-		_touch(pack)
-		var mesh:Mesh=_cache[pack].get(Campus.visual_id(d.id)+"_"+_role(row,d,row.distance_m),null)
-		if mesh==null:unresolved+=1;continue
-		var instance:MeshInstance3D
-		if _visible_nodes.has(key):instance=_visible_nodes[key]
+		var eligible:=_eligible_for_batch(row,d,state)
+		var prior_mesh:Mesh=null
+		if _visible_nodes.has(key):prior_mesh=_visible_nodes[key].mesh
+		elif _batched.has(key):prior_mesh=_batched[key].mesh
+		# Reuse actual existing mesh even if its pack is no longer cached.
+		var mesh:Mesh=null
+		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
+			mesh=prior_mesh
+		elif _cache.has(pack):
+			_touch(pack);mesh=_cache[pack].get(Campus.visual_id(d.id)+"_"+_role(row,d,row.distance_m),null)
+		else:_queue(pack)
+		if mesh==null:
+			unresolved+=1
+			if prior_mesh==null:continue
+			# Unloaded new LOD keeps previously displayed geometry, now at
+			# the current position. Never fabricate a new mesh signature.
+			asset_id=str(_last.get(key,""));mesh=prior_mesh
+		if eligible:
+			_store_batch(key,mesh,asset_id,pack,str(d.id),pos,yaw,state)
 		else:
-			instance=MeshInstance3D.new();instance.name=key;add_child(instance);_visible_nodes[key]=instance
-		instance.mesh=mesh
-		if Campus.is_campus(d.id):
-			var beacon=instance.get_node_or_null("CampusBeacon")
-			if beacon==null:
-				beacon=Beacon.new()
-				beacon.name="CampusBeacon"
-				instance.add_child(beacon)
-				beacon.build(d.id,[])
-			beacon.position.y=mesh.get_aabb().end.y
-			beacon.visible=row.status=="complete" and row.condition>=3000
-		instance.position=pos;instance.rotation.y=yaw;_last[key]=asset_id;_apply_state(instance,state);_last_state[key]=state
-		# Models are authored exterior shells at nominal size, no need to scale
-		# or duplicate their whole collection/import transforms.
+			_individual(key,mesh,str(d.id),pos,yaw,state,row)
+			_last[key]=asset_id
 	for key in _visible_nodes.keys():
-		if not wanted.has(key):
-			_visible_nodes[key].queue_free();_visible_nodes.erase(key);_last.erase(key);_last_state.erase(key)
+		if not wanted.has(key):_drop_individual(key);_last.erase(key);_last_state.erase(key)
+	for key in _batched.keys():
+		if not wanted.has(key):_batched.erase(key);_last.erase(key);_last_state.erase(key)
+	_sync_batches()
 	_update_status_badges(result.rows)
-	return {"ok":true,"visible":_visible_nodes.size(),"unresolved":unresolved,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
+	return {"ok":true,"visible":_visible_nodes.size()+_batched.size(),"unresolved":unresolved,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true),"batched":_batched.size(),"batches":batch_metrics().buckets}
 
 func view_snapshot()->Dictionary:
 	var meshes:Dictionary={}
 	for key in _visible_nodes:
 		var n:MeshInstance3D=_visible_nodes[key]
 		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[n.position.x,n.position.y,n.position.z],"surface_count":n.mesh.get_surface_count(),"orientation_deg":posmod(roundi(-rad_to_deg(n.rotation.y)),360)}
+	for key in _batched:
+		var r:Dictionary=_batched[key]
+		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[r.pos.x,r.pos.y,r.pos.z],"surface_count":r.mesh.get_surface_count(),"orientation_deg":posmod(roundi(-rad_to_deg(r.yaw)),360)}
 	var badges:Dictionary={}
 	for key in _status_badges:
 		if is_instance_valid(_status_badges[key]):badges[key]=_status_badges[key].text
@@ -419,6 +503,13 @@ func inspection_candidates()->Array:
 		var asset_id:=mesh_name.substr(0,10)
 		if not _visual_defs.has(asset_id):continue
 		out.append({"id":id,"asset":asset_id,"kind":"building","bounds":n.get_aabb(),"transform":n.global_transform})
+	var batch_ids:Array=_batched.keys();batch_ids.sort()
+	if is_instance_valid(_batcher) and _batcher.is_visible_in_tree():
+		for id in batch_ids:
+			var r:Dictionary=_batched[id]
+			var transform:=global_transform*Transform3D(Basis(Vector3.UP,r.yaw),r.pos)
+			out.append({"id":id,"asset":str(r.definition_id),"kind":"building","bounds":r.mesh.get_aabb(),"transform":transform})
+	out.sort_custom(func(a,b):return str(a.id)<str(b.id))
 	return out
 
 ## Borrow the same approved pack and bounded asynchronous loader as the

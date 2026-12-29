@@ -9,9 +9,13 @@ const MAX_CLOSE:=[1,4,8]
 const TRIANGLE_BUDGET:=[36000,80000,120000]
 const CLOSE_M:=18.0
 const NORMAL_M:=180.0
+const CROWD_M:=480.0
 static func _finite_pos(v:Variant)->bool:
 	return v is Vector3 and is_finite(v.x) and is_finite(v.y) and is_finite(v.z) and absf(v.x)<=128000 and absf(v.y)<=128000 and absf(v.z)<=128000
-static func choose(records:Variant,camera:Vector3,quality:int,focus_id:String="")->Dictionary:
+static func choose_v1(records:Variant,camera:Vector3,quality:int,focus_id:String="")->Dictionary:
+	return choose(records,camera,quality,focus_id,true)
+
+static func choose(records:Variant,camera:Vector3,quality:int,focus_id:String="",mobile_v1:bool=false)->Dictionary:
 	if not records is Array or records.size()>MAX_RECORDS or quality<0 or quality>=MAX_VISIBLE.size() or not _finite_pos(camera):
 		return {"ok":false,"reason":"Invalid citizen view budget"}
 	var candidates:Array=[]
@@ -37,11 +41,13 @@ static func choose(records:Variant,camera:Vector3,quality:int,focus_id:String=""
 	for c in candidates:
 		var tier:="marker"
 		var cost:=0
-		if actors<MAX_VISIBLE[quality] and c.distance_m<=NORMAL_M:
-			if c.distance_m<=CLOSE_M and close_count<MAX_CLOSE[quality] and triangles+Resolver.R0_TRIANGLES<=TRIANGLE_BUDGET[quality]:
-				tier="R0";cost=Resolver.R0_TRIANGLES;close_count+=1
-			elif triangles+Resolver.R1_TRIANGLES<=TRIANGLE_BUDGET[quality]:
-				tier="R1";cost=Resolver.R1_TRIANGLES
+		if actors<MAX_VISIBLE[quality] and c.distance_m<=(CROWD_M if mobile_v1 else NORMAL_M):
+			if c.distance_m<=CLOSE_M and close_count<MAX_CLOSE[quality] and triangles+Resolver.triangle_limit("R0",mobile_v1)<=TRIANGLE_BUDGET[quality]:
+				tier="R0";cost=Resolver.triangle_limit("R0",mobile_v1);close_count+=1
+			elif c.distance_m<=NORMAL_M and triangles+Resolver.triangle_limit("R1",mobile_v1)<=TRIANGLE_BUDGET[quality]:
+				tier="R1";cost=Resolver.triangle_limit("R1",mobile_v1)
+			elif mobile_v1 and triangles+Resolver.V1_R2_TRIANGLES<=TRIANGLE_BUDGET[quality]:
+				tier="R2";cost=Resolver.V1_R2_TRIANGLES
 			if tier!="marker":actors+=1
 			triangles+=cost
 		rows.append({"entity_id":c.entity_id,"tier":tier,"distance_m":c.distance_m})

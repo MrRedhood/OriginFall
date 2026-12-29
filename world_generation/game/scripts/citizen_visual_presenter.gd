@@ -220,7 +220,8 @@ func _mesh_triangles(actor:Node3D)->int:
 func instantiate_ready(recipe:Dictionary)->Dictionary:
 	if not recipe.get("ok",false) or not recipe.get("lod") is Dictionary:return {"ok":false,"reason":"Invalid visual recipe"}
 	var tier:Variant=recipe.get("tier")
-	if not tier is String or not OriginFallCitizenAppearanceResolver._whole(recipe.lod.get("triangles"),1,OriginFallCitizenAppearanceResolver.triangle_limit(tier)):
+	var mobile_v1:bool=str(recipe.lod.get("path","")).begins_with("res://citizen_assets/v1/")
+	if not tier is String or not OriginFallCitizenAppearanceResolver._whole(recipe.lod.get("triangles"),1,OriginFallCitizenAppearanceResolver.triangle_limit(tier,mobile_v1)):
 		return {"ok":false,"reason":"Invalid tier or triangle budget"}
 	var active:=active_budget()
 	if active.actors>=MAX_ACTIVE_ACTORS or (tier=="R0" and active.close>=MAX_ACTIVE_CLOSE) or active.triangles+int(recipe.lod.triangles)>MAX_ACTIVE_TRIANGLES:

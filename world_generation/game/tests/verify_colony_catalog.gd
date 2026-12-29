@@ -39,20 +39,30 @@ func run()->void:
 	await frames()
 	var unique:Dictionary={}
 	for item in view.matches:unique[item.id]=Art.category(item)
-	check(view.matches.size()==2162 and unique.size()==2162 and view.exteriors.size()==2044,"All 2146 indexed exteriors, 15 campuses and one path without duplicate roads")
-	check(view.matches[117].id==view.entries[117].id and view.matches[118].has("cell"),"All live blueprints precede gallery-only art")
-	for page in Art.SHEET_COUNT:
-		var image:=Art.exterior(page*64) as AtlasTexture
-		check(image!=null and image.atlas.get_size()==Vector2(1024,1024),"Exterior page "+str(page))
+	var full_gallery:bool=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1"
+	check(Art.legacy_gallery_available()==full_gallery,"Exact selected content tier includes or omits legacy art")
+	var expected_cards:=2162 if full_gallery else 118
+	check(view.matches.size()==expected_cards and unique.size()==expected_cards and view.exteriors.size()==(2044 if full_gallery else 0),"Legacy owner exposes exact tier-appropriate art catalog")
+	if full_gallery:
+		check(view.matches[117].id==view.entries[117].id and view.matches[118].has("cell"),"All live blueprints precede gallery-only art")
+		for page in Art.SHEET_COUNT:
+			var image:=Art.exterior(page*64) as AtlasTexture
+			check(image!=null and image.atlas.get_size()==Vector2(1024,1024),"Exterior page "+str(page))
+	else:
+		check(not ResourceLoader.exists(Art.SHEET_PATH,"Texture2D") and not FileAccess.file_exists(Art.INDEX),"Compact stage has no cold legacy art")
+		for d in view.entries:check(Art.v1_picture(d.id)!=null,"Legacy gameplay card retained "+d.id)
 	view.scroll.scroll_horizontal=int(view.scroll.get_h_scroll_bar().max_value)
 	await frames()
-	check(view._active_tiles.has(2161) and view.grid.get_child_count()<48 and not view._active_tiles.has(0),"Swipe window reaches last exterior with bounded controls")
-	if view._active_tiles.has(2161):
-		view._active_tiles[2161].pressed.emit()
+	check(view._active_tiles.has(expected_cards-1) and view.grid.get_child_count()<48 and not view._active_tiles.has(0),"Swipe window reaches last card with bounded controls")
+	if full_gallery and view._active_tiles.has(expected_cards-1):
+		view._active_tiles[expected_cards-1].pressed.emit()
 		check(view.selection.id==view.matches.back().id and view.preview.disabled,"Final gallery card cannot plan a site")
 	view.search.text="BLD-000006";view._populate()
 	await frames()
-	check(view.matches.size()==1 and view.selection.name=="Pit House" and view.preview.text=="View only" and view.hero.texture is AtlasTexture,"Find and inspect original Pit House exterior")
+	if full_gallery:
+		check(view.matches.size()==1 and view.selection.name=="Pit House" and view.preview.text=="View only" and view.hero.texture is AtlasTexture,"Find and inspect original Pit House exterior")
+	else:
+		check(view.matches.is_empty() and view.preview.disabled,"Archived Pit House absent in compact stage")
 	view._preview()
 	check(view.visible and s.construction.snapshot()==before and not footprint.marker.visible,"Gallery selection never issues a construction command")
 	view.search.clear();view._populate()
@@ -69,7 +79,9 @@ func run()->void:
 		if tab.tooltip_text=="All":continue
 		for item in view.matches:reached[item.id]=tab.tooltip_text
 	check(reached==unique,"Every card can be reached via its category")
-	for pair in [["BLD-000136","Craft"],["BLD-000079","Stores"],["BLD-005891","Food"],["PBL-000106","Services"],["PBL-000187","Homes"],["PBL-000054","Research"],["BLD-000661","Water"],["BLD-000038","Roads"]]:
+	var category_examples:=[["BLD-000001","Homes"],["BLD-000021","Stores"],["BLD-000132","Craft"],["BLD-910003","Services"],["BLD-910001","Research"],["BLD-000661","Water"],["BLD-000038","Roads"]]
+	if full_gallery:category_examples.append_array([["BLD-000136","Craft"],["BLD-000079","Stores"],["BLD-005891","Food"],["PBL-000106","Services"],["PBL-000187","Homes"],["PBL-000054","Research"]])
+	for pair in category_examples:
 		check(reached.get(pair[0])==pair[1],"Category by function "+pair[0]+" in "+pair[1])
 	view._filter("All");view.search.text="hospital";view._populate()
 	check(view.selection.id=="PBL-000039" and "200 m" in view.info.text,"Dedicated general hospital")
@@ -155,11 +167,23 @@ func check_settlers()->void:
 	check(s.construction.crew_capacity()==30 and s.current_era()=="Stone Age","New settlement workforce and age")
 	var visual:=preload("res://game/scripts/settler_view.gd").new()
 	root.add_child(visual)
-	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,38,false)
+	var v1_stage:bool=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
+	# This direct legacy-world fixture must choose the registry matching the
+	# staged GLBs. Actual New Game enables V1 in its production entry point.
+	if v1_stage:check(visual.enable_v1(),"Optimized registry explicitly bound to fixture")
+	var view_zoom:=80.0 if v1_stage else 38.0
+	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,view_zoom,false)
 	for i in 600:
 		if visual.actors.size()==30:break
 		await create_timer(.01).timeout
-	check(visual.fire.visible and visual.actors.size()==30 and visual.presenter.active_budget().triangles==15000,"Thirty checked R1 rigs and visible campfire")
+	var expected_triangles:=0
+	var tier_ok:=true
+	for recipe in visual._recipes:
+		var count:=int(recipe.get("lod",{}).get("triangles",0))
+		tier_ok=tier_ok and recipe.get("tier")=="R1" and count>0 and count<=650
+		expected_triangles+=count
+	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1":check(expected_triangles==15000,"Exact original thirty R1 triangle count")
+	check(visual.fire.visible and visual.actors.size()==30 and tier_ok and expected_triangles<=30*650 and visual.presenter.active_budget().triangles==expected_triangles,"Thirty checked R1 rigs, exact current triangle budget and visible campfire")
 	check(visual.firelight.is_visible_in_tree() and not visual.firelight.shadow_enabled and visual.firelight.omni_range==11.0,"One bounded camp light at close range")
 	var cmd:={"api":1,"action":"place","definition_id":"BLD-000001","lat":p[0],"lon":p[1],"accept_conditional":true}
 	var rejected:Dictionary=s.command(cmd,0)
@@ -175,7 +199,7 @@ func check_settlers()->void:
 		print("Site result ",result)
 		visual.queue_free()
 		return
-	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,38,true)
+	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,view_zoom,true)
 	check(visual.actors.has(0) and visual.actors[0].position.length()>10,"Builder shown at work site")
 	var later:=cmd.duplicate()
 	later.definition_id="PBL-000039"
@@ -306,7 +330,7 @@ func check_camp_placement()->void:
 		await frames()
 		await _click_at(Geometry.point(scene.workshop_button,scene.workshop_button.size*.5))
 		var menu=scene.build_catalog
-		check(menu.visible and menu.matches.size()==2162,"Open full catalog at 640 × 320")
+		check(menu.visible and menu.matches.size()==153 and menu._v1_mode and menu.exteriors.is_empty(),"Open 153-card active V1 catalog at 640 × 320")
 		var first_id:String=menu.selection.id
 		var strip:ScrollContainer=menu.scroll
 		var start:=Geometry.point(strip,strip.size*Vector2(.83,.4))
@@ -317,12 +341,12 @@ func check_camp_placement()->void:
 		check(strip.scroll_horizontal<2 and menu._active_tiles.has(0),"Reverse touch swipe recycles the first column")
 		var roads=menu.tabs[menu.GROUPS.find("Roads")]
 		await _click_at(Geometry.point(roads,roads.size*.5))
-		check(menu.group=="Roads" and menu._active_tiles.has(2),"Physical Roads category tap")
-		if menu._active_tiles.has(2):
-			var tile=menu._active_tiles[2]
+		check(menu.group=="Roads" and menu.matches.size()==2 and menu._active_tiles.has(1),"Physical Roads category tap shows only the two real blueprints")
+		if menu._active_tiles.has(1):
+			var tile=menu._active_tiles[1]
 			var at:=Geometry.point(tile,tile.size*.5)
 			await _touch_strip(at,at)
-			check(menu.selection.has("cell") and menu.preview.disabled and menu.hero.texture is AtlasTexture and not scene.site_footprint.marker.visible,"Tap a gallery tile with no stale plan")
+			check(menu.selection.id=="BLD-000038" and menu.preview.disabled and menu.hero.texture is AtlasTexture and not scene.site_footprint.marker.visible,"Locked Neolithic road reference card cannot retain a stale plan")
 		await _click_at(Geometry.point(menu.close_button,menu.close_button.size*.5))
 		check(not menu.visible and menu.grid.get_child_count()==0 and menu.hero.texture==null and not scene.construction_panel.visible,"Close releases images and restores gameplay")
 	controller.queue_free()

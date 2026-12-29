@@ -3,6 +3,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D detail_texture : filter_linear_mipmap, repeat_enable;
 uniform int detail_level : hint_range(0, 2) = 1;
 uniform vec2 detail_phase = vec2(0.0);
+uniform bool planar_phase = false;
 varying vec2 surface_xz;
 varying float slope_factor;
 
@@ -22,7 +23,7 @@ void fragment() {
     float warm_dry = smoothstep(0.03, 0.22, base.r - base.b) * smoothstep(0.4, 0.8, 1.0 - moist) * (1.0 - snow);
     // Broad variation preserves the sample's biome colour; elongated detail
     // on warm, dry soil evokes wind-shaped mineral grain rather than leaves.
-    vec2 grain_xz = surface_xz * mix(vec2(1.0), vec2(0.65, 1.8), warm_dry);
+    vec2 grain_xz = surface_xz * (planar_phase ? vec2(1.0) : mix(vec2(1.0), vec2(0.65, 1.8), warm_dry));
     vec3 broad = texture(detail_texture, surface_xz / 48.0).rgb;
     float patch_signal = broad.r - 0.5;
     float grain = broad.g - 0.5;

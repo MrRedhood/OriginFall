@@ -1,0 +1,197 @@
+extends Node3D
+## Bounded 2km render sectors. Fine terrain remains under the existing 128m
+## chunk renderer; this sliding coarse ring renders continuous surrounding
+## land at lower geometry density with no individual entity generation.
+const Coordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
+const SECTOR_M:=2000
+const SECTORS_PER_SIDE:=500
+const GRID:=16
+const TRIANGLES_PER_SECTOR:=GRID*GRID*2
+const MAX_SECTORS:=64
+const DEFAULT_WINDOW_KM:=12
+const MAX_WINDOW_KM:=16
+const MIN_WINDOW_KM:=8
+var render_window_km:int=DEFAULT_WINDOW_KM
+var resident:Dictionary={}
+var requested:Dictionary={}
+var pending:Array[Vector2i]=[]
+var worker:Thread
+var worker_key:=Vector2i(-1,-1)
+var world
+var origin_chunk:=Vector2i.ZERO
+var center_sector:=Vector2i(-1,-1)
+var sector_start:=Vector2i.ZERO
+var sector_end:=Vector2i(-1,-1)
+var material:=ShaderMaterial.new()
+var mask:ImageTexture
+var _mask_signature:Array=[]
+var max_upload_usec:int=0
+var published:int=0
+var evicted:int=0
+
+func _ready()->void:
+	material.shader=preload("res://game/scripts/virtual_horizon.gdshader")
+	var image:=Image.create(5,5,false,Image.FORMAT_L8)
+	image.fill(Color.BLACK)
+	mask=ImageTexture.create_from_image(image)
+	material.set_shader_parameter("detailed_mask",mask)
+	set_process(true)
+
+func configure(w,window_km:int=DEFAULT_WINDOW_KM)->void:
+	world=w
+	# Exact 2 km multiples, never round above the hard ceiling.
+	render_window_km=clampi(window_km,MIN_WINDOW_KM,MAX_WINDOW_KM)
+	render_window_km-=render_window_km%2
+	center_sector=Vector2i(-1,-1)
+	clear_resident()
+
+func set_window_km(value:int)->void:
+	var normalized:=clampi(value,MIN_WINDOW_KM,MAX_WINDOW_KM)
+	normalized-=normalized%2
+	if normalized!=render_window_km:
+		render_window_km=normalized
+		center_sector=Vector2i(-1,-1)
+
+func clear_resident()->void:
+	requested.clear();pending.clear()
+	for holder in resident.values():
+		if is_instance_valid(holder):
+			holder.hide();holder.queue_free()
+	resident.clear()
+	center_sector=Vector2i(-1,-1)
+	_mask_signature.clear()
+
+func update_window(x:float,z:float,new_origin:Vector2i)->void:
+	if world==null:return
+	if origin_chunk!=new_origin:
+		origin_chunk=new_origin
+		for coord in resident:
+			_position(resident[coord],coord)
+		_mask_signature.clear()
+	var sector:=Vector2i(clampi(floori(x/SECTOR_M),0,SECTORS_PER_SIDE-1),clampi(floori(z/SECTOR_M),0,SECTORS_PER_SIDE-1))
+	if sector==center_sector:return
+	center_sector=sector
+	var side:int=render_window_km*1000/SECTOR_M
+	sector_start=Vector2i(clampi(sector.x-side/2,0,SECTORS_PER_SIDE-side),clampi(sector.y-side/2,0,SECTORS_PER_SIDE-side))
+	sector_end=sector_start+Vector2i(side-1,side-1)
+	requested.clear()
+	for j in range(sector_start.y,sector_end.y+1):
+		for i in range(sector_start.x,sector_end.x+1):
+			requested[Vector2i(i,j)]=true
+	for key in resident.keys():
+		if not requested.has(key):
+			var holder:Node3D=resident[key]
+			holder.hide();holder.queue_free();resident.erase(key);evicted+=1
+	pending.clear()
+	for key in requested:
+		if not resident.has(key) and not (worker!=null and worker_key==key):
+			pending.append(key)
+	pending.sort_custom(func(a:Vector2i,b:Vector2i)->bool:
+		var da:=a.distance_squared_to(sector)
+		var db:=b.distance_squared_to(sector)
+		return da<db if da!=db else a.y<b.y if a.y!=b.y else a.x<b.x)
+
+func _position(holder:Node3D,key:Vector2i)->void:
+	holder.position=Vector3(key.x*SECTOR_M-origin_chunk.x*Coordinates.CHUNK_M,0.0,key.y*SECTOR_M-origin_chunk.y*Coordinates.CHUNK_M)
+
+func set_detail_mask(needed:Array,loaded:Dictionary)->void:
+	if mask==null:return
+	var minimum:=Vector2i(2147483647,2147483647)
+	for key in needed:
+		minimum.x=mini(minimum.x,key.x);minimum.y=mini(minimum.y,key.y)
+	if needed.is_empty():minimum=Vector2i.ZERO
+	var signature:Array=[minimum]
+	var image:=Image.create(5,5,false,Image.FORMAT_L8)
+	image.fill(Color.BLACK)
+	for key in needed:
+		if not loaded.has(key):continue
+		var at:Vector2i=key-minimum
+		if at.x>=0 and at.y>=0 and at.x<5 and at.y<5:
+			image.set_pixel(at.x,at.y,Color.WHITE)
+			signature.append(at)
+	if signature==_mask_signature:return
+	_mask_signature=signature
+	mask.update(image)
+	material.set_shader_parameter("fine_min",Vector2(minimum))
+	material.set_shader_parameter("fine_size",Vector2(5,5) if not needed.is_empty() else Vector2.ZERO)
+
+func _prepare(snapshot,key:Vector2i)->Dictionary:
+	# No scene tree/GPU work on the worker. Coarse water uses exact sampled
+	# surface heights (single opaque surface; no expensive distant reflections).
+	var vertices:=PackedVector3Array()
+	var colors:=PackedColorArray()
+	var normals:=PackedVector3Array()
+	var indices:=PackedInt32Array()
+	var step:=float(SECTOR_M)/GRID
+	for j in range(GRID+1):
+		for i in range(GRID+1):
+			var gx:=key.x*SECTOR_M+i*step
+			var gz:=key.y*SECTOR_M+j*step
+			var ll:Array=snapshot.from_global_meters(gx,gz)
+			var value:Dictionary=snapshot.sample(ll[0],ll[1],180)
+			var h:float=value.height
+			var color:Color=value.surface_color
+			if value.water!="none":
+				h=maxf(h,float(value.water_height))
+				color=Color("#477e9b")
+			vertices.append(Vector3(i*step,h,j*step))
+			colors.append(color)
+	for j in range(GRID+1):
+		for i in range(GRID+1):
+			var a:=vertices[j*(GRID+1)+maxi(0,i-1)]
+			var b:=vertices[j*(GRID+1)+mini(GRID,i+1)]
+			var c:=vertices[maxi(0,j-1)*(GRID+1)+i]
+			var d:=vertices[mini(GRID,j+1)*(GRID+1)+i]
+			normals.append((d-c).cross(b-a).normalized())
+	for j in range(GRID):
+		for i in range(GRID):
+			var a:=j*(GRID+1)+i
+			var b:=a+1
+			var d:=a+GRID+1
+			var e:=d+1
+			indices.append_array(PackedInt32Array([a,b,d,b,e,d]))
+	return {"vertices":vertices,"colors":colors,"normals":normals,"indices":indices}
+
+func _publish(key:Vector2i,data:Dictionary)->void:
+	if not requested.has(key) or resident.has(key) or resident.size()>=MAX_SECTORS:return
+	var began:=Time.get_ticks_usec()
+	var arrays:Array=[]
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=data.vertices
+	arrays[Mesh.ARRAY_COLOR]=data.colors
+	arrays[Mesh.ARRAY_NORMAL]=data.normals
+	arrays[Mesh.ARRAY_INDEX]=data.indices
+	var mesh:=ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	var holder:=MeshInstance3D.new()
+	holder.name="Horizon_%d_%d"%[key.x,key.y]
+	holder.mesh=mesh;holder.material_override=material
+	holder.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_position(holder,key)
+	add_child(holder)
+	resident[key]=holder
+	published+=1
+	max_upload_usec=maxi(max_upload_usec,Time.get_ticks_usec()-began)
+
+func _process(_delta:float)->void:
+	if world==null:return
+	if worker!=null:
+		if worker.is_alive():return
+		var data:Variant=worker.wait_to_finish()
+		worker=null
+		if data is Dictionary:_publish(worker_key,data)
+	# Maximum one mesh publication and one pure CPU preparation in a frame.
+	while not pending.is_empty():
+		var key:=pending.pop_front() as Vector2i
+		if not requested.has(key) or resident.has(key):continue
+		worker_key=key;worker=Thread.new()
+		var snapshot=world.render_snapshot()
+		if worker.start(_prepare.bind(snapshot,key))!=OK:worker=null
+		break
+
+func metrics()->Dictionary:
+	return {"render_window_km":render_window_km,"coarse_sector_m":SECTOR_M,"coarse_loaded":resident.size(),"coarse_requested":requested.size(),"coarse_pending":pending.size()+(1 if worker!=null else 0),"coarse_triangles":resident.size()*TRIANGLES_PER_SECTOR,"coarse_max_upload_usec":max_upload_usec,"coarse_evictions":evicted,"coarse_publications":published,"coarse_bounds_m":[sector_start.x*SECTOR_M,sector_start.y*SECTOR_M,(sector_end.x+1)*SECTOR_M,(sector_end.y+1)*SECTOR_M]}
+
+func _exit_tree()->void:
+	if worker!=null:
+		worker.wait_to_finish();worker=null

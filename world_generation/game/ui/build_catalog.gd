@@ -6,6 +6,10 @@ const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const Construction=preload("res://game/scripts/building_construction.gd")
 var build_toggle:Button
+var _v1_mode:=false
+var _v1_rows:Dictionary={}
+var _v1_error:=""
+
 var locked:Dictionary={}
 var requirements:Dictionary={}
 var progress_key:Array=[]
@@ -102,6 +106,24 @@ func _button(parent:Control,caption:String,action:Callable)->Button:
 	for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color"]:b.add_theme_color_override(state,Art.INK)
 	nav.append(b)
 	return b
+
+## The active V1 map explicitly opts into the roster. Legacy worlds retain
+## their historical gallery, while V1 uses only authoritative active IDs.
+func set_v1_mode(enabled:bool)->bool:
+	_v1_mode=enabled;_v1_rows.clear();_v1_error=""
+	if not enabled:return true
+	var doc:Variant=JSON.parse_string(FileAccess.get_file_as_string(Art.V1_ROSTER)) if FileAccess.file_exists(Art.V1_ROSTER) else null
+	if not doc is Dictionary or doc.get("schema")!=1 or not doc.get("buildings") is Array or doc.buildings.size()>256:
+		_v1_error="V1 construction roster unavailable";return false
+	var cards:Dictionary=Art.v1_index().get("cards",{})
+	for row in doc.buildings:
+		if not row is Dictionary or row.get("state")!="active":continue
+		if not row.get("id") is String or row.get("definition_id")!=row.id or not row.get("archetype_id") is String or _v1_rows.has(row.id) or not cards.has(row.id):
+			_v1_rows.clear();_v1_error="V1 build card or authoritative ID mismatch";return false
+		_v1_rows[row.id]=row.duplicate(true)
+	if _v1_rows.is_empty() or _v1_rows.size()!=cards.size():
+		_v1_rows.clear();_v1_error="V1 build card coverage incomplete";return false
+	return true
 
 func configure(parent:Control,owner:Control)->void:
 	workshop=owner
@@ -241,23 +263,40 @@ func _show_window()->void:
 		_active_tiles[i]=tile
 
 func _picture(d:Dictionary)->Texture2D:
-	var picture:=Art.exterior(d.cell) if d.has("cell") else Art.picture(d.id)
+	var picture:=Art.v1_picture(d.id) if _v1_mode else (Art.exterior(d.cell) if d.has("cell") else Art.picture(d.id))
 	return picture if picture!=null else Art.icon(Art.category(d))
 
 func _read_exteriors()->void:
-	if not exteriors.is_empty():return
-	var records:Array=JSON.parse_string(FileAccess.get_file_as_string(Art.INDEX))
+	if not exteriors.is_empty() or not Art.legacy_gallery_available():return
+	var records:Variant=JSON.parse_string(FileAccess.get_file_as_string(Art.INDEX))
+	if not records is Array or records.size()>Art.SHEET_COUNT*Art.CELLS_PER_PAGE:return
 	# Cell zero is the procedural dirt road's thumbnail, already in the registry.
+	var checked:Array=[]
 	for i in range(1,records.size()):
-		var r:Array=records[i]
-		exteriors.append({"id":r[0],"name":r[1],"gallery_group":r[2],"era":r[3],"cell":i,
+		var r:Variant=records[i]
+		if not r is Array or r.size()!=4 or not r[0] is String or not r[1] is String or not r[2] is String or not r[3] is String:return
+		checked.append({"id":r[0],"name":r[1],"gallery_group":r[2],"era":r[3],"cell":i,
 			"keywords":("%s %s %s %s"%r).to_lower()})
+	exteriors=checked
 
 func open()->void:
 	if not workshop._guard_binding():return
 	owner_revision=workshop._binding_revision;owner_id=workshop._authority.get_instance_id()
 	entries=workshop._authority.definitions()
-	_read_exteriors()
+	if _v1_mode:
+		exteriors.clear()
+		var active:Array=[]
+		for d in entries:
+			if not _v1_rows.has(d.id):continue
+			var row:Dictionary=_v1_rows[d.id]
+			# Manifest metadata augments presentation only. Costs and site
+			# approval always come from the existing construction owner.
+			if row.definition_id!=d.id or str(row.archetype_id)!=str(d.get("archetype_id",d.id)) or str(row.get("role",""))!=str(d.role):continue
+			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
+			active.append(d)
+		entries=active
+		if _v1_error.is_empty() and entries.size()!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+	else:_read_exteriors()
 	search.release_focus()
 	show();move_to_front();_layout();_refresh_access(true)
 
@@ -372,12 +411,13 @@ func _populate()->void:
 	for d in entries:
 		var kind:=Art.category(d)
 		if group!="All" and group!=kind:continue
-		var words:="%s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind]
+		var words:="%s %s %s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind,d.get("v1_biome",""),d.get("v1_archetype","")]
 		if d.id=="BLD-910003":words+=" clinic health"
 		if not query.is_empty() and not words.to_lower().contains(query):continue
 		if d.id==selection.get("id",""):chosen=matches.size()
 		matches.append(d)
 	for d in exteriors:
+		if _v1_mode:break
 		if group!="All" and group!=d.gallery_group:continue
 		if not query.is_empty() and not d.keywords.contains(query):continue
 		if d.id==selection.get("id",""):chosen=matches.size()
@@ -389,7 +429,7 @@ func _populate()->void:
 		_reveal.call_deferred(chosen,selection.id)
 	else:
 		workshop.site_preview_changed.emit({})
-		selection={};hero.texture=null;preview.disabled=true;preview.text="Preview site";info.text="No buildings found. Try another category or search."
+		selection={};hero.texture=null;preview.disabled=true;preview.text="Preview site";info.text=_v1_error if _v1_mode and not _v1_error.is_empty() else "No buildings found. Try another category or search."
 
 func _reveal(index:int,id:String)->void:
 	if not visible or selection.get("id","")!=id:return
@@ -416,14 +456,19 @@ func _select(index:int)->void:
 		info.text="\n".join(details)
 		return
 	preview.text="Survey range" if selection.survey_only else "Preview site"
-	preview.disabled=locked.has(selection.id) and progress_key[0]
-	if preview.disabled:preview.text="Locked"
+	preview.disabled=locked.has(selection.id) and (progress_key[0] or _v1_mode)
+	if preview.disabled:
+		preview.text="Locked";workshop.site_preview_changed.emit({})
 	info.scroll_to_line(0);_describe()
 
 func _describe()->void:
 	if selection.is_empty() or selection.has("cell") or not _valid_owner():return
 	var d:=selection
 	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
+	if _v1_mode:
+		if not _v1_error.is_empty():rows.append(_v1_error)
+		if not str(d.get("v1_biome","")).is_empty():rows.append("Exterior style · "+str(d.v1_biome))
+		if str(d.get("v1_archetype",d.id))!=d.id:rows.append("Shared housing rules · "+str(d.v1_archetype))
 	var radius:=int(Art.RANGES.get(d.id,0))
 	if radius>0:rows.append("Planning radius  %d m"%radius)
 	if d.survey_only:

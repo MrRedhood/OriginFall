@@ -14,6 +14,8 @@ import re
 import shutil
 import struct
 import subprocess
+from v1_stage_contract import (CORE_PATH, VARIANTS_PATH, CARDS_PATH, CITIZENS_PATH, GEOMETRY_PLAN_PATH, OVERLAY_PATHS,
+                               approved_card_pages, approved_legacy_additions, selected_assets, geometry_evidence_paths)
 
 MAX_SOURCE_BYTES = 360 * 1024**2  # bounded raw staged GLBs, not measured runtime RAM
 MAX_ASSET_PACKS = 220  # 178 projected exact checked packs (current 148 + 18 station + 12 juveniles); allow bounded additions, retain 360 MiB raw cap
@@ -87,7 +89,12 @@ def safe_rel(path):
         raise ValueError(f"Unsafe relative source path: {path}")
     return p
 
-def manifest_assets(project):
+def manifest_assets(project, content_tier="legacy"):
+    if content_tier == "v1":
+        selected, missing = selected_assets(project)
+        if missing:raise ValueError("V1 geometry is incomplete")
+        return selected
+
     assets = {}
     def add(repo_path, target, expected=None, size=None):
         rp = safe_rel(repo_path)
@@ -200,7 +207,16 @@ def manifest_assets(project):
         add(lod["repo_path"], target, lod["sha256"], lod["bytes"])
     if len(adults) != 6:
         raise ValueError("Review changed adult population asset budget")
-    if len(assets) > MAX_ASSET_PACKS:
+    # Keep old sources untouched. New V1 housing preview recipes and V1 citizen
+    # registry may also be used by the desktop/legacy developer stage; distinct
+    # targets avoid replacing canonical recovery meshes there.
+    extras = approved_legacy_additions(project)
+    for row in extras:
+        previous = assets.get(row["target"])
+        if previous and previous != row:
+            raise ValueError("Conflicting V1 visual pack in legacy stage: "+row["target"])
+        assets[row["target"]] = row
+    if len(assets) > MAX_ASSET_PACKS + len(extras):
         raise ValueError("Asset pack budget exceeded; deliberate release review required")
     return sorted(assets.values(), key=lambda x: x["target"])
 
@@ -229,11 +245,18 @@ def prepare_exterior_import(dst):
         encoding="utf-8",
     )
 
-def source_paths(project):
+def source_paths(project, content_tier="legacy"):
     paths = [Path("project.godot"), Path("export_presets.cfg")]
-    if (project / "game/ui/colony_art.gd").is_file():
+    # V1 card atlases are individually hash-verified and capped to 1024.
+    for rel in (CORE_PATH,VARIANTS_PATH,CARDS_PATH,CITIZENS_PATH,*OVERLAY_PATHS):
+        if (project/rel).is_file():paths.append(rel)
+    paths.extend(approved_card_pages(project))
+    if content_tier == "v1" and (not (project/CORE_PATH).is_file() or not (project/CARDS_PATH).is_file()):
+        raise ValueError("V1 export requires checked core roster and build cards")
+    if content_tier != "v1" and (project / "game/ui/colony_art.gd").is_file():
         paths.append(Path("game/ui/buildings.webp"))
-    if (project / "game/data/exterior_previews.json").is_file():
+    if content_tier != "v1" and (project / "game/data/exterior_previews.json").is_file():
+        paths.append(Path("game/data/exterior_previews.json"))
         pages = [Path(f"game/ui/exteriors_{i:02}.webp") for i in range(32)]
         if sum((project / page).stat().st_size for page in pages) > 6 * 1024**2:
             raise ValueError("Building preview sheets exceed the 6 MiB budget")
@@ -306,6 +329,9 @@ def main():
     ap.add_argument("--source-commit", help="Exact git source commit; mandatory for reproducible CI")
     ap.add_argument("--output", type=Path)
     ap.add_argument("--manifest-only", action="store_true", help="Print exact git sparse-checkout patterns")
+    ap.add_argument("--content-tier", choices=("legacy","v1"), default="legacy",
+                    help="V1 isolated roster export applies verified geometry and image derivatives; legacy keeps exact original runtime packs")
+    ap.add_argument("--geometry-root",type=Path,help="Separate generated V1 geometry output root; all files must match committed overlay hashes exactly")
     ap.add_argument("--from-staged", action="store_true", help="Use local verified already-staged packs, not repo sources")
     ap.add_argument("--extra-natural-dir", type=Path, help="Local missing natural pack cache, only known bound filenames")
     args = ap.parse_args()
@@ -313,11 +339,14 @@ def main():
         ap.error("--source-commit requires a full Git SHA")
     root = args.repo_root.resolve()
     project = (args.source_project or root / "world_generation").resolve()
-    assets = manifest_assets(project)
+    if args.geometry_root and args.content_tier!="v1":
+        raise ValueError("Generated geometry root is only valid for the isolated V1 stage")
+    geometry_root=args.geometry_root.resolve() if args.geometry_root else root
+    assets = manifest_assets(project, args.content_tier)
     icons = manifest_icons(project)
     if args.manifest_only:
         # Initial workflow sparse checkout already includes exact runtime source/data dirs.
-        for pattern in sorted({"/" + x["repo_path"] for x in assets+icons}):
+        for pattern in sorted({"/" + x["repo_path"] for x in assets+icons} | ({"/"+x["geometry_repo_path"] for x in assets if x.get("geometry_repo_path")} if not args.geometry_root else set()) | ({"/"+p for p in geometry_evidence_paths(project)} if args.content_tier=="v1" else set())):
             print(pattern)
         return
     if not args.output:
@@ -327,7 +356,9 @@ def main():
         raise FileExistsError("Export stage directory must be new; will not overwrite")
     if dest.is_relative_to(project):
         raise ValueError("Use isolated export staging directory, outside source project")
-    paths = source_paths(project)
+    if args.content_tier == "v1" and args.from_staged:
+        raise ValueError("V1 derivatives require canonical source inputs, not a prior stage")
+    paths = source_paths(project,args.content_tier)
     # Local fixture may use build config from this tool's own isolated source;
     # actual CI has the same committed files in the checked source project.
     config_root=Path(__file__).resolve().parents[1]
@@ -354,6 +385,7 @@ def main():
     if data_size > MAX_DATA_BYTES:
         raise ValueError("Runtime data budget exceeded")
     src_total = 0
+    geometry_total = 0
     icon_total=0
     for item in assets+icons:
         if args.from_staged:
@@ -378,19 +410,52 @@ def main():
         item["actual_sha256"] = digest
         item["actual_bytes"] = src.stat().st_size
         item["_src"] = src
+        if item.get("geometry_repo_path"):
+            geometry = geometry_root / item["geometry_repo_path"]
+            if not geometry.resolve().is_relative_to(geometry_root) or geometry.is_symlink() or not geometry.is_file():
+                raise ValueError("Missing or unsafe checked geometry derivative: "+str(geometry))
+            verify_glb(geometry)
+            if geometry.stat().st_size != item["geometry_bytes"] or sha256(geometry) != item["geometry_sha256"]:
+                raise ValueError("Checked geometry derivative SHA/size mismatch: "+str(geometry))
+            item["_geometry"] = geometry
         if item in icons:icon_total += src.stat().st_size
-        else:src_total += src.stat().st_size
+        else:
+            src_total += src.stat().st_size
+            geometry_total += item.get("geometry_bytes",src.stat().st_size)
     if icon_total>MAX_ICON_BYTES:raise ValueError("Icon source budget exceeded")
-    if src_total > MAX_SOURCE_BYTES:
-        raise ValueError(f"Asset source size exceeds deliberate preview cap: {src_total}")
+    if src_total > MAX_SOURCE_BYTES or geometry_total > MAX_SOURCE_BYTES:
+        raise ValueError(f"Asset source/geometry size exceeds deliberate preview cap: {src_total}/{geometry_total}")
     verified_blobs={}
     if args.source_commit and not args.from_staged:
         if overrides:
             raise ValueError("Exact repository build cannot substitute uncommitted export harness files")
         files={str((project/rel).relative_to(root)):project/rel for rel in paths}
         files.update({item["repo_path"]:Path(item["_src"]) for item in assets+icons})
+        if not args.geometry_root:
+            files.update({item["geometry_repo_path"]:Path(item["_geometry"]) for item in assets if "_geometry" in item})
+        elif args.content_tier=="v1":
+            # Exact Git source inputs for generated geometry: the approved
+            # committed plan/evidence and driver files are checked even though
+            # none are copied into runtime/export.
+            plan=project/GEOMETRY_PLAN_PATH
+            if not plan.is_file():raise ValueError("Generated V1 geometry requires checked build plan")
+            files[str(plan.relative_to(root))]=plan
+            files.update({p:root/p for p in geometry_evidence_paths(project)})
+            for p in ("world_generation/tools/generate_v1_geometry.py",
+                      "world_generation/tools/v1_glb_geometry.py",
+                      "world_generation/tools/optimize_v1_lods_blender.py",
+                      "world_generation/tools/normalize_v1_building_pivots.py",
+                      "assets/authoring/citizens/v1_lowpoly/build.py"):
+                files[p]=root/p
         verified_blobs=verify_git_snapshot(root,args.source_commit,files)
-    report = {"schema": 1, "source_commit":args.source_commit, "source_git_verification":"verified_exact_commit" if verified_blobs else "external_verification_required" if args.source_commit else "local_uncommitted_stage", "verified_git_blob_count":len(verified_blobs), "asset_packs": [], "icon_atlases": [], "runtime_sources": [], "raw_glb_bytes": src_total, "runtime_data_bytes": data_size,"icon_bytes":icon_total}
+    report = {"schema": 1, "content_tier":args.content_tier, "source_commit":args.source_commit, "source_git_verification":"verified_exact_commit" if verified_blobs else "external_verification_required" if args.source_commit else "local_uncommitted_stage", "verified_git_blob_count":len(verified_blobs), "asset_packs": [], "icon_atlases": [], "runtime_sources": [], "raw_glb_bytes": src_total, "runtime_data_bytes": data_size,"icon_bytes":icon_total}
+    if args.content_tier == "v1":
+        report["source_raw_glb_bytes"]=src_total
+        report["geometry_raw_glb_bytes"]=geometry_total
+        report["raw_glb_bytes"]=0
+        report["texture_derivative_receipts"]=[]
+        report["staged_runtime_derivatives"]=True
+        report["geometry_provenance"]="generated_hash_verified_against_overlay" if args.geometry_root else "committed_derivative_blob"
     dest.mkdir(parents=True)
     for rel in paths:
         dst = dest / rel
@@ -401,24 +466,66 @@ def main():
             oid=verified_blobs[str((project/rel).relative_to(root))]
             if git_blob_sha1(dst)!=oid:raise ValueError("Staged runtime source changed: "+str(rel))
             row["verified_git_blob_sha1"]=oid
-        if re.fullmatch(r"game/ui/exteriors_[0-9]{2}\.webp", rel.as_posix()):
+        if re.fullmatch(r"game/ui/(?:exteriors|v1_build_cards)_[0-9]{2}\.webp", rel.as_posix()):
             prepare_exterior_import(dst)
         report["runtime_sources"].append(row)
     for item in assets+icons:
         dst = dest / item["target"]
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(item.pop("_src"), dst)
+        canonical = item.pop("_src")
+        geometry = item.pop("_geometry",canonical)
+        if args.content_tier == "v1" and item not in icons:
+            # Canonical source identity is separate from derivative-stage identity.
+            # Derivative only replaces embedded image ranges, verifying every
+            # other bufferView byte and glTF non-image record against geometry.
+            from prepare_v1_glb_textures import transform_file
+            receipt=transform_file(geometry,dst,item["repo_path"])
+            if receipt["source_sha256"]!=item.get("geometry_sha256",item["actual_sha256"]):
+                raise ValueError("Texture derivative input digest mismatch")
+            item["canonical_sha256"]=item["actual_sha256"]
+            item["canonical_bytes"]=item["actual_bytes"]
+            item["texture_input_sha256"]=receipt["source_sha256"]
+            item["actual_sha256"]=receipt["derivative_sha256"]
+            item["actual_bytes"]=dst.stat().st_size
+            report["raw_glb_bytes"]+=item["actual_bytes"]
+            report["texture_derivative_receipts"].append({"target":item["target"],"repo_path":item["repo_path"],**receipt})
+        else:
+            shutil.copy2(canonical,dst)
         if sha256(dst) != item["actual_sha256"]:
             raise ValueError(f"Asset copy failed integrity check: {dst}")
         if verified_blobs:
             oid=verified_blobs[item["repo_path"]]
-            if git_blob_sha1(dst)!=oid:raise ValueError("Staged runtime pack changed: "+item["repo_path"])
+            if args.content_tier=="v1" and item not in icons:
+                if git_blob_sha1(canonical)!=oid:
+                    raise ValueError("Canonical V1 source changed: "+item["repo_path"])
+                if item.get("geometry_repo_path"):
+                    if args.geometry_root:
+                        if geometry.stat().st_size!=item["geometry_bytes"] or sha256(geometry)!=item["geometry_sha256"]:
+                            raise ValueError("Generated geometry changed after overlay verification")
+                        item["generated_geometry_matches_committed_sha256"]=True
+                    else:
+                        gid=verified_blobs[item["geometry_repo_path"]]
+                        if git_blob_sha1(geometry)!=gid:
+                            raise ValueError("V1 geometry source changed: "+item["geometry_repo_path"])
+                        item["verified_geometry_git_blob_sha1"]=gid
+            elif git_blob_sha1(dst)!=oid:
+                raise ValueError("Staged runtime pack changed: "+item["repo_path"])
             item["verified_git_blob_sha1"]=oid
         report["icon_atlases" if item in icons else "asset_packs"].append(item)
+    if args.content_tier=="v1":
+        from prepare_v1_icon_atlases import repack_oversize
+        report["v1_icon_atlas_derivatives"]=repack_oversize(dest,report)
+        if report["icon_bytes"]>MAX_ICON_BYTES or report["runtime_data_bytes"]>MAX_DATA_BYTES:
+            raise ValueError("V1 icon derivative/data budget exceeded")
     # Add an observational probe in the export stage only. Actual preview main scene
     # runs unchanged; no auto gameplay, stock grants, remote connection or UI automation.
     config = dest / "project.godot"
     settings = config.read_text(encoding="utf-8")
+    if args.content_tier=="v1":
+        if re.search(r"^config/v1_content_tier=",settings,re.MULTILINE):
+            settings=re.sub(r"^config/v1_content_tier=.*$",'config/v1_content_tier="v1"',settings,flags=re.MULTILINE)
+        else:
+            settings=settings.replace("[application]\n",'[application]\nconfig/v1_content_tier="v1"\n',1)
     if not re.search(r"^config/icon=", settings, re.MULTILINE):
         settings=settings.replace("[application]\n", '[application]\nconfig/icon="res://game/ui/preview_icon.svg"\n', 1)
     if '[autoload]' in settings:
@@ -438,7 +545,7 @@ def main():
     report["export_project_sha256"] = sha256(config)
     report_path = dest.parent / (dest.name + ".manifest.json")
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("ANDROID_STAGE_OK", len(assets), "exact packs", src_total, "raw GLB bytes", len(paths), "runtime files", data_size, "data bytes",len(icons),"icon atlases",icon_total,"icon bytes",len(verified_blobs),"verified Git blobs")
+    print("ANDROID_STAGE_OK", len(assets), args.content_tier, "packs", report["raw_glb_bytes"], "raw staged GLB bytes", len(paths), "runtime files", data_size, "data bytes",len(icons),"icon atlases",icon_total,"icon bytes",len(verified_blobs),"verified Git blobs")
 
 if __name__ == "__main__":
     main()

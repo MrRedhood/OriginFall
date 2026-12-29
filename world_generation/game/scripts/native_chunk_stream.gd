@@ -46,9 +46,14 @@ func bind(root:Node3D,session:Session,origin:Vector2i)->void:
 	if _mesh==null:
 		_mesh=PlaneMesh.new();_mesh.size=Vector2(CHUNK_M,CHUNK_M)
 	if _detail==null:
-		var image:=DetailTexture.get_image()
-		if not image.has_mipmaps():image.generate_mipmaps()
-		_detail=ImageTexture.create_from_image(image)
+		_detail=DetailTexture
+		# The staged Android texture already has actual ETC2+mipmaps. Avoid
+		# materializing a second image on the low-memory native path.
+		if not OS.has_feature("android") and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1":
+			var image:=DetailTexture.get_image()
+			if image!=null and not image.has_mipmaps():
+				if not image.is_compressed() or image.decompress()==OK:
+					if image.generate_mipmaps()==OK:_detail=ImageTexture.create_from_image(image)
 
 static func valid_chunk(c:Vector2i)->bool:
 	return c.x>=-CHUNK_LIMIT and c.x<CHUNK_LIMIT and c.y>=-CHUNK_LIMIT and c.y<CHUNK_LIMIT

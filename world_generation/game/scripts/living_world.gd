@@ -3,6 +3,8 @@ extends Node3D
 ## render-only animation presenter. No OriginAI or cloud dependency.
 signal vegetation_changed(ids:Array)
 const Ecology=preload("res://game/scripts/animal_ecology.gd")
+const V1Roster=preload("res://game/scripts/v1_roster_policy.gd")
+const V1FaunaLOD=preload("res://game/scripts/v1_fauna_lod_policy.gd")
 const PlantEcology=preload("res://plant_ecology.gd")
 const PlantVisual=preload("res://vegetation_state.gd")
 const Presenter=preload("res://game/scripts/animal_animation_presenter.gd")
@@ -23,6 +25,7 @@ var tick_target:=0
 var time_debt:=0.0
 var game_speed:=8.0
 var visual_seconds:=0.0
+var _virtual_view_zoom:=260.0
 var actor_snapshots:Array[Dictionary]=[]
 var displays:Dictionary={}
 var display_tracks:Dictionary={}
@@ -52,8 +55,12 @@ var close_inspection_id:=""
 var close_inspection_focus:=Vector2.ZERO
 const CLOSE_INSPECTION_DISTANCE_M:=45.0
 
+func set_virtual_view_zoom(value:float)->void:
+	# Scene/camera input only; never triggers ecology or changes the clock.
+	if is_finite(value) and value>0.0:_virtual_view_zoom=clampf(value,35.0,16000.0)
+
 func set_close_inspection(id:String,focus:Vector2)->void:
-	close_inspection_id=id if focus.is_finite() else ""
+	close_inspection_id=id if focus.is_finite() and not V1Roster.applies(world) else ""
 	close_inspection_focus=focus
 	# Only the currently published representative can be eligible. This is
 	# a display position, never an ecology query during materialization.
@@ -280,6 +287,7 @@ func _present(delta:float)->void:
 	var visual_paused:bool=game_speed<=0.0 or calendar_busy
 	var focus_xy:Array=world.local_xy(focus_lat,focus_lon)
 	var visual_center:=Vector2(float(focus_xy[0]),float(focus_xy[1]))
+	var v1_lod:bool=V1Roster.applies(world) and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
 	for actor in actor_snapshots:
 		desired[actor.id]=true
 		var next:Vector3=actor.render_position
@@ -298,17 +306,20 @@ func _present(delta:float)->void:
 		var heading:float=float(track.bearing)
 		var in_motion:bool=track.in_motion
 		if actor.id==close_inspection_id and Vector2(drawn.x,drawn.z).distance_to(close_inspection_focus)>CLOSE_INSPECTION_DISTANCE_M:presenter.set_close_inspection("")
-		var want_near:=Vector2(drawn.x,drawn.z).distance_to(visual_center)<230.0
 		var previous:Variant=_visual_receipts.get(actor.id)
+		var prior_detail:String=str(previous.get("detail","")) if previous is Dictionary else ""
+		var distance:=Vector2(drawn.x,drawn.z).distance_to(visual_center)
+		var detail:String=V1FaunaLOD.choose(v1_lod,_virtual_view_zoom,distance,prior_detail)
+		var want_near:bool=detail=="near"
 		# AnimationPlayer continues to advance its own authored clip. Skip
 		# only repeated identical transform/resolution writes, not the render
 		# interpolation or any biological tick. An active close inspection
 		# always follows the original replacement/async loading path.
-		if close_inspection_id.is_empty() and previous!=null and previous.publication==_visual_publication and previous.position==drawn and previous.bearing==heading and previous.want_near==want_near and previous.paused==visual_paused and previous.in_motion==in_motion and presenter.retains_normal_visual(actor.id,want_near,previous.token):
+		if close_inspection_id.is_empty() and previous!=null and previous.publication==_visual_publication and previous.position==drawn and previous.bearing==heading and previous.want_near==want_near and previous.get("detail","near" if want_near else "far")==detail and previous.paused==visual_paused and previous.in_motion==in_motion and presenter.retains_normal_visual(actor.id,want_near,previous.token):
 			visual_reuses+=1
 			continue
 		var snap:Dictionary=actor.duplicate()
-		snap.visual_detail="near" if want_near else "far"
+		snap.visual_detail=detail
 		snap.visual_paused=visual_paused
 		snap.visual_in_motion=in_motion
 		visual_applications+=1
@@ -317,7 +328,7 @@ func _present(delta:float)->void:
 			visual_retry_after[actor.id]=visual_seconds+(0.12 if presenter.get_last_error().begins_with("Preparing") else 2.0)
 		else:
 			visual_retry_after.erase(actor.id)
-			_visual_receipts[actor.id]={"publication":_visual_publication,"position":drawn,"bearing":heading,"want_near":want_near,"paused":visual_paused,"in_motion":in_motion,"token":presenter.normal_visual_token(actor.id)}
+			_visual_receipts[actor.id]={"publication":_visual_publication,"position":drawn,"bearing":heading,"want_near":want_near,"detail":detail,"paused":visual_paused,"in_motion":in_motion,"token":presenter.normal_visual_token(actor.id)}
 	for id in visual_retry_after.keys():
 		if not desired.has(id):visual_retry_after.erase(id)
 	for id in displays.keys():

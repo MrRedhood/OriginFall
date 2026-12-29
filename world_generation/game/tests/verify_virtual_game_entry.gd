@@ -1,0 +1,182 @@
+extends SceneTree
+const C=preload("res://game/scripts/virtual_world_coordinates.gd")
+const V=preload("res://game/scripts/virtual_world.gd")
+const Menu=preload("res://game/ui/world_menu_controller.tscn")
+const Workshop=preload("res://game/scripts/independent_session.gd")
+const SEED: int = -2026122917
+var checks:=0
+var failures:=0
+var citizen_measurements:Dictionary={}
+
+func check(ok:bool,label:String)->void:
+	checks+=1
+	if not ok:failures+=1;printerr("FAIL: "+label)
+
+func wait_for(condition:Callable,timeout_msec:int=30000)->bool:
+	var until:=Time.get_ticks_msec()+timeout_msec
+	while not condition.call() and Time.get_ticks_msec()<until:
+		await create_timer(.025).timeout
+	return condition.call()
+
+func _initialize()->void:
+	call_deferred("run")
+
+func run()->void:
+	root.size=Vector2i(960,600)
+	var controller:=Menu.instantiate()
+	root.add_child(controller)
+	await process_frame
+	controller.menu.show_play()
+	controller.menu.seed_editor.text=str(SEED)
+	if controller.storage.save_exists(SEED):
+		printerr("Test seed already exists, will not modify it");quit(1);return
+	controller.menu._start_new()
+	var scene=controller.world
+	check(scene!=null,"actual menu Start New opens world")
+	if scene==null:quit(1);return
+	check(await wait_for(func():return scene.worker==null and scene.world is V and scene.workshop!=null and scene.workshop.ready,45000),"new active virtual world and existing workshop ready")
+	if not scene.world is V or scene.workshop==null or not scene.workshop.ready:
+		controller.queue_free();await process_frame;quit(1);return
+	check(scene.map.is_virtual_world and scene.map.texture.get_size()==Vector2(256,256),"new square navigation map; no planet atlas")
+	check(scene.world.atlas.size()<128 and not scene.atlas_panel.catalog.is_bound(),"legacy atlas not prepared")
+	check(scene.hud_layout._map_button.text=="World map","mobile map label")
+	check(scene.render_window_km==12 and scene.virtual_horizon.requested.size()==36,"default hard bounded render window")
+	check(scene.camp_picker!=null and scene.workshop.camp==null,"real camp placement flow, not a disconnected map demo")
+	if scene.virtual_benchmark!=null and scene.virtual_benchmark.has_method("set_interaction_enabled"):
+		check(not scene.virtual_benchmark.visible,"benchmark cannot intercept unconfirmed camp placement")
+	check(await wait_for(func():return scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.chunks.size()==scene.needed_cells.size() and scene.virtual_horizon.resident.size()==36,60000),"complete near and 12km coarse terrain, legal initial camp")
+	if scene.camp_picker==null or scene.camp_picker.confirm.disabled:
+		controller.queue_free();await process_frame;quit(1);return
+	var original_origin:Vector2i=scene.world.origin_chunk
+	var absolute_nodes:Dictionary={}
+	for key in scene.chunks:
+		absolute_nodes[original_origin+key]=scene.chunks[key].get_instance_id()
+	var start_target:Vector3=scene.target
+	scene.target.x=530.0
+	scene._camera_input_dirty=true
+	scene._flush_camera_input()
+	check(scene.virtual_rebases==1 and scene.world.origin_chunk!=original_origin and absf(scene.target.x)<128.0,"actual camera pan performs integer origin shift")
+	var expected_x:=original_origin.x*128.0+530.0
+	var actual_x:float=scene.world.origin_chunk.x*128.0+scene.target.x
+	check(absf(expected_x-actual_x)<.001,"world camera position conserved")
+	var retained:=0
+	for key in scene.chunks:
+		var abs_key:Vector2i=scene.world.origin_chunk+key
+		if absolute_nodes.get(abs_key,-1)==scene.chunks[key].get_instance_id():retained+=1
+	check(retained>0,"pan/rebase retains overlapping existing detailed mesh nodes")
+	# Restore the exact legal camp preview selected by the actual site rules.
+	scene._reset_camp_site()
+	await process_frame
+	check(await wait_for(func():return not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty() and scene.chunks.has(Vector2i(floori(scene.target.x/128),floori(scene.target.z/128))),45000),"real legal camp remains placeable after rebase")
+	if scene.camp_picker.confirm.disabled:
+		controller.queue_free();await process_frame;quit(1);return
+	var chosen:Array=scene.world.geodesic(scene.world.anchor_lat,scene.world.anchor_lon,scene.target.x,-scene.target.z)
+	scene._place_camp()
+	check(scene.camp_picker==null and scene.workshop.camp!=null,"actual settlement established")
+	if scene.camp_picker!=null:printerr("Camp blocked: ",scene.camp_picker.hint.text," sync ",scene.workshop.synchronized(0)," clock ",scene.workshop.production.clock," inventory ",scene.workshop.production.inventory_snapshot())
+	if scene.workshop.camp==null:
+		controller.queue_free();await process_frame;quit(1);return
+	check(scene.workshop.camp.residents.size()==30 and scene.workshop.camp.point==chosen,"exact existing 30 settlers/camp location preserved")
+	check(scene.workshop.production.available("oak_branch")==54,"real earlier camp material shipment unchanged")
+	var cm:Array=scene.world.global_meters(chosen[0],chosen[1])
+	var region:=C.region(cm[0],cm[1])
+	var row:Dictionary=scene.virtual_regions.region_snapshot(region)
+	check(row.get("population",-1)==30 and row.get("stocks",{}).is_empty(),"actual regional camp population with no mirrored inventory")
+	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
+		check(scene._virtual_citizen_art_ready,"V1 actual stage provides every approved citizen derivative")
+		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty(),60000),"30 individually rendered V1 citizens arrived")
+		var near:Dictionary=scene.settler_view.v1_metrics()
+		citizen_measurements["near"]=near
+		check(near.v1_enabled and near.individual_actors==30 and near.individual_close<=4 and near.individual_triangles<=4*2200+26*650,"actual close/normal citizen triangle budget")
+		scene.zoom=420.0;scene._camera_input_dirty=true;scene._flush_camera_input()
+		check(await wait_for(func():return scene.settler_view.v1_metrics().crowd_instances==30 and scene.settler_view.actors.is_empty(),30000),"actual zoom-out swaps residents to crowd MultiMesh")
+		var crowd:Dictionary=scene.settler_view.v1_metrics()
+		citizen_measurements["crowd"]=crowd
+		check(crowd.crowd_triangles<=30*150 and crowd.crowd_buckets>0 and scene.workshop.camp.residents.size()==30,"crowd remains non-authoritative and within R2 budget")
+		scene.zoom=800.0;scene._camera_input_dirty=true;scene._flush_camera_input()
+		check(await wait_for(func():return scene.settler_view.actors.is_empty() and scene.settler_view.v1_metrics().crowd_instances==0,30000),"far zoom retires individual/crowd models")
+		check(is_instance_valid(scene.settler_view._v1_far_label) and scene.settler_view._v1_far_label.visible and scene.settler_view._v1_far_label.text=="30 residents","far overview marker is actual population")
+		scene.zoom=38.0;scene._camera_input_dirty=true;scene._flush_camera_input()
+		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view.v1_metrics().crowd_instances==0,30000),"R0/R1 rehydration after zoom back")
+	scene.living.game_speed=0.0
+	check(await wait_for(func():return scene.workshop.synchronized(scene._current_game_day()),30000),"existing workshop boundary")
+	scene.set_render_window_km(8)
+	await process_frame
+	await process_frame
+	check(scene.virtual_horizon.requested.size()==16 and scene.virtual_horizon.resident.size()<=16,"runtime 8km selection")
+	scene._toggle_map()
+	check(scene.map_open and scene.map.expanded and root.disable_3d and not scene.atlas_panel.visible,"new world map never opens legacy feature atlas")
+	if scene.virtual_benchmark!=null and scene.virtual_benchmark.has_method("set_interaction_enabled"):
+		check(not scene.virtual_benchmark.visible,"benchmark cannot intercept expanded map controls")
+	scene._toggle_map()
+	check(not root.disable_3d and not scene.map_open,"3D resumes without replacing world")
+	var far:=C.to_geo(999900.0,999900.0)
+	scene._jump(far[0],far[1])
+	scene.set_render_window_km(16)
+	await process_frame
+	await process_frame
+	check(scene.virtual_horizon.requested.size()==64,"runtime hard maximum 16km")
+	var bounds:Array=scene.virtual_horizon.metrics().coarse_bounds_m
+	check(bounds[2]==C.SIDE_M and bounds[3]==C.SIDE_M and bounds[2]-bounds[0]==16000.0,"far boundary exactly physical world edge")
+	check(scene.workshop.camp.residents.size()==30 and scene.workshop.production.available("oak_branch")==54,"camera jump cannot grant or delete citizens or stock")
+	scene._jump(chosen[0],chosen[1])
+	scene.set_render_window_km(12)
+	check(await wait_for(func():return scene.worker==null and scene.living.focus_job==null and scene.living.ready_for_life and scene.workshop.synchronized(scene._current_game_day()) and scene.virtual_horizon.resident.size()==36,60000),"settlement rehydrated in same game")
+	scene.living.request_days(1)
+	check(await wait_for(func():return scene._current_game_day()>=1 and scene.virtual_regions.day==scene._current_game_day() and scene.workshop.synchronized(scene._current_game_day()),90000),"coarse ledger and workshop advance to actual completed calendar day")
+	var before_stock:Dictionary=scene.workshop.production.inventory_snapshot()
+	var before:Dictionary=scene.snapshot_metrics()
+	check(before.detailed_chunks<=25 and before.coarse_loaded==36 and before.render_window_km==12,"benchmark actual chunk counters")
+	scene._queue_world_save()
+	var path:="user://originfall_world_%s.json"%SEED
+	check(await wait_for(func():return FileAccess.file_exists(path) and scene.workshop_save=="",60000),"actual atomic game save")
+	var saved:=Workshop._read_verified_payload(path)
+	check(saved.code=="payload" and saved.data.atlas==V.atlas_identity(SEED),"save identifies new virtual contract")
+	if saved.code=="payload":
+		var view:Dictionary=saved.data.view
+		check(not C.to_meters(view.virtual_position).is_empty() and str(view.virtual_region_state.seed)==str(SEED),"canonical coordinate and equation checkpoint persisted")
+		var malformed:Dictionary=saved.data.duplicate(true)
+		malformed.view.virtual_position.region_id=C.REGION_COUNT*C.REGION_COUNT-1
+		check(scene.workshop.load_snapshot(malformed).is_empty(),"tampered tuple rejected before applying save")
+	if saved.code!="payload":
+		controller.queue_free();await process_frame;quit(1);return
+	controller._return_to_menu()
+	await process_frame
+	controller._start_world(SEED,true)
+	var reopened=controller.world
+	check(await wait_for(func():return reopened!=null and reopened.worker==null and reopened.world is V and reopened.workshop!=null and reopened.workshop.camp!=null and reopened.workshop_save=="",90000),"menu restore reopens same virtual game")
+	if reopened!=null and reopened.workshop!=null and reopened.workshop.camp!=null:
+		reopened.living.game_speed=0.0
+		var restored_point:Array=reopened.workshop.camp.point
+		var distance:float=reopened.world.distance_m(restored_point[0],restored_point[1],chosen[0],chosen[1])
+		var restored_stock:Dictionary=reopened.workshop.production.inventory_snapshot()
+		check(distance<0.000001 and reopened.workshop.camp.residents.size()==30 and restored_stock==before_stock,"exact pre-save inventory and sub-micrometre restored camp coordinate")
+		if distance>=0.000001 or restored_stock!=before_stock:printerr("Restore mismatch: distance_m=",distance," before=",before_stock," after=",restored_stock)
+		check(reopened.virtual_regions.region_snapshot(region).get("population",-1)==30,"restored regional roster")
+		check(reopened.render_window_km==12,"restored render setting")
+		check(reopened.atlas_panel.catalog.is_bound()==false,"restore still avoids retired sphere atlas")
+	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
+		# A checksummed legacy metadata fixture must be protected, not
+		# interpreted as the new virtual world or overwritten.
+		controller._return_to_menu();await process_frame
+		const OLD_SEED:int=-2026122918
+		var old_path:="user://originfall_world_%s.json"%OLD_SEED
+		if not FileAccess.file_exists(old_path):
+			var payload:=JSON.stringify({"world_seed":str(OLD_SEED),"atlas":"archived-sphere"})
+			var F:=FileAccess.open(old_path,FileAccess.WRITE)
+			F.store_string(JSON.stringify({"payload":payload,"sha256":payload.sha256_text()}));F.close()
+			var original:=FileAccess.get_sha256(old_path)
+			controller._start_world(OLD_SEED,true)
+			var archived=controller.world
+			check(await wait_for(func():return archived.worker==null and archived.label.text.contains("full recovery build"),30000),"V1 explicitly directs archived save to recovery build")
+			check(FileAccess.get_sha256(old_path)==original and archived.world.atlas.is_empty(),"legacy save bytes protected, no implicit migration")
+			controller._return_to_menu();await process_frame
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(old_path))
+		else:check(false,"legacy test fixture collision; no existing save touched")
+	print("VIRTUAL_GAME_ENTRY_QA checks=",checks," failures=",failures," retained_detail_nodes=",retained," metrics=",JSON.stringify(before)," citizen_measurements=",JSON.stringify(citizen_measurements))
+	controller.queue_free()
+	await process_frame
+	# Only own newly-created test fixture files, never game/source content.
+	for name in [path,path+".prev","user://originfall_world_%s.menu.json"%SEED]:
+		if FileAccess.file_exists(name):DirAccess.remove_absolute(ProjectSettings.globalize_path(name))
+	quit(0 if failures==0 else 1)

@@ -1,0 +1,1885 @@
+{
+  "schema": 1,
+  "baseline": "fd578ad6116e1deff3721c3e2a64d5ede4eb6167",
+  "lods": [
+    {
+      "path": "assets/runtime/fauna/Beaver_mobile.glb",
+      "ids": [
+        "FAU-000033"
+      ],
+      "budget": 150,
+      "sha256": "77f86ffdb748ba38db872ce15bcd4d9827c296f530aea6b2fb160b4540c762da",
+      "source_bytes": 1945836
+    },
+    {
+      "path": "assets/runtime/fauna/Brown_Bear_mobile.glb",
+      "ids": [
+        "FAU-000008"
+      ],
+      "budget": 150,
+      "sha256": "2f83c865c2f5c3a33d5fa3a3476486f64a5750482446c830d02ca82af57058dd",
+      "source_bytes": 1776632
+    },
+    {
+      "path": "assets/runtime/fauna/CattleCalf_mobile.glb",
+      "ids": [
+        "JUV-PAN-000026"
+      ],
+      "budget": 150,
+      "sha256": "aeec427b8a42afe1f0cd37de7c0d3687729455c5d3b79d00b210dfdea7d7c97a",
+      "source_bytes": 1822088
+    },
+    {
+      "path": "assets/runtime/fauna/Cattle_Refined_mobile.glb",
+      "ids": [
+        "PAN-000026"
+      ],
+      "budget": 150,
+      "sha256": "5c980fb1d1925627f799b771b2b82229ae71c368c74f740f5abac51ef687f8a6",
+      "source_bytes": 1740832
+    },
+    {
+      "path": "assets/runtime/fauna/Deer_mobile.glb",
+      "ids": [
+        "FAU-000030"
+      ],
+      "budget": 150,
+      "sha256": "bf5b568a8f2a2098973f2699c2b6542aa1db5cfb783978b6ccf8b3072b84a34d",
+      "source_bytes": 1798780
+    },
+    {
+      "path": "assets/runtime/fauna/DomesticDog_Refined_mobile.glb",
+      "ids": [
+        "PAN-000049"
+      ],
+      "budget": 150,
+      "sha256": "8d485b25e40a5ec39fc11cc96ea5992d5ee4de91fd391b9cb7f3f2efb17cdebd",
+      "source_bytes": 1621332
+    },
+    {
+      "path": "assets/runtime/fauna/DomesticGoat_Refined_mobile.glb",
+      "ids": [
+        "PAN-000052"
+      ],
+      "budget": 150,
+      "sha256": "0444528d8002a18fe309c6f19cfdd969256afa0bca53f3d116eead60aab1c0ea",
+      "source_bytes": 1729468
+    },
+    {
+      "path": "assets/runtime/fauna/Foal_mobile.glb",
+      "ids": [
+        "JUV-PAN-000023"
+      ],
+      "budget": 150,
+      "sha256": "c41b8297f5268a97ec9d5c8e31adb0b8a341f0f03a9d487b9b4d5c3317517188",
+      "source_bytes": 1761164
+    },
+    {
+      "path": "assets/runtime/fauna/GoatKid_mobile.glb",
+      "ids": [
+        "JUV-PAN-000052"
+      ],
+      "budget": 150,
+      "sha256": "4e988597d62c2b393bdc661033e583b36c11c964fd0d2a354c0a802fc620841b",
+      "source_bytes": 1739980
+    },
+    {
+      "path": "assets/runtime/fauna/Grey_Wolf_mobile.glb",
+      "ids": [
+        "FAU-000006"
+      ],
+      "budget": 150,
+      "sha256": "fc58378e0bdd95f9fbce71d949de1c59dcb3b1e01df5a19e43492dbcdc6d1643",
+      "source_bytes": 1678996
+    },
+    {
+      "path": "assets/runtime/fauna/Horse_Refined_mobile.glb",
+      "ids": [
+        "PAN-000023"
+      ],
+      "budget": 150,
+      "sha256": "ff20eaa191bc40feed484f8651a6c4310f9b7f7013d3e0801e5b7e3ae1e24d85",
+      "source_bytes": 1674944
+    },
+    {
+      "path": "assets/runtime/fauna/JuvenileBoar_mobile.glb",
+      "ids": [
+        "PAN-000054"
+      ],
+      "budget": 150,
+      "sha256": "31762530f66fc8229af24c48b8f95d08cbd1cd5f06c0fc22f10e868dc5618e35",
+      "source_bytes": 1754000
+    },
+    {
+      "path": "assets/runtime/fauna/Lamb_mobile.glb",
+      "ids": [
+        "JUV-PAN-000051"
+      ],
+      "budget": 150,
+      "sha256": "6520fb30d59b85ff335928b5eef3ab0ec0dff611c548830660f0862ddae6a9b7",
+      "source_bytes": 1818740
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000001_Refined_mobile.glb",
+      "ids": [
+        "PAN-000001"
+      ],
+      "budget": 150,
+      "sha256": "0c9026818ab2f6d255230cf59eec2224ae5de33463737a9999c690f480ee4c19",
+      "source_bytes": 468360
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000002_Refined_mobile.glb",
+      "ids": [
+        "PAN-000002"
+      ],
+      "budget": 150,
+      "sha256": "ced6979d3fd45cc4f6b825127fa24f7b01d5bb2eaa9a89b60e7c2367a6672549",
+      "source_bytes": 505192
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000003_Refined_mobile.glb",
+      "ids": [
+        "PAN-000003"
+      ],
+      "budget": 150,
+      "sha256": "db5f54c181622c7b6367ac1b0ad43b026f2fedc783bd8ad20f187c427abcbfef",
+      "source_bytes": 459308
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000007_Refined_mobile.glb",
+      "ids": [
+        "PAN-000007"
+      ],
+      "budget": 150,
+      "sha256": "b3f1b14524109549694049127451c93591661ba583eaff749a8fbb0359b896a5",
+      "source_bytes": 498292
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000008_Refined_mobile.glb",
+      "ids": [
+        "PAN-000008"
+      ],
+      "budget": 150,
+      "sha256": "1770cc11f6a08ed00388acc35a35a518103920eedfb8a2f5707fb4e68505add4",
+      "source_bytes": 479012
+    },
+    {
+      "path": "assets/runtime/fauna/PAN-000013_Refined_mobile.glb",
+      "ids": [
+        "PAN-000013"
+      ],
+      "budget": 150,
+      "sha256": "fd32fca00bd0bbdd1c45223b2eb3f286adf046188ee38046fec2230c553d0b85",
+      "source_bytes": 497208
+    },
+    {
+      "path": "assets/runtime/fauna/Pig_Refined_mobile.glb",
+      "ids": [
+        "PAN-000053"
+      ],
+      "budget": 150,
+      "sha256": "8dc9369b7220097ba1cd08f7663aef9ab9cfbed16b49cd2f37974e56e1aa0733",
+      "source_bytes": 1758700
+    },
+    {
+      "path": "assets/runtime/fauna/Piglet_mobile.glb",
+      "ids": [
+        "JUV-PAN-000053"
+      ],
+      "budget": 150,
+      "sha256": "1c02bc74058354b5db0313fc3fb5783761309209e290843172049a1b45aab1e4",
+      "source_bytes": 1857228
+    },
+    {
+      "path": "assets/runtime/fauna/Puppy_mobile.glb",
+      "ids": [
+        "JUV-PAN-000049"
+      ],
+      "budget": 150,
+      "sha256": "c6fe2122363fc8d2e736034e2403ef3d871a3b45d996e0262f9573c05485f73d",
+      "source_bytes": 1766864
+    },
+    {
+      "path": "assets/runtime/fauna/Rabbit_mobile.glb",
+      "ids": [
+        "FAU-000031"
+      ],
+      "budget": 150,
+      "sha256": "d6dd03244ec6d668f0a8c00b1865e1fb69a78cdc6bc8f6fa6f6e59be8a60f25d",
+      "source_bytes": 1942708
+    },
+    {
+      "path": "assets/runtime/fauna/Red_Fox_mobile.glb",
+      "ids": [
+        "FAU-000007"
+      ],
+      "budget": 150,
+      "sha256": "a5cbe410833be59c3e62ef301770d0646fc2535903104a8c0a78aaf407af97ef",
+      "source_bytes": 1710696
+    },
+    {
+      "path": "assets/runtime/fauna/Sheep_Refined_mobile.glb",
+      "ids": [
+        "PAN-000051"
+      ],
+      "budget": 150,
+      "sha256": "ac1f578d13d500d4d88e33f8d102cd963ff9aa5896fd1a3aa0fce65fdbb2f4f8",
+      "source_bytes": 1929044
+    },
+    {
+      "path": "assets/runtime/fauna/WildBoar_mobile.glb",
+      "ids": [
+        "FAU-000029"
+      ],
+      "budget": 150,
+      "sha256": "037cfe07d630b9e2b3bde77bdc860a153fb6bea67cd2166aaa90d0eb2edc3b90",
+      "source_bytes": 1761788
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
+      "ids": [
+        "FAU-000092",
+        "FAU-000093",
+        "FAU-000095"
+      ],
+      "budget": 150,
+      "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
+      "source_bytes": 3442356
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
+      "ids": [
+        "FAU-000061"
+      ],
+      "budget": 150,
+      "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
+      "source_bytes": 2678820
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",
+      "ids": [
+        "JUV-FAU-000008"
+      ],
+      "budget": 150,
+      "sha256": "9b76dfeea6967e11c21ca2d4bfc3623be590120aba95775f2c7e61c97d73cb3b",
+      "source_bytes": 1671804
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Deer_juvenile.glb",
+      "ids": [
+        "JUV-FAU-000030"
+      ],
+      "budget": 150,
+      "sha256": "659f785d34be6f99dcdda46aca251a7d2ba211614f100de7850447681ea3a796",
+      "source_bytes": 1581928
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Grey_Wolf_juvenile.glb",
+      "ids": [
+        "JUV-FAU-000006"
+      ],
+      "budget": 150,
+      "sha256": "a36745d93c507a86c7adcf799ea9e949e9247be630cbca18be5f0a71bac31ddc",
+      "source_bytes": 1560140
+    },
+    {
+      "path": "assets/runtime/fauna/juveniles/Red_Fox_juvenile.glb",
+      "ids": [
+        "JUV-FAU-000007"
+      ],
+      "budget": 150,
+      "sha256": "6414ff462c5cc1815cc8e0ae0383468d7e13455f17df643db20b0f77fdfa657e",
+      "source_bytes": 1550632
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_Civilian_Farm_008.glb",
+      "ids": [
+        "VEH-000075",
+        "VEH-000078",
+        "VEH-000081"
+      ],
+      "budget": 200,
+      "sha256": "a4006cc32004d21fb54ad1f429ff0346c34a35d1562a7caa649c1a38ca43326a",
+      "source_bytes": 1270440
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_Civilian_Field_Rail_009.glb",
+      "ids": [
+        "VEH-000091"
+      ],
+      "budget": 200,
+      "sha256": "e22ab82b877c4c4b62ba28cb92b4bdce90b10d549c2e86c5323f16e7d17b08f1",
+      "source_bytes": 1244460
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+      "ids": [
+        "VEH-000065"
+      ],
+      "budget": 200,
+      "sha256": "cc39ba9b762a9e09447e4349f576925f96406e8244c0cc71e357389a07cb6f6e",
+      "source_bytes": 1267920
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+      "ids": [
+        "VEH-000059",
+        "VEH-000061",
+        "VEH-000063"
+      ],
+      "budget": 200,
+      "sha256": "a35c18a72e5d341dbb6922805e64354bace568ebcf3db7c70855b56938bda9a3",
+      "source_bytes": 1395420
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+      "ids": [
+        "VEH-000032"
+      ],
+      "budget": 200,
+      "sha256": "37ccc62340e57486850f06184a1b009c043c733ac8eb4474090438a465c88ba2",
+      "source_bytes": 1218808
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+      "ids": [
+        "VEH-000018",
+        "VEH-000020"
+      ],
+      "budget": 200,
+      "sha256": "9e3a4729ab7e7553146dac6f44aa451f0f776bdf2aff46c104cca5e92a6a2454",
+      "source_bytes": 1438952
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+      "ids": [
+        "VEH-000002",
+        "VEH-000004",
+        "VEH-000005",
+        "VEH-000006",
+        "VEH-000010"
+      ],
+      "budget": 200,
+      "sha256": "28e5f1ccd03ca04fa2a89cadfd15563653539c194a7ae479695ddc09f14f725a",
+      "source_bytes": 1202600
+    },
+    {
+      "path": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+      "ids": [
+        "VEH-000021",
+        "VEH-000026",
+        "VEH-000028",
+        "VEH-000030"
+      ],
+      "budget": 200,
+      "sha256": "dfca82b339616cd3927fbde53b0aed68a826eb78f1ad2e78c0049babadc16e10",
+      "source_bytes": 1308020
+    }
+  ],
+  "buildings": [
+    {
+      "repository_path": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
+      "model_ids": [
+        "BLD-001301",
+        "BLD-001302",
+        "BLD-001303",
+        "BLD-001304",
+        "BLD-001305",
+        "BLD-001306",
+        "BLD-001307",
+        "BLD-001308",
+        "BLD-001309",
+        "BLD-001310"
+      ],
+      "mesh_names": [
+        "BLD-001301_R0",
+        "BLD-001301_R1",
+        "BLD-001301_R2",
+        "BLD-001301_frame",
+        "BLD-001301_damaged",
+        "BLD-001302_R0",
+        "BLD-001302_R1",
+        "BLD-001302_R2",
+        "BLD-001302_frame",
+        "BLD-001302_damaged",
+        "BLD-001303_R0",
+        "BLD-001303_R1",
+        "BLD-001303_R2",
+        "BLD-001303_frame",
+        "BLD-001303_damaged",
+        "BLD-001304_R0",
+        "BLD-001304_R1",
+        "BLD-001304_R2",
+        "BLD-001304_frame",
+        "BLD-001304_damaged",
+        "BLD-001305_R0",
+        "BLD-001305_R1",
+        "BLD-001305_R2",
+        "BLD-001305_frame",
+        "BLD-001305_damaged",
+        "BLD-001306_R0",
+        "BLD-001306_R1",
+        "BLD-001306_R2",
+        "BLD-001306_frame",
+        "BLD-001306_damaged",
+        "BLD-001307_R0",
+        "BLD-001307_R1",
+        "BLD-001307_R2",
+        "BLD-001307_frame",
+        "BLD-001307_damaged",
+        "BLD-001308_R0",
+        "BLD-001308_R1",
+        "BLD-001308_R2",
+        "BLD-001308_frame",
+        "BLD-001308_damaged",
+        "BLD-001309_R0",
+        "BLD-001309_R1",
+        "BLD-001309_R2",
+        "BLD-001309_frame",
+        "BLD-001309_damaged",
+        "BLD-001310_R0",
+        "BLD-001310_R1",
+        "BLD-001310_R2",
+        "BLD-001310_frame",
+        "BLD-001310_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/adobe_courtyard_homes_131_manifest.json",
+        "assets/authoring/adobe_courtyard_homes_131.py"
+      ],
+      "sha256": "e9fdb1916bb1a561dd4959cd95a493ec2957f367d0a81122f89244fca01568ca",
+      "bytes": 2223700
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+      "model_ids": [
+        "BLD-001353"
+      ],
+      "mesh_names": [
+        "BLD-001353_R0",
+        "BLD-001353_R1",
+        "BLD-001353_R2",
+        "BLD-001353_frame",
+        "BLD-001353_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/alpine_stone_cottages_136_manifest.json"
+      ],
+      "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+      "bytes": 1843080
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "file": "Animal_Processing_009.glb",
+      "path": "res://game/building_assets/Animal_Processing_009.glb",
+      "sha256": "894e82090ae4591fbd17df055f99ab6264e839f03494d65086620a5ff8ccd2a0",
+      "git_blob_sha1": "ae8f31526d6a1cbb02f44ee5d2b3d9e0e3625d42",
+      "bytes": 2428728,
+      "model_ids": [
+        "BLD-000085"
+      ],
+      "mesh_names": [
+        "BLD-000085_R0",
+        "BLD-000085_R1",
+        "BLD-000085_R2",
+        "BLD-000085_damaged",
+        "BLD-000085_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/animal_processing_009_manifest.json",
+        "assets/authoring/animal_processing_009.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+      "file": "Applied_Research_Laboratories_093.glb",
+      "path": "res://game/building_assets/Applied_Research_Laboratories_093.glb",
+      "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+      "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a",
+      "bytes": 2230112,
+      "model_ids": [
+        "BLD-000928",
+        "BLD-000929"
+      ],
+      "mesh_names": [
+        "BLD-000928_R0",
+        "BLD-000928_R1",
+        "BLD-000928_R2",
+        "BLD-000928_damaged",
+        "BLD-000928_frame",
+        "BLD-000929_R0",
+        "BLD-000929_R1",
+        "BLD-000929_R2",
+        "BLD-000929_damaged",
+        "BLD-000929_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/applied_research_laboratories_093_manifest.json",
+        "assets/authoring/applied_research_laboratories_093.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+      "file": "Aquatic_Catch_Processing_Houses_064.glb",
+      "path": "res://game/building_assets/Aquatic_Catch_Processing_Houses_064.glb",
+      "sha256": "2c45380562b34ebc764ff53b520160a01503245275183b213a995651e201c754",
+      "git_blob_sha1": "1861a28cc1053451868f996c50d4bfd7f3ede7a2",
+      "bytes": 2784272,
+      "model_ids": [
+        "BLD-000631"
+      ],
+      "mesh_names": [
+        "BLD-000631_R0",
+        "BLD-000631_R1",
+        "BLD-000631_R2",
+        "BLD-000631_damaged",
+        "BLD-000631_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/aquatic_catch_processing_houses_064_manifest.json",
+        "assets/authoring/aquatic_catch_processing_houses_064.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "file": "Casting_Foundries_023.glb",
+      "path": "res://game/building_assets/Casting_Foundries_023.glb",
+      "sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027",
+      "git_blob_sha1": "51d0d882b96ed3d0fd7849d5a58e42c654ac5b6a",
+      "bytes": 2507296,
+      "model_ids": [
+        "BLD-000221",
+        "BLD-000223",
+        "BLD-000225"
+      ],
+      "mesh_names": [
+        "BLD-000221_R0",
+        "BLD-000221_R1",
+        "BLD-000221_R2",
+        "BLD-000221_damaged",
+        "BLD-000221_frame",
+        "BLD-000223_R0",
+        "BLD-000223_R1",
+        "BLD-000223_R2",
+        "BLD-000223_damaged",
+        "BLD-000223_frame",
+        "BLD-000225_R0",
+        "BLD-000225_R1",
+        "BLD-000225_R2",
+        "BLD-000225_damaged",
+        "BLD-000225_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/casting_foundries_023_manifest.json",
+        "assets/authoring/casting_foundries_023.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "file": "Crop_Baking_Houses_034.glb",
+      "path": "res://game/building_assets/Crop_Baking_Houses_034.glb",
+      "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+      "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8",
+      "bytes": 2405580,
+      "model_ids": [
+        "BLD-000331"
+      ],
+      "mesh_names": [
+        "BLD-000331_R0",
+        "BLD-000331_R1",
+        "BLD-000331_R2",
+        "BLD-000331_damaged",
+        "BLD-000331_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/crop_baking_houses_034_manifest.json",
+        "assets/authoring/crop_baking_houses_034.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "file": "Crop_Food_Packaging_Works_035.glb",
+      "path": "res://game/building_assets/Crop_Food_Packaging_Works_035.glb",
+      "sha256": "1aee814c29589f8b371a10410ec392d3323858abfe302942538f26b385f42afa",
+      "git_blob_sha1": "0fedbeaa8b7992e22b9d2e2fba83b8ab25c1ac43",
+      "bytes": 3063360,
+      "model_ids": [
+        "BLD-000341"
+      ],
+      "mesh_names": [
+        "BLD-000341_R0",
+        "BLD-000341_R1",
+        "BLD-000341_R2",
+        "BLD-000341_damaged",
+        "BLD-000341_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/crop_food_packaging_works_035_manifest.json",
+        "assets/authoring/crop_food_packaging_works_035.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "file": "Crop_Grinding_Mills_032.glb",
+      "path": "res://game/building_assets/Crop_Grinding_Mills_032.glb",
+      "sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+      "git_blob_sha1": "fde33be2818c172a63d11787cf5430264a1f0f30",
+      "bytes": 2512256,
+      "model_ids": [
+        "BLD-000311",
+        "BLD-000313",
+        "BLD-000314",
+        "BLD-000315",
+        "BLD-000317",
+        "BLD-000318",
+        "BLD-000319"
+      ],
+      "mesh_names": [
+        "BLD-000311_R0",
+        "BLD-000311_R1",
+        "BLD-000311_R2",
+        "BLD-000311_damaged",
+        "BLD-000311_frame",
+        "BLD-000313_R0",
+        "BLD-000313_R1",
+        "BLD-000313_R2",
+        "BLD-000313_damaged",
+        "BLD-000313_frame",
+        "BLD-000314_R0",
+        "BLD-000314_R1",
+        "BLD-000314_R2",
+        "BLD-000314_damaged",
+        "BLD-000314_frame",
+        "BLD-000315_R0",
+        "BLD-000315_R1",
+        "BLD-000315_R2",
+        "BLD-000315_damaged",
+        "BLD-000315_frame",
+        "BLD-000317_R0",
+        "BLD-000317_R1",
+        "BLD-000317_R2",
+        "BLD-000317_damaged",
+        "BLD-000317_frame",
+        "BLD-000318_R0",
+        "BLD-000318_R1",
+        "BLD-000318_R2",
+        "BLD-000318_damaged",
+        "BLD-000318_frame",
+        "BLD-000319_R0",
+        "BLD-000319_R1",
+        "BLD-000319_R2",
+        "BLD-000319_damaged",
+        "BLD-000319_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/crop_grinding_mills_032_manifest.json",
+        "assets/authoring/crop_grinding_mills_032.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "file": "Dairy_Food_011.glb",
+      "path": "res://game/building_assets/Dairy_Food_011.glb",
+      "sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079",
+      "git_blob_sha1": "4e2b0cff3284e933aa2791e20870fc68ec679ec2",
+      "bytes": 2829248,
+      "model_ids": [
+        "BLD-000103",
+        "BLD-000104",
+        "BLD-000106"
+      ],
+      "mesh_names": [
+        "BLD-000103_R0",
+        "BLD-000103_R1",
+        "BLD-000103_R2",
+        "BLD-000103_damaged",
+        "BLD-000103_frame",
+        "BLD-000104_R0",
+        "BLD-000104_R1",
+        "BLD-000104_R2",
+        "BLD-000104_damaged",
+        "BLD-000104_frame",
+        "BLD-000106_R0",
+        "BLD-000106_R1",
+        "BLD-000106_R2",
+        "BLD-000106_damaged",
+        "BLD-000106_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/dairy_food_011_manifest.json",
+        "assets/authoring/dairy_food_011.py"
+      ]
+    },
+    {
+      "file": "Dedicated_Campuses_001.glb",
+      "repository_path": "assets/runtime/buildings/Dedicated_Campuses_001.glb",
+      "path": "res://game/building_assets/Dedicated_Campuses_001.glb",
+      "model_ids": [
+        "BLD-910001",
+        "BLD-910002",
+        "BLD-910003",
+        "BLD-910004",
+        "BLD-910005",
+        "BLD-910006",
+        "BLD-910007",
+        "BLD-910008",
+        "BLD-910009",
+        "BLD-910010",
+        "BLD-910011",
+        "BLD-910012",
+        "BLD-910013",
+        "BLD-910014",
+        "BLD-910015"
+      ],
+      "mesh_names": [
+        "BLD-910001_R0",
+        "BLD-910001_R1",
+        "BLD-910001_R2",
+        "BLD-910001_frame",
+        "BLD-910001_damaged",
+        "BLD-910002_R0",
+        "BLD-910002_R1",
+        "BLD-910002_R2",
+        "BLD-910002_frame",
+        "BLD-910002_damaged",
+        "BLD-910003_R0",
+        "BLD-910003_R1",
+        "BLD-910003_R2",
+        "BLD-910003_frame",
+        "BLD-910003_damaged",
+        "BLD-910004_R0",
+        "BLD-910004_R1",
+        "BLD-910004_R2",
+        "BLD-910004_frame",
+        "BLD-910004_damaged",
+        "BLD-910005_R0",
+        "BLD-910005_R1",
+        "BLD-910005_R2",
+        "BLD-910005_frame",
+        "BLD-910005_damaged",
+        "BLD-910006_R0",
+        "BLD-910006_R1",
+        "BLD-910006_R2",
+        "BLD-910006_frame",
+        "BLD-910006_damaged",
+        "BLD-910007_R0",
+        "BLD-910007_R1",
+        "BLD-910007_R2",
+        "BLD-910007_frame",
+        "BLD-910007_damaged",
+        "BLD-910008_R0",
+        "BLD-910008_R1",
+        "BLD-910008_R2",
+        "BLD-910008_frame",
+        "BLD-910008_damaged",
+        "BLD-910009_R0",
+        "BLD-910009_R1",
+        "BLD-910009_R2",
+        "BLD-910009_frame",
+        "BLD-910009_damaged",
+        "BLD-910010_R0",
+        "BLD-910010_R1",
+        "BLD-910010_R2",
+        "BLD-910010_frame",
+        "BLD-910010_damaged",
+        "BLD-910011_R0",
+        "BLD-910011_R1",
+        "BLD-910011_R2",
+        "BLD-910011_frame",
+        "BLD-910011_damaged",
+        "BLD-910012_R0",
+        "BLD-910012_R1",
+        "BLD-910012_R2",
+        "BLD-910012_frame",
+        "BLD-910012_damaged",
+        "BLD-910013_R0",
+        "BLD-910013_R1",
+        "BLD-910013_R2",
+        "BLD-910013_frame",
+        "BLD-910013_damaged",
+        "BLD-910014_R0",
+        "BLD-910014_R1",
+        "BLD-910014_R2",
+        "BLD-910014_frame",
+        "BLD-910014_damaged",
+        "BLD-910015_R0",
+        "BLD-910015_R1",
+        "BLD-910015_R2",
+        "BLD-910015_frame",
+        "BLD-910015_damaged"
+      ],
+      "bytes": 6074376,
+      "sha256": "7a6ae8ca0430bbe5981a216a024cd720048f47974223a1a6b6e4334d9ed57c68"
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "file": "Early_Fishing_007.glb",
+      "path": "res://game/building_assets/Early_Fishing_007.glb",
+      "sha256": "eba83cb8df5d87e5d7f050c79ab827b48e62800fc2c2c014557aedbb8f4be617",
+      "git_blob_sha1": "c04aadd21f7ad69af57616b2916e8e5a8cd10847",
+      "bytes": 2338020,
+      "model_ids": [
+        "BLD-000064"
+      ],
+      "mesh_names": [
+        "BLD-000064_R0",
+        "BLD-000064_R1",
+        "BLD-000064_R2",
+        "BLD-000064_damaged",
+        "BLD-000064_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/early_fishing_007_manifest.json",
+        "assets/authoring/early_fishing_007.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "file": "Early_Housing_002.glb",
+      "path": "res://game/building_assets/Early_Housing_002.glb",
+      "sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+      "git_blob_sha1": "a512ac3581af5170524d23de9c86918b7fa4d829",
+      "bytes": 2951612,
+      "model_ids": [
+        "BLD-000011",
+        "BLD-000012",
+        "BLD-000013",
+        "BLD-000014",
+        "BLD-000015",
+        "BLD-000016",
+        "BLD-000017",
+        "BLD-000019"
+      ],
+      "mesh_names": [
+        "BLD-000011_R0",
+        "BLD-000011_R1",
+        "BLD-000011_R2",
+        "BLD-000011_damaged",
+        "BLD-000011_frame",
+        "BLD-000012_R0",
+        "BLD-000012_R1",
+        "BLD-000012_R2",
+        "BLD-000012_damaged",
+        "BLD-000012_frame",
+        "BLD-000013_R0",
+        "BLD-000013_R1",
+        "BLD-000013_R2",
+        "BLD-000013_damaged",
+        "BLD-000013_frame",
+        "BLD-000014_R0",
+        "BLD-000014_R1",
+        "BLD-000014_R2",
+        "BLD-000014_damaged",
+        "BLD-000014_frame",
+        "BLD-000015_R0",
+        "BLD-000015_R1",
+        "BLD-000015_R2",
+        "BLD-000015_damaged",
+        "BLD-000015_frame",
+        "BLD-000016_R0",
+        "BLD-000016_R1",
+        "BLD-000016_R2",
+        "BLD-000016_damaged",
+        "BLD-000016_frame",
+        "BLD-000017_R0",
+        "BLD-000017_R1",
+        "BLD-000017_R2",
+        "BLD-000017_damaged",
+        "BLD-000017_frame",
+        "BLD-000019_R0",
+        "BLD-000019_R1",
+        "BLD-000019_R2",
+        "BLD-000019_damaged",
+        "BLD-000019_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/early_housing_002_manifest.json",
+        "assets/authoring/early_housing_002.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Early_Water_008.glb",
+      "file": "Early_Water_008.glb",
+      "path": "res://game/building_assets/Early_Water_008.glb",
+      "sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+      "git_blob_sha1": "00d89e8695c7c8abcd51b840cc8a3b1c650790e1",
+      "bytes": 1996880,
+      "model_ids": [
+        "BLD-000075",
+        "BLD-000076",
+        "BLD-000077",
+        "BLD-000078"
+      ],
+      "mesh_names": [
+        "BLD-000075_R0",
+        "BLD-000075_R1",
+        "BLD-000075_R2",
+        "BLD-000075_damaged",
+        "BLD-000075_frame",
+        "BLD-000076_R0",
+        "BLD-000076_R1",
+        "BLD-000076_R2",
+        "BLD-000076_damaged",
+        "BLD-000076_frame",
+        "BLD-000077_R0",
+        "BLD-000077_R1",
+        "BLD-000077_R2",
+        "BLD-000077_damaged",
+        "BLD-000077_frame",
+        "BLD-000078_R0",
+        "BLD-000078_R1",
+        "BLD-000078_R2",
+        "BLD-000078_damaged",
+        "BLD-000078_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/early_water_008_manifest.json",
+        "assets/authoring/early_water_008.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+      "model_ids": [
+        "BLD-001513",
+        "BLD-001515",
+        "BLD-001518"
+      ],
+      "mesh_names": [
+        "BLD-001513_R0",
+        "BLD-001513_R1",
+        "BLD-001513_R2",
+        "BLD-001513_frame",
+        "BLD-001513_damaged",
+        "BLD-001515_R0",
+        "BLD-001515_R1",
+        "BLD-001515_R2",
+        "BLD-001515_frame",
+        "BLD-001515_damaged",
+        "BLD-001518_R0",
+        "BLD-001518_R1",
+        "BLD-001518_R2",
+        "BLD-001518_frame",
+        "BLD-001518_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/earth_block_cottages_152_manifest.json"
+      ],
+      "sha256": "8d9e744edf3074e029b32a4a0b8994e6d107577c96b9ab638b189f7bb9259b29",
+      "bytes": 2237560
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+      "file": "Fiber_Preparation_Houses_041.glb",
+      "path": "res://game/building_assets/Fiber_Preparation_Houses_041.glb",
+      "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+      "git_blob_sha1": "7a8ff0d531e1f52403499308a54135154a3d9055",
+      "bytes": 2644384,
+      "model_ids": [
+        "BLD-000405"
+      ],
+      "mesh_names": [
+        "BLD-000405_R0",
+        "BLD-000405_R1",
+        "BLD-000405_R2",
+        "BLD-000405_damaged",
+        "BLD-000405_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/fiber_preparation_houses_041_manifest.json",
+        "assets/authoring/fiber_preparation_houses_041.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+      "model_ids": [
+        "BLD-001297"
+      ],
+      "mesh_names": [
+        "BLD-001297_R0",
+        "BLD-001297_R1",
+        "BLD-001297_R2",
+        "BLD-001297_frame",
+        "BLD-001297_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/forest_edge_lodges_130_manifest.json",
+        "assets/authoring/forest_edge_lodges_130.py"
+      ],
+      "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+      "bytes": 2231756
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Forest_Gathering_013.glb",
+      "file": "Forest_Gathering_013.glb",
+      "path": "res://game/building_assets/Forest_Gathering_013.glb",
+      "bytes": 2350912,
+      "sha256": "56b2f410394f79eeb1b815dfdbfeac31aa2cac7a062098d92d718a8850c95129",
+      "git_blob_sha1": "aa228fb95204853a1894e303fb2126566ce5d9d2",
+      "model_ids": [
+        "BLD-000121",
+        "BLD-000130"
+      ],
+      "mesh_names": [
+        "BLD-000121_R0",
+        "BLD-000121_R1",
+        "BLD-000121_R2",
+        "BLD-000121_damaged",
+        "BLD-000121_frame",
+        "BLD-000130_R0",
+        "BLD-000130_R1",
+        "BLD-000130_R2",
+        "BLD-000130_damaged",
+        "BLD-000130_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/forest_gathering_013_manifest.json",
+        "assets/authoring/forest_gathering_013.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Forging_Workshops_024.glb",
+      "file": "Forging_Workshops_024.glb",
+      "path": "res://game/building_assets/Forging_Workshops_024.glb",
+      "sha256": "8b4aa7e47d442ff3dfe42b4efc025e4f5dd7aae81fe849bdd5c4d4580a702e74",
+      "git_blob_sha1": "d928f94c3eccb959af3bf11158f97e3cd4ce97ea",
+      "bytes": 2279832,
+      "model_ids": [
+        "BLD-000234",
+        "BLD-000235"
+      ],
+      "mesh_names": [
+        "BLD-000234_R0",
+        "BLD-000234_R1",
+        "BLD-000234_R2",
+        "BLD-000234_damaged",
+        "BLD-000234_frame",
+        "BLD-000235_R0",
+        "BLD-000235_R1",
+        "BLD-000235_R2",
+        "BLD-000235_damaged",
+        "BLD-000235_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/forging_workshops_024_manifest.json",
+        "assets/authoring/forging_workshops_024.py"
+      ]
+    },
+    {
+      "file": "Geological_Gathering_017.glb",
+      "repository_path": "assets/runtime/buildings/Geological_Gathering_017.glb",
+      "path": "res://game/building_assets/Geological_Gathering_017.glb",
+      "bytes": 2158172,
+      "sha256": "8d8f9e74e37b0932f59ebbcb4231236060f9bbaabae19411abba358c28966163",
+      "git_blob_sha1": "302ec08383635e2b2e8e3d69bb9118f1ac9a553d",
+      "model_ids": [
+        "BLD-000162"
+      ],
+      "mesh_names": [
+        "BLD-000162_R1",
+        "BLD-000162_R0",
+        "BLD-000162_R2",
+        "BLD-000162_frame",
+        "BLD-000162_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/geological_gathering_017_manifest.json",
+        "assets/authoring/geological_gathering_017.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Hide_Textiles_010.glb",
+      "file": "Hide_Textiles_010.glb",
+      "path": "res://game/building_assets/Hide_Textiles_010.glb",
+      "sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd",
+      "git_blob_sha1": "2784c453fdffbff33755c67d78421e9ac173840d",
+      "bytes": 2263932,
+      "model_ids": [
+        "BLD-000094",
+        "BLD-000095",
+        "BLD-000100"
+      ],
+      "mesh_names": [
+        "BLD-000094_R0",
+        "BLD-000094_R1",
+        "BLD-000094_R2",
+        "BLD-000094_damaged",
+        "BLD-000094_frame",
+        "BLD-000095_R0",
+        "BLD-000095_R1",
+        "BLD-000095_R2",
+        "BLD-000095_damaged",
+        "BLD-000095_frame",
+        "BLD-000100_R0",
+        "BLD-000100_R1",
+        "BLD-000100_R2",
+        "BLD-000100_damaged",
+        "BLD-000100_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/hide_textiles_010_manifest.json",
+        "assets/authoring/hide_textiles_010.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Kiln_Complexes_027.glb",
+      "file": "Kiln_Complexes_027.glb",
+      "path": "res://game/building_assets/Kiln_Complexes_027.glb",
+      "sha256": "1ff94b19ead9279b49efcf0d8ff6ca0e8ace79aeb428b2b3a1a8b953fe2f4237",
+      "git_blob_sha1": "0828e178ebb91f5ce0a7f5ab6a896ca30613af79",
+      "bytes": 1895492,
+      "model_ids": [
+        "BLD-000262"
+      ],
+      "mesh_names": [
+        "BLD-000262_R0",
+        "BLD-000262_R1",
+        "BLD-000262_R2",
+        "BLD-000262_damaged",
+        "BLD-000262_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/kiln_complexes_027_manifest.json",
+        "assets/authoring/kiln_complexes_027.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Masonry_Works_030.glb",
+      "file": "Masonry_Works_030.glb",
+      "path": "res://game/building_assets/Masonry_Works_030.glb",
+      "sha256": "1bcddf320caeb2fbdf190fbdeae703077b965fed47e022e5b6619eeb0c666ee8",
+      "git_blob_sha1": "6c3dc792fe4da335af8fdd10aaeedab960fe78ca",
+      "bytes": 2212828,
+      "model_ids": [
+        "BLD-000298",
+        "BLD-000299"
+      ],
+      "mesh_names": [
+        "BLD-000298_R0",
+        "BLD-000298_R1",
+        "BLD-000298_R2",
+        "BLD-000298_damaged",
+        "BLD-000298_frame",
+        "BLD-000299_R0",
+        "BLD-000299_R1",
+        "BLD-000299_R2",
+        "BLD-000299_damaged",
+        "BLD-000299_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/masonry_works_030_manifest.json",
+        "assets/authoring/masonry_works_030.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Metal_Finishing_025.glb",
+      "file": "Metal_Finishing_025.glb",
+      "path": "res://game/building_assets/Metal_Finishing_025.glb",
+      "sha256": "f360898aa7123dfc78b269de6917c72766f8fa61b8e6f1ff27c1dbcd72a1e388",
+      "git_blob_sha1": "03695f2645f54dc4bb954218c8c073c5078b8470",
+      "bytes": 2218692,
+      "model_ids": [
+        "BLD-000241"
+      ],
+      "mesh_names": [
+        "BLD-000241_R0",
+        "BLD-000241_R1",
+        "BLD-000241_R2",
+        "BLD-000241_damaged",
+        "BLD-000241_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/metal_finishing_025_manifest.json",
+        "assets/authoring/metal_finishing_025.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+      "file": "Mineral_Workshops_020.glb",
+      "path": "res://game/building_assets/Mineral_Workshops_020.glb",
+      "sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+      "git_blob_sha1": "f073bd175fbc9da2a878d46bff4f41060380c93f",
+      "bytes": 2875508,
+      "model_ids": [
+        "BLD-000195",
+        "BLD-000196",
+        "BLD-000197"
+      ],
+      "mesh_names": [
+        "BLD-000195_R0",
+        "BLD-000195_R1",
+        "BLD-000195_R2",
+        "BLD-000195_damaged",
+        "BLD-000195_frame",
+        "BLD-000196_R0",
+        "BLD-000196_R1",
+        "BLD-000196_R2",
+        "BLD-000196_damaged",
+        "BLD-000196_frame",
+        "BLD-000197_R0",
+        "BLD-000197_R1",
+        "BLD-000197_R2",
+        "BLD-000197_damaged",
+        "BLD-000197_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/mineral_workshops_020_manifest.json",
+        "assets/authoring/mineral_workshops_020.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Oasis_Family_Houses_132.glb",
+      "model_ids": [
+        "BLD-001311",
+        "BLD-001312",
+        "BLD-001313",
+        "BLD-001314",
+        "BLD-001315",
+        "BLD-001316",
+        "BLD-001317",
+        "BLD-001318",
+        "BLD-001319",
+        "BLD-001320"
+      ],
+      "mesh_names": [
+        "BLD-001311_R0",
+        "BLD-001311_R1",
+        "BLD-001311_R2",
+        "BLD-001311_frame",
+        "BLD-001311_damaged",
+        "BLD-001312_R0",
+        "BLD-001312_R1",
+        "BLD-001312_R2",
+        "BLD-001312_frame",
+        "BLD-001312_damaged",
+        "BLD-001313_R0",
+        "BLD-001313_R1",
+        "BLD-001313_R2",
+        "BLD-001313_frame",
+        "BLD-001313_damaged",
+        "BLD-001314_R0",
+        "BLD-001314_R1",
+        "BLD-001314_R2",
+        "BLD-001314_frame",
+        "BLD-001314_damaged",
+        "BLD-001315_R0",
+        "BLD-001315_R1",
+        "BLD-001315_R2",
+        "BLD-001315_frame",
+        "BLD-001315_damaged",
+        "BLD-001316_R0",
+        "BLD-001316_R1",
+        "BLD-001316_R2",
+        "BLD-001316_frame",
+        "BLD-001316_damaged",
+        "BLD-001317_R0",
+        "BLD-001317_R1",
+        "BLD-001317_R2",
+        "BLD-001317_frame",
+        "BLD-001317_damaged",
+        "BLD-001318_R0",
+        "BLD-001318_R1",
+        "BLD-001318_R2",
+        "BLD-001318_frame",
+        "BLD-001318_damaged",
+        "BLD-001319_R0",
+        "BLD-001319_R1",
+        "BLD-001319_R2",
+        "BLD-001319_frame",
+        "BLD-001319_damaged",
+        "BLD-001320_R0",
+        "BLD-001320_R1",
+        "BLD-001320_R2",
+        "BLD-001320_frame",
+        "BLD-001320_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/oasis_family_houses_132_manifest.json",
+        "assets/authoring/oasis_family_houses_132.py"
+      ],
+      "sha256": "15cd459d7635f06df62e02618690c417ad0d105c15caad0005380486259de0e4",
+      "bytes": 2292816
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+      "file": "Plant_Processing_012.glb",
+      "path": "res://game/building_assets/Plant_Processing_012.glb",
+      "sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+      "git_blob_sha1": "831894e1cf287ebdd75bd18c234f2630d5552bda",
+      "bytes": 2326532,
+      "model_ids": [
+        "BLD-000112",
+        "BLD-000114",
+        "BLD-000116",
+        "BLD-000117",
+        "BLD-000118",
+        "BLD-000119",
+        "BLD-000120"
+      ],
+      "mesh_names": [
+        "BLD-000112_R0",
+        "BLD-000112_R1",
+        "BLD-000112_R2",
+        "BLD-000112_damaged",
+        "BLD-000112_frame",
+        "BLD-000114_R0",
+        "BLD-000114_R1",
+        "BLD-000114_R2",
+        "BLD-000114_damaged",
+        "BLD-000114_frame",
+        "BLD-000116_R0",
+        "BLD-000116_R1",
+        "BLD-000116_R2",
+        "BLD-000116_damaged",
+        "BLD-000116_frame",
+        "BLD-000117_R0",
+        "BLD-000117_R1",
+        "BLD-000117_R2",
+        "BLD-000117_damaged",
+        "BLD-000117_frame",
+        "BLD-000118_R0",
+        "BLD-000118_R1",
+        "BLD-000118_R2",
+        "BLD-000118_damaged",
+        "BLD-000118_frame",
+        "BLD-000119_R0",
+        "BLD-000119_R1",
+        "BLD-000119_R2",
+        "BLD-000119_damaged",
+        "BLD-000119_frame",
+        "BLD-000120_R0",
+        "BLD-000120_R1",
+        "BLD-000120_R2",
+        "BLD-000120_damaged",
+        "BLD-000120_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/plant_processing_012_manifest.json",
+        "assets/authoring/plant_processing_012.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Primitive_Shelters_001.glb",
+      "file": "Primitive_Shelters_001.glb",
+      "path": "res://game/building_assets/Primitive_Shelters_001.glb",
+      "sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4",
+      "git_blob_sha1": "f613e5833ae5ab097c67a7723c9a8703c6561c92",
+      "bytes": 2472760,
+      "model_ids": [
+        "BLD-000001",
+        "BLD-000002",
+        "BLD-000003",
+        "BLD-000004",
+        "BLD-000005",
+        "BLD-000008",
+        "BLD-000010"
+      ],
+      "mesh_names": [
+        "BLD-000001_R0",
+        "BLD-000001_R1",
+        "BLD-000001_R2",
+        "BLD-000001_damaged",
+        "BLD-000001_frame",
+        "BLD-000002_R0",
+        "BLD-000002_R1",
+        "BLD-000002_R2",
+        "BLD-000002_damaged",
+        "BLD-000002_frame",
+        "BLD-000003_R0",
+        "BLD-000003_R1",
+        "BLD-000003_R2",
+        "BLD-000003_damaged",
+        "BLD-000003_frame",
+        "BLD-000004_R0",
+        "BLD-000004_R1",
+        "BLD-000004_R2",
+        "BLD-000004_damaged",
+        "BLD-000004_frame",
+        "BLD-000005_R0",
+        "BLD-000005_R1",
+        "BLD-000005_R2",
+        "BLD-000005_damaged",
+        "BLD-000005_frame",
+        "BLD-000008_R0",
+        "BLD-000008_R1",
+        "BLD-000008_R2",
+        "BLD-000008_damaged",
+        "BLD-000008_frame",
+        "BLD-000010_R0",
+        "BLD-000010_R1",
+        "BLD-000010_R2",
+        "BLD-000010_damaged",
+        "BLD-000010_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/primitive_shelters_001_manifest.json",
+        "assets/authoring/primitive_shelters_001.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Settlement_Infrastructure_004.glb",
+      "file": "Settlement_Infrastructure_004.glb",
+      "path": "res://game/building_assets/Settlement_Infrastructure_004.glb",
+      "sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333",
+      "git_blob_sha1": "f284523b438ad60cbb1ec83a792b5112e16be238",
+      "bytes": 2420508,
+      "model_ids": [
+        "BLD-000031",
+        "BLD-000032",
+        "BLD-000034",
+        "BLD-000037",
+        "BLD-000040"
+      ],
+      "mesh_names": [
+        "BLD-000031_R0",
+        "BLD-000031_R1",
+        "BLD-000031_R2",
+        "BLD-000031_damaged",
+        "BLD-000031_frame",
+        "BLD-000032_R0",
+        "BLD-000032_R1",
+        "BLD-000032_R2",
+        "BLD-000032_damaged",
+        "BLD-000032_frame",
+        "BLD-000034_R0",
+        "BLD-000034_R1",
+        "BLD-000034_R2",
+        "BLD-000034_damaged",
+        "BLD-000034_frame",
+        "BLD-000037_R0",
+        "BLD-000037_R1",
+        "BLD-000037_R2",
+        "BLD-000037_damaged",
+        "BLD-000037_frame",
+        "BLD-000040_R0",
+        "BLD-000040_R1",
+        "BLD-000040_R2",
+        "BLD-000040_damaged",
+        "BLD-000040_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/settlement_infrastructure_004_manifest.json",
+        "assets/authoring/settlement_infrastructure_004.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Spinning_Workshops_042.glb",
+      "file": "Spinning_Workshops_042.glb",
+      "path": "res://game/building_assets/Spinning_Workshops_042.glb",
+      "sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78",
+      "git_blob_sha1": "46a9a1963ee23797d1108d7390c1e29308030329",
+      "bytes": 2767216,
+      "model_ids": [
+        "BLD-000411",
+        "BLD-000413",
+        "BLD-000414"
+      ],
+      "mesh_names": [
+        "BLD-000411_R0",
+        "BLD-000411_R1",
+        "BLD-000411_R2",
+        "BLD-000411_damaged",
+        "BLD-000411_frame",
+        "BLD-000413_R0",
+        "BLD-000413_R1",
+        "BLD-000413_R2",
+        "BLD-000413_damaged",
+        "BLD-000413_frame",
+        "BLD-000414_R0",
+        "BLD-000414_R1",
+        "BLD-000414_R2",
+        "BLD-000414_damaged",
+        "BLD-000414_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/spinning_workshops_042_manifest.json",
+        "assets/authoring/spinning_workshops_042.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+      "model_ids": [
+        "BLD-001522",
+        "BLD-001525",
+        "BLD-001526",
+        "BLD-001530"
+      ],
+      "mesh_names": [
+        "BLD-001522_R0",
+        "BLD-001522_R1",
+        "BLD-001522_R2",
+        "BLD-001522_frame",
+        "BLD-001522_damaged",
+        "BLD-001525_R0",
+        "BLD-001525_R1",
+        "BLD-001525_R2",
+        "BLD-001525_frame",
+        "BLD-001525_damaged",
+        "BLD-001526_R0",
+        "BLD-001526_R1",
+        "BLD-001526_R2",
+        "BLD-001526_frame",
+        "BLD-001526_damaged",
+        "BLD-001530_R0",
+        "BLD-001530_R1",
+        "BLD-001530_R2",
+        "BLD-001530_frame",
+        "BLD-001530_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/steppe_longhouses_153_manifest.json"
+      ],
+      "sha256": "859008b41b94e66a6bfc1714f5acb9131a706a4e8480ce9dcd238823c138c5a6",
+      "bytes": 2217340
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+      "file": "Storage_Preservation_003.glb",
+      "path": "res://game/building_assets/Storage_Preservation_003.glb",
+      "sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+      "git_blob_sha1": "f93ad948973548bc7d78c8abe5cd9f13fadbffa7",
+      "bytes": 2542232,
+      "model_ids": [
+        "BLD-000021",
+        "BLD-000023",
+        "BLD-000024",
+        "BLD-000025",
+        "BLD-000027"
+      ],
+      "mesh_names": [
+        "BLD-000021_R0",
+        "BLD-000021_R1",
+        "BLD-000021_R2",
+        "BLD-000021_damaged",
+        "BLD-000021_frame",
+        "BLD-000023_R0",
+        "BLD-000023_R1",
+        "BLD-000023_R2",
+        "BLD-000023_damaged",
+        "BLD-000023_frame",
+        "BLD-000024_R0",
+        "BLD-000024_R1",
+        "BLD-000024_R2",
+        "BLD-000024_damaged",
+        "BLD-000024_frame",
+        "BLD-000025_R0",
+        "BLD-000025_R1",
+        "BLD-000025_R2",
+        "BLD-000025_damaged",
+        "BLD-000025_frame",
+        "BLD-000027_R0",
+        "BLD-000027_R1",
+        "BLD-000027_R2",
+        "BLD-000027_damaged",
+        "BLD-000027_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/storage_preservation_003_manifest.json",
+        "assets/authoring/storage_preservation_003.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Tile_Workshops_029.glb",
+      "file": "Tile_Workshops_029.glb",
+      "path": "res://game/building_assets/Tile_Workshops_029.glb",
+      "sha256": "254e1b5502de428e35c4a6d11ec68fbe86337d64a021c737921afbf77beed702",
+      "git_blob_sha1": "8a8301049d3f22b767a05e43a9a173c636d58de6",
+      "bytes": 2283808,
+      "model_ids": [
+        "BLD-000282"
+      ],
+      "mesh_names": [
+        "BLD-000282_R0",
+        "BLD-000282_R1",
+        "BLD-000282_R2",
+        "BLD-000282_damaged",
+        "BLD-000282_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/tile_workshops_029_manifest.json",
+        "assets/authoring/tile_workshops_029.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+      "model_ids": [
+        "BLD-001271",
+        "BLD-001272",
+        "BLD-001276",
+        "BLD-001277",
+        "BLD-001279",
+        "BLD-001280"
+      ],
+      "mesh_names": [
+        "BLD-001271_R0",
+        "BLD-001271_R1",
+        "BLD-001271_R2",
+        "BLD-001271_frame",
+        "BLD-001271_damaged",
+        "BLD-001272_R0",
+        "BLD-001272_R1",
+        "BLD-001272_R2",
+        "BLD-001272_frame",
+        "BLD-001272_damaged",
+        "BLD-001276_R0",
+        "BLD-001276_R1",
+        "BLD-001276_R2",
+        "BLD-001276_frame",
+        "BLD-001276_damaged",
+        "BLD-001277_R0",
+        "BLD-001277_R1",
+        "BLD-001277_R2",
+        "BLD-001277_frame",
+        "BLD-001277_damaged",
+        "BLD-001279_R0",
+        "BLD-001279_R1",
+        "BLD-001279_R2",
+        "BLD-001279_frame",
+        "BLD-001279_damaged",
+        "BLD-001280_R0",
+        "BLD-001280_R1",
+        "BLD-001280_R2",
+        "BLD-001280_frame",
+        "BLD-001280_damaged"
+      ],
+      "evidence_paths": [
+        "assets/qa/timber_longhouses_128_manifest.json",
+        "assets/authoring/timber_longhouses_128.py"
+      ],
+      "sha256": "87a29ad49bcdde76921f69031057cc7eae064a8821ce114747105f93eb488a3f",
+      "bytes": 1913544
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+      "file": "Timber_Sawmills_014.glb",
+      "path": "res://game/building_assets/Timber_Sawmills_014.glb",
+      "sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814",
+      "git_blob_sha1": "59605a76c8bf17db6aa38eae729d7731dd65f518",
+      "bytes": 2879828,
+      "model_ids": [
+        "BLD-000132",
+        "BLD-000133",
+        "BLD-000139"
+      ],
+      "mesh_names": [
+        "BLD-000132_R0",
+        "BLD-000132_R1",
+        "BLD-000132_R2",
+        "BLD-000132_damaged",
+        "BLD-000132_frame",
+        "BLD-000133_R0",
+        "BLD-000133_R1",
+        "BLD-000133_R2",
+        "BLD-000133_damaged",
+        "BLD-000133_frame",
+        "BLD-000139_R0",
+        "BLD-000139_R1",
+        "BLD-000139_R2",
+        "BLD-000139_damaged",
+        "BLD-000139_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/timber_sawmills_014_manifest.json",
+        "assets/authoring/timber_sawmills_014.py"
+      ]
+    },
+    {
+      "file": "Water_Treatment_Works_067.glb",
+      "repository_path": "assets/runtime/buildings/Water_Treatment_Works_067.glb",
+      "path": "res://game/building_assets/Water_Treatment_Works_067.glb",
+      "sha256": "f3323d62518d192fbe753c4724aaae9841867ff55b36dae5576cc661ac8255a9",
+      "git_blob_sha1": "3ec0b4d7b2035bf3449c5baf97db14aa7553f881",
+      "bytes": 2485864,
+      "model_ids": [
+        "BLD-000661",
+        "BLD-000662"
+      ],
+      "mesh_names": [
+        "BLD-000661_R0",
+        "BLD-000661_R1",
+        "BLD-000661_R2",
+        "BLD-000661_damaged",
+        "BLD-000661_frame",
+        "BLD-000662_R0",
+        "BLD-000662_R1",
+        "BLD-000662_R2",
+        "BLD-000662_damaged",
+        "BLD-000662_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/water_treatment_works_067_manifest.json",
+        "assets/authoring/water_treatment_works_067.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Weaving_Halls_043.glb",
+      "file": "Weaving_Halls_043.glb",
+      "path": "res://game/building_assets/Weaving_Halls_043.glb",
+      "sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d",
+      "git_blob_sha1": "a4201853ce925006d78c6d37c4119761319d8063",
+      "bytes": 2685148,
+      "model_ids": [
+        "BLD-000421",
+        "BLD-000423",
+        "BLD-000424"
+      ],
+      "mesh_names": [
+        "BLD-000421_R0",
+        "BLD-000421_R1",
+        "BLD-000421_R2",
+        "BLD-000421_damaged",
+        "BLD-000421_frame",
+        "BLD-000423_R0",
+        "BLD-000423_R1",
+        "BLD-000423_R2",
+        "BLD-000423_damaged",
+        "BLD-000423_frame",
+        "BLD-000424_R0",
+        "BLD-000424_R1",
+        "BLD-000424_R2",
+        "BLD-000424_damaged",
+        "BLD-000424_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/weaving_halls_043_manifest.json",
+        "assets/authoring/weaving_halls_043.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+      "file": "Woodcraft_Manufacturing_016.glb",
+      "path": "res://game/building_assets/Woodcraft_Manufacturing_016.glb",
+      "sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d",
+      "git_blob_sha1": "ef368c51bef93bc33170b31b7a88faff5c004083",
+      "bytes": 3013676,
+      "model_ids": [
+        "BLD-000158",
+        "BLD-000159"
+      ],
+      "mesh_names": [
+        "BLD-000158_R0",
+        "BLD-000158_R1",
+        "BLD-000158_R2",
+        "BLD-000158_damaged",
+        "BLD-000158_frame",
+        "BLD-000159_R0",
+        "BLD-000159_R1",
+        "BLD-000159_R2",
+        "BLD-000159_damaged",
+        "BLD-000159_frame"
+      ],
+      "evidence_paths": [
+        "assets/qa/woodcraft_manufacturing_016_manifest.json",
+        "assets/authoring/woodcraft_manufacturing_016.py"
+      ]
+    },
+    {
+      "file": "Priority_Civic_003.glb",
+      "repository_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "path": "res://game/building_assets/Priority_Civic_003.glb",
+      "bytes": 1690368,
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "git_blob_sha1": "482adce4b8c638b7b24ea8cca88a6ac429f8c86b",
+      "model_ids": [
+        "PBL-000039",
+        "PBL-000040",
+        "PBL-000045"
+      ],
+      "mesh_names": [
+        "PBL-000039_R0",
+        "PBL-000039_R1",
+        "PBL-000039_R2",
+        "PBL-000040_R0",
+        "PBL-000040_R1",
+        "PBL-000040_R2",
+        "PBL-000045_R0",
+        "PBL-000045_R1",
+        "PBL-000045_R2"
+      ],
+      "evidence_paths": [
+        "assets/qa/priority_civic_003_manifest.json",
+        "assets/authoring/priority_civic_003.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+      "file": "Priority_Industrial_002.glb",
+      "path": "res://game/building_assets/Priority_Industrial_002.glb",
+      "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+      "git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f",
+      "bytes": 1457080,
+      "model_ids": [
+        "PBL-000014",
+        "PBL-000018",
+        "PBL-000020",
+        "PBL-000023",
+        "PBL-000024",
+        "PBL-000029",
+        "PBL-000030",
+        "PBL-000033"
+      ],
+      "mesh_names": [
+        "PBL-000014_R0",
+        "PBL-000014_R1",
+        "PBL-000014_R2",
+        "PBL-000018_R0",
+        "PBL-000018_R1",
+        "PBL-000018_R2",
+        "PBL-000020_R0",
+        "PBL-000020_R1",
+        "PBL-000020_R2",
+        "PBL-000023_R0",
+        "PBL-000023_R1",
+        "PBL-000023_R2",
+        "PBL-000024_R0",
+        "PBL-000024_R1",
+        "PBL-000024_R2",
+        "PBL-000029_R0",
+        "PBL-000029_R1",
+        "PBL-000029_R2",
+        "PBL-000030_R0",
+        "PBL-000030_R1",
+        "PBL-000030_R2",
+        "PBL-000033_R0",
+        "PBL-000033_R1",
+        "PBL-000033_R2"
+      ],
+      "evidence_paths": [
+        "assets/qa/priority_industrial_002_manifest.json",
+        "assets/authoring/priority_industrial_002.py"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "file": "Priority_Utilities_007.glb",
+      "path": "res://game/building_assets/Priority_Utilities_007.glb",
+      "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "git_blob_sha1": "1b14459500e08e92cf8d976b2150397b08a1c3a7",
+      "bytes": 1412944,
+      "model_ids": [
+        "PBL-000135",
+        "PBL-000151",
+        "PBL-000155",
+        "PBL-000157"
+      ],
+      "mesh_names": [
+        "PBL-000135_R0",
+        "PBL-000135_R1",
+        "PBL-000135_R2",
+        "PBL-000151_R0",
+        "PBL-000151_R1",
+        "PBL-000151_R2",
+        "PBL-000155_R0",
+        "PBL-000155_R1",
+        "PBL-000155_R2",
+        "PBL-000157_R0",
+        "PBL-000157_R1",
+        "PBL-000157_R2"
+      ],
+      "evidence_paths": [
+        "assets/qa/priority_utilities_007_manifest.json",
+        "assets/authoring/priority_utilities_007.py"
+      ]
+    }
+  ]
+}

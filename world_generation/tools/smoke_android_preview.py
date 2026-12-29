@@ -98,13 +98,26 @@ def tap(pos):
         raise RuntimeError("Invalid screen-coordinate probe")
     shell("input","tap",pos[0],pos[1])
 
+VIRTUAL_CONTRACT = "originfall.virtual_square.v1"
+
+def valid_virtual_window(state):
+    bounds=state.get("coarse_bounds_m")
+    return (state.get("world_contract")==VIRTUAL_CONTRACT and state.get("world_size_km")==[1000,1000]
+            and state.get("render_window_km")==12 and state.get("coarse_loaded")==36 and state.get("coarse_requested")==36
+            and isinstance(bounds,list) and len(bounds)==4 and all(type(v) in (int,float) and 0<=v<=1000000 for v in bounds)
+            and bounds[2]-bounds[0]==12000 and bounds[3]-bounds[1]==12000
+            and all(v%2000==0 for v in bounds))
+
 def valid_map_state(state,visible,expanded,min_sequence=0):
     def uv(key):
         a=state.get(key)
         return isinstance(a,list) and len(a)==2 and all(type(v) in (float,int) and 0<=v<=1 for v in a)
+    is_virtual=state.get("world_contract")==VIRTUAL_CONTRACT
+    if is_virtual and not valid_virtual_window(state):return False
+    expected_texture=[256,256] if is_virtual else [1000,500]
     return (state.get("seed")=="20261227" and state.get("map_visible") is visible
             and state.get("expanded") is expanded and state.get("hidden_3d") is expanded
-            and state.get("texture")==[1000,500] and uv("center") and uv("camera")
+            and state.get("texture")==expected_texture and uv("center") and uv("camera")
             and type(state.get("zoom")) in (int,float) and 1<=state["zoom"]<=8
             and type(state.get("accepted_points")) is int and state["accepted_points"]>=0
             and type(state.get("chunks")) is int and 1<=state["chunks"]<=25
@@ -134,16 +147,18 @@ def verify_build_catalog(process,out,camp):
                            lambda event: event.get("state")==state)
     tap(camp["build_button"])
     opened=observe("All")
-    if opened["cards"]!=2162 or opened["live"]!=118 or not 0<opened["tiles"]<48:
+    if (opened.get("v1") is not True or opened.get("cards")!=153 or opened.get("live")!=153
+            or opened.get("houses")!=50 or opened.get("gallery_cards")!=0 or not 0<opened["tiles"]<48):
         raise RuntimeError(f"Invalid or unbounded catalog: {opened}")
     screenshot(out/"build_catalog.png")
     shell("input","swipe",*opened["swipe"],550)
     moved=observe("scrolled")
-    if not 0<moved["tiles"]<48:
+    if moved.get("v1") is not True or moved.get("cards")!=153 or moved.get("live")!=153 or not 0<moved["tiles"]<48:
         raise RuntimeError(f"Unbounded catalog after swipe: {moved}")
     tap(moved["roads"])
     roads=observe("Roads")
-    if roads["road_ready"] is not True or not 2<=roads["cards"]<opened["cards"]:
+    if (roads.get("v1") is not True or roads.get("road_ready") is not True
+            or roads.get("road_locked") is not True or roads.get("cards")!=2 or roads.get("gallery_cards")!=0):
         raise RuntimeError(f"Missing dirt road artwork or category filter: {roads}")
     screenshot(out/"build_roads.png")
     tap(roads["close"])
@@ -151,26 +166,29 @@ def verify_build_catalog(process,out,camp):
     return {"opened":opened,"scrolled":moved,"roads":roads}
 
 def verify_actual_planet_map(process,out):
+    # The active entry point now creates the finite square world. Keep the
+    # legacy helper predicate for archived-mode fixtures, but do not accept
+    # an old sphere in this actual new-game Android smoke.
     marker="ORIGINFALL_MAP_STATE "
-    initial=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False) and "Planet map" in r.get("buttons",{}))
-    tap(initial["buttons"]["Planet map"])
-    split=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,False,initial["sequence"]) and "Expand" in r.get("buttons",{}))
-    screenshot(out/"planet_map_split.png")
-    tap(split["buttons"]["Expand"])
-    expanded=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,split["sequence"]) and "+" in r.get("buttons",{}))
-    if not same_map_view(split,expanded):raise RuntimeError("Opening whole planet moved the actual local viewpoint")
+    initial=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False) and valid_virtual_window(r) and "World map" in r.get("buttons",{}))
+    tap(initial["buttons"]["World map"])
+    expanded=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,initial["sequence"]) and valid_virtual_window(r) and "+" in r.get("buttons",{}))
+    def same_position(a,b):
+        return a.get("origin_chunk")==b.get("origin_chunk") and a.get("view_local")==b.get("view_local")
+    if not same_position(initial,expanded):raise RuntimeError("Opening virtual map moved the real 3D viewpoint")
+    screenshot(out/"virtual_map_open.png")
     tap(expanded["buttons"]["+"])
-    zoomed=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,expanded["sequence"]) and r["zoom"]>expanded["zoom"])
-    if not same_map_view(expanded,zoomed):raise RuntimeError("Atlas zoom requested a local-world jump")
+    zoomed=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,expanded["sequence"]) and valid_virtual_window(r) and r["zoom"]>expanded["zoom"])
+    if not same_map_view(expanded,zoomed) or not same_position(expanded,zoomed):raise RuntimeError("Map zoom requested a local-world jump")
     shell("input","swipe",*zoomed["swipe_start"],*zoomed["swipe_end"],400)
-    panned=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,zoomed["sequence"]) and r["center"]!=zoomed["center"])
-    if not same_map_view(zoomed,panned):raise RuntimeError("Atlas drag requested a local-world jump")
-    screenshot(out/"planet_map_expanded.png")
+    panned=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,zoomed["sequence"]) and valid_virtual_window(r) and r["center"]!=zoomed["center"])
+    if not same_map_view(zoomed,panned) or not same_position(zoomed,panned):raise RuntimeError("Map drag requested a local-world jump")
+    screenshot(out/"virtual_map_panned.png")
     tap(panned["buttons"]["Close"])
-    restored=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False,panned["sequence"]))
-    if not same_map_view(panned,restored):raise RuntimeError("Closing atlas did not retain local camera viewpoint")
-    screenshot(out/"planet_map_returned.png")
-    return {"initial":initial,"split":split,"expanded":expanded,"zoomed":zoomed,"panned":panned,"restored":restored}
+    restored=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False,panned["sequence"]) and valid_virtual_window(r))
+    if not same_map_view(panned,restored) or not same_position(panned,restored):raise RuntimeError("Closing map did not retain local camera viewpoint")
+    screenshot(out/"virtual_map_returned.png")
+    return {"initial":initial,"expanded":expanded,"zoomed":zoomed,"panned":panned,"restored":restored}
 
 def screenshot(path):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -405,17 +423,22 @@ def main():
         report=find_marker(current_pid,"ORIGINFALL_PREVIEW_PROBE_RESULT ",time.monotonic()+195)
         if report.get("ok") is not True or report.get("actual_menu") is not True or report.get("world_seed")!="20261227" or report.get("os")!="Android" or report.get("renderer")!="gl_compatibility":
             raise RuntimeError(f"Unexpected Android preview probe result: {report}")
+        window=report.get("virtual_window",{})
+        if report.get("world_contract")!=VIRTUAL_CONTRACT or report.get("world_size_km")!=[1000,1000] or not valid_virtual_window({"world_contract":report.get("world_contract"),"world_size_km":report.get("world_size_km"),**window}) or window.get("coarse_pending")!=0:
+            raise RuntimeError(f"New Game did not enter the exact finite 12km virtual window: {report}")
+        if report.get("content_tier")=="v1" and report.get("v1_citizen_registry_ready") is not True:
+            raise RuntimeError("V1 optimized citizen registry unavailable")
         if report.get("missing_packs")!=0 or report.get("chunks")!=report.get("expected_chunks") or report.get("rendered_animals",0)<=0 or not report.get("workshop_ready"):
             raise RuntimeError(f"Scene not fully settled: {report}")
         screenshot(a.output/"reference_world.png")
         visual=screenshot_world_pixels(a.output/"reference_world.png")
         context["camp"]=verify_camp_placement(current_pid,a.output)
         context["catalog"]=verify_build_catalog(current_pid,a.output,context["camp"])
-        context["planet_map"]=verify_actual_planet_map(current_pid,a.output)
+        context["virtual_map"]=verify_actual_planet_map(current_pid,a.output)
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)
-        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + planet map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
+        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + 1000 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
         logs=logs_for_pid(current_pid)
         if visual["exact_black_fraction"]>0.20:
             context["startup_verified"]=True

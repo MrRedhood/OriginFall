@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Validate explicit V1 roster, derivative overlays and building card payloads.
+
+No source assets are removed. The V1 isolated stage can omit non-core content;
+legacy projects retain their exact original bindings and independently staged
+recovery assets. Geometry overlays are trusted only after both canonical source
+and committed derivative hashes are independently verified by the stage driver.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import re
+
+CORE_PATH = Path("game/data/v1_core_manifest.json")
+VARIANTS_PATH = Path("game/data/v1_variant_definitions.json")
+CARDS_PATH = Path("game/data/v1_build_card_index.json")
+CITIZENS_PATH = Path("game/data/citizen_visual_registry_v1.json")
+GEOMETRY_PLAN_PATH = Path("game/data/v1_geometry_plan.json")
+OVERLAY_PATHS = (
+    Path("game/data/v1_geometry_overlay.json"),
+    Path("game/data/v1_citizen_geometry_overlay.json"),
+)
+MAX_V1_PACKS = 240
+MAX_V1_RAW_BYTES = 300 * 1024**2
+SHA_RE = re.compile(r"[a-f0-9]{64}")
+TARGET_ROOTS = {"game","natural_assets","animal_assets","citizen_assets","vehicle_assets"}
+SOURCE_KINDS = {"animal","building","citizen","vehicle","natural_support"}
+
+
+def safe_rel(value):
+    if not isinstance(value,str) or value.startswith("/") or "\\" in value or any(
+        not re.fullmatch(r"[A-Za-z0-9._-]+",p) or p in (".","..") for p in value.split("/")
+    ):
+        raise ValueError("Unsafe V1 path: "+str(value))
+    return Path(value)
+
+
+def sha256(path):
+    with path.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+
+
+def read(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Missing or symlinked V1 manifest: "+str(path))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def count(value,label,limit=MAX_V1_RAW_BYTES):
+    if type(value) is not int or not 0 < value <= limit:
+        raise ValueError("Invalid V1 "+label+": "+str(value))
+    return value
+
+
+def digest(value,label):
+    if not isinstance(value,str) or not SHA_RE.fullmatch(value):
+        raise ValueError("Invalid V1 "+label+" SHA256")
+    return value
+
+
+def source_path(value):
+    path=safe_rel(value)
+    if path.parts[:2]!=("assets","runtime") or path.suffix!=".glb" or len(path.parts)<4:
+        raise ValueError("Not a canonical runtime GLB: "+str(path))
+    # Keep archive and source/QA packs outside active export.
+    if any(part.lower() in {"qa","master","assets_archive","blender","authoring"} for part in path.parts):
+        raise ValueError("Authoring/archive GLB in active roster: "+str(path))
+    if re.search(r"(?:^|[_-])(?:master|hq)(?:$|[_-])",path.stem,re.I):
+        raise ValueError("MASTER/HQ GLB in V1 active roster: "+str(path))
+    return path
+
+
+def target_path(value, source):
+    p=safe_rel(value)
+    if p.parts[0] not in TARGET_ROOTS or p.suffix!=".glb" or p.name!=source.name:
+        raise ValueError("Invalid V1 GLB target: "+str(p))
+    if p.parts[0]=="game" and p.parts[:2]!=("game","building_assets"):
+        raise ValueError("Invalid V1 building target: "+str(p))
+    if any(part.lower() in {"qa","tools","assets_archive","blender","authoring"} for part in p.parts):
+        raise ValueError("Unsafe V1 export target: "+str(p))
+    return p
+
+
+def read_core(project):
+    doc=read(project/CORE_PATH)
+    if doc.get("schema")!=1 or not isinstance(doc.get("packs"),list) or not 0<len(doc["packs"])<=MAX_V1_PACKS:
+        raise ValueError("Unsupported V1 core manifest")
+    out={}
+    targets=set()
+    for row in doc["packs"]:
+        rp=source_path(row["repository_path"])
+        tp=target_path(row["target"],rp)
+        if row.get("runtime_path")!="res://"+tp.as_posix() or row.get("kind") not in SOURCE_KINDS:
+            raise ValueError("V1 core runtime path/category mismatch: "+str(rp))
+        if not isinstance(row.get("ids"),list) or not row["ids"] or len(row["ids"])!=len(set(row["ids"])):
+            raise ValueError("Missing/duplicate V1 model IDs: "+str(rp))
+        if rp.as_posix() in out or tp.as_posix() in targets:
+            raise ValueError("Duplicate V1 source or target: "+str(rp))
+        targets.add(tp.as_posix())
+        out[rp.as_posix()]={"repo_path":rp.as_posix(),"target":tp.as_posix(),
+                            "sha256":digest(row["sha256"],"core source"),
+                            "expected_bytes":count(row["bytes"],"source bytes"),
+                            "kind":row["kind"],"ids":row["ids"]}
+    if sum(x["expected_bytes"] for x in out.values())>MAX_V1_RAW_BYTES:
+        raise ValueError("V1 canonical pack bytes exceed bounded staging budget")
+    return doc,out
+
+
+def read_overlays(project, core):
+    overlays={}
+    for manifest in OVERLAY_PATHS:
+        if not (project/manifest).is_file():continue
+        doc=read(project/manifest)
+        if doc.get("schema")!=1 or not isinstance(doc.get("packs"),list):
+            raise ValueError("Unsupported V1 geometry overlay: "+str(manifest))
+        for item in doc["packs"]:
+            canonical=source_path(item["repository_path"]).as_posix()
+            derivative=source_path(item["derivative_path"])
+            if canonical not in core or canonical in overlays:
+                raise ValueError("Unapproved/duplicate V1 geometry overlay source: "+canonical)
+            if derivative.as_posix()==canonical or derivative.name!=Path(canonical).name or "v1" not in derivative.parts:
+                raise ValueError("Geometry derivative must preserve basename and separate V1 source: "+str(derivative))
+            if item.get("source_sha256")!=core[canonical]["sha256"]:
+                raise ValueError("Geometry overlay references different canonical source: "+canonical)
+            overlays[canonical]={"geometry_repo_path":derivative.as_posix(),
+                                 "geometry_sha256":digest(item["derivative_sha256"],"geometry derivative"),
+                                 "geometry_bytes":count(item["bytes"],"geometry bytes"),
+                                 "geometry_manifest":manifest.as_posix()}
+            if item.get("target") is not None:
+                overlays[canonical]["geometry_target"]=target_path(item["target"],Path(canonical)).as_posix()
+    return overlays
+
+
+def v1_citizen_targets(project, core, overlays):
+    # V1 citizen registry uses separate res:// paths so legacy character tests
+    # can retain original canonical R0/R1 assets without ambiguity.
+    path=project/CITIZENS_PATH
+    if not path.is_file():return {}
+    registry=read(path)
+    if registry.get("schema")!=1 or not isinstance(registry.get("archetypes"),list):
+        raise ValueError("Unsupported V1 citizen registry")
+    by_id={}
+    for archetype in registry["archetypes"]:
+        id=archetype["id"]
+        if id in by_id:raise ValueError("Duplicate V1 citizen ID")
+        lods=archetype.get("lods",{})
+        if set(lods)!={"R0","R1","R2"}:
+            raise ValueError("Missing V1 citizen LOD triplet: "+id)
+        lod0=lods["R0"]
+        if any(lod.get("repo_path")!=lod0.get("repo_path") or lod.get("path")!=lod0.get("path")
+               or lod.get("sha256")!=lod0.get("sha256") or lod.get("bytes")!=lod0.get("bytes")
+               for lod in lods.values()):
+            raise ValueError("Unexpected multi-pack V1 citizen LOD: "+id)
+        derivative=source_path(lod0["repo_path"])
+        res=lod0.get("path","")
+        if not res.startswith("res://"):raise ValueError("V1 citizen path is not res://")
+        target=target_path(res[6:],derivative)
+        if target.parts[:2]!=("citizen_assets","v1"):raise ValueError("V1 citizen target must be distinct from legacy")
+        by_id[id]={"derivative":derivative.as_posix(),"target":target.as_posix(),"sha256":lod0["sha256"],"bytes":lod0["bytes"]}
+    result={}
+    for canonical,row in core.items():
+        if row["kind"]!="citizen":continue
+        if len(row["ids"])!=1 or row["ids"][0] not in by_id:
+            raise ValueError("V1 citizen registry not complete for core: "+canonical)
+        actor=by_id[row["ids"][0]]
+        geometry=overlays.get(canonical)
+        if not geometry or actor["derivative"]!=geometry["geometry_repo_path"] or actor["sha256"]!=geometry["geometry_sha256"] or actor["bytes"]!=geometry["geometry_bytes"]:
+            raise ValueError("V1 citizen registry/geometry overlay mismatch: "+canonical)
+        result[canonical]=actor
+    if len(result)!=len(by_id):
+        raise ValueError("Extra V1 citizen rows outside core roster")
+    return result
+
+
+def selected_assets(project, require_complete_geometry=True):
+    doc,core=read_core(project)
+    overlays=read_overlays(project,core)
+    citizen_targets=v1_citizen_targets(project,core,overlays)
+    missing=[]
+    out=[]
+    targets=set()
+    for canonical,row in core.items():
+        row=row.copy()
+        geometry=overlays.get(canonical)
+        # Natural support is unmodified geometry; all citizens/vehicles and
+        # adult animal packs should have a geometry overlay validation receipt.
+        # Juvenile animal geometry retains existing lifecycle bindings for V1,
+        # unless a reviewed overlay exists.
+        required=row["kind"] in {"citizen","vehicle","animal"}
+        if required and geometry is None:
+            missing.append(canonical)
+        if geometry:
+            row.update(geometry)
+            if geometry.get("geometry_target"):
+                row["target"]=geometry["geometry_target"]
+        if canonical in citizen_targets:
+            row["target"]=citizen_targets[canonical]["target"]
+        elif row["kind"]=="citizen" and require_complete_geometry:
+            raise ValueError("V1 citizen registry missing: "+canonical)
+        if row["target"] in targets:
+            raise ValueError("V1 derivative runtime target collision: "+row["target"])
+        targets.add(row["target"])
+        out.append(row)
+    if missing and require_complete_geometry:
+        raise ValueError("Required V1 geometry overlay missing: "+str(missing[:8]))
+    return sorted(out,key=lambda x:x["target"]),missing
+
+
+def approved_legacy_additions(project):
+    """Legacy stage includes approved housing variants, not generated V1 geometry."""
+    if not (project/CORE_PATH).is_file():
+        return []
+    _,core=read_core(project)
+    out=[]
+    if (project/VARIANTS_PATH).is_file():
+        data=read(project/VARIANTS_PATH)
+        if data.get("schema")!=1 or not isinstance(data.get("variant_packs"),list):
+            raise ValueError("Unsupported V1 variant definition manifest")
+        for pack in data["variant_packs"]:
+            canonical=source_path(pack["repository_path"]).as_posix()
+            row=core.get(canonical)
+            if not row or row["kind"]!="building" or pack["path"]!="res://"+row["target"] or pack["sha256"]!=row["sha256"] or pack["bytes"]!=row["expected_bytes"]:
+                raise ValueError("V1 variant/core pack mismatch: "+canonical)
+            out.append({k:row[k] for k in ("repo_path","target","sha256","expected_bytes")})
+    return out
+
+
+def approved_card_pages(project):
+    path=project/CARDS_PATH
+    if not path.is_file():return []
+    data=read(path)
+    if data.get("schema")!=1 or not isinstance(data.get("pages"),list) or not 0<len(data["pages"])<=16:
+        raise ValueError("Unsupported V1 preview card index")
+    out=[]
+    seen=set()
+    total=0
+    for row in data["pages"]:
+        rel=safe_rel(row["path"])
+        if rel.parent!=Path("game/ui") or not re.fullmatch(r"v1_build_cards_[0-9]{2}\.webp",rel.name) or rel in seen:
+            raise ValueError("Invalid V1 card atlas path")
+        seen.add(rel)
+        src=project/rel
+        if src.is_symlink() or not src.is_file() or src.stat().st_size!=count(row["bytes"],"card bytes",2*1024**2) or sha256(src)!=digest(row["sha256"],"card atlas"):
+            raise ValueError("V1 card atlas source hash/size mismatch")
+        from audit_runtime_glb_textures import image_info
+        data_bytes=src.read_bytes()
+        w,h,_,mime=image_info(data_bytes)
+        if mime!="image/webp" or max(w,h)>1024:
+            raise ValueError("V1 card atlas exceeds 1024 dimension cap")
+        total+=len(data_bytes)
+        out.append(rel)
+    if total>8*1024**2:raise ValueError("V1 card atlases exceed aggregate budget")
+    return sorted(out)
+
+def geometry_evidence_paths(project):
+    path=project/GEOMETRY_PLAN_PATH
+    if not path.is_file():return []
+    plan=read(path)
+    if plan.get("schema")!=1 or not isinstance(plan.get("buildings"),list):
+        raise ValueError("Unsupported V1 geometry build plan")
+    evidence=set()
+    for row in plan["buildings"]:
+        for raw in row.get("evidence_paths",[]):
+            rel=safe_rel(raw)
+            if rel.parts[:2] not in (("assets","qa"),("assets","authoring")):
+                raise ValueError("Unexpected V1 geometry evidence path")
+            evidence.add(rel.as_posix())
+    return sorted(evidence)

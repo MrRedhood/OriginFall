@@ -4,6 +4,8 @@ extends TextureRect
 signal point_requested(latitude:float,longitude:float)
 signal browser_visibility_requested(visible:bool)
 signal close_requested
+const VirtualCoordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
+var is_virtual_world:=false
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const MIN_ZOOM:=1.0
 const MAX_ZOOM:=8.0
@@ -73,13 +75,20 @@ func _button(caption:String,tip:String,action:Callable)->Button:
 
 # Layout takes only the available left-side / expanded whole-map rectangle,
 # never pushes or overlaps the world toolbar or named feature drawer.
+func set_virtual_world(enabled:bool)->void:
+	is_virtual_world=enabled
+	if _shader!=null:_shader.set_shader_parameter("wrap_x",not enabled)
+	if is_instance_valid(expand_button):
+		expand_button.tooltip_text="Expand virtual world overview" if enabled else "Expand map or return to named features"
+
 func layout_overview(area:Rect2,touch:float,font:int)->void:
 	var gap:=6.0
 	_physical_scale=maxf(.15,Geometry.screen_from_local(self).y.length())
 	var available_h:=maxf(1.0,area.size.y-touch-gap)
-	var w:=minf(area.size.x,available_h*2.0)
+	var aspect:=1.0 if is_virtual_world else 2.0
+	var w:=minf(area.size.x,available_h*aspect)
 	w=maxf(1.0,w)
-	var h:=w*.5
+	var h:=w/aspect
 	var x:=area.position.x+(area.size.x-w)*.5 if expanded else area.position.x
 	position=Vector2(x,area.position.y);size=Vector2(w,h)
 	if not is_instance_valid(toolbar):return
@@ -102,7 +111,10 @@ func layout_overview(area:Rect2,touch:float,font:int)->void:
 	toolbar.visible=visible
 
 func set_world_view(latitude:float,longitude:float)->void:
-	camera_uv=uv_for(latitude,longitude)
+	if is_virtual_world:
+		var xy:=VirtualCoordinates.from_geo(latitude,longitude)
+		camera_uv=Vector2(xy[0]/VirtualCoordinates.SIDE_M,xy[1]/VirtualCoordinates.SIDE_M)
+	else:camera_uv=uv_for(latitude,longitude)
 	center_uv=Vector2(.5,.5);overview_zoom=1.0;expanded=false
 	_restore_hidden_world()
 	cancel_contacts();_apply_view()
@@ -118,7 +130,7 @@ func _visibility_changed()->void:
 func _toggle_expanded()->void:
 	expanded=not expanded
 	cancel_contacts()
-	expand_button.text="Features" if expanded else "Expand"
+	expand_button.text=("Overview" if is_virtual_world else "Features") if expanded else "Expand"
 	# Full-map mode is a modal presentation of the same texture. Block
 	# underlying HUD input with one plain opaque canvas rectangle.
 	if expanded:
@@ -165,15 +177,15 @@ static func point_for(uv:Vector2)->Array[float]:
 
 func atlas_uv(local:Vector2)->Vector2:
 	var p:=center_uv+(local/size-Vector2(.5,.5))/overview_zoom
-	return Vector2(fposmod(p.x,1.0),clampf(p.y,0,1))
+	return Vector2(clampf(p.x,0,1) if is_virtual_world else fposmod(p.x,1.0),clampf(p.y,0,1))
 
 func local_for_uv(uv:Vector2)->Vector2:
-	var dx:=fposmod(uv.x-center_uv.x+.5,1.0)-.5
+	var dx:=uv.x-center_uv.x if is_virtual_world else fposmod(uv.x-center_uv.x+.5,1.0)-.5
 	return (Vector2(dx,uv.y-center_uv.y)*overview_zoom+Vector2(.5,.5))*size
 
 func _clamp_view()->void:
 	var half:=.5/overview_zoom
-	center_uv=Vector2(fposmod(center_uv.x,1.0),clampf(center_uv.y,half,1.0-half))
+	center_uv=Vector2(clampf(center_uv.x,half,1.0-half) if is_virtual_world else fposmod(center_uv.x,1.0),clampf(center_uv.y,half,1.0-half))
 
 func _apply_view()->void:
 	if _shader!=null:
@@ -209,7 +221,12 @@ func _draw_current_view()->void:
 
 func _emit_point(local:Vector2)->void:
 	if not local.is_finite() or not Rect2(Vector2.ZERO,size).has_point(local):return
-	var geo:=point_for(atlas_uv(local))
+	var uv:=atlas_uv(local)
+	var geo:Array[float]
+	if is_virtual_world:
+		var xy:=VirtualCoordinates.bound_meters(uv.x*VirtualCoordinates.SIDE_M,uv.y*VirtualCoordinates.SIDE_M)
+		geo=VirtualCoordinates.to_geo(xy[0],xy[1])
+	else:geo=point_for(uv)
 	accepted_points+=1
 	point_requested.emit(geo[0],geo[1])
 

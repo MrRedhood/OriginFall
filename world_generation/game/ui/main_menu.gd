@@ -235,7 +235,7 @@ func show_home() -> void:
 	hero.add_child(emblem)
 	hero.add_child(_label("ORIGINFALL",46))
 	hero.add_child(_label("Every world begins somewhere.",24,GOLD))
-	hero.add_child(_label("Explore a vast procedural planet, gather resources and develop a settlement over game time.",17,MUTED))
+	hero.add_child(_label("Explore one seamless 1,000 × 1,000 km world, gather resources and develop a settlement over game time.",17,MUTED))
 	var divider:=HSeparator.new();hero.add_child(divider)
 	_tag(hero,"OFFLINE PLAY  •  PROCEDURAL WORLD  •  MOBILE")
 	var actions:=_card(row);_home_actions=actions.get_parent()
@@ -257,6 +257,9 @@ func _jump_worlds_saves()->void:
 		scroll.scroll_vertical=0
 		_play_jump.text="Saves (%d)"%_play_jump.get_meta("save_count",0)
 
+func _v1_package()->bool:
+	return ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
+
 func show_play() -> void:
 	page=Page.PLAY
 	_clear()
@@ -265,9 +268,9 @@ func show_play() -> void:
 	# separate choices, not features silently bundled into canonical play.
 	var primary_modes:=_flow(body,640.0)
 	var new_card:=_card(primary_modes,true)
-	_tag(new_card,"01  /  PLANET SANDBOX",TEAL)
-	new_card.add_child(_label("Independent planet",24))
-	new_card.add_child(_label("Place a campfire to welcome 30 settlers. Build shelters, gather supplies and unlock new ages.",18,MUTED))
+	_tag(new_card,"01  /  SEAMLESS WORLD",TEAL)
+	new_card.add_child(_label("Independent virtual world",24))
+	new_card.add_child(_label("One continuous 1,000 × 1,000 km map. Place a campfire, welcome 30 settlers, gather supplies and unlock new ages.",18,MUTED))
 	seed_editor=LineEdit.new()
 	seed_editor.name="WorldSeed"
 	seed_editor.placeholder_text="World seed (blank = random)"
@@ -283,27 +286,27 @@ func show_play() -> void:
 	native_card.add_child(_label("Native settlement",24))
 	native_card.add_child(_label("Five founders with independent agency. OriginAI owns residents, camp resources and calendar.",18,MUTED))
 	var native_button:=_button("Play native settlement",func():native_requested.emit(),"NativeSettlementButton")
-	native_button.disabled=not ClassDB.class_exists("OriginAICanonicalWorld")
+	native_button.disabled=_v1_package() or not ClassDB.class_exists("OriginAICanonicalWorld")
 	native_card.add_child(native_button)
-	native_card.add_child(_label("Local native terrain and checkpoint, not the full sphere." if not native_button.disabled else "Requires a native-enabled build.",16,MUTED))
-	body.add_child(_label("Geographic settlement experiments",21,GOLD))
+	native_card.add_child(_label("Local native terrain and checkpoint, not the full sphere." if not native_button.disabled else ("Full native/recovery build required; saves retained." if _v1_package() else "Requires a native-enabled build."),16,MUTED))
+	body.add_child(_label("Legacy geographic settlement experiments",21,GOLD))
 	var geographic_modes:=_flow(body,640.0)
 	var mapped_card:=_card(geographic_modes)
 	_tag(mapped_card,"03  /  FIXED SOURCE",TEAL)
 	mapped_card.add_child(_label("Mapped local settlement",24))
 	mapped_card.add_child(_label("Verified local region, 9.6 km across, from sphere seed 42891. Class-only surface; separate checkpoint.",18,MUTED))
 	var mapped_button:=_button("Mapped local experiment",func():native_mapped_requested.emit(),"MappedNativeSettlementButton")
-	mapped_button.disabled=not NativeSession.local_terrain_available()
+	mapped_button.disabled=_v1_package() or not NativeSession.local_terrain_available()
 	mapped_card.add_child(mapped_button)
-	if mapped_button.disabled:mapped_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
+	if mapped_button.disabled:mapped_card.add_child(_label("Archived geographic build required." if _v1_package() else "Requires native local terrain schema 1.",13,MUTED))
 	var seeded_card:=_card(geographic_modes)
 	_tag(seeded_card,"04  /  CHOOSE SOURCE",TEAL)
 	seeded_card.add_child(_label("Seeded geographic settlement",24))
 	seeded_card.add_child(_label("Choose an OriginFall sphere seed and verify nine dry native chunks. Bounded class-only region; per-seed checkpoints.",18,MUTED))
 	var seeded_button:=_button("Generate local settlement",func():native_seeded_requested.emit(),"SeededNativeSettlementButton")
-	seeded_button.disabled=not NativeSession.local_terrain_available()
+	seeded_button.disabled=_v1_package() or not NativeSession.local_terrain_available()
 	seeded_card.add_child(seeded_button)
-	if seeded_button.disabled:seeded_card.add_child(_label("Requires native local terrain schema 1.",13,MUTED))
+	if seeded_button.disabled:seeded_card.add_child(_label("Archived geographic build required." if _v1_package() else "Requires native local terrain schema 1.",13,MUTED))
 	var listing:Dictionary=storage.list_worlds()
 	_saved_heading=_label("Saved independent worlds (%d)"%listing.worlds.size(),23)
 	body.add_child(_saved_heading)
@@ -313,7 +316,7 @@ func show_play() -> void:
 	_play_jump.size_flags_horizontal=Control.SIZE_SHRINK_END
 	_play_jump.custom_minimum_size.x=125*float(settings.menu_scale)
 	_nav.add_child(_play_jump)
-	body.add_child(_label("Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))
+	body.add_child(_label("Virtual saves load here. Old geography saves may require the full recovery build; none are removed." if _v1_package() else "Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))
 	if listing.truncated:body.add_child(_label("The saved-world list reached its safe display limit.",14,MUTED))
 	if listing.worlds.is_empty():
 		var empty:=_card()

@@ -34,7 +34,10 @@ on:
       - 'assets/blender/citizens/**'
       - 'docs/assets/citizen_*'
       - 'world_generation/game/data/citizen_visual_registry.json'
+      - 'world_generation/game/data/citizen_visual_registry_v1.json'
+      - 'world_generation/game/data/v1_citizen_geometry_overlay.json'
       - 'world_generation/game/scripts/citizen_*'
+      - 'world_generation/game/scripts/settler_view.gd'
       - 'world_generation/game/scripts/originai_citizen_page_adapter.gd'
       - 'world_generation/character_qa/verify_citizen*.gd'
       - 'world_generation/character_qa/verify_practical_garment_presenter.gd'
@@ -67,6 +70,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /world_generation/game/data/citizen_visual_registry.json
+            /world_generation/game/data/citizen_visual_registry_v1.json
+            /world_generation/game/data/v1_citizen_geometry_overlay.json
+            /docs/assets/citizen_v1_lod_report.json
+            /assets/authoring/citizens/v1_lowpoly/
             /world_generation/game/scripts/citizen_appearance_resolver.gd
             /world_generation/game/scripts/citizen_visual_presenter.gd
             /world_generation/game/scripts/citizen_render_budget.gd
@@ -144,6 +151,7 @@ jobs:
           set -euo pipefail
           git sparse-checkout list > "$RUNNER_TEMP/citizen-paths"
           python3 world_generation/tools/stage_citizen_assets.py --repo-root "$GITHUB_WORKSPACE" --project world_generation --manifest-only >> "$RUNNER_TEMP/citizen-paths"
+          python3 world_generation/tools/stage_citizen_assets.py --repo-root "$GITHUB_WORKSPACE" --project world_generation --registry world_generation/game/data/citizen_visual_registry_v1.json --manifest-only >> "$RUNNER_TEMP/citizen-paths"
           sort -u "$RUNNER_TEMP/citizen-paths" -o "$RUNNER_TEMP/citizen-paths"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/citizen-paths"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -192,6 +200,40 @@ jobs:
             grep -F "$marker" "$RUNNER_TEMP/model-reports/$name.log"
           done
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|failures=[1-9][0-9]*' "$RUNNER_TEMP/model-reports/"*.log; then exit 1; fi
+      - name: Same focused art lane -- V1 human triangle, rig, skin, animation and crowd validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          geometry="$GITHUB_WORKSPACE"
+          if ! python3 -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]); r=json.loads((p/"world_generation/game/data/v1_citizen_geometry_overlay.json").read_text()); sys.exit(0 if all((p/x["derivative_path"]).is_file() for x in r["packs"]) else 1)' "$geometry"; then
+            # V1 derivatives are reproducibly generated; no second committed
+            # copy of the original GLB library is required.
+            archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+            curl --fail --location --retry 3 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$archive"
+            printf '%s  %s\n' '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6' "$archive" | sha256sum --check
+            tar -xf "$archive" -C "$RUNNER_TEMP"
+            blender="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+            "$blender" --version | grep -Fx 'Blender 4.3.2'
+            geometry="$RUNNER_TEMP/v1-citizen-geometry"
+            mkdir -p "$geometry"
+            timeout 300 "$blender" -b -t 1 --python-exit-code 1 --python assets/authoring/citizens/v1_lowpoly/build.py -- --repo-root "$GITHUB_WORKSPACE" --output "$geometry" --check-expected 2>&1 | tee "$RUNNER_TEMP/model-reports/v1-citizen-generate.log"
+            grep -Fx 'V1_CITIZEN_BUILD_COMPLETE 26' "$RUNNER_TEMP/model-reports/v1-citizen-generate.log"
+          fi
+          python3 assets/authoring/citizens/v1_lowpoly/verify.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$geometry" --check-expected --out "$RUNNER_TEMP/model-reports/v1-citizen-binary.json" | tee "$RUNNER_TEMP/model-reports/v1-citizen-binary.log"
+          grep -E 'V1_CITIZEN_BINARY_QA tiers=78 failures=0' "$RUNNER_TEMP/model-reports/v1-citizen-binary.log"
+          project="$RUNNER_TEMP/v1-character-validation"
+          mkdir -p "$project/game/scripts" "$project/game/data" "$project/character_qa"
+          cp world_generation/game/scripts/{citizen_appearance_resolver,citizen_visual_presenter,citizen_render_budget,settler_view}.gd "$project/game/scripts/"
+          cp "$geometry/world_generation/game/data/citizen_visual_registry_v1.json" "$project/game/data/"
+          cp world_generation/character_qa/verify_citizen_v1_lod.gd "$project/character_qa/"
+          cp "$MODEL_PROJECT/project.godot" "$project/project.godot"
+          python3 world_generation/tools/stage_citizen_assets.py --repo-root "$geometry" --project "$project" --registry "$geometry/world_generation/game/data/citizen_visual_registry_v1.json" > "$RUNNER_TEMP/model-reports/v1-citizen-stage.json"
+          export XDG_DATA_HOME="$RUNNER_TEMP/v1-citizen-data" XDG_CACHE_HOME="$RUNNER_TEMP/v1-citizen-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/v1-citizen-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          timeout 300 "$GODOT_BIN" --headless --path "$project" --editor --import 2>&1 | tee "$RUNNER_TEMP/model-reports/v1-citizen-import.log"
+          timeout 300 "$GODOT_BIN" --headless --path "$project" --script res://character_qa/verify_citizen_v1_lod.gd 2>&1 | tee "$RUNNER_TEMP/model-reports/v1-citizen-runtime.log"
+          grep -E 'V1_CITIZEN_IMPORT_QA checks=[0-9]+ failures=0 imported_tiers=78 motion_clips=96' "$RUNNER_TEMP/model-reports/v1-citizen-runtime.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|failures=[1-9][0-9]*|leaked at exit' "$RUNNER_TEMP/model-reports/v1-citizen-"*.log; then exit 1; fi
       - name: Same focused art lane -- exact founder rig and refinement validation
         shell: bash
         run: |

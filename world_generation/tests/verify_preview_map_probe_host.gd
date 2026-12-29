@@ -51,12 +51,14 @@ func run()->void:
 	var w:Node=controller.world
 	var map=w.map
 	var globe:=w.find_child("WorldHUDMap",true,false) as Button
-	ck(await click(globe),"real Planet map")
-	ck(await wait_until(func():return map.visible and not map.expanded and p._map_sequence>=2,10000),"split atlas visible but local 3D enabled")
+	var origin:Vector2i=w.world.origin_chunk
+	var position:Vector3=w.target
+	ck(w.world.has_method("virtual_contract") and w.virtual_horizon.resident.size()==36,"actual 12km virtual terrain")
+	ck(await click(globe),"real World map")
+	ck(await wait_until(func():return map.visible and map.expanded and p._map_sequence>=2,10000),"square overview directly visible")
 	var camera:Vector2=map.camera_uv;var accepted:int=map.accepted_points
-	ck(await click(map.expand_button),"physical Expand")
-	ck(await wait_until(func():return map.expanded and root.disable_3d,10000),"actual expanded map disables hidden 3D")
-	ck(map.texture.get_size()==Vector2(1000,500),"real equal-area atlas texture")
+	ck(root.disable_3d,"actual expanded map disables hidden 3D")
+	ck(map.texture.get_size()==Vector2(256,256),"actual bounded square overview texture")
 	ck(await click(map.zoom_in),"real zoom")
 	ck(await wait_until(func():return map.overview_zoom>1.0,10000),"zoom increased")
 	var previous:Vector2=map.center_uv
@@ -65,6 +67,6 @@ func run()->void:
 	ck(map.camera_uv==camera and map.accepted_points==accepted,"no local camera jump or point dispatch")
 	ck(await click(map.close_button),"physical Close")
 	ck(await wait_until(func():return not map.visible and not root.disable_3d and p._map_probe_done,10000),"returned to same local world and probe stopped")
-	ck(map.camera_uv==camera and map.accepted_points==accepted and not w.chunks.is_empty(),"world and view retained")
+	ck(map.camera_uv==camera and map.accepted_points==accepted and not w.chunks.is_empty() and w.world.origin_chunk==origin and w.target==position,"world and view retained")
 	print("PREVIEW_MAP_PROBE_HOST checks=",checks," failures=",failures)
 	current_scene=null;controller.queue_free();await frames();quit(1 if failures else 0)

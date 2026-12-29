@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "kind": "citizen_v1_geometry",
+  "packs": [
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-female-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-01.glb",
+      "source_sha256": "4a7e8d9372884971cd2bbf40e417d8a67032e237a9ebd51f27f6ed480d09d07f",
+      "derivative_sha256": "5b998a629ee1882ff9c89dad6222e26d4a54837ca5ce3e98cfab23ccafe842e9",
+      "bytes": 297864,
+      "id": "CIT-SPC-000001-adolescent-female-01",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-female-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-02.glb",
+      "source_sha256": "7e3315fd937fd82abe5b7049ad784c1bf550e98ff89fe735dbca5fbce3328d88",
+      "derivative_sha256": "2f9f0da75172f134d6fe325f988dfaeda149b03cbd987d1e939b6f095be69f81",
+      "bytes": 298780,
+      "id": "CIT-SPC-000001-adolescent-female-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-male-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-01.glb",
+      "source_sha256": "d44cd1a29fc0d0306c423a70d768fb0e9acb951c301056f84dbcaf552f9faa42",
+      "derivative_sha256": "85433844b4f96d7eae58b2792e5fcf385feee85528b7e027affffa3672adb4fc",
+      "bytes": 297804,
+      "id": "CIT-SPC-000001-adolescent-male-01",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adolescent-male-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-02.glb",
+      "source_sha256": "16b54b6fc1a3f7c622aa8dd7e00455e263699e4bbbd509a716b937bb2e151740",
+      "derivative_sha256": "84ae96dbed479fd568c14e9f8776216e6a5ed5ebedfa01de1e8cf9608fcb79aa",
+      "bytes": 297904,
+      "id": "CIT-SPC-000001-adolescent-male-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+      "source_sha256": "8f377a79dc4477158d6e24fbce7ccb0b7dc27f727f794c1fcc9eb7727d870aea",
+      "derivative_sha256": "b1df6a4a7f0c09eccec84f6953b636f109c00aeda35aac3b71e025b87a9bf031",
+      "bytes": 705592,
+      "id": "CIT-SPC-000001-adult-female-01",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+      "source_sha256": "1dac53ce05035b399e62afb158693eb8a5d39986778dd97cda85c1d5c61feb96",
+      "derivative_sha256": "23cacba156bd71877b494ec5eaab17526ca47588a49eea2d85d13b7579a05aba",
+      "bytes": 704048,
+      "id": "CIT-SPC-000001-adult-female-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+      "source_sha256": "1d5a18a67fd9e08ba8e0fc895ceaa4c780db75920147ae7bf21d6a2747f55303",
+      "derivative_sha256": "ff2f08b97f738297d2b2280b7a547a9ebb2bbd8d2f0fd0c63ecc560ee5a973f9",
+      "bytes": 695316,
+      "id": "CIT-SPC-000001-adult-female-03",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+      "source_sha256": "21659294443d8ad9a49e370cb7dde98ef1e4a8c5e5dfc6410d7fc28e5ea3a7d4",
+      "derivative_sha256": "d89bc6702fb9d52e50ceccb90aef1ab3b7275a91e61758766f1cce262ce512c7",
+      "bytes": 689140,
+      "id": "CIT-SPC-000001-adult-female-04",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-male-01.glb",
+      "source_sha256": "8697db5c16a6d80de366e38dda5a615f0570bd85c1329586b42e881ced9a36d0",
+      "derivative_sha256": "84cd0a8c933fa99ccd3d8c571b5fc3e86f2c7ddda3a92a7db87453d37ec503d5",
+      "bytes": 702120,
+      "id": "CIT-SPC-000001-adult-male-01",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-adult-male-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-male-02.glb",
+      "source_sha256": "03ba38d268d2bc893588a08c7dd04a884c19e373fe74be80c85ab1cbd1afc1e6",
+      "derivative_sha256": "482d733dbdde071fcce58723f92d63b071fcdf65a11e2977095f20692fa0686a",
+      "bytes": 407104,
+      "id": "CIT-SPC-000001-adult-male-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-female-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-child-female-01.glb",
+      "source_sha256": "9ad1963e040ee11f4565d982a89a671a07451f218f9d084b2c61abbbe21732eb",
+      "derivative_sha256": "ca94db2aa9f1b8649353f7f6adb51260936736ff9001b8e60c44098efc25f68a",
+      "bytes": 297548,
+      "id": "CIT-SPC-000001-child-female-01",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-female-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-child-female-02.glb",
+      "source_sha256": "29a33489c5ffdefa758937d5c7e351dea4a8a1e042951411e3ce7b55f276ff19",
+      "derivative_sha256": "10ef051ebc6e2dbf31f30a17b7e027d63fd336a27614bee96d85d397a4c8b561",
+      "bytes": 295116,
+      "id": "CIT-SPC-000001-child-female-02",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-male-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-child-male-01.glb",
+      "source_sha256": "06bd5ce50d11f8ad90c2a92ad65d58b23b43c62f963dbaab638d17ea3639d9d5",
+      "derivative_sha256": "0413cebfd534b7d21c7b97985c5e1cfacf82ba43a44b1dc4b5c7d6d51a290b45",
+      "bytes": 295896,
+      "id": "CIT-SPC-000001-child-male-01",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-child-male-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-child-male-02.glb",
+      "source_sha256": "141b287acd401509f3db7d9833cbcc477ac278a56a3f98c2a41de30372eec9d5",
+      "derivative_sha256": "dcddacd73f43e88d23414ec572219679d394ce8500245ab55a6a5afaaa166001",
+      "bytes": 295724,
+      "id": "CIT-SPC-000001-child-male-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-elder-female-01.glb",
+      "source_sha256": "f51737a7fa64ffb116dc31f372e4bd4fc8a270438c902a68dd81dc46798d1383",
+      "derivative_sha256": "900bcf7016844b2e65dda4a53fd92f63d63e3dacf91866d7a02d4d60aec6ccd3",
+      "bytes": 405184,
+      "id": "CIT-SPC-000001-elder-female-01",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-elder-female-02.glb",
+      "source_sha256": "5df477b1e9bf547210ab9e7bfd1602d7dc7b52997f5a8721e817e0cc571a05d1",
+      "derivative_sha256": "ab68b623672cab95701f3c1ebf8ab35b3cb86c16d02e9818bbd47ceb95cfb5b2",
+      "bytes": 298800,
+      "id": "CIT-SPC-000001-elder-female-02",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-elder-male-01.glb",
+      "source_sha256": "383738215a218c935d702fc308b30fb400bc3c6997fd2cb0b60615e863c7920a",
+      "derivative_sha256": "700cafa44fbef88205bef32cd38b48f3b3ae3c94b51c3d0f265880650ed1d32f",
+      "bytes": 407720,
+      "id": "CIT-SPC-000001-elder-male-01",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-elder-male-02.glb",
+      "source_sha256": "8eecbda67a255e1bb486c7b902e02d08caa8b025003c88d67362c065552b63bf",
+      "derivative_sha256": "6522ecdd459dfe2c1b6283f9618a9a6f429a36d4f5972b22dc3fa701c7531dee",
+      "bytes": 296624,
+      "id": "CIT-SPC-000001-elder-male-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-female-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-infant-female-01.glb",
+      "source_sha256": "423393b331e7f0ab74ae8e4d01afa74d6e12d91d76cf9db08967fa297f5e13b9",
+      "derivative_sha256": "da2cf8ff12455f53a9755ac123767445cf9252677e72fe269f9986ac19159395",
+      "bytes": 219164,
+      "id": "CIT-SPC-000001-infant-female-01",
+      "triangles": {
+        "R0": 2099,
+        "R1": 476,
+        "R2": 139
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-female-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-infant-female-02.glb",
+      "source_sha256": "6ba8a480208fa69d84144257e269867fbe2b611ed6f65041129413b48d1bf87a",
+      "derivative_sha256": "49646443329fbd25bdf9380bb6d1f2956e7f7f06d7c265c5a4297053843aaf84",
+      "bytes": 202192,
+      "id": "CIT-SPC-000001-infant-female-02",
+      "triangles": {
+        "R0": 2099,
+        "R1": 476,
+        "R2": 139
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-male-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-infant-male-01.glb",
+      "source_sha256": "896105c5103b466a63e2ac94082653663c7616cc8bfbcce2bfe9bbbd9b1071fe",
+      "derivative_sha256": "1711443e698e9902740907549543cdd747047308d2a931af9c61d92b0612781f",
+      "bytes": 219008,
+      "id": "CIT-SPC-000001-infant-male-01",
+      "triangles": {
+        "R0": 2099,
+        "R1": 476,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-infant-male-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-infant-male-02.glb",
+      "source_sha256": "4f08fd24a27e9bf16ee5ef2e9932bca729495cd38d412cbc0ab4776f130d8338",
+      "derivative_sha256": "acccdeb60ca0a390ea3130159c68154eb112b9cf7d73b905bb77627a4e83d9c4",
+      "bytes": 202244,
+      "id": "CIT-SPC-000001-infant-male-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 476,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-female-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-young-child-female-01.glb",
+      "source_sha256": "5ee365a1e491a8c2d35d04410df0838261416b1482e91b7630ab89a7126763cc",
+      "derivative_sha256": "520508f13bd6b0d416166b1424f9494cbee9e9129bb3d574822fc2b98a716639",
+      "bytes": 298884,
+      "id": "CIT-SPC-000001-young-child-female-01",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-female-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-young-child-female-02.glb",
+      "source_sha256": "cd6947c84927491530c35b32c1a919587c32d3c726946b83287408b269546cdd",
+      "derivative_sha256": "e8c517bdb6ccced8012d55492ba15c0dfdda3667e00002ec922a90ff7f25b4a6",
+      "bytes": 300328,
+      "id": "CIT-SPC-000001-young-child-female-02",
+      "triangles": {
+        "R0": 2099,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-male-01.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-young-child-male-01.glb",
+      "source_sha256": "4c5135a10c16122bf28de10f34e37b37e908e5466f4172308713181e2e838455",
+      "derivative_sha256": "8ac0d2815c91ca451d108436bf76be80c0aed4ce5b53e2a7e284130f413e55ae",
+      "bytes": 298236,
+      "id": "CIT-SPC-000001-young-child-male-01",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    },
+    {
+      "repository_path": "assets/runtime/citizens/SPC-000001/CIT-SPC-000001-young-child-male-02.glb",
+      "derivative_path": "assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-young-child-male-02.glb",
+      "source_sha256": "17fa4ac3dc674aae96067daa769809e5f75941cdd6902e722e1a08e9c68501cb",
+      "derivative_sha256": "3b409f380725e04eaa847f9894ea8df780a4015a3aec1750c604b481471d35d4",
+      "bytes": 299044,
+      "id": "CIT-SPC-000001-young-child-male-02",
+      "triangles": {
+        "R0": 2100,
+        "R1": 500,
+        "R2": 140
+      }
+    }
+  ]
+}

@@ -31,6 +31,7 @@ func _start_world(seed: int, restore: bool) -> void:
 		return
 	# The parent game owns save validation and generation. No large JSON reads here.
 	requested.call("set_requested_world", seed, restore)
+	if requested.has_method("set_virtual_world_requested"):requested.call("set_virtual_world_requested")
 	if not restore and requested.has_method("request_camp_placement"):
 		requested.call("request_camp_placement")
 	# Forward the committed choice, not an unconfirmed in-progress Settings page.
@@ -47,6 +48,7 @@ func _start_world(seed: int, restore: bool) -> void:
 	add_child(world)
 
 func _start_native_world()->void:
+	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":return
 	if world!=null or not ClassDB.class_exists("OriginAICanonicalWorld"):return
 	var scene:=load("res://native_canonical_preview.tscn") as PackedScene
 	if scene==null:
@@ -65,6 +67,7 @@ func _start_native_world()->void:
 	add_child(world)
 
 func _start_mapped_native_world()->void:
+	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":return
 	if world!=null or not preload("res://game/scripts/originai_canonical_session.gd").local_terrain_available():return
 	var scene:=load("res://native_mapped_preview.tscn") as PackedScene
 	if scene==null:return
@@ -75,6 +78,7 @@ func _start_mapped_native_world()->void:
 	menu.hide();world=requested;add_child(world)
 
 func _start_seeded_native_world()->void:
+	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":return
 	if world!=null or not preload("res://game/scripts/originai_canonical_session.gd").local_terrain_available():return
 	var scene:=load("res://native_generated_geographic_preview.tscn") as PackedScene
 	if scene==null:return

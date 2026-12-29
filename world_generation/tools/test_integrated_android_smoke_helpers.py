@@ -66,6 +66,14 @@ class RuntimeMatrixTests(unittest.TestCase):
         self.assertTrue(common.same_map_view(good,{**good,"center":[.65,.5],"zoom":2.0}))
         self.assertFalse(common.same_map_view(good,{**good,"accepted_points":1}))
         self.assertFalse(common.same_map_view(good,{**good,"camera":[.2,.8]}))
+        virtual={**good,"world_contract":"originfall.virtual_square.v1","world_size_km":[1000,1000],
+                 "texture":[256,256],"render_window_km":12,"coarse_loaded":36,"coarse_requested":36,
+                 "coarse_bounds_m":[494000,494000,506000,506000]}
+        self.assertTrue(common.valid_map_state(virtual,True,True,3))
+        for bad in ({"render_window_km":16},{"coarse_loaded":35},{"texture":[1000,500]},
+                    {"coarse_bounds_m":[494000,494000,508000,506000]},
+                    {"coarse_bounds_m":[-2000,0,10000,12000]}):
+            self.assertFalse(common.valid_map_state({**virtual,**bad},True,True,3))
     def test_actual_weather_receipt(self):
         state={"day":1,"hash":"a"*64}
         good={"schema":1,"day":1,"hash":"a"*64,"source":"","x":0,"y":0,"temperature_deci_c":197,"rainfall_mm":10,"wind_kmh":15,"drought":False,"storm":False,"heat_exposure":0,"cold_exposure":0,"particles":160,"queries":2,"state_sequence":7}

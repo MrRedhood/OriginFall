@@ -1,0 +1,2032 @@
+{
+  "authored_building_render_count": 151,
+  "cards": {
+    "BLD-000001": {
+      "cell": 0,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "086880938413ebd5b3a872f4a0df181e8c9fd5c58f472f7d301293810b8a9ed0",
+      "source_region": [
+        0,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000002": {
+      "cell": 1,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "0e77e9090f2563d5c0ec9f4380ed8c380241571c8c655f1c95deacee280bc5e5",
+      "source_region": [
+        160,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000003": {
+      "cell": 2,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "76192eb3ff1e1bea6d8b6b5377e2242c8721c9db70c8766279e1250be610177f",
+      "source_region": [
+        320,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000004": {
+      "cell": 3,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "1f368f815f5d9cb2532723cf369f271c857cb0729162dffa72086b2d87f7a756",
+      "source_region": [
+        480,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000005": {
+      "cell": 4,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "a5fd87cddd9191c5ad63ad00f2683987690fa4725110e947a6bbd9bda4c503f5",
+      "source_region": [
+        640,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000008": {
+      "cell": 5,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "15a094309668cda0fff7d749ab2ac6417ee675060c312b706cd2539aa26c7390",
+      "source_region": [
+        800,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000010": {
+      "cell": 6,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "f07a8cda5187ce7d2f69bfcfba1c32b037b2e6c01d944eb43ca845ea93223417",
+      "source_region": [
+        960,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000011": {
+      "cell": 7,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "3e09b50efb716df68ed12dbe6a5888d80ba1d9642d60b183c9cf810da60ed562",
+      "source_region": [
+        1120,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000012": {
+      "cell": 8,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "49fdd719b80df9dca57559e8f6535597759f4a1d57b64757370991d266a29cb7",
+      "source_region": [
+        1280,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000013": {
+      "cell": 9,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "609ffe3e5e0b9a99353a6296f6cbc0defa13df635e31f318e33089c3ae92749a",
+      "source_region": [
+        1440,
+        0,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000014": {
+      "cell": 10,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "55352e2edc51b90ef27e27f245bc8b7becc97e32ab43bcaf5ca7fe3771840bb8",
+      "source_region": [
+        0,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000015": {
+      "cell": 11,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "549a39f82d1b251425ba8a061c00c3a2798b08e8066b00b53bc22558bf0ed275",
+      "source_region": [
+        160,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000016": {
+      "cell": 12,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "c6fc5d2e830e002f8fb16ac313c0f915a66e12ea510722f56890665ce4c14f1a",
+      "source_region": [
+        320,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000017": {
+      "cell": 13,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "23339df70b31022ed555602995971b3ed8f01a15f178ede7b9bcfc80d7a8ede8",
+      "source_region": [
+        480,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000019": {
+      "cell": 14,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "7d495b71ab5f0c3ff012bf2f1927b683f858d9dd0cabcce136280f6d400a9e44",
+      "source_region": [
+        640,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000021": {
+      "cell": 15,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "ef2bb16a6073028e402d145611d10ba6918394bc2b3b458b36cc65ae9cb0db0c",
+      "source_region": [
+        800,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000023": {
+      "cell": 16,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "82b3856777e73c5dea182344d664e733c04395beab054d6bbf63f3e6f614d39d",
+      "source_region": [
+        960,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000024": {
+      "cell": 17,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "7f74165302295e4bacae89d799956ccdf9be0ee6ed90cc60e31b7cf6c28323f9",
+      "source_region": [
+        1120,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000025": {
+      "cell": 18,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "ab75a8a1647990c027e4fd4fb393ad293119fb80d3d47a4b6933c22af5d639ed",
+      "source_region": [
+        1280,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000027": {
+      "cell": 19,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "a0726d379536943670ce3d4443244abc1c2b0af5eddf9c03543fd1d1d7316fa5",
+      "source_region": [
+        1440,
+        120,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000031": {
+      "cell": 20,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "5ac17bd78504da420735b86a9b6ac1a0bb6d78212e69a1295bd49e3d4f8a5a40",
+      "source_region": [
+        0,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000032": {
+      "cell": 21,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "6463e36b6066c0a5db93efb9e1a00e44cbbc01a503d4bdd84025892d50d8dd68",
+      "source_region": [
+        160,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000034": {
+      "cell": 22,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "89b10f03776c13cd0401f3f2d6c842b96e61bffcb8db8db6e49ef0a3a9adef82",
+      "source_region": [
+        320,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000037": {
+      "cell": 23,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "83ff13d43f541df2048139fa4798215abb37ea582b7087924092531873f09470",
+      "source_region": [
+        480,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000038": {
+      "cell": 24,
+      "kind": "procedural_reference_render",
+      "page": 0,
+      "source_pixel_sha256": "59dddad74401ba81136a5f3e3a51d5cfa9f0729ab3d037ad2e140e5ec94db9b3",
+      "source_region": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_00.webp"
+    },
+    "BLD-000040": {
+      "cell": 25,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "70a39edaf0728c94dfcff4af9583c3697d3e74742da36bc388e55fd58d98f085",
+      "source_region": [
+        640,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000064": {
+      "cell": 26,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "5897c275a5aab512a58ba42af791de151cb78d18ee8cc9734af7d0d7e49a3457",
+      "source_region": [
+        800,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000075": {
+      "cell": 27,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "2098921f472097723554259441e0e02219a0d0d20dceb9d8c837800f0c772197",
+      "source_region": [
+        960,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000076": {
+      "cell": 28,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "e289d7bbb2c3d7bb35a9451cca000f52abff226c8445ae8d74ac3e3943868440",
+      "source_region": [
+        1120,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000077": {
+      "cell": 29,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "7d8f77106974a84edccae03e8f22d10ab1fdc7b3601a9f13d1caef5be436687a",
+      "source_region": [
+        1280,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000078": {
+      "cell": 30,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "a4b27e323e2d3b33577b918f9912fbf79fde4b0b6e50827dcc94da9ceb2e3b1a",
+      "source_region": [
+        1440,
+        240,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000085": {
+      "cell": 31,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "d7733cdb159c4648104233ff9105a3319ec60b0628ce54bc8d971dfd2f466a94",
+      "source_region": [
+        0,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000094": {
+      "cell": 32,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "e82cbc11d2dabf7623ff604c074c5b4552d888f015edd126004745a89e73f153",
+      "source_region": [
+        160,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000095": {
+      "cell": 33,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "2f5379a6959e5894714c7fc856ea0ae8724e67d43211d639a63d9939eb175e73",
+      "source_region": [
+        320,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000100": {
+      "cell": 34,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "f980367e4f0b2782cf66fea454f2a4576a69b8ab12ccc0355ecfa641b79dfd7f",
+      "source_region": [
+        480,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000103": {
+      "cell": 35,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "9bbaf46e796c33603b0478cb3bd278b4876b388916d346dc94d1c7c70df234b7",
+      "source_region": [
+        640,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000104": {
+      "cell": 36,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "0012683b4589a0a156dc6ccd1a704d36798408bb070f30ad27f6faa8389be633",
+      "source_region": [
+        800,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000106": {
+      "cell": 37,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "726eb3a244e5167470dd9d2b2d87c26102d85bd1b99434858dbfa150b56e29c8",
+      "source_region": [
+        960,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000112": {
+      "cell": 38,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "9946e1545f6448906657020a4bf993e32e0d4cfecc527350872d714655d3c8e4",
+      "source_region": [
+        1120,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000114": {
+      "cell": 39,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "5e991d20a050f104bac5194ba5fff80b897c0d93125fa4a3b55f5ae8a6de2716",
+      "source_region": [
+        1280,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000116": {
+      "cell": 40,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "2a7bb497ff23efd88564ccc8ee01a695053b7c824b3fe9059fccadad3da0901a",
+      "source_region": [
+        1440,
+        360,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000117": {
+      "cell": 41,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "2bfaa49864bdf1bfc9346273b488dccb9f3961657273cb3cfb5397e7ce0a0073",
+      "source_region": [
+        0,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000118": {
+      "cell": 42,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "81e2d707b28e2e79fa13e1d1e0416595ad7468dc2b395be26ca70a12395651c7",
+      "source_region": [
+        160,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000119": {
+      "cell": 43,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "71d72ebc7568da4972f2476c529526a546e9e66706347d8205663b91f0e2a593",
+      "source_region": [
+        320,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000120": {
+      "cell": 44,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "39fd828fc152a1dd98b7dab5196b994e5f478fd5f34d276351e01b18be1819e5",
+      "source_region": [
+        480,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000121": {
+      "cell": 45,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "9a3eb6eb2c9a1b52b6c3c6ce19071eebdfd6397060b9fa37d330c91e5061779d",
+      "source_region": [
+        640,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000130": {
+      "cell": 46,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "32889c150224c68da86dc89281b36c3cc682a338ac563ca88d642fb1e186f3fa",
+      "source_region": [
+        800,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000132": {
+      "cell": 47,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "b943fdbc88b05a89fce4d4da3570804ead3662b96c031ddcbd4f3a9b49595b8b",
+      "source_region": [
+        960,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000133": {
+      "cell": 48,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "03769528f0097112b6930c81d8917f5b0547906670cbe746f9137a0d2bfb157d",
+      "source_region": [
+        1120,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000139": {
+      "cell": 49,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "afddac1106d5f27ac690b68a7a1a7dc937a9360ab028f38e4db4c262ba192f24",
+      "source_region": [
+        1280,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000158": {
+      "cell": 50,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "f7036e86088a5dbe23888093bdb5cf51092002cf38fa40084934d92bf4f6a00b",
+      "source_region": [
+        1440,
+        480,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000159": {
+      "cell": 51,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "329ee83f33e608ad800680a3a1dc6857bee3dfefcb66c65123ce8d1b7d016615",
+      "source_region": [
+        0,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000162": {
+      "cell": 52,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "51c7e528c7a827d6fa1f2d1064e2df7264fd0ead6235c709c2a564e0b047e57d",
+      "source_region": [
+        160,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000195": {
+      "cell": 53,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "08ef5554704ebd31ffe37508d758f101dc1a05be11de5a65de5bb0adf1f8cdd1",
+      "source_region": [
+        320,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000196": {
+      "cell": 54,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "7abeeba062495e03b06ec2684edd41fade6b400c7e41613c502d7f3b66ffbcd7",
+      "source_region": [
+        480,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000197": {
+      "cell": 55,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "dadb9d758a46cc8c3b03dabc2e9408b4025627b1dcd11ca671df14b48378ae54",
+      "source_region": [
+        640,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000221": {
+      "cell": 56,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "b948c7021cc273bc65358ef7d0d4402a9861f3e9788837f58636766fc6043ca6",
+      "source_region": [
+        800,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000223": {
+      "cell": 57,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "e5c40f23385afbeee60951af3eb2cf986c9628c9eef6a9345e4f24fae4e14b99",
+      "source_region": [
+        960,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000225": {
+      "cell": 58,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "4d81871f8e37f0256886779a143bdae6cdebe548c720b730775d1ea9cd08301d",
+      "source_region": [
+        1120,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000234": {
+      "cell": 59,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "2abceeb8ca85733f713e2505823600f0b993601781cf2662f98be5e3f026f456",
+      "source_region": [
+        1280,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000235": {
+      "cell": 60,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "f810090711e647d27ce34ccfc61c682754656cf137fa40a79fcdc003e8b45a2d",
+      "source_region": [
+        1440,
+        600,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000241": {
+      "cell": 61,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "712ba511810281918fe81b385c428c562d0972a8076984526cf093344eb91733",
+      "source_region": [
+        0,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000262": {
+      "cell": 62,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "cab0fe3c880334d51e5ad280f7f0e186946e53b1f4e45656728769b176a194c9",
+      "source_region": [
+        160,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000282": {
+      "cell": 63,
+      "kind": "authored_render",
+      "page": 0,
+      "source_pixel_sha256": "d50734b976c7a32b7c44bd4a0ce35f13b13a723589af7b4a04c59e226bb6a9be",
+      "source_region": [
+        320,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000298": {
+      "cell": 0,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "4b79fb938988cf99d181524197c2cee72774e4a373dbdcc7bbb794cbbb3fbc99",
+      "source_region": [
+        480,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000299": {
+      "cell": 1,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "e2f6280273bc92ef8d05b3db8630a81fcf6b279efc90f1e7f4d99753a91a41cb",
+      "source_region": [
+        640,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000311": {
+      "cell": 2,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "a528ed6b5621332bf44c8a3d4cb84390a844d243874253e63c6f79c292ed6717",
+      "source_region": [
+        800,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000313": {
+      "cell": 3,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "7d5605433a9739506e782060e65cb3c42411ad40e7d9ebba5ad0765cad8b994c",
+      "source_region": [
+        960,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000314": {
+      "cell": 4,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "3647004e8e0d1db831facf35b76bde5d14250f99d402f1178671961dae57a05c",
+      "source_region": [
+        1120,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000315": {
+      "cell": 5,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "0e618e343ea0354d69968551f82962156ab14565677fa09b76509480e6738ff8",
+      "source_region": [
+        1280,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000317": {
+      "cell": 6,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "a04e6dc9edb4734c5bb6b9e65d28fcfb21df500497b1189566f9fddda05b64a3",
+      "source_region": [
+        1440,
+        720,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000318": {
+      "cell": 7,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "d1c5aab95709fa955e7889dde8e46e3d307b202343dce0982af0b0b322ad9e6b",
+      "source_region": [
+        0,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000319": {
+      "cell": 8,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "a8c157db56a59268f9ac36fea7ba34774275646c93a2d7916ab0e92e65705d62",
+      "source_region": [
+        160,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000331": {
+      "cell": 9,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "7cc10b9437969c7d8b85912251dcbcaef92552a0a41f01046605b95ab2868cf9",
+      "source_region": [
+        320,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000341": {
+      "cell": 10,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "3e44b2d04f78927b70ae8c8af605dee5f6e948f8121dcd7913c8cd728549ee19",
+      "source_region": [
+        480,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000405": {
+      "cell": 11,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "018f25090b2a0cd8bc0903682133d5b01903c1379e3bcc94dbe1450f3c8c32a7",
+      "source_region": [
+        640,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000411": {
+      "cell": 12,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "bb1d5cd94ce67a87a01e220306c454f856730889f95f9fe9954091a4987593dd",
+      "source_region": [
+        800,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000413": {
+      "cell": 13,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "9461d41bc40f8c90e739b86b03e7afcba68548f32b512faca1065290bcccf5bc",
+      "source_region": [
+        960,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000414": {
+      "cell": 14,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "b5534df380892bcb0d434bdcd6396d814d310922e8cb5699e28de86c53e1f0db",
+      "source_region": [
+        1120,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000421": {
+      "cell": 15,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "d1f4e1ab6bdf3e465501fcba0e75d5f4a21540cd81d2a0335731fb1184bf11d6",
+      "source_region": [
+        1280,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000423": {
+      "cell": 16,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "d643536adf53333442d0817dbca85b96c9fd24bcdf853a76d6820820e8b691c1",
+      "source_region": [
+        1440,
+        840,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000424": {
+      "cell": 17,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "f7f254ccc898c4203dff16aeb12bfa8dfe71eeb210330be2eb0fd288f491e255",
+      "source_region": [
+        0,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000631": {
+      "cell": 18,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "2c4aaeded872beae4c1bbb78850a7e0d0f8849389edecb728002067059959c4a",
+      "source_region": [
+        160,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000661": {
+      "cell": 19,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "4bb8b99f7f56d0d56383a1a2340d5c80c4db0d4821658b934c254c8e6a0d1735",
+      "source_region": [
+        320,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000662": {
+      "cell": 20,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "06eca82ddce35eb96a1816d55f14115a525311fbb0aa7f6bb6d9eb80885a20b9",
+      "source_region": [
+        480,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000928": {
+      "cell": 21,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "95da0e207c4bf6787f0a34a0803cc18a21ac052ca1c85908eb56b9d0499a02cd",
+      "source_region": [
+        640,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-000929": {
+      "cell": 22,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "a66d19c92825975e92237309314c01fac66fdd6b026cf43f99c36b3a17d448b5",
+      "source_region": [
+        800,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-001271": {
+      "cell": 23,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "d799e3b414e6c6ab3f4eef4c397b8407d09c91553b2849250ac66ab2efcf42aa",
+      "source_region": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_21.webp"
+    },
+    "BLD-001272": {
+      "cell": 24,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "0766fb0ad3da61e2f7bc4729c9b33626de0dbfe9a5eac9babb2627661ee3fa2b",
+      "source_region": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_15.webp"
+    },
+    "BLD-001276": {
+      "cell": 25,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "83a6c582b4732ac7da7b4796ba56608fc30ea065915597e6c9bc746b191b6e97",
+      "source_region": [
+        768,
+        640,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_15.webp"
+    },
+    "BLD-001277": {
+      "cell": 26,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "79a3d212a03814c76396fffa0cd3a30c549a656cc6634842d47627a35224b3b2",
+      "source_region": [
+        768,
+        896,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_16.webp"
+    },
+    "BLD-001279": {
+      "cell": 27,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "43c1262745b569a750fc3294e82cb93af41f08506e96d364e8c5d336a8ae2e05",
+      "source_region": [
+        128,
+        896,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_18.webp"
+    },
+    "BLD-001280": {
+      "cell": 28,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "72a1bd943cc6caf0f0493e1e1883f9cd816373baaac04210b3f7730dba381c6d",
+      "source_region": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_17.webp"
+    },
+    "BLD-001297": {
+      "cell": 29,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "bca1a31392f95910e0a27b1298af091ac19ff59d0b7d5b35150237a792f69371",
+      "source_region": [
+        640,
+        896,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_16.webp"
+    },
+    "BLD-001301": {
+      "cell": 30,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "8f69b3907b184de9042b0fc50f8073136fa43ffaa5758ea9dc373998b269256b",
+      "source_region": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_18.webp"
+    },
+    "BLD-001302": {
+      "cell": 31,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "750868420fdfa17db06b330568b011ed7bfea939ce3908399456e87cde360ba9",
+      "source_region": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_20.webp"
+    },
+    "BLD-001303": {
+      "cell": 32,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "5bc0d898df352e90cc26387b0b4e896c3b0c2501222e5126adc42e73a1241504",
+      "source_region": [
+        768,
+        896,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_15.webp"
+    },
+    "BLD-001304": {
+      "cell": 33,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "a4b456ad9e4984fbe3f028489d1e5163b1286d843576c76241e188901f2817c5",
+      "source_region": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_20.webp"
+    },
+    "BLD-001305": {
+      "cell": 34,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "aaf53d3022d2c2e9e9e78e34f9401ff936ea24687333ff5ed65ec9095f52e287",
+      "source_region": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_19.webp"
+    },
+    "BLD-001306": {
+      "cell": 35,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "3dbe9e0d3f1479060d157d5dbb810822cae1a3f957b446875410d752b396d8e5",
+      "source_region": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_22.webp"
+    },
+    "BLD-001307": {
+      "cell": 36,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "82ea978d8caa35107ba74e6bb84587b84560c26255b0b06b714dfe80de6950fa",
+      "source_region": [
+        0,
+        640,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_20.webp"
+    },
+    "BLD-001308": {
+      "cell": 37,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "98eb620827bd6aecd98dfababb7a90964d8457ad4eaf37fd33812608304897b6",
+      "source_region": [
+        512,
+        896,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_17.webp"
+    },
+    "BLD-001309": {
+      "cell": 38,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "1a76f64e788b59c5cdd49c52ad695d0975cd240a0eb200ce3c03295aae10fe79",
+      "source_region": [
+        896,
+        640,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_15.webp"
+    },
+    "BLD-001310": {
+      "cell": 39,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "c33494bac4eeadab983522a21b0c39e8fbf952d3e98db8a02618fa7bfba88d2d",
+      "source_region": [
+        128,
+        640,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_16.webp"
+    },
+    "BLD-001311": {
+      "cell": 40,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "1b4c3952a28c39be0456136ac6f9b725ec81cce2420c8ff984e67d9005dc6bfd",
+      "source_region": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_18.webp"
+    },
+    "BLD-001312": {
+      "cell": 41,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "4671a0a08cd2fe0f5bbbff28db9fc8a7309934223c490b4c398e1647e012cca1",
+      "source_region": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_20.webp"
+    },
+    "BLD-001313": {
+      "cell": 42,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "44968af721db00be80f9122dafede165b09449c6a2c4c9c55863d67f430bb182",
+      "source_region": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_16.webp"
+    },
+    "BLD-001314": {
+      "cell": 43,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "6df09e1b3e0a9bd32dcd3324e584d630257008e141be60a257ce4f68dc3780d7",
+      "source_region": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_20.webp"
+    },
+    "BLD-001315": {
+      "cell": 44,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "8230c215a924929d908fcc39d010b6732bf946144c00603039b4a3098070f84b",
+      "source_region": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_19.webp"
+    },
+    "BLD-001316": {
+      "cell": 45,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "2ce7c5c96c2e51238c72fd02cea8d10f169d4516d6e47dfa62302352e4e20224",
+      "source_region": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_22.webp"
+    },
+    "BLD-001317": {
+      "cell": 46,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "4b75c1a21ff45f8d287291dbdc02316f0c16a26c314923f5ba11fde87253f197",
+      "source_region": [
+        384,
+        640,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_20.webp"
+    },
+    "BLD-001318": {
+      "cell": 47,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "8fac6c775f4869be2e74ede88f873b511c652cf710fcfb5449d85839ad2baffb",
+      "source_region": [
+        896,
+        896,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_17.webp"
+    },
+    "BLD-001319": {
+      "cell": 48,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "6fd27aefdea8c4e30972f29f20f53fc7c683727ea945dc488034d54e036efb46",
+      "source_region": [
+        256,
+        768,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_15.webp"
+    },
+    "BLD-001320": {
+      "cell": 49,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "425af4f57a79d00483cd8207a6d0e7b80e5af58ae429e6d4657c7f4861c0e543",
+      "source_region": [
+        512,
+        640,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_16.webp"
+    },
+    "BLD-001353": {
+      "cell": 50,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "3492a0d7e9db50e9a22d030837e141d200ac82552cd4d79428963dee8b7a42b3",
+      "source_region": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_15.webp"
+    },
+    "BLD-001513": {
+      "cell": 51,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "5594c131edd7c4042ae9776469e8d2f2fe701c71773fcf8d33cd8ef9677b07c4",
+      "source_region": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_20.webp"
+    },
+    "BLD-001515": {
+      "cell": 52,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "c9f4fc78d6fcc3ff84a0a851726abc64185843235a9466ecb6c6bf5ec8938691",
+      "source_region": [
+        640,
+        768,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_16.webp"
+    },
+    "BLD-001518": {
+      "cell": 53,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "f4cb7c4d369c7e4018dd5841f118a5a006e0356dc2a39291127001d8109e003f",
+      "source_region": [
+        896,
+        768,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_17.webp"
+    },
+    "BLD-001522": {
+      "cell": 54,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "9132772ee15fb1454f9d5842589c457849ed58c3b6053b349a0c39f0315a874c",
+      "source_region": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_17.webp"
+    },
+    "BLD-001525": {
+      "cell": 55,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "622ac5c1b4436bf5b48170dfe30d11cb7e18c43416259f8d443f218d0fa26e59",
+      "source_region": [
+        0,
+        896,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_16.webp"
+    },
+    "BLD-001526": {
+      "cell": 56,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "ad483c3ee519958edf0ed459b86d9237dd7d9ecfb32868913425a31091e67352",
+      "source_region": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_18.webp"
+    },
+    "BLD-001530": {
+      "cell": 57,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "1a5139690b284f9266962cd95cf19cebfdaa69d4568cec204b0d3aa44d8626e3",
+      "source_region": [
+        128,
+        768,
+        128,
+        128
+      ],
+      "source_sheet": "game/ui/exteriors_18.webp"
+    },
+    "BLD-910001": {
+      "cell": 58,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "70a59a8eeb211380a266f36cba2d44133891d4387ead23386baf0f20fc686d44",
+      "source_region": [
+        960,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910002": {
+      "cell": 59,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "67e3976c92adc1a02d4f853708105e2365bbdfd72cfc3cfe8a29d229d0ca8766",
+      "source_region": [
+        1120,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910003": {
+      "cell": 60,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "4c0b1d046e5605c555f09c95154152abbace74213f4a1990ba103227804a1e23",
+      "source_region": [
+        1280,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910004": {
+      "cell": 61,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "993dc0284296194ae63a6138861e57891f9c58a194a0fbdd585fac185302d63b",
+      "source_region": [
+        1440,
+        960,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910005": {
+      "cell": 62,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "f8c9979f3975362d4e1d172a2a456624baafb1cf05164ea90a003ba33d1605be",
+      "source_region": [
+        0,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910006": {
+      "cell": 63,
+      "kind": "authored_render",
+      "page": 1,
+      "source_pixel_sha256": "ccf5b06b3eb29254df69fc2b6d45c917675d9a7513a79d2c64032b2ed6b5bc9a",
+      "source_region": [
+        160,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910007": {
+      "cell": 0,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "721cbe9bcf260c8dc8afb0ff708df7f71c03a915e637bccb14041d3133414915",
+      "source_region": [
+        320,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910008": {
+      "cell": 1,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "ae2a5d93a8d3186c573dd0e693e89ae9a487bc0890f61f6d508f817bdb10c944",
+      "source_region": [
+        480,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910009": {
+      "cell": 2,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "bc89f047aa242ffae43284979ef49f399be11421ac28828477b8bcdcc160e638",
+      "source_region": [
+        640,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910010": {
+      "cell": 3,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "545ec47869d1610e84aadfbfe8cb5444dfdb09e1bda5fdccf50472567c8ecbfe",
+      "source_region": [
+        800,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910011": {
+      "cell": 4,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "2e99c0fb71a3ff19a982e142553ea3d3dcd712fd9ba6cc790d14d1449179cc2e",
+      "source_region": [
+        960,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910012": {
+      "cell": 5,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "fbdc4e16b341ea7d58a1381c4916d0881279d1f183e28e3d0259525da57a442b",
+      "source_region": [
+        1120,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910013": {
+      "cell": 6,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "ec9e607d69846f044eb1f161d526835340ca98051dc505c2c5ac674342a9f8b4",
+      "source_region": [
+        1280,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910014": {
+      "cell": 7,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "0f259b1d278a91e39c729bdad6276ffccb7a7231b32bdada99b881d0c933c34c",
+      "source_region": [
+        1440,
+        1080,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-910015": {
+      "cell": 8,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "547109efded2183a58e1abcd8665c13193500f3b00dc7c725f38a9b9464c3af0",
+      "source_region": [
+        0,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "BLD-920001": {
+      "kind": "procedural_symbol"
+    },
+    "PBL-000014": {
+      "cell": 9,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "c674b256cd0a27065d767f419d8fac1738c7e5b884928a7442333c68368a1cf0",
+      "source_region": [
+        160,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000018": {
+      "cell": 10,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "a32e7afcab02ccd690f91f2b21d33c8142f015a3f65f747d75dc3fbc99474992",
+      "source_region": [
+        320,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000020": {
+      "cell": 11,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "e7e5dcf0755ff103f793b75635c67af3d36a83de4d61151f4cae4cf703126c7b",
+      "source_region": [
+        480,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000023": {
+      "cell": 12,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "861e2ff5868fb53b18905262a928f78f8854a415355dd9c5305a17a9efd22483",
+      "source_region": [
+        640,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000024": {
+      "cell": 13,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "2d68eaa37310b701cf834f0d8f84391ffaceb9d43a88fce894bd2060ffc7e65a",
+      "source_region": [
+        800,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000029": {
+      "cell": 14,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "60d1988b33f7636c08aeaac6b5adeae2e12c3b09755b7fe22d86197ae30f195d",
+      "source_region": [
+        960,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000030": {
+      "cell": 15,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "0d109ffa638c2dcaec16ee3af0fb7e6b747567f7c109bb19a3aac735f4991eed",
+      "source_region": [
+        1120,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000033": {
+      "cell": 16,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "21ddf22538354c76e359d3fa9aa5712cb1216f6a41c32f9155610a7714d5d416",
+      "source_region": [
+        1280,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000039": {
+      "cell": 17,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "489a985500b2da118b2b88b9e469e387985946e9e2ac382b3656560735bcf9b3",
+      "source_region": [
+        480,
+        1320,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000040": {
+      "cell": 18,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "a4478fb94fd9174ba6c8f44b71cbdac48a0489bc01c0a7b7d2568e2b9857fed9",
+      "source_region": [
+        640,
+        1320,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000045": {
+      "cell": 19,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "bcf791270812ff04ab78e47682a8187bbee722ff0a98d3a68c0b710290f38409",
+      "source_region": [
+        800,
+        1320,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000135": {
+      "cell": 20,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "0243a7970eb55f1f7dc90c530b7b596c4f7984780560dd993b3d1f53a9b0adf1",
+      "source_region": [
+        1440,
+        1200,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000151": {
+      "cell": 21,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "3687e0a9405b7c2cfdad65588a28b8c0c098807b979239b3dcd79b49d754dd8b",
+      "source_region": [
+        0,
+        1320,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000155": {
+      "cell": 22,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "0302a3b43ab414d8e60c6aaf878ab96a1ca7f868885ba21911fd1fa53e0c8020",
+      "source_region": [
+        160,
+        1320,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    },
+    "PBL-000157": {
+      "cell": 23,
+      "kind": "authored_render",
+      "page": 2,
+      "source_pixel_sha256": "407f32d51c7d19a896f3fa614e3f329cce0bfd9f0336f342cb7fdbd559220698",
+      "source_region": [
+        320,
+        1320,
+        160,
+        120
+      ],
+      "source_sheet": "game/ui/buildings.webp"
+    }
+  },
+  "cell_size": 128,
+  "pages": [
+    {
+      "bytes": 871126,
+      "path": "game/ui/v1_build_cards_00.webp",
+      "sha256": "d95d18efbea20cc7a68f7cb6c029e56ac001cd0938b6b004e2eb7a3d41022fec",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "bytes": 700728,
+      "path": "game/ui/v1_build_cards_01.webp",
+      "sha256": "9e29db752d3657f75f27cbb791ba18298f7a515cac8e8463fd6d10542e8f04a7",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "bytes": 280038,
+      "path": "game/ui/v1_build_cards_02.webp",
+      "sha256": "5668004a5ef9e8d7baf7ac59648107aa74ed5d3fc551bd1baa05d10743a2bab8",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "procedural_reference_render_count": 1,
+  "procedural_symbol_count": 1,
+  "rendered_count": 152,
+  "roster_sha256": "e71a59599e7c0cdab65f41e2ef45108395028e1747cbc943dde876549b283554",
+  "runtime_atlas_bytes": 1851892,
+  "schema": 1,
+  "source_sha256": {
+    "game/ui/buildings.webp": "e80fe5a6627c1f3b77c25ab0ea8b8c1f6840c256c77b4eacb18583bc0e0d8134",
+    "game/ui/exteriors_00.webp": "d33c2f5c57fc92b3fe8b8fd957f44648c831777ed35e65d03fc0cbb813cf430c",
+    "game/ui/exteriors_15.webp": "00ea2a416a22d6174f9315e7b5f3d238cb54968f16811c5e7fc24bd87983a40d",
+    "game/ui/exteriors_16.webp": "58d99ff4fae265278c4d7620cc533b54f67197e2118ca6509b993985658ce4f5",
+    "game/ui/exteriors_17.webp": "f953d410a0bc89de4633da50e302101bba7d0b950bf4002e25a44a546d4a7bd4",
+    "game/ui/exteriors_18.webp": "f6903b11e0d61a4fb666c106bb468347bfc4cf4018471b05316c564fc28cbd5c",
+    "game/ui/exteriors_19.webp": "07e1957b8df426e18261dc9188a9bb1a70a7f3c0951c68ac47251b21e29b0a81",
+    "game/ui/exteriors_20.webp": "fe1863fa44f1ec954c6dd8f16b239cf057fbae81ca7b5b81900398dba5a7e22f",
+    "game/ui/exteriors_21.webp": "27b1a90ba951810f73662e14bf430c8ba4e4d07f11c8a4cdd2acb9ce1ff9b463",
+    "game/ui/exteriors_22.webp": "7f3a4a5de5dba56c03816cdb68e7bd742c3da146bdb592b4402a2e0f71ee6335"
+  }
+}

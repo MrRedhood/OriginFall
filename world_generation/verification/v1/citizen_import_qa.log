@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+V1_SETTLER_VIEW_METRICS near={ "v1_enabled": true, "individual_actors": 30, "individual_close": 4, "individual_triangles": 21399, "crowd_instances": 0, "crowd_triangles": 0, "crowd_buckets": 0, "crowd_meshes": 0 } crowd={ "v1_enabled": true, "individual_actors": 0, "individual_close": 0, "individual_triangles": 0, "crowd_instances": 30, "crowd_triangles": 4200, "crowd_buckets": 18, "crowd_meshes": 6 } actual_instances=30
+V1_CITIZEN_IMPORT_QA checks=180819 failures=0 imported_tiers=78 motion_clips=96 sampled_skin_vertices=127327

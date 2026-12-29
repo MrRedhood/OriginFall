@@ -21,6 +21,10 @@ run() {
     if [ -n "$marker" ]; then grep -F "$marker" "$reports/$name.log"; fi
 }
 run import 900 '' --editor --import
+run virtual-structure-markers 180 'VIRTUAL_STRUCTURE_MARKERS_QA' --script res://game/tests/verify_virtual_structure_markers.gd
+run virtual-region-ledger 90 'VIRTUAL_REGION_STATE_QA' --script res://game/tests/verify_virtual_region_state.gd
+run virtual-sector-batching 90 'VIRTUAL_MULTIMESH_QA' --script res://game/tests/verify_virtual_multimesh_buckets.gd
+run building-static-batch 90 'BUILDING_STATIC_BATCH_QA' --script res://game/tests/verify_building_static_batch.gd
 run compatibility-light-budget 60 'COMPATIBILITY_LIGHT_BUDGET' --script res://game/tests/verify_compatibility_light_budget.gd
 run production-cohorts 300 'COHORT_QA' --script res://tests/verify_compatibility_cohorts.gd
 run natural-pack-mesh-index 180 'NATURAL_PACK_MESH_INDEX' --script res://tests/verify_natural_pack_mesh_index.gd

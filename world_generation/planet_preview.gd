@@ -13,6 +13,207 @@ var auto_graphics:=AutoGraphics.new()
 var _graphics_focused:=true
 var requested_start_seed:=0
 var requested_restore:=false
+var requested_virtual:=false
+const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
+const VirtualCoordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
+const VirtualHorizon=preload("res://game/scripts/virtual_horizon.gd")
+const VirtualRegionState=preload("res://game/scripts/virtual_region_state.gd")
+const VirtualBenchmark=preload("res://game/scripts/virtual_benchmark_overlay.gd")
+const VirtualMarkers=preload("res://game/scripts/virtual_structure_markers.gd")
+var virtual_horizon
+var virtual_regions
+var virtual_benchmark
+var virtual_markers
+var _virtual_marker_dirty:=true
+var _virtual_citizen_art_ready:=false
+var _virtual_setup_error:=""
+var virtual_rebases:=0
+var prepared_map_sha256:=""
+var render_window_km:=12
+func set_virtual_world_requested()->void:
+	if not is_inside_tree():requested_virtual=true
+
+func _is_virtual_world()->bool:
+	return world is VirtualWorld
+
+func _virtual_window_config()->int:
+	var wanted:=int(ProjectSettings.get_setting("originfall/virtual_world/render_window_km",12))
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--render-window-km=") and arg.get_slice("=",1).is_valid_int():wanted=int(arg.get_slice("=",1))
+	return clampi(wanted,8,16)-clampi(wanted,8,16)%2
+
+func set_render_window_km(value:int)->void:
+	render_window_km=clampi(value,8,16)-clampi(value,8,16)%2
+	if virtual_horizon!=null:
+		virtual_horizon.set_window_km(render_window_km)
+		zoom=minf(zoom,_maximum_zoom())
+		_camera_input_dirty=true
+
+func _maximum_zoom()->float:
+	return render_window_km*500.0 if _is_virtual_world() else 600.0
+
+func _virtual_ready()->bool:
+	_virtual_setup_error=""
+	if workshop==null or not workshop.ready:
+		_virtual_setup_error="Construction or resource catalog did not validate"
+		return false
+	var package:bool=_v1_package()
+	# Full developer/recovery builds may intentionally carry the original
+	# full-art catalog but not V1 derivative packs. Only V1 production
+	# requires optimized art completeness; do not silently substitute there.
+	var representative:="res://citizen_assets/"+"v1/SPC-000001/"+"CIT-SPC-000001-adult-female-01.glb"
+	if package or ResourceLoader.exists(representative):
+		if settler_view!=null and settler_view.has_method("enable_v1"):
+			_virtual_citizen_art_ready=bool(settler_view.enable_v1())
+			if _virtual_citizen_art_ready:
+				for row in settler_view.resolver.rows.values():
+					for lod in row.lods.values():
+						if not ResourceLoader.exists(str(lod.path)):
+							_virtual_setup_error="Missing V1 citizen derivative "+str(lod.path).get_file()
+							_virtual_citizen_art_ready=false;break
+					if not _virtual_citizen_art_ready:break
+		if not _virtual_citizen_art_ready:
+			if package:
+				if _virtual_setup_error.is_empty():_virtual_setup_error="V1 citizen registry did not validate"
+				return false
+			# Optional V1 art in a recovery build was incomplete; preserve
+			# that build's existing full-art resolver instead.
+			if settler_view!=null and settler_view.has_method("enable_v1"):
+				settler_view._v1_enabled=false;settler_view.resolver.load_catalog()
+	var card_ready:=false
+	if build_catalog!=null and build_catalog.has_method("set_v1_mode"):
+		card_ready=bool(build_catalog.set_v1_mode(true))
+		if not card_ready and not package:build_catalog.set_v1_mode(false)
+	if package and not card_ready:
+		_virtual_setup_error="V1 construction cards did not validate"
+		return false
+	render_window_km=_virtual_window_config()
+	map.set_virtual_world(true)
+	hud_layout._decorate(hud_layout._map_button,"World map","Map","map","WorldHUDMap")
+	hud_layout._map_button.text="World map"
+	hud_layout._queue_layout()
+	new_button.text="New world"
+	virtual_horizon=VirtualHorizon.new();virtual_horizon.name="VirtualHorizon";add_child(virtual_horizon)
+	virtual_horizon.configure(world,render_window_km)
+	virtual_regions=VirtualRegionState.new();virtual_regions.configure(world.world_seed)
+	virtual_markers=VirtualMarkers.new();virtual_markers.name="VirtualStructureMarkers";add_child(virtual_markers)
+	virtual_markers.bind(world,workshop.construction)
+	virtual_benchmark=VirtualBenchmark.new();virtual_benchmark.bind(snapshot_metrics,set_render_window_km);add_child(virtual_benchmark)
+	_refresh_virtual_benchmark_visibility()
+	# Existing independent construction/stock owner stays authoritative.
+	return true
+
+
+func _refresh_virtual_benchmark_visibility()->void:
+	if virtual_benchmark==null:return
+	# The diagnostic layer must never intercept camp confirmation, build
+	# previews, card menus, map gestures, or real modal actions.
+	var want:=camp_picker==null and not map_open
+	if want:
+		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,leave_dialog,recovery_dialog,repair_dialog]:
+			if is_instance_valid(panel) and panel.visible:want=false;break
+	if want and hud_layout!=null:
+		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog]:
+			if is_instance_valid(dialog) and dialog.visible:want=false;break
+	if virtual_benchmark.visible==want:return
+	if virtual_benchmark.has_method("set_interaction_enabled"):
+		virtual_benchmark.set_interaction_enabled(want)
+	else:
+		if not want:virtual_benchmark.set_open(false)
+		virtual_benchmark.visible=want
+
+func snapshot_metrics()->Dictionary:
+	if not _is_virtual_world() or virtual_horizon==null:return {}
+	var report:Dictionary=virtual_horizon.metrics()
+	report["loaded_chunks"]=chunks.size()+int(report.coarse_loaded)
+	report["detailed_chunks"]=chunks.size()
+	report["detail_max_upload_msec"]=max_chunk_apply_ms
+	report["origin_chunk"]=[world.origin_chunk.x,world.origin_chunk.y]
+	report["origin_shifts"]=virtual_rebases
+	report["background_tick_usec"]=virtual_regions.last_tick_usec if virtual_regions!=null else 0
+	report["background_regions"]=virtual_regions.metrics() if virtual_regions!=null else {}
+	report["far_structure_markers"]=virtual_markers.metrics() if virtual_markers!=null else {}
+	report["v1_citizen_registry_ready"]=_virtual_citizen_art_ready
+	if settler_view!=null and settler_view.has_method("v1_metrics"):report["citizen_lod"]=settler_view.v1_metrics()
+	if living!=null and living.presenter!=null and living.presenter.has_method("get_visual_counts"):
+		report["fauna_lod"]=living.presenter.get_visual_counts()
+	if building_presenter!=null and building_presenter.has_method("batch_metrics"):
+		report["building_batches"]=building_presenter.batch_metrics()
+	var geometry:=_virtual_geometry_metrics()
+	report["active_triangles"]=geometry.triangles if geometry.complete else null
+	report["geometry"]=geometry
+	# Exact coarse triangles only; terrain detail, instanced art and actors
+	# are additionally visible, so do not mislabel a partial figure as total.
+	report["world_position"]=VirtualCoordinates.from_meters(world.origin_chunk.x*World.CHUNK_M+target.x,world.origin_chunk.y*World.CHUNK_M+target.z)
+	return report
+
+## Resident visible mesh geometry, not GPU-visible primitives or frustum
+## timing. The overlay separately reports Godot's actual submissions.
+func _virtual_geometry_metrics()->Dictionary:
+	var stack:Array[Node]=[self]
+	var counts:Dictionary={}
+	var total:=0
+	var complete:=true
+	var visible_meshes:=0
+	while not stack.is_empty():
+		var node:Node=stack.pop_back()
+		if node.is_queued_for_deletion():continue
+		for child in node.get_children():stack.append(child)
+		if not node is GeometryInstance3D or not node.is_visible_in_tree():continue
+		var mesh:Mesh
+		var instances:=1
+		if node is MeshInstance3D:
+			mesh=node.mesh
+		elif node is MultiMeshInstance3D and node.multimesh!=null:
+			mesh=node.multimesh.mesh
+			instances=node.multimesh.instance_count if node.multimesh.visible_instance_count<0 else node.multimesh.visible_instance_count
+		else:
+			# Non-mesh particles/decals are not included in triangle counts.
+			continue
+		if mesh==null or instances<=0:continue
+		var id:=mesh.get_instance_id()
+		if not counts.has(id):
+			var triangles:=0
+			if mesh is ArrayMesh:
+				for i in mesh.get_surface_count():
+					if mesh.surface_get_primitive_type(i)!=Mesh.PRIMITIVE_TRIANGLES:
+						complete=false;continue
+					var count:int=mesh.surface_get_array_index_len(i)
+					if count<=0:count=mesh.surface_get_array_len(i)
+					triangles+=count/3
+			elif mesh is PrimitiveMesh:
+				var arrays:Array=mesh.get_mesh_arrays()
+				if arrays[Mesh.ARRAY_INDEX]!=null and not arrays[Mesh.ARRAY_INDEX].is_empty():triangles=arrays[Mesh.ARRAY_INDEX].size()/3
+				elif arrays[Mesh.ARRAY_VERTEX]!=null:triangles=arrays[Mesh.ARRAY_VERTEX].size()/3
+				else:complete=false
+			else:complete=false
+			counts[id]=triangles
+		total+=int(counts[id])*instances
+		visible_meshes+=1
+	return {"triangles":total,"complete":complete,"visible_mesh_nodes":visible_meshes,"unique_mesh_resources":counts.size(),"scope":"resident visible mesh geometry; not GPU primitive submissions"}
+
+func _sync_virtual_window()->void:
+	if virtual_horizon==null:return
+	var x:float=world.origin_chunk.x*World.CHUNK_M+target.x
+	var z:float=world.origin_chunk.y*World.CHUNK_M+target.z
+	virtual_horizon.update_window(x,z,world.origin_chunk)
+	virtual_horizon.set_detail_mask(needed_cells,chunks)
+	if virtual_regions!=null:
+		var b:Array=virtual_horizon.metrics().coarse_bounds_m
+		virtual_regions.set_active_bounds(VirtualCoordinates.region(b[0],b[1]),VirtualCoordinates.region(b[2]-.01,b[3]-.01))
+		if settler_view!=null and settler_view.has_method("set_virtual_render_bounds"):settler_view.set_virtual_render_bounds(b[0],b[1],b[2],b[3])
+	_refresh_virtual_markers()
+
+func _refresh_virtual_markers(force:bool=false)->void:
+	if virtual_markers==null or virtual_horizon==null or workshop==null or not workshop.ready:return
+	var ll:Array=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	var bounds:Array=virtual_horizon.metrics().coarse_bounds_m
+	virtual_markers.refresh(ll[0],ll[1],render_window_km,zoom,force or _virtual_marker_dirty,bounds)
+	_virtual_marker_dirty=false
+
+func _v1_package()->bool:
+	return ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
+
 var menu_managed:=false
 var menu_button:Button
 var leave_dialog:ConfirmationDialog
@@ -317,7 +518,7 @@ func _ready()->void:
 	map.point_requested.connect(func(lat:float,lon:float):_atlas_locate("map",lat,lon,world.world_seed))
 	map.close_requested.connect(_toggle_map)
 	map.browser_visibility_requested.connect(func(show_browser:bool):
-		if show_browser:atlas_panel.open_atlas()
+		if show_browser and not _is_virtual_world():atlas_panel.open_atlas()
 		else:atlas_panel.hide()
 		if hud_layout!=null:hud_layout._queue_layout())
 	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false;map.reset_browser())
@@ -347,13 +548,41 @@ func _ready()->void:
 		camp_picker.configure(root,_place_camp,_reset_camp_site)
 	generation_seed=requested_start_seed if requested_start_seed!=0 else World.SEED
 	new_button.disabled=true
-	label.text="Loading reference planet offline…" if generation_seed==World.SEED else "Generating saved/new 10 trillion km² planet offline…"
+	label.text="Preparing seamless virtual world…" if requested_virtual else ("Loading reference planet offline…" if generation_seed==World.SEED else "Preparing archived geography…")
 	worker=Thread.new()
 	if worker.start(_prepare_initial_world.bind(generation_seed,requested_restore))!=OK:
 		worker=null;new_button.disabled=false
 		label.text="Could not start world preparation. Return to the menu and try again."
 
 func _initial_focus()->void:
+	if _is_virtual_world():
+		# Fixed bounded spiral samples of the actual new seed. No reliance on
+		# the legacy global profile/feature arrays. Camp uses real site approval.
+		var found:=false
+		var fallback:Array=[]
+		for radius in range(0,46):
+			for phase in range(24 if radius>0 else 1):
+				var angle:=phase*TAU/24.0
+				var x:=500000.0+float(radius)*10000.0*cos(angle)
+				var z:=500000.0+float(radius)*10000.0*sin(angle)
+				var p:Array=world.from_global_meters(x,z)
+				var sample:Dictionary=world.sample(p[0],p[1],180)
+				if sample.water!="none":continue
+				if not world.assess_site(p[0],p[1],14.0,180).result=="suitable":continue
+				if fallback.is_empty() and (camp_picker==null or _camp_candidate(p)):fallback=p
+				if sample.biome not in [2,3] or sample.moisture<.38:continue
+				var eligible:Array=world.habitat.flora_eligible(sample.vegetation_pool,sample,p[0])
+				var trees:=false
+				for plant_id in eligible:
+					if vegetation_bindings.get("PLT-%06d"%int(plant_id),{}).get("can_fell",false):trees=true;break
+				if trees and (camp_picker==null or _camp_candidate(p)):
+					if camp_picker!=null:zoom=38
+					_jump(p[0],p[1]);found=true;break
+			if found:return
+		if not fallback.is_empty():
+			if camp_picker!=null:zoom=38
+			_jump(fallback[0],fallback[1]);return
+		_jump(0.0,0.0);return
 	# Deterministically choose an actual eligible wooded habitat, not merely a
 	# macro biome label. This gives the living preview an honest tree fixture.
 	var found:=false
@@ -420,9 +649,17 @@ func _place_camp()->void:
 	if not workshop.found_camp(ll[0],ll[1]):
 		camp_picker.display("Cannot settle here. Try another site.")
 		return
+	if virtual_regions!=null:
+		var point:Array=world.global_meters(ll[0],ll[1])
+		var region:=VirtualCoordinates.region(point[0],point[1])
+		# Population is the real camp roster. Its construction and inventory
+		# remain owned by IndependentSession, even when the camera leaves.
+		if virtual_regions.register_region(region,workshop.camp.residents.size()):
+			virtual_regions.claim_active(region)
 	camp_picker.hide()
 	camp_picker.queue_free()
 	camp_picker=null
+	_refresh_virtual_benchmark_visibility()
 	site_footprint.clear()
 	_camera_gestures.reset()
 	zoom=38
@@ -440,6 +677,7 @@ func _toggle_map()->void:
 	if map_open:
 		map_open=false;map.visible=false;map.reset_browser()
 		if atlas_panel!=null:atlas_panel.close_atlas()
+		_refresh_virtual_benchmark_visibility()
 		return
 	if worker!=null or world.atlas.is_empty():return
 	var current:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -449,7 +687,10 @@ func _toggle_map()->void:
 	if recipe_book!=null:recipe_book.hide()
 	if gather_panel!=null:gather_panel.hide()
 	if cultivation_panel!=null:cultivation_panel.hide()
-	if atlas_panel!=null:atlas_panel.open_atlas()
+	if _is_virtual_world():
+		map._toggle_expanded()
+	elif atlas_panel!=null:atlas_panel.open_atlas()
+	_refresh_virtual_benchmark_visibility()
 
 func _atlas_locate(_key:String,lat:float,lon:float,seed:int)->void:
 	if worker!=null or world.atlas.is_empty() or living.focus_job!=null or seed!=world.world_seed:return
@@ -479,26 +720,56 @@ func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
 	if living!=null:living.clear_watches();living.reset_visual_focus()
 	# Mesh resource caches are bounded to the current biome; no global asset residency.
 	meshes.clear();pack_cache.clear();wind_cache.clear()
+	if _is_virtual_world():
+		var point:Array=world.global_meters(lat,lon)
+		var safe:=VirtualCoordinates.bound_meters(point[0],point[1])
+		var geo:Array=world.from_global_meters(safe[0],safe[1])
+		lat=geo[0];lon=geo[1]
 	world.set_anchor(lat,lon);target=Vector3.ZERO
+	if _is_virtual_world():
+		var local:Array=world.local_xy(lat,lon)
+		target=Vector3(local[0],float(world.sample(lat,lon,day).height),local[1])
 	settler_refresh=0.0
-	TerrainPresentation.apply_anchor(material,world.world_seed,lat,lon,World.RADIUS_M)
+	_update_surface_phase(lat,lon)
 	if living!=null:living.focus(world,lat,lon)
 	_update_camera();_schedule()
 
+func _update_surface_phase(lat:float,lon:float)->void:
+	if _is_virtual_world():
+		var x:float=world.origin_chunk.x*World.CHUNK_M
+		var z:float=world.origin_chunk.y*World.CHUNK_M
+		TerrainPresentation.apply_virtual_anchor(material,world.world_seed,x,z)
+		animated_water_material.set_shader_parameter("origin_wave_a",fposmod(x*.69+z*.28,TAU))
+		animated_water_material.set_shader_parameter("origin_wave_b",fposmod(-x*.23+z*.47,TAU))
+	else:
+		TerrainPresentation.apply_anchor(material,world.world_seed,lat,lon,World.RADIUS_M)
+		animated_water_material.set_shader_parameter("origin_wave_a",0.0)
+		animated_water_material.set_shader_parameter("origin_wave_b",0.0)
+
 func _update_camera(sampled_surface:Dictionary={})->void:
+	if _is_virtual_world() and living!=null and living.has_method("set_virtual_view_zoom"):living.set_virtual_view_zoom(zoom)
+	if _is_virtual_world():
+		camera.far=maxf(2500.0,minf(render_window_km*1700.0,zoom*3.8+1500.0))
+		camera.near=maxf(.5,zoom/2600.0)
 	camera.position=target+Vector3(0,zoom*0.8,zoom*0.78)
 	camera.look_at(target,Vector3.UP)
 	var f:=world.local_sample(target.x,target.z,day) if sampled_surface.is_empty() else sampled_surface
 	var title:String=World.BIOMES[f.biome]
 	if f.ocean>0:title=world.features.oceans[f.ocean-1].name
 	elif f.forest_id>0:title=world.features.forests[f.forest_id-1].name+" • "+title
-	label.text="ORIGINFALL  •  10,000,000,000,000 km²  •  seed %s\n%s | %.1f°C | %s | %s | %s | chunks %d/25"%[world.world_seed,Solar.weather(f.get("climate",{})).caption,f.temp,f.get("landform",title),f.season,f.get("soil_type","terrain"),chunks.size()]
+	var area_text: String="1,000 × 1,000 km" if _is_virtual_world() else "10,000,000,000,000 km² (legacy)"
+	label.text="ORIGINFALL  •  %s  •  seed %s\n%s | %.1f°C | %s | %s | %s | chunks %d/%d"%[area_text,world.world_seed,Solar.weather(f.get("climate",{})).caption,f.temp,f.get("landform",title),f.season,f.get("soil_type","terrain"),chunks.size(),needed_cells.size()]
 
 func _schedule()->void:
 	var c:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
 	var needed:Array[Vector2i]=[]
 	for z in range(-2,3):
-		for x in range(-2,3):needed.append(c+Vector2i(x,z))
+		for x in range(-2,3):
+			var key:=c+Vector2i(x,z)
+			if _is_virtual_world():
+				var absolute:Vector2i=world.origin_chunk+key
+				if absolute.x<0 or absolute.y<0 or absolute.x*World.CHUNK_M>=VirtualCoordinates.SIDE_M or absolute.y*World.CHUNK_M>=VirtualCoordinates.SIDE_M:continue
+			needed.append(key)
 	needed_cells=needed
 	for key in chunks.keys():
 		if key not in needed:
@@ -514,6 +785,7 @@ func _schedule()->void:
 	_refresh_vegetation_lod(c)
 	_refresh_terrain_detail()
 	workshop_dirty=true
+	_sync_virtual_window()
 	if living!=null:
 		var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 		living.focus(world,ll[0],ll[1])
@@ -548,6 +820,7 @@ func _frame_observation_snapshot()->Dictionary:
 	return {"ready":worker==null and detail_pending==0 and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"auto_quality":auto_graphics.enabled(),"quality_ceiling":auto_graphics.maximum_profile(),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_terrain_detail":detail_pending,"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
 
 func _process(_delta:float)->void:
+	_refresh_virtual_benchmark_visibility()
 	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
 	if hud_layout!=null:hud_layout.observe_frame()
 	_camera_gestures.reconcile()
@@ -557,6 +830,8 @@ func _process(_delta:float)->void:
 	if living!=null and life_label!=null:life_label.text=living.status_text()
 	if camp_picker!=null:_preview_camp()
 	else:_process_workshop()
+	if virtual_regions!=null and virtual_regions.day<_current_game_day():
+		virtual_regions.advance_budgeted(_current_game_day(),128)
 	settler_refresh-=_delta
 	if worker==null and settler_view!=null and workshop!=null and workshop.ready and settler_refresh<=0:
 		settler_refresh=.35
@@ -567,11 +842,23 @@ func _process(_delta:float)->void:
 			var generated:Variant=worker.wait_to_finish();worker=null;new_button.disabled=false
 			# The same generation worker prepares the CPU map pixels. The
 			# main/render thread only creates the texture after joining it.
-			if generated is Dictionary and generated.get("world") is World and generated.get("map_image") is Image and not generated.map_image.is_empty():
-				world=generated.world;_setup_workshop();atlas_panel.bind_world(world);map.texture=ImageTexture.create_from_image(generated.map_image);_initial_focus()
+			if generated is Dictionary and generated.get("recovery_required",false):
+				label.text="This saved world uses archived geography or damaged metadata. Open the full recovery build. No files were changed."
+			elif generated is Dictionary and generated.get("world") is World and generated.get("map_image") is Image and not generated.map_image.is_empty():
+				world=generated.world
+				_setup_workshop()
+				if _is_virtual_world():
+					if not _virtual_ready():
+						world=World.new();workshop.ready=false
+						label.text="V1 content stage incomplete: "+_virtual_setup_error+". No existing save was modified; return to the menu."
+						push_error("V1 startup rejected: "+_virtual_setup_error)
+						return
+				else:atlas_panel.bind_world(world)
+				prepared_map_sha256=str(generated.get("map_sha256",""))
+				map.texture=ImageTexture.create_from_image(generated.map_image);_initial_focus()
 				if requested_restore:workshop_save="restore";requested_restore=false
 			else:
-				label.text="Could not prepare the reference atlas. Return to the menu." if world.atlas.is_empty() and generation_seed==World.SEED else "Generation did not meet feature quotas. Try another seed."
+				label.text="Could not prepare world. Your existing save and legacy source are unchanged. Return to menu."
 		return
 	if world.atlas.is_empty():return
 	# Cold pack/wind work and a new chunk upload used to accumulate in
@@ -652,9 +939,12 @@ func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 	var holder:=Node3D.new();holder.position=Vector3(c.x*World.CHUNK_M,0,c.y*World.CHUNK_M);add_child(holder);chunks[c]=holder
 	var ground:=MeshInstance3D.new();ground.name="TerrainSurface";ground.mesh=world.mesh_from_prepared(prepared,false);ground.material_override=material;holder.add_child(ground)
 	holder.set_meta("terrain_base_mesh",ground.mesh)
+	if _is_virtual_world():
+		_make_virtual_skirts(holder,prepared)
+		if virtual_horizon!=null:virtual_horizon.set_detail_mask(needed_cells,chunks)
 	# Compact, immutable presentation input only, no owner or natural-instance
 	# records retained. Excluding wet chunks also preserves the old shoreline.
-	holder.set_meta("terrain_detail_unavailable",prepared.has_wet_samples or not prepared.water_vertices.is_empty())
+	holder.set_meta("terrain_detail_unavailable",prepared.get("partial_edge",false) or prepared.has_wet_samples or not prepared.water_vertices.is_empty())
 	if not holder.get_meta("terrain_detail_unavailable"):
 		var base:Dictionary={}
 		for key in ["chunk","sample_day","ground_vertices","ground_colors","ground_conditions","ground_indices","water_vertices","has_wet_samples"]:base[key]=prepared[key]
@@ -668,6 +958,30 @@ func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 	if living!=null:living.watch_chunk(c,prepared.natural)
 	for item in prepared.natural:plant_chunks[item.id]=c
 	_queue_life_decorations(c,holder)
+
+func _make_virtual_skirts(holder:Node3D,prepared:Dictionary)->void:
+	# Connect the exact bumpy fine edge toward the coarse underlay. These
+	# small perimeter strips have no selection or physics representation.
+	var ground_vertices:PackedVector3Array=prepared.ground_vertices
+	var colors:PackedColorArray=prepared.ground_colors
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cols:int=prepared.get("edge_cols",World.GRID)
+	var rows:int=prepared.get("edge_rows",World.GRID)
+	var stride:int=cols+1
+	for edge in range(4):
+		for i in range(cols if edge<2 else rows):
+			var a:int=[i,rows*stride+i,i*stride,i*stride+cols][edge]
+			var b:int=[i+1,rows*stride+i+1,(i+1)*stride,(i+1)*stride+cols][edge]
+			var va:Vector3=ground_vertices[a]
+			var vb:Vector3=ground_vertices[b]
+			var down:=Vector3(0,-100.0,0)
+			for item in [[va,colors[a]],[vb,colors[b]],[va+down,colors[a]],[vb,colors[b]],[vb+down,colors[b]],[va+down,colors[a]]]:
+				st.set_color(item[1]);st.add_vertex(item[0])
+	st.generate_normals()
+	var m:=StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo=true;m.cull_mode=BaseMaterial3D.CULL_DISABLED
+	var strip:=MeshInstance3D.new();strip.name="VirtualTerrainSkirt";strip.mesh=st.commit();strip.material_override=m;strip.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;holder.add_child(strip)
 
 func _configure_water_materials()->void:
 	water_material.albedo_color=Color.WHITE
@@ -1066,7 +1380,7 @@ func _unhandled_input(e:InputEvent)->void:
 	# Guard against malformed giant input packets, not ordinary screen movement.
 	pan=Vector2(clampf(pan.x,-4096,4096),clampf(pan.y,-4096,4096))
 	var old_zoom:=zoom
-	zoom=clampf(zoom*factor,35,600)
+	zoom=clampf(zoom*factor,35,_maximum_zoom())
 	target+=Vector3(-pan.x,0,-pan.y)*((old_zoom+zoom)*.5/550.0)
 	if pan!=Vector2.ZERO or old_zoom!=zoom:_camera_input_dirty=true
 
@@ -1075,11 +1389,60 @@ func _flush_camera_input()->void:
 	_camera_input_dirty=false
 	# At most one terrain/camera/streaming refresh per rendered frame, not
 	# per individual touch packet. Rebase only render-local coordinates.
-	if absf(target.x)>10000 or absf(target.z)>10000:
+	if _is_virtual_world():
+		var point:=VirtualCoordinates.bound_meters(world.origin_chunk.x*World.CHUNK_M+target.x,world.origin_chunk.y*World.CHUNK_M+target.z)
+		target.x=point[0]-world.origin_chunk.x*World.CHUNK_M
+		target.z=point[1]-world.origin_chunk.y*World.CHUNK_M
+		if absf(target.x)>512.0 or absf(target.z)>512.0:_rebase_virtual(point[0],point[1])
+	elif absf(target.x)>10000 or absf(target.z)>10000:
 		var p:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 		_jump(p[0],p[1],true);return
 	target.y=world.local_sample(target.x,target.z,day).height-world.anchor_height
 	_update_camera();_schedule()
+
+func _shift_chunk_keys(source:Dictionary,delta:Vector2i)->Dictionary:
+	var shifted:Dictionary={}
+	for key in source:shifted[key-delta]=source[key]
+	return shifted
+
+func _rebase_virtual(x:float,z:float)->void:
+	var old_origin:Vector2i=world.origin_chunk
+	var geo:Array=world.from_global_meters(x,z)
+	world.set_anchor(geo[0],geo[1])
+	var delta:Vector2i=world.origin_chunk-old_origin
+	if delta==Vector2i.ZERO:return
+	virtual_rebases+=1;stream_revision+=1;_chunk_publish_waited=false
+	# Keep loaded detail meshes, decorations and their local vertices. Only
+	# integer keys and holder transforms move. Old worker results are stale.
+	target.x=x-world.origin_chunk.x*World.CHUNK_M
+	target.z=z-world.origin_chunk.y*World.CHUNK_M
+	chunks=_shift_chunk_keys(chunks,delta)
+	chunk_natural=_shift_chunk_keys(chunk_natural,delta)
+	dirty_chunks=_shift_chunk_keys(dirty_chunks,delta)
+	_flora_lod_groups=_shift_chunk_keys(_flora_lod_groups,delta)
+	_flora_lod_focus-=delta
+	for id in plant_chunks:plant_chunks[id]-=delta
+	for key in chunks:
+		var holder:Node3D=chunks[key]
+		holder.position.x=key.x*World.CHUNK_M;holder.position.z=key.y*World.CHUNK_M
+		if holder.has_meta("terrain_base_data"):
+			var base:Dictionary=holder.get_meta("terrain_base_data")
+			base.chunk=key;holder.set_meta("terrain_base_data",base)
+	for row in decoration_queue:
+		row.cell-=delta;row.revision=stream_revision
+	for ticket in _flora_lod_swaps.values():
+		ticket.cell-=delta;ticket.revision=stream_revision
+	pending.clear();terrain_detail_pending.clear()
+	if living!=null:
+		living.watched_by_chunk=_shift_chunk_keys(living.watched_by_chunk,delta)
+		living.reset_visual_focus()
+	if site_footprint!=null:site_footprint.clear()
+	if cultivation_projection!=null:cultivation_projection.clear_view()
+	cultivation_last_refresh=-1000;settler_refresh=0.0
+	last_solar_tick=-1
+	_update_surface_phase(world.anchor_lat,world.anchor_lon)
+	workshop_dirty=true
+	_sync_virtual_window()
 
 func _setup_workshop()->void:
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
@@ -1224,6 +1587,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		result=workshop.command_local_water(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 		if result.ok:living.message="Collected %d raw rainwater units (not potable)"%int(result.units)
 	else:result=workshop.command(cmd,_current_game_day())
+	if result.get("ok",false):_virtual_marker_dirty=true
 	workshop_dirty=true
 	return result
 
@@ -1334,7 +1698,9 @@ func _process_workshop()->void:
 	if not was_boundary:
 		var result:Dictionary=workshop.advance(d,48)
 		if not result.ok and workshop_status!=null:workshop_status.text="Workshop blocked: "+str(result.get("reason",""))
-	if workshop.construction.current_day()!=old or (not was_boundary and workshop.synchronized(d)):workshop_dirty=true
+	if workshop.construction.current_day()!=old or (not was_boundary and workshop.synchronized(d)):
+		workshop_dirty=true;_virtual_marker_dirty=true
+	if _virtual_marker_dirty:_refresh_virtual_markers(true)
 	_refresh_cultivation_local(d)
 	# A panel opened mid-budgeted ecology tick must retry once the live
 	# authority settles, even if the camera and calendar day did not change.
@@ -1408,8 +1774,15 @@ func _process_workshop()->void:
 		var path:="user://originfall_world_%s.json"%world.world_seed
 		var op:=workshop_save;workshop_save=""
 		if op in ["save","save_recovered"]:
+			if virtual_regions!=null and virtual_regions.day<d:
+				workshop_save=op;return
 			var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 			var view:Dictionary={"lat":ll[0],"lon":ll[1],"zoom":zoom}
+			if _is_virtual_world():
+				var global_point:Array=world.global_meters(ll[0],ll[1])
+				view["virtual_position"]=VirtualCoordinates.from_meters(global_point[0],global_point[1])
+				view["virtual_region_state"]=virtual_regions.snapshot()
+				view["render_window_km"]=render_window_km
 			var saved:bool=workshop.save(living.ecology,path,view) if op=="save" else workshop.save_recovered(living.ecology,path,view)
 			living.message=str(workshop.save_status.get("message","World saved" if saved else "World save failed"))
 			if saved:world_saved.emit(world.world_seed,d)
@@ -1420,13 +1793,21 @@ func _process_workshop()->void:
 				if op=="restore" and workshop.save_status.get("previous_available",false):recovery_dialog.popup_centered()
 			elif living.apply_independent_restore(restored):
 				building_presenter.bind(world,workshop.construction)
+				if virtual_markers!=null:virtual_markers.bind(world,workshop.construction);_virtual_marker_dirty=true
 				profile_catalog.construction_catalog=workshop.construction
 				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
 				construction_panel.bind_route_planner(_route_strip_quote)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})
-				if not view.is_empty():zoom=float(view.zoom);_jump(float(view.lat),float(view.lon))
+				if not view.is_empty():
+					if _is_virtual_world():
+						# IndependentSession validated this ledger and exact
+						# coordinate tuple before restoring any live owner.
+						if not virtual_regions.restore(view.virtual_region_state):
+							push_error("Validated virtual region checkpoint unexpectedly rejected")
+						set_render_window_km(int(view.render_window_km))
+					zoom=minf(float(view.zoom),_maximum_zoom());_jump(float(view.lat),float(view.lon))
 				living.message="World restored" if restored.get("restore_generation")=="current" else "Previous generation restored; damaged current remains preserved."
 
 func _natural_candidate(id:String)->Dictionary:
@@ -1501,6 +1882,20 @@ func _start_new()->void:
 	new_button.disabled=true;label.text="Generating new 10 trillion km² planet offline…"
 	worker=Thread.new();worker.start(_generate.bind(generation_seed))
 func _prepare_initial_world(seed:int,restore:bool=false):
+	var use_virtual:=requested_virtual and not restore
+	if restore:
+		# The checked payload identifies its world contract. A damaged current
+		# generation may use previous metadata as a hint but never auto-loads it.
+		var path:="user://originfall_world_%s.json"%seed
+		for candidate in [path,path+".prev"]:
+			var saved:Dictionary=IndependentSession._read_verified_payload(candidate)
+			if saved.code=="payload" and saved.data.get("world_seed")==str(seed):
+				use_virtual=saved.data.get("atlas")==VirtualWorld.atlas_identity(seed)
+				break
+	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
+	if use_virtual:
+		var virtual:=VirtualWorld.new()
+		return _prepared_world_result(virtual) if virtual.configure_virtual(seed) else null
 	# Determine exact stored flora revision before materializing *anything*.
 	# Reference always uses its historic packaged geography. A new generated
 	# world opts into the appended supplemental layer; legacy restore stays 0.
@@ -1526,7 +1921,11 @@ func _generate(seed:int):
 func _prepared_world_result(prepared:World)->Dictionary:
 	# Detached Image is CPU data only: no SceneTree, texture upload or
 	# scene/RenderingServer mutation while on the generation worker.
-	return {"world":prepared,"map_image":prepared.environment_map_image()}
+	var map_image:=prepared.environment_map_image()
+	var digest:=HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	if not map_image.is_empty():digest.update(map_image.get_data())
+	return {"world":prepared,"map_image":map_image,"map_sha256":digest.finish().hex_encode()}
 
 func _exit_tree()->void:
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()

@@ -115,6 +115,13 @@ signal site_preview_changed(quote:Dictionary)
 var _set_crew:Button
 var _cancel:Button
 var _repair:Button
+var _appearance_box:VBoxContainer
+var _appearance_picker:OptionButton
+var _appearance_preview:TextureRect
+var _appearance_button:Button
+var _appearance_rows:Array=[]
+var _appearance_selected:=""
+var _appearance_preview_id:=""
 var _basket_panel
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
@@ -191,6 +198,7 @@ func _reject_binding()->bool:
 		button.disabled=true
 	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
+	_clear_housing_appearance()
 	if _quota_panel!=null:_quota_panel.hide()
 	if _basket_panel!=null:_basket_panel.update_view({})
 	_message.text=_last_message;_message.add_theme_color_override("font_color",UITheme.WARNING)
@@ -227,6 +235,8 @@ func _switch_tab(index:int)->void:
 		_tab_pages[i].visible=i==index
 		_tab_buttons[i].set_pressed_no_signal(i==index)
 	_tab_scroll.scroll_vertical=0
+	if index!=1:_clear_housing_appearance()
+	elif _binding_current():_refresh_housing_appearance()
 	if index==0 and _binding_current():
 		_refresh_site()
 	else:site_preview_changed.emit({})
@@ -330,6 +340,13 @@ func _build_ui()->void:
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	_cancel=_button(actions,"Cancel project",_cancel_selected)
 	_repair=_button(actions,"Repair",_repair_selected)
+	_appearance_box=VBoxContainer.new();col.add_child(_appearance_box);_appearance_box.hide()
+	_heading(_appearance_box,"Housing appearance")
+	_appearance_picker=_option(_appearance_box,_choose_housing_appearance)
+	var appearance_row:=HBoxContainer.new();_appearance_box.add_child(appearance_row)
+	_appearance_preview=TextureRect.new();_appearance_preview.custom_minimum_size=Vector2(76,76);_appearance_preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;_appearance_preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;appearance_row.add_child(_appearance_preview)
+	var explanation:=Label.new();explanation.text="Same reserved plot and capacity. Appearance only. Condition and spent materials stay unchanged; no refund.";explanation.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;explanation.size_flags_horizontal=Control.SIZE_EXPAND_FILL;appearance_row.add_child(explanation)
+	_appearance_button=_button(_appearance_box,"Apply housing appearance",_apply_housing_appearance)
 	_water_label=_info(col,52)
 	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
@@ -372,6 +389,10 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		for button in [_review_toggle,_review_close]:
 			if button.custom_minimum_size!=Vector2(height,height):button.custom_minimum_size=Vector2(height,height)
 			if button.get_theme_font_size("font_size")!=font:button.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(_appearance_picker):
+		for control in [_appearance_picker,_appearance_button]:
+			control.custom_minimum_size.y=maxf(height,48.0)
+			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
 
@@ -601,12 +622,14 @@ func _preview_visibility_changed()->void:
 	if not _ready_ui:return
 	_forget_review()
 	if not is_visible_in_tree():
+		_clear_housing_appearance()
 		_set_review_mode(false)
 		if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
 		_site_boundary_wait=false;_place.disabled=true;_clearance_button.disabled=true;site_preview_changed.emit({})
 	else:
 		_preview_cancelled=false
 		if _active_tab==0 and _binding_current():_refresh_site()
+		elif _active_tab==1 and _binding_current():_refresh_housing_appearance()
 
 func _toggle_site_preview()->void:
 	if not _guard_binding():return
@@ -808,9 +831,46 @@ func _refresh_cache()->void:
 		view["ready"]=false;view["reason"]="Wait for the current workshop day to finish."
 	_basket_panel.update_view(view)
 
+func _clear_housing_appearance()->void:
+	_appearance_rows=[];_appearance_selected="";_appearance_preview_id=""
+	if is_instance_valid(_appearance_box):
+		_appearance_box.hide();_appearance_picker.clear();_appearance_preview.texture=null;_appearance_button.disabled=true
+
+func _refresh_housing_appearance()->void:
+	if not is_instance_valid(_appearance_box):return
+	if not is_visible_in_tree() or _active_tab!=1 or _current_instance.is_empty() or not _binding_current() or not _authority.has_method("housing_appearance_options"):
+		_clear_housing_appearance();return
+	var options:Variant=_authority.housing_appearance_options(_current_instance)
+	if not options is Array or options.is_empty():
+		_clear_housing_appearance();return
+	# The owner has already checked exact archetype and plot equivalence; this
+	# picker only selects a proposed ID, and never changes the owner itself.
+	_appearance_box.show()
+	if options!=_appearance_rows:
+		_appearance_rows=options
+		var i:=_fill(_appearance_picker,_appearance_rows,_appearance_selected,func(r):return r.name,"No eligible appearances")
+		if i>=0:_choose_housing_appearance(i)
+	else:
+		_appearance_button.disabled=_appearance_selected.is_empty() or _authority.pending_work() or _appearance_preview.texture==null
+	if _appearance_preview_id!=_appearance_selected and not _appearance_selected.is_empty():_choose_housing_appearance(_appearance_picker.selected)
+
+func _choose_housing_appearance(i:int)->void:
+	if i<0 or i>=_appearance_rows.size() or not _binding_current():return
+	_appearance_selected=str(_appearance_rows[i].id)
+	if _appearance_preview_id!=_appearance_selected:
+		_appearance_preview.texture=Art.v1_picture(_appearance_selected)
+		_appearance_preview_id=_appearance_selected
+	_appearance_button.disabled=_authority.pending_work() or _appearance_preview.texture==null
+
+func _apply_housing_appearance()->void:
+	if not _guard_binding() or _active_tab!=1 or not is_visible_in_tree() or _appearance_button.disabled or _appearance_selected.is_empty():return
+	var c:=_ctx()
+	_send({"action":"redevelop_housing_appearance","instance_id":_current_instance,"target_definition_id":_appearance_selected,"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age"))})
+
 func _refresh_instance()->void:
 	if not _guard_binding():return
 	_refresh_cache()
+	_refresh_housing_appearance()
 	_project_progress.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _current_instance.is_empty():
@@ -953,6 +1013,11 @@ func _send(action:Dictionary)->void:
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))
+	if _last_ok and str(action.action)=="redevelop_housing_appearance":_last_message=str(r.get("reason","Housing appearance changed; no stock change."))
+	if not _last_ok and str(action.action)=="redevelop_housing_appearance":
+		var assessment:Dictionary=r.get("assessment",{})
+		var reasons:Array=assessment.get("blockers",[])+assessment.get("cautions",[])
+		_last_message="Appearance unchanged. "+("; ".join(reasons) if not reasons.is_empty() else str(r.get("reason","Current conditions are not eligible.")).replace("_"," ").capitalize())
 	if _last_ok and str(action.action)=="collect_rainwater":_last_message="Collected %d raw rainwater units (not potable)."%int(r.get("units",0))
 	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."
 	if r.has("instance"):_current_instance=str(r.instance.id)

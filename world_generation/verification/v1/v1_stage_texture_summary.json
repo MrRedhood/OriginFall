@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "baseline_source_assets": "fd578ad6116e1deff3721c3e2a64d5ede4eb6167",
+  "scope": "Local combined source-stage snapshot, exact canonical asset SHA checked; source Git commit for combined runtime not yet published in this receipt. Actual Godot headless imported compressed-resource proof, not device performance.",
+  "content_tier": "v1",
+  "source_git_verification": "local_uncommitted_stage",
+  "canonical_source_packs": 143,
+  "generated_geometry_overlays": 103,
+  "canonical_glb_bytes": 246879352,
+  "post_geometry_bytes": 241888504,
+  "post_texture_glb_bytes": 194156948,
+  "embedded_images": 377,
+  "embedded_before_texture_bytes": 103675777,
+  "embedded_after_texture_bytes": 55974253,
+  "texture_operations": {
+    "resize_and_encode": 96,
+    "unchanged": 236,
+    "opaque_albedo_png_to_jpeg": 45
+  },
+  "runtime_source_files": 273,
+  "runtime_data_bytes": 13422799,
+  "old_gallery_files_staged": 0,
+  "v1_card_pages": [
+    [
+      "game/ui/v1_build_cards_00.webp",
+      871126,
+      "d95d18efbea20cc7a68f7cb6c029e56ac001cd0938b6b004e2eb7a3d41022fec"
+    ],
+    [
+      "game/ui/v1_build_cards_01.webp",
+      700728,
+      "9e29db752d3657f75f27cbb791ba18298f7a515cac8e8463fd6d10542e8f04a7"
+    ],
+    [
+      "game/ui/v1_build_cards_02.webp",
+      280038,
+      "5668004a5ef9e8d7baf7ac59648107aa74ed5d3fc551bd1baa05d10743a2bab8"
+    ]
+  ],
+  "icon_atlas_derivatives": {
+    "source_atlases": 24,
+    "active_atlases": 24,
+    "split_atlases": 1,
+    "icon_cells": 422,
+    "before_bytes": 5293396,
+    "after_bytes": 5298254,
+    "individual_icons_max_px": 256,
+    "atlas_max_px": 1024,
+    "pixel_identity_verified": true
+  },
+  "actual_etc2_texture_count": 378,
+  "embedded_image_coverage_count": 377,
+  "standalone_terrain_texture_count": 1,
+  "class_cap_violations": 0,
+  "actual_etc2_ctex_bytes": 75596352,
+  "rgba8_equivalent_mips_bytes": 534627024,
+  "etc2_conservative_blocks_mip_bytes": 133673408,
+  "alpha_cutout_coverage_images": 44,
+  "actual_godot_image_formats": {
+    "ETC2_RGB8": 333,
+    "ETC2_RGBA8": 45
+  },
+  "actual_godot_resource_qa_status": "pass",
+  "actual_godot_resource_qa_failures": 0,
+  "actual_godot_engine": "4.8-stable (official)",
+  "actual_godot_renderer": "gl_compatibility",
+  "actual_godot_full_mip_chains_verified": true,
+  "physical_device_verified": false
+}

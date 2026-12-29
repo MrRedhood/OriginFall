@@ -13,6 +13,7 @@ window/size/viewport_height=600
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 [rendering]
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
@@ -20,3 +21,6 @@ textures/default_filters/use_nearest_mipmap_filter=false
 limits/opengl/max_lights_per_object=2
 limits/opengl/max_renderable_lights=8
 limits/opengl/max_decals=8
+
+[originfall]
+virtual_world/render_window_km=12

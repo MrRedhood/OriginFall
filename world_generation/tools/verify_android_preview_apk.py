@@ -54,7 +54,7 @@ def main():
         need(any(n.endswith("/libgodot_android.so") for n in native),"Missing real Godot native library")
         # Private content only: no authoring, QA tests, code tools, Blender assets, HQ duplicates.
         lower=[n.lower() for n in names if n.startswith("assets/")]
-        bad_assets=[n for n in lower if any(segment in n.split("/") for segment in ["blender","verification","tests","tools"]) or n.endswith((".blend",".blend1",".py",".md"))]
+        bad_assets=[n for n in lower if any(segment in n.split("/") for segment in ["blender","verification","tests","tools","qa","authoring","assets_archive"]) or n.endswith((".blend",".blend1",".py",".md",".log")) or re.search(r"\.part[^/]*$|_contact\.(?:jpg|png|webp)$|(?:^|[/_-])master(?:$|[/_.-])",n)]
         need(not bad_assets,"Authoring/QA source in APK: "+str(bad_assets[:5]))
         raw_data=[]
         for row in manifest["runtime_sources"]:
@@ -78,6 +78,8 @@ def main():
             required={row["archive_required_path"] for row in textures["textures"]}
             need(len(required)==textures["texture_count"] and None not in required,"Duplicate or missing actual ETC2 remap")
             missing=required-set(names)
+            desktop_only=[n for n in names if n.startswith("assets/") and n.endswith((".s3tc.ctex",".bptc.ctex"))]
+            need(not desktop_only,"Desktop-only VRAM textures in Android APK: "+str(desktop_only[:5]))
             need(not missing,"Actual ETC2 textures absent from APK: "+str(sorted(missing)[:10]))
             verified_texture_count=len(required)
     h=hashlib.sha256()
@@ -101,7 +103,7 @@ def main():
                     launcher_name=m.group(1);break
     need(launcher_name is not None,"No exported MAIN/LAUNCHER activity or alias in actual APK")
     need("org.godotengine.rendering.method" in manifest_xml and "gl_compatibility" in manifest_xml,"Godot Compatibility metadata missing")
-    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_libraries":native,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":"com.originfall.preview","launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"runtime_execution":"not verified by static APK inspection"}
+    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_libraries":native,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":"com.originfall.preview","launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"content_tier":manifest.get("content_tier","legacy"),"runtime_execution":"not verified by static APK inspection"}
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(report,indent=2),encoding="utf-8")
     print("ANDROID_APK_STATIC_OK",a.abi,report["bytes"],report["sha256"])
