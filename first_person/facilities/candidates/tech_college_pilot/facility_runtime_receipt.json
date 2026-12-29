@@ -1,0 +1,23 @@
+{
+  "id": "PBL-000046_FP_PILOT",
+  "triangles": 54101,
+  "vertices": 44724,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 179,
+  "static_zone_material_batches": 51,
+  "batches_per_zone": {
+    "Exterior": 8,
+    "Ground": 4,
+    "Roof": 5,
+    "AppliedClassroom": 8,
+    "LearningResources": 10,
+    "MechanicalWorkshop": 8,
+    "EquipmentStudy": 8
+  },
+  "glb_bytes": 7483232,
+  "source_objects": 700,
+  "tiny_chamfer_segment_reductions": 352,
+  "runtime_textile_reductions": 0,
+  "tiny_detail_bevels_removed": 185,
+  "downscaled_pbr_maps": 15
+}

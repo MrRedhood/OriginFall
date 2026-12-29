@@ -1,0 +1,32 @@
+{
+  "id": "PBL-000046_FP_PILOT",
+  "license": "CC0-1.0",
+  "provider": "Poly Haven",
+  "materials": [
+    {
+      "material": "Hospital terrazzo tile",
+      "source": "concrete_tiles",
+      "tile_m": 1.85
+    },
+    {
+      "material": "Oak laminate",
+      "source": "oak_wood_planks",
+      "tile_m": 1.2
+    },
+    {
+      "material": "Sealed concrete",
+      "source": "smooth_concrete_floor",
+      "tile_m": 2.0
+    },
+    {
+      "material": "Technical institute warm brick",
+      "source": "sandstone_brick_wall_01",
+      "tile_m": 2.0
+    },
+    {
+      "material": "Warm chalk-painted classroom walls",
+      "source": "white_plaster_rough_01",
+      "tile_m": 1.0
+    }
+  ]
+}

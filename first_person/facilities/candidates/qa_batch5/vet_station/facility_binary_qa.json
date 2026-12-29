@@ -1,0 +1,51 @@
+[
+  {
+    "id": "PBL-000062_FP_PILOT",
+    "bytes": 7180440,
+    "sha256": "9029719d186910b267e5d7f4e604d3d57d85c774c7990c54f3b1b34a82196d72",
+    "triangles": 43112,
+    "degenerate_triangles": 0,
+    "mesh_batches": 51,
+    "zones": [
+      "AnimalExam",
+      "EcologySampleRoom",
+      "Exterior",
+      "FieldRecords",
+      "Ground",
+      "ObservationPen",
+      "Roof"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -7.2056,
+        -0.005,
+        -6.235
+      ],
+      "max": [
+        7.2056,
+        4.89,
+        6.56
+      ],
+      "width_depth_height": [
+        14.4111,
+        12.795,
+        4.895
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      14.3,
+      12.3
+    ],
+    "textures": 21,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 4510182,
+    "rooms": 5,
+    "collision_boxes": 94,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 7,
+    "actual_normal_mapped_materials": 7,
+    "actual_roughness_mapped_materials": 7
+  }
+]

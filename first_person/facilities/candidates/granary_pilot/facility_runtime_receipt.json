@@ -1,0 +1,23 @@
+{
+  "id": "BLD-000027_FP_PILOT",
+  "triangles": 15658,
+  "vertices": 9598,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 4,
+  "static_zone_material_batches": 23,
+  "batches_per_zone": {
+    "Exterior": 7,
+    "Ground": 1,
+    "Roof": 3,
+    "WestStorage": 4,
+    "EastStorage": 4,
+    "ReserveStock": 2,
+    "Loading": 2
+  },
+  "glb_bytes": 4589016,
+  "source_objects": 217,
+  "tiny_chamfer_segment_reductions": 188,
+  "runtime_textile_reductions": 8,
+  "tiny_detail_bevels_removed": 0,
+  "downscaled_pbr_maps": 14
+}

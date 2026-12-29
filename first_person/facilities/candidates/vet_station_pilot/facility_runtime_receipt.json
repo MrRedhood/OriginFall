@@ -1,0 +1,23 @@
+{
+  "id": "PBL-000062_FP_PILOT",
+  "triangles": 43112,
+  "vertices": 36142,
+  "degenerate_runtime_triangles": 0,
+  "collapsed_triangles_removed": 46,
+  "static_zone_material_batches": 51,
+  "batches_per_zone": {
+    "Exterior": 9,
+    "Ground": 4,
+    "Roof": 4,
+    "AnimalExam": 10,
+    "ObservationPen": 7,
+    "EcologySampleRoom": 9,
+    "FieldRecords": 8
+  },
+  "glb_bytes": 7180440,
+  "source_objects": 524,
+  "tiny_chamfer_segment_reductions": 261,
+  "runtime_textile_reductions": 0,
+  "tiny_detail_bevels_removed": 125,
+  "downscaled_pbr_maps": 19
+}
