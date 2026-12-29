@@ -1,0 +1,31 @@
+{
+  "parent_visual_id": "PLT-000041",
+  "variant_id": "PLT-000041_FP_SCAN",
+  "description": "Dandelion plant (leaf resource visual)",
+  "source_asset": "dandelion_01",
+  "source_license": "CC0-1.0",
+  "scope": "actual dandelion individual selected from source variants; no edible/medicine or growth state changes",
+  "source_objects": [
+    "dandelion_01_a_LOD0",
+    "dandelion_01_b_LOD0",
+    "dandelion_01_c_LOD0",
+    "dandelion_01_d_LOD0",
+    "dandelion_01_e_LOD0"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [
+    "dandelion_01_b_LOD0",
+    "dandelion_01_c_LOD0",
+    "dandelion_01_d_LOD0",
+    "dandelion_01_e_LOD0"
+  ],
+  "master_triangles": 23542,
+  "dimensions_m": [
+    0.22035,
+    0.25766,
+    0.16423
+  ],
+  "packed_master_bytes": 2808655,
+  "state": "candidate; independent runtime QA required"
+}

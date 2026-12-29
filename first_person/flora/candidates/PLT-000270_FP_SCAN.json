@@ -1,0 +1,33 @@
+{
+  "parent_visual_id": "PLT-000270",
+  "variant_id": "PLT-000270_FP_SCAN",
+  "description": "Moss cushion",
+  "source_asset": "moss_01",
+  "source_license": "CC0-1.0",
+  "scope": "317 deterministic instances using 12 authentic source sprig forms; generic cushion, no taxonomic species claim",
+  "source_objects": [
+    "moss_01_c_LOD0",
+    "moss_01_d_LOD0",
+    "moss_01_e_LOD0",
+    "moss_01_f_LOD0",
+    "moss_01_b_LOD0",
+    "moss_01_g_LOD0",
+    "moss_01_a_LOD0",
+    "moss_01_h_LOD0",
+    "moss_01_i_LOD0",
+    "moss_01_j_LOD0",
+    "moss_01_tall_a_LOD0",
+    "moss_01_tall_b_LOD0"
+  ],
+  "source_scale_factor": 1.0,
+  "ground_placement": "source resting orientation",
+  "excluded_objects": [],
+  "master_triangles": 5448,
+  "dimensions_m": [
+    0.19924,
+    0.19722,
+    0.04737
+  ],
+  "packed_master_bytes": 1168129,
+  "state": "candidate; independent runtime QA required"
+}
