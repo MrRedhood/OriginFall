@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          curl --fail --location --retry 3 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o blender.tar.xz
+          curl --fail --location --retry 4 --retry-all-errors --retry-delay 5 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o blender.tar.xz
           printf '%s  %s\n' 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6 blender.tar.xz | sha256sum --check
           tar -xf blender.tar.xz
           "$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | grep -Fx 'Blender 4.3.2'
@@ -38,7 +38,7 @@ jobs:
           "$python" -m pip install --no-cache-dir Pillow==11.1.0
           python3 -m venv "$RUNNER_TEMP/facility-venv"
           "$RUNNER_TEMP/facility-venv/bin/pip" install --no-cache-dir Pillow==11.1.0 numpy==2.2.4
-          curl --fail --location --retry 3 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o godot.zip
+          curl --fail --location --retry 4 --retry-all-errors --retry-delay 5 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o godot.zip
           printf '%s  %s\n' df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893 godot.zip | sha256sum --check
           unzip -q godot.zip -d godot
           test "$("$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --version)" = '4.8.stable.official.6b1d9928d'

@@ -40,16 +40,16 @@ if parent=="PLT-000270":
   o.location+=Vector((-(lo.x+hi.x)/2,-(lo.y+hi.y)/2,-lo.z))
  bpy.context.view_layer.update()
  scatter=[]
- for iy in range(-4,5):
-  for ix in range(-4,5):
-   if ix*ix+iy*iy>16:continue
+ for iy in range(-10,11):
+  for ix in range(-10,11):
+   if ix*ix+iy*iy>100:continue
    src=base[(ix*13+iy*17)%len(base)];o=src.copy();o.data=src.data;bpy.context.collection.objects.link(o)
    # Source origins are absorbed into the transform before placement.
    old_pos=src.location.copy();angle=rng.uniform(0,math.tau);scale=rng.uniform(.82,1.28)
-   o.matrix_world=Matrix.Translation(Vector((ix*.023+rng.uniform(-.006,.006),iy*.023+rng.uniform(-.006,.006),0)))@Matrix.Rotation(angle,4,"Z")@Matrix.Scale(scale,4)@src.matrix_world
+   o.matrix_world=Matrix.Translation(Vector((ix*.009+rng.uniform(-.0025,.0025),iy*.009+rng.uniform(-.0025,.0025),0)))@Matrix.Rotation(angle,4,"Z")@Matrix.Scale(scale,4)@src.matrix_world
    o.name="Moss cushion sprig";scatter.append(o)
  for o in base:bpy.data.objects.remove(o,do_unlink=True)
- meshes=scatter;assert len(meshes)==49
+ meshes=scatter;assert len(meshes)==317
 else:
  chosen=[o for o in meshes if o.name==selected or o.name.startswith(selected+".")]
  assert len(chosen)==1,(selected,source_objects)

@@ -128,43 +128,43 @@
     },
     {
       "id": "PLT-000270_FP_SCAN_R0",
-      "triangles": 812,
+      "triangles": 5448,
       "degenerate_triangles": 0,
       "bounds_min": [
-        -0.09591,
-        -0.0,
-        -0.09659
+        -0.09962,
+        0.0,
+        -0.09861
       ],
       "bounds_max": [
-        0.09591,
-        0.04318,
-        0.09659
+        0.09962,
+        0.04737,
+        0.09861
       ],
       "max_texture_px": 1024,
       "alpha_textures": 1,
-      "bytes": 1067356,
-      "sha256": "8846ae92168427df198bf06a204dfc0a4f548293effd87aa1b21a1f8bc840296",
+      "bytes": 1244352,
+      "sha256": "af8b47bff984f787eda5dd17782071fefd983ebae737238e11e2ea42f7ac6c8f",
       "normal_materials": 1,
       "rough_materials": 1
     },
     {
       "id": "PLT-000270_FP_SCAN_R1",
-      "triangles": 812,
+      "triangles": 2400,
       "degenerate_triangles": 0,
       "bounds_min": [
-        -0.09591,
-        -0.0,
-        -0.09659
+        -0.09962,
+        0.0,
+        -0.09857
       ],
       "bounds_max": [
-        0.09591,
-        0.04318,
-        0.09659
+        0.09962,
+        0.04767,
+        0.09861
       ],
       "max_texture_px": 512,
       "alpha_textures": 1,
-      "bytes": 404968,
-      "sha256": "1e5bf4723dd132d4c78ba7f169b2d658dcd44f730872b883c6a08249f05562d6",
+      "bytes": 504444,
+      "sha256": "a96fc88ea3c6610d4119d61bbf8826db1b5eed47f99844fba4aa0795e43de688",
       "normal_materials": 1,
       "rough_materials": 1
     },
@@ -173,19 +173,19 @@
       "triangles": 576,
       "degenerate_triangles": 0,
       "bounds_min": [
-        -0.09591,
+        -0.09705,
         0.0,
-        -0.09659
+        -0.10449
       ],
       "bounds_max": [
-        0.09591,
-        0.04348,
-        0.09659
+        0.10545,
+        0.05671,
+        0.09664
       ],
       "max_texture_px": 256,
       "alpha_textures": 1,
-      "bytes": 139304,
-      "sha256": "7c816923f2a85471b80b757544d64738128244072ae798c0e69d6f765e6b2f24",
+      "bytes": 162796,
+      "sha256": "ea9cb91ca5ec19fe1970a3610549159320d4ac251459210d0b71b345ff3f0fe7",
       "normal_materials": 1,
       "rough_materials": 1
     }
@@ -194,6 +194,8 @@
   "godot_imported_glbs": 9,
   "master_files": 3,
   "device_validation": "not performed",
-  "runtime_bytes": 8230864,
-  "alpha_sources": "matching official separate alpha PNGs preserved in all nine GLBs"
+  "runtime_bytes": 8530828,
+  "alpha_sources": "matching official separate alpha PNGs preserved in all nine GLBs",
+  "moss_sprigs": 317,
+  "moss_source_variant_count": 12
 }
