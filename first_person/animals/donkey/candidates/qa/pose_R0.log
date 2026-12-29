@@ -1,0 +1,8 @@
+21:03:00 | INFO: Data are loaded, start creating Blender stuff
+21:03:00 | INFO: Blender create Mesh node deep barrel donkey body.001
+21:03:00 | INFO: Blender create Mesh node Short coat micro-strands
+21:03:00 | INFO: glTF import finished in 0.20s
+DONKEY_POSE_QA PAN-000024_FP_R0 75 frames 29144 edges 3.5663006261014805 max ratio 0.0010636837771067801 fraction >2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
