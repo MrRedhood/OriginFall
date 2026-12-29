@@ -1,0 +1,33 @@
+{
+  "parent_visual_id": "PAN-000050",
+  "source_sha256": "6e5ec075d51a97e024c05b2891735306bb992d39d2209030559efdaed78d769c",
+  "master_body_triangles": 298768,
+  "master_fur_strands": 32000,
+  "master_longhair_strands": 10907,
+  "master_fur_triangles": 64000,
+  "bones": 23,
+  "preserved_action_names": [
+    "alert",
+    "death",
+    "drink",
+    "groom",
+    "hurt",
+    "idle",
+    "pounce",
+    "rest",
+    "rise",
+    "run",
+    "social_rub",
+    "stalk",
+    "trot",
+    "vocal_pose",
+    "walk"
+  ],
+  "source_vertex_groups": 22,
+  "skin_transfer": "original R0 barycentric skin field; four connected-mesh smoothing iterations; continuous feline ear and skull, original rig and clips",
+  "max_body_displacement_m": 0.007998760789632797,
+  "master_bytes": 28279320,
+  "dense_groom_master_only": true,
+  "runtime_ruff_policy": "700 R0 and 140 R1 weighted short neck/tail fibres; R2 none",
+  "status": "authored candidate; rendering, runtime and skin QA required"
+}

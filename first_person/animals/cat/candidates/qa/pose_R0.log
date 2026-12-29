@@ -1,0 +1,8 @@
+20:34:48 | INFO: Data are loaded, start creating Blender stuff
+20:34:48 | INFO: Blender create Mesh node muscular body.001
+20:34:48 | INFO: Blender create Mesh node Short coat micro-strands
+20:34:48 | INFO: glTF import finished in 0.30s
+CAT_POSE_QA PAN-000050_FP_R0 75 frames 33310 edges 2.082453443888606 max ratio 0.0003002101471029721 fraction >2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

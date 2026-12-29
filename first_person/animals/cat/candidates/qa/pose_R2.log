@@ -1,0 +1,7 @@
+20:35:08 | INFO: Data are loaded, start creating Blender stuff
+20:35:08 | INFO: Blender create Mesh node muscular body.001
+20:35:08 | INFO: glTF import finished in 0.11s
+CAT_POSE_QA PAN-000050_FP_R2 75 frames 2716 edges 1.870486776390608 max ratio 0.0 fraction >2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
