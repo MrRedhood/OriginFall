@@ -1,0 +1,595 @@
+{
+  "scope": "Four source-matched original-ID mineral stock close-detail visual candidates, Blender 4.3.2 and Godot 4.8 local verification",
+  "binary": [
+    {
+      "id": "PRS-000122",
+      "tier": "R0",
+      "triangles": 8064,
+      "degenerate_triangles": 0,
+      "bytes": 1514504,
+      "sha256": "8123325ae73d49c8fd3bc7408d5c9c1f0e3580f1e744894c657bf0965a4a3618",
+      "dimensions_m": [
+        1.052081823348999,
+        0.4186440110206604,
+        1.011887550354004
+      ],
+      "bounds_min": [
+        -0.5260409116744995,
+        0.0,
+        -0.505943775177002
+      ],
+      "bounds_max": [
+        0.5260409116744995,
+        0.4186440110206604,
+        0.505943775177002
+      ],
+      "actual_connected_pieces": 7,
+      "piece_vertex_counts": [
+        578,
+        578,
+        578,
+        578,
+        578,
+        578,
+        578
+      ],
+      "max_texture_px": 512,
+      "albedo_rgb_mean": [
+        172.56815338134766,
+        167.56815338134766,
+        148.56815338134766
+      ],
+      "albedo_std": 16.389851744946327,
+      "roughness_mean": 0.855130932377834,
+      "normal_xy_std": [
+        13.200274896498543,
+        13.342548615130905
+      ]
+    },
+    {
+      "id": "PRS-000122",
+      "tier": "R1",
+      "triangles": 1752,
+      "degenerate_triangles": 0,
+      "bytes": 401584,
+      "sha256": "f8bfcc50ca69e5e59c422a2efccc244511d4f54a0c6bf0f43308bb41cb30a12a",
+      "dimensions_m": [
+        1.052081823348999,
+        0.4186440110206604,
+        1.011887550354004
+      ],
+      "bounds_min": [
+        -0.5260409116744995,
+        0.0,
+        -0.505943775177002
+      ],
+      "bounds_max": [
+        0.5260409116744995,
+        0.4186440110206604,
+        0.505943775177002
+      ],
+      "actual_connected_pieces": 7,
+      "piece_vertex_counts": [
+        122,
+        122,
+        122,
+        128,
+        128,
+        134,
+        134
+      ],
+      "max_texture_px": 256,
+      "albedo_rgb_mean": [
+        172.5619659423828,
+        167.5619659423828,
+        148.5619659423828
+      ],
+      "albedo_std": 16.410290880027798,
+      "roughness_mean": 0.8551288081150429,
+      "normal_xy_std": [
+        18.237244378970672,
+        18.420157754507386
+      ]
+    },
+    {
+      "id": "PRS-000122",
+      "tier": "R2",
+      "triangles": 84,
+      "degenerate_triangles": 0,
+      "bytes": 72772,
+      "sha256": "d0e3d4f19bc4f14fdf398f8685ab44eaf179d28f07db4a44e8ca23fd58586ab7",
+      "dimensions_m": [
+        1.052081823348999,
+        0.4186440110206604,
+        1.011887550354004
+      ],
+      "bounds_min": [
+        -0.5260409116744995,
+        0.0,
+        -0.505943775177002
+      ],
+      "bounds_max": [
+        0.5260409116744995,
+        0.4186440110206604,
+        0.505943775177002
+      ],
+      "actual_connected_pieces": 7,
+      "piece_vertex_counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "max_texture_px": 128,
+      "albedo_rgb_mean": [
+        172.569091796875,
+        167.569091796875,
+        148.569091796875
+      ],
+      "albedo_std": 16.451001731989788,
+      "roughness_mean": 0.8551575903799019,
+      "normal_xy_std": [
+        23.433068738299994,
+        23.813707976539696
+      ]
+    },
+    {
+      "id": "PRS-000129",
+      "tier": "R0",
+      "triangles": 5760,
+      "degenerate_triangles": 0,
+      "bytes": 724752,
+      "sha256": "0fefbac04e11b512f944a1751727cee72bb450419d96750c64ee47c9e626fe7b",
+      "dimensions_m": [
+        1.1363985538482666,
+        0.3999999761581421,
+        1.005386471748352
+      ],
+      "bounds_min": [
+        -0.5681992769241333,
+        0.0,
+        -0.502693235874176
+      ],
+      "bounds_max": [
+        0.5681992769241333,
+        0.3999999761581421,
+        0.502693235874176
+      ],
+      "actual_connected_pieces": 5,
+      "piece_vertex_counts": [
+        578,
+        578,
+        578,
+        578,
+        578
+      ],
+      "max_texture_px": 512,
+      "albedo_rgb_mean": [
+        140.0554428100586,
+        133.60519409179688,
+        127.03779983520508
+      ],
+      "albedo_std": 48.83937319885668,
+      "roughness_mean": 0.7674557554955576,
+      "normal_xy_std": [
+        1.9926453959404151,
+        1.9923805843857183
+      ]
+    },
+    {
+      "id": "PRS-000129",
+      "tier": "R1",
+      "triangles": 2010,
+      "degenerate_triangles": 0,
+      "bytes": 258772,
+      "sha256": "921bce46055bd6c17051f564818938930038c0bc47336f1d7c02616e9a692a08",
+      "dimensions_m": [
+        1.1363985538482666,
+        0.3999999761581421,
+        1.005386471748352
+      ],
+      "bounds_min": [
+        -0.5681992769241333,
+        0.0,
+        -0.502693235874176
+      ],
+      "bounds_max": [
+        0.5681992769241333,
+        0.3999999761581421,
+        0.502693235874176
+      ],
+      "actual_connected_pieces": 5,
+      "piece_vertex_counts": [
+        203,
+        203,
+        203,
+        203,
+        203
+      ],
+      "max_texture_px": 256,
+      "albedo_rgb_mean": [
+        140.9640655517578,
+        134.36741638183594,
+        127.785888671875
+      ],
+      "albedo_std": 48.53289810351095,
+      "roughness_mean": 0.7677433387905943,
+      "normal_xy_std": [
+        3.1605928299811,
+        3.137206847454318
+      ]
+    },
+    {
+      "id": "PRS-000129",
+      "tier": "R2",
+      "triangles": 600,
+      "degenerate_triangles": 0,
+      "bytes": 82060,
+      "sha256": "09966d52e64bc19d33ad7943cc342d84d56ec0f1901f0e97edebc8661c830d80",
+      "dimensions_m": [
+        1.1363985538482666,
+        0.3999999761581421,
+        1.005386471748352
+      ],
+      "bounds_min": [
+        -0.5681992769241333,
+        0.0,
+        -0.502693235874176
+      ],
+      "bounds_max": [
+        0.5681992769241333,
+        0.3999999761581421,
+        0.502693235874176
+      ],
+      "actual_connected_pieces": 5,
+      "piece_vertex_counts": [
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "max_texture_px": 128,
+      "albedo_rgb_mean": [
+        141.22137451171875,
+        134.5628662109375,
+        127.951904296875
+      ],
+      "albedo_std": 48.734223344343924,
+      "roughness_mean": 0.7678878484987746,
+      "normal_xy_std": [
+        4.2786743319737335,
+        4.233442715915962
+      ]
+    },
+    {
+      "id": "PRS-000130",
+      "tier": "R0",
+      "triangles": 5760,
+      "degenerate_triangles": 0,
+      "bytes": 1285948,
+      "sha256": "b9df76fbff3ff8a310bfffe758aae276429af11ba4bebe8f479b00b1638f926b",
+      "dimensions_m": [
+        0.8379632234573364,
+        0.42252787947654724,
+        0.7656760811805725
+      ],
+      "bounds_min": [
+        -0.4189816117286682,
+        0.0,
+        -0.38283804059028625
+      ],
+      "bounds_max": [
+        0.4189816117286682,
+        0.42252787947654724,
+        0.38283804059028625
+      ],
+      "actual_connected_pieces": 5,
+      "piece_vertex_counts": [
+        578,
+        578,
+        578,
+        578,
+        578
+      ],
+      "max_texture_px": 512,
+      "albedo_rgb_mean": [
+        76.9748420715332,
+        79.84270858764648,
+        79.9570083618164
+      ],
+      "albedo_std": 9.973503675098826,
+      "roughness_mean": 0.8141567305022595,
+      "normal_xy_std": [
+        10.983978002034275,
+        10.765696133144463
+      ]
+    },
+    {
+      "id": "PRS-000130",
+      "tier": "R1",
+      "triangles": 1800,
+      "degenerate_triangles": 0,
+      "bytes": 408248,
+      "sha256": "c955e1fd0e2cae9403f51539fc9a99a862c7aee07efa33520b243f0a5639647e",
+      "dimensions_m": [
+        0.8379632234573364,
+        0.42252787947654724,
+        0.7656760811805725
+      ],
+      "bounds_min": [
+        -0.4189816117286682,
+        0.0,
+        -0.38283804059028625
+      ],
+      "bounds_max": [
+        0.4189816117286682,
+        0.42252787947654724,
+        0.38283804059028625
+      ],
+      "actual_connected_pieces": 5,
+      "piece_vertex_counts": [
+        182,
+        182,
+        182,
+        182,
+        182
+      ],
+      "max_texture_px": 256,
+      "albedo_rgb_mean": [
+        76.87254333496094,
+        79.75015258789062,
+        79.86373901367188
+      ],
+      "albedo_std": 9.850765655129212,
+      "roughness_mean": 0.8138887891582415,
+      "normal_xy_std": [
+        14.880350691951131,
+        14.414221863322805
+      ]
+    },
+    {
+      "id": "PRS-000130",
+      "tier": "R2",
+      "triangles": 120,
+      "degenerate_triangles": 0,
+      "bytes": 72772,
+      "sha256": "01b465d15f26b840604fe7e2d471a7fda1c8f8a79ebdca32baea80727083ea9b",
+      "dimensions_m": [
+        0.8379632234573364,
+        0.42252787947654724,
+        0.7656760811805725
+      ],
+      "bounds_min": [
+        -0.4189816117286682,
+        0.0,
+        -0.38283804059028625
+      ],
+      "bounds_max": [
+        0.4189816117286682,
+        0.42252787947654724,
+        0.38283804059028625
+      ],
+      "actual_connected_pieces": 5,
+      "piece_vertex_counts": [
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "max_texture_px": 128,
+      "albedo_rgb_mean": [
+        76.9453125,
+        79.82794189453125,
+        79.95391845703125
+      ],
+      "albedo_std": 9.890503108974457,
+      "roughness_mean": 0.8140344956341912,
+      "normal_xy_std": [
+        17.55922590694143,
+        16.953803880234897
+      ]
+    },
+    {
+      "id": "PRS-000131",
+      "tier": "R0",
+      "triangles": 4968,
+      "degenerate_triangles": 0,
+      "bytes": 732348,
+      "sha256": "5066b46554e94e063e5f81452ecf27722c411d9b121028957b1836e0b3193b91",
+      "dimensions_m": [
+        0.9894696474075317,
+        0.21658599376678467,
+        0.631144642829895
+      ],
+      "bounds_min": [
+        -0.49473482370376587,
+        0.0,
+        -0.3155723214149475
+      ],
+      "bounds_max": [
+        0.49473482370376587,
+        0.21658599376678467,
+        0.3155723214149475
+      ],
+      "actual_connected_pieces": 6,
+      "piece_vertex_counts": [
+        386,
+        406,
+        418,
+        418,
+        430,
+        438
+      ],
+      "max_texture_px": 512,
+      "albedo_rgb_mean": [
+        22.31643295288086,
+        27.31643295288086,
+        30.31643295288086
+      ],
+      "albedo_std": 4.194253723098527,
+      "roughness_mean": 0.1503843718884038,
+      "normal_xy_std": [
+        0.7226253634111593,
+        0.8615203118799982
+      ]
+    },
+    {
+      "id": "PRS-000131",
+      "tier": "R1",
+      "triangles": 528,
+      "degenerate_triangles": 0,
+      "bytes": 141360,
+      "sha256": "5d59c3893adc5d2ff9089c9c8bb82858f5afcc8ad934efbab90d7b17ba114548",
+      "dimensions_m": [
+        0.9894696474075317,
+        0.21658599376678467,
+        0.631144642829895
+      ],
+      "bounds_min": [
+        -0.49473482370376587,
+        0.0,
+        -0.3155723214149475
+      ],
+      "bounds_max": [
+        0.49473482370376587,
+        0.21658599376678467,
+        0.3155723214149475
+      ],
+      "actual_connected_pieces": 6,
+      "piece_vertex_counts": [
+        43,
+        44,
+        47,
+        47,
+        47,
+        48
+      ],
+      "max_texture_px": 256,
+      "albedo_rgb_mean": [
+        22.314697265625,
+        27.314697265625,
+        30.314697265625
+      ],
+      "albedo_std": 4.198181023331731,
+      "roughness_mean": 0.15037273332184437,
+      "normal_xy_std": [
+        1.23757746389224,
+        1.5086847953662659
+      ]
+    },
+    {
+      "id": "PRS-000131",
+      "tier": "R2",
+      "triangles": 120,
+      "degenerate_triangles": 0,
+      "bytes": 46028,
+      "sha256": "a813a30390c1b6b9e111c6269e76810b4b7680f994c67b5172562f18a428ddaf",
+      "dimensions_m": [
+        0.9894696474075317,
+        0.21658599376678467,
+        0.631144642829895
+      ],
+      "bounds_min": [
+        -0.49473482370376587,
+        0.0,
+        -0.3155723214149475
+      ],
+      "bounds_max": [
+        0.49473482370376587,
+        0.21658599376678467,
+        0.3155723214149475
+      ],
+      "actual_connected_pieces": 6,
+      "piece_vertex_counts": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "max_texture_px": 128,
+      "albedo_rgb_mean": [
+        22.3197021484375,
+        27.3197021484375,
+        30.3197021484375
+      ],
+      "albedo_std": 4.200154007055674,
+      "roughness_mean": 0.15039589077818627,
+      "normal_xy_std": [
+        1.9835949513513234,
+        2.324917612872102
+      ]
+    }
+  ],
+  "godot_log": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nPRS-000122 R0 triangles=8064 mesh_groups=1\nPRS-000122 R1 triangles=1752 mesh_groups=1\nPRS-000122 R2 triangles=84 mesh_groups=1\nPRS-000129 R0 triangles=5760 mesh_groups=1\nPRS-000129 R1 triangles=2010 mesh_groups=1\nPRS-000129 R2 triangles=600 mesh_groups=1\nPRS-000130 R0 triangles=5760 mesh_groups=1\nPRS-000130 R1 triangles=1800 mesh_groups=1\nPRS-000130 R2 triangles=120 mesh_groups=1\nPRS-000131 R0 triangles=4968 mesh_groups=1\nPRS-000131 R1 triangles=528 mesh_groups=1\nPRS-000131 R2 triangles=120 mesh_groups=1\nGEO_GODOT_QA 168 checks failures=0\n",
+  "master": [
+    {
+      "id": "PRS-000122",
+      "tier": "MASTER",
+      "triangles": 107904,
+      "source_components": 7,
+      "dimensions_blender_m": [
+        1.05208188,
+        1.01188758,
+        0.41864401
+      ],
+      "source_sha256": "c9092aae3f8c7f906c3bd6eb4a0d8ba74a70f503b75e757b61820a2b72168314",
+      "texture_cap": 1024,
+      "kind": "limestone",
+      "parts": 7
+    },
+    {
+      "id": "PRS-000129",
+      "tier": "MASTER",
+      "triangles": 57600,
+      "source_components": 5,
+      "dimensions_blender_m": [
+        1.13639861,
+        1.00538647,
+        0.39999999
+      ],
+      "source_sha256": "c9092aae3f8c7f906c3bd6eb4a0d8ba74a70f503b75e757b61820a2b72168314",
+      "texture_cap": 1024,
+      "kind": "granite",
+      "parts": 5
+    },
+    {
+      "id": "PRS-000130",
+      "tier": "MASTER",
+      "triangles": 97920,
+      "source_components": 5,
+      "dimensions_blender_m": [
+        0.83796322,
+        0.76567611,
+        0.42252787
+      ],
+      "source_sha256": "c9092aae3f8c7f906c3bd6eb4a0d8ba74a70f503b75e757b61820a2b72168314",
+      "texture_cap": 1024,
+      "kind": "basalt",
+      "parts": 5
+    },
+    {
+      "id": "PRS-000131",
+      "tier": "MASTER",
+      "triangles": 34512,
+      "source_components": 6,
+      "dimensions_blender_m": [
+        0.98946965,
+        0.63114464,
+        0.21658599
+      ],
+      "source_sha256": "c9092aae3f8c7f906c3bd6eb4a0d8ba74a70f503b75e757b61820a2b72168314",
+      "texture_cap": 1024,
+      "kind": "obsidian",
+      "parts": 6
+    }
+  ],
+  "visual_review": "Actual original, final source-derived master and R0 renders inspected; granite mineral grain revised to metric nonstretched speckles with lower normal relief, dark glass roughness corrected. Limestone and basalt preserve angular source shape.",
+  "physical_android": "unverified"
+}

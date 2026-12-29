@@ -682,24 +682,58 @@
     },
     "BLD-000033": {
       "priority": 80,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000033_FP_WATER_MASTER/R0/R1/R2",
       "scope": "Hand-dug well with staggered masonry, hollow open rim, raised timber and separate suspended bucket",
-      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json"
+      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json",
+      "published_commit": "2bc09f0ec3c72909db85f45b1988645d472456a4",
+      "ci_run": 52637455222
     },
     "WTR-000069": {
       "priority": 81,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "WTR-000069_FP_WATER_MASTER/R0/R1/R2",
       "scope": "Timber flume, open channel, longitudinal plank, supporting frame and pegged brace",
-      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json"
+      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json",
+      "published_commit": "2bc09f0ec3c72909db85f45b1988645d472456a4",
+      "ci_run": 52637455222
     },
     "WTR-000070": {
       "priority": 82,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "WTR-000070_FP_WATER_MASTER/R0/R1/R2",
       "scope": "Paddled water wheel, independent rotor pivot, timber frame, bearing and open collection trough",
-      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json"
+      "evidence": "docs/first_person/verification/WATER_INFRASTRUCTURE_QA_20261230.json",
+      "published_commit": "2bc09f0ec3c72909db85f45b1988645d472456a4",
+      "ci_run": 52637455222
+    },
+    "PRS-000122": {
+      "priority": 83,
+      "status": "candidate_verified_local",
+      "variant": "PRS-000122_FP_GEO_MASTER/R0/R1/R2",
+      "scope": "Limestone rubble, seven source-matched angular weathered calcite pieces",
+      "evidence": "docs/first_person/verification/GEOLOGY_STOCKS_QA_20261230.json"
+    },
+    "PRS-000129": {
+      "priority": 84,
+      "status": "candidate_verified_local",
+      "variant": "PRS-000129_FP_GEO_MASTER/R0/R1/R2",
+      "scope": "Granite boulder stock, five source-matched rounded mineral-grained boulders",
+      "evidence": "docs/first_person/verification/GEOLOGY_STOCKS_QA_20261230.json"
+    },
+    "PRS-000130": {
+      "priority": 85,
+      "status": "candidate_verified_local",
+      "variant": "PRS-000130_FP_GEO_MASTER/R0/R1/R2",
+      "scope": "Basalt column stock, five dense weathered column fragments",
+      "evidence": "docs/first_person/verification/GEOLOGY_STOCKS_QA_20261230.json"
+    },
+    "PRS-000131": {
+      "priority": 86,
+      "status": "candidate_verified_local",
+      "variant": "PRS-000131_FP_GEO_MASTER/R0/R1/R2",
+      "scope": "Obsidian stock, six source-matched angular nonmetallic volcanic glass fragments",
+      "evidence": "docs/first_person/verification/GEOLOGY_STOCKS_QA_20261230.json"
     }
   }
 }
