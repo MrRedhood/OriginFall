@@ -1,0 +1,17 @@
+{
+  "id": "PAN-000052",
+  "tier": "R1",
+  "triangles": 5767,
+  "pre_export_triangles": 5768,
+  "exporter_removed_triangles": 1,
+  "runtime_beard_strands": 100,
+  "cap": 6000,
+  "texture_cap": 1024,
+  "bytes": 5171516,
+  "source_triangles": 258296,
+  "weight_fallback_vertices": 0,
+  "body_vertices": 2804,
+  "expected_clips": 15,
+  "expected_bones": 25,
+  "source_armature": "original PAN-000052_RIG"
+}

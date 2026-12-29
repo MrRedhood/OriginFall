@@ -1,0 +1,8 @@
+19:44:16 | INFO: Data are loaded, start creating Blender stuff
+19:44:16 | INFO: Blender create Mesh node goat compact high shoulder ribcage.001
+19:44:16 | INFO: Blender create Mesh node Short coat micro-strands
+19:44:16 | INFO: glTF import finished in 0.13s
+GOAT_POSE_QA PAN-000052_FP_R0 75 frames 20493 edges 2.098018746458822 max ratio 9.759430049285121e-05 fraction >2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
