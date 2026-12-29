@@ -20,3 +20,11 @@ The worker generates the excerpt from the exact actual source already verified f
 ## Verification
 
 Run `godot --headless --path world_generation --script res://character_qa/verify_native_source_planet_atlas.gd` with the matching built canonical extension and exact pinned OriginAI library. The script checks actual fixed and negative generated source records/hashes, mobile layout and real injected touch/drag/pinch, bounded search, unchanged native state and camera, v1/v2 native checkpoint restoration and actual guarded expansion, and ordinary nonmapped rejection. These are host/runtime functional checks, not physical Android FPS or memory validation.
+
+## Finding landmarks from the chart anchor
+
+Choose **Nearest 20 to anchor** in Features to rank matching named points by great-circle distance from the active chart anchor. Search accepts multiple words from the name, key, feature type and description. The exact words `freshwater` and `saline` filter the registered lake type. For example, `freshwater lake` excludes mountains located in a freshwater lake biome.
+
+The search keeps at most 20 ranked entries and uses the existing per-frame scan limits. Equal distances retain catalog order. The distance refers to a representative coordinate such as a river headwater. Shorelines, terrain barriers and actual travel times can differ. Selecting a feature or touching the map changes only the atlas view.
+
+The separate regional map reports the approved 9.6 or 16 km square and counts only tiles in the approval mask. A change of mask clears cached tile receipts. An idle map reuses its marker groups and caption until the displayed inputs change.

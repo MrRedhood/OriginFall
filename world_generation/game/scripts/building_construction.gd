@@ -700,6 +700,42 @@ func workstations()->Array:
 func is_operational(id:String)->bool:
 	return _records.has(id) and _records[id].status=="complete" and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
 
+## Read-only procurement for all placed sites. A live receipt already covers
+## its entire stage and is already excluded from production.available().
+func project_supply_report()->Dictionary:
+	if _stock==null or pending_work() or (_stock.has_method("is_tick_pending") and _stock.is_tick_pending()):return {"ready":false,"projects":0,"rows":[]}
+	var current:Dictionary={}
+	var remaining:Dictionary={}
+	var projects:=0
+	for record in _records.values():
+		if record.status not in ["planned","building","repairing"]:continue
+		projects+=1
+		var definition:Dictionary=_defs[record.definition_id]
+		var repair:bool=record.status=="repairing"
+		var first:=int(record.stage_index)
+		var end:=first+1 if repair else int(definition.stages.size())
+		for i in range(first,end):
+			if i==first and not str(record.receipt).is_empty():continue
+			var req:Dictionary=definition.maintenance if repair else _stage_materials(record,definition,i)
+			for id in req:
+				remaining[id]=int(remaining.get(id,0))+int(req[id])
+				if i==first:current[id]=int(current.get(id,0))+int(req[id])
+	var rows:Array[Dictionary]=[]
+	var ids:=remaining.keys()
+	ids.sort()
+	for id in ids:
+		var available:=int(_stock.available(id))
+		var now:=int(current.get(id,0))
+		var total:=int(remaining[id])
+		if total<=available:continue
+		rows.append({"id":id,"available":available,"current":now,"total":total,
+			"missing_now":maxi(0,now-available),"missing_total":total-available})
+	# Stable ID order within each group. Current blockers come before future needs.
+	rows.sort_custom(func(a,b):
+		if (a.missing_now>0)!=(b.missing_now>0):return a.missing_now>0
+		return a.id<b.id)
+	return {"ready":true,"projects":projects,"rows":rows}
+
 func progress(id:String)->Dictionary:
 	if not _records.has(id):return {}
 	var r:Dictionary=_records[id];var d:Dictionary=_defs[r.definition_id]

@@ -24,7 +24,9 @@ var centre:=Vector2i.ZERO
 var extent_index:=1
 var _source_day:=-1
 var _markers:Array=[]
-var _marker_signature:=""
+var _resident_cells:Dictionary={}
+var _site_cells:Dictionary={}
+var _waiting:=false
 var _status:Label
 var _zoom_in:Button
 var _zoom_out:Button
@@ -91,7 +93,7 @@ func _safe_layout()->void:
 func reset_world()->void:
 	if visible:close_map()
 	checked.clear();_lru.clear();_pending.clear();_failed.clear();world_key=""
-	queries=0;failures=0;_markers.clear();_marker_signature="";_source_day=-1
+	queries=0;failures=0;_markers.clear();_resident_cells.clear();_site_cells.clear();_waiting=false;_source_day=-1
 	centre=Vector2i.ZERO;extent_index=1
 
 func open_map(key:String,cell:Vector2i,tiles:Dictionary)->bool:
@@ -103,7 +105,7 @@ func open_map(key:String,cell:Vector2i,tiles:Dictionary)->bool:
 	# duplicate native calls for the local known area.
 	for c in tiles:
 		var node:Node=tiles[c]
-		if Stream.valid_chunk(c) and is_instance_valid(node) and node.get_meta("native_chunk") == c and node.get_meta("native_world_key")==key:
+		if (_source_limit.is_empty() or _source_limit.has(c)) and Stream.valid_chunk(c) and is_instance_valid(node) and node.get_meta("native_chunk") == c and node.get_meta("native_world_key")==key:
 			var terrain:=int(node.get_meta("native_terrain",0))
 			if terrain>=1 and terrain<=9:_remember(c,terrain)
 	_normalize_centre();_plan()
@@ -120,8 +122,15 @@ func close_map()->void:
 	closed.emit()
 
 func set_source_limit(mask:Dictionary)->void:
+	if mask==_source_limit:return
+	# An expanded or restored chart can reuse a world key. Never reuse
+	# classification receipts from a previous approval mask.
+	checked.clear();_lru.clear();_pending.clear();_failed.clear()
 	_source_limit=mask.duplicate()
 	if not _source_limit.is_empty():extent_index=_source_extent()
+	if visible:
+		_normalize_centre()
+		_plan()
 
 func _source_extent()->int:
 	for c in _source_limit:
@@ -132,7 +141,8 @@ func side_count()->int:return SIDES[extent_index]
 func first_chunk()->Vector2i:return centre-Vector2i.ONE*floori(float(side_count())/2.0)
 func _normalize_centre()->void:
 	if not _source_limit.is_empty():
-		centre=Vector2i(clampi(centre.x,-1,1),clampi(centre.y,-1,1));return
+		var radius:=extent_index+1
+		centre=Vector2i(clampi(centre.x,-radius,radius),clampi(centre.y,-radius,radius));return
 	var half:=floori(float(side_count())/2.0)
 	centre=Vector2i(clampi(centre.x,-LIMIT+half,LIMIT-1-half),clampi(centre.y,-LIMIT+half,LIMIT-1-half))
 
@@ -182,8 +192,11 @@ func _zoom(delta:int)->void:
 func service(session)->int:
 	if not visible or session==null or session.world_key!=world_key or session.last_state.is_empty():return 0
 	if int(session.last_state.get("pending_days",1))>0:
-		_update(true,false);return 0
-	if _pending.is_empty():_update(false,false);return 0
+		if not _waiting:_update(true,false)
+		return 0
+	if _pending.is_empty():
+		if _waiting:_update(false,false)
+		return 0
 	var c:Vector2i=_pending.pop_front()
 	if not Stream.valid_chunk(c) or not _tile_visible(c):return 0
 	queries+=1
@@ -195,10 +208,20 @@ func service(session)->int:
 	failures+=1;_failed[c]=true;_update()
 	return 1
 
+# Compare only the public fields used to draw the map. Keep scalar copies
+# so an in-place update in a same-day page cannot alias the previous view.
+func _unchanged(source:Dictionary,previous:Dictionary)->bool:
+	if source.size()!=previous.size():return false
+	for id in source:
+		if not previous.has(id) or previous[id]!=source[id].get("native_cell"):return false
+	return true
+
 func markers(residents:Dictionary,sites:Dictionary,day:int)->void:
 	# Copy only actual current completed-day resident/site identities and
 	# native cell positions; never extrapolate or search undiscovered sites.
 	if residents.size()>100 or sites.size()>50 or day<0:return
+	if day==_source_day and _unchanged(residents,_resident_cells) and _unchanged(sites,_site_cells):return
+	_resident_cells.clear();_site_cells.clear()
 	var grouped:Dictionary={}
 	for i in 2:
 		var source:Dictionary=residents if i==0 else sites
@@ -207,13 +230,12 @@ func markers(residents:Dictionary,sites:Dictionary,day:int)->void:
 			var row:Dictionary=source[id]
 			if not row.get("native_cell") is Vector2i:continue
 			var c:Vector2i=row.native_cell
+			if i==0:_resident_cells[id]=c
+			else:_site_cells[id]=c
 			var key:="%s:%d:%d"%[kind,c.x,c.y]
 			if not grouped.has(key):grouped[key]={"kind":kind,"cell":c,"ids":[]}
 			grouped[key].ids.append(str(id))
-	var rows:Array=grouped.values()
-	var stamp:=str(rows)+str(day)
-	if stamp==_marker_signature:return
-	_marker_signature=stamp;_markers=rows;_source_day=day;_update()
+	_markers=grouped.values();_source_day=day;_update(_waiting)
 
 func _map_rect()->Rect2:
 	var d:=maxf(1,minf(_canvas.size.x,_canvas.size.y)-10.0)
@@ -291,11 +313,15 @@ func _input(e:InputEvent)->void:
 
 func _update(waiting:bool=false,redraw:bool=true)->void:
 	if _canvas==null:return
+	_waiting=waiting
 	var n:=0
 	for c in checked:
 		if _tile_visible(c):n+=1
 	var caption:="%.1f × %.1f km • 3.2 km/class tile (32 × 100 m) • %d/%d checked\nCentre chunk (%d, %d) • local markers day %s"%[side_count()*3.2,side_count()*3.2,n,side_count()*side_count(),centre.x,centre.y,"—" if _source_day<0 else str(_source_day)]
-	if not _source_limit.is_empty():caption+=" • Approved mapped area 9.6 km square; border unqueried"
+	if not _source_limit.is_empty():
+		# The outer unchecked border is display space, never a query target.
+		var span:=(2*(extent_index+1)+1)*Stream.CHUNK_M/1000.0
+		caption="%.1f × %.1f km mapped • %d/%d checked • border unqueried\nCentre (%d, %d) • markers day %s"%[span,span,n,_source_limit.size(),centre.x,centre.y,"—" if _source_day<0 else str(_source_day)]
 	if waiting:caption+=" • Pending native day: map queries paused"
 	elif not _failed.is_empty():caption+=" • Unavailable tiles remain unchecked"
 	if _status.text!=caption:_status.text=caption

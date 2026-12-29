@@ -155,7 +155,20 @@ func range_for(group:int)->Vector2i:
 
 func matches(index:int,tokens:PackedStringArray)->bool:
 	if index<0 or index>=names.size():return false
-	var haystack:String=(names[index]+" "+keys[index]+" "+str(GROUPS[groups[index]])).to_lower()
+	if tokens.is_empty():return true
+	var haystack:String=(names[index]+" "+keys[index]+" "+str(GROUPS[groups[index]])+" "+descriptions[index]).to_lower()
 	for token in tokens:
-		if not haystack.contains(token):return false
+		# A mountain can lie in a "Freshwater lake region". Water type
+		# filters refer to the registered lake itself, never its biome.
+		if token in ["freshwater","saline"]:
+			if GROUPS[groups[index]]!="lake" or not descriptions[index].contains(" • "+token.capitalize()+" • "):return false
+		elif not haystack.contains(token):return false
 	return true
+
+## Distance to a representative catalogue point, never a route or distance
+## to a shoreline. Keep coordinates in double precision across the dateline.
+func anchor_km(latitude:float,longitude:float)->float:
+	var lat:=float(metadata.latitude_prad)/Frame.PICORAD
+	var lon:=float(metadata.longitude_prad)/Frame.PICORAD
+	var h:=pow(sin((latitude-lat)*0.5),2)+cos(lat)*cos(latitude)*pow(sin((longitude-lon)*0.5),2)
+	return (2.0*Planet.RADIUS_M/1000.0)*asin(sqrt(clampf(h,0.0,1.0)))

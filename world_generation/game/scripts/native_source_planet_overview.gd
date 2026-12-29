@@ -33,6 +33,9 @@ var _map_area:Control
 var _viewport_ref:WeakRef
 var _prior_disable_3d:=false
 var _tokens:=PackedStringArray()
+const NEAREST=-2
+var _nearest:=false
+var _distances:=PackedFloat64Array()
 var _matches:=PackedInt32Array()
 var _page_indices:=PackedInt32Array()
 var _range:=Vector2i.ZERO
@@ -76,13 +79,15 @@ func configure(parent:Node)->void:
 	detail.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;left.add_child(detail)
 	var side:=VBoxContainer.new();_feature_column=side;side.custom_minimum_size.x=290;side.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	body.add_child(side)
-	search=LineEdit.new();search.placeholder_text="Search actual geographic names";search.max_length=Snapshot.MAX_QUERY_CHARS
+	search=LineEdit.new();search.placeholder_text="Name, biome or feature";search.max_length=Snapshot.MAX_QUERY_CHARS
 	side.add_child(search);search.text_changed.connect(func(_text:String):_begin_query())
 	category=OptionButton.new();category.add_item("All geographic locations")
 	category.set_item_metadata(0,-1)
 	for i in Snapshot.GROUPS.size():
 		category.add_item("%s (%d)"%[Snapshot.LABELS[i],Snapshot.COUNTS[i]])
 		category.set_item_metadata(i+1,i)
+	category.add_item("Nearest 20 to anchor")
+	category.set_item_metadata(category.item_count-1,NEAREST)
 	side.add_child(category);category.item_selected.connect(func(_index:int):_begin_query())
 	locations=ItemList.new();locations.auto_height=false;locations.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	locations.allow_reselect=true;locations.item_selected.connect(_feature_selected);side.add_child(locations)
@@ -216,7 +221,8 @@ func _point_selected(latitude:float,longitude:float)->void:
 	var p:=snapshot.cell_summary(latitude,longitude)
 	if p.is_empty():return
 	var locality:String=str(p.biome)+(" • "+str(p.ocean) if not str(p.ocean).is_empty() else "")
-	_set_detail("Source cell (%d, %d) • %.7f°, %.7f°\n%s. Geography preview only; native camera unchanged."%[p.cell.x,p.cell.y,rad_to_deg(latitude),rad_to_deg(longitude),locality],"Source %s • %.4f°, %.4f°; geography only."%[locality,rad_to_deg(latitude),rad_to_deg(longitude)])
+	var km:=snapshot.anchor_km(latitude,longitude)
+	_set_detail("Source cell (%d, %d) • %.7f°, %.7f°\n%s. Geography preview only. %.1f km from anchor."%[p.cell.x,p.cell.y,rad_to_deg(latitude),rad_to_deg(longitude),locality,km],"Source %s • %.1f km from anchor"%[locality,km])
 
 func _begin_query()->void:
 	if _resetting or not visible or snapshot==null:return
@@ -227,7 +233,9 @@ func _begin_query()->void:
 	var group:=int(category.get_item_metadata(category.selected))
 	_range=snapshot.range_for(group);_cursor=_range.x
 	_matches.clear();_page_indices.clear();locations.clear();_page=0;last_examined=0
-	_virtual=_tokens.is_empty()
+	_nearest=group==NEAREST
+	_distances.clear()
+	_virtual=_tokens.is_empty() and not _nearest
 	_searching=not _virtual
 	if _virtual:
 		_cursor=_range.y;_show_page(0)
@@ -235,11 +243,23 @@ func _begin_query()->void:
 		previous.disabled=true;next.disabled=true;status.text="Searching actual source geography…"
 	set_process(_searching)
 
+# Keep only the closest page. Scan order breaks equal-distance ties by
+# catalogue index. No sort or full list allocation at the end of the scan.
+func _offer_nearby(index:int)->void:
+	var km:=snapshot.anchor_km(snapshot.coords[index*2],snapshot.coords[index*2+1])
+	if _matches.size()==Snapshot.PAGE_SIZE and km>=_distances[-1]:return
+	var slot:=_distances.bsearch(km,false)
+	_distances.insert(slot,km);_matches.insert(slot,index)
+	if _matches.size()>Snapshot.PAGE_SIZE:
+		_distances.resize(Snapshot.PAGE_SIZE);_matches.resize(Snapshot.PAGE_SIZE)
+
 func _process(_delta:float)->void:
 	if not visible or not _searching or snapshot==null:set_process(false);return
 	var start:=Time.get_ticks_usec();var examined:=0
 	while _cursor<_range.y and examined<Snapshot.MAX_SCAN_PER_FRAME and (examined==0 or Time.get_ticks_usec()-start<Snapshot.MAX_SCAN_USEC):
-		if snapshot.matches(_cursor,_tokens):_matches.append(_cursor)
+		if snapshot.matches(_cursor,_tokens):
+			if _nearest:_offer_nearby(_cursor)
+			else:_matches.append(_cursor)
 		_cursor+=1;examined+=1
 	last_examined=examined
 	if _cursor>=_range.y:
@@ -255,10 +275,12 @@ func _show_page(target:int)->void:
 		var index:int=_range.x+i if _virtual else _matches[i]
 		var entry:=snapshot.feature(index)
 		if entry.is_empty():continue
-		_page_indices.append(index);locations.add_item("%s • %s"%[entry.name,entry.key])
+		_page_indices.append(index)
+		var prefix:="%.1f km • "%_distances[i] if _nearest else ""
+		locations.add_item(prefix+"%s • %s"%[entry.name,entry.key])
 		locations.set_item_tooltip(locations.item_count-1,str(entry.description))
 	previous.disabled=_page==0;next.disabled=_page+1>=pages
-	status.text="%d locations • Page %d / %d"%[count,_page+1,pages]
+	status.text="%d nearest points • from chart anchor"%count if _nearest else "%d locations • Page %d / %d"%[count,_page+1,pages]
 
 func _feature_selected(index:int)->void:
 	if snapshot==null or index<0 or index>=_page_indices.size():return
@@ -269,4 +291,5 @@ func _feature_selected(index:int)->void:
 	map.center_uv=OverviewMap.uv_for(float(entry.latitude),float(entry.longitude))
 	map.pan_by(Vector2.ZERO)
 	if compact_mode and showing_features:showing_features=false;_apply_view_mode()
-	_set_detail("%s • %s\n%s\n%.7f°, %.7f° • source only"%[entry.name,entry.key,entry.description,rad_to_deg(float(entry.latitude)),rad_to_deg(float(entry.longitude))],"%s • %.4f°, %.4f° • source only"%[entry.name,rad_to_deg(float(entry.latitude)),rad_to_deg(float(entry.longitude))])
+	var km:=snapshot.anchor_km(entry.latitude,entry.longitude)
+	_set_detail("%s • %s\n%s\n%.7f°, %.7f° • %.1f km from anchor"%[entry.name,entry.key,entry.description,rad_to_deg(float(entry.latitude)),rad_to_deg(float(entry.longitude)),km],"%s • %.1f km from anchor"%[entry.name,km])

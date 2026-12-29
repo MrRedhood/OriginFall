@@ -55,6 +55,14 @@ var _stock_picker:OptionButton
 var _stock_reference:Button
 var _stock_rows:Array=[]
 var _selected_stock_id:=""
+var _supply_box:VBoxContainer
+var _supply_summary:RichTextLabel
+var _supply_picker:OptionButton
+var _supply_detail:RichTextLabel
+var _supply_guide:Button
+var _supply_rows:Array=[]
+var _supply_id:=""
+signal supply_reference_requested(resource_id:String)
 signal stock_reference_requested(resource_id:String)
 var _job_detail:RichTextLabel
 var _message:Label
@@ -123,6 +131,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
+		_supply_id=""
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
 	_binding_revision=next_revision
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
@@ -147,6 +156,9 @@ func _guard_binding()->bool:
 	return false
 
 func _reject_binding()->bool:
+	_supply_id="";_supply_rows=[]
+	if is_instance_valid(_supply_box):
+		_supply_box.hide();_supply_picker.clear();_supply_detail.text="";_supply_summary.text="";_supply_guide.disabled=true
 	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1
 	_defs=[];_all_defs=[];_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
 	_current_def="";_current_instance="";_current_recipe="";_current_job="";_material_definition="";_current_material_plan=MaterialPlans.STANDARD;_material_rows=[];_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
@@ -193,6 +205,7 @@ func _switch_tab(index:int)->void:
 		_forget_review()
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 	_active_tab=index
+	if index==1 and _binding_current():_refresh_supplies()
 	if is_instance_valid(_review_toggle):_review_toggle.visible=index==0
 	for i in _tab_pages.size():
 		_tab_pages[i].visible=i==index
@@ -290,6 +303,12 @@ func _build_ui()->void:
 	_water_label=_info(col,52)
 	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
+	_supply_box=VBoxContainer.new();col.add_child(_supply_box);_supply_box.hide()
+	_heading(_supply_box,"Project supplies")
+	_supply_summary=_info(_supply_box,24)
+	_supply_picker=_option(_supply_box,_choose_supply)
+	_supply_detail=_info(_supply_box,48)
+	_supply_guide=_button(_supply_box,"Find in World guide",_open_supply)
 	col=_tab_pages[2]
 	_heading(col,"Production")
 	_recipe_picker=_option(col,_select_recipe)
@@ -367,6 +386,7 @@ func refresh()->void:
 	_current_instance=str(_instances[ii].id) if ii>=0 else ""
 	_refresh_site()
 	_refresh_instance()
+	if _active_tab==1:_refresh_supplies()
 	_refresh_recipe_list()
 	_refresh_jobs()
 	_refresh_stock()
@@ -392,6 +412,49 @@ func _refresh_definitions(changed:bool)->void:
 	if changed:
 		if old!=_current_def:_preview_cancelled=false;_forget_review()
 		_refresh_site()
+
+func _refresh_supplies()->void:
+	_supply_box.visible=_authority.has_method("project_supply_report")
+	if not _supply_box.visible:return
+	var report:Dictionary=_authority.project_supply_report()
+	_supply_rows=report.rows
+	var show_rows:=not _supply_rows.is_empty()
+	_supply_picker.visible=show_rows;_supply_detail.visible=show_rows;_supply_guide.visible=show_rows
+	_supply_guide.disabled=true
+	if not report.ready:
+		_supply_summary.text="Updating after the current work cycle…"
+		return
+	if report.projects==0:
+		_supply_box.hide();_supply_id=""
+		return
+	var urgent:=0
+	for row in _supply_rows:
+		if row.missing_now>0:urgent+=1
+	_supply_summary.text="%d active projects • %d materials short now • %d short overall" % [report.projects,urgent,_supply_rows.size()]
+	if not show_rows:
+		_supply_summary.text="All remaining stages and repairs covered at current stock levels."
+		_supply_id=""
+		return
+	var selected:=_fill(_supply_picker,_supply_rows,_supply_id,func(row):
+		var title:=str(_production.resource(row.id).get("name",row.id))
+		return title+" • "+("%d short now"%row.missing_now if row.missing_now>0 else "%d needed later"%row.missing_total),"")
+	_choose_supply(selected)
+
+func _choose_supply(index:int)->void:
+	if not _guard_binding() or index<0 or index>=_supply_rows.size():return
+	var row:Dictionary=_supply_rows[index]
+	_supply_id=row.id
+	var meta:Dictionary=_production.resource(row.id)
+	_supply_detail.text="%d available • %d needed now • %d to finish\nGather or make %d more in total."%[row.available,row.current,row.total,row.missing_total]
+	for key in ["source","acquisition"]:
+		if not str(meta.get(key,"")).is_empty():_supply_detail.text+="\n"+str(meta[key])
+	_supply_guide.disabled=meta.is_empty()
+
+func _open_supply()->void:
+	if not _guard_binding() or _active_tab!=1 or _supply_id.is_empty():return
+	var wanted:=_supply_id
+	_refresh_supplies()
+	if wanted==_supply_id and not _supply_guide.disabled:supply_reference_requested.emit(wanted)
 
 func _refresh_stock()->void:
 	if not _guard_binding():return

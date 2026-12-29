@@ -217,6 +217,7 @@ func _ready()->void:
 	site_footprint=SiteFootprint.new();add_child(site_footprint)
 	construction_panel.site_preview_changed.connect(_show_site_quote)
 	construction_panel.stock_reference_requested.connect(_open_stock_reference)
+	construction_panel.supply_reference_requested.connect(_open_supply_reference)
 	construction_panel.visibility_changed.connect(func():
 		if not construction_panel.visible:site_footprint.clear())
 	workshop_button=Button.new();workshop_button.text="Build & craft";workshop_button.position=Vector2(18,144);workshop_button.custom_minimum_size=Vector2(125,40);root.add_child(workshop_button);workshop_button.pressed.connect(_toggle_workshop)
@@ -1100,6 +1101,11 @@ func _open_asset_reference(asset_id:String)->void:
 	if str(profile_panel.current.get("asset_id",""))!=asset_id:return
 	if recipe_book.open_asset_reference(asset_id):
 		profile_panel.close_profile();gather_panel.hide();construction_panel.hide()
+
+func _open_supply_reference(resource_id:String)->void:
+	if map_open or not construction_panel.visible or resource_id!=construction_panel._supply_id or resource_id.is_empty():return
+	if recipe_book.open_resource_reference(resource_id):
+		construction_panel.hide();gather_panel.hide();profile_panel.close_profile()
 
 func _open_stock_reference(resource_id:String)->void:
 	if map_open or not construction_panel.visible or resource_id!=construction_panel._selected_stock_id:return

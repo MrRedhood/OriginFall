@@ -1,10 +1,45 @@
 extends RefCounted
-## Two explicitly authored alternative footing recipes. No global
+## Seven explicitly authored alternative footing recipes. No global
 ## material-equivalence table, substitution or new canonical building ID.
 ## All quantities are abstract game stock. Existing art and labor unchanged.
 const STANDARD="standard"
 const POLICY="early_cobble_anchors_v1"
 const PLANS={
+	"BLD-000001":{
+		"id":"cobble_lean_to_weights","name":"Lean-to weights • cobble",
+		"detail":"Use 8 cobble units instead of 6 river pebbles for the first stage.",
+		"era":"Stone Age","role":"shelter","stage_name":"Ground anchors","labor_hours":6,
+		"original":{"river_pebble":6},
+		"chosen":{"cobble":8}
+	},
+	"BLD-000004":{
+		"id":"cobble_dome_base","name":"Dome base • cobble",
+		"detail":"Use 5 cobble units instead of 4 river pebbles for the first stage.",
+		"era":"Stone Age","role":"shelter","stage_name":"Site","labor_hours":8,
+		"original":{"river_pebble":4},
+		"chosen":{"cobble":5}
+	},
+	"BLD-000116":{
+		"id":"cobble_herb_footing","name":"Drying house footing • cobble",
+		"detail":"Use 4 cobble units instead of 3 river pebbles for the first stage.",
+		"era":"Stone Age","role":"processing","stage_name":"Foundation","labor_hours":20,
+		"original":{"river_pebble":3},
+		"chosen":{"cobble":4}
+	},
+	"BLD-000132":{
+		"id":"cobble_timber_stand","name":"Timber stand • cobble",
+		"detail":"Use 6 cobble units instead of 5 river pebbles for the first stage. Keep all 20 oak logs for the stand.",
+		"era":"Stone Age","role":"processing","stage_name":"Stand","labor_hours":40,
+		"original":{"oak_log":20,"river_pebble":5},
+		"chosen":{"oak_log":20,"cobble":6}
+	},
+	"BLD-000133":{
+		"id":"cobble_yard_base","name":"Splitting yard base • cobble",
+		"detail":"Use 4 cobble units instead of 3 river pebbles for the first stage.",
+		"era":"Stone Age","role":"processing","stage_name":"Ground","labor_hours":20,
+		"original":{"river_pebble":3},
+		"chosen":{"cobble":4}
+	},
 	"BLD-000021":{
 		"id":"cobble_anchors","name":"Local cobble anchors",
 		"detail":"Use three owned cobble units for anchor weights, instead of two river-pebble units. The same eight structural branches and remaining woven stages are required.",

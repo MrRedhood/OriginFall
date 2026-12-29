@@ -1,19 +1,30 @@
 # Explicit early construction material designs
 
-Two existing independent Stone Age building blueprints offer a simple player-selected material alternative. No new resource or building identity, visual pack, native OriginAI command, automatic conversion, global equivalence table, or removal of earlier construction recipes is introduced. Quantities are fictional abstract game stock, not real structural engineering instructions.
+Seven existing independent Stone Age building blueprints offer a simple player-selected material alternative. No new resource or building identity, visual pack, native OriginAI command, automatic conversion, global equivalence table, or removal of earlier construction recipes is introduced. Quantities are fictional abstract game stock, not real structural engineering instructions.
 
 | Existing blueprint | Original first stage | Explicit local-cobble choice |
 |---|---|---|
+| Lean-to Branch Shelter (BLD-000001) | 6 river pebbles | 8 cobble units |
+| Brushwood Dome Hut (BLD-000004) | 4 river pebbles | 5 cobble units |
+| Herbal Drying House (BLD-000116) | 3 river pebbles | 4 cobble units |
+| Timber Drying Shelter (BLD-000132) | 20 oak logs, 5 river pebbles | 20 oak logs, 6 cobble units |
+| Primitive Wood Splitting Yard (BLD-000133) | 3 river pebbles | 4 cobble units |
 | Raised Basket Cache (BLD-000021) | 8 oak branches, 2 river pebbles | 8 oak branches, 3 cobble units |
 | Basket Weaving Hut (BLD-000118) | 4 river pebbles | 5 cobble units |
 
-Only these two exact original authored stage designs are recognized. Later stages, ordinary Stone Age technology gate, dimensions, labor hours, art, facility function, condition and repair recipe remain unchanged. The different quantities are game-balanced authored design assumptions. A cobble is never converted into a river pebble, and local supplies are not fabricated or credited simply because a player selects a different design. Generic substitutions and the fire hearth are expressly unsupported.
+Only these seven exact original authored stage designs are recognized. Later stages, ordinary Stone Age technology gate, dimensions, labor hours, art, facility function, condition and repair recipe remain unchanged. The different quantities are game-balanced authored design assumptions. A cobble is never converted into a river pebble, and local supplies are not fabricated or credited simply because a player selects a different design. Generic substitutions and the fire hearth are expressly unsupported.
 
 ## Choice, quote and authority
 
 The existing independent Build panel shows a Materials selector only for supported building IDs. It defaults to the existing original design, and selecting an alternative shows its exact stage and total material quantities and available/missing stock. Explicit choice invalidates the prior reviewed site and caution ticket. The normal authoritative placement command validates the named plan and remains subject to the original site, footprint, technology and crew checks. No user-specified material amount can overwrite the authored requirements.
 
 Planning is allowed to wait for actual materials as before. The selected plan is fixed at placement; there is no change-plan command or automatic fallback to the other material. A project with missing chosen cobble waits for cobble even when other materials are owned. The ordinary reservation, consumption, cancellation/refund, project-progress and management-shortage paths use the exact same selected material requirements. A canceled partial stage refunds only its actual unconsumed reserved materials, once; consumed stages remain consumed. The existing visual building identity does not change.
+
+## Project supplies
+
+Open Projects and scroll below the crew controls to see current and future shortages across all active sites, including requested repairs. The list puts current blockers first. It sums unreserved stage requirements across projects before subtracting available inventory once per material. Future needs include the current stage. Reserved stages, completed work, canceled projects and prospective production outputs do not contribute to the calculation. Local basket contents remain separate until withdrawn.
+
+Select a material to see its catalog source and acquisition method. Find in World guide opens its existing resource entry even at zero stock. The list is informational and never creates stock, places orders or sends workers. A partially processed day withholds estimates.
 
 ## Persistence
 

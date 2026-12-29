@@ -56,7 +56,7 @@ func run()->void:
 	var defs_count:int=s.construction.definitions().size()
 	var cache_opts:Array=s.construction.construction_material_options(CACHE)
 	var weave_opts:Array=s.construction.construction_material_options(WEAVE)
-	ck(cache_opts.size()==2 and weave_opts.size()==2 and s.construction.construction_material_options("BLD-000031").size()==1,"Only the two approved existing early blueprints expose choices")
+	ck(cache_opts.size()==2 and weave_opts.size()==2 and s.construction.construction_material_options("BLD-000031").size()==1,"Cache and weaving hut offer choices while hearth stays fixed")
 	ck(cache_opts[0].stages[0].materials.river_pebble==2 and cache_opts[1].stages[0].materials.cobble==3 and not cache_opts[1].stages[0].materials.has("river_pebble"),"Explicit different original and alternative cache material requirements")
 	ck(weave_opts[0].stages[0].materials.river_pebble==4 and weave_opts[1].stages[0].materials.cobble==5,"Explicit different original and alternative foundation")
 	ck(cache_opts[0].stages[1]==cache_opts[1].stages[1] and weave_opts[0].stages.slice(1)==weave_opts[1].stages.slice(1),"Original labor and remaining authored stages unchanged")
