@@ -101,73 +101,153 @@
     },
     "PFS-000002": {
       "priority": 13,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFS-000002_FP_SCAN",
       "scope": "Asian pear harvest stock; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PFS-000019": {
       "priority": 14,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFS-000019_FP_SCAN",
       "scope": "Banana fruit bunch; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PFS-000021": {
       "priority": 15,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFS-000021_FP_SCAN",
       "scope": "Lemon harvest stock; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PFS-000023": {
       "priority": 16,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFS-000023_FP_SCAN",
       "scope": "Pomegranate harvest stock; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PFS-000042": {
       "priority": 17,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFS-000042_FP_SCAN",
       "scope": "Sweet potato root harvest; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PFS-000050": {
       "priority": 18,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PFS-000050_FP_SCAN",
       "scope": "Yellow onion bulb harvest; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PRS-000044": {
       "priority": 19,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PRS-000044_FP_SCAN",
       "scope": "Ginger rhizome stock; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PMC-000251": {
       "priority": 20,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000251_FP_SCAN",
       "scope": "Manual wheelchair; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PMC-000204": {
       "priority": 21,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000204_FP_SCAN",
       "scope": "Woodworking hand saw; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
     },
     "PMC-000173": {
       "priority": 22,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PMC-000173_FP_SCAN",
       "scope": "Industrial maintenance adjustable wrench; verified static first-person candidate, not gameplay integrated",
-      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json"
+      "evidence": "docs/first_person/verification/PROP_BATCH2_QA_20261230.json",
+      "published_commit": "ef454630eef97835ed390a8c8c2fa7a97f5a01cf"
+    },
+    "PMC-000252": {
+      "priority": 23,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000252_FP_SCAN",
+      "scope": "Vintage analog film camera; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "PMC-000240": {
+      "priority": 24,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000240_FP_SCAN",
+      "scope": "Vintage shop cash register; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "PRS-000193": {
+      "priority": 25,
+      "status": "candidate_verified_local",
+      "variant": "PRS-000193_FP_SCAN",
+      "scope": "Cement bag stock; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "APE-000006": {
+      "priority": 26,
+      "status": "candidate_verified_local",
+      "variant": "APE-000006_FP_SCAN",
+      "scope": "Printed circuit board stock; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "PFD-000152": {
+      "priority": 27,
+      "status": "candidate_verified_local",
+      "variant": "PFD-000152_FP_SCAN",
+      "scope": "Baked croissant; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "PMC-000179": {
+      "priority": 28,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000179_FP_SCAN",
+      "scope": "Workshop drill press; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "ENG-000152": {
+      "priority": 29,
+      "status": "candidate_verified_local",
+      "variant": "ENG-000152_FP_SCAN",
+      "scope": "Portable petrol generator; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "PMC-000039": {
+      "priority": 30,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000039_FP_SCAN",
+      "scope": "Traditional spinning wheel; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "PMC-000232": {
+      "priority": 31,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000232_FP_SCAN",
+      "scope": "Laboratory microscope; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
+    },
+    "PMC-000235": {
+      "priority": 32,
+      "status": "candidate_verified_local",
+      "variant": "PMC-000235_FP_SCAN",
+      "scope": "Modern fire extinguisher; static candidate, no gameplay integration",
+      "evidence": "docs/first_person/verification/PROP_BATCH3_QA_20261230.json"
     }
   }
 }

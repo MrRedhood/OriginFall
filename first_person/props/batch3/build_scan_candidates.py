@@ -1,0 +1,60 @@
+"""Build licensed scan variants without replacing original canonical city-builder art."""
+import bpy,json,hashlib,sys
+from pathlib import Path
+from mathutils import Vector, Matrix
+import math
+root=Path(__file__).resolve().parent;out=root/"candidates";out.mkdir(exist_ok=True)
+parent=sys.argv[sys.argv.index("--")+1]
+catalog=json.loads((root/"scan_catalog.json").read_text());row=catalog[parent];asset=row["source"]
+manifest=json.loads((root/"prop_source_manifest.json").read_text())["records"]
+for r in manifest:
+ if r["id"]==parent:
+  p=root/"sources"/asset/r["path"];assert hashlib.sha256(p.read_bytes()).hexdigest()==r["sha256"]
+bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+bpy.ops.import_scene.gltf(filepath=str(root/"sources"/asset/(asset+"_1k.gltf")))
+meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+assert meshes
+# Detach preserving source transforms and retain all source mesh data except distinct banana singles.
+for o in meshes:
+ w=o.matrix_world.copy();o.parent=None;o.matrix_world=w
+ bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.context.view_layer.objects.active=o
+ bpy.ops.object.transform_apply(location=False,rotation=True,scale=True)
+for o in list(bpy.context.scene.objects):
+ if o.type!="MESH":bpy.data.objects.remove(o,do_unlink=True)
+def bounds(objs):
+ vv=[o.matrix_world@v.co for o in objs for v in o.data.vertices]
+ return Vector(tuple(min(v[i] for v in vv) for i in range(3))),Vector(tuple(max(v[i] for v in vv) for i in range(3)))
+source_objects=[o.name for o in meshes]
+removed=[]
+if parent=="PFS-000019":
+ # Source contains a separate bunch and loose bananas. Keep only explicit bunch meshes.
+ bunch=[o for o in meshes if "bunch" in o.name.lower()]
+ if bunch:
+  for o in meshes:
+   if o not in bunch:removed.append(o.name);bpy.data.objects.remove(o,do_unlink=True)
+  meshes=bunch
+ # Otherwise fail closed: do not guess which loose mesh is the bunch.
+ elif len(meshes)>1:raise RuntimeError(f"Ambiguous banana mesh names {source_objects}")
+# Preserve the source scan while placing loose stock and tools naturally on a surface.
+transform=Matrix.Identity(4);scale_factor=1.0
+if parent in {"PRS-000044","PMC-000173","PFS-000042","PFS-000021"}:
+ transform=Matrix.Rotation(math.pi/2,4,"X")
+elif parent=="PMC-000204":
+ transform=Matrix.Rotation(math.pi/2,4,"Y")
+if parent=="PRS-000044":
+ # The supplier scan is unusually long; this variant represents a 24cm loose rhizome.
+ raw_lo,raw_hi=bounds(meshes);scale_factor=.24/max(raw_hi-raw_lo)
+ transform=Matrix.Scale(scale_factor,4) @ transform
+for o in meshes:o.matrix_world=transform@o.matrix_world
+bpy.context.view_layer.update()
+lo,hi=bounds(meshes);offset=Vector((-(lo.x+hi.x)/2,-(lo.y+hi.y)/2,-lo.z))
+for o in meshes:o.location+=offset;o["canonical_visual_id"]=parent;o["first_person_variant_id"]=parent+"_FP_SCAN"
+bpy.context.view_layer.update()
+lo,hi=bounds(meshes);size=hi-lo
+assert .015<max(size)<3.0,(parent,size)
+tri=0
+for o in meshes:o.data.calc_loop_triangles();tri+=len(o.data.loop_triangles)
+bpy.ops.file.pack_all();bpy.context.preferences.filepaths.save_version=0
+dest=out/(parent+"_FP_SCAN.blend");bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
+report={"parent_visual_id":parent,"variant_id":parent+"_FP_SCAN","description":row["name"],"source_asset":asset,"source_license":"CC0-1.0","scope":row["policy"],"source_objects":source_objects,"source_scale_factor":scale_factor,"ground_placement":"loose side resting" if parent in {"PRS-000044","PMC-000173","PFS-000042","PFS-000021","PMC-000204"} else "source resting orientation","excluded_objects":removed,"master_triangles":tri,"dimensions_m":[round(float(v),5) for v in size],"packed_master_bytes":dest.stat().st_size,"state":"candidate; independent runtime QA required"}
+(dest.with_suffix(".json")).write_text(json.dumps(report,indent=2)+"\n");print("PROP_MASTER",json.dumps(report),flush=True)
