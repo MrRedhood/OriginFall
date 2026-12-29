@@ -1,0 +1,155 @@
+[
+  {
+    "id": "FAU-000007_FP_R0",
+    "triangles": 17355,
+    "vertices": 16645,
+    "degenerate_triangles": 0,
+    "joint_count": 23,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "sniff_walk": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "groom": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "cache_dig": 3.0,
+      "listen": 3.0,
+      "leap": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "fox_body_palette": {
+      "median_linear_rgb": [
+        0.4482658803462982,
+        0.16234129667282104,
+        0.05150464177131653
+      ],
+      "orange_fraction": 0.6243262483474016,
+      "cream_fraction": 0.15519170141360725,
+      "dark_fraction": 0.15275094070985457
+    },
+    "bounds": [
+      [
+        -0.10311,
+        -0.00462,
+        -0.90452
+      ],
+      [
+        0.19475,
+        0.62802,
+        0.64946
+      ]
+    ],
+    "max_texture_px": 2048,
+    "texture_bytes": 8663273,
+    "bytes": 10491168,
+    "sha256": "1ac5649a76460c587987abf93d05c6ade6dadc6690912c06ecc7ba87a56d5bbf"
+  },
+  {
+    "id": "FAU-000007_FP_R1",
+    "triangles": 6248,
+    "vertices": 5861,
+    "degenerate_triangles": 0,
+    "joint_count": 23,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "sniff_walk": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "groom": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "cache_dig": 3.0,
+      "listen": 3.0,
+      "leap": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "fox_body_palette": {
+      "median_linear_rgb": [
+        0.45089203119277954,
+        0.1614898443222046,
+        0.04979872331023216
+      ],
+      "orange_fraction": 0.6195804195804195,
+      "cream_fraction": 0.1561771561771562,
+      "dark_fraction": 0.15524475524475526
+    },
+    "bounds": [
+      [
+        -0.0974,
+        -0.00479,
+        -0.90195
+      ],
+      [
+        0.18103,
+        0.627,
+        0.65004
+      ]
+    ],
+    "max_texture_px": 1024,
+    "texture_bytes": 3093195,
+    "bytes": 4202384,
+    "sha256": "8552498dca583eb756ba9f62ebe92dcf57f92e0e94cd354791bd6cd06e3056d1"
+  },
+  {
+    "id": "FAU-000007_FP_R2",
+    "triangles": 1136,
+    "vertices": 1269,
+    "degenerate_triangles": 0,
+    "joint_count": 23,
+    "max_weight_sum_error": 1.1920928955078125e-07,
+    "poses": {
+      "idle": 3.0,
+      "walk": 2.0,
+      "trot": 1.3333,
+      "run": 1.0,
+      "sniff_walk": 2.6667,
+      "alert": 3.0,
+      "drink": 3.0,
+      "groom": 3.0,
+      "rest": 3.0,
+      "rise": 3.0,
+      "cache_dig": 3.0,
+      "listen": 3.0,
+      "leap": 3.0,
+      "hurt": 3.0,
+      "death": 3.0
+    },
+    "fox_body_palette": {
+      "median_linear_rgb": [
+        0.4464707374572754,
+        0.1627403050661087,
+        0.049591921269893646
+      ],
+      "orange_fraction": 0.6033898305084746,
+      "cream_fraction": 0.1635593220338983,
+      "dark_fraction": 0.16864406779661018
+    },
+    "bounds": [
+      [
+        -0.09538,
+        -0.00262,
+        -0.87342
+      ],
+      [
+        0.17202,
+        0.62446,
+        0.65052
+      ]
+    ],
+    "max_texture_px": 512,
+    "texture_bytes": 698059,
+    "bytes": 1315996,
+    "sha256": "7ee8c747af4f97e6f656df52ee9868fd2c0f9b2ed3ec7e3403e0df4f3c064716"
+  }
+]

@@ -1,0 +1,8 @@
+21:44:19 | INFO: Data are loaded, start creating Blender stuff
+21:44:19 | INFO: Blender create Mesh node fox lean ribcage and tucked waist.001
+21:44:19 | INFO: Blender create Mesh node Short coat micro-strands
+21:44:19 | INFO: glTF import finished in 0.11s
+FOX_POSE_QA FAU-000007_FP_R1 75 frames 8135 edges 2.8777800856509614 max ratio 0.0009834050399508297 fraction >2
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit
