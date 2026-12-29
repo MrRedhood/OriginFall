@@ -2,7 +2,7 @@
   {
     "id": "BLD-001301",
     "name": "Hot Sand Desert Adobe Courtyard Home",
-    "shape": "Adobe Courtyard Homes — Hot Sand Desert / east lookout",
+    "shape": "Adobe Courtyard Homes \u2014 Hot Sand Desert / east lookout",
     "manifest_path": "assets/qa/adobe_courtyard_homes_131_manifest.json",
     "manifest_git_blob": "e21b8f6327dffd464f3d8e4493412b754eeb3694",
     "runtime_pack": "assets/runtime/buildings/Adobe_Courtyard_Homes_131.glb",
@@ -32,7 +32,7 @@
     "manifest_path": "assets/qa/alpine_stone_cottages_136_manifest.json",
     "manifest_git_blob": "5b846fbb476a6ca4da76a850dfa83d5e2972a902",
     "runtime_pack": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
-    "pack_sha256": "75982ce526690f64daeebd92b25c305138e1af1a1fd091f81734f052a9467d",
+    "pack_sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
     "original_bounds": {
       "triangles": 674,
       "vertices": 1348,
@@ -54,7 +54,7 @@
   {
     "id": "BLD-001281",
     "name": "Temperate Deciduous Bamboo Family House",
-    "shape": "Bamboo Family Houses — Temperate Deciduous / cross gable entry",
+    "shape": "Bamboo Family Houses \u2014 Temperate Deciduous / cross gable entry",
     "manifest_path": "assets/qa/bamboo_family_houses_129_manifest.json",
     "manifest_git_blob": "d9fe39e1ed6b27f6d77785a8e8fda5be377cfcbb",
     "runtime_pack": "assets/runtime/buildings/Bamboo_Family_Houses_129.glb",

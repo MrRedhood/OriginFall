@@ -34,7 +34,7 @@
       "manifest_path": "assets/qa/alpine_stone_cottages_136_manifest.json",
       "manifest_git_blob": "5b846fbb476a6ca4da76a850dfa83d5e2972a902",
       "runtime_pack": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
-      "pack_sha256": "75982ce526690f64daeebd92b25c305138e1af1a1fd091f81734f052a9467d",
+      "pack_sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
       "original_bounds": {
         "triangles": 674,
         "vertices": 1348,
