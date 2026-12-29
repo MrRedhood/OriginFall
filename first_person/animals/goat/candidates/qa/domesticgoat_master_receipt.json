@@ -26,7 +26,7 @@
   "source_vertex_groups": 24,
   "skin_transfer": "original deformation-tested R0 barycentric field; four connected-mesh smoothing iterations; continuous caprine ear-root and rigid horn field",
   "max_body_displacement_m": 0.010960653424263,
-  "master_bytes": 23949631,
+  "master_bytes": 23947505,
   "dense_groom_master_only": true,
   "runtime_beard_policy": "500 R0 and 100 R1 weighted beard/tail strands; R2 none",
   "status": "authored candidate; rendering, runtime and skin QA required"

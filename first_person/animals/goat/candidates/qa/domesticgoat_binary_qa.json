@@ -36,9 +36,9 @@
       ]
     ],
     "max_texture_px": 2048,
-    "texture_bytes": 8663134,
-    "bytes": 10314648,
-    "sha256": "9bd265fbce981f70ea9cfecf4e08971334e0eab94dbddf38f41faf2454f403c9"
+    "texture_bytes": 7250236,
+    "bytes": 8900848,
+    "sha256": "01acac53db45791b9778fd5f2c983135e806d67094389f2b70547783bda8ce25"
   },
   {
     "id": "PAN-000052_FP_R1",
@@ -77,9 +77,9 @@
       ]
     ],
     "max_texture_px": 1024,
-    "texture_bytes": 4181848,
-    "bytes": 5171516,
-    "sha256": "163e357c43f7407e49f048ce02857e2c45043916352e16e44e550799dc915a7b"
+    "texture_bytes": 2768950,
+    "bytes": 3757760,
+    "sha256": "4e5b9ea73a45669afa092dc9dca2fab473954f1b32ad93045fc5cf2651110081"
   },
   {
     "id": "PAN-000052_FP_R2",
@@ -118,8 +118,8 @@
       ]
     ],
     "max_texture_px": 512,
-    "texture_bytes": 928554,
-    "bytes": 1599032,
-    "sha256": "f115e4a653974c17849d69f799556a8e39bab75dabeecd472e5c47e820d45dc3"
+    "texture_bytes": 641718,
+    "bytes": 1310348,
+    "sha256": "d4ee932ef88b96f0dac8800b6d1cc5e8d29caa6ea315eef29d43bc37ca3ec0c3"
   }
 ]
