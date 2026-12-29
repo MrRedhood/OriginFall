@@ -421,31 +421,39 @@
     },
     "BLD-006756": {
       "priority": 51,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-006756_FP_PILOT",
       "scope": "Advanced biomedical research hospital, seven accessible functional zones; locked two upper floors; original nominal footprint preserved, isolated art candidate",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json",
+      "published_commit": "a9ba536978ba46d4881d890f75a5a28123a9772b",
+      "ci_run": 52610146746
     },
     "BLD-003026": {
       "priority": 52,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-003026_FP_PILOT",
       "scope": "Boarding school, seven accessible teaching/dining/staff/dormitory zones; one upper envelope locked; original nominal footprint preserved, isolated art candidate",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json",
+      "published_commit": "a9ba536978ba46d4881d890f75a5a28123a9772b",
+      "ci_run": 52610146746
     },
     "PBL-000024": {
       "priority": 53,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PBL-000024_FP_PILOT",
       "scope": "Dairy processing, four accessible work areas with scenic satin-metal tanks; original nominal footprint preserved, isolated art candidate",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json",
+      "published_commit": "a9ba536978ba46d4881d890f75a5a28123a9772b",
+      "ci_run": 52610146746
     },
     "PBL-000110": {
       "priority": 54,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PBL-000110_FP_PILOT",
       "scope": "Orchard nursery, five accessible open work zones with potting benches, soil and leaf geometry; original nominal footprint preserved, isolated art candidate",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH3_QA_20261230.json",
+      "published_commit": "a9ba536978ba46d4881d890f75a5a28123a9772b",
+      "ci_run": 52610146746
     }
   }
 }
