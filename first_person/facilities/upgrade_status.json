@@ -9,13 +9,59 @@
   "overrides": {
     "PBL-000039": {
       "priority": 1,
-      "status": "pilot_in_progress",
+      "status": "candidate_verified_local",
       "variant": "PBL-000039_FP_PILOT",
-      "scope": "Ground-floor hospital pilot; upper levels locked; no production integration."
+      "scope": "Ground-floor hospital pilot; upper levels locked; no production integration.",
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
     },
-    "PBL-000045": {"priority": 2, "status": "queued", "scope": "Schoolhouse and yard"},
-    "PBL-000047": {"priority": 3, "status": "queued", "scope": "University teaching and study spaces"},
-    "PBL-000201": {"priority": 4, "status": "queued", "scope": "Cattle barn feed lane and enclosures"},
-    "PBL-000108": {"priority": 5, "status": "queued", "scope": "Greenhouse aisles and cultivation beds"}
+    "PBL-000045": {
+      "priority": 2,
+      "status": "candidate_verified_local",
+      "scope": "Schoolhouse and yard",
+      "variant": "PBL-000045_FP_PILOT",
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+    },
+    "PBL-000047": {
+      "priority": 3,
+      "status": "candidate_verified_local",
+      "scope": "University teaching and study spaces",
+      "variant": "PBL-000047_FP_PILOT",
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+    },
+    "PBL-000201": {
+      "priority": 4,
+      "status": "candidate_verified_local",
+      "scope": "Cattle barn feed lane and enclosures",
+      "variant": "PBL-000201_FP_PILOT",
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+    },
+    "PBL-000108": {
+      "priority": 5,
+      "status": "candidate_verified_local",
+      "scope": "Greenhouse aisles and cultivation beds",
+      "variant": "PBL-000108_FP_PILOT",
+      "evidence": "docs/first_person/verification/FACILITY_QA_20261230.json"
+    },
+    "PFS-000001": {
+      "priority": 6,
+      "status": "candidate_verified_local",
+      "variant": "PFS-000001_FP_SCAN",
+      "scope": "Apple harvest stock; original ID retained, not yet production integration",
+      "evidence": "docs/first_person/verification/PROP_QA_20261230.json"
+    },
+    "HUT-000039": {
+      "priority": 7,
+      "status": "candidate_verified_local",
+      "variant": "HUT-000039_FP_SCAN",
+      "scope": "Modern covered rain collection barrel; original ID retained, not yet production integration",
+      "evidence": "docs/first_person/verification/PROP_QA_20261230.json"
+    },
+    "LGT-000040": {
+      "priority": 8,
+      "status": "candidate_verified_local",
+      "variant": "LGT-000040_FP_SCAN",
+      "scope": "Unlit hurricane lantern; original ID retained, not yet production integration",
+      "evidence": "docs/first_person/verification/PROP_QA_20261230.json"
+    }
   }
 }
