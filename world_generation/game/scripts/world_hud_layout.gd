@@ -151,6 +151,15 @@ func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,
 	root.resized.connect(_queue_layout)
 	_queue_layout()
 
+# Leave the atlas and menu available while the opening camp is unconfirmed.
+var _choosing_camp:=false
+
+func choosing_camp(active:bool)->void:
+	_choosing_camp=active
+	for control in _actions+[_dock,_stock_row,_status_button,_needs_button]:
+		if is_instance_valid(control):control.visible=not active
+	_queue_layout()
+
 func _short_label(caption:String,color:Color,points:int)->Label:
 	var l:=Label.new();l.text=caption;l.clip_text=true;l.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;l.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	l.add_theme_font_size_override("font_size",points);l.add_theme_color_override("font_color",color);_root.add_child(l);return l
@@ -529,7 +538,7 @@ func _layout()->void:
 		if control is Button:_caption(control,compact)
 	# One contextual header row. Technical seed/weather/shop strings are
 	# available via Status rather than crowding taps or being truncated.
-	var inline_stock:=is_instance_valid(_stock_row) and width>=1180 and width*Geometry.screen_from_local(_root).x.length()>=1400
+	var inline_stock:=not _choosing_camp and is_instance_valid(_stock_row) and width>=1180 and width*Geometry.screen_from_local(_root).x.length()>=1400
 	# Fit full resource names in the ultrawide single row without using
 	# ellipses for ordinary inventory names. Logical 12px there is ~14px
 	# physical on the target 1600×720 display.
@@ -575,7 +584,7 @@ func _layout()->void:
 		_fit_label(_context,left+brand_width+GAP,top,context_width,context_height)
 		_fit_label(_event,left+brand_width+GAP,top+context_height,context_width,header_height-context_height)
 	hud_bottom=top+header_height
-	if is_instance_valid(_stock_row):
+	if is_instance_valid(_stock_row) and not _choosing_camp:
 		if inline_stock:
 			# On ultrawide physical screens the inventory fits alongside the
 			# title/clock instead of wasting an entire extra terrain row.
@@ -586,7 +595,7 @@ func _layout()->void:
 	_header.position=Vector2(left-4,top-3);_header.size=Vector2(width+8,hud_bottom-top+7)
 	# One adaptive thumb row. Narrow logical windows may wrap while keeping
 	# all direct actions reachable. Each row distributes surplus width.
-	var rows:=_rows(_actions,width)
+	var rows:=[] if _choosing_camp else _rows(_actions,width)
 	var dock_height:=float(rows.size())*_touch+float(maxi(0,rows.size()-1))*GAP
 	_action_top=bottom-dock_height
 	var y:=_action_top

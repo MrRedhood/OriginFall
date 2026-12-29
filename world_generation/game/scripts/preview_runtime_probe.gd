@@ -28,6 +28,8 @@ var _map_last_sig:=""
 var _map_last_at:=0
 var _map_sequence:=0
 var _map_deadline:=0
+var _camp_reported:=false
+var _camp_button:Array=[]
 
 func _ready()->void:
 	_started=Time.get_ticks_msec()
@@ -94,6 +96,30 @@ func _find_button(n:Node,caption:String)->Button:
 		if found!=null:return found
 	return null
 
+# Observe placement without issuing a command. The emulator taps the same
+# confirmation button as the player, then waits for all streamed rigs.
+func _observe_camp(scene:Node)->void:
+	if _camp_reported:return
+	var picker=scene.camp_picker
+	var session=scene.workshop
+	if session==null or not session.ready:return
+	if is_instance_valid(picker):
+		if not picker.is_visible_in_tree() or picker.confirm.disabled:return
+		var at:=_center(picker.confirm)
+		if at==_camp_button:return
+		_camp_button=at
+		print("ORIGINFALL_CAMP_READY ",JSON.stringify({"button":at,"empty":session.camp==null and session.production.inventory_snapshot().is_empty(),"paused":scene.living.game_speed==0}))
+		return
+	var view=scene.settler_view
+	if session.camp==null or view.actors.size()!=30 or not view._arriving.is_empty():return
+	var men:=0
+	var women:=0
+	for person in session.camp.residents:
+		if person.sex=="male":men+=1
+		if person.sex=="female":women+=1
+	_camp_reported=true
+	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify({"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree()}))
+
 func _observe_map()->void:
 	if not _map_probe_enabled or _map_probe_done:return
 	var now:=Time.get_ticks_msec()
@@ -108,6 +134,7 @@ func _observe_map()->void:
 	var map=_p(scene,"map")
 	if not map is TextureRect or map.texture==null:return
 	var visible_map:bool=map.is_visible_in_tree()
+	if not visible_map:_observe_camp(scene)
 	var world=_p(scene,"world")
 	var data:Dictionary={"seed":str(_p(world,"world_seed","")),"map_visible":visible_map,"expanded":bool(map.expanded),"hidden_3d":map.get_viewport().disable_3d,"zoom":map.overview_zoom,"center":[map.center_uv.x,map.center_uv.y],"camera":[map.camera_uv.x,map.camera_uv.y],"accepted_points":map.accepted_points,"texture":[int(map.texture.get_width()),int(map.texture.get_height())],"chunks":_safe_count(_p(scene,"chunks",{})),"buttons":{}}
 	var globe:=_p(_p(scene,"hud_layout"),"_map_button") as Button

@@ -101,6 +101,20 @@ def valid_map_state(state,visible,expanded,min_sequence=0):
 def same_map_view(a,b):
     return a.get("camera")==b.get("camera") and a.get("accepted_points")==b.get("accepted_points")
 
+def verify_camp_placement(process,out):
+    ready = find_marker(process, "ORIGINFALL_CAMP_READY ", time.monotonic()+45)
+    if ready.get("empty") is not True or ready.get("paused") is not True:
+        raise RuntimeError(f"World advanced or supplied settlers before placement: {ready}")
+    screenshot(out/"camp_placement.png")
+    tap(ready["button"])
+    result = find_marker(process, "ORIGINFALL_CAMP_SETTLED ", time.monotonic()+90)
+    expected = {"men":10, "women":20, "actors":30, "branches":54}
+    if (any(result.get(k) != v for k,v in expected.items())
+            or result.get("fire") is not True or result.get("build") is not True):
+        raise RuntimeError(f"Invalid opening scene after confirmation: {result}")
+    screenshot(out/"camp_arrival.png")
+    return result
+
 def verify_actual_planet_map(process,out):
     marker="ORIGINFALL_MAP_STATE "
     initial=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False) and "Planet map" in r.get("buttons",{}))
@@ -360,11 +374,12 @@ def main():
             raise RuntimeError(f"Scene not fully settled: {report}")
         screenshot(a.output/"reference_world.png")
         visual=screenshot_world_pixels(a.output/"reference_world.png")
+        context["camp"]=verify_camp_placement(current_pid,a.output)
         context["planet_map"]=verify_actual_planet_map(current_pid,a.output)
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)
-        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New; actual seeded world rendered","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
+        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + planet map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
         logs=logs_for_pid(current_pid)
         if visual["exact_black_fraction"]>0.20:
             context["startup_verified"]=True

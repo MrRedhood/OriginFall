@@ -103,6 +103,7 @@ func run()->void:
 		check(presenter.preview_mesh(id)!=null,"Checked civic pack "+id)
 	parent.queue_free();footprint.queue_free();presenter.queue_free()
 	await check_settlers()
+	await check_camp_placement()
 	await frames()
 	print("COLONY_BUILD_QA checks=",tested," failures=",failed)
 	quit(int(failed>0))
@@ -177,4 +178,82 @@ func check_settlers()->void:
 	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,450,true)
 	check(visual.actors.is_empty(),"Distant rigs retired")
 	visual.queue_free()
+	await frames()
+
+func _click_at(pos:Vector2)->void:
+	for down in [true,false]:
+		var e:=InputEventMouseButton.new()
+		e.position=pos
+		e.global_position=pos
+		e.button_index=MOUSE_BUTTON_LEFT
+		e.pressed=down
+		root.push_input(e,false)
+	await frames()
+
+func _wait_for(condition:Callable,ms:int=15000)->bool:
+	var deadline:=Time.get_ticks_msec()+ms
+	while not condition.call() and Time.get_ticks_msec()<deadline:
+		await create_timer(.03).timeout
+	return condition.call()
+
+func check_camp_placement()->void:
+	const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+	root.size=Vector2i(960,600)
+	var controller:=preload("res://game/ui/world_menu_controller.tscn").instantiate()
+	root.add_child(controller)
+	await frames()
+	controller.menu.show_play()
+	controller.menu.seed_editor.text=str(World.SEED)
+	controller.menu._start_new()
+	var scene=controller.world
+	if scene==null:
+		check(false,"Start New opens a fresh world")
+		controller.queue_free()
+		return
+	var picker=scene.camp_picker
+	check(picker!=null and await _wait_for(func():return not picker.confirm.disabled,60000),"Opening site ready")
+	if picker==null or picker.confirm.disabled:
+		controller.queue_free()
+		return
+	var session=scene.workshop
+	check(session.camp==null and session.production.inventory_snapshot().is_empty(),"No early settlers or shipment")
+	check(scene.settler_view.fire.visible and scene.settler_view.actors.is_empty() and scene.site_footprint.marker.visible,"Preview only")
+	check(not scene.workshop_button.visible and scene.living.game_speed==0 and scene.living.ecology.tick==0,"Opening clock and actions held")
+	scene._queue_world_save()
+	check(scene.workshop_save=="" and not scene._workshop_command({}).ok,"No early save or command")
+	for screen in [Vector2i(640,320),Vector2i(1600,720),Vector2i(960,600)]:
+		root.size=screen
+		await frames()
+		check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(1).encloses(picker.get_global_rect()),"Camp bar fits "+str(screen))
+		check(picker.confirm.size.y*Geometry.screen_from_local(picker).y.length()>=47.5,"Camp touch size")
+	await _click_at(Geometry.point(scene.hud_layout._map_button,scene.hud_layout._map_button.size*.5))
+	check(scene.map_open and not picker.visible,"Atlas available before settling")
+	scene._toggle_map()
+	await frames()
+	var wet:Array=[]
+	for i in 256:
+		var cell:Array=scene.world.center(Vector2i(i,World.HEIGHT/2))
+		if scene.world.sample(cell[0],cell[1],0).water!="none":
+			wet=cell
+			break
+	check(not wet.is_empty(),"Wet site fixture")
+	if not wet.is_empty():
+		scene._jump(wet[0],wet[1])
+		check(await _wait_for(func():return picker.hint.text.contains("dry land")),"Wet ground explains rejection")
+		scene._place_camp()
+		check(picker.confirm.disabled and session.camp==null and session.production.inventory_snapshot().is_empty(),"No founding on water")
+	await _click_at(Geometry.point(picker.reset_site,picker.reset_site.size*.5))
+	check(await _wait_for(func():return not picker.confirm.disabled),"Suggested site restored")
+	await _click_at(Vector2(545,300))
+	check(await _wait_for(func():return not picker.confirm.disabled) and scene.target.x>1,"Terrain tap moves proposal")
+	var chosen:Array=scene.world.geodesic(scene.world.anchor_lat,scene.world.anchor_lon,scene.target.x,-scene.target.z)
+	await _click_at(Geometry.point(picker.confirm,picker.confirm.size*.5))
+	check(session.camp!=null and session.camp.point==chosen and session.camp.residents.size()==30,"Physical confirmation uses selected point")
+	if session.camp!=null:
+		scene._place_camp()
+		check(scene.camp_picker==null and session.production.available("oak_branch")==54 and scene.workshop_button.visible and scene.living.game_speed>0,"One shipment, HUD and clock restored")
+		check(await _wait_for(func():return not scene.settler_view._arriving.is_empty()),"Settler walk-in starts")
+		check(await _wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty()),"All 30 arrive")
+		check(not scene.site_footprint.marker.visible and scene.settler_view.fire.position.distance_to(scene.target)<.2,"Preview replaced by permanent fire")
+	controller.queue_free()
 	await frames()

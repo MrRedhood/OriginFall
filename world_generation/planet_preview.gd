@@ -102,6 +102,18 @@ var building_presenter
 const SettlerView=preload("res://game/scripts/settler_view.gd")
 var settler_view:SettlerView
 var settler_refresh:=0.0
+const CampPlacement=preload("res://game/ui/camp_placement.gd")
+var camp_picker:CampPlacement
+var _choose_camp:=false
+var _suggested_camp:Array=[]
+var _camp_preview_key:Array=[]
+var _starting_speed:=0.0
+
+# Only player-initiated new worlds enter the placement step. Direct scene
+# previews, development fixtures and existing saves keep their own startup.
+func request_camp_placement()->void:
+	if not is_inside_tree() and not requested_restore:_choose_camp=true
+
 var workshop_status:Label
 var workshop_button:Button
 var workshop_save:=""
@@ -326,6 +338,12 @@ func _ready()->void:
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
+	if _choose_camp and not _development_fixture_mode:
+		_starting_speed=living.game_speed
+		living.game_speed=0
+		hud_layout.choosing_camp(true)
+		camp_picker=CampPlacement.new()
+		camp_picker.configure(root,_place_camp,_reset_camp_site)
 	generation_seed=requested_start_seed if requested_start_seed!=0 else World.SEED
 	new_button.disabled=true
 	label.text="Loading reference planet offline…" if generation_seed==World.SEED else "Generating saved/new 10 trillion km² planet offline…"
@@ -350,7 +368,7 @@ func _initial_focus()->void:
 			var id:="PLT-%06d"%int(plant_id)
 			if vegetation_bindings.get(id,{}).get("can_fell",false):trees=true;break
 		if trees:
-			if settle and not workshop.found_camp(p[0],p[1]):continue
+			if settle and not _camp_candidate(p):continue
 			if settle:zoom=38
 			_jump(p[0],p[1]);found=true;break
 	if not found:
@@ -358,11 +376,64 @@ func _initial_focus()->void:
 			for i in 256:
 				var at:=int(i*world.environment.provinces.size()/256)
 				var cell:=world.center(Vector2i(at%World.WIDTH,at/World.WIDTH))
-				if workshop.found_camp(cell[0],cell[1]):
+				if _camp_candidate(cell):
 					zoom=38
 					_jump(cell[0],cell[1])
 					return
 		_jump(.18,.4)
+
+func _camp_candidate(point:Array)->bool:
+	if camp_picker==null:return workshop.found_camp(point[0],point[1])
+	if not IndependentSession.Camp.site(world,point[0],point[1]).is_empty():return false
+	_suggested_camp=point.duplicate()
+	return true
+
+func _reset_camp_site()->void:
+	if camp_picker==null or map_open or _suggested_camp.is_empty():return
+	zoom=38
+	_jump(_suggested_camp[0],_suggested_camp[1])
+
+func _preview_camp()->void:
+	camp_picker.visible=not map_open
+	if map_open or worker!=null or world.atlas.is_empty() or workshop==null or not workshop.ready:return
+	var cell:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
+	var ready:bool=chunks.has(cell) and living.ready_for_life and living.focus_job==null and living.requested.is_empty()
+	var key:=[world.anchor_lat,world.anchor_lon,target,ready]
+	if key==_camp_preview_key:return
+	_camp_preview_key=key
+	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	var issue:=IndependentSession.Camp.site(world,ll[0],ll[1])
+	if not ready:issue="Preparing terrain…"
+	camp_picker.display(issue)
+	camp_picker.reset_site.disabled=_suggested_camp.is_empty()
+	var status:="pending" if not ready else ("suitable" if issue.is_empty() else "prohibited")
+	site_footprint.show_quote(world,{"lat":ll[0],"lon":ll[1],"width_m":18.0,"depth_m":18.0,"orientation_deg":0,"status":status},day)
+	site_footprint.orientation_marker.hide()
+	settler_view.preview_fire(target,issue.is_empty())
+
+func _place_camp()->void:
+	if camp_picker==null or map_open or worker!=null or workshop==null:return
+	_flush_camera_input()
+	_preview_camp()
+	if camp_picker.confirm.disabled:return
+	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	if not workshop.found_camp(ll[0],ll[1]):
+		camp_picker.display("Cannot settle here. Try another site.")
+		return
+	camp_picker.hide()
+	camp_picker.queue_free()
+	camp_picker=null
+	site_footprint.clear()
+	_camera_gestures.reset()
+	zoom=38
+	_camera_input_dirty=true
+	living.game_speed=_starting_speed
+	living.message="30 settlers arrived at the campfire"
+	hud_layout.choosing_camp(false)
+	hud_layout._refresh_stocks()
+	workshop_dirty=true
+	settler_refresh=0
+	settler_view.begin_arrival(world,workshop.camp,workshop.construction,target,zoom)
 
 func _toggle_map()->void:
 	_camera_gestures.reset()
@@ -390,6 +461,7 @@ func _season()->void:
 
 func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
 	if site_footprint!=null:site_footprint.clear()
+	_camp_preview_key.clear()
 	if cultivation_panel!=null:cultivation_panel.hide()
 	if cultivation_projection!=null:cultivation_projection.clear_view()
 	cultivation_last_refresh=-1000
@@ -483,7 +555,8 @@ func _process(_delta:float)->void:
 	_update_close_wildlife_inspection()
 	_update_solar()
 	if living!=null and life_label!=null:life_label.text=living.status_text()
-	_process_workshop()
+	if camp_picker!=null:_preview_camp()
+	else:_process_workshop()
 	settler_refresh-=_delta
 	if worker==null and settler_view!=null and workshop!=null and workshop.ready and settler_refresh<=0:
 		settler_refresh=.35
@@ -968,7 +1041,7 @@ func _unhandled_input(e:InputEvent)->void:
 	get_viewport().set_input_as_handled()
 	if gesture.has("tap"):
 		_flush_camera_input()
-		if construction_panel.visible and (not construction_panel.survey.is_empty() or (construction_panel._review_mode and not construction_panel._preview_cancelled)):
+		if camp_picker!=null or (construction_panel.visible and (not construction_panel.survey.is_empty() or (construction_panel._review_mode and not construction_panel._preview_cancelled))):
 			# Recenter on tapped terrain. No tap places or reserves a site.
 			var origin:=camera.project_ray_origin(gesture.tap)
 			var ray:=camera.project_ray_normal(gesture.tap)
@@ -981,7 +1054,9 @@ func _unhandled_input(e:InputEvent)->void:
 				height=float(world.local_sample(hit.x,hit.z,day).height)-world.anchor_height
 				if absf(height-hit.y)<.25:
 					target=hit;_camera_input_dirty=true;_flush_camera_input()
-					construction_panel._refresh_site();break
+					if camp_picker!=null:_preview_camp()
+					else:construction_panel._refresh_site()
+					break
 			return
 		_tap_profile(gesture.tap)
 		return
@@ -1112,6 +1187,7 @@ func _workshop_context()->Dictionary:
 	return workshop.context(ll[0],ll[1])
 
 func _calendar_gate(game_day:int)->bool:
+	if camp_picker!=null:return false
 	return workshop==null or not workshop.ready or workshop.synchronized(game_day)
 
 func _current_game_day()->int:
@@ -1119,6 +1195,7 @@ func _current_game_day()->int:
 	return int(living.ecology.tick)/21600
 
 func _workshop_command(cmd:Dictionary)->Dictionary:
+	if camp_picker!=null:return {"ok":false,"reason":"Place the campfire first"}
 	if living==null or living.focus_job!=null or not living.ready_for_life or workshop==null:return {"ok":false,"reason":"World is preparing"}
 	var result:Dictionary={}
 	if str(cmd.get("action",""))=="clear_site_obstruction":
@@ -1236,6 +1313,7 @@ func _toggle_cultivation()->void:
 	if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
 
 func _queue_world_save()->void:
+	if camp_picker!=null:return
 	auto_graphics.reset_observation()
 	if workshop==null or not workshop.ready:return
 	var state:Dictionary=workshop.save_status

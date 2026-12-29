@@ -18,6 +18,10 @@ var _failed:Dictionary={}
 var _anchor:Array=[]
 var _last_sites:Array=[]
 var _paused:=false
+var _arriving:Dictionary={}
+var _entering:Dictionary={}
+var _arrival_world
+var _arrival_point:Array=[]
 
 func _piece(parent:Node3D,mesh:Mesh,at:Vector3,scale_by:Vector3,angle:float)->void:
 	var part:=MeshInstance3D.new()
@@ -65,13 +69,69 @@ func _make_fire()->void:
 		flame.material=_surface(Color("#ff651c") if i==0 else Color("#ffb735"),true)
 		_piece(flames,flame,Vector3(.18*i,.54+.13*i,0),Vector3(.68-.29*i,.52,.68-.29*i),0)
 
+func preview_fire(at:Vector3,valid:bool)->void:
+	if fire==null:_make_fire()
+	fire.position=at
+	fire.visible=valid
+	_paused=true
+
+# An opening walk is presentation only. Never replay it after loading a
+# checkpoint, returning from far zoom, or switching to a different anchor.
+func begin_arrival(w,camp,owner,focus:Vector3,zoom:float)->void:
+	refresh(w,camp,owner,focus,zoom,false)
+	_arrival_world=w
+	_arrival_point=camp.point
+	for i in _queue:_entering[i]=true
+
+func _start_walk(index:int,actor:Node3D,clips:Dictionary)->void:
+	if not _entering.erase(index) or not clips.has("walk"):return
+	# Build one short approach per spawned actor, inside the surveyed area.
+	# Skip the walk if either sample crosses the shoreline or a steep ledge.
+	var angle:=float(index)*2.39996323
+	var path:Array[Vector3]=[actor.position]
+	for fraction in [.5,1.0]:
+		var distance:=lerpf(2.6+.16*index,8.8,fraction)
+		var point:Array=_arrival_world.geodesic(_arrival_point[0],_arrival_point[1],cos(angle)*distance,sin(angle)*distance)
+		if _arrival_world.sample(point[0],point[1],0).water!="none":return
+		var pos:=_ground(_arrival_world,point)
+		if absf(pos.y-path.back().y)>pos.distance_to(path.back())*.3:return
+		path.append(pos)
+	var player:AnimationPlayer=actor.get_node("CitizenMotion")
+	player.play(clips.walk)
+	player.seek(player.current_animation_length*fmod(index*.381966,1.0),true)
+	actor.position=path[2]
+	_arriving[index]={"path":path,"progress":0.0,"idle":clips.idle,"duration":maxf(.5,path[2].distance_to(path[0])/1.35)}
+
+func _advance_walks(delta:float)->void:
+	if _paused or _arriving.is_empty():return
+	for index in _arriving.keys():
+		var walk:Dictionary=_arriving[index]
+		var actor:Node3D=actors[index]
+		walk.progress=minf(1.0,walk.progress+delta/walk.duration)
+		var t:float=walk.progress*2.0
+		var segment:=mini(1,int(t))
+		actor.position=walk.path[2-segment].lerp(walk.path[1-segment],t-segment)
+		if walk.progress>=1.0:
+			actor.get_node("CitizenMotion").play(walk.idle,.18)
+			_arriving.erase(index)
+
+func _end_arrival()->void:
+	for index in _arriving:
+		actors[index].get_node("CitizenMotion").play(_arriving[index].idle)
+	_arriving.clear()
+	_entering.clear()
+	_arrival_world=null
+	_arrival_point=[]
+
 func _retire(index:int)->void:
+	_arriving.erase(index)
 	var actor:Node3D=actors[index]
 	Presenter.retire_overrides(actor)
 	actor.queue_free()
 	actors.erase(index)
 
 func reset()->void:
+	_end_arrival()
 	for index in actors.keys():_retire(index)
 	_queue.clear()
 	_targets.clear()
@@ -120,6 +180,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool)->void:
 			_recipes.append(resolver.resolve(person,str(w.world_seed),"R1"))
 	var sites:Array=owner.resident_sites()
 	if _anchor!=[w.anchor_lat,w.anchor_lon,w.anchor_height] or sites!=_last_sites:
+		_end_arrival()
 		_locate(w,camp,sites)
 	_paused=paused
 	fire.visible=fire.position.distance_to(focus)<LIMIT_M*2
@@ -127,15 +188,17 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool)->void:
 	for i in _targets.size():
 		var dest:Vector3=_targets[i].pos
 		if zoom>215 or dest.distance_to(focus)>LIMIT_M:
+			_entering.erase(i)
 			if actors.has(i):_retire(i)
 		elif actors.has(i):
 			var actor:Node3D=actors[i]
-			actor.position=dest
+			if not _arriving.has(i):actor.position=dest
 			actor.rotation.y=_targets[i].angle
 			actor.get_node("CitizenMotion").speed_scale=0.0 if paused else 1.0
 		elif not _failed.has(i):_queue.append(i)
 
 func _process(delta:float)->void:
+	_advance_walks(delta)
 	var state:=presenter.poll()
 	if not state.ok and not _queue.is_empty():
 		for i in _queue:
@@ -165,3 +228,4 @@ func _process(delta:float)->void:
 	player.play(result.animation_map.idle)
 	player.seek(player.current_animation_length*fmod(index*.381966,1.0),true)
 	player.speed_scale=0.0 if _paused else 1.0
+	_start_walk(index,actor,result.animation_map)
