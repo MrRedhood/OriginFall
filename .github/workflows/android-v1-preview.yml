@@ -24,7 +24,7 @@ permissions:
 
 concurrency:
   group: originfall-v1-android-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -52,6 +52,7 @@ jobs:
             /world_generation/game/ui/
             /world_generation/game/assets/terrain_detail.png
             /world_generation/game/tests/
+            /world_generation/tests/verify_preview_map_probe_host.gd
             /world_generation/character_qa/verify_citizen_v1_lod.gd
             /world_generation/tools/
             /assets_archive/v1_archive_index.json
@@ -146,8 +147,9 @@ jobs:
           # Tests copied AFTER import and excluded from every Android APK.
           # Only V1-specific suites execute here. The old full-gallery and
           # spherical/native fixture suites belong in separate legacy jobs.
-          cp world_generation/game/tests/{verify_construction,verify_virtual_game_entry,verify_virtual_world,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_construction,verify_virtual_game_entry,verify_virtual_world,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
+          cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
           run_contract() {
             local rel=$1 marker=$2 label=$3
@@ -165,6 +167,10 @@ jobs:
             "game/tests/verify_v1_virtual_fauna.gd:V1_VIRTUAL_FAUNA_QA"
             "game/tests/verify_v1_build_catalog.gd:V1_BUILD_CATALOG_QA"
             "game/tests/verify_virtual_game_entry.gd:VIRTUAL_GAME_ENTRY_QA"
+            "game/tests/verify_housing_redevelopment.gd:HOUSING_APPEARANCE_QA"
+            "game/tests/verify_colony_catalog.gd:COLONY_BUILD_QA"
+            "game/tests/verify_building_static_batch.gd:BUILDING_STATIC_BATCH_QA"
+            "tests/verify_preview_map_probe_host.gd:PREVIEW_MAP_PROBE_HOST"
             "tests/verify_citizen_v1_lod.gd:V1_CITIZEN_IMPORT_QA"
             "tests/verify_v1_fauna_roles.gd:V1_FAUNA_RENDER_QA"
             "tests/verify_v1_fauna_batches.gd:V1_FAUNA_BATCH_QA"
@@ -175,6 +181,9 @@ jobs:
             rel="${spec%%:*}"; marker="${spec#*:}"; label="$(basename "$rel" .gd)"
             run_contract "$rel" "$marker" "$label" "$GODOT_BIN" --headless
           done
+          python3 world_generation/tools/run_preview_measured.py --log "$reports/v1-async-menu.log" --report "$reports/v1-async-menu-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$stage" --script res://game/tests/verify_async_world_menu.gd
+          grep -E '^ASYNC_WORLD_MENU .*failed=0( |$)' "$reports/v1-async-menu.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$reports/v1-async-menu.log"; then exit 1; fi
           # Host software GLES confirms uploaded MultiMesh instance transforms
           # and touch-layout drawing, not just headless logical bookkeeping.
           if ! command -v xvfb-run >/dev/null; then sudo apt-get update && sudo apt-get install -y xvfb; fi

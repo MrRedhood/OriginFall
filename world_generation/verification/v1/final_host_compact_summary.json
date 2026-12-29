@@ -1,0 +1,49 @@
+{
+  "gameplay_source_commit": "9abe12a48a002995abf9f27a533c1739f4a833f8",
+  "local_source_commit": "628089763d78124433c448b177be72bdb8bc1ad1",
+  "identical_source_tree": "07dd1317216aa5e67438000c7d4531b050ba62ea",
+  "scope": "Godot 4.8 actual compact V1 stage; host headless, not physical device or GPU frame timing",
+  "verified_source_blobs": 525,
+  "glb_packs": 143,
+  "raw_staged_glb_bytes": 194156948,
+  "texture_count": 378,
+  "actual_etc2_ctex_bytes": 75596352,
+  "tests": {
+    "actual_virtual_game_entry": 47,
+    "async_default_and_recovery": 64,
+    "physical_map_gestures": 16,
+    "actual_build_catalog": 970,
+    "same_footprint_appearance": 56,
+    "actual_colony_placement_and_menu": 376,
+    "actual_building_static_batch": 14,
+    "actual_fauna_camera_lods": 31
+  },
+  "failed": 0,
+  "terrain": {
+    "fine_resident": 25,
+    "coarse_resident": 36,
+    "render_window_default_km": 12,
+    "maximum_km": 16,
+    "resident_geometry_triangles": 84799,
+    "coarse_max_upload_ms": 4.06,
+    "fine_max_upload_ms": 53.0
+  },
+  "citizens": {
+    "near_count": 30,
+    "r0_close": 4,
+    "r1": 26,
+    "near_triangles": 21397,
+    "crowd_r2_count": 30,
+    "crowd_buckets": 6,
+    "crowd_triangles": 4200,
+    "far_marker_count": 30
+  },
+  "startup": {
+    "reference_seed": 20261227,
+    "observed_ms": 5855,
+    "engine_static_bytes": 148308308,
+    "engine_static_peak_bytes": 156531025
+  },
+  "physical_phone_verified": false,
+  "notes": "Game-entry test corrected only expected responsive compact Map caption; full World map tooltip/action verified. No runtime source changes in follow-up."
+}

@@ -39,7 +39,8 @@ func run()->void:
 		controller.queue_free();await process_frame;quit(1);return
 	check(scene.map.is_virtual_world and scene.map.texture.get_size()==Vector2(256,256),"new square navigation map; no planet atlas")
 	check(scene.world.atlas.size()<128 and not scene.atlas_panel.catalog.is_bound(),"legacy atlas not prepared")
-	check(scene.hud_layout._map_button.text=="World map","mobile map label")
+	var map_button:Button=scene.hud_layout._map_button
+	check(map_button.get_meta("world_action","")=="World map" and map_button.get_meta("full_caption","")=="World map" and map_button.get_meta("short_caption","")=="Map" and map_button.tooltip_text=="World map" and map_button.text in ["World map","Map"],"exact responsive mobile map label and action")
 	check(scene.render_window_km==12 and scene.virtual_horizon.requested.size()==36,"default hard bounded render window")
 	check(scene.camp_picker!=null and scene.workshop.camp==null,"real camp placement flow, not a disconnected map demo")
 	if scene.virtual_benchmark!=null and scene.virtual_benchmark.has_method("set_interaction_enabled"):
