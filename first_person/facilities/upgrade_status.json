@@ -565,24 +565,30 @@
     },
     "BLD-000811": {
       "priority": 67,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000811_FP_PILOT",
       "scope": "Herbal treatment clinic L-plan and planted courtyard, 10 reachable ground-level areas, original cloth and veined foliage, no healthcare operation.",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json",
+      "published_commit": "d1fc5c16e36d9e64e0b01a4f5c42797a3669c226",
+      "ci_run": 52624712201
     },
     "BLD-000881": {
       "priority": 68,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "BLD-000881_FP_PILOT",
       "scope": "Literacy school two-wing hipped architecture, recessed entry, open reading courtyard and 10 reachable areas; no classroom operation.",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json",
+      "published_commit": "d1fc5c16e36d9e64e0b01a4f5c42797a3669c226",
+      "ci_run": 52624712201
     },
     "PBL-000109": {
       "priority": 69,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PBL-000109_FP_PILOT",
       "scope": "Protected polytunnel with curved transparent film, hoop supports, real leaf geometry, four reachable areas and actual collision bounds; no cultivation logic.",
-      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json"
+      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json",
+      "published_commit": "d1fc5c16e36d9e64e0b01a4f5c42797a3669c226",
+      "ci_run": 52624712201
     }
   }
 }
