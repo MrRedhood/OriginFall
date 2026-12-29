@@ -544,6 +544,13 @@
       "evidence": "docs/first_person/verification/FOX_FP_QA_20261230.json",
       "published_commit": "ea2c787196fdc2827acbc870068888107a4277ee",
       "ci_run": 52620118963
+    },
+    "PLT-000201": {
+      "priority": 65,
+      "status": "candidate_verified_local",
+      "variant": "PLT-000201_FP_FLOWERING_MASTER/R0/R1/R2",
+      "scope": "CC0 woody source and original modeled, packed lavender trumpet panicles; near and mid meshes, three-view far-only impostor; no gameplay change.",
+      "evidence": "docs/first_person/verification/JACARANDA_FP_QA_20261230.json"
     }
   }
 }

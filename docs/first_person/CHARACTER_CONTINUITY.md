@@ -161,3 +161,6 @@ FAU-000007 reconstructed from exact original and repaired masters. Revised curve
 
 ### Verified red fox publication (03:18 IST)
 Independent [CI 52620118963](https://github.com/MrRedhood/OriginFall/actions/runs/52620118963) passed build and publisher. Commit `ea2c787196fdc2827acbc870068888107a4277ee`; remote three LODs 17,355/6,248/1,136 triangles, 10,491,168/4,202,384/1,315,996 bytes, zero degenerate triangles, original coat palette checks pass. **64 published / 4,243 original IDs; 4,179 not started**, nine protagonist stages separate. New flowering Jacaranda candidate under visual iteration; not counted. Its original lilac-flowering R0 was rendered, official CC0 source hashes pinned, and first authoring attempt visibly too sparse; improve panicle silhouette before acceptance.
+
+### Flowering Jacaranda candidate (03:28 IST)
+Original PLT-000201 pale-lavender flowering art preserved. Licensed CC0 source actual 3,863,832 input triangles, retained branching and bark with 6,500 original authored panicle clusters; near 49,898 triangles, mid 16,786, distant R2 six-triangle three-view impostor. All three binary checks, 79 Godot checks, alpha masks/palette and visual review passed locally. Far R2 is not close 3D; no physical Android claims. 64 published, one local pending independent CI, 4,178 unstarted; nine protagonists separate.
