@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/android-v1-preview.yml'
       - 'world_generation/game/**'
+      - 'world_generation/tests/**'
       - 'world_generation/*.gd'
       - 'world_generation/*.gdshader'
       - 'world_generation/*.tscn'
