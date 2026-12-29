@@ -628,31 +628,39 @@
     },
     "FOD-000006": {
       "priority": 74,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "FOD-000006_FP_CRAFT_MASTER/R0/R1/R2",
       "scope": "Grinding slab and handstone",
-      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json",
+      "published_commit": "50615c0b75b85021d6fd2a0eb9f4de82bbe7b8ce",
+      "ci_run": 52630000801
     },
     "FOD-000007": {
       "priority": 75,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "FOD-000007_FP_CRAFT_MASTER/R0/R1/R2",
       "scope": "Two-stone hand quern with open central aperture and wooden grip",
-      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json",
+      "published_commit": "50615c0b75b85021d6fd2a0eb9f4de82bbe7b8ce",
+      "ci_run": 52630000801
     },
     "FOD-000010": {
       "priority": 76,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "FOD-000010_FP_CRAFT_MASTER/R0/R1/R2",
       "scope": "Lidded fermentation vessel with braided cordage",
-      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json",
+      "published_commit": "50615c0b75b85021d6fd2a0eb9f4de82bbe7b8ce",
+      "ci_run": 52630000801
     },
     "FOD-000016": {
       "priority": 77,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "FOD-000016_FP_CRAFT_MASTER/R0/R1/R2",
       "scope": "Hollow stone mortar and pestle",
-      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json"
+      "evidence": "docs/first_person/verification/CRAFT_PROPS_QA_20261230.json",
+      "published_commit": "50615c0b75b85021d6fd2a0eb9f4de82bbe7b8ce",
+      "ci_run": 52630000801
     }
   }
 }
