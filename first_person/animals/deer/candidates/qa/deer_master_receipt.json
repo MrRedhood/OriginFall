@@ -1,0 +1,33 @@
+{
+  "parent_visual_id": "FAU-000030",
+  "source_sha256": "e6edcf6724a9a0e1dfff8e01b44f358c09184c883819b8c17d3e7a240f0eca83",
+  "master_body_triangles": 312204,
+  "master_fur_strands": 36000,
+  "master_longhair_strands": 0,
+  "master_fur_triangles": 72000,
+  "bones": 25,
+  "preserved_action_names": [
+    "alert",
+    "bolt",
+    "death",
+    "drink",
+    "freeze",
+    "graze_walk",
+    "hurt",
+    "idle",
+    "rest",
+    "rise",
+    "run",
+    "rut_bellow",
+    "rut_display",
+    "trot",
+    "walk"
+  ],
+  "source_vertex_groups": 24,
+  "skin_transfer": "original R0 barycentric field; four connected-mesh smoothing iterations; continuous cervid ear-root and uniformly head-rigid antlers",
+  "max_body_displacement_m": 0.028643138706684113,
+  "master_bytes": 29170146,
+  "dense_groom_master_only": true,
+  "runtime_coat_policy": "all individual fibres master-only; normal/roughness and silhouette exported",
+  "status": "authored candidate; rendering, runtime and skin QA required"
+}
