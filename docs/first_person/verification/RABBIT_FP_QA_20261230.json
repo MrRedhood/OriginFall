@@ -1,0 +1,209 @@
+{
+  "body": {
+    "parent_visual_id": "FAU-000031",
+    "source_sha256": "a0f3790ca8926bd507f912311afd72d28f2b27e4a14d1a4c95950d14b27cb8ba",
+    "master_body_triangles": 338632,
+    "master_fur_strands": 28000,
+    "master_longhair_strands": 0,
+    "master_fur_triangles": 56000,
+    "bones": 25,
+    "preserved_action_names": [
+      "alert",
+      "bound",
+      "burrow_dig",
+      "crouch",
+      "death",
+      "ear_scan",
+      "forage",
+      "groom",
+      "hop",
+      "hurt",
+      "idle",
+      "rise",
+      "run",
+      "sniff",
+      "thump"
+    ],
+    "source_vertex_groups": 24,
+    "skin_transfer": "original R0 barycentric field; four connected-mesh smoothing iterations; continuous lagomorph ear base/tip field",
+    "max_body_displacement_m": 0.004950106143951416,
+    "master_bytes": 29453414,
+    "dense_groom_master_only": true,
+    "runtime_coat_policy": "all individual fibres master-only; normal/roughness and silhouette exported",
+    "status": "authored candidate; rendering, runtime and skin QA required"
+  },
+  "binary": [
+    {
+      "id": "FAU-000031_FP_R0",
+      "triangles": 13440,
+      "vertices": 10505,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "hop": 1.3333,
+        "bound": 1.0,
+        "run": 0.8333,
+        "sniff": 3.0,
+        "alert": 3.0,
+        "forage": 3.0,
+        "groom": 3.0,
+        "crouch": 3.0,
+        "rise": 3.0,
+        "thump": 3.0,
+        "ear_scan": 3.0,
+        "burrow_dig": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.09765,
+          0.00265,
+          -0.23
+        ],
+        [
+          0.09709,
+          0.33479,
+          0.26901
+        ]
+      ],
+      "max_texture_px": 2048,
+      "texture_bytes": 9364191,
+      "bytes": 10683388,
+      "sha256": "2af2ee2199f4665de8692d6e9b5800de2cfa999f9fc5a42a3fa559d6ad3104dc"
+    },
+    {
+      "id": "FAU-000031_FP_R1",
+      "triangles": 4316,
+      "vertices": 4050,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "hop": 1.3333,
+        "bound": 1.0,
+        "run": 0.8333,
+        "sniff": 3.0,
+        "alert": 3.0,
+        "forage": 3.0,
+        "groom": 3.0,
+        "crouch": 3.0,
+        "rise": 3.0,
+        "thump": 3.0,
+        "ear_scan": 3.0,
+        "burrow_dig": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.09733,
+          0.00188,
+          -0.23
+        ],
+        [
+          0.09713,
+          0.33505,
+          0.26901
+        ]
+      ],
+      "max_texture_px": 1024,
+      "texture_bytes": 3283926,
+      "bytes": 4134080,
+      "sha256": "99dc7d646a3b0e3e82f28ade4e71dd9479466e40a8e53c63661180da81a885cc"
+    },
+    {
+      "id": "FAU-000031_FP_R2",
+      "triangles": 846,
+      "vertices": 1114,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "poses": {
+        "idle": 3.0,
+        "hop": 1.3333,
+        "bound": 1.0,
+        "run": 0.8333,
+        "sniff": 3.0,
+        "alert": 3.0,
+        "forage": 3.0,
+        "groom": 3.0,
+        "crouch": 3.0,
+        "rise": 3.0,
+        "thump": 3.0,
+        "ear_scan": 3.0,
+        "burrow_dig": 3.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.09845,
+          0.00172,
+          -0.23078
+        ],
+        [
+          0.09797,
+          0.33601,
+          0.26944
+        ]
+      ],
+      "max_texture_px": 512,
+      "texture_bytes": 752712,
+      "bytes": 1393324,
+      "sha256": "8af9694ef878456bd8cbabe22e7e0894e2279dcfac0a9c5ef38a3e18d8da7125"
+    }
+  ],
+  "pose": [
+    {
+      "id": "FAU-000031_FP_R0",
+      "tested_frames": 75,
+      "edges_per_frame": 20651,
+      "max_stretch": 2.474969255922035,
+      "max_p999": 1.5141716312014537,
+      "max_fraction_over_2": 0.00024211902571304053,
+      "min_ground_m": -0.001538589596748352,
+      "max_ground_m": 0.06932342052459717
+    },
+    {
+      "id": "FAU-000031_FP_R1",
+      "tested_frames": 75,
+      "edges_per_frame": 8002,
+      "max_stretch": 1.8429981920685123,
+      "max_p999": 1.399089706239826,
+      "max_fraction_over_2": 0.0,
+      "min_ground_m": -0.0015907958149909973,
+      "max_ground_m": 0.06932592391967773
+    },
+    {
+      "id": "FAU-000031_FP_R2",
+      "tested_frames": 75,
+      "edges_per_frame": 1821,
+      "max_stretch": 1.3989900795088417,
+      "max_p999": 1.3055144987143028,
+      "max_fraction_over_2": 0.0,
+      "min_ground_m": -0.002625994384288788,
+      "max_ground_m": 0.06926204264163971
+    }
+  ],
+  "master": {
+    "body_skin": {
+      "vertices": 169360,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "fur_skin": {
+      "vertices": 140000,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "sampled_frames": 24,
+    "fur_max_envelope_extension_m": 0.007538318634033203
+  },
+  "godot": "RABBIT_FP_GODOT_QA checks=159 failures=0",
+  "repair": "Two articulating ear segments on each side; continuous anatomical field restores head, ear root and ear tip influences without coarse-surface leakage. R1 4 duplicate topology faces removed by actual validate. Short edge test scales to rabbit body: 4mm instead of ungulate 12mm; same deformation ratio criteria.",
+  "visual_review": "Inspected actual authored master and runtime; original identity and coloration retained. Realistic-style first-person candidate, not photographic quality or tested Android production asset."
+}

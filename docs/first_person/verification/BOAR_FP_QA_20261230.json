@@ -1,0 +1,209 @@
+{
+  "body": {
+    "parent_visual_id": "FAU-000029",
+    "source_sha256": "fb4d700821b2cf2703953ba50fb012ce1892cc9950292e6292c4c32d2e9bbaa2",
+    "master_body_triangles": 391174,
+    "master_fur_strands": 34000,
+    "master_longhair_strands": 10599,
+    "master_fur_triangles": 68000,
+    "bones": 25,
+    "preserved_action_names": [
+      "alert",
+      "charge",
+      "death",
+      "drink",
+      "forage_step",
+      "hurt",
+      "idle",
+      "rest",
+      "rise",
+      "root_dig",
+      "root_soil",
+      "run",
+      "trot",
+      "tusk_display",
+      "walk"
+    ],
+    "source_vertex_groups": 24,
+    "skin_transfer": "original deformation-tested R0 barycentric field; four connected-mesh smoothing iterations; continuous suid ear-root and rigid tusk/front skull field",
+    "max_body_displacement_m": 0.01598265767097473,
+    "master_bytes": 30605162,
+    "dense_groom_master_only": true,
+    "runtime_bristle_policy": "900 R0 and 180 R1 weighted dorsal bristles; R2 none",
+    "status": "authored candidate; rendering, runtime and skin QA required"
+  },
+  "binary": [
+    {
+      "id": "FAU-000029_FP_R0",
+      "triangles": 23112,
+      "vertices": 22255,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "root_soil": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "forage_step": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "root_dig": 3.0,
+        "tusk_display": 3.0,
+        "charge": 1.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.2706,
+          0.00669,
+          -0.73266
+        ],
+        [
+          0.27092,
+          1.07698,
+          1.02701
+        ]
+      ],
+      "max_texture_px": 2048,
+      "texture_bytes": 8218311,
+      "bytes": 10369132,
+      "sha256": "74a6685b3f2210f9b41c4bb25b1d8bef136634be9d2018146c984a42cbadc1a6"
+    },
+    {
+      "id": "FAU-000029_FP_R1",
+      "triangles": 7581,
+      "vertices": 7351,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.1920928955078125e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "root_soil": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "forage_step": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "root_dig": 3.0,
+        "tusk_display": 3.0,
+        "charge": 1.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.27019,
+          0.00686,
+          -0.73326
+        ],
+        [
+          0.2712,
+          1.05638,
+          1.02685
+        ]
+      ],
+      "max_texture_px": 1024,
+      "texture_bytes": 3091933,
+      "bytes": 4230120,
+      "sha256": "cd9d83c68ca9908e6e7b21658d202551e801a3aa06cc416dc61e0a8508bd02ba"
+    },
+    {
+      "id": "FAU-000029_FP_R2",
+      "triangles": 1317,
+      "vertices": 1778,
+      "degenerate_triangles": 0,
+      "joint_count": 25,
+      "max_weight_sum_error": 1.7881393432617188e-07,
+      "poses": {
+        "idle": 3.0,
+        "walk": 2.0,
+        "trot": 1.3333,
+        "run": 1.0,
+        "root_soil": 2.6667,
+        "alert": 3.0,
+        "drink": 3.0,
+        "forage_step": 3.0,
+        "rest": 3.0,
+        "rise": 3.0,
+        "root_dig": 3.0,
+        "tusk_display": 3.0,
+        "charge": 1.0,
+        "hurt": 3.0,
+        "death": 3.0
+      },
+      "bounds": [
+        [
+          -0.26799,
+          0.00778,
+          -0.73059
+        ],
+        [
+          0.27135,
+          1.01697,
+          1.02759
+        ]
+      ],
+      "max_texture_px": 512,
+      "texture_bytes": 738166,
+      "bytes": 1415880,
+      "sha256": "eaaca67a9c5f4a7b009a00883a6239bca0bbe64a71bb4da1a74a386691a2e08d"
+    }
+  ],
+  "pose": [
+    {
+      "id": "FAU-000029_FP_R0",
+      "tested_frames": 75,
+      "edges_per_frame": 28273,
+      "max_stretch": 3.3429566426602975,
+      "max_p999": 2.4463716976269687,
+      "max_fraction_over_2": 0.0025465992289463446,
+      "min_ground_m": 0.0013810992240905762,
+      "max_ground_m": 0.007806544192135334
+    },
+    {
+      "id": "FAU-000029_FP_R1",
+      "tested_frames": 75,
+      "edges_per_frame": 12435,
+      "max_stretch": 3.037527119611347,
+      "max_p999": 2.380283539612906,
+      "max_fraction_over_2": 0.0022517088862082832,
+      "min_ground_m": 0.0012668371200561523,
+      "max_ground_m": 0.007301215548068285
+    },
+    {
+      "id": "FAU-000029_FP_R2",
+      "tested_frames": 75,
+      "edges_per_frame": 2755,
+      "max_stretch": 3.2259253070794376,
+      "max_p999": 2.451521111460949,
+      "max_fraction_over_2": 0.003266787658802178,
+      "min_ground_m": 0.001720726490020752,
+      "max_ground_m": 0.007557230070233345
+    }
+  ],
+  "master": {
+    "body_skin": {
+      "vertices": 195843,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "fur_skin": {
+      "vertices": 170000,
+      "max_weight_error": 1.1920928955078125e-07,
+      "max_influences": 4
+    },
+    "sampled_frames": 24,
+    "fur_max_envelope_extension_m": 0.05975759029388428
+  },
+  "godot": "BOAR_FP_GODOT_QA checks=159 failures=0",
+  "repair": "Blender collapse generated 113 R1 / 123 R2 duplicate faces; actual mesh validate identified same-vertex duplicates before export; second validation clean, no missing exporter triangles. R2 ear root chest weight leakage after decimation replaced by continuous head/ear envelope. Same QA gates retained; max >2 fraction 0.3267% in distant tier.",
+  "visual_review": "Inspected actual authored master and runtime; original identity and coloration retained. Realistic-style first-person candidate, not photographic quality or tested Android production asset."
+}

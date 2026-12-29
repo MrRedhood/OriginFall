@@ -335,6 +335,20 @@
       "variant": "FAU-000030_FP_MASTER",
       "scope": "Adult antlered deer; original rig and 15 clips, rigid antlers and 36000 weighted master fibres; isolated first-person candidate",
       "evidence": "docs/first_person/verification/DEER_FP_QA_20261230.json"
+    },
+    "FAU-000029": {
+      "priority": 42,
+      "status": "candidate_verified_local",
+      "variant": "FAU-000029_FP_MASTER",
+      "scope": "Wild boar, 34000 master fibres and 900/180 weighted runtime dorsal bristles, exact original 15 clips, corrected R2 ear-base field",
+      "evidence": "docs/first_person/verification/BOAR_FP_QA_20261230.json"
+    },
+    "FAU-000031": {
+      "priority": 43,
+      "status": "candidate_verified_local",
+      "variant": "FAU-000031_FP_MASTER",
+      "scope": "Rabbit, 28000 master fibres, original articulated ears and 15 action clips; isolated first-person candidate",
+      "evidence": "docs/first_person/verification/RABBIT_FP_QA_20261230.json"
     }
   }
 }
