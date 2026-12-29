@@ -493,10 +493,12 @@
     },
     "PAN-000027": {
       "priority": 59,
-      "status": "candidate_verified_local",
+      "status": "candidate_verified_published",
       "variant": "PAN-000027_FP_MASTER/R0/R1/R2",
       "scope": "Original draft buffalo, corrected horn/ear skin, gray coat and sparse weighted fibres; all local binary, pose and Godot checks passed",
-      "evidence": "docs/first_person/verification/BUFFALO_FP_QA_20261230.json"
+      "evidence": "docs/first_person/verification/BUFFALO_FP_QA_20261230.json",
+      "published_commit": "488d0d3e3de53c8722a0bbb92bc94cb6a45df509",
+      "ci_run": 52615088923
     }
   }
 }
