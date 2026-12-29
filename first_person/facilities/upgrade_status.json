@@ -535,6 +535,13 @@
       "evidence": "docs/first_person/verification/FACILITY_BATCH5_QA_20261230.json",
       "published_commit": "bb436512955482a06baef4d0e108a99cdeebdab6",
       "ci_run": 52618675600
+    },
+    "FAU-000007": {
+      "priority": 64,
+      "status": "candidate_verified_local",
+      "variant": "FAU-000007_FP_MASTER/R0/R1/R2",
+      "scope": "Red fox revised curved ear shells, weighted coat, repaired skin-field transfer and original 23-bone/15 action rig; independent CI pending.",
+      "evidence": "docs/first_person/verification/FOX_FP_QA_20261230.json"
     }
   }
 }
