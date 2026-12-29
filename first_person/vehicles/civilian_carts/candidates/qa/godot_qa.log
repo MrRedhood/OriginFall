@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+VEH-000006 R0 triangles=10056 mesh_groups=3
+VEH-000006 R1 triangles=3376 mesh_groups=3
+VEH-000006 R2 triangles=836 mesh_groups=3
+VEH-000020 R0 triangles=10568 mesh_groups=3
+VEH-000020 R1 triangles=3640 mesh_groups=3
+VEH-000020 R2 triangles=836 mesh_groups=3
+CART_GODOT_QA 240 checks failures=0
