@@ -115,6 +115,12 @@ def wall_panel(x,y,z,label,side):
  box("Wall-mounted reference card",(x+.035*side,y,1.62),(.01,.62,.78),"paper",z)
  sign("Reference card title",label,(x+.045*side,y,1.88),(math.pi/2,0,math.pi/2*side),.09,z,"teal")
  for i in range(4):box("Printed graphic line",(x+.045*side,y,1.70-i*.11),(.008,.43-.03*i,.022),"teal",z)
+def wall_panel_y(x,y,z,label):
+ # Mount on the actual transverse opaque partition, never window glass.
+ box("Partition reference frame",(x,y,1.62),(.70,.055,.88),"slate",z,.008)
+ box("Partition reference card",(x,y-.035,1.62),(.62,.01,.78),"paper",z)
+ sign("Reference card title",label,(x,y-.045,1.88),(math.pi/2,0,0),.075,z,"teal")
+ for i in range(4):box("Printed reference line",(x,y-.045,1.70-i*.11),(.43-.035*i,.008,.022),"teal",z)
 def doorsign(name,x,y,z,side):
  box("Room marker",(x,y,2.4),(.075,.95,.20),"teal",z,.008)
  sign("Room signage",name,(x+.044*side,y,2.4),(math.pi/2,0,math.pi/2*side),.105,z,"white")
@@ -255,7 +261,7 @@ def emergency():
                     # crosses the screen or floats without support.
                     display(x,cy+2.5,z,.96)
                     box("Bed headboard ID card",(x,cy-1.106,.82),(.18,.024,.075),"teal",z,.004)
-                wall_panel(side*(x0-.15),cy,z,z.replace("Bay"," BAY").upper(),-side)
+                wall_panel_y(side*3.55,hi-.14,z,z.replace("Bay"," BAY").upper())
             elif z=="StaffAndSupplies":
                 for x in (-14.3,-12.6,-10.9,-9.2):shelf(x,hi-.46,z,width=1.22)
                 for x in (-13.2,-9.1):deskchair(x,cy-1.5,z)
@@ -326,7 +332,7 @@ def college():
                 box("Blackboard chalk ledge",(side*7.15,hi-.19,1.03),(4.55,.12,.036),"wood",z,.005)
                 for j in range(3):box("Chalk",(side*7.1+j*.19,hi-.22,1.062),(.115,.024,.027),"paper",z,.004)
                 wall_clock(side*4.10,hi-.13,z)
-                wall_panel(side*(x0-.14),cy,z,"CLASS TIMETABLE",-side)
+                wall_panel_y(side*3.55,hi-.14,z,"CLASS TIMETABLE")
                 if z=="TeachingLab":
                     for x in (side*5.0,side*6.75,side*8.5):display(x,cy+.45,z,.77)
                 else:counter(side*9.3,hi-.78,1.35,.60,z,"Teaching materials")
@@ -385,14 +391,23 @@ def crop_lab():
         box("Seed tray growing substrate",(x,y,.929),(1.96,.69,.03),"earth",z)
         for k in range(8):
             for j in range(3):
-                xx=x-.84+k*.235;yy=y-.23+j*.23;h=.20+.05*math.sin(k*2.2+j)
+                xx=x-.84+k*.235;yy=y-.23+j*.23;h=.17+.09*(.5+.5*math.sin(k*2.2+j*1.7+x*.9+y*.7))
                 beam("Crop stem",(xx,yy,.947),(xx,yy,.947+h),.010,"green",z)
-                for angle in (.4,2.5,4.6):
-                    tip=(xx+.095*math.cos(angle),yy+.095*math.sin(angle),.947+h+.04)
+                for base_angle in (.4,2.5,4.6):
+                    angle=base_angle+.27*math.sin(xx*19+yy*7+base_angle)
+                    leaf_length=.080+.026*(.5+.5*math.sin(xx*11+base_angle))
+                    tip=(xx+leaf_length*math.cos(angle),yy+leaf_length*math.sin(angle),.947+h+.04)
                     stem=(xx,yy,.947+h*.64)
-                    p=Vector(stem);b=Vector(tip);axis=b-p;normal=Vector((-math.sin(angle),math.cos(angle),0))*.025
-                    v=[tuple(p),tuple(p+axis*.48+normal),tuple(b+Vector((0,0,.018))),tuple(p+axis*.48-normal),tuple(p+axis*.48+Vector((0,0,.012)))]
-                    mesh=bpy.data.meshes.new("Tapered crop leaf");mesh.from_pydata(v,[],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)]);mesh.update();o=bpy.data.objects.new("Tapered crop leaf",mesh);o.data.materials.append(MAT["leaf"]);o["zone"]=z;zone(z).objects.link(o)
+                    p=Vector(stem);b=Vector(tip);axis=b-p;normal=Vector((-math.sin(angle),math.cos(angle),0))
+                    v=[tuple(p)]
+                    for t in (.30,.68):
+                        mid=p+axis*t+Vector((0,0,.018*math.sin(math.pi*t)))
+                        width=(.020+.007*math.sin(xx*23+angle))*math.sin(math.pi*t)**.72
+                        v.extend((tuple(mid-normal*width-Vector((0,0,.006))),tuple(mid),tuple(mid+normal*width-Vector((0,0,.006)))))
+                    v.append(tuple(b+Vector((0,0,.007))))
+                    faces=[(0,1,2),(0,2,3),(1,4,5,2),(2,5,6,3),(4,7,5),(5,7,6)]
+                    mesh=bpy.data.meshes.new("Tapered crop leaf");mesh.from_pydata(v,[],faces);mesh.update();o=bpy.data.objects.new("Tapered crop leaf",mesh);o.data.materials.append(MAT["leaf"]);o["zone"]=z;zone(z).objects.link(o)
+                    for poly in mesh.polygons:poly.use_smooth=True
         for dx in (-.86,0,.86):
             box("Small crop label stake",(x+dx,y-.30,1.07),(.018,.018,.25),"white",z)
             box("Crop label",(x+dx,y-.31,1.20),(.12,.023,.085),"paper",z,.002)
@@ -404,7 +419,7 @@ def crop_lab():
                 for x in (side*6.8,side*10.0):
                     for y in (cy-1.45,cy+1.45):raised_tray(x,y,z)
                 counter(side*12.15,cy-1.8,.85,1.7,z,"Trial records")
-                wall_panel(side*(x0-.14),cy,z,"TRIAL OBSERVATIONS",-side)
+                wall_panel_y(side*3.55,hi-.14,z,"TRIAL OBSERVATIONS")
                 box("Trial room wash tray",(side*12.15,cy-1.8,.96),(.60,.80,.13),"slate",z,.025)
                 beam("Wash tray faucet visual",(side*12.15,cy-1.45,1.04),(side*12.15,cy-1.45,1.31),.048,"white",z)
             elif z=="SeedArchive":

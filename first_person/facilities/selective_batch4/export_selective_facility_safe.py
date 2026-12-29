@@ -15,7 +15,7 @@ for ob in scene.objects:
    mod.segments=1;reduced_bevels+=1
  # Explicitly decimate only curved textiles in runtime copies; master keeps
  # the complete fold geometry and exact collision primitives.
- for prefix,ratio in (("Draped woven cover",.41),("Soft shaped pillow",.55),("Pleated privacy fabric",.42)):
+ for prefix,ratio in (("Draped woven cover",.41),("Soft shaped pillow",.55),("Pleated privacy fabric",.42),("Tapered crop leaf",.50)):
   if ob.type=="MESH" and ob.name.startswith(prefix):
    dec=ob.modifiers.new("Runtime textile fold density","DECIMATE");dec.ratio=ratio;dec.use_collapse_triangulate=True;textile_reductions+=1
 sys.path.insert(0,str(Path(__file__).resolve().parent))

@@ -1,4 +1,4 @@
-import bpy,math,json
+import bpy,math,json,os
 from mathutils import Vector
 from pathlib import Path
 root=Path(bpy.data.filepath).parent
@@ -23,6 +23,9 @@ scene.render.resolution_x=960;scene.render.resolution_y=720
 highlights={"BLD-006756":["Exterior","OutpatientExam","ResearchLab","Cutaway"],"BLD-003026":["Exterior","Classroom","DormitoryWest","Cutaway"],"PBL-000024":["Exterior","ProcessHall","WashRoom","Cutaway"],"PBL-000110":["Exterior","Seedlings","PottingBench","Cutaway"]}
 highlights.update({"BLD-000820":["Exterior","Reception","Observation","Cutaway"],"BLD-003031":["Exterior","PracticeClassroom","LearningLibrary","Cutaway"],"BLD-000923":["Exterior","PlantTrialRoom","SeedArchive","Cutaway"]})
 selected=[c for c in meta["camera_presets"] if c["name"] in highlights[meta["parent_visual_id"]]]
+only=os.environ.get("FACILITY_RENDER_ONLY")
+if only:selected=[c for c in selected if c["name"]==only]
+assert selected
 for c in selected:
  cam.location=c["position"];aim(cam,c["target"]);cam.data.type="PERSP";cam.data.lens=42 if c["name"]=="Exterior" else 26
  if c.get("cutaway"):

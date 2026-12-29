@@ -8,8 +8,8 @@
       "facility": "emergency",
       "binary": {
         "id": "BLD-000820_FP_PILOT",
-        "bytes": 8994380,
-        "sha256": "e4de018c049da8a707ce928bb11b520cc04b00219863f2e20bfd48e2ecb0c5f4",
+        "bytes": 9013620,
+        "sha256": "27cde1385e6a17c4b733c58f78b5e15d45e7c7cbb445ff4c6bf721434dba6b8d",
         "triangles": 99496,
         "degenerate_triangles": 0,
         "mesh_batches": 72,
@@ -75,7 +75,7 @@
           "TreatmentBay": 10,
           "Consultation": 9
         },
-        "glb_bytes": 8994380,
+        "glb_bytes": 9013620,
         "source_objects": 1239,
         "tiny_chamfer_segment_reductions": 598,
         "runtime_textile_reductions": 28,
@@ -116,16 +116,16 @@
       },
       "ground_all_reachable": true,
       "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nFACILITY_GODOT_QA id=BLD-000820_FP_PILOT meshes=72 boxes=182 reachable_grid=9411 rooms=7 checks=206 failures=0",
-      "master_bytes": 23471430,
+      "master_bytes": 23465431,
       "master_state": "authored packed original-ID derivative"
     },
     {
       "facility": "college",
       "binary": {
         "id": "BLD-003031_FP_PILOT",
-        "bytes": 10107200,
-        "sha256": "c0399c62b568b89524fcd0dd060af3d61512ec365d4860bbd44d00d3285d38cd",
-        "triangles": 86903,
+        "bytes": 10142664,
+        "sha256": "0ed1421a87087d8f50a8783039908d3a3475bb8b6712eee2ef342ddad4ee2a9a",
+        "triangles": 86897,
         "degenerate_triangles": 0,
         "mesh_batches": 68,
         "zones": [
@@ -174,10 +174,10 @@
       },
       "runtime": {
         "id": "BLD-003031_FP_PILOT",
-        "triangles": 86903,
+        "triangles": 86897,
         "vertices": 75008,
         "degenerate_runtime_triangles": 0,
-        "collapsed_triangles_removed": 113,
+        "collapsed_triangles_removed": 119,
         "static_zone_material_batches": 68,
         "batches_per_zone": {
           "Exterior": 8,
@@ -190,7 +190,7 @@
           "SeminarStudio": 8,
           "FacultyOffice": 8
         },
-        "glb_bytes": 10107200,
+        "glb_bytes": 10142664,
         "source_objects": 1113,
         "tiny_chamfer_segment_reductions": 329,
         "runtime_textile_reductions": 0,
@@ -241,15 +241,15 @@
       },
       "ground_all_reachable": true,
       "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nFACILITY_GODOT_QA id=BLD-003031_FP_PILOT meshes=68 boxes=152 reachable_grid=3354 rooms=7 checks=176 failures=0",
-      "master_bytes": 36774622,
+      "master_bytes": 36773623,
       "master_state": "authored packed original-ID derivative"
     },
     {
       "facility": "crop_lab",
       "binary": {
         "id": "BLD-000923_FP_PILOT",
-        "bytes": 10988392,
-        "sha256": "c6beb20f741960dff4d27a8ac24d460388be0986ae16b60ab1a4c457c6719472",
+        "bytes": 10941636,
+        "sha256": "919cb976759d402b957de55767a899fc540c357b7e95401803628f5671448abf",
         "triangles": 119092,
         "degenerate_triangles": 0,
         "mesh_batches": 72,
@@ -300,7 +300,7 @@
       "runtime": {
         "id": "BLD-000923_FP_PILOT",
         "triangles": 119092,
-        "vertices": 108668,
+        "vertices": 109244,
         "degenerate_runtime_triangles": 0,
         "collapsed_triangles_removed": 192,
         "static_zone_material_batches": 72,
@@ -315,10 +315,10 @@
           "ObservationLab": 8,
           "ResearchOffice": 8
         },
-        "glb_bytes": 10988392,
+        "glb_bytes": 10941636,
         "source_objects": 1743,
         "tiny_chamfer_segment_reductions": 320,
-        "runtime_textile_reductions": 0,
+        "runtime_textile_reductions": 576,
         "tiny_detail_bevels_removed": 568,
         "downscaled_pbr_maps": 16
       },
@@ -361,7 +361,7 @@
       },
       "ground_all_reachable": true,
       "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nFACILITY_GODOT_QA id=BLD-000923_FP_PILOT meshes=72 boxes=140 reachable_grid=6305 rooms=7 checks=164 failures=0",
-      "master_bytes": 31257111,
+      "master_bytes": 31273478,
       "master_state": "authored packed original-ID derivative"
     }
   ],
@@ -369,8 +369,8 @@
     "ids": 3,
     "rooms": 21,
     "collision_boxes": 474,
-    "triangles": 305491,
-    "glb_bytes": 30089972,
+    "triangles": 305485,
+    "glb_bytes": 30097920,
     "godot_checks": 546,
     "pbr_materials": 18
   },
@@ -378,6 +378,7 @@
     "Initial emergency detailed textile mesh exceeded 120000 budget (132012 triangles). Preserved master and reduced runtime textile density only.",
     "Initial crop lab exceeded 120000 budget (122252 triangles). Removed subpixel stem and small furniture bevels from runtime only.",
     "Replaced slow repeated operator mesh conversion with one dependency graph evaluation per object; actual evaluated bake for crop lab 1743 objects 3.85 seconds (not total export time).",
-    "Removed an overlapping monitor decoration after visual inspection, added roof standing seams to crop lab and tested final binary geometry."
+    "Removed an overlapping monitor decoration after visual inspection, added roof standing seams to crop lab and tested final binary geometry.",
+    "Visual review found reference cards over window glazing. Moved the signs onto actual opaque transverse partitions, corrected classroom and crop trial visual placement, introduced varied curved crop leaves with runtime-only leaf subdivision reduction. All three binaries and full Godot navigation checks repeated."
   ]
 }
