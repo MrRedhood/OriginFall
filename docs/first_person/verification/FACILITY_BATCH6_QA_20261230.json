@@ -1,0 +1,231 @@
+{
+  "status": "candidate_verified_local",
+  "source_shapes": [
+    {
+      "id": "BLD-000811",
+      "path": "assets/qa/treatment_clinics_082_manifest.json",
+      "git_blob": "4a29964f254dbbf79b4f935b834caff88c67c443",
+      "source_shape": "Herbal care L-plan masonry/timber clinic and planted courtyard",
+      "record": {
+        "name": "Herbal Care Treatment Clinic",
+        "game_ready": {
+          "triangles": 1620,
+          "vertices": 3312,
+          "materials": 1,
+          "min_meters": [
+            -11,
+            0,
+            -9
+          ],
+          "max_meters": [
+            11,
+            4.778716564178467,
+            9
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "cb3ef2666c1d0c5d7aacaf05de8fb0b1ef3456e1d7096bb68846745ceeaa58ce"
+        }
+      }
+    },
+    {
+      "id": "BLD-000881",
+      "path": "assets/qa/technical_schools_089_manifest.json",
+      "git_blob": "9b713fd21af1bff44bc2bbce9caebc54ca464948",
+      "source_shape": "Literacy tall civic hipped school with two perpendicular wings, courtyard and portico",
+      "record": {
+        "name": "Literacy Technical School",
+        "game_ready": {
+          "triangles": 1468,
+          "vertices": 2928,
+          "materials": 1,
+          "min_meters": [
+            -14.5,
+            0,
+            -11.5
+          ],
+          "max_meters": [
+            14.5,
+            6.224135398864746,
+            11.5
+          ],
+          "degenerate_triangles": 0,
+          "mesh_sha256": "6274a9461e53a3a13f7d3608538adc1a22354486fcd4c1fa1f74108214241da2"
+        }
+      }
+    },
+    {
+      "id": "PBL-000109",
+      "path": "assets/qa/priority_husbandry_005_manifest.json",
+      "git_blob": "8ecb08e0d26786f129235ad1bb17b90d88b5e1b3",
+      "source_shape": "Protected vegetable polytunnel",
+      "record": {
+        "name": "Protected vegetable polytunnel",
+        "nominal_width_depth_m": [
+          7.3,
+          4.4
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "BLD-000811_FP_PILOT",
+      "bytes": 7383392,
+      "sha256": "d2206f6c307858ca3d5eeca96735fc3a2734b173dfd5814b5e82b7a8de8fce89",
+      "triangles": 45158,
+      "degenerate_triangles": 0,
+      "mesh_batches": 67,
+      "zones": [
+        "Consultation",
+        "Courtyard",
+        "Exterior",
+        "Ground",
+        "HerbArchive",
+        "HerbPreparation",
+        "HerbalGardenWorkshop",
+        "Observation",
+        "RestWard",
+        "Roof",
+        "SupplyRoom",
+        "Waiting"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -11.025,
+          0.0,
+          -9.0
+        ],
+        "max": [
+          11.025,
+          4.49,
+          9.135
+        ],
+        "width_depth_height": [
+          22.05,
+          18.135,
+          4.49
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        22.0,
+        18.0
+      ],
+      "textures": 25,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 5290770,
+      "rooms": 10,
+      "collision_boxes": 132,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 7,
+      "actual_normal_mapped_materials": 7,
+      "actual_roughness_mapped_materials": 7,
+      "godot": "FACILITY_GODOT_QA id=BLD-000811_FP_PILOT meshes=67 boxes=132 reachable_grid=4134 rooms=10 checks=159 failures=0"
+    },
+    {
+      "id": "BLD-000881_FP_PILOT",
+      "bytes": 8092116,
+      "sha256": "478b63db9056ed5362d9cc8ea2e8c0a181838a6df4816d3b665bc787d7f3dc27",
+      "triangles": 31900,
+      "degenerate_triangles": 0,
+      "mesh_batches": 67,
+      "zones": [
+        "AssemblyLearningHall",
+        "BeginnerHall",
+        "Courtyard",
+        "Exterior",
+        "Ground",
+        "GroupStudy",
+        "LibraryReadingRoom",
+        "ReadingClassroom",
+        "Roof",
+        "ScriptArchive",
+        "TeacherOffice",
+        "WritingClassroom"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -14.525,
+          0.0,
+          -11.5
+        ],
+        "max": [
+          14.525,
+          5.39,
+          11.635
+        ],
+        "width_depth_height": [
+          29.05,
+          23.135,
+          5.39
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        29.0,
+        23.0
+      ],
+      "textures": 25,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 5497605,
+      "rooms": 10,
+      "collision_boxes": 190,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 8,
+      "actual_normal_mapped_materials": 8,
+      "actual_roughness_mapped_materials": 8,
+      "godot": "FACILITY_GODOT_QA id=BLD-000881_FP_PILOT meshes=67 boxes=190 reachable_grid=7593 rooms=10 checks=217 failures=0"
+    },
+    {
+      "id": "PBL-000109_FP_PILOT",
+      "bytes": 4154704,
+      "sha256": "f72081984aff0f97b499bff498d3d51ce47378a6f28b912bff31600bc0617a50",
+      "triangles": 37952,
+      "degenerate_triangles": 0,
+      "mesh_batches": 16,
+      "zones": [
+        "CropBeds",
+        "Exterior",
+        "Ground",
+        "Roof",
+        "Staging"
+      ],
+      "actual_bounds_y_up_m": {
+        "min": [
+          -3.65,
+          0.0,
+          -2.2
+        ],
+        "max": [
+          3.65,
+          2.892,
+          2.2
+        ],
+        "width_depth_height": [
+          7.3,
+          4.4,
+          2.892
+        ]
+      },
+      "original_nominal_width_depth_m": [
+        7.3,
+        4.4
+      ],
+      "textures": 14,
+      "texture_max_px": 512,
+      "embedded_texture_bytes": 2602894,
+      "rooms": 4,
+      "collision_boxes": 17,
+      "accessible_floors": [
+        0
+      ],
+      "licensed_pbr_materials": 4,
+      "actual_normal_mapped_materials": 4,
+      "actual_roughness_mapped_materials": 4,
+      "godot": "FACILITY_GODOT_QA id=PBL-000109_FP_PILOT meshes=16 boxes=17 reachable_grid=126 rooms=4 checks=38 failures=0"
+    }
+  ],
+  "visual_review": "Actual geometry and room views inspected. Clinic draped cloth, authentic shuttered L-plan, herb pots; school recessed civic entry, portico, pergola, chalkboard now supported on an opaque front wall; polytunnel curved film geometry and veined rounded leaves, explicit film collisions. Original IDs and gameplay preserved."
+}

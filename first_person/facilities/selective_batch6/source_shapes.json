@@ -1,0 +1,67 @@
+[
+  {
+    "id": "BLD-000811",
+    "path": "assets/qa/treatment_clinics_082_manifest.json",
+    "git_blob": "4a29964f254dbbf79b4f935b834caff88c67c443",
+    "source_shape": "Herbal care L-plan masonry/timber clinic and planted courtyard",
+    "record": {
+      "name": "Herbal Care Treatment Clinic",
+      "game_ready": {
+        "triangles": 1620,
+        "vertices": 3312,
+        "materials": 1,
+        "min_meters": [
+          -11,
+          0,
+          -9
+        ],
+        "max_meters": [
+          11,
+          4.778716564178467,
+          9
+        ],
+        "degenerate_triangles": 0,
+        "mesh_sha256": "cb3ef2666c1d0c5d7aacaf05de8fb0b1ef3456e1d7096bb68846745ceeaa58ce"
+      }
+    }
+  },
+  {
+    "id": "BLD-000881",
+    "path": "assets/qa/technical_schools_089_manifest.json",
+    "git_blob": "9b713fd21af1bff44bc2bbce9caebc54ca464948",
+    "source_shape": "Literacy tall civic hipped school with two perpendicular wings, courtyard and portico",
+    "record": {
+      "name": "Literacy Technical School",
+      "game_ready": {
+        "triangles": 1468,
+        "vertices": 2928,
+        "materials": 1,
+        "min_meters": [
+          -14.5,
+          0,
+          -11.5
+        ],
+        "max_meters": [
+          14.5,
+          6.224135398864746,
+          11.5
+        ],
+        "degenerate_triangles": 0,
+        "mesh_sha256": "6274a9461e53a3a13f7d3608538adc1a22354486fcd4c1fa1f74108214241da2"
+      }
+    }
+  },
+  {
+    "id": "PBL-000109",
+    "path": "assets/qa/priority_husbandry_005_manifest.json",
+    "git_blob": "8ecb08e0d26786f129235ad1bb17b90d88b5e1b3",
+    "source_shape": "Protected vegetable polytunnel",
+    "record": {
+      "name": "Protected vegetable polytunnel",
+      "nominal_width_depth_m": [
+        7.3,
+        4.4
+      ]
+    }
+  }
+]

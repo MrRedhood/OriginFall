@@ -560,6 +560,27 @@
       "variant": "FOD-000005_FP_OPEN_MASTER/R0/R1/R2",
       "scope": "CC0 scanned fused pot opened by welded rim and closed inner wall; original warm terracotta palette and real cavity independently validated; no production logic.",
       "evidence": "docs/first_person/verification/CLAY_POT_FP_QA_20261230.json"
+    },
+    "BLD-000811": {
+      "priority": 67,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000811_FP_PILOT",
+      "scope": "Herbal treatment clinic L-plan and planted courtyard, 10 reachable ground-level areas, original cloth and veined foliage, no healthcare operation.",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json"
+    },
+    "BLD-000881": {
+      "priority": 68,
+      "status": "candidate_verified_local",
+      "variant": "BLD-000881_FP_PILOT",
+      "scope": "Literacy school two-wing hipped architecture, recessed entry, open reading courtyard and 10 reachable areas; no classroom operation.",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json"
+    },
+    "PBL-000109": {
+      "priority": 69,
+      "status": "candidate_verified_local",
+      "variant": "PBL-000109_FP_PILOT",
+      "scope": "Protected polytunnel with curved transparent film, hoop supports, real leaf geometry, four reachable areas and actual collision bounds; no cultivation logic.",
+      "evidence": "docs/first_person/verification/FACILITY_BATCH6_QA_20261230.json"
     }
   }
 }
