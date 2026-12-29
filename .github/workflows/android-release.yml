@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/android-release.yml']
 permissions:
-  contents: read
+  contents: write
 
 env:
   NDK_REVISION: '28.2.13676358'
@@ -173,10 +173,16 @@ jobs:
           if grep -q application-debuggable badging.txt; then exit 1; fi
           for abi in arm64-v8a armeabi-v7a; do grep '^native-code:' badging.txt | grep -F "$abi"; done
           sha256sum "$apk" > SHA256SUMS.txt
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: OriginFall-signed-release
-          if-no-files-found: error
-          path: |
-            ${{ runner.temp }}/OriginFall-release.apk
-            ${{ runner.temp }}/SHA256SUMS.txt
+      - name: Publish verified APK directly to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          sha256sum -c SHA256SUMS.txt
+          tag="android-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" OriginFall-release.apk SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "OriginFall Android build $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
+            --notes "Download OriginFall-release.apk directly for ARM64 or ARMv7. Signed preview build from $GITHUB_SHA."
+          echo "[Download OriginFall-release.apk]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag/OriginFall-release.apk)" >> "$GITHUB_STEP_SUMMARY"
