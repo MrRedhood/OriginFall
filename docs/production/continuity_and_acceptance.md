@@ -61,3 +61,7 @@ Started [coding and independent CI run 55](https://github.com/MrRedhood/OriginFa
 ## 2026-12-30 • V2 link audit
 
 Added distinct grant and recipe counts plus building-to-family ownership verification in `world_generation/game/tests/verify_virtual_game_entry.gd`. Reports starter entries separately. Validate via the staged V2 entry test.
+
+## 2026-12-30 • Verified full V2 coverage
+
+[Run 58](https://github.com/MrRedhood/OriginFall/actions/runs/52702162247) passed 179/179. Full V2 has 39 unique family grants, 8 starter entries and 520 distinct linked recipes. Building gate ownership matched. Standard and slow live touch both passed 16/16 in run 55. That run subsequently failed downstream stock hints for PFS-000006 and PFS-000008.
