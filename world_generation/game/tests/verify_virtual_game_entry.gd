@@ -235,6 +235,18 @@ func run()->void:
 		root.push_input(event,false)
 		await process_frame
 	check(scene.build_catalog.group=="Food" and not scene.build_catalog.matches.is_empty(),"Food icon opens actual food/pasture buildings")
+	var browser=scene.build_catalog
+	browser.all_plans.button_pressed=true
+	browser.all_plans.pressed.emit()
+	browser.open_category("All")
+	var plan_ids:Array=browser.matches.map(func(d):return d.id)
+	check(plan_ids.size()==scene.workshop.construction.definitions().size() and scene.workshop.construction.definitions().all(func(d):return d.id in plan_ids),"All plans covers every construction definition")
+	var clinic_index:=plan_ids.find("BLD-910003")
+	if clinic_index>=0:browser._select(clinic_index)
+	check(clinic_index>=0 and browser.preview.disabled and browser.info.text.contains("Novice Medicine"),"Locked clinic has a named research requirement and cannot be placed")
+	browser.all_plans.button_pressed=false
+	browser.all_plans.pressed.emit()
+	browser.open_category("Food")
 	var plot_ids:Array=scene.build_catalog.matches.map(func(d):return d.id)
 	check(preload("res://game/scripts/livestock_plot_catalog.gd").IDS.all(func(id):return id not in plot_ids and not scene.workshop.construction.definition(id).is_empty()),"All twelve farm/pasture/paddock/barn types exist but locked blueprints stay hidden")
 	check(preload("res://game/ui/colony_art.gd").picture("PBL-000104")!=null and preload("res://game/ui/colony_art.gd").picture("PBL-000201")!=null,"Distinct procedural livestock cards")
