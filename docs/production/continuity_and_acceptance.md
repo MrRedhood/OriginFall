@@ -165,3 +165,9 @@ Extended verify_settler_pause_arrival.gd with a flat-world presentation fixture 
 ## 2026-12-30 • Android construction gate
 
 Android run 52713768517 staged 166 GLB packs (216,505,532 bytes) and stopped at verify_construction_tiles. Replaced the obsolete empty-barn operation assumption with separate completion and inactivity assertions. Added near/far renderer checks for all 15 supplemental adult packs.
+
+## 2026-12-30 • Android travel and animal verification
+
+[Android run 52714649159](https://github.com/MrRedhood/OriginFall/actions/runs/52714649159) passed all five jobs at acc95511. The temporary workflow trigger was restored in 85ac17c1. Export staged 166 packs (216,505,532 GLB bytes). All 21 adult domestic species have near and far rendering coverage.
+
+Four focused suites passed 3,411 checks with zero failures (40 construction, 3,120 wilderness, 15 settler travel/arrival, 236 virtual entry). Emulator smoke tests passed on API 24 and 30 x86_64, API 30 translated ARMv7 and API 35 translated ARM64. These covered game entry, campfire placement, citizens and map input. Travel used a flat Godot fixture. Physical Android travel and frame rate remain unverified.
