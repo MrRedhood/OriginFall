@@ -129,3 +129,7 @@ One queued rectangle, 1–6 cells per side. Available adults are filtered agains
 ## 2026-12-30 • Touch search selection
 
 The V2 Cultivation panel now selects wood, stone, seeds, crops, herbs or domestic animals. Tap or drag terrain for a 32–192 m rectangle, preview the footprint and confirm. Legacy direct buttons hidden in this world UI. Test coverage pending.
+
+## 2026-12-30 • Crew and selection checks
+
+Run 65 confirmed 30 idle adults, 8 branches and 8 cobbles. Corrected the save test to provide the scene-owned camera and regional population. Added coverage for six actions, real terrain tap, preview resize and cancellation. Expanded the distribution test for rare warm habitats.
