@@ -533,6 +533,7 @@ func _ready()->void:
 		var completed_day:int=int(living.ecology.tick)/21600 if living.ecology!=null else 0
 		return {"speed":living.game_speed,"day":completed_day,"message":living.message,"calendar_target":living.calendar_target,"calendar_pending":living.calendar_target>completed_day})
 	hud_layout.configure_observation(_frame_observation_snapshot)
+	hud_layout.configure_region_status(_visible_region_status)
 	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target)
 	hud_layout.configure_economy(_economy_view,_open_economy_target)
 	hud_layout.configure_stocks(func():
@@ -1296,6 +1297,22 @@ func _is_pack_mesh_name(nm:String)->bool:
 func _collect(n:Node,found:Dictionary)->void:
 	if n is MeshInstance3D and _is_pack_mesh_name(str(n.name)):found[str(n.name)]=n.mesh
 	for child in n.get_children():_collect(child,found)
+
+## Query five deterministic points only when the status card opens. No
+## hidden-region meshes, residents or economic resources are allocated.
+func _visible_region_status()->String:
+	if not _is_virtual_world() or virtual_regions==null:return ""
+	var gx:float=world.origin_chunk.x*World.CHUNK_M+target.x
+	var gz:float=world.origin_chunk.y*World.CHUNK_M+target.z
+	var address:Dictionary=VirtualCoordinates.from_meters(gx,gz,world.side_length_m)
+	if address.is_empty():return ""
+	var regional:Dictionary=world.region_summary(int(address.region_id),_current_game_day())
+	if regional.is_empty():return ""
+	var r:=Vector2i(int(regional.region_x),int(regional.region_z))
+	var ledger:Dictionary=virtual_regions.region_snapshot(r)
+	var authority:Dictionary=virtual_regions.metrics()
+	var history:="No registered regional population or economic balances." if ledger.is_empty() else "%d registered residents • %d resource balances"%( [int(ledger.get("population",0)),ledger.get("stocks",{}).size()] )
+	return "Region %d of %d • 10 × 10 km\n%s • mean elevation %.0f m • %.1f°C • rainfall %.1f mm/day\nTerrain/climate: five sampled locations, not full survey.\n%s\nRegional equation clock: day %d • %d recorded regions • %d coarse-owned • render window %d km."%[int(address.region_id)+1,int(authority.addressable_regions),regional.dominant_biome,float(regional.mean_elevation_m),float(regional.mean_temperature_c),float(regional.mean_rain_mm_day),history,int(authority.day),int(authority.regions),int(authority.coarse_regions),render_window_km]
 
 func _inspect_candidates()->Array:
 	var candidates:Array=[]

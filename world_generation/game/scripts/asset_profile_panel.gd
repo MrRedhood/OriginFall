@@ -123,6 +123,12 @@ static func profile_text(profile:Dictionary)->String:
 		var materials:PackedStringArray=[]
 		for name in plan.materials:materials.append("%s × %d"%[name,int(plan.materials[name])])
 		lines.append("Construction requirements (game units)\n%s\n%d person-hours • %s × %s m\n%s"%[", ".join(materials),int(plan.labor_hours),str(plan.width_m),str(plan.depth_m),str(plan.era)])
+		var rule:String=str(plan.get("site_rule","")).replace("_"," ")
+		_line(lines,"Verified building role",str(plan.get("role","")).replace("_"," "))
+		if not rule.is_empty():_line(lines,"Site requirements","%s • maximum slope %s°"%[rule,str(plan.get("max_slope_deg",0))])
+		if str(plan.get("role",""))=="shelter":_line(lines,"Housing capacity",str(plan.get("capacity",0))+" residents")
+		if not plan.get("techs",[]).is_empty():_line(lines,"Required knowledge",", ".join(plan.techs))
+		if not plan.get("workstation_tags",[]).is_empty():_line(lines,"Workstation capabilities",", ".join(plan.workstation_tags))
 		for stage in plan.stages:
 			var requirements:PackedStringArray=[]
 			for name in stage.materials:requirements.append("%s × %d"%[name,int(stage.materials[name])])

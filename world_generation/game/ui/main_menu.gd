@@ -55,7 +55,7 @@ func _build() -> void:
 	# Original restrained forest-to-slate gradient; no external game art.
 	var backdrop:=TextureRect.new()
 	var gradient:=Gradient.new()
-	gradient.colors=PackedColorArray([Color("#142723"),Color("#0c1519"),Color("#1a2927")])
+	gradient.colors=PackedColorArray([Color("#3b3427"),Color("#211f18"),Color("#353c2c")])
 	gradient.offsets=PackedFloat32Array([0.0,0.56,1.0])
 	var texture:=GradientTexture2D.new()
 	texture.gradient=gradient;texture.width=64;texture.height=64
@@ -177,7 +177,7 @@ func _button(text_value: String, target: Callable, node_name: String = "") -> Bu
 func _card(parent:Container=null,accent:bool=false) -> VBoxContainer:
 	var panel:=PanelContainer.new()
 	panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel",UI.box(Color("#172925") if accent else Color("#1b2a2c"),Color("#759484") if accent else UI.BORDER,14,18,14))
+	panel.add_theme_stylebox_override("panel",UI.box(Color("#353b2c") if accent else Color("#37332a"),Color("#b7a17c") if accent else UI.BORDER,14,18,14))
 	(body if parent==null else parent).add_child(panel)
 	var col:=VBoxContainer.new()
 	col.add_theme_constant_override("separation",10)

@@ -204,7 +204,7 @@ func handle_back()->bool:
 # On phones with little vertical space, a dependency drill-down uses a
 # full-window guide card instead of collapsing the central touch area.
 func wants_fullscreen_guide(available_physical_height:float)->bool:
-	return is_instance_valid(dependency) and dependency.visible and available_physical_height<360.0
+	return available_physical_height<360.0 and ((is_instance_valid(dependency) and dependency.visible) or (ready_ui and mode.selected==2))
 
 func set_mobile_touch_style(touch:float,font:int)->void:
 	if not ready_ui or _touch_style==Vector2(touch,font):return

@@ -83,6 +83,9 @@ func run()->void:
 	var region:=C.region(cm[0],cm[1])
 	var row:Dictionary=scene.virtual_regions.region_snapshot(region)
 	check(row.get("population",-1)==30 and row.get("stocks",{}).is_empty(),"actual regional camp population with no mirrored inventory")
+	scene.hud_layout._open_details()
+	check(scene.hud_layout._detail_text.text.contains("of 22500") and scene.hud_layout._detail_text.text.contains("30 registered residents") and scene.hud_layout._detail_text.text.contains("render window 12 km"),"Live region status with actual camp count and equation clock")
+	scene.hud_layout.close_details_if_open()
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		check(scene._virtual_citizen_art_ready,"V1 actual stage provides every approved citizen derivative")
 		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty(),60000),"30 individually rendered V1 citizens arrived")
@@ -116,6 +119,13 @@ func run()->void:
 				category.select(i);scene.recipe_book._filter();break
 		check(scene.recipe_book._filtered.size()==138,"Guide citizen category: all 138")
 		check(scene.recipe_book.open_asset_reference(picks[0].asset),"Exact resident appearance guide reference")
+		for screen_size in [Vector2i(640,320),Vector2i(1600,720)]:
+			root.size=screen_size
+			for frame in 8:await process_frame
+			var card_rect:Rect2=scene.recipe_book.get_global_rect()
+			check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(1).encloses(card_rect) and category.visible and category.size.y>=category.custom_minimum_size.y,"Asset guide fits safe screen "+str(screen_size))
+		root.size=Vector2i(960,600)
+		for frame in 8:await process_frame
 		scene.recipe_book.hide()
 		check(near.v1_enabled and near.individual_actors==30 and near.individual_close<=4 and near.individual_triangles<=4*2200+26*650,"actual close/normal citizen triangle budget")
 		scene.zoom=420.0;scene._camera_input_dirty=true;scene._flush_camera_input()
@@ -154,6 +164,7 @@ func run()->void:
 	var bounds:Array=scene.virtual_horizon.metrics().coarse_bounds_m
 	check(bounds[2]==C.SIDE_M and bounds[3]==C.SIDE_M and bounds[2]-bounds[0]==12000.0,"far boundary exactly physical world edge")
 	check(scene.workshop.camp.residents.size()==30 and scene.workshop.production.available("oak_branch")==54,"camera jump cannot grant or delete citizens or stock")
+	check(scene._visible_region_status().contains("No registered regional population"),"Distant untouched region shows actual absence, not invented stock")
 	scene._jump(chosen[0],chosen[1])
 	scene.set_render_window_km(12)
 	check(await wait_for(func():return scene.worker==null and scene.living.focus_job==null and scene.living.ready_for_life and scene.workshop.synchronized(scene._current_game_day()) and scene.virtual_horizon.resident.size()==36,60000),"settlement rehydrated in same game")

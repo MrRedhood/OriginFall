@@ -41,6 +41,7 @@ var _resume_speed_index:=2
 var _map:TextureRect
 var _cards:Dictionary={}
 var _pending:=false
+var _region_status_provider:Callable
 var _details:Control
 var _detail_text:RichTextLabel
 var _status_button:Button
@@ -126,11 +127,11 @@ func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,
 	for i in actions.size():
 		var action:Button=actions[i]
 		action.icon=art.icon(symbols[i])
-		var surface:=ThemeFactory.box(art.GOLD if i==0 else art.PAPER,Color("#458378"),24,6,2)
-		surface.shadow_size=3;surface.shadow_color=Color("#10272166")
+		var surface:=ThemeFactory.box(art.GOLD if i==0 else art.PAPER,Color("#9c8357"),24,6,2)
+		surface.shadow_size=3;surface.shadow_color=Color("#221c1266")
 		action.add_theme_stylebox_override("normal",surface)
 		for state in ["hover","pressed","focus","hover_pressed"]:
-			action.add_theme_stylebox_override(state,ThemeFactory.box(Color("#abdfc6"),art.SEA,24,6,2))
+			action.add_theme_stylebox_override(state,ThemeFactory.box(Color("#dbc79c"),art.SEA,24,6,2))
 		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
 			action.add_theme_color_override(state,art.INK)
 	_advance_button=_new_button("Advance","Advance","advance","WorldHUDAdvance",_open_calendar)
@@ -167,7 +168,7 @@ func _short_label(caption:String,color:Color,points:int)->Label:
 func _icon(key:String)->Texture2D:
 	if not ICONS.has(key):return null
 	if not _icons.has(key):
-		var svg:String="<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' color='#d6e9e1' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>"+ICONS[key]+"</svg>"
+		var svg:String="<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' color='#efe4cc' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>"+ICONS[key]+"</svg>"
 		var image:=Image.new()
 		if image.load_svg_from_string(svg)==OK:_icons[key]=ImageTexture.create_from_image(image)
 	return _icons.get(key)
@@ -183,8 +184,8 @@ func _band(node_name:String)->Panel:
 	var band:=Panel.new();band.name=node_name
 	# Empty band space is UI chrome, not an accidental terrain pan target.
 	band.mouse_filter=Control.MOUSE_FILTER_STOP
-	var style:=ThemeFactory.box(Color("#163837cc") if node_name=="WorldHUDDock" else Color("#123a39ed"),Color("#659589"),18,0,0)
-	style.shadow_color=Color("#060e12aa");style.shadow_size=5
+	var style:=ThemeFactory.box(Color("#383327ec") if node_name=="WorldHUDDock" else Color("#312d23ed"),Color("#ab9571"),18,0,0)
+	style.shadow_color=Color("#16120caa");style.shadow_size=5
 	band.add_theme_stylebox_override("panel",style);_root.add_child(band);_root.move_child(band,0);return band
 
 # Root-canvas modal cards share the same exact screen transform as the HUD.
@@ -193,10 +194,10 @@ func _band(node_name:String)->Panel:
 func _new_modal(caption:String,node_name:String)->Dictionary:
 	var overlay:=Control.new();overlay.name=node_name;overlay.mouse_filter=Control.MOUSE_FILTER_STOP;_root.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var shade:=ColorRect.new();shade.color=Color("#081112a8");shade.mouse_filter=Control.MOUSE_FILTER_STOP;overlay.add_child(shade);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shade:=ColorRect.new();shade.color=Color("#15120da8");shade.mouse_filter=Control.MOUSE_FILTER_STOP;overlay.add_child(shade);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var card:=PanelContainer.new();card.name="ModalCard";card.mouse_filter=Control.MOUSE_FILTER_STOP
-	var style:=ThemeFactory.box(Color("#192c2e"),Color("#729b88"),12,14,12)
-	style.shadow_color=Color("#050d12cf");style.shadow_size=8;card.add_theme_stylebox_override("panel",style);overlay.add_child(card);card.minimum_size_changed.connect(_queue_layout)
+	var style:=ThemeFactory.box(Color("#39352b"),Color("#b7a17c"),12,14,12)
+	style.shadow_color=Color("#1b160dcf");style.shadow_size=8;card.add_theme_stylebox_override("panel",style);overlay.add_child(card);card.minimum_size_changed.connect(_queue_layout)
 	var column:=VBoxContainer.new();column.add_theme_constant_override("separation",8);card.add_child(column)
 	var title:=Label.new();title.text=caption;title.add_theme_color_override("font_color",GOLD);title.add_theme_font_size_override("font_size",22);column.add_child(title);_dialog_titles.append(title)
 	_modal_cards[overlay]=card
@@ -292,7 +293,7 @@ func configure_stocks(provider:Callable)->void:
 	_stock_row.add_theme_constant_override("separation",GAP);_root.add_child(_stock_row);_stock_row.minimum_size_changed.connect(_queue_layout)
 	for id in STOCK_KEYS:
 		var card:=PanelContainer.new();card.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		card.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#223b39"),Color("#3e6258"),8,6,3));_stock_row.add_child(card)
+		card.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#423c30"),Color("#79664a"),8,6,3));_stock_row.add_child(card)
 		var column:=VBoxContainer.new();column.mouse_filter=Control.MOUSE_FILTER_IGNORE;column.add_theme_constant_override("separation",0);card.add_child(column)
 		var name_label:=Label.new();name_label.text=STOCK_KEYS[id];name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;name_label.clip_text=true
 		name_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;name_label.mouse_filter=Control.MOUSE_FILTER_IGNORE;name_label.add_theme_color_override("font_color",ThemeFactory.MUTED);column.add_child(name_label);_stock_names[id]=name_label
@@ -411,8 +412,14 @@ func register_card(card:Control,width:float)->void:
 	card.visibility_changed.connect(_queue_layout);card.minimum_size_changed.connect(_queue_layout);_queue_layout()
 	if card.has_signal("layout_requested"):card.layout_requested.connect(_queue_layout)
 
+func configure_region_status(provider:Callable)->void:
+	_region_status_provider=provider
+
 func _set_detail_text()->void:
 	_detail_text.text=_headline.text+"\n\n"+_life.text+"\n\n"+_work.text+"\n\n"+_clock_text.text
+	if _region_status_provider.is_valid():
+		var regional:String=str(_region_status_provider.call())
+		if not regional.is_empty():_detail_text.text+="\n\n"+regional
 	if not _stock_cells.is_empty():
 		_detail_text.text+="\n\nAvailable stock (game units)"
 		for id in STOCK_KEYS:

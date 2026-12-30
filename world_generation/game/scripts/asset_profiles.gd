@@ -178,7 +178,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 					totals[label]=int(totals.get(label,0))+quantity
 				hours+=int(stage.get("labor_hours",0))
 				stages.append({"name":stage.get("name",""),"materials":materials,"labor_hours":int(stage.get("labor_hours",0))})
-			p["construction_requirements"]={"materials":totals,"stages":stages,"labor_hours":hours,"width_m":built.get("width_m",0),"depth_m":built.get("depth_m",0),"era":built.get("era",""),"techs":built.get("techs",[])}
+			p["construction_requirements"]={"materials":totals,"stages":stages,"labor_hours":hours,"width_m":built.get("width_m",0),"depth_m":built.get("depth_m",0),"era":built.get("era",""),"techs":built.get("techs",[]),"role":built.get("role",""),"capacity":built.get("capacity",0),"workstation_tags":built.get("workstation_tags",[]),"site_rule":built.get("site_rule",""),"max_slope_deg":built.get("max_slope_deg",0)}
 	if asset_id.begins_with("BLD-") and not p.has("construction_requirements"):
 		p["construction_reference_only"]=true
 	return p
