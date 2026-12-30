@@ -29,6 +29,8 @@ const MAX_GAME_DAY:=40000000
 const ERA:="Stone Age"
 ## Preview-only basic handcraft knowledge; not a canonical research/founder rule.
 const TECHS=["stone_tools","wood.basic","wood.drying","stone.cut","stone.aggregate","fiber.prepare","fiber.rope","food.hearth"]
+const Tiles=preload("res://game/scripts/construction_tiles.gd")
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const Research=preload("res://game/scripts/settlement_research.gd")
 var research
 const Camp=preload("res://game/scripts/settler_camp.gd")
@@ -106,6 +108,7 @@ func configure(w,catalog_override=null)->bool:
 	# The V1 planar session opts into append-only exact housing variants.
 	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:
 		definitions=preload("res://game/scripts/v1_variant_catalog.gd").expand(definitions)
+	if Tiles.enabled(w):definitions=Plots.expand(definitions)
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -167,14 +170,14 @@ func _bind_site_clearance(ecology)->void:
 	# An invalid bounds manifest blocks placements but never disables unrelated resource gathering.
 	construction.require_site_clearance(Callable(site_clearance,"assess"))
 
-func clear_site_obstruction(ecology,definition_id:String,site_lat:float,site_lon:float,source_id:String,actor_lat:float,actor_lon:float,day:int,orientation_deg:Variant=0)->Dictionary:
+func clear_site_obstruction(ecology,definition_id:String,site_lat:float,site_lon:float,source_id:String,actor_lat:float,actor_lon:float,day:int,orientation_deg:Variant=0,plot_width:Variant=0,plot_depth:Variant=0)->Dictionary:
 	# The preview dispatcher supplies its trusted current player/viewpoint coordinates
 	# and game day. Never accept a caller-supplied fake candidate or inventory amount.
 	if not ensure_gathering(ecology) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):
 		return {"ok":false,"reason":"Wait for the authoritative plant and workshop boundary"}
 	if source_id.is_empty() or source_id.length()>160:
 		return {"ok":false,"reason":"Invalid obstruction identity"}
-	var site:Dictionary=construction.assess(definition_id,site_lat,site_lon,day,current_techs(),current_era(),orientation_deg)
+	var site:Dictionary=construction.assess(definition_id,site_lat,site_lon,day,current_techs(),current_era(),orientation_deg,"standard",plot_width,plot_depth)
 	if str(site.get("reason",""))!="vegetation_clearance_required":
 		return {"ok":false,"reason":"Current proposed site does not have an eligible clearance assessment; resolve other blockers first"}
 	for obstruction in site.get("vegetation",{}).get("obstructions",[]):
@@ -403,8 +406,13 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if cmd.get("action")=="place":
 		cmd["day"]=construction.current_day()
 		# Cultivation and construction share one footprint, never one another's stock.
-		var def:Dictionary=construction.definition(str(cmd.get("definition_id","")))
+		var def:Dictionary=construction.placement_definition(str(cmd.get("definition_id","")),cmd.get("plot_width",0),cmd.get("plot_depth",0))
 		var lat=cmd.get("lat");var lon=cmd.get("lon")
+		if not def.is_empty() and construction.tile_placement_enabled() and typeof(lat) in [TYPE_INT,TYPE_FLOAT] and typeof(lon) in [TYPE_INT,TYPE_FLOAT] and construction.valid_orientation(cmd.get("orientation_deg",0)):
+			var snapped:Dictionary=construction.snap_tile_site(str(cmd.get("definition_id","")),float(lat),float(lon),int(cmd.get("orientation_deg",0)),cmd.get("plot_width",0),cmd.get("plot_depth",0))
+			if not snapped.is_empty():
+				lat=snapped.lat;lon=snapped.lon
+				var dims:Dictionary=snapped.tiles;def.site_width_m=float(dims.width);def.site_depth_m=float(dims.depth)
 		if cultivation!=null and not def.is_empty() and typeof(lat) in [TYPE_INT,TYPE_FLOAT] and typeof(lon) in [TYPE_INT,TYPE_FLOAT]:
 			var occupied:String=cultivation.obstruction(float(lat),float(lon),construction._radius(def),expected_day)
 			if not occupied.is_empty():return {"ok":false,"reason":"Active cultivation plot "+occupied+" overlaps this construction"}
@@ -835,7 +843,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if next_construction.crew_capacity()!=Camp.PEOPLE.size():return {}
 		next_camp.update(next_construction,catalog,TECHS)
 		for record in next_construction.list_instances(true):
-			var def:Dictionary=next_construction.definition(record.definition_id)
+			var def:Dictionary=next_construction._record_definition(record)
 			var age:=Construction.ERA_ORDER.find(record.construction_era)
 			if age>next_camp.rank or age<Construction.ERA_ORDER.find(Camp.required(def,Construction.ERA_ORDER,world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2")) or record.created_day<Camp.DAYS[age]:return {}
 			if world.distance_m(record.lat,record.lon,next_camp.point[0],next_camp.point[1])<next_construction._radius(def)+1.5:return {}

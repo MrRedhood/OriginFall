@@ -178,7 +178,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 					totals[label]=int(totals.get(label,0))+quantity
 				hours+=int(stage.get("labor_hours",0))
 				stages.append({"name":stage.get("name",""),"materials":materials,"labor_hours":int(stage.get("labor_hours",0))})
-			p["construction_requirements"]={"materials":totals,"stages":stages,"labor_hours":hours,"width_m":built.get("width_m",0),"depth_m":built.get("depth_m",0),"era":built.get("era",""),"techs":built.get("techs",[]),"role":built.get("role",""),"capacity":built.get("capacity",0),"workstation_tags":built.get("workstation_tags",[]),"site_rule":built.get("site_rule",""),"max_slope_deg":built.get("max_slope_deg",0)}
+			p["construction_requirements"]={"materials":totals,"stages":stages,"labor_hours":hours,"width_m":built.get("width_m",0),"depth_m":built.get("depth_m",0),"site_width_m":built.get("site_width_m",built.get("width_m",0)),"site_depth_m":built.get("site_depth_m",built.get("depth_m",0)),"era":built.get("era",""),"techs":built.get("techs",[]),"role":built.get("role",""),"capacity":built.get("capacity",0),"workstation_tags":built.get("workstation_tags",[]),"site_rule":built.get("site_rule",""),"max_slope_deg":built.get("max_slope_deg",0)}
 	if is_instance_valid(construction_catalog) and construction_catalog.has_method("research_active") and construction_catalog.research_active() and p.has("construction_requirements"):
 		var family:String=construction_catalog.research_family(asset_id)
 		if not family.is_empty():p["research_family"]=family.replace("_"," ").capitalize()
@@ -189,6 +189,21 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		var boost:int=preload("res://game/scripts/settlement_research.gd").INSTITUTES.get(asset_id,0)
 		if boost>0:p["use"]=str(p.get("use",""))+" Operational institute: +"+str(boost)+"% education research speed. Only strongest institute counts; does not earn points itself."
 		if asset_id=="BLD-910003":p["use"]=str(p.get("use",""))+" The Novice Medicine family unlocks this starter clinic; actual construction is still required."
+	if p.has("construction_requirements") and is_instance_valid(construction_catalog) and construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled():
+		var req:Dictionary=p.construction_requirements
+		req["tile_footprint"]="%d × %d tiles"%[ceili(float(req.site_width_m)),ceili(float(req.site_depth_m))]
+		if preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(asset_id):
+			req["tile_footprint"]="10 × 10 to 200 × 200 tiles; drag to size"
+			p["status"]="Buildable variable enclosure: actual site, stock, crew and research rules apply."
+			p["use"]="Sized livestock infrastructure. Geometric capacity only; animal assignment and production are not implemented by this blueprint."
+			p["acquire"]="Build → Food. Hold and drag terrain, review site, confirm construction."
+	# Archive designs with documented dimensions get a reference footprint;
+	# no new gameplay authorization or guessed dimensions.
+	elif is_instance_valid(construction_catalog) and construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled():
+		var regex:=RegEx.new()
+		if regex.compile("(?i)footprint\\s+([0-9]+(?:\\.[0-9]+)?)\\s*[×x]\\s*([0-9]+(?:\\.[0-9]+)?)\\s*m")==OK:
+			var match_size:=regex.search(str(p.get("description","")))
+			if match_size!=null:p["reference_tile_footprint"]="%d × %d tiles (design reference only)"%[ceili(match_size.get_string(1).to_float()),ceili(match_size.get_string(2).to_float())]
 	if asset_id.begins_with("BLD-") and not p.has("construction_requirements"):
 		p["construction_reference_only"]=true
 	return p

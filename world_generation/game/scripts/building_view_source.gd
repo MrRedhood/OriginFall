@@ -3,6 +3,7 @@ extends RefCounted
 ## Local implementation of the version-1 read-only building view protocol.
 ## This is a projection, not a second simulation or resource ledger.
 const API_VERSION:=1
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MAX_VISIBLE:=48
 const MAX_DISTANCE_M:=2000.0
@@ -36,6 +37,7 @@ func visual_catalog()->Dictionary:
 			roles[k]=str(d.mesh_roles.get(k,""))
 		var entry:={"id":str(d.id),"pack_file":str(d.pack_file),"mesh_roles":roles,"state_mesh_proxy":bool(d.get("state_mesh_proxy",false))}
 		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true
+		if Plots.is_plot(str(d.id)):entry["procedural_plot"]=true
 		if d.has("archetype_id"):entry["archetype_id"]=str(d.archetype_id)
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}
@@ -69,6 +71,28 @@ func _surface_for_path(world,owner,r:Dictionary,budget:Array[int])->Dictionary:
 	if not Footpath.valid_surface(samples,route_id):return {"ok":false}
 	return {"ok":true,"pending":false,"samples":samples.duplicate(true)}
 
+func _surface_for_plot(world,owner,r:Dictionary,budget:Array[int])->Dictionary:
+	var id:=str(r.id)
+	var w:=int(r.plot_width);var d:=int(r.plot_depth)
+	var points:=Plots.perimeter_points(w,d)
+	var identity:=[r.lat,r.lon,r.height_m,r.orientation_deg,w,d,r.definition_id,"livestock_plot"]
+	var state:Dictionary=_path_surface_cache.get(id,{})
+	if state.get("identity")!=identity:state={"identity":identity,"samples":[]}
+	var samples:Array=state.samples
+	var amount:=mini(points.size()-samples.size(),budget[0])
+	for i in amount:
+		var v:Vector2=points[samples.size()].rotated(deg_to_rad(float(r.orientation_deg)))
+		var geo:Array=world.geodesic(float(r.lat),float(r.lon),v.x,-v.y)
+		var h:float=float(world.sample(geo[0],geo[1],int(owner.current_day())).get("height",INF))-float(r.height_m)
+		if not is_finite(h) or absf(h)>1000:return {"ok":false}
+		samples.append(h)
+	budget[0]-=amount
+	if samples.is_empty():return {"ok":true,"pending":true}
+	_path_surface_lru.erase(id);_path_surface_lru.append(id);_path_surface_cache[id]=state
+	while _path_surface_lru.size()>PATH_SURFACE_CACHE_LIMIT:_path_surface_cache.erase(_path_surface_lru.pop_front())
+	if samples.size()!=points.size():return {"ok":true,"pending":true}
+	return {"ok":true,"pending":false,"samples":samples.duplicate(true)}
+
 func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictionary:
 	var world=_world_ref.get_ref() if _world_ref!=null else null
 	var owner=_owner_ref.get_ref() if _owner_ref!=null else null
@@ -79,6 +103,12 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 	for r in owner.building_view_nearest(lat,lon,max_distance_m,limit):
 		var xy:Array=world.local_xy(float(r.lat),float(r.lon))
 		var row:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"orientation_deg":int(r.get("orientation_deg",0)),"distance_m":float(r.distance_m),"position":[float(xy[0]),float(r.height_m)-float(world.anchor_height),float(xy[1])]}
+		if Plots.is_plot(str(row.definition_id)):
+			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
+			var projection:=_surface_for_plot(world,owner,r,work_budget)
+			if not projection.ok:return {"ok":false,"reason":"plot_surface_unavailable"}
+			if projection.pending:pending_routes+=1;continue
+			row["plot_surface"]=projection.samples
 		if Footpath.is_route(str(row.definition_id)):
 			var projection:=_surface_for_path(world,owner,r,work_budget)
 			if not projection.ok:return {"ok":false,"reason":"path_surface_unavailable"}

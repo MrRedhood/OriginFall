@@ -2,6 +2,7 @@ extends Node3D
 ## One render-only footprint projected from a *current authoritative site quote*.
 ## No building instance, collision, placement rights or stock changes.
 const MAX_SIDE_M:=2000.0
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const COLORS:={"suitable":Color("#8ce3ae"),"conditional":Color("#ffd081"),"prohibited":Color("#ff9185"),"pending":Color("#b6c8d8")}
 var marker:MeshInstance3D
@@ -161,23 +162,29 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 	ghost.material_override.albedo_color=Color(tint,.56)
 	ghost.position=_at(world,quote.lat,quote.lon,Vector2.ZERO,day)-Vector3.UP*.16
 	ghost.rotation.y=-deg_to_rad(float(quote.orientation_deg))
-	if Art.SURVEY_MESH.has(id):
+	if Plots.is_plot(id) and Plots.valid_size(quote.get("plot_width"),quote.get("plot_depth")):
+		if not bool(quote.get("dragging",false)):ghost.mesh=Plots.mesh(id,int(quote.plot_width),int(quote.plot_depth));ghost.show()
+	elif Art.SURVEY_MESH.has(id):
 		ghost.mesh=Art.SURVEY_MESH[id];ghost.show()
 	else:
 		_requested=id;_until_ms=Time.get_ticks_msec()+10000;set_process(true)
 	# Interpolate across the perimeter samples already used by the outline.
 	# No extra terrain reads for each individual grid line.
 	var lines:=ImmediateMesh.new()
-	lines.surface_begin(Mesh.PRIMITIVE_LINES)
+	var started:=false
 	for axis in 2:
-		var count:=clampi(ceili(float(quote.width_m if axis==0 else quote.depth_m)),2,16)
-		for i in range(1,count):
+		var count:=maxi(1,ceili(float(quote.width_m if axis==0 else quote.depth_m)))
+		var stride:=maxi(1,ceili(count/40.0)) if quote.get("tile_grid",false) else maxi(1,ceili(count/16.0))
+		for i in range(stride,count,stride):
+			if not started:lines.surface_begin(Mesh.PRIMITIVE_LINES);started=true
 			var t:=float(i)/count
 			var j:=axis*2
 			lines.surface_add_vertex(points[j].lerp(points[j+2],t))
 			lines.surface_add_vertex(points[(j+6)%8].lerp(points[j+4],t))
-	lines.surface_end()
-	grid.material_override.albedo_color=Color(tint,.82);grid.mesh=lines;grid.show()
+	if started:
+		lines.surface_end()
+		grid.material_override.albedo_color=Color(tint,.82);grid.mesh=lines;grid.show()
+	else:grid.hide()
 	var radius:=int(Art.RANGES.get(id,0))
 	if radius==0:return
 	var band:=ImmediateMesh.new()

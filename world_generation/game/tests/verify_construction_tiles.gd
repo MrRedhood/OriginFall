@@ -1,0 +1,77 @@
+extends "res://game/tests/verify_construction.gd"
+const Tiles=preload("res://game/scripts/construction_tiles.gd")
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+class TileWorld extends FixtureWorld:
+	var side_length_m:=1500000
+	func virtual_contract()->String:return "originfall.virtual_square.v2"
+	func global_meters(lat:float,lon:float)->Array:return [lon*radius+750000,750000-lat*radius]
+	func from_global_meters(x:float,z:float)->Array:return [(750000-z)/radius,(x-750000)/radius]
+	func geodesic(lat:float,lon:float,east:float,north:float)->Array:return [lat+north/radius,lon+east/radius]
+func run()->void:
+	catalog=Catalog.new();check(catalog.valid,"Actual stock catalog")
+	def_data=Plots.expand(JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json")))
+	var w:=TileWorld.new();var p=Production.new(catalog);var owner=make(w,p,0,2)
+	var a:Array=w.from_global_meters(750000.2,750000.3)
+	var b:Array=w.from_global_meters(750013.2,750021.9)
+	var drag:=Tiles.drag(w,a,b)
+	check(drag.width==14 and drag.depth==22,"Drag covers exact inclusive integer tiles")
+	check(Tiles.drag(w,a,a).width==10 and Tiles.drag(w,a,a).depth==10,"Minimum 10 × 10")
+	var far:Array=w.from_global_meters(751000,751000)
+	check(Tiles.drag(w,a,far).width==200 and Tiles.drag(w,a,far).depth==200,"Maximum 200 × 200")
+	check(Tiles.drag(w,b,a).width==14 and Tiles.drag(w,b,a).depth==22,"Reverse drag stable")
+	var q:Dictionary=owner.assess("BLD-000001",a[0],a[1],0)
+	check(q.ok and int(q.tiles.width)==ceili(owner.definition("BLD-000001").site_width_m),"Fixed building uses ceiling footprint")
+	var rotated:Dictionary=owner.assess("BLD-000001",a[0],a[1],0,[],"Stone Age",90)
+	check(rotated.tiles.width==q.tiles.depth and rotated.tiles.depth==q.tiles.width,"Cardinal rotation swaps dimensions")
+	var near_edge:Array=w.from_global_meters(0.1,0.1)
+	check(not owner.assess("BLD-000001",near_edge[0],near_edge[1],0).ok,"World edge refuses partial footprint")
+	var p1:Dictionary=owner.place("BLD-000001",a[0],a[1],0)
+	check(p1.ok and p1.instance.tiles==q.tiles,"Actual placement persists snapped footprint")
+	var adjacent:Array=w.from_global_meters(q.tiles.x+q.tiles.width+q.tiles.width/2.0,q.tiles.z+q.tiles.depth/2.0)
+	check(owner.place("BLD-000001",adjacent[0],adjacent[1],0).ok,"Touching integer plots allowed, no wasted circular gaps")
+	check(not owner.place("BLD-000001",a[0],a[1],0).ok,"Occupied cells cannot overlap")
+	var site:Array=w.from_global_meters(750100,750100)
+	var small:=Plots.definition(Plots.PASTURE,10,10);var big:=Plots.definition(Plots.PASTURE,200,200)
+	check(big.stages[0].materials.oak_branch>small.stages[0].materials.oak_branch and big.capacity>small.capacity,"Variable sizes scale actual materials and planning capacity")
+	check(not owner.assess(Plots.PASTURE,site[0],site[1],0,["wood.basic"],"Neolithic",0,"standard",9,10).ok,"Reject minimum bypass")
+	check(not owner.assess(Plots.PASTURE,site[0],site[1],0,["wood.basic"],"Neolithic",0,"standard",200,201).ok,"Reject maximum bypass")
+	check(not owner.assess(Plots.PASTURE,site[0],site[1],0,["wood.basic"],"Stone Age",0,"standard",10,10).ok,"Actual era gate")
+	w.submerged=true
+	check(not owner.assess(Plots.BARN,site[0],site[1],0,["wood.basic"],"Neolithic",0,"standard",10,10).ok,"No submerged barn")
+	w.submerged=false
+	var def:=Plots.definition(Plots.BARN,12,17)
+	add_materials(p,def,"barn")
+	var built:Dictionary=owner.place(Plots.BARN,site[0],site[1],0,["wood.basic"],false,"Neolithic",0,"standard",12,17)
+	check(built.ok and built.instance.tiles.width==12 and built.instance.tiles.depth==17,"Real variable-size barn placement")
+	if not built.ok:printerr(built);quit(1);return
+	var id:String=built.instance.id
+	owner.set_crew(p1.instance.id,0)
+	for record in owner.list_instances():
+		if record.id!=id:owner.set_crew(record.id,0)
+	check(owner.set_crew(id,2).ok,"Actual construction crew")
+	check(advance(owner,60,256) and owner.is_operational(id),"Real scaled construction completes")
+	check(p.reservation("build:"+id+":stage:1").requirements==def.stages[1].materials,"Actual scaled materials consumed exactly once")
+	var saved:Dictionary=JSON.parse_string(JSON.stringify(owner.snapshot()));var stock:Dictionary=JSON.parse_string(JSON.stringify(p.snapshot()))
+	var p2=Production.new(catalog);check(p2.restore(stock),"Stock ownership restore")
+	var restored=make(w,p2)
+	check(restored.restore(saved),"Tile schema restore")
+	check(JSON.stringify(restored.snapshot())==JSON.stringify(owner.snapshot()),"Exact snapped rectangles and dimensions survive")
+	var bad:=saved.duplicate(true);bad.buildings[-1].plot_width=13
+	check(not restored.restore(bad),"Tampered plot dimensions rejected")
+	var source=preload("res://game/scripts/building_view_source.gd").new()
+	check(source.configure(w,owner),"Read-only plot source binds to actual owner")
+	var visual:Dictionary=source.render_snapshot(site[0],site[1],40.0,4)
+	check(visual.ok and visual.rows.size()==1 and visual.rows[0].plot_width==12 and Plots.valid_surface(visual.rows[0].plot_surface,12,17),"Actual plot projection includes exact size and terrain perimeter")
+	var presentation:=PresenterScript.new();root.add_child(presentation)
+	check(presentation.bind(w,owner),"Presenter binds procedural plot without loading a new asset pack")
+	var shown:Dictionary=presentation.refresh(site[0],site[1],40.0)
+	check(shown.ok and shown.visible==1 and presentation.view_snapshot().meshes.has(id),"Actual completed barn mesh rendered")
+	presentation.queue_free()
+	var huge_site:Array=w.from_global_meters(751000,751000)
+	var huge:Dictionary=owner.place(Plots.PASTURE,huge_site[0],huge_site[1],60,["wood.basic"],false,"Neolithic",0,"standard",200,200)
+	check(huge.ok and huge.instance.tiles.width==200 and huge.instance.tiles.depth==200,"Maximum 40,000-cell plot is an actual single construction record")
+	check(owner.instance_count(true)==4,"Sparse rectangles use one record each")
+	var m:=Plots.mesh(Plots.BARN,200,200)
+	check(m!=null and m.get_aabb().size.x<=200.1 and m.get_aabb().size.z<=200.1 and m.surface_get_array_len(0)<4000,"Bounded procedural barn exterior mesh")
+	print("CITY_CONSTRUCTION_TILES_QA checks=",tested," failures=",failed)
+	quit(1 if failed else 0)

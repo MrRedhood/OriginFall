@@ -31,6 +31,7 @@ var tier_work:Dictionary={"starter":0,"elementary":0,"high":0,"university":0}
 func _family(name:String,role:String,tech:String="")->String:
 	var s:=(name+" "+tech).to_lower()
 	if role=="shelter" or s.contains("housing"):return "housing"
+	if role=="livestock":return "food"
 	if role=="water" or s.contains("water"):return "water"
 	if role in ["road","path"] or s.contains("transport") or s.contains("road"):return "transport"
 	if role=="storage" or s.contains("storage"):return "storage"

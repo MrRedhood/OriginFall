@@ -5,6 +5,9 @@ extends RefCounted
 const SCHEMA := 1 # catalog and command schema
 const SAVE_SCHEMA := 3 # cardinal orientation, exact signed decimal seed
 const MATERIAL_PLAN_SAVE_SCHEMA := 4 # only used if an explicit alternative exists
+const TILE_SAVE_SCHEMA:=5
+const Tiles=preload("res://game/scripts/construction_tiles.gd")
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
@@ -45,13 +48,13 @@ func resident_sites()->Array:
 	var sites:Array=[]
 	for r in _records.values():
 		if r.status in ["planned","building","repairing"]:
-			var radius:=_radius(_defs[r.definition_id])+.85
+			var radius:=_radius(_record_definition(r))+.85
 			for i in int(r.crew):sites.append({"point":[r.lat,r.lon],"radius":radius})
 	for jid in _stock.active_jobs():
 		var job:Dictionary=_stock.job(jid)
 		var b:Dictionary=_records.get(job.station_instance,{})
 		if not b.is_empty() and is_operational(b.id):
-			var radius:=_radius(_defs[b.definition_id])+.85
+			var radius:=_radius(_record_definition(b))+.85
 			for i in int(job.workers):sites.append({"point":[b.lat,b.lon],"radius":radius})
 	return sites
 
@@ -179,7 +182,7 @@ func vegetation_occupation(lat:float,lon:float,radius:float)->String:
 				var key:=c+Vector3i(x,y,z)
 				for id in _occupied_cells.get(key,{}):
 					var row:Dictionary=_records[id]
-					var def:Dictionary=_defs[row.definition_id]
+					var def:Dictionary=_record_definition(row)
 					var dist:float=_world.distance_m(row.lat,row.lon,lat,lon)
 					if dist>_radius(def)+radius:continue
 					var dl:=fposmod(lon-float(row.lon)+PI,TAU)-PI
@@ -187,8 +190,9 @@ func vegetation_occupation(lat:float,lon:float,radius:float)->String:
 					var quarter_turn:bool=int(row.orientation_deg) in [90,270]
 					var half_width:float=float(def.site_depth_m if quarter_turn else def.site_width_m)/2.0
 					var half_depth:float=float(def.site_width_m if quarter_turn else def.site_depth_m)/2.0
-					var dx:=maxf(0.0,absf(dist*sin(bearing))-half_width)
-					var dz:=maxf(0.0,absf(dist*cos(bearing))-half_depth)
+					var offset:=_site_offset(float(row.lat),float(row.lon),lat,lon) if Tiles.enabled(_world) else Vector2(dist*sin(bearing),dist*cos(bearing))
+					var dx:=maxf(0.0,absf(offset.x)-half_width)
+					var dz:=maxf(0.0,absf(offset.y)-half_depth)
 					if dx*dx+dz*dz<=radius*radius and (blocker.is_empty() or str(id)<blocker):blocker=str(id)
 	return blocker
 
@@ -219,7 +223,9 @@ func _valid_def(r:Dictionary,production)->bool:
 	if Footpath.is_route(id):
 		# Only exact allowlisted terrain-following routes can omit a runtime GLB.
 		if r!=Footpath.definition_for(id):return false
-	elif bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif Plots.is_plot(id):
+		if r!=Plots.definition(id):return false
+	elif bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -239,6 +245,32 @@ func definitions()->Array:
 func definition(id:String)->Dictionary:
 	return _defs.get(id,{}).duplicate(true)
 
+func tile_placement_enabled()->bool:return Tiles.enabled(_world)
+func tile_footprint(id:String,orientation:int=0)->Vector2i:
+	if not _defs.has(id):return Vector2i.ZERO
+	return Tiles.dimensions(_defs[id],orientation)
+func placement_definition(id:String,w:Variant=0,d:Variant=0)->Dictionary:
+	if not _defs.has(id):return {}
+	if Plots.is_plot(id):
+		if not tile_placement_enabled() or not Plots.valid_size(w,d):return {}
+		return Plots.definition(id,int(w),int(d))
+	if w!=0 or d!=0:return {}
+	return _defs[id].duplicate(true)
+func _record_definition(r:Dictionary)->Dictionary:
+	var d:Dictionary=_defs[r.definition_id]
+	if Plots.is_plot(str(r.definition_id)):
+		d=Plots.definition(str(r.definition_id),int(r.get("plot_width",10)),int(r.get("plot_depth",10)))
+	if r.has("tiles"):
+		d=d.duplicate(true)
+		var quarter:bool=int(r.orientation_deg) in [90,270]
+		d.site_width_m=float(r.tiles.depth if quarter else r.tiles.width)
+		d.site_depth_m=float(r.tiles.width if quarter else r.tiles.depth)
+	return d
+func snap_tile_site(id:String,lat:float,lon:float,orientation:int,w:Variant=0,d:Variant=0)->Dictionary:
+	var def:=placement_definition(id,w,d)
+	if not tile_placement_enabled() or def.is_empty():return {}
+	return Tiles.snap(_world,lat,lon,Tiles.dimensions(def,orientation))
+func tile_drag(a:Array,b:Array)->Dictionary:return Tiles.drag(_world,a,b)
 func current_day()->int:return _day
 func crew_capacity()->int:return _crew_total
 func pending_work()->bool:
@@ -263,6 +295,9 @@ func _site_dimensions(d:Dictionary,orientation_deg:int)->Array:
 ## Metric tangent-plane offset in east/north metres. The distance authority
 ## remains the existing world; the bearing handles date line/polar geography.
 func _site_offset(lat:float,lon:float,other_lat:float,other_lon:float)->Vector2:
+	if Tiles.enabled(_world):
+		var p:Array=_world.global_meters(lat,lon);var q:Array=_world.global_meters(other_lat,other_lon)
+		return Vector2(q[0]-p[0],p[1]-q[1])
 	var dist:float=_world.distance_m(lat,lon,other_lat,other_lon)
 	var dl:=fposmod(other_lon-lon+PI,TAU)-PI
 	var bearing:=atan2(sin(dl)*cos(other_lat),cos(lat)*sin(other_lat)-sin(lat)*cos(other_lat)*cos(dl))
@@ -275,9 +310,10 @@ func _path_half(orientation:int,id:String=Footpath.ID)->Vector2:
 func _sites_overlap(a:Dictionary,b:Dictionary)->bool:
 	# All existing building/building pair rules retain the exact conservative
 	# circle test and the same one distance_m call as the previous owner.
+	if a.has("tiles") and b.has("tiles"):return Tiles.overlaps(a.tiles,b.tiles)
 	var ap:bool=Footpath.is_route(str(a.definition_id));var bp:bool=Footpath.is_route(str(b.definition_id))
 	if not ap and not bp:
-		return float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_defs[a.definition_id])+_radius(_defs[b.definition_id])+1.0
+		return float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_record_definition(a))+_radius(_record_definition(b))+1.0
 	if ap and bp:
 		var offset:=_site_offset(float(a.lat),float(a.lon),float(b.lat),float(b.lon)).abs()
 		var boundary:=_path_half(int(a.orientation_deg),str(a.definition_id))+_path_half(int(b.orientation_deg),str(b.definition_id))
@@ -289,7 +325,7 @@ func _sites_overlap(a:Dictionary,b:Dictionary)->bool:
 	var offset:=_site_offset(float(path.lat),float(path.lon),float(building.lat),float(building.lon)).abs()
 	var half:=_path_half(int(path.orientation_deg),str(path.definition_id))
 	var dx:=maxf(0.0,offset.x-half.x);var dz:=maxf(0.0,offset.y-half.y)
-	var radius:=_radius(_defs[building.definition_id])+1.0
+	var radius:=_radius(_record_definition(building))+1.0
 	return dx*dx+dz*dz<radius*radius
 
 func _paths_touch(a:Dictionary,b:Dictionary)->bool:
@@ -391,16 +427,24 @@ func construction_material_options(definition_id:String)->Array[Dictionary]:
 func _stage_materials(record:Dictionary,definition:Dictionary,index:int)->Dictionary:
 	return MaterialPlans.requirements(definition,str(record.get("material_plan",MaterialPlans.STANDARD)),index)
 
-func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD)->Dictionary:
-	return _assess_excluding(definition_id,lat,lon,day,techs,era,orientation_deg,material_plan,"")
+func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD,plot_width:Variant=0,plot_depth:Variant=0)->Dictionary:
+	return _assess_excluding(definition_id,lat,lon,day,techs,era,orientation_deg,material_plan,"",plot_width,plot_depth)
 
 # Public placement never accepts an exclusion. Only the in-place appearance
 # transaction can bypass collision with its *own* identical reserved plot.
-func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Array,era:String,orientation_deg:Variant,material_plan:String,ignored_instance_id:String)->Dictionary:
+func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Array,era:String,orientation_deg:Variant,material_plan:String,ignored_instance_id:String,plot_width:Variant=0,plot_depth:Variant=0)->Dictionary:
 	if not valid_orientation(orientation_deg):return _result(false,"invalid_orientation",{"result":"prohibited","blockers":["invalid_orientation"]})
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
 		return _result(false,"invalid_definition_or_location",{"result":"prohibited","blockers":["invalid_definition_or_location"]})
-	var d:Dictionary=_defs[definition_id]
+	var d:Dictionary=placement_definition(definition_id,plot_width,plot_depth)
+	if d.is_empty():return _result(false,"invalid_plot_dimensions",{"result":"prohibited","blockers":["Livestock plots require integer sides from 10 to 200 tiles"]})
+	var tile:Dictionary={}
+	if Tiles.enabled(_world) and (ignored_instance_id.is_empty() or _records.get(ignored_instance_id,{}).has("tiles")):
+		var snapped:=Tiles.snap(_world,lat,lon,Tiles.dimensions(d,int(orientation_deg)))
+		if snapped.is_empty():return _result(false,"outside_tile_map",{"result":"prohibited","blockers":["Footprint extends outside world"]})
+		lat=snapped.lat;lon=snapped.lon;tile=snapped.tiles
+		var quarter:bool=int(orientation_deg) in [90,270]
+		d.site_width_m=float(tile.depth if quarter else tile.width);d.site_depth_m=float(tile.width if quarter else tile.depth)
 	var selected_plan:Dictionary={}
 	var first_materials:Dictionary=d.stages[0].materials
 	if material_plan!=MaterialPlans.STANDARD:
@@ -409,7 +453,7 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 		first_materials=selected_plan.stages[0].materials
 	var dims:=_site_dimensions(d,int(orientation_deg))
 	var radius:=_radius(d)
-	var site:Dictionary=Footpath.assess_site(_world,lat,lon,int(orientation_deg),day,definition_id) if Footpath.is_route(definition_id) else _world.assess_site(lat,lon,radius*2.0,day)
+	var site:Dictionary=Footpath.assess_site(_world,lat,lon,int(orientation_deg),day,definition_id) if Footpath.is_route(definition_id) else (_plot_site(lat,lon,float(dims[0]),float(dims[1]),day) if Plots.is_plot(definition_id) else _world.assess_site(lat,lon,radius*2.0,day))
 	var sample:Dictionary=_world.sample(lat,lon,day)
 	var blockers:Array[String]=[]
 	var cautions:Array[String]=[]
@@ -461,6 +505,8 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 		if h not in cautions:cautions.append(h)
 	if str(site.get("result","suitable"))=="conditional" and cautions.is_empty():cautions.append("terrain hazard assessment is conditional")
 	var candidate:={"definition_id":definition_id,"lat":lat,"lon":lon,"orientation_deg":int(orientation_deg)}
+	if not tile.is_empty():candidate["tiles"]=tile
+	if Plots.is_plot(definition_id):candidate["plot_width"]=int(plot_width);candidate["plot_depth"]=int(plot_depth)
 	for k in _overlap_candidates(lat,lon,_occupied_cells,_records):
 		if k==ignored_instance_id:continue
 		var a:Dictionary=_records[k]
@@ -469,6 +515,8 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 			blockers.append("overlaps "+str(a.id));break
 	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
 	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(first_materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule,"orientation_deg":int(orientation_deg),"site_width_m":float(dims[0]),"site_depth_m":float(dims[1])}
+	if not tile.is_empty():
+		result["tiles"]=tile;result["lat"]=lat;result["lon"]=lon
 	if material_plan!=MaterialPlans.STANDARD:
 		result["material_plan"]=material_plan
 		result["material_plan_name"]=selected_plan.name
@@ -497,6 +545,24 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 				return _result(false,"vegetation_clearance_required",result)
 	return _result(decision!="prohibited","site_prohibited" if decision=="prohibited" else "",result)
 
+func _plot_site(lat:float,lon:float,w:float,d:float,day:int)->Dictionary:
+	var center:Dictionary=_world.sample(lat,lon,day)
+	var nx:=maxi(1,ceili(w/10.0));var nz:=maxi(1,ceili(d/10.0))
+	var wet:bool=center.get("water","none")!="none";var slope:=0.0;var moisture:=float(center.get("soil_moisture",center.get("moisture",.5)))
+	var prior:Array=[]
+	for z in range(nz+1):
+		var row:Array=[]
+		for x in range(nx+1):
+			var geo:Array=_world.geodesic(lat,lon,(float(x)/nx-.5)*w,(float(z)/nz-.5)*d)
+			var sample:Dictionary=_world.sample(geo[0],geo[1],day)
+			var height:float=float(sample.get("height",INF))
+			wet=wet or sample.get("water","none")!="none" or not is_finite(height)
+			moisture=maxf(moisture,float(sample.get("soil_moisture",sample.get("moisture",.5))))
+			if x>0:slope=maxf(slope,rad_to_deg(atan2(absf(height-float(row[-1])),w/nx)))
+			if z>0:slope=maxf(slope,rad_to_deg(atan2(absf(height-float(prior[x])),d/nz)))
+			row.append(height)
+		prior=row
+	return {"result":"prohibited" if wet else "suitable","submerged":wet,"slope_degrees":slope,"max_moisture":moisture,"soil":center.get("soil_type","unknown"),"landform":center.get("landform","terrain"),"water_distance_m":center.get("freshwater_distance_m",INF),"hazards":center.get("hazards",[])}
 func _sum_crew(except_id:String="")->int:
 	var n:=0
 	if _stock.has_method("active_jobs"):
@@ -507,18 +573,20 @@ func _sum_crew(except_id:String="")->int:
 		if k!=except_id and _records[k].status in ["planned","building","repairing"]:n+=int(_records[k].crew)
 	return n
 
-func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD)->Dictionary:
+func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD,plot_width:Variant=0,plot_depth:Variant=0)->Dictionary:
 	if pending_work() or day!=_day:return _result(false,"clock_busy_or_day_mismatch")
 	if not _valid_techs(techs):return _result(false,"invalid_technology_list")
 	if _records.size()>=MAX_INSTANCES:return _result(false,"building_record_capacity")
-	var s:=assess(definition_id,lat,lon,day,techs,era,orientation_deg,material_plan)
+	var s:=assess(definition_id,lat,lon,day,techs,era,orientation_deg,material_plan,plot_width,plot_depth)
 	if not s.ok:return s
 	if s.result=="conditional" and not accept_conditional:return _result(false,"conditional_site_requires_confirmation",{"assessment":s})
 	_serial+=1
 	var id:="BUILD-%08d"%_serial
-	var d:Dictionary=_defs[definition_id]
+	if s.has("tiles"):lat=s.lat;lon=s.lon
 	_records[id]={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":_day,"last_day":_day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","orientation_deg":int(orientation_deg),"accepted_techs":techs.duplicate(),"construction_era":era}
 	if material_plan!=MaterialPlans.STANDARD:_records[id]["material_plan"]=material_plan
+	if s.has("tiles"):_records[id]["tiles"]=s.tiles.duplicate(true)
+	if Plots.is_plot(definition_id):_records[id]["plot_width"]=int(plot_width);_records[id]["plot_depth"]=int(plot_depth)
 	_index_occupation(id)
 	return _result(true,"",{"instance":get_instance(id),"assessment":s})
 
@@ -556,6 +624,7 @@ func _building_view_row(r:Dictionary)->Dictionary:
 	var out:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m),"orientation_deg":int(r.orientation_deg)}
 	# Road projection caches the immutable surveyed construction-day roadbed.
 	if r.definition_id==Footpath.ROAD_ID:out["created_day"]=int(r.created_day)
+	if Plots.is_plot(str(r.definition_id)):out["plot_width"]=int(r.plot_width);out["plot_depth"]=int(r.plot_depth)
 	return out
 
 func building_view_rows()->Array:
@@ -685,7 +754,7 @@ func cancel(id:String)->Dictionary:
 	if pending_work() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
 	var r:Dictionary=_records[id]
 	if r.status not in ["planned","building"]:return _result(false,"cannot_cancel_completed_building_or_repair")
-	var d:Dictionary=_defs[r.definition_id]
+	var d:Dictionary=_record_definition(r)
 	var receipt_status:=""
 	if not str(r.receipt).is_empty():
 		var req:Dictionary=_stage_materials(r,d,int(r.stage_index))
@@ -776,7 +845,7 @@ func _work_day(r:Dictionary,day:int)->void:
 	if r.status=="cancelled":return
 	if int(r.last_day)>=day:return
 	r.last_day=day
-	var d:Dictionary=_defs[r.definition_id]
+	var d:Dictionary=_record_definition(r)
 	if r.status=="complete":
 		var current:=int(r.condition)
 		var wear:=int(d.wear_per_day)
@@ -841,8 +910,8 @@ func workstations()->Array:
 	var out:Array=[]
 	for k in _records:
 		var r:Dictionary=_records[k]
-		if is_operational(k) and _defs[r.definition_id].role=="processing":
-			out.append({"id":k,"definition_id":r.definition_id,"name":_defs[r.definition_id].name})
+		if is_operational(k) and _record_definition(r).role=="processing":
+			out.append({"id":k,"definition_id":r.definition_id,"name":_record_definition(r).name})
 	return out
 
 ## Geographic planning query only. No service entitlement or resident data.
@@ -851,7 +920,7 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 	var count:=0
 	for id in _records:
 		var row:Dictionary=_records[id]
-		if not is_operational(id) or _defs[row.definition_id].role!="shelter":continue
+		if not is_operational(id) or _record_definition(row).role!="shelter":continue
 		if _world.distance_m(lat,lon,row.lat,row.lon)<=radius:count+=1
 	return count
 
@@ -868,7 +937,7 @@ func project_supply_report()->Dictionary:
 	for record in _records.values():
 		if record.status not in ["planned","building","repairing"]:continue
 		projects+=1
-		var definition:Dictionary=_defs[record.definition_id]
+		var definition:Dictionary=_record_definition(record)
 		var repair:bool=record.status=="repairing"
 		var first:=int(record.stage_index)
 		var end:=first+1 if repair else int(definition.stages.size())
@@ -896,7 +965,7 @@ func project_supply_report()->Dictionary:
 
 func progress(id:String)->Dictionary:
 	if not _records.has(id):return {}
-	var r:Dictionary=_records[id];var d:Dictionary=_defs[r.definition_id]
+	var r:Dictionary=_records[id];var d:Dictionary=_record_definition(r)
 	var total:=0;var done:=0
 	for i in d.stages.size():
 		var h:=int(d.stages[i].labor_hours);total+=h
@@ -921,12 +990,15 @@ func snapshot()->Dictionary:
 			result["schema_version"]=MATERIAL_PLAN_SAVE_SCHEMA
 			result["material_plan_policy"]=MaterialPlans.POLICY
 			break
+	for r in _records.values():
+		if r.has("tiles"):
+			result["schema_version"]=TILE_SAVE_SCHEMA;result["tile_policy"]=Tiles.POLICY;break
 	return result
 
 func _expected_receipts(records:Dictionary)->Dictionary:
 	var out:Dictionary={}
 	for k in records:
-		var r:Dictionary=records[k];var d:Dictionary=_defs[r.definition_id]
+		var r:Dictionary=records[k];var d:Dictionary=_record_definition(r)
 		for i in int(r.stage_index):
 			out[_stage_receipt(str(r.id),i)]={"status":"consumed","requirements":_stage_materials(r,d,i)}
 		var i:=int(r.stage_index)
@@ -946,13 +1018,31 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	if not str(r.id).begins_with("BUILD-") or str(r.id).length()!=14 or not str(r.id).substr(6).is_valid_int():return false
 	var n:=int(str(r.id).substr(6))
 	if n<1 or n>serial or str(r.id)!="BUILD-%08d"%n or not _defs.has(r.definition_id):return false
-	var d:Dictionary=_defs[r.definition_id]
+	if Plots.is_plot(str(r.definition_id)):
+		if not r.has("tiles") or not Plots.valid_size(r.get("plot_width"),r.get("plot_depth")) or r.has("material_plan"):return false
+	elif r.has("plot_width") or r.has("plot_depth"):return false
+	if r.has("tiles"):
+		if not Tiles.enabled(_world) or not Tiles.valid_rectangle(r.tiles) or not valid_orientation(r.get("orientation_deg",0)):return false
+		if not (r.get("lat") is int or r.get("lat") is float) or not (r.get("lon") is int or r.get("lon") is float):return false
+		var canonical:=snap_tile_site(str(r.definition_id),float(r.lat),float(r.lon),int(r.orientation_deg),r.get("plot_width",0),r.get("plot_depth",0))
+		if canonical.is_empty() or _world.distance_m(float(r.lat),float(r.lon),canonical.lat,canonical.lon)>.00001:return false
+		for key in canonical.tiles:
+			if int(r.tiles[key])!=int(canonical.tiles[key]):return false
+	var d:Dictionary=_record_definition(r)
 	if r.has("material_plan"):
 		if not r.material_plan is String or r.material_plan==MaterialPlans.STANDARD or construction_material_plan(str(r.definition_id),str(r.material_plan)).is_empty():return false
 	for k in ["lat","lon","height_m"]:
 		if not r.get(k,null) is float and not r.get(k,null) is int:return false
 		if not is_finite(float(r[k])):return false
 	if not _coord_valid(float(r.lat),float(r.lon)):return false
+	if Plots.is_plot(str(r.definition_id)):
+		if not _whole(r.get("created_day")) or int(r.created_day)<0 or int(r.created_day)>day:return false
+		var dims:=_site_dimensions(d,int(r.orientation_deg))
+		var site:=_plot_site(float(r.lat),float(r.lon),float(dims[0]),float(dims[1]),int(r.created_day))
+		if site.submerged or float(site.slope_degrees)>float(d.max_slope_deg) or float(site.max_moisture)>.82:return false
+		var sample:Dictionary=_world.sample(float(r.lat),float(r.lon),int(r.created_day))
+		if absf(float(sample.get("height",INF))-float(r.height_m))>.05:return false
+		if (float(site.max_moisture)>.67 or not site.hazards.is_empty() or bool(sample.get("climate",{}).get("storm",false))) and r.get("site_conditional")!=true:return false
 	if d.site_rule=="forest_edge":
 		if not _whole(r.get("created_day",null)) or int(r.created_day)<0 or int(r.created_day)>day:return false
 		var original_day:int=int(r.created_day)
@@ -1026,8 +1116,10 @@ func _save_seed_matches(value,version:int)->bool:
 func restore(data:Dictionary)->bool:
 	# Validate incoming building state and existing production escrow without changing either.
 	# Caller must configure same world and restore production before construction.
-	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version) not in [1,2,SAVE_SCHEMA,MATERIAL_PLAN_SAVE_SCHEMA]:return false
-	var has_plans:=int(data.schema_version)==MATERIAL_PLAN_SAVE_SCHEMA
+	if _world==null or _stock==null or not _whole(data.get("schema_version",null)) or int(data.schema_version) not in [1,2,SAVE_SCHEMA,MATERIAL_PLAN_SAVE_SCHEMA,TILE_SAVE_SCHEMA]:return false
+	var has_tiles:=int(data.schema_version)==TILE_SAVE_SCHEMA
+	if has_tiles!=(data.get("tile_policy")==Tiles.POLICY) or (not has_tiles and data.has("tile_policy")):return false
+	var has_plans:=int(data.schema_version)==MATERIAL_PLAN_SAVE_SCHEMA or (has_tiles and data.has("material_plan_policy"))
 	if has_plans and data.get("material_plan_policy")!=MaterialPlans.POLICY:return false
 	if not has_plans and data.has("material_plan_policy"):return false
 	var incoming_fingerprint:=str(data.get("catalog_fingerprint",""))
@@ -1042,7 +1134,7 @@ func restore(data:Dictionary)->bool:
 	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>(MAX_CREW if camp_center.is_empty() else MAX_WORKFORCE):return false
 	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
 	var records:Dictionary={}
-	var day:=int(data.day);var used_crew:=0;var seen_plans:=false
+	var day:=int(data.day);var used_crew:=0;var seen_plans:=false;var seen_tiles:=false
 	for r in data.buildings:
 		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
 		if not predecessor_ids.is_empty() and not predecessor_ids.has(r.definition_id):return false
@@ -1053,13 +1145,21 @@ func restore(data:Dictionary)->bool:
 		if Footpath.is_route(str(r.definition_id)) and int(data.schema_version)<SAVE_SCHEMA:return false
 		if not valid_orientation(orientation) or (int(data.schema_version)>=SAVE_SCHEMA and not r.has("orientation_deg")) or (int(data.schema_version)<SAVE_SCHEMA and int(orientation)!=0):return false
 		var copy:Dictionary=r.duplicate(true)
+		if r.has("tiles"):
+			if not has_tiles:return false
+			seen_tiles=true
+			for key in copy.tiles:copy.tiles[key]=int(copy.tiles[key])
+			if Plots.is_plot(str(r.definition_id)):copy.plot_width=int(copy.plot_width);copy.plot_depth=int(copy.plot_depth)
 		copy["orientation_deg"]=int(orientation)
 		for key in ["created_day","last_day","stage_index","stage_labor","crew","condition","repair_serial","repair_labor","cancelled_stage"]:copy[key]=int(copy[key])
 		for key in ["lat","lon","height_m"]:copy[key]=float(copy[key])
+		if copy.has("tiles"):
+			var center:Array=_world.from_global_meters(float(copy.tiles.x)+float(copy.tiles.width)/2,float(copy.tiles.z)+float(copy.tiles.depth)/2)
+			copy.lat=center[0];copy.lon=center[1]
 		for event in copy.repair_log:event.serial=int(event.serial);event.day=int(event.day)
 		records[r.id]=copy
 		if r.status in ["planned","building","repairing"]:used_crew+=int(r.crew)
-	if has_plans!=seen_plans:return false
+	if has_plans!=seen_plans or has_tiles!=seen_tiles:return false
 	if _stock.has_method("jobs_snapshot"):
 		var compact:bool=_stock.has_method("validation_job_ids") and _stock.has_method("validation_job")
 		var actual_jobs:Dictionary={} if compact else _stock.jobs_snapshot()
@@ -1234,7 +1334,7 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 	for r in _records.values():
 		var status:String=r.status
 		if status=="cancelled":continue
-		var d:Dictionary=_defs[r.definition_id]
+		var d:Dictionary=_record_definition(r)
 		if r.definition_id==BasketStorage.TYPE_ID and status in ["complete","repairing"]:
 			var stored:Dictionary=_basket_storage.summary(r.id)
 			cache_count+=1;cache_used+=int(stored.used)
@@ -1305,7 +1405,7 @@ func execute_command(cmd:Dictionary)->Dictionary:
 		"place":
 			if not _valid_techs(cmd.get("techs",null)) or not cmd.get("accept_conditional",false) is bool or not cmd.get("definition_id",null) is String or not cmd.get("era","Stone Age") is String or not _whole(cmd.get("day",null)) or not (cmd.get("lat",null) is int or cmd.get("lat",null) is float) or not (cmd.get("lon",null) is int or cmd.get("lon",null) is float):return _result(false,"invalid_command")
 			if not cmd.get("material_plan",MaterialPlans.STANDARD) is String:return _result(false,"invalid_material_plan")
-			return place(str(cmd.get("definition_id","")),float(cmd.lat),float(cmd.lon),int(cmd.day),cmd.techs,bool(cmd.get("accept_conditional",false)),str(cmd.get("era","Stone Age")),cmd.get("orientation_deg",0),str(cmd.get("material_plan",MaterialPlans.STANDARD)))
+			return place(str(cmd.get("definition_id","")),float(cmd.lat),float(cmd.lon),int(cmd.day),cmd.techs,bool(cmd.get("accept_conditional",false)),str(cmd.get("era","Stone Age")),cmd.get("orientation_deg",0),str(cmd.get("material_plan",MaterialPlans.STANDARD)),cmd.get("plot_width",0),cmd.get("plot_depth",0))
 		"set_crew":
 			if not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
 			return set_crew(str(cmd.get("instance_id","")),int(cmd.workers))

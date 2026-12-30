@@ -120,6 +120,7 @@ static func profile_text(profile:Dictionary)->String:
 	_line(lines,"Catalog resource era" if profile.has("plant") else "Era / technology",profile.get("era",""))
 	_line(lines,"Availability",profile.get("status",""))
 	_line(lines,"Research family",profile.get("research_family",""))
+	_line(lines,"Reference tile footprint",profile.get("reference_tile_footprint",""))
 	if profile.has("lifecycle"):
 		var l:Dictionary=profile.lifecycle
 		lines.append("Life cycle (game days)\nMaturity: %d • lifespan: %d • development: %d\n%s | %s"%[int(l.maturity_days),int(l.lifespan_days),int(l.development_days),l.diet,l.timing_status.replace("_"," ")])
@@ -131,6 +132,7 @@ static func profile_text(profile:Dictionary)->String:
 		var materials:PackedStringArray=[]
 		for name in plan.materials:materials.append("%s × %d"%[name,int(plan.materials[name])])
 		lines.append("Construction requirements (game units)\n%s\n%d person-hours • %s × %s m\n%s"%[", ".join(materials),int(plan.labor_hours),str(plan.width_m),str(plan.depth_m),str(plan.era)])
+		_line(lines,"Tile footprint",plan.get("tile_footprint",""))
 		var rule:String=str(plan.get("site_rule","")).replace("_"," ")
 		_line(lines,"Verified building role",str(plan.get("role","")).replace("_"," "))
 		if not rule.is_empty():_line(lines,"Site requirements","%s • maximum slope %s°"%[rule,str(plan.get("max_slope_deg",0))])

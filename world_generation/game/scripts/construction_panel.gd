@@ -10,6 +10,12 @@ const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+var _plot_anchor:Array=[]
+var _plot_geo:Array=[]
+var _plot_width:=10
+var _plot_depth:=10
+var _plot_dragging:=false
 const Art=preload("res://game/ui/colony_art.gd")
 var catalog:Control:
 	set(value):
@@ -17,6 +23,7 @@ var catalog:Control:
 		if is_instance_valid(_browse):_browse.visible=is_instance_valid(value)
 var _browse:Button
 var _range_caption:=""
+var _plot_reset:Button
 var survey:Dictionary={}
 var _survey_box:VBoxContainer
 var _survey_info:Label
@@ -40,7 +47,7 @@ var _tab_buttons:Array[Button]=[]
 var _tab_pages:Array[VBoxContainer]=[]
 var _active_tab:=0
 var _tab_scroll:ScrollContainer
-const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads"}
+const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads","livestock":"Pastures & barns"}
 var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
@@ -150,7 +157,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 	var next_revision:=int(authority.view_binding_revision()) if authority.has_method("view_binding_revision") else -1
 	if authority!=_authority or production!=_production or next_revision!=_binding_revision or context_provider!=_context:
 		_stop_survey()
-		_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
+		_reset_plot();_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
@@ -305,6 +312,7 @@ func _build_ui()->void:
 	_button(orientation_row,"Rotate",func():
 		var next:=(_orientation_picker.selected+1)%4
 		_orientation_picker.select(next);_select_orientation(next))
+	_plot_reset=_button(col,"Reset livestock plot to 10 × 10",func():_reset_plot();_forget_review();_refresh_site());_plot_reset.hide()
 	_path_snap=CheckBox.new();_path_snap.text="Snap to nearby path edge";_path_snap.custom_minimum_size.y=42;_path_snap.button_pressed=true;_path_snap.hide();col.add_child(_path_snap)
 	_path_snap.toggled.connect(func(_enabled):_forget_review();_refresh_site())
 	_route_strip_panel=RoutePanel.new();col.add_child(_route_strip_panel)
@@ -468,7 +476,7 @@ func _refresh_definitions(changed:bool)->void:
 	_current_def=str(_defs[di].id) if di>=0 else ""
 	_refresh_material_choices()
 	if changed:
-		if old!=_current_def:_preview_cancelled=false;_forget_review()
+		if old!=_current_def:_reset_plot();_preview_cancelled=false;_forget_review()
 		_refresh_site()
 
 func _refresh_supplies()->void:
@@ -547,20 +555,55 @@ func _open_stock_reference()->void:
 ## A review is valid only for the exact source context and material/site result
 ## shown to the player. Cache diagnostics are deliberately excluded; the owner
 ## still repeats authoritative validation for every command.
+func _reset_plot()->void:
+	_plot_anchor=[];_plot_geo=[];_plot_width=10;_plot_depth=10;_plot_dragging=false
+func plot_drag_enabled()->bool:
+	return _binding_current() and is_visible_in_tree() and _active_tab==0 and not _preview_cancelled and survey.is_empty() and Plots.is_plot(_current_def) and _authority.tile_placement_enabled()
+func begin_plot_drag(point:Array)->bool:
+	if not plot_drag_enabled() or point.size()!=2:return false
+	_plot_anchor=point.duplicate();_plot_dragging=true;_forget_review()
+	_place.disabled=true;_sync_review_card()
+	return update_plot_drag(point)
+func update_plot_drag(point:Array)->bool:
+	if not _plot_dragging or not plot_drag_enabled():return false
+	var row:Dictionary=_authority.tile_drag(_plot_anchor,point)
+	if row.is_empty():
+		_plot_geo=[];site_preview_changed.emit({});return false
+	_plot_geo=[row.lat,row.lon];_plot_width=row.width;_plot_depth=row.depth
+	_orientation_deg=0;_orientation_picker.select(0)
+	_site_label.text="Drag size: %d × %d tiles. Release to assess; no materials spent."%[_plot_width,_plot_depth]
+	_review_card.show_receipt({"name":"Livestock plot","definition_id":_current_def,"status":"Waiting","summary":_site_label.text,"compact_summary":_site_label.text,"full_detail":_site_label.text,"plan":false,"rotate":false,"preview":false}) if _review_mode else null
+	site_preview_changed.emit({"definition_id":_current_def,"lat":row.lat,"lon":row.lon,"width_m":float(row.width),"depth_m":float(row.depth),"orientation_deg":0,"status":"pending","dragging":true,"tile_grid":true,"plot_width":row.width,"plot_depth":row.depth})
+	return true
+func finish_plot_drag(point:Array,cancelled:bool=false)->void:
+	if not _plot_dragging:return
+	if cancelled or not update_plot_drag(point):_reset_plot()
+	_plot_dragging=false;_forget_review();_refresh_site()
 func _site_context()->Dictionary:
 	var c:=_ctx()
+	if _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and c.has("lat") and c.has("lon") and not _current_def.is_empty():
+		var raw_lat:float=c.lat;var raw_lon:float=c.lon
+		if Plots.is_plot(_current_def) and _plot_geo.size()==2:c.lat=_plot_geo[0];c.lon=_plot_geo[1]
+		c["actor_lat"]=raw_lat;c["actor_lon"]=raw_lon
+		var tile:Dictionary=_authority.snap_tile_site(_current_def,float(c.lat),float(c.lon),_orientation_deg,_plot_width if Plots.is_plot(_current_def) else 0,_plot_depth if Plots.is_plot(_current_def) else 0)
+		if not tile.is_empty():c.lat=tile.lat;c.lon=tile.lon
+		if Plots.is_plot(_current_def):c["plot_width"]=_plot_width;c["plot_depth"]=_plot_depth
 	if not Footpath.is_route(_current_def) or not c.has("lat") or not c.has("lon") or not _authority.has_method("snap_path_site"):return c
 	# The camera remains the trusted actor location for natural gathering.
 	# A snap changes only the proposed path site, never the actor's coordinates.
 	var result:=c.duplicate(true)
-	result["actor_lat"]=c.lat;result["actor_lon"]=c.lon;result["path_snapped"]=false
+	result["actor_lat"]=c.get("actor_lat",c.lat);result["actor_lon"]=c.get("actor_lon",c.lon);result["path_snapped"]=false
 	if _path_snap.button_pressed and (c.lat is int or c.lat is float) and (c.lon is int or c.lon is float):
 		var cache_key:=[float(c.lat),float(c.lon),_orientation_deg,_current_def,int(_authority.path_layout_revision())]
 		if cache_key!=_snap_cache_key:
 			_snap_cache=_authority.snap_path_site(float(c.lat),float(c.lon),_orientation_deg,_current_def);_snap_cache_key=cache_key
 		var snap:Dictionary=_snap_cache
 		if snap.get("snapped",false):
-			result.lat=snap.lat;result.lon=snap.lon;result["path_snapped"]=true;result["snap_source_id"]=str(snap.source_id);result["snap_distance_m"]=float(snap.distance_m)
+			result.lat=snap.lat;result.lon=snap.lon
+			if _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled():
+				var snapped:Dictionary=_authority.snap_tile_site(_current_def,float(result.lat),float(result.lon),_orientation_deg)
+				if not snapped.is_empty():result.lat=snapped.lat;result.lon=snapped.lon
+			result["path_snapped"]=true;result["snap_source_id"]=str(snap.source_id);result["snap_distance_m"]=float(snap.distance_m)
 	return result
 
 ## Only supported existing blueprint definitions expose an alternative.
@@ -587,6 +630,7 @@ func _select_material_plan(index:int)->void:
 	_current_material_plan=next;_preview_cancelled=false;_forget_review();_refresh_site()
 
 func _assess_material_choice(key:Dictionary)->Dictionary:
+	if Plots.is_plot(_current_def):return _authority.assess(_current_def,key.lat,key.lon,key.day,key.techs,key.era,_orientation_deg,MaterialPlans.STANDARD,_plot_width,_plot_depth)
 	if _current_material_plan!=MaterialPlans.STANDARD:
 		if not _authority.has_method("construction_material_options"):return {"ok":false,"result":"prohibited","reason":"unsupported material choice","blockers":["unavailable material plan"]}
 		return _authority.assess(_current_def,key.lat,key.lon,key.day,key.techs,key.era,_orientation_deg,_current_material_plan)
@@ -604,7 +648,7 @@ func _review_key(c:Dictionary)->Dictionary:
 	if not (day is int or day is float) or not is_finite(float(day)) or float(int(day))!=float(day) or int(day)<0:return {}
 	if not c.get("era","Stone Age") is String:return {}
 	var techs:Array=technology.duplicate();techs.sort()
-	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"material_plan":_current_material_plan,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id",""))}
+	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"material_plan":_current_material_plan,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id","")),"plot_width":int(c.get("plot_width",0)),"plot_depth":int(c.get("plot_depth",0))}
 
 func _assessment_key(a:Dictionary)->Dictionary:
 	var v:Dictionary=a.get("vegetation",{})
@@ -665,6 +709,7 @@ func _update_survey()->void:
 		"orientation_deg":_survey_angle,"status":"pending"})
 
 func _process(delta:float)->void:
+	if _plot_dragging:return
 	if not survey.is_empty():
 		_survey_timer+=delta
 		if _survey_timer>=.18:
@@ -720,6 +765,8 @@ func _refresh_site()->void:
 func _refresh_site_impl()->void:
 	if not _guard_binding():return
 	_site_boundary_wait=false
+	if is_instance_valid(_plot_reset):_plot_reset.visible=Plots.is_plot(_current_def) and not _preview_cancelled
+	if _plot_dragging:return
 	_preview_action.disabled=false
 	_preview_action.text="Resume preview" if _preview_cancelled else "Cancel preview"
 	_clearance_rows=[]
@@ -744,7 +791,7 @@ func _refresh_site_impl()->void:
 		site_preview_changed.emit({});return
 	if _current_def.is_empty():
 		_forget_review();_site_label.text="No building selected.";_place.disabled=true;_condition.disabled=true;site_preview_changed.emit({});return
-	var d:Dictionary=_authority.definition(_current_def);var ctx:=_site_context()
+	var d:Dictionary=_authority.placement_definition(_current_def,_plot_width,_plot_depth) if Plots.is_plot(_current_def) else _authority.definition(_current_def);var ctx:=_site_context()
 	var plan:Dictionary={}
 	var stages:Array=d.stages
 	if _current_material_plan!=MaterialPlans.STANDARD:
@@ -775,7 +822,7 @@ func _refresh_site_impl()->void:
 	if _active_tab!=0 or not visual_status in ["suitable","conditional","prohibited","pending"] or not a.has("site_width_m") or not a.has("site_depth_m"):
 		site_preview_changed.emit({})
 	else:
-		site_preview_changed.emit({"definition_id":_current_def,"lat":float(ctx.lat),"lon":float(ctx.lon),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status})
+		site_preview_changed.emit({"definition_id":_current_def,"lat":float(ctx.lat),"lon":float(ctx.lon),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status,"tile_grid":a.has("tiles"),"plot_width":int(ctx.get("plot_width",0)),"plot_depth":int(ctx.get("plot_depth",0))})
 	_range_caption=""
 	var radius:=int(Art.RANGES.get(_current_def,0))
 	if radius>0 and _authority.has_method("homes_in_radius"):
@@ -787,6 +834,9 @@ func _refresh_site_impl()->void:
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
 	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	if a.has("tiles"):
+		_site_label.text+="\nFootprint: %d × %d tiles (1 tile = 1 m)."%[int(a.tiles.width),int(a.tiles.depth)]
+	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain to size this enclosure (10–200 per side). Capacity estimate: %d."%int(d.capacity)
 	if not _range_caption.is_empty():_site_label.text+="\n"+_range_caption+" within straight-line range. Does not guarantee service."
 	if _material_rows.size()>1:
 		var chosen_name:String=str(plan.get("name","Original materials"))
@@ -996,7 +1046,7 @@ func _select_orientation(i:int)->void:
 	_preview_cancelled=false;_forget_review();_refresh_site()
 
 func _select_def(i:int)->void:
-	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
+	if i>=0 and i<_defs.size():_reset_plot();_current_def=str(_defs[i].id);_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
 func _select_instance(i:int)->void:
 	if i>=0 and i<_instances.size():_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
 func _select_recipe(i:int)->void:
@@ -1037,6 +1087,7 @@ func _place_selected()->void:
 		_last_ok=false;_last_message="Accept the displayed cautions for this site before planning.";refresh();return
 	var action:Dictionary={"action":"place","definition_id":_current_def,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age")),"accept_conditional":_review_assessment.get("result")=="conditional" and _condition.button_pressed,"orientation_deg":_orientation_deg}
 	if _current_material_plan!=MaterialPlans.STANDARD:action["material_plan"]=_current_material_plan
+	if Plots.is_plot(_current_def):action["plot_width"]=_plot_width;action["plot_depth"]=_plot_depth
 	_send(action)
 func _apply_crew()->void:_send({"action":"set_crew","instance_id":_current_instance,"workers":int(_crew.value)})
 func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
@@ -1165,6 +1216,12 @@ func _sync_review_card()->void:
 	var shortage:Dictionary=a.get("shortage",{})
 	var cautious:=status=="Caution" and not _condition.button_pressed
 	var compact_summary:=str(selected.get("name","Choose blueprint"))+" · %d°\n"%_orientation_deg
+	if Plots.is_plot(_current_def):
+		summary+="\n%d × %d tiles • hold and drag terrain to resize"%[_plot_width,_plot_depth]
+		compact_summary+="%d × %d tiles · drag terrain\n"%[_plot_width,_plot_depth]
+	elif _review_context.has("definition_id") and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled():
+		var foot:Vector2i=_authority.tile_footprint(_current_def,_orientation_deg)
+		compact_summary+="%d × %d tiles\n"%[foot.x,foot.y]
 	if not _review_plan_name.is_empty():compact_summary+=_review_plan_name+" · "
 	if _preview_cancelled:
 		summary="No project or stock changed. Resume to assess."

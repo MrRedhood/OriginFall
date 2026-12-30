@@ -205,6 +205,27 @@ func run()->void:
 		root.push_input(event,false)
 		await process_frame
 	check(scene.build_catalog.group=="Food" and not scene.build_catalog.matches.is_empty(),"Food icon opens actual food/pasture buildings")
+	var plot_ids:Array=scene.build_catalog.matches.map(func(d):return d.id)
+	check(preload("res://game/scripts/livestock_plot_catalog.gd").IDS.all(func(id):return id in plot_ids),"All six pasture/paddock/barn types are real selectable catalog blueprints")
+	check(preload("res://game/ui/colony_art.gd").picture("PBL-000104")!=null and preload("res://game/ui/colony_art.gd").picture("PBL-000201")!=null,"Distinct procedural livestock cards")
+	var panel=scene.construction_panel
+	check(panel.select_building_definition("PBL-000104"),"Actual construction panel selects pasture")
+	panel.show();panel._set_review_mode(true)
+	for frame in 8:await process_frame
+	var old_records:int=scene.workshop.construction.instance_count(true)
+	var drag_start:=Vector2(360,220);var drag_end:=Vector2(600,400)
+	var press:=InputEventScreenTouch.new();press.index=0;press.position=drag_start;press.pressed=true
+	root.push_input(press,false);await process_frame
+	check(panel._plot_dragging and scene._plot_pointer==0,"Actual touch press begins plot capture")
+	var drag_event:=InputEventScreenDrag.new();drag_event.index=0;drag_event.position=drag_end;drag_event.relative=drag_end-drag_start
+	root.push_input(drag_event,false);await process_frame
+	var changed_size:bool=panel._plot_width>10 or panel._plot_depth>10
+	var release:=InputEventScreenTouch.new();release.index=0;release.position=drag_end;release.pressed=false
+	root.push_input(release,false);await process_frame
+	check(changed_size and not panel._plot_dragging and scene._plot_pointer==-2,"Touch stretch sizes and releases the blueprint: %sx%s; active=%s pointer=%s"%[panel._plot_width,panel._plot_depth,panel._plot_dragging,scene._plot_pointer])
+	check(scene.workshop.construction.instance_count(true)==old_records,"Dragging never auto-builds or consumes stock")
+	panel.hide()
+
 	hud._city_categories[-1].pressed.emit()
 	check(scene.recipe_book.visible and scene.recipe_book._filtered.size()==4275,"Asset icon opens all exact registered assets")
 	var assigned:=0

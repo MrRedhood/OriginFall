@@ -6,6 +6,7 @@ const V1Variants=preload("res://game/scripts/v1_variant_catalog.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Campus = preload("res://game/scripts/campus_catalog.gd")
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const Footpath = preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Beacon = preload("res://game/scripts/campus_beacon.gd")
 const MAX_VISIBLE:=48
@@ -132,7 +133,11 @@ func bind_source(source)->bool:
 			if d.get("procedural_path")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
 			definitions[id]={"id":id,"procedural_path":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
 			continue
-		if d.get("procedural_path",false):return false
+		if Plots.is_plot(id):
+			if d.get("procedural_plot")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_plot":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if d.get("procedural_path",false) or d.get("procedural_plot",false):return false
 		if d.has("archetype_id"):
 			var approved:Dictionary=v1_definitions.get(id,{})
 			if approved.is_empty() or d.archetype_id!=approved.archetype_id or d.pack_file!=approved.pack_file or d.mesh_roles!=approved.mesh_roles or d.state_mesh_proxy!=bool(approved.get("state_mesh_proxy",false)):return false
@@ -160,7 +165,7 @@ func _valid_number(v)->bool:
 func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 	if not raw is Dictionary or raw.get("ok")!=true or raw.get("version")!=API_VERSION or raw.get("world_seed")!=_world_seed or not raw.get("rows") is Array or raw.rows.size()>limit:return {"ok":false}
 	var pending:Variant=raw.get("pending_routes",0)
-	if not _valid_number(pending) or float(pending)!=floorf(float(pending)) or pending<0 or pending+raw.rows.size()>limit or (pending>0 and not _visual_defs.has(Footpath.ROAD_ID)):return {"ok":false}
+	if not _valid_number(pending) or float(pending)!=floorf(float(pending)) or pending<0 or pending+raw.rows.size()>limit or (pending>0 and not _visual_defs.has(Footpath.ROAD_ID) and not _visual_defs.has(Plots.PASTURE)):return {"ok":false}
 	var seen:Dictionary={}
 	var rows:Array=[]
 	for r in raw.rows:
@@ -187,6 +192,12 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			if not Footpath.valid_surface(r.get("path_surface"),str(r.definition_id)):return {"ok":false}
 			row["path_surface"]=r.path_surface.duplicate(true)
 		elif r.has("path_surface"):return {"ok":false}
+		if Plots.is_plot(str(r.definition_id)):
+			if not Plots.valid_size(r.get("plot_width"),r.get("plot_depth")):return {"ok":false}
+			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
+			if not Plots.valid_surface(r.get("plot_surface"),row.plot_width,row.plot_depth):return {"ok":false}
+			row["plot_surface"]=r.plot_surface.duplicate(true)
+		elif r.has("plot_width") or r.has("plot_depth") or r.has("plot_surface"):return {"ok":false}
 		if r.has("labor_progress_bp"):
 			var progress:Variant=r.labor_progress_bp
 			if r.status not in ["planned","building"] or not _valid_number(progress) or float(progress)!=floorf(float(progress)) or progress<0 or progress>10000:return {"ok":false}
@@ -443,6 +454,16 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
+		if Plots.is_plot(str(row.definition_id)):
+			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface]
+			var mesh:Mesh=null
+			if _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==signature:mesh=_visible_nodes[key].mesh
+			else:mesh=Plots.mesh(row.definition_id,row.plot_width,row.plot_depth,row.plot_surface)
+			if mesh==null:unresolved+=1;continue
+			_individual(key,mesh,row.definition_id,pos,yaw,state,row)
+			_visible_nodes[key].set_meta("plot_signature",signature);_visible_nodes[key].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_last[key]=str(row.definition_id)+"_plot";_last_state[key]=state
+			continue
 		if Footpath.is_route(str(row.definition_id)):
 			if not _render_footpath(row,pos,yaw,state):unresolved+=1
 			continue
@@ -516,6 +537,7 @@ func inspection_candidates()->Array:
 ## settlement. No instantiation per camera movement or new placement entity.
 func preview_mesh(id:String)->Mesh:
 	if not _visual_defs.has(id) or Footpath.is_route(id):return null
+	if Plots.is_plot(id):return Plots.mesh(id,10,10)
 	var d:Dictionary=_visual_defs[id]
 	var pack:String=d.pack_file
 	if not _cache.has(pack):

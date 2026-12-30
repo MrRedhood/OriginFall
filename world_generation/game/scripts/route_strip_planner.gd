@@ -15,6 +15,10 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 	if request.size()!=4 or not request.get("definition_id") is String or not Routes.is_route(request.definition_id) or not c.valid_orientation(request.get("orientation_deg")) or not _coord(request.get("start")) or not _coord(request.get("end")):return _fail("Invalid route endpoints or cardinal orientation.")
 	var id:String=request.definition_id;var orientation:=int(request.orientation_deg);var first:Array=request.start;var last:Array=request.end
 	request={"definition_id":id,"orientation_deg":orientation,"start":[float(first[0]),float(first[1])],"end":[float(last[0]),float(last[1])]}
+	if c.has_method("tile_placement_enabled") and c.tile_placement_enabled():
+		var snapped:Dictionary=c.snap_tile_site(id,float(first[0]),float(first[1]),orientation)
+		if snapped.is_empty():return _fail("Start footprint extends outside the tile map.")
+		first=[snapped.lat,snapped.lon]
 	var dims:=Routes.dimensions(id);var length:=float(dims.y);var width:=float(dims.x)
 	var axis_east:=orientation in [90,270]
 	var offset:Vector2=c._site_offset(float(first[0]),float(first[1]),float(last[0]),float(last[1]))
@@ -47,6 +51,10 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 		var point:Array=w.geodesic(float(first[0]),float(first[1]),metres if axis_east else 0.0,0.0 if axis_east else metres)
 		if not _coord(point):return _fail("Route geometry is outside the planet.")
 		var row:Dictionary={"definition_id":id,"lat":float(point[0]),"lon":float(point[1]),"orientation_deg":orientation,"status":"pending","width_m":length if axis_east else width,"depth_m":width if axis_east else length}
+		if c.has_method("tile_placement_enabled") and c.tile_placement_enabled():
+			var snapped:Dictionary=c.snap_tile_site(id,row.lat,row.lon,orientation)
+			if snapped.is_empty():return _fail("Route extends outside the tile map.")
+			row.lat=snapped.lat;row.lon=snapped.lon;row["tiles"]=snapped.tiles
 		if i>0 and not c._paths_touch(rows[-1],row):return _fail("Curvature prevents exact edge connections at this location; plan individual segments.")
 		for previous in rows:
 			if c._sites_overlap(previous,row):return _fail("Proposed segments overlap.")

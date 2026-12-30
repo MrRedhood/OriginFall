@@ -16,6 +16,7 @@ var progress_key:Array=[]
 var milestone:=""
 var rows:=1
 var tile_height:=112.0
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const GROUPS=["All","Homes","Food","Stores","Craft","Water","Services","Roads","Research"]
 signal preview_requested(id:String)
 signal camp_requested
@@ -276,6 +277,7 @@ func _read_exteriors()->void:
 	var checked:Array=[]
 	for i in range(1,records.size()):
 		var r:Variant=records[i]
+		if r is Array and r.size()==4 and Plots.is_plot(str(r[0])) and workshop._authority.tile_placement_enabled():continue
 		if not r is Array or r.size()!=4 or not r[0] is String or not r[1] is String or not r[2] is String or not r[3] is String:return
 		checked.append({"id":r[0],"name":r[1],"gallery_group":r[2],"era":r[3],"cell":i,
 			"keywords":("%s %s %s %s"%r).to_lower()})
@@ -289,6 +291,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
+			if Plots.is_plot(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -297,7 +300,7 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.size()!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+		if _v1_error.is_empty() and entries.size()-(Plots.IDS.size() if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
 	else:_read_exteriors()
 	search.release_focus()
 	show();move_to_front();_layout();_refresh_access(true)
@@ -478,6 +481,8 @@ func _describe()->void:
 	if selection.is_empty() or selection.has("cell") or not _valid_owner():return
 	var d:=selection
 	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
+	if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled():
+		rows.append("10–200 tiles per side · drag to size" if Plots.is_plot(d.id) else "%d × %d tiles"%[ceili(d.site_width_m),ceili(d.site_depth_m)])
 	if _v1_mode:
 		if not _v1_error.is_empty():rows.append(_v1_error)
 		if not str(d.get("v1_biome","")).is_empty():rows.append("Exterior style · "+str(d.v1_biome))
@@ -492,7 +497,7 @@ func _describe()->void:
 		return
 	if locked.has(d.id):rows.append("Locked · "+locked[d.id])
 	if not milestone.is_empty():rows.append("Next · "+milestone)
-	if d.capacity>0:rows.append("Capacity  %d"%d.capacity)
+	if d.capacity>0:rows.append("Planning capacity (minimum plot)  %d"%d.capacity if Plots.is_plot(d.id) else "Capacity  %d"%d.capacity)
 	if not d.techs.is_empty():rows.append("Requires  "+", ".join(d.techs))
 	var total:Dictionary={}
 	var hours:=0

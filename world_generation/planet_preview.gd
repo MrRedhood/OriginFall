@@ -357,6 +357,7 @@ var profile_catalog
 var profile_panel
 const CameraGestures=preload("res://game/scripts/camera_gestures.gd")
 var _camera_gestures=CameraGestures.new()
+var _plot_pointer:=-2 # -2 none, -1 physical mouse, otherwise touch index
 var _camera_input_dirty:=false
 var last_pick_ms:=-1000
 
@@ -1395,11 +1396,69 @@ func _input(e:InputEvent)->void:
 	# Raw observation does not consume GUI events. It sees releases and extra
 	# fingers even when a Control consumes the dispatched event.
 	_camera_gestures.observe(e)
+	if _plot_pointer!=-2:
+		# Once an unobstructed terrain press captures the resize gesture, the
+		# same pointer stays captured even when crossing a HUD control.
+		if e is InputEventScreenTouch and e.index!=_plot_pointer and e.pressed:
+			_cancel_stale_plot_drag(_plot_pointer)
+		elif _plot_input(e):
+			get_viewport().set_input_as_handled();return
+		elif e is InputEventScreenTouch and e.index==_plot_pointer and not e.pressed:
+			_cancel_stale_plot_drag(_plot_pointer)
 	if map_open and is_instance_valid(map):map.observe_raw(e)
+
+func _cancel_stale_plot_drag(pointer:int)->void:
+	if _plot_pointer!=pointer:return
+	_plot_pointer=-2
+	if is_instance_valid(construction_panel):construction_panel.finish_plot_drag([],true)
+	_camera_gestures.reset()
+func _terrain_pointer_geo(point:Vector2)->Array:
+	if not point.is_finite():return []
+	var origin:=camera.project_ray_origin(point);var ray:=camera.project_ray_normal(point)
+	if ray.y>=-.05:return []
+	var height:=target.y
+	for i in 6:
+		var t:float=(height-origin.y)/ray.y
+		if t<0 or t>camera.far:return []
+		var hit:=origin+ray*t
+		height=float(world.local_sample(hit.x,hit.z,day).height)-world.anchor_height
+		if absf(height-hit.y)<.5:return world.geodesic(world.anchor_lat,world.anchor_lon,hit.x,-hit.z)
+	return []
+func _plot_input(e:InputEvent)->bool:
+	if e.device==InputEvent.DEVICE_ID_EMULATION or not is_instance_valid(construction_panel):return false
+	if not construction_panel.plot_drag_enabled():
+		if _plot_pointer!=-2:_cancel_stale_plot_drag(_plot_pointer)
+		return false
+	var pointer:=-2;var pressed:=false;var released:=false;var moving:=false;var cancelled:=false;var p:=Vector2.ZERO
+	if e is InputEventScreenTouch:
+		pointer=e.index;p=e.position;pressed=e.pressed and not e.canceled;released=not e.pressed or e.canceled;cancelled=e.canceled
+	elif e is InputEventScreenDrag:pointer=e.index;p=e.position;moving=true
+	elif e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
+		pointer=-1;p=e.position;pressed=e.pressed;released=not e.pressed
+	elif e is InputEventMouseMotion and _plot_pointer==-1:pointer=-1;p=e.position;moving=true
+	else:return false
+	if pressed and _plot_pointer==-2:
+		_flush_camera_input()
+		if pointer>=0 and _camera_gestures.raw.size()!=1:return false
+		var geo:=_terrain_pointer_geo(p)
+		if geo.is_empty():return false
+		_plot_pointer=pointer;_camera_gestures.reset();construction_panel.begin_plot_drag(geo)
+		return true
+	if pointer!=_plot_pointer:return false
+	if moving:
+		var geo:=_terrain_pointer_geo(p)
+		if not geo.is_empty():construction_panel.update_plot_drag(geo)
+		return true
+	if released:
+		var geo:=_terrain_pointer_geo(p)
+		construction_panel.finish_plot_drag(geo,cancelled or geo.is_empty());_plot_pointer=-2;_camera_gestures.reset()
+		return true
+	return false
 
 func _unhandled_input(e:InputEvent)->void:
 	# UI owns input first; pending generation and open atlas own no 3D gestures.
 	if map_open or worker!=null or camera==null or world.atlas.is_empty():return
+	if _plot_input(e):get_viewport().set_input_as_handled();return
 	var gesture:Dictionary=_camera_gestures.accept(e)
 	if gesture.is_empty():return
 	get_viewport().set_input_as_handled()
@@ -1616,7 +1675,8 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
 		# Ignore submitted actor/footprint coordinates; use trusted current context.
-		result=workshop.clear_site_obstruction(living.ecology,str(cmd.definition_id),float(ctx.lat),float(ctx.lon),str(cmd.source_id),float(ctx.lat),float(ctx.lon),_current_game_day(),cmd.get("orientation_deg",0))
+		var site:Dictionary=construction_panel._site_context() if construction_panel.visible and construction_panel._current_def==str(cmd.definition_id) else ctx
+		result=workshop.clear_site_obstruction(living.ecology,str(cmd.definition_id),float(site.lat),float(site.lon),str(cmd.source_id),float(ctx.lat),float(ctx.lon),_current_game_day(),cmd.get("orientation_deg",0),site.get("plot_width",0),site.get("plot_depth",0))
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
@@ -2081,6 +2141,7 @@ func _exit_tree()->void:
 func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		_graphics_focused=false;auto_graphics.reset_observation()
+		if _plot_pointer!=-2:_cancel_stale_plot_drag(_plot_pointer)
 		_camera_gestures.reset(true)
 		if is_instance_valid(map):map.cancel_contacts()
 		if hud_layout!=null:hud_layout.interrupt_observation()
