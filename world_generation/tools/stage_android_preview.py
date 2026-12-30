@@ -93,6 +93,25 @@ def manifest_assets(project, content_tier="legacy"):
     if content_tier == "v1":
         selected, missing = selected_assets(project)
         if missing:raise ValueError("V1 geometry is incomplete")
+        # Search-only adult models use their animated mobile R1. These packs
+        # never enter the native spawn roster or replace a core derivative.
+        bindings = read_json(project / "game/data/animal_animation_bindings.json")["animals"]
+        domestic = {row["id"] for row in read_json(project / "game/data/animal_species.json")["records"]
+                    if row["management"] == "managed" and row["model_stage"].startswith("adult")}
+        targets = {item["target"] for item in selected}
+        for model in sorted(domestic):
+            row = bindings[model]
+            path = safe_rel(row["repository_path"])
+            target = "animal_assets/" + path.name
+            if (path.parts[:3] != ("assets", "runtime", "fauna") or len(path.parts) != 4
+                    or path.suffix != ".glb" or row["path"] != "res://" + target
+                    or row["species_id"] != model or model + "_R1" not in row["lods"]
+                    or not re.fullmatch("[0-9a-f]{64}", row["sha256"])):
+                raise ValueError("Invalid domestic binding " + model)
+            if target not in targets:
+                selected.append({"repo_path":str(path), "target":target, "sha256":row["sha256"],
+                                 "expected_bytes":None, "domestic_search":model})
+                targets.add(target)
         return selected
 
     assets = {}
