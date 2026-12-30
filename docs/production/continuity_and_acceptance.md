@@ -199,3 +199,10 @@ Run 52768927857 verified BUILD_EVIDENCE primary=4243 juvenile=32 base_plans=95 g
 ## 2026-12-30 • Phase 1 compact placement and prefix regression
 
 Run 52769220058 passed coding and 289/291 strict cases. All 11 previously failing or timed-out scripts passed. The compact 640 × 320 review fitted a 32-unit glyph line into a 30-unit label. Size it from measured font height. Check full scrollable costs, status, orientation and assessment on both displays. Verify 750 remains an exact catalog prefix with 1,610 appended exterior plans. Local results COMPACT_SITE_REVIEW checks=64 failures=0 and CITY_SPECIALTY_PUBLIC_SESSION_QA checks=12 failures=0 predecessor=745 active=2360. Rerun both jobs before Phase 2.
+
+### Phase 1 follow-up — 2026-12-30
+
+- Run 52776605236: coding passed; complete-independent 290/291 suites passed. The only reported failure was compact-site review classification: the actual Godot log recorded 64 checks, zero failures and exit 0; runner still required the obsolete exact 62-check marker.
+- Corrected the runner's expected exact count to 64, without changing test assertions or diagnostic/error/timeout rejection. Reclassified the original uploaded log; it passes the corrected marker, while synthetic nonzero exit, timeout and failure-counter cases still reject. Fresh CI is required before promoting the branch.
+- Reconciliation: completed assets.md and building_definitions.json have identical Git blob IDs on main and the handover branch. asset_status.md differs by the corrected headline. No archived assets removed.
+- Phase 2–4 remain gated on a successful exact CI run.
